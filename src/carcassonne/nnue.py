@@ -172,22 +172,28 @@ def is_nnue(p: np.ndarray) -> bool:
 
 @njit(cache=True)
 def _head(p, H, H2, nt, ax, ay):
-    """g(x, y): 2H → H2 → 1。"""
+    """g(x, y): 2H → H2 → 1（0 になる入力は飛ばし、W1 は行の順に読む）。"""
     oW1 = HEAD + NF + nt * H + H
     ob1 = oW1 + 2 * H * H2
     ow2 = ob1 + H2
+    z = np.empty(H2)
+    for j in range(H2):
+        z[j] = p[ob1 + j]
+    for i in range(H):
+        x = min(ax[i], 1.0)
+        if x > 0.0:
+            o = oW1 + i * H2
+            for j in range(H2):
+                z[j] += x * p[o + j]
+        y = min(ay[i], 1.0)
+        if y > 0.0:
+            o = oW1 + (H + i) * H2
+            for j in range(H2):
+                z[j] += y * p[o + j]
     v = p[ow2 + H2]
     for j in range(H2):
-        z = p[ob1 + j]
-        for i in range(H):
-            x = min(max(ax[i], 0.0), 1.0)
-            if x != 0.0:
-                z += x * p[oW1 + i * H2 + j]
-            y = min(max(ay[i], 0.0), 1.0)
-            if y != 0.0:
-                z += y * p[oW1 + (H + i) * H2 + j]
-        z = min(max(z, 0.0), 1.0)
-        v += z * p[ow2 + j]
+        if z[j] > 0.0:
+            v += min(z[j], 1.0) * p[ow2 + j]
     return v
 
 
@@ -201,6 +207,76 @@ def _acc(p, H, nt, tok, n, a):
         base = oE + tok[q] * H
         for i in range(H):
             a[i] += p[base + i]
+
+
+REFRESH = 256  # 差分更新をこの回数続けたら数え直す（足し引きの丸め誤差をためない）
+
+
+def base_len(p) -> int:
+    """パラメータ本体の長さ（この後ろは差分更新の作業場所 `with_cache`）。"""
+    H, H2, nt = int(p[1]), int(p[2]), int(p[3])
+    return HEAD + NF + nt * H + H + 2 * H * H2 + H2 + H2 + 1
+
+
+def with_cache(p: np.ndarray) -> np.ndarray:
+    """探索で使うパラメータ: 本体の後ろに、差分更新（NNUE の要点）の作業場所を足したもの。
+
+    作業場所: [使った回数, 視点0のトークン数, 視点1のトークン数, トークン(視点0) MAXTOK, トークン(視点1) MAXTOK,
+    アキュムレータ(視点0) H, アキュムレータ(視点1) H, トークンごとの数の差 NTOK]。直前に評価した局面の
+    トークンとアキュムレータを覚えておき、次の局面では増えた・消えたトークンの埋め込みだけを足し引きする。
+    探索で続けて評価する局面は兄弟（同じ局面から1手違い）が多く、変わるトークンは数個で済む。
+    """
+    H, nt = int(p[1]), int(p[3])
+    p = np.asarray(p, float)[: base_len(p)]
+    return np.concatenate([p, np.zeros(3 + 2 * MAXTOK + 2 * H + nt)])
+
+
+@njit(cache=True)
+def _acc_side(p, H, H2, nt, tok, n, side, a):
+    """視点 side のアキュムレータを a に書く。作業場所があれば直前の局面からの差分で更新する。"""
+    oE = HEAD + NF
+    oC = HEAD + NF + nt * H + H + 2 * H * H2 + H2 + H2 + 1
+    if len(p) <= oC:
+        _acc(p, H, nt, tok, n, a)
+        return
+    oT = oC + 3 + side * MAXTOK
+    oA = oC + 3 + 2 * MAXTOK + side * H
+    oM = oC + 3 + 2 * MAXTOK + 2 * H
+    if side == 0:
+        p[oC] += 1.0
+    if p[oC] <= 1.0 or p[oC] > REFRESH:
+        if side == 1:
+            p[oC] = 1.0
+        _acc(p, H, nt, tok, n, a)
+    else:
+        npv = int(p[oC + 1 + side])
+        for q in range(npv):
+            p[oM + int(p[oT + q])] += 1.0
+        for q in range(n):
+            p[oM + tok[q]] -= 1.0
+        for i in range(H):
+            a[i] = p[oA + i]
+        for q in range(npv):
+            t = int(p[oT + q])
+            c = p[oM + t]
+            if c != 0.0:
+                b = oE + t * H
+                for i in range(H):
+                    a[i] -= c * p[b + i]
+                p[oM + t] = 0.0
+        for q in range(n):
+            t = tok[q]
+            c = p[oM + t]
+            if c != 0.0:
+                b = oE + t * H
+                for i in range(H):
+                    a[i] -= c * p[b + i]
+                p[oM + t] = 0.0
+    p[oC + 1 + side] = n
+    for q in range(n):
+        p[oT + q] = tok[q]
+    for i in range(H):
+        p[oA + i] = a[i]
 
 
 @njit(cache=True)
@@ -219,10 +295,11 @@ def nnue_value(S, T, P, me, f, p):
     v = 0.0
     for q in range(NF):
         v += p[HEAD + q] * f[q]
-    n = tokens_with(S, T, P, me, tok, pts, mf)
-    _acc(p, H, nt, tok, n, am)
-    n = tokens_with(S, T, P, 1 - me, tok, pts, mf)
-    _acc(p, H, nt, tok, n, at)
+    # アキュムレータは視点0・1の順に（差分更新の作業場所は視点ごと）
+    n = tokens_with(S, T, P, 0, tok, pts, mf)
+    _acc_side(p, H, H2, nt, tok, n, 0, am if me == 0 else at)
+    n = tokens_with(S, T, P, 1, tok, pts, mf)
+    _acc_side(p, H, H2, nt, tok, n, 1, at if me == 0 else am)
     return v + _head(p, H, H2, nt, am, at) - _head(p, H, H2, nt, at, am)
 
 
@@ -251,9 +328,9 @@ def evaluate_both(S, T, P, f, w, mode):
     for q in range(NF):
         l1 += p[HEAD + q] * f[q]
     n = tokens_with(S, T, P, 0, tok, pts, mf)
-    _acc(p, H, nt, tok, n, a0)
+    _acc_side(p, H, H2, nt, tok, n, 0, a0)
     n = tokens_with(S, T, P, 1, tok, pts, mf)
-    _acc(p, H, nt, tok, n, a1)
+    _acc_side(p, H, H2, nt, tok, n, 1, a1)
     d = _head(p, H, H2, nt, a0, a1) - _head(p, H, H2, nt, a1, a0)
     return l0 + d, l1 - d
 

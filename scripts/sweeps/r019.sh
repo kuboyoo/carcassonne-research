@@ -10,7 +10,7 @@ mkdir -p "$OUT"
 W=${WORKERS:-$(nproc 2>/dev/null || echo 4)}
 case "${BASE:-strong}" in
   strong) P="fmcts:sims=12000,depth=10,eval=models/eval_champion.npy,eg=3" ;;   # 対戦ページの「最強」
-  standard) P="fmcts:sims=2000,eval=models/eval_champion.npy,eg=3" ;;          # 対戦ページの「標準」
+  standard) P="fmcts:sims=2000,eval=models/eval_champion.npy,eg=3" ;;          # R-028 より前の「標準」（線形。今の標準は A/B に eval=models/nnue_standard.npy,rk=5 を足す）
   screen) P="fmcts:sims=2000,depth=10,eval=models/eval_champion.npy" ;;
   *) echo "BASE は strong / standard / screen" >&2; exit 2 ;;
 esac

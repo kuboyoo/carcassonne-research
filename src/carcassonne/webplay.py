@@ -26,17 +26,18 @@ ROOT = Path(__file__).resolve().parents[2]
 KIND_JA = {"C": "都市", "R": "道", "F": "草原", "M": "修道院"}
 LEVELS = {
     "strong": "最強（MCTS 12000回＋短いロールアウト10手＋評価関数＋自分の次の手まで読む選び直し＋終盤3枚の読み切り）",
-    "standard": "標準（MCTS 2000回＋評価関数＋自分の次の手まで読む選び直し＋終盤3枚の読み切り）",
+    "standard": "標準（MCTS 2000回＋評価関数にNNUE風の補正＋上位5手を自分の次の手まで読む選び直し＋終盤3枚の読み切り）",
     "greedy": "貪欲法（練習用）",
 }
 
 # 選び直しの設定（標準。最強は下の STRONG_RESELECT。scripts/build_play_page.py のブラウザ版もこれを使う）
 # 相手の返し手のあと自分の次の手まで読む3手版（rr=2）。標準は相手の返し手を1手（rb=1）に絞って速くする
 # （R-019、2000回で rr=1 に400局 0.613・+6.6点。docs/EXPERIMENTS.md「選び直しの深さと速さ」）
-RESELECT = {"rsel": 0.5, "rk": 6, "rr": 2, "rb": 1}
+# 標準は NNUE 風の評価（下の NNUE_STANDARD）の重さの分、選び直しの候補を 6→5 手にして1手の時間をそろえる（R-028）
+RESELECT = {"rsel": 0.5, "rk": 5, "rr": 2, "rb": 1}
 # 最強は相手の返し手を上位3手まで読み（R-018、docs/EXPERIMENTS.md「選び直しを1段深く」）、
 # 先読みの値を 0.8 の重みで混ぜる（R-019、0.5 に400局 0.552・+2.2点）
-STRONG_RESELECT = {**RESELECT, "rsel": 0.8, "rr": 2, "rb": 3}
+STRONG_RESELECT = {**RESELECT, "rsel": 0.8, "rk": 6, "rr": 2, "rb": 3}
 # 山札の残りがこの枚数以下なら、終局まで読み切った勝率最大の手（GTO）で指す（最強・標準とも。
 # docs/EXPERIMENTS.md「終盤の厳密解（GTO）」。ブラウザ版も同じ設定）
 ENDGAME = 3
@@ -47,6 +48,12 @@ def best_eval_path() -> str:
     return str(ROOT / best)
 
 
+# 「標準」の評価: 最新チャンピオンの線形評価に、NNUE 風の網の補正（`carcassonne.nnue`、網16）を足す（R-027・R-028）。
+# 1手の時間の大半は探索のあとの選び直しなので、探索回数は2000回のまま、選び直しの候補を6→5手にして時間をそろえた
+# （Python で今の標準の0.96倍）。今の標準に 800局 0.560 [0.525, 0.594]・+3.7点。最強は12000回で差がなかった（R-027、
+# 420局 0.479）ので線形のまま。docs/EXPERIMENTS.md「NNUE 風の評価を速くして時間をそろえる（R-028）」
+NNUE_STANDARD = ROOT / "models" / "nnue_standard.npy"
+STANDARD_SIMS = 2000
 CHAMPION_EVAL = ROOT / "models" / "eval_champion.npy"
 CHAMPION_INFO = ROOT / "models" / "eval_champion.json"
 
@@ -74,18 +81,36 @@ def make_agent(level: str):
         return GreedyAgent()
     from .fast_mcts import FastMCTSAgent
 
-    sims = {"strong": 12000, "standard": 2000}[level]
+    sims = {"strong": 12000, "standard": STANDARD_SIMS}[level]
     # 最強は評価前に10手のロールアウトを挟む（docs/EXPERIMENTS.md「探索の構造」。標準は従来どおり）
     depth = 10 if level == "strong" else None
     # 探索の上位6候補を、相手の一番良い返し手まで読んだ評価と半々で選び直す（最強・標準とも。
     # docs/EXPERIMENTS.md「相手の返し手まで読む選び直し」。ブラウザ版も同じ設定）
     rs = STRONG_RESELECT if level == "strong" else RESELECT
-    return FastMCTSAgent(
+    agent = FastMCTSAgent(
         n_sims=sims, rollout_depth=depth, eval_path=champion_eval_path(),
         reselect=rs["rsel"], reselect_k=rs["rk"], reselect_reply=rs["rr"],
         reply_beam=rs.get("rb", 3), reply_beam2=rs.get("rb2", 1), reply_samples=rs.get("rsm", 0),
         endgame=ENDGAME,
     )  # fmt: skip
+    if level == "standard":
+        agent.eval_w, agent.eval_mode = standard_eval()
+        agent.name = agent.name[:-1] + f",nnue={NNUE_STANDARD.name})"
+    return agent
+
+
+def standard_eval():
+    """「標準」の評価 (パラメータ, mode): NNUE 風の網に、線形の部分だけ最新チャンピオンの重みを入れたもの。"""
+    from .fast_eval import NF, load_eval
+    from .nnue import HEAD, MODE
+
+    p, mode = load_eval(str(NNUE_STANDARD))
+    assert mode == MODE
+    lin, lmode = load_eval(champion_eval_path())
+    assert lmode == 1, "チャンピオンは線形の評価関数"
+    p = p.copy()
+    p[HEAD : HEAD + NF] = lin[:NF]
+    return p, mode
 
 
 def _best_dict(st: State, best) -> dict:

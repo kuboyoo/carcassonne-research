@@ -22,7 +22,25 @@
     return move;
   }
   function searchOpts(data, lv) {
-    return { sims: lv.sims, depth: lv.depth, c: 0.5, scale: 30, meepleProb: 0.3, w: Float64Array.from(data.eval.w), rsel: lv.rsel || 0, rk: lv.rk || 6, rr: +lv.rr || 0, rb: lv.rb || 3, rb2: lv.rb2 || 1, rsm: lv.rsm || 0 };
+    return { sims: lv.sims, depth: lv.depth, c: 0.5, scale: 30, meepleProb: 0.3, w: Float64Array.from(data.eval.w), nn: lv.nn ? nnOf(data) : null, rsel: lv.rsel || 0, rk: lv.rk || 6, rr: +lv.rr || 0, rb: lv.rb || 3, rb2: lv.rb2 || 1, rsm: lv.rsm || 0 };
+  }
+  // 「標準」の NNUE 風の評価（build_play_page.nn_data）を、エンジンが使う形（埋め込みは全行の Float64Array）に一度だけ戻す
+  let nnCache = null;
+  function nnOf(data) {
+    if (nnCache) return nnCache;
+    const d = data.eval.nn;
+    if (!d) return null;
+    const bin = typeof atob === "function" ? atob(d.e8) : Buffer.from(d.e8, "base64").toString("binary");
+    const E = new Float64Array(d.nt * d.H);
+    d.rows.forEach((row, k) => {
+      for (let i = 0; i < d.H; i++) {
+        let b = bin.charCodeAt(k * d.H + i);
+        if (b > 127) b -= 256;
+        E[row * d.H + i] = b / d.scale;
+      }
+    });
+    nnCache = { H: d.H, H2: d.H2, E, b0: Float64Array.from(d.b0), W1: Float64Array.from(d.W1), b1: Float64Array.from(d.b1), w2: Float64Array.from(d.w2), b2: d.b2 };
+    return nnCache;
   }
   // Human間の手の採点用に、最強設定で候補手を解析する（webplay.make_coach）
   function analyzeMoves(eng, data, S, seed) {
@@ -56,7 +74,7 @@
   }
 
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { aiMove, analyzeMoves, runJob, gameRecord };
+    module.exports = { aiMove, analyzeMoves, runJob, gameRecord, nnOf };
     return;
   }
   root.CarcassonneLocal = { aiMove, analyzeMoves, runJob, gameRecord };

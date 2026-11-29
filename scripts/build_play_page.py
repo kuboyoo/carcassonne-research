@@ -14,15 +14,19 @@ AIは Python 版（src/carcassonne/fast*.py）を JavaScript に移したもの�
 - docs/en/ に同じものの英語版（画面の文は web/i18n/en/play.json・play_local.json で訳す）
 
 評価関数は EVAL（自己対戦ループの最新チャンピオンの複写）を使う。models/best.json は追わない
-（JavaScript 版は線形の評価関数しか扱えないため）。新しいチャンピオンが採用されると、
+（JavaScript 版は線形の評価関数と、「標準」の NNUE 風の補正 models/nnue_standard.npy だけを扱う。補正の線形の部分も
+最新チャンピオンの重みを使う＝webplay.standard_eval）。新しいチャンピオンが採用されると、
 .github/workflows/selfplay.yml が EVAL と CHAMPION を差し替えてこのスクリプトで作り直し、main に入れる。
 """
 
 from __future__ import annotations
 
+import base64
 import json
 import sys
 from pathlib import Path
+
+import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -32,7 +36,14 @@ from i18n import lang_link, leftover, translate, write_pair
 from carcassonne.fast import build_tables
 from carcassonne.fast_eval import NF, load_eval
 from carcassonne.tiles import load_tileset
-from carcassonne.webplay import ENDGAME, RESELECT, STRONG_RESELECT, tile_library
+from carcassonne.webplay import (
+    ENDGAME,
+    RESELECT,
+    STANDARD_SIMS,
+    STRONG_RESELECT,
+    standard_eval,
+    tile_library,
+)
 
 DOCS = ROOT / "docs"
 WEB = ROOT / "web"
@@ -63,8 +74,9 @@ LEVELS = {
         "egMs": 3000,
     },
     "standard": {
-        "label": "標準（探索を減らした版。1手1秒ほど）",
-        "sims": 2000,
+        "label": "標準（NNUE 風の評価つきの軽い探索。1手1秒ほど）",
+        "sims": STANDARD_SIMS,
+        "nn": True,  # NNUE 風の評価（data.eval.nn、webplay.standard_eval と同じ値）
         "depth": 0,
         **RESELECT,
         "eg": ENDGAME,
@@ -74,7 +86,7 @@ LEVELS = {
 }
 LABELS_EN = {
     "strong": "Strongest (latest self-play AI {name}{adopted}; a few seconds per move)",
-    "standard": "Standard (lighter search; about a second per move)",
+    "standard": "Standard (lighter search with an NNUE-style evaluation; about 1 s per move)",
     "greedy": "Easy (practice opponent that only looks at immediate points)",
 }
 INJECT = """<style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
@@ -107,10 +119,41 @@ def play_data(lang: str = "ja") -> dict:
             "counts": [t.count for t in ts.types],
         },
         "tiles": tile_library(),
-        "eval": {"path": EVAL, "champion": info, "w": [round(float(x), 12) for x in w]},
+        "eval": {
+            "path": EVAL,
+            "champion": info,
+            "w": [round(float(x), 12) for x in w],
+            "nn": nn_data(),
+        },
         "levels": levels,
         "form": form_info(),
     }
+
+
+def nn_data() -> dict:
+    """「標準」の NNUE 風の評価（webplay.standard_eval）をブラウザ用に。線形の部分は eval.w（同じチャンピオン）を使う。
+
+    埋め込みは 1/QSCALE 刻みの int8 に丸めてあるので（scripts/nnue.py finalize）、使う行の番号と int8 の base64 で配る。
+    """
+    from carcassonne.nnue import unpack
+
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from nnue import QSCALE
+
+    p, _ = standard_eval()
+    _, E, b0, W1, b1, w2, b2 = unpack(p)
+    rows = np.where(np.abs(E).max(1) > 0)[0]
+    q = np.round(E[rows] * QSCALE)
+    if not np.allclose(q / QSCALE, E[rows], atol=1e-12) or np.abs(q).max() > 127:
+        raise SystemExit(
+            "models/nnue_standard.npy は scripts/nnue.py finalize で丸めたものにしてください"
+        )
+    r = lambda a: [round(float(x), 12) for x in np.ravel(a)]
+    return {
+        "H": int(E.shape[1]), "H2": int(W1.shape[1]), "nt": int(E.shape[0]), "scale": QSCALE,
+        "rows": rows.tolist(), "e8": base64.b64encode(q.astype(np.int8).tobytes()).decode(),
+        "b0": r(b0), "W1": r(W1), "b1": r(b1), "w2": r(w2), "b2": float(b2),
+    }  # fmt: skip
 
 
 def form_info() -> dict | None:

@@ -16,7 +16,7 @@
   const NT = 72; // タイル総数
   const MEEPLES = 7;
   const NF = 38; // 特徴量数（fast_eval.NF）
-  const NN_STRUCT = 9216, NN_MAXTOK = 160; // NNUE 風の評価のトークン（nnue.N_STRUCT・MAXTOK）
+  const NN_STRUCT = 9216, NN_MAXTOK = 160, NN_REFRESH = 256; // NNUE 風の評価のトークン（nnue.N_STRUCT・MAXTOK）
   // 得点の見込みの段（nnue._val_bucket）
   function nnValBucket(v) {
     return v < 2 ? 0 : v < 4 ? 1 : v < 6 ? 2 : v < 9 ? 3 : v < 13 ? 4 : v < 18 ? 5 : v < 25 ? 6 : 7;
@@ -712,6 +712,45 @@
       return n + 2;
     }
 
+    // 両視点のトークンを1回のなめで（視点1は持ち主の番号を入れ替えるだけ: 自分だけ↔相手だけ、自分が最多↔相手が最多）。
+    // nnTokens(S, 0, out0)・nnTokens(S, 1, out1) と同じ並び。トークン数（両視点で同じ）を返す
+    nnTokensBoth(S, out0, out1) {
+      const P = this.P, sc = S.sc, parent = S.parent, meep = S.meep, pts = this.pts, mf = this.mf;
+      const left = NT - 1 - sc[SC_DRAW];
+      const ph = left >= 54 ? 0 : left >= 36 ? 1 : left >= 18 ? 2 : 3;
+      let n = 0;
+      for (let t = 0; t < sc[SC_N]; t++) {
+        for (let i = 0; i < this.npc[S.tg[t]]; i++) {
+          const nd = t * P + i;
+          if (find(parent, nd) !== nd) continue;
+          const k = S.kind[nd], m0 = meep[nd * 2], m1 = meep[nd * 2 + 1];
+          if (k <= 1 && S.opn[nd] === 0) continue;
+          let o0, o1, v;
+          if (m0 + m1 === 0) {
+            if (k !== 0) continue;
+            o0 = o1 = 0;
+            v = this.ntiles(S, nd) + S.pen[nd];
+          } else {
+            v = pts[nd];
+            if (m0 === m1) o0 = o1 = 3;
+            else if (m0 > m1) { o0 = m1 === 0 ? 1 : 4; o1 = m1 === 0 ? 2 : 5; }
+            else { o0 = m0 === 0 ? 2 : 5; o1 = m0 === 0 ? 1 : 4; }
+          }
+          if (n >= NN_MAXTOK - 2) continue;
+          const ob = k <= 1 ? Math.min(S.opn[nd], 4) - 1 : 0;
+          const fb = k === 2 ? 2 : mf[nd] === 0 ? 0 : mf[nd] <= 3 ? 1 : 2;
+          const rest = ((nnValBucket(v) * 4 + ob) * 3 + fb) * 4 + ph;
+          out0[n] = (k * 6 + o0) * 384 + rest;
+          out1[n] = (k * 6 + o1) * 384 + rest;
+          n++;
+        }
+      }
+      const s0 = Math.min(sc[SC_SUP0], 7), s1 = Math.min(sc[SC_SUP0 + 1], 7);
+      out0[n] = NN_STRUCT + s0 * 4 + ph; out0[n + 1] = NN_STRUCT + 32 + s1 * 4 + ph;
+      out1[n] = NN_STRUCT + s1 * 4 + ph; out1[n + 1] = NN_STRUCT + 32 + s0 * 4 + ph;
+      return n + 2;
+    }
+
     nnAcc(nn, tok, n, a) {
       const H = nn.H, E = nn.E, b0 = nn.b0;
       for (let i = 0; i < H; i++) a[i] = b0[i];
@@ -719,6 +758,37 @@
         const base = tok[q] * H;
         for (let i = 0; i < H; i++) a[i] += E[base + i];
       }
+    }
+
+    // 差分更新（nnue._acc_side）: 直前に評価した局面の視点 side のトークンとアキュムレータを覚えておき、
+    // 増えた・消えたトークンの埋め込みだけを足し引きする。NN_REFRESH 回ごとに数え直す（丸め誤差をためない）
+    nnAccSide(nn, tok, n, side, a) {
+      let c = this.nnCache;
+      if (!c || c.nn !== nn) {
+        c = this.nnCache = { nn, count: 0, n: [0, 0], toks: [new Int32Array(NN_MAXTOK), new Int32Array(NN_MAXTOK)], acc: [new Float64Array(nn.H), new Float64Array(nn.H)], mark: new Float64Array(nn.nt || NN_STRUCT + 64) };
+      }
+      const H = nn.H, E = nn.E, pt = c.toks[side], pa = c.acc[side], mark = c.mark;
+      if (side === 0) c.count++;
+      if (c.count <= 1 || c.count > NN_REFRESH) {
+        if (side === 1) c.count = 1;
+        this.nnAcc(nn, tok, n, a);
+      } else {
+        const np = c.n[side];
+        for (let q = 0; q < np; q++) mark[pt[q]] += 1;
+        for (let q = 0; q < n; q++) mark[tok[q]] -= 1;
+        for (let i = 0; i < H; i++) a[i] = pa[i];
+        for (let q = 0; q < np; q++) {
+          const t = pt[q], m = mark[t];
+          if (m !== 0) { const b = t * H; for (let i = 0; i < H; i++) a[i] -= m * E[b + i]; mark[t] = 0; }
+        }
+        for (let q = 0; q < n; q++) {
+          const t = tok[q], m = mark[t];
+          if (m !== 0) { const b = t * H; for (let i = 0; i < H; i++) a[i] -= m * E[b + i]; mark[t] = 0; }
+        }
+      }
+      c.n[side] = n;
+      for (let q = 0; q < n; q++) pt[q] = tok[q];
+      for (let i = 0; i < H; i++) pa[i] = a[i];
     }
 
     // g(x, y) = w2 · crelu(W1 · crelu([x, y]) + b1) + b2（nnue._head。0 になる入力は飛ばし、W1 は行の順に読む）
@@ -754,23 +824,23 @@
     // nnue.nnue_value: 線形の評価（w）＋ g(自分, 相手) − g(相手, 自分)
     nnueValue(S, me, w, fbuf) {
       const nn = this.nn;
-      if (!this.nnTok || this.nnA.length !== nn.H) { this.nnTok = new Int32Array(NN_MAXTOK); this.nnA = new Float64Array(nn.H); this.nnB = new Float64Array(nn.H); }
+      if (!this.nnTok || this.nnA.length !== nn.H) { this.nnTok = new Int32Array(NN_MAXTOK); this.nnTok1 = new Int32Array(NN_MAXTOK); this.nnA = new Float64Array(nn.H); this.nnB = new Float64Array(nn.H); }
       this.endPoints(S, this.pts);
       this.minFit(S, this.mf);
       this.featuresFrom(S, me, fbuf);
       let v = 0;
       for (let q = 0; q < NF; q++) v += w[q] * fbuf[q];
-      let n = this.nnTokens(S, me, this.nnTok);
-      this.nnAcc(nn, this.nnTok, n, this.nnA);
-      n = this.nnTokens(S, 1 - me, this.nnTok);
-      this.nnAcc(nn, this.nnTok, n, this.nnB);
+      // アキュムレータは視点0・1の順に（差分更新の覚えは視点ごと。nnue.nnue_value と同じ）
+      const n = this.nnTokensBoth(S, this.nnTok, this.nnTok1);
+      this.nnAccSide(nn, this.nnTok, n, 0, me === 0 ? this.nnA : this.nnB);
+      this.nnAccSide(nn, this.nnTok1, n, 1, me === 0 ? this.nnB : this.nnA);
       return v + this.nnHead(nn, this.nnA, this.nnB) - this.nnHead(nn, this.nnB, this.nnA);
     }
 
     // 両方の視点の評価（nnue.evaluate_both。網の補正は視点で符号が反転するので1回で済ませる）
     nnueBoth(S, w, fbuf) {
       const nn = this.nn;
-      if (!this.nnTok || this.nnA.length !== nn.H) { this.nnTok = new Int32Array(NN_MAXTOK); this.nnA = new Float64Array(nn.H); this.nnB = new Float64Array(nn.H); }
+      if (!this.nnTok || this.nnA.length !== nn.H) { this.nnTok = new Int32Array(NN_MAXTOK); this.nnTok1 = new Int32Array(NN_MAXTOK); this.nnA = new Float64Array(nn.H); this.nnB = new Float64Array(nn.H); }
       this.endPoints(S, this.pts);
       this.minFit(S, this.mf);
       let l0 = 0, l1 = 0;
@@ -778,10 +848,9 @@
       for (let q = 0; q < NF; q++) l0 += w[q] * fbuf[q];
       this.featuresFrom(S, 1, fbuf);
       for (let q = 0; q < NF; q++) l1 += w[q] * fbuf[q];
-      let n = this.nnTokens(S, 0, this.nnTok);
-      this.nnAcc(nn, this.nnTok, n, this.nnA);
-      n = this.nnTokens(S, 1, this.nnTok);
-      this.nnAcc(nn, this.nnTok, n, this.nnB);
+      const n = this.nnTokensBoth(S, this.nnTok, this.nnTok1);
+      this.nnAccSide(nn, this.nnTok, n, 0, this.nnA);
+      this.nnAccSide(nn, this.nnTok1, n, 1, this.nnB);
       const d = this.nnHead(nn, this.nnA, this.nnB) - this.nnHead(nn, this.nnB, this.nnA);
       return [l0 + d, l1 - d];
     }

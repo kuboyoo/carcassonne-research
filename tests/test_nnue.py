@@ -80,3 +80,25 @@ def test_backward_matches_finite_difference():
         vp, _ = net.forward(F, tm, om, tt, ot, rows)
         arr[idx] = old
         assert np.isclose(g[name][idx], (vp - v).sum() / 1e-6, atol=1e-4), name
+
+
+def test_incremental_accumulator_matches_full():
+    """差分更新（作業場所つきのパラメータ）の値が、毎回数え直す値と一致する（数百局面・両視点・交互に）。"""
+    from carcassonne.nnue import REFRESH, base_len, with_cache
+
+    fast = FastMCTSAgent(n_sims=10, eval_path="models/eval_champion.npy").fast
+    T, P = fast.T, fast.P
+    lin, _ = load_eval("models/eval_champion.npy")
+    net = Net(lin[:NF], H=8, H2=4, seed=3)
+    net.E += np.random.default_rng(4).normal(0, 0.3, net.E.shape)
+    full = net.pack()
+    cached = with_cache(full)
+    assert len(cached) > base_len(full) == len(full)
+    f = np.zeros(NF)
+    pos = _positions(fast, n_games=6, seed=5)
+    assert len(pos) * 5 > REFRESH  # 数え直しをまたぐ
+    for k, S in enumerate(pos * 5):
+        me = k % 2
+        assert np.isclose(
+            nnue_value(S, T, P, me, f, cached), nnue_value(S, T, P, me, f, full), atol=1e-9
+        )

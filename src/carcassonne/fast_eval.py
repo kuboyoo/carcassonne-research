@@ -349,7 +349,10 @@ def load_eval(path: str) -> tuple[np.ndarray, int]:
     if len(w) == SPLIT_LEN and w[-1] == SPLIT_TAG:
         return w, -1
     if len(w) > 4 and w[0] == NNUE_TAG:
-        return w, -2  # NNUE 風（`carcassonne.nnue`、探索では `nnue.evaluate` が使う）
+        from .nnue import with_cache
+
+        # NNUE 風（`carcassonne.nnue`、探索では `nnue.evaluate` が使う）。後ろに差分更新の作業場所を足す
+        return with_cache(w), -2
     if len(w) <= NF:
         return np.concatenate([w, np.zeros(NF - len(w))]), 1
     for nf in (NF, NF_V9, NF_V7, NF_V6):

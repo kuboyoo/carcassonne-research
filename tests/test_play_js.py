@@ -270,3 +270,9 @@ def test_levels_use_same_reselect_as_python():
         agent = make_agent(level)
         assert agent.reselect_reply == rs["rr"] == 2
         assert agent.reply_beam == rs["rb"]
+        assert agent.reselect_k == rs["rk"] == lv["rk"]
+        assert agent.n_sims == lv["sims"]
+        # 「標準」だけ NNUE 風の評価（R-028）。ブラウザ版も同じ（lv["nn"]）
+        from carcassonne.nnue import MODE
+
+        assert (agent.eval_mode == MODE) == (level == "standard") == bool(lv.get("nn"))
