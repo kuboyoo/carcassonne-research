@@ -112,6 +112,43 @@ def test_next_tile_value_matches_python():
             np.testing.assert_allclose(r[key], v3, atol=1e-6)
 
 
+def test_nnue_matches_python(tmp_path):
+    """NNUE 風の評価（R-027）の値と、それを使う選び直しの値が Python 版（nnue.py）と一致する。"""
+    from carcassonne.fast_mcts import next_tile_reply2_value
+    from carcassonne.nnue import MODE, Net, nnue_value, unpack
+
+    fast = Fast()
+    sc = fast.scratch
+    lin, _ = load_eval(str(ROOT / "models" / "eval_champion.npy"))
+    net = Net(lin[:NF], H=8, H2=4, seed=1)
+    net.E += np.random.default_rng(2).normal(0, 0.3, net.E.shape)
+    p = net.pack()
+    lin_, E, b0, W1, b1, w2, b2 = unpack(p)
+    js = {"H": 8, "H2": 4, "lin": lin_.tolist(), "E": E.ravel().tolist(), "b0": b0.tolist(),
+          "W1": W1.ravel().tolist(), "b1": b1.tolist(), "w2": w2.tolist(), "b2": b2}  # fmt: skip
+    (tmp_path / "nn.json").write_text(json.dumps(js))
+    res = run_js({"cmd": "nnue", "nn": str(tmp_path / "nn.json"), "seeds": [1, 2], "plies": 70})
+    f = np.zeros(NF)
+    n_checked = 0
+    for r in res:
+        assert r["legal"]
+        np.testing.assert_allclose(r["both"], r["vals"], atol=1e-9)
+        S = fast.new_game(r["deck"])
+        for (x, y, ti, vi, piece), (v0, v1) in zip(r["history"], r["vals"], strict=True):
+            assert v0 == pytest.approx(nnue_value(S, fast.T, fast.P, 0, f, p), abs=1e-6)
+            assert v1 == pytest.approx(nnue_value(S, fast.T, fast.P, 1, f, p), abs=1e-6)
+            fast.apply(S, x, y, ti, vi, piece)
+            n_checked += 1
+        if r["cands"]:
+            c = np.array([m[0] for m in r["cands"]], np.int64)
+            g = np.array([m[1] for m in r["cands"]], np.int64)
+            pc = np.array([m[2] for m in r["cands"]], np.int64)
+            v2 = next_tile_reply2_value(S, fast.T, fast.P, c, g, pc, p, MODE, np.zeros(NF),
+                                        sc.stamp, sc.stamp_box, sc.out_cell, sc.out_g, 2)  # fmt: skip
+            np.testing.assert_allclose(r["reply2"], v2, atol=1e-6)
+    assert n_checked > 100
+
+
 def test_endgame_matches_python():
     """終盤の厳密解（勝率最大の手と値）が Python 版（endgame.py）と一致する。"""
     from carcassonne.endgame import OBJ_WIN, best_move, solve

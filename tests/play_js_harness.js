@@ -12,6 +12,7 @@
 // move:   山札と着手列 [x, y, 種別, 向き, 断片] の局面で、ブラウザ版のAIが選ぶ手
 // copy:   局面の写し（copyInto。盤は置いたマスだけ書き直す）が、深い局面・浅い局面のどちらからでも元と同じになるか
 // review: 初心者モードで対局（ランダムに指し、途中で待ったを1回）して終局まで進め、終局の振り返り（view.review）と各手の手番
+// nnue:   NNUE 風の評価（args.nn のJSONファイル）で、ランダムに進めた局面の評価値（両視点）と選び直しの値
 // egcap:  時間の上限つきの終盤読み切り（endgameBest の budgetMs）が、時間切れでも合法な手を返すか
 "use strict";
 const path = require("path");
@@ -135,6 +136,35 @@ if (args.cmd === "games") {
     if (S.sc[C.SC_OVER]) continue;
     const cands = eng.legalMoves(S).slice(0, 4);
     out.push({ deck, history, cands, plain: eng.nextTileValue(S, cands, w, 0), reply: eng.nextTileValue(S, cands, w, 1), reply2: eng.nextTileValue(S, cands.slice(0, 2), w, 2, 2), reply3: eng.nextTileValue(S, cands.slice(0, 2), w, 3, 1, 1, 2), reply3all: eng.nextTileValue(S, cands.slice(0, 1), w, 3, 1, 1, 0) });
+  }
+  console.log(JSON.stringify(out));
+} else if (args.cmd === "nnue") {
+  const raw = JSON.parse(require("fs").readFileSync(args.nn, "utf8"));
+  const nn = { H: raw.H, H2: raw.H2, E: Float64Array.from(raw.E), b0: Float64Array.from(raw.b0), W1: Float64Array.from(raw.W1), b1: Float64Array.from(raw.b1), w2: Float64Array.from(raw.w2), b2: raw.b2 };
+  const w = Float64Array.from(raw.lin), fbuf = new Float64Array(C.NF || 38);
+  eng.nn = nn;
+  const out = [];
+  for (const seed of args.seeds) {
+    eng.rng.seed(seed);
+    const deck = eng.shuffledDeck(seed);
+    const S = eng.newGame(deck);
+    const history = [], vals = [], both = [];
+    for (let i = 0; i < args.plies && !S.sc[C.SC_OVER]; i++) {
+      vals.push([eng.nnueValue(S, 0, w, fbuf), eng.nnueValue(S, 1, w, fbuf)]);
+      both.push(eng.nnueBoth(S, w, fbuf));
+      const m = eng.randomMove(S, 0.6);
+      history.push(mv(m));
+      eng.applyMove(S, m[0], m[1], m[2]);
+    }
+    const cands = S.sc[C.SC_OVER] ? [] : eng.legalMoves(S).slice(0, 2);
+    const reply2 = cands.length ? eng.nextTileValue(S, cands, w, 2, 2) : [];
+    // 探索（選び直しつき）が NNUE 風の評価で合法な手を返す
+    let legal = true;
+    if (!S.sc[C.SC_OVER]) {
+      const m = eng.search(S, { sims: 200, c: 0.5, scale: 30, meepleProb: 0.3, w, nn, rsel: 0.5, rk: 6, rr: 2, rb: 1 });
+      legal = eng.legalMoves(S).some(x => x[0] === m[0] && x[1] === m[1] && x[2] === m[2]);
+    }
+    out.push({ deck, history, vals, both, cands, reply2, legal });
   }
   console.log(JSON.stringify(out));
 } else if (args.cmd === "endgame") {

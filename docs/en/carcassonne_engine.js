@@ -16,6 +16,11 @@
   const NT = 72; // タイル総数
   const MEEPLES = 7;
   const NF = 38; // 特徴量数（fast_eval.NF）
+  const NN_STRUCT = 9216, NN_MAXTOK = 160; // NNUE 風の評価のトークン（nnue.N_STRUCT・MAXTOK）
+  // 得点の見込みの段（nnue._val_bucket）
+  function nnValBucket(v) {
+    return v < 2 ? 0 : v < 4 ? 1 : v < 6 ? 2 : v < 9 ? 3 : v < 13 ? 4 : v < 18 ? 5 : v < 25 ? 6 : 7;
+  }
   const HARD = 3; // fast_eval.HARD
   const SC_N = 0, SC_PL = 1, SC_S0 = 2, SC_S1 = 3, SC_SUP0 = 4, SC_OVER = 6, SC_DRAW = 7, SC_CUR = 8, SC_DISC = 9, SC_NFR = 10;
   const SC_LEN = 11;
@@ -664,11 +669,129 @@
       out[37] = out[36] * rem;
     }
 
+    // 葉の評価（me 視点）。this.nn があれば NNUE 風、無ければ線形
+    value(S, me, w, fbuf) {
+      if (this.nn) return this.nnueValue(S, me, w, fbuf);
+      this.features(S, me, fbuf);
+      let v = 0;
+      for (let q = 0; q < NF; q++) v += w[q] * fbuf[q];
+      return v;
+    }
+
+    // ---- NNUE 風の評価（src/carcassonne/nnue.py と同じ計算） ----------------
+    // 未完成の特徴ごとのトークン（nnue.tokens_with）。this.pts・this.mf は計算済み
+    nnTokens(S, me, out) {
+      const P = this.P, sc = S.sc, parent = S.parent, meep = S.meep, pts = this.pts, mf = this.mf;
+      const left = NT - 1 - sc[SC_DRAW];
+      const ph = left >= 54 ? 0 : left >= 36 ? 1 : left >= 18 ? 2 : 3;
+      let n = 0;
+      for (let t = 0; t < sc[SC_N]; t++) {
+        for (let i = 0; i < this.npc[S.tg[t]]; i++) {
+          const nd = t * P + i;
+          if (find(parent, nd) !== nd) continue;
+          const k = S.kind[nd], m0 = meep[nd * 2], m1 = meep[nd * 2 + 1];
+          if (k <= 1 && S.opn[nd] === 0) continue;
+          let own, v;
+          if (m0 + m1 === 0) {
+            if (k !== 0) continue;
+            own = 0;
+            v = this.ntiles(S, nd) + S.pen[nd];
+          } else {
+            const mine = me === 0 ? m0 : m1, theirs = me === 0 ? m1 : m0;
+            v = pts[nd];
+            own = mine === theirs ? 3 : mine > theirs ? (theirs === 0 ? 1 : 4) : (mine === 0 ? 2 : 5);
+          }
+          const ob = k <= 1 ? Math.min(S.opn[nd], 4) - 1 : 0;
+          const fb = k === 2 ? 2 : mf[nd] === 0 ? 0 : mf[nd] <= 3 ? 1 : 2;
+          if (n < NN_MAXTOK - 2) out[n++] = ((((k * 6 + own) * 8 + nnValBucket(v)) * 4 + ob) * 3 + fb) * 4 + ph;
+        }
+      }
+      const mys = Math.min(sc[SC_SUP0 + me], 7), ths = Math.min(sc[SC_SUP0 + 1 - me], 7);
+      out[n] = NN_STRUCT + mys * 4 + ph;
+      out[n + 1] = NN_STRUCT + 32 + ths * 4 + ph;
+      return n + 2;
+    }
+
+    nnAcc(nn, tok, n, a) {
+      const H = nn.H, E = nn.E, b0 = nn.b0;
+      for (let i = 0; i < H; i++) a[i] = b0[i];
+      for (let q = 0; q < n; q++) {
+        const base = tok[q] * H;
+        for (let i = 0; i < H; i++) a[i] += E[base + i];
+      }
+    }
+
+    // g(x, y) = w2 · crelu(W1 · crelu([x, y]) + b1) + b2（nnue._head。0 になる入力は飛ばし、W1 は行の順に読む）
+    nnHead(nn, ax, ay) {
+      const H = nn.H, H2 = nn.H2, W1 = nn.W1;
+      if (!this.nnZ || this.nnZ.length !== H2) this.nnZ = new Float64Array(H2);
+      const z = this.nnZ;
+      const b1 = nn.b1;
+      for (let j = 0; j < H2; j++) z[j] = b1[j];
+      for (let i = 0; i < H; i++) {
+        let x = ax[i];
+        if (x > 0) {
+          if (x > 1) x = 1;
+          const o = i * H2;
+          for (let j = 0; j < H2; j++) z[j] += x * W1[o + j];
+        }
+        let y = ay[i];
+        if (y > 0) {
+          if (y > 1) y = 1;
+          const o = (H + i) * H2;
+          for (let j = 0; j < H2; j++) z[j] += y * W1[o + j];
+        }
+      }
+      let v = nn.b2;
+      const w2 = nn.w2;
+      for (let j = 0; j < H2; j++) {
+        const q = z[j];
+        if (q > 0) v += (q > 1 ? 1 : q) * w2[j];
+      }
+      return v;
+    }
+
+    // nnue.nnue_value: 線形の評価（w）＋ g(自分, 相手) − g(相手, 自分)
+    nnueValue(S, me, w, fbuf) {
+      const nn = this.nn;
+      if (!this.nnTok || this.nnA.length !== nn.H) { this.nnTok = new Int32Array(NN_MAXTOK); this.nnA = new Float64Array(nn.H); this.nnB = new Float64Array(nn.H); }
+      this.endPoints(S, this.pts);
+      this.minFit(S, this.mf);
+      this.featuresFrom(S, me, fbuf);
+      let v = 0;
+      for (let q = 0; q < NF; q++) v += w[q] * fbuf[q];
+      let n = this.nnTokens(S, me, this.nnTok);
+      this.nnAcc(nn, this.nnTok, n, this.nnA);
+      n = this.nnTokens(S, 1 - me, this.nnTok);
+      this.nnAcc(nn, this.nnTok, n, this.nnB);
+      return v + this.nnHead(nn, this.nnA, this.nnB) - this.nnHead(nn, this.nnB, this.nnA);
+    }
+
+    // 両方の視点の評価（nnue.evaluate_both。網の補正は視点で符号が反転するので1回で済ませる）
+    nnueBoth(S, w, fbuf) {
+      const nn = this.nn;
+      if (!this.nnTok || this.nnA.length !== nn.H) { this.nnTok = new Int32Array(NN_MAXTOK); this.nnA = new Float64Array(nn.H); this.nnB = new Float64Array(nn.H); }
+      this.endPoints(S, this.pts);
+      this.minFit(S, this.mf);
+      let l0 = 0, l1 = 0;
+      this.featuresFrom(S, 0, fbuf);
+      for (let q = 0; q < NF; q++) l0 += w[q] * fbuf[q];
+      this.featuresFrom(S, 1, fbuf);
+      for (let q = 0; q < NF; q++) l1 += w[q] * fbuf[q];
+      let n = this.nnTokens(S, 0, this.nnTok);
+      this.nnAcc(nn, this.nnTok, n, this.nnA);
+      n = this.nnTokens(S, 1, this.nnTok);
+      this.nnAcc(nn, this.nnTok, n, this.nnB);
+      const d = this.nnHead(nn, this.nnA, this.nnB) - this.nnHead(nn, this.nnB, this.nnA);
+      return [l0 + d, l1 - d];
+    }
+
     // ---- 探索（fast_mcts.run_tree / search_stats / search） ------------------
 
     // 根局面 S から決定化MCTSを1本の木で行い、根の候補ごとの訪問数と報酬和を返す。
     // opts: {sims, c, scale, meepleProb, depth, w(線形の重み), late}
     searchStats(S, opts) {
+      this.nn = opts.nn || null;
       const P = this.P, rng = this.rng;
       const sims = Math.max(1, opts.sims), c = opts.c, scale = opts.scale, mp = opts.meepleProb;
       const depth = opts.depth, ew = opts.w, late = opts.late || 0;
@@ -758,7 +881,10 @@
         const useEval = ew && NT - 1 - wsc[SC_DRAW] > late;
         if (useEval && wsc[SC_OVER] === 0) {
           if (depth > 0) this.rollout(W, mp, depth, null, true);
-          if (wsc[SC_OVER] === 0) { this.featuresBoth(W, fbuf, fbuf1); v0 = dot(fbuf); v1m = dot(fbuf1); }
+          if (wsc[SC_OVER] === 0) {
+            if (this.nn) [v0, v1m] = this.nnueBoth(W, ew, fbuf);
+            else { this.featuresBoth(W, fbuf, fbuf1); v0 = dot(fbuf); v1m = dot(fbuf1); }
+          }
           else { v0 = wsc[SC_S0] - wsc[SC_S0 + 1]; v1m = -v0; }
         } else {
           let s0, s1;
@@ -790,6 +916,7 @@
 
     // 根局面 S から [マス, 向きID, 断片(-1はなし)] を返す
     search(S, opts) {
+      this.nn = opts.nn || null; // NNUE 風の評価（R-027、nnue.py）。無ければ線形
       if (opts.rsel > 0 && opts.w) return this.searchReselect(S, opts);
       const P = this.P, st = this.searchStats(S, opts);
       let top = -1;
@@ -811,7 +938,7 @@
       if (reply >= 2) return this.nextTileReply2(S, cands, w, beam || 3);
       const P = this.P, me = S.sc[SC_PL], lo = S.sc[SC_DRAW], fbuf = new Float64Array(NF);
       const X = copyState(S), Y = copyState(S), out = [];
-      const evalLin = (st, who) => { this.features(st, who, fbuf); let v = 0; for (let q = 0; q < NF; q++) v += w[q] * fbuf[q]; return v; };
+      const evalLin = (st, who) => this.value(st, who, w, fbuf);
       for (const [cell, g, piece] of cands) {
         if (lo >= NT - 1) { // この手で終局
           copyInto(X, S);
@@ -882,7 +1009,7 @@
     nextTileReply2(S, cands, w, beam) {
       const me = S.sc[SC_PL], lo = S.sc[SC_DRAW], fbuf = new Float64Array(NF);
       const X = copyState(S), Y = copyState(S), Z = copyState(S), out = [];
-      const evalLin = (st, who) => { this.features(st, who, fbuf); let v = 0; for (let q = 0; q < NF; q++) v += w[q] * fbuf[q]; return v; };
+      const evalLin = (st, who) => this.value(st, who, w, fbuf);
       for (const [cell, g, piece] of cands) {
         if (lo >= NT - 1) { // この手で終局
           copyInto(X, S);
@@ -978,7 +1105,7 @@
     nextTileReply3(S, cands, w, beam, beam2, samples) {
       const me = S.sc[SC_PL], lo = S.sc[SC_DRAW], fbuf = new Float64Array(NF);
       const X = copyState(S), Y = copyState(S), Z = copyState(S), W = copyState(S), out = [];
-      const evalLin = (st, who) => { this.features(st, who, fbuf); let v = 0; for (let q = 0; q < NF; q++) v += w[q] * fbuf[q]; return v; };
+      const evalLin = (st, who) => this.value(st, who, w, fbuf);
       const diffMe = st => { const d = st.sc[SC_S0] - st.sc[SC_S0 + 1]; return me === 0 ? d : -d; };
       // 4手目: 自分の手 m を指したあと、相手が引くタイルごとの相手の一番良い手の値の平均
       const fourth = (Yb, m, h0) => {
