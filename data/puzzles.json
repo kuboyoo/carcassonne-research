@@ -749,8 +749,8 @@
      3,
      null
     ],
-    "visits": 0.8212,
-    "diff": 18.95,
+    "visits": 0.8536,
+    "diff": 20.19,
     "facts": {
      "gain_me": 20,
      "gain_opp": 0,
@@ -766,8 +766,8 @@
      1,
      null
     ],
-    "visits": 0.0162,
-    "diff": 12.3,
+    "visits": 0.0127,
+    "diff": 12.47,
     "facts": {
      "gain_me": 4,
      "gain_opp": 0,
@@ -783,8 +783,8 @@
      3,
      null
     ],
-    "visits": 0.0179,
-    "diff": 12.67,
+    "visits": 0.0145,
+    "diff": 13.0,
     "facts": {
      "gain_me": 4,
      "gain_opp": 0,
@@ -800,8 +800,8 @@
      2,
      null
     ],
-    "visits": 0.0165,
-    "diff": 12.38,
+    "visits": 0.0138,
+    "diff": 12.92,
     "facts": {
      "gain_me": 4,
      "gain_opp": 0,
@@ -827,8 +827,8 @@
   ],
   "level": "入門",
   "checked_by": {
-   "name": "gen1518",
-   "date": "2026-11-24"
+   "name": "gen1726",
+   "date": "2026-11-29"
   },
   "en": {
    "title": "Close the city or the road?",
@@ -1126,8 +1126,8 @@
      1,
      0
     ],
-    "visits": 0.6436,
-    "diff": 8.98,
+    "visits": 0.6469,
+    "diff": 8.1,
     "facts": {
      "gain_me": 4,
      "gain_opp": 0,
@@ -1147,8 +1147,8 @@
      1,
      2
     ],
-    "visits": 0.0246,
-    "diff": 4.86,
+    "visits": 0.0258,
+    "diff": 4.18,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -1170,8 +1170,8 @@
      3,
      0
     ],
-    "visits": 0.0086,
-    "diff": 5.4,
+    "visits": 0.0109,
+    "diff": 5.07,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -1193,8 +1193,8 @@
      3,
      null
     ],
-    "visits": 0.0053,
-    "diff": 3.69,
+    "visits": 0.007,
+    "diff": 3.64,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -1220,8 +1220,8 @@
   ],
   "level": "入門",
   "checked_by": {
-   "name": "gen1518",
-   "date": "2026-11-24"
+   "name": "gen1726",
+   "date": "2026-11-29"
   },
   "en": {
    "title": "A city nobody owns",
@@ -2462,8 +2462,8 @@
      2,
      2
     ],
-    "visits": 0.2845,
-    "diff": 16.33,
+    "visits": 0.3047,
+    "diff": 16.82,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -2483,8 +2483,8 @@
      2,
      null
     ],
-    "visits": 0.0253,
-    "diff": 12.36,
+    "visits": 0.0255,
+    "diff": 12.71,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -2500,8 +2500,8 @@
      0,
      2
     ],
-    "visits": 0.0092,
-    "diff": 11.9,
+    "visits": 0.0096,
+    "diff": 12.39,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -2529,8 +2529,8 @@
    "周りが4マスしか埋まっていない場所。今は5点の見込み。"
   ],
   "checked_by": {
-   "name": "gen1518",
-   "date": "2026-11-24"
+   "name": "gen1726",
+   "date": "2026-11-29"
   },
   "en": {
    "title": "Where to build the monastery?",
@@ -3046,8 +3046,8 @@
      0,
      null
     ],
-    "visits": 0.2053,
-    "diff": 2.53,
+    "visits": 0.2133,
+    "diff": 2.43,
     "facts": {
      "gain_me": 12,
      "gain_opp": 0,
@@ -3063,8 +3063,8 @@
      1,
      0
     ],
-    "visits": 0.0159,
-    "diff": -0.27,
+    "visits": 0.013,
+    "diff": -0.45,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -3086,8 +3086,8 @@
      2,
      0
     ],
-    "visits": 0.0121,
-    "diff": -0.89,
+    "visits": 0.0098,
+    "diff": -1.14,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -3109,8 +3109,8 @@
      1,
      0
     ],
-    "visits": 0.0112,
-    "diff": -1.03,
+    "visits": 0.0096,
+    "diff": -1.2,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -3141,8 +3141,8 @@
    "最後のミープルで新しい都市を始める。今は1点の見込み。"
   ],
   "checked_by": {
-   "name": "gen1518",
-   "date": "2026-11-24"
+   "name": "gen1726",
+   "date": "2026-11-29"
   },
   "en": {
    "title": "One meeple left",
@@ -3834,8 +3834,8 @@
      3,
      2
     ],
-    "visits": 0.7096,
-    "diff": 7.24,
+    "visits": 0.729,
+    "diff": 5.97,
     "facts": {
      "gain_me": 8,
      "gain_opp": 0,
@@ -3855,8 +3855,8 @@
      3,
      null
     ],
-    "visits": 0.017,
-    "diff": 1.73,
+    "visits": 0.0162,
+    "diff": -0.09,
     "facts": {
      "gain_me": 8,
      "gain_opp": 0,
@@ -3872,8 +3872,8 @@
      2,
      2
     ],
-    "visits": 0.0247,
-    "diff": 3.28,
+    "visits": 0.0179,
+    "diff": 2.12,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -3901,8 +3901,8 @@
    "修道院は8点の見込みだが、道は未完成のまま。"
   ],
   "checked_by": {
-   "name": "gen1518",
-   "date": "2026-11-24"
+   "name": "gen1726",
+   "date": "2026-11-29"
   },
   "en": {
    "title": "Using a monastery with a road",
@@ -4729,8 +4729,8 @@
      0,
      1
     ],
-    "visits": 0.1845,
-    "diff": 0.81,
+    "visits": 0.2278,
+    "diff": 0.53,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -4752,8 +4752,8 @@
      0,
      0
     ],
-    "visits": 0.0332,
-    "diff": -1.46,
+    "visits": 0.0358,
+    "diff": -1.82,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -4775,8 +4775,8 @@
      0,
      null
     ],
-    "visits": 0.0157,
-    "diff": -2.83,
+    "visits": 0.0142,
+    "diff": -3.52,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -4792,8 +4792,8 @@
      0,
      0
     ],
-    "visits": 0.021,
-    "diff": -2.21,
+    "visits": 0.0208,
+    "diff": -2.67,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -4824,8 +4824,8 @@
    "別の場所の道にミープル。今は2点の見込み。"
   ],
   "checked_by": {
-   "name": "gen1518",
-   "date": "2026-11-24"
+   "name": "gen1726",
+   "date": "2026-11-29"
   },
   "en": {
    "title": "Where to put your last meeple",
@@ -5354,8 +5354,8 @@
      1,
      null
     ],
-    "visits": 0.5489,
-    "diff": 14.95,
+    "visits": 0.5136,
+    "diff": 14.97,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -5371,8 +5371,8 @@
      1,
      null
     ],
-    "visits": 0.0148,
-    "diff": 8.92,
+    "visits": 0.0156,
+    "diff": 9.12,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -5388,8 +5388,8 @@
      2,
      null
     ],
-    "visits": 0.0149,
-    "diff": 8.92,
+    "visits": 0.0172,
+    "diff": 9.7,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -5405,8 +5405,8 @@
      0,
      null
     ],
-    "visits": 0.0168,
-    "diff": 9.33,
+    "visits": 0.0188,
+    "diff": 9.85,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -5431,8 +5431,8 @@
    "修道院の周りが1マス埋まるだけ。"
   ],
   "checked_by": {
-   "name": "gen1518",
-   "date": "2026-11-24"
+   "name": "gen1726",
+   "date": "2026-11-29"
   },
   "en": {
    "title": "What you can do without meeples",
@@ -6456,8 +6456,8 @@
    "修道院は8点の見込みだが、大草原は赤のまま。"
   ],
   "checked_by": {
-   "name": "gen1518",
-   "date": "2026-11-24"
+   "name": "gen1726",
+   "date": "2026-11-29"
   },
   "en": {
    "title": "Losing the big field",
@@ -7529,8 +7529,8 @@
    "タイルを置くだけ。点は動かない。"
   ],
   "checked_by": {
-   "name": "gen1518",
-   "date": "2026-11-24"
+   "name": "gen1726",
+   "date": "2026-11-29"
   },
   "en": {
    "title": "No meeples, late in the game",
@@ -8065,8 +8065,8 @@
      1,
      null
     ],
-    "visits": 0.2585,
-    "diff": 1.82,
+    "visits": 0.317,
+    "diff": 1.76,
     "facts": {
      "gain_me": 10,
      "gain_opp": 0,
@@ -8082,8 +8082,8 @@
      3,
      null
     ],
-    "visits": 0.0315,
-    "diff": -0.91,
+    "visits": 0.0286,
+    "diff": -1.32,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -8099,8 +8099,8 @@
      3,
      null
     ],
-    "visits": 0.0258,
-    "diff": -1.43,
+    "visits": 0.0238,
+    "diff": -1.79,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -8116,8 +8116,8 @@
      2,
      null
     ],
-    "visits": 0.0294,
-    "diff": -1.15,
+    "visits": 0.0259,
+    "diff": -1.6,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -8143,8 +8143,8 @@
   ],
   "level": "入門",
   "checked_by": {
-   "name": "gen1518",
-   "date": "2026-11-24"
+   "name": "gen1726",
+   "date": "2026-11-29"
   },
   "en": {
    "title": "A city you can complete right now",
@@ -8717,8 +8717,8 @@
      3,
      null
     ],
-    "visits": 0.5889,
-    "diff": -0.81,
+    "visits": 0.538,
+    "diff": -0.09,
     "facts": {
      "gain_me": 8,
      "gain_opp": 0,
@@ -8734,8 +8734,8 @@
      2,
      null
     ],
-    "visits": 0.0253,
-    "diff": -5.07,
+    "visits": 0.0364,
+    "diff": -3.54,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -8751,8 +8751,8 @@
      2,
      null
     ],
-    "visits": 0.012,
-    "diff": -7.37,
+    "visits": 0.0121,
+    "diff": -6.57,
     "facts": {
      "gain_me": 0,
      "gain_opp": 3,
@@ -8768,8 +8768,8 @@
      3,
      null
     ],
-    "visits": 0.0171,
-    "diff": -6.14,
+    "visits": 0.0194,
+    "diff": -5.12,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -8795,8 +8795,8 @@
   ],
   "level": "入門",
   "checked_by": {
-   "name": "gen1518",
-   "date": "2026-11-24"
+   "name": "gen1726",
+   "date": "2026-11-29"
   },
   "en": {
    "title": "When you have no meeples",
@@ -9247,8 +9247,8 @@
      0,
      null
     ],
-    "visits": 0.7089,
-    "diff": 6.24,
+    "visits": 0.6779,
+    "diff": 5.65,
     "facts": {
      "gain_me": 9,
      "gain_opp": 0,
@@ -9264,8 +9264,8 @@
      2,
      null
     ],
-    "visits": 0.0341,
-    "diff": 2.56,
+    "visits": 0.0431,
+    "diff": 1.58,
     "facts": {
      "gain_me": 4,
      "gain_opp": 0,
@@ -9281,8 +9281,8 @@
      3,
      null
     ],
-    "visits": 0.0324,
-    "diff": 2.87,
+    "visits": 0.0318,
+    "diff": 1.42,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -9298,8 +9298,8 @@
      2,
      null
     ],
-    "visits": 0.0211,
-    "diff": 1.52,
+    "visits": 0.0204,
+    "diff": 0.19,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -9325,8 +9325,8 @@
   ],
   "level": "入門",
   "checked_by": {
-   "name": "gen1518",
-   "date": "2026-11-24"
+   "name": "gen1726",
+   "date": "2026-11-29"
   },
   "en": {
    "title": "Complete the monastery or the city?",
@@ -9686,8 +9686,8 @@
      3,
      null
     ],
-    "visits": 0.6662,
-    "diff": 8.23,
+    "visits": 0.6742,
+    "diff": 8.47,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -9703,8 +9703,8 @@
      3,
      null
     ],
-    "visits": 0.0252,
-    "diff": 4.17,
+    "visits": 0.0229,
+    "diff": 3.93,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -9720,8 +9720,8 @@
      1,
      null
     ],
-    "visits": 0.0257,
-    "diff": 4.29,
+    "visits": 0.0239,
+    "diff": 4.04,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -9737,8 +9737,8 @@
      1,
      null
     ],
-    "visits": 0.023,
-    "diff": 3.82,
+    "visits": 0.0218,
+    "diff": 3.72,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -9779,8 +9779,8 @@
    ]
   },
   "checked_by": {
-   "name": "gen1518",
-   "date": "2026-11-24"
+   "name": "gen1726",
+   "date": "2026-11-29"
   }
  },
  {
@@ -10487,8 +10487,8 @@
      1,
      null
     ],
-    "visits": 0.521,
-    "diff": 5.56,
+    "visits": 0.4986,
+    "diff": 5.36,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -10504,8 +10504,8 @@
      2,
      null
     ],
-    "visits": 0.0206,
-    "diff": 1.33,
+    "visits": 0.0221,
+    "diff": 1.29,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -10521,8 +10521,8 @@
      0,
      null
     ],
-    "visits": 0.0199,
-    "diff": 1.25,
+    "visits": 0.021,
+    "diff": 1.15,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -10538,8 +10538,8 @@
      3,
      null
     ],
-    "visits": 0.0201,
-    "diff": 1.24,
+    "visits": 0.022,
+    "diff": 1.25,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -10580,8 +10580,8 @@
    ]
   },
   "checked_by": {
-   "name": "gen1518",
-   "date": "2026-11-24"
+   "name": "gen1726",
+   "date": "2026-11-29"
   }
  },
  {
@@ -11075,8 +11075,8 @@
      3,
      0
     ],
-    "visits": 0.518,
-    "diff": 8.29,
+    "visits": 0.3454,
+    "diff": 5.27,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -11098,8 +11098,8 @@
      3,
      null
     ],
-    "visits": 0.0274,
-    "diff": 1.79,
+    "visits": 0.0288,
+    "diff": 1.72,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -11115,8 +11115,8 @@
      2,
      null
     ],
-    "visits": 0.0169,
-    "diff": 2.29,
+    "visits": 0.0223,
+    "diff": 2.13,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -11132,8 +11132,8 @@
      2,
      0
     ],
-    "visits": 0.0106,
-    "diff": 2.26,
+    "visits": 0.0194,
+    "diff": 2.7,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -11180,8 +11180,8 @@
    ]
   },
   "checked_by": {
-   "name": "gen1518",
-   "date": "2026-11-24"
+   "name": "gen1726",
+   "date": "2026-11-29"
   }
  },
  {
@@ -12011,8 +12011,8 @@
      3,
      null
     ],
-    "visits": 0.609,
-    "diff": 36.54,
+    "visits": 0.6093,
+    "diff": 36.03,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -12028,8 +12028,8 @@
      3,
      null
     ],
-    "visits": 0.0174,
-    "diff": 24.62,
+    "visits": 0.0155,
+    "diff": 23.81,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -12045,8 +12045,8 @@
      2,
      null
     ],
-    "visits": 0.0167,
-    "diff": 24.46,
+    "visits": 0.0165,
+    "diff": 24.16,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -12062,8 +12062,8 @@
      1,
      null
     ],
-    "visits": 0.0161,
-    "diff": 24.28,
+    "visits": 0.0144,
+    "diff": 23.43,
     "facts": {
      "gain_me": 0,
      "gain_opp": 0,
@@ -12104,8 +12104,8 @@
    ]
   },
   "checked_by": {
-   "name": "gen1518",
-   "date": "2026-11-24"
+   "name": "gen1726",
+   "date": "2026-11-29"
   }
  },
  {
@@ -13287,7 +13287,7 @@
   },
   "checked_by": {
    "name": "読み切り",
-   "date": "2026-11-24"
+   "date": "2026-11-29"
   }
  },
  {
@@ -14469,7 +14469,7 @@
   },
   "checked_by": {
    "name": "読み切り",
-   "date": "2026-11-24"
+   "date": "2026-11-29"
   }
  },
  {
@@ -15651,7 +15651,7 @@
   },
   "checked_by": {
    "name": "読み切り",
-   "date": "2026-11-24"
+   "date": "2026-11-29"
   }
  },
  {
@@ -16833,7 +16833,7 @@
   },
   "checked_by": {
    "name": "読み切り",
-   "date": "2026-11-24"
+   "date": "2026-11-29"
   }
  },
  {
@@ -18008,7 +18008,7 @@
   },
   "checked_by": {
    "name": "読み切り",
-   "date": "2026-11-24"
+   "date": "2026-11-29"
   }
  }
 ]
