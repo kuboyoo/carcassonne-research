@@ -78,7 +78,7 @@ jobs:
     needs: [prep, selfplay]
     if: always() && needs.prep.result == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 110
     # 学習役は1本ずつ（前の回の学習が終わってから、その網を元に学ぶ）
     concurrency:
       group: az-train
@@ -113,6 +113,23 @@ jobs:
           pattern: az-games-*
           path: out
           merge-multiple: true
+      - name: 前の回の実行番号（リプレイバッファ。直近2回ぶんの記録から学ぶ。AlphaZero・KataGo と同じく最新の対局だけで学ばない）
+        id: prev
+        run: echo "run=$(python3 -c "import json;print(json.load(open('az/state.json')).get('last_run',''))")" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: steps.prev.outputs.run != ''
+        continue-on-error: true
+        with:
+          pattern: az-games-*
+          path: prev
+          merge-multiple: true
+          run-id: ${{ steps.prev.outputs.run }}
+          github-token: ${{ github.token }}
+      - name: 前の回の記録の名前をそろえる
+        run: |
+          mkdir -p out
+          for f in prev/*.npz; do [ -e "$f" ] && mv "$f" "out/prev_$(basename "$f")"; done
+          true
       - name: 手元の PC の記録（ブランチ az-extra-*）も集める
         run: |
           mkdir -p ex
@@ -122,7 +139,7 @@ jobs:
           python scripts/az_train.py extras --root az --src ex/extra --dst out
           ls -la out || true
       - name: 学ぶ
-        run: python scripts/az_train.py train --root az --games out/*.npz --max-minutes 70
+        run: python scripts/az_train.py train --root az --games out/*.npz --max-minutes 75 --run-id "$GITHUB_RUN_ID"
       - name: 状態を保存する
         run: |
           git config user.name "github-actions[bot]"

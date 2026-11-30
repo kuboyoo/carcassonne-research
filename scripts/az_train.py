@@ -192,6 +192,8 @@ def train(a) -> None:
         "seconds": round(time.time() - t0),
     }
     st["history"].append(row)
+    if a.run_id:
+        st["last_run"] = a.run_id  # 次の学習は、この回の記録も混ぜて学ぶ（リプレイバッファ）
     snap = root / "snap"
     snap.mkdir(exist_ok=True)
     if st["gen"] % a.keep_every == 0:
@@ -336,6 +338,9 @@ def main() -> None:
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--keep-every", type=int, default=6)
     p.add_argument("--max-minutes", type=float, default=0)
+    p.add_argument(
+        "--run-id", default="", help="この回の Actions の実行番号（次の回が記録を取りに来る）"
+    )
     p = sub.add_parser("extras")
     p.add_argument("--root", required=True)
     p.add_argument("--src", required=True)

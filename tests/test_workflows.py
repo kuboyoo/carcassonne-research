@@ -197,3 +197,22 @@ def test_auto_pr_checks_can_be_dispatched() -> None:
         assert re.search(r"^  actions: write", f.read_text(encoding="utf-8"), re.MULTILINE), (
             f"{f.name} は merge_via_pr.sh で検査を起こすので permissions に actions: write が要る"
         )
+
+
+def test_plain_scalars_have_no_colon_space() -> None:
+    """引用符のない name:/description: の値に「: 」があると YAML として読めず、ワークフローごと動かない
+    （2026-11-30 az.yml の手順名「リプレイバッファ: …」で actionlint が失敗）。値に「: 」を書くなら引用符で囲む。"""
+    import re
+
+    bad = []
+    for f in sorted((ROOT / ".github" / "workflows").glob("*.yml")):
+        for i, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+            m = re.match(r"\s*(?:-\s+)?(?:name|description):\s+(.*)$", line)
+            if not m:
+                continue
+            v = m.group(1)
+            if v[:1] in "'\"|>" or v.startswith("${{"):
+                continue
+            if ": " in v.split(" #")[0]:
+                bad.append(f"{f.name}:{i}: {line.strip()}")
+    assert not bad, "引用符なしの値に「: 」があります:\n" + "\n".join(bad)
