@@ -27,5 +27,10 @@
  "${k + 1}手目: もう終局しています": "Move ${k + 1}: the game is already over",
  "${k + 1}手目がルール上置けない手です": "Move ${k + 1} is not a legal move",
  "棋譜を開いていません": "No game record is open",
- "人": "Human"
+ "人": "Human",
+ "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Loading Sharakusonne… (${mb(p.loaded)} / ${mb(p.total)} MB)",
+ "シャラクソンヌを準備しています…": "Preparing Sharakusonne…",
+ "シャラクソンヌを動かせませんでした:": "Could not run Sharakusonne:",
+ "（この端末では使えません: WebGPU が必要です）": " (not available on this device: needs WebGPU)",
+ "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne is not available on this device (needs WebGPU)"
 }

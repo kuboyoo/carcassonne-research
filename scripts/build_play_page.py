@@ -12,6 +12,8 @@ AIは Python 版（src/carcassonne/fast*.py）を JavaScript に移したもの�
 - docs/carcassonne_engine.js, docs/play_features.js, docs/play_local.js, docs/play_worker.js, docs/tile_art.js
                             web/ からの複写
 - docs/en/ に同じものの英語版（画面の文は web/i18n/en/play.json・play_local.json で訳す）
+- docs/deep/                「シャラクソンヌ」のAI（web/deep/ からの複写。日本語版と英語版で共用。docs/PLAY_DEEP.md）。
+                            網（docs/deep/model.onnx・model.json）は別リポジトリで書き出して docs/deep/ に直接置く
 
 評価関数は EVAL（自己対戦ループの最新チャンピオンの複写）を使う。models/best.json は追わない
 （JavaScript 版は線形の評価関数と、「標準」の NNUE 風の補正 models/nnue_standard.npy だけを扱う。補正の線形の部分も
@@ -23,6 +25,7 @@ from __future__ import annotations
 
 import base64
 import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -61,6 +64,24 @@ TABLE_NAMES = [
     "edge", "npc", "pkind", "psides", "phalves", "ppen", "padj", "cadj",
     "sidepc", "halfpc", "mpiece", "vbase", "nvar",
 ]  # fmt: skip
+# 「シャラクソンヌ」（docs/PLAY_DEEP.md）。網（DEEP_MODEL）があるときだけ強さの選択肢に足す
+DEEP_MODEL = DOCS / "deep" / "model.json"
+DEEP = {
+    "maxSims": 3200,  # 1手の探索の回数の上限（学習側のベンチマークと同じ）
+    "maxMs": 9000,  # 1手の時間の上限（ミリ秒）。回数か時間の早いほうで打ち切り、10秒以内に指す
+    # ONNX Runtime Web（WebGPU 版）。版を固定して CDN から読み、SHA-256 が合うときだけ動かす
+    "ort": {
+        "base": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/",
+        "js": "ort.webgpu.bundle.min.mjs",
+        "jsSha256": "c90275ffcd0e74e8929f527840ce9339399bfd45f11a74887e4b81a893907b70",
+        "wasm": "ort-wasm-simd-threaded.asyncify.wasm",
+        "wasmSha256": "ca319e9539cd0f1e291cf56074760121eaf39650f5dbf84b6e52c07f4b2944ec",
+    },
+}
+DEEP_LABEL = {
+    "ja": "シャラクソンヌ（深層学習の最強AI。方策と価値の網 {name} と探索。WebGPU が必要・初回に約{mb}MBを読み込む・1手10秒以内）",
+    "en": "Sharakusonne (the strongest, deep learning AI; policy/value network {name} with search; needs WebGPU, loads about {mb} MB once, up to 10 s per move)",
+}
 # 強さ（ブラウザ版）。sims・depth・選び直しは Python 版の webplay.make_agent と同じ
 LEVELS = {
     "strong": {
@@ -110,6 +131,13 @@ def play_data(lang: str = "ja") -> dict:
         adopted = f", adopted {info['date']}" if info.get("date") else ""
         for k, v in LABELS_EN.items():
             levels[k]["label"] = v.format(name=info["name"], adopted=adopted)
+    if DEEP_MODEL.exists():
+        model = json.loads(DEEP_MODEL.read_text(encoding="utf-8"))
+        levels["deep"] = {
+            "label": DEEP_LABEL[lang].format(name=model["name"], mb=round(model["bytes"] / 1e6)),
+            # base: ページから見た docs/deep/ の場所（英語版は日本語版と同じものを読む）
+            "deep": {**DEEP, "base": "../deep/" if lang == "en" else "deep/", "model": model},
+        }
     tables = {name: arr.reshape(-1).tolist() for name, arr in zip(TABLE_NAMES, T)}
     return {
         "tables": {
@@ -212,7 +240,15 @@ def page(lang: str) -> str:
     return html.replace("__LANG__", lang_link("play.html", lang, "lang"))
 
 
+def write_deep() -> None:
+    """web/deep/（シャラクソンヌのスクリプトと WASM）を docs/deep/ へ写す。網は docs/deep/ に置いたまま。"""
+    (DOCS / "deep").mkdir(exist_ok=True)
+    for src in sorted((WEB / "deep").iterdir()):
+        shutil.copyfile(src, DOCS / "deep" / src.name)
+
+
 def build() -> None:
+    write_deep()
     write_scripts(DOCS, "ja")
     write_scripts(DOCS / "en", "en")
     write_pair("play.html", page("ja"), page("en"))

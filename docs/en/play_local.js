@@ -14,6 +14,7 @@
     const moves = eng.legalMoves(S);
     if (moves.length === 1) return moves[0];
     const lv = data.levels[level];
+    if (lv.deep) throw new Error("deep level needs its own worker");  // シャラクソンヌは deep/deep_worker.js が計算する
     if (!lv.sims) return eng.greedy(S);
     const move = eng.search(S, searchOpts(data, lv));
     // 山札の残りが少なければ、終局まで読み切った勝率最大の手で指す（FastMCTSAgent の endgame）
@@ -65,7 +66,7 @@
       moves: g.history.map(([cell, gi, piece]) => { const [x, y] = C.xyOf(cell); return [x, y, eng.gVi[gi], piece]; }),
       human_seat: g.human_seat,
       level: g.level,
-      ai: data.eval.champion ? data.eval.champion.name : null,
+      ai: data.levels[g.level].deep ? data.levels[g.level].deep.model.name : data.eval.champion ? data.eval.champion.name : null,
       coach: !!g.coach,
       hints: g.hints || 0,
       undos: g.undos || 0,
@@ -134,11 +135,67 @@
   // job.history はその時点の写しを渡す（計算が始まる前に対局が進んでも混ざらないように）
   function compute(job) {
     job = { ...job, history: job.history.slice() };
+    if (job.kind === "move" && DATA.levels[job.level].deep) return deepCompute(job);
     if (!useWorkers) return computeHere(job);
     return new Promise((resolve, reject) => {
       queue.push({ id: ++jobId, job, resolve, reject });
       pump();
     });
+  }
+
+  // ---- シャラクソンヌ（docs/PLAY_DEEP.md） ---------------------------------------
+  // AIの手だけを専用の Worker（deep/deep_worker.js。WASM の探索と WebGPU の網）で計算する。Worker は最初の手で作る
+  let deepOk = null, deepWorker = null, deepId = 0;
+  const deepJobs = new Map();
+  // この端末で動かせるか（Worker と WebGPU があるか）
+  function deepSupport() {
+    if (!deepOk) deepOk = (async () => {
+      try { return typeof Worker !== "undefined" && !!root.navigator.gpu && !!(await root.navigator.gpu.requestAdapter()); }
+      catch (err) { return false; }
+    })();
+    return deepOk;
+  }
+  // 読み込みの進み具合を画面の案内に出す（web/play.html の onLocalStatus。null で元の案内に戻す）
+  function deepStatus(p) {
+    if (!root.onLocalStatus) return;
+    const mb = n => (n / 1e6).toFixed(0);
+    if (p.stage === "ready") root.onLocalStatus(null);
+    else if (p.stage === "model") root.onLocalStatus(`Loading Sharakusonne… (${mb(p.loaded)} / ${mb(p.total)} MB)`);
+    else root.onLocalStatus("Preparing Sharakusonne…");
+  }
+  function deepCompute(job, retried = false) {
+    return new Promise((resolve, reject) => {
+      if (!deepWorker) deepWorker = startDeepWorker(DATA.levels[job.level].deep.base);
+      const id = ++deepId;
+      deepJobs.set(id, { job, retried, resolve, reject });
+      deepWorker.postMessage({ id, kind: "move", deck: job.deck, history: job.history, seed: job.seed });
+    });
+  }
+  function startDeepWorker(base) {
+    const w = new Worker(base + "deep_worker.js");
+    // 失敗したら（読み込めない・GPU のエラーなど）Worker を捨て、待っている手を新しい Worker でもう一度だけ計算する
+    const fail = detail => {
+      if (deepWorker !== w) return;
+      w.terminate();
+      deepWorker = null;
+      deepStatus({ stage: "ready" });
+      const pend = Array.from(deepJobs.values());
+      deepJobs.clear();
+      for (const j of pend) {
+        if (j.retried) j.reject(new Error("Could not run Sharakusonne: " + detail));
+        else deepCompute(j.job, true).then(j.resolve, j.reject);
+      }
+    };
+    w.onmessage = e => {
+      const j = deepJobs.get(e.data.id);
+      if (!j) return;
+      if (e.data.error) return fail(e.data.error);
+      if (e.data.progress) return deepStatus(e.data.progress);
+      deepJobs.delete(e.data.id);
+      j.resolve(e.data.result.move);
+    };
+    w.onerror = e => fail(e.message || "worker");
+    return w;
   }
 
   function coachText(c) {
@@ -413,7 +470,8 @@
   }
   // このブラウザに残した途中の対局を読み込む（AIの手番で閉じられていたら、AIの手を進める）
   async function loadLive() {
-    const g = restoreLive();
+    let g = restoreLive();
+    if (g && DATA.levels[g.level].deep && !(await deepSupport())) g = null;  // シャラクソンヌを動かせない端末では続けられない
     if (g && !g.S.sc[C.SC_OVER] && g.S.sc[C.SC_PL] !== g.human_seat) { await g.advanceAi(); saveLive(g); }
     return g;
   }
@@ -448,7 +506,10 @@
     if (path === "/api/tiles") {
       const levels = {};
       for (const [k, v] of Object.entries(DATA.levels)) levels[k] = v.label;
-      return { tiles: LIB, levels };
+      // unavailable: この端末では選べない強さと、選択肢に添える理由
+      const unavailable = {};
+      if (DATA.levels.deep && !(await deepSupport())) unavailable.deep = " (not available on this device: needs WebGPU)";
+      return { tiles: LIB, levels, unavailable };
     }
     if (path === "/api/state") {
       if (!game) game = await loadLive();
@@ -456,6 +517,7 @@
     }
     if (path === "/api/new") {
       if (!DATA.levels[body.level]) throw new Error("Unknown strength");
+      if (DATA.levels[body.level].deep && !(await deepSupport())) throw new Error("Sharakusonne is not available on this device (needs WebGPU)");
       game = new LocalGame(Number(body.seed), Number(body.human_seat), body.level, String(body.name || "").slice(0, 40), !!body.coach);
       await game.advanceAi();
       saveLive(game);

@@ -1025,9 +1025,13 @@ function stopThinking() {
   thinkT0 = 0; clearInterval(thinkTimer); thinkTimer = null;
   $("boxAi").classList.remove("thinking");
 }
+// 公開ページの「シャラクソンヌ」の読み込み中の案内（web/play_local.js が知らせる。null で元の案内に戻す）
+let localStatus = null;
+window.onLocalStatus = t => { localStatus = t; if (busy) setHint(t || thinkingText()); };
 function thinkingText() {
+  if (localStatus) return localStatus;
   const sec = thinkT0 ? Math.floor((Date.now() - thinkT0) / 1000) : 0;
-  const endgame = G && !G.over && G.deck_left <= 3 && lastForm && lastForm.level !== "greedy";
+  const endgame = G && !G.over && G.deck_left <= 3 && lastForm && lastForm.level !== "greedy" && lastForm.level !== "deep";
   const head = endgame ? "AIが終局まで読み切っています…" : "AIが考えています…";
   return sec >= 2 ? `${head}（${sec}秒）` : head;
 }
@@ -1611,10 +1615,11 @@ async function start(form) {
 }
 async function init() {
   const lib = await api("/api/tiles"); LIB = lib.tiles; LEVELS = lib.levels;
-  for (const [k, v] of Object.entries(LEVELS)) { const o = document.createElement("option"); o.value = k; o.textContent = v; $("fLevel").appendChild(o); }
+  const off = lib.unavailable || {};  // この端末では選べない強さ（理由を選択肢に添える）
+  for (const [k, v] of Object.entries(LEVELS)) { const o = document.createElement("option"); o.value = k; o.textContent = v + (off[k] || ""); o.disabled = !!off[k]; $("fLevel").appendChild(o); }
   // 初めての人向けに「やさしい」と初心者モードを既定にする（前回の選択があればそれ）
   const lv = store.get("cc_level");
-  $("fLevel").value = lv && LEVELS[lv] ? lv : (LEVELS.greedy ? "greedy" : Object.keys(LEVELS)[0]);
+  $("fLevel").value = lv && LEVELS[lv] && !off[lv] ? lv : (LEVELS.greedy ? "greedy" : Object.keys(LEVELS)[0]);
   setAreas(store.get("cc_areas") === "1");
   if (store.get("cc_coach") !== null) $("fCoach").checked = store.get("cc_coach") === "1";
   $("fName").value = store.get("cc_name") || "";

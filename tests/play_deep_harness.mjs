@@ -1,0 +1,69 @@
+// シャラクソンヌ（web/deep/）を node で動かして確かめる（tests/test_play_deep.py から呼ぶ）。
+//   node tests/play_deep_harness.mjs '{"cmd":"replay","seeds":[1,2]}'
+// 網は使わず、決まった評価（方策は一様、価値は 0）を渡す。結果は JSON で標準出力に出す。
+import { createRequire } from "node:module";
+import { loadCcarcassonne } from "../web/deep/ccarcassonne.mjs";
+import { DeepPlayer } from "../web/deep/deep_player.mjs";
+
+const require = createRequire(import.meta.url);
+const api = require("../web/carcassonne_engine.js");
+const data = require("../docs/play_data.js");
+const args = JSON.parse(process.argv[2]);
+const cc = await loadCcarcassonne();
+const engine = new api.Engine(data.tables);
+let maxRows = 0;  // 網へ一度に渡した局面の数の最大
+const infer = (b) => {
+  maxRows = Math.max(maxRows, b.n);
+  if (b.tokens.length !== b.n * b.t * 88 || b.coords.length !== b.n * b.t * 2 || b.nTokens.length !== b.n || b.globals.length !== b.n * 60) throw new Error("bad batch");
+  return { policy: new Float32Array(b.n * b.t * 56), value: new Float32Array(b.n) };
+};
+const player = new DeepPlayer({ cc, api, engine, search: args.search || {}, infer });
+const sorted = (a) => Array.from(a).sort((x, y) => x - y);
+
+// 乱択で plies 手進めた局面（山札と着手列）
+function randomGame(seed, plies) {
+  const deck = engine.shuffledDeck(seed), S = engine.newGame(deck), history = [];
+  engine.rng = new api.Rng(seed + 1);
+  while (history.length < plies && !S.sc[api.SC_OVER]) {
+    const m = engine.randomMove(S, 0.5);
+    history.push(m);
+    engine.applyMove(S, m[0], m[1], m[2]);
+  }
+  return { deck, history, S };
+}
+
+const out = {};
+if (args.cmd === "replay") {
+  // 毎手、着手列から作り直した WASM の局面の合法手が JS エンジンと同じか
+  out.positions = 0;
+  out.mismatches = [];
+  for (const seed of args.seeds) {
+    const { deck, history } = randomGame(seed, 999);
+    const S = engine.newGame(deck);
+    for (let k = 0; k < history.length; k++) {
+      const g = player.position(deck, history.slice(0, k));
+      const theirs = sorted(engine.legalMoves(S).map((m) => player.bridge.toMove(m))), ours = sorted(g.legalMoves());
+      if (theirs.length !== ours.length || theirs.some((m, i) => m !== ours[i]) || g.info().curType !== S.sc[api.SC_CUR]) out.mismatches.push([seed, k]);
+      g.free();
+      out.positions++;
+      engine.applyMove(S, ...history[k]);
+    }
+  }
+} else if (args.cmd === "move") {
+  const { deck, history, S } = randomGame(args.seed, args.plies);
+  const legal = engine.legalMoves(S);
+  out.legal = legal.length;
+  out.maxRows = () => maxRows;
+  out.runs = [];
+  for (const [maxSims, maxMs] of args.limits) {
+    const progress = [];
+    const r = await player.move({ deck, history, seed: 1 }, { maxSims, maxMs, onProgress: (p) => progress.push(p.sims) });
+    out.runs.push({
+      move: r.move, isLegal: legal.some((m) => m[0] === r.move[0] && m[1] === r.move[1] && m[2] === r.move[2]),
+      sims: r.sims, evals: r.evals, visits: r.visits.reduce((a, b) => a + b, 0), progress: progress.length,
+      increasing: progress.every((s, i) => i === 0 || s >= progress[i - 1]),
+    });
+  }
+}
+if (out.maxRows) out.maxRows = maxRows;
+console.log(JSON.stringify(out));
