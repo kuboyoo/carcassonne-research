@@ -70,6 +70,36 @@ def push_result(name: str, npy: Path, info: dict) -> None:
     raise RuntimeError("push に失敗しました")
 
 
+def one_round(a, workers: int) -> None:
+    with tempfile.TemporaryDirectory() as d:
+        tmp = Path(d)
+        st = fetch_state(tmp)
+        r = st["round"]
+        extra = shlex.split(st.get("args", ""))
+        print(
+            f"回 {r} の重みから {workers} コアで {a.minutes} 分学びます（引数 {extra}）", flush=True
+        )
+        out = tmp / "out.npy"
+        subprocess.run(
+            [
+                sys.executable, str(ROOT / "scripts" / "mass_train.py"), "work",
+                "--init", str(tmp / "current.npy"), "--minutes", str(a.minutes),
+                "--workers", str(workers), "--seed", str(int(time.time()) % 1000000),
+                "--out", str(out), *extra,
+            ],
+            check=True,
+        )  # fmt: skip
+        info = json.loads(out.with_suffix(".json").read_text(encoding="utf-8"))
+        info.update(
+            base_round=r,
+            args=st.get("args", ""),
+            id=uuid.uuid4().hex,
+            time=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        )
+        push_result(a.name, out, info)
+        print(f"置きました: mass-extra-{a.name}（{info['games']:,} 局）", flush=True)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("--name", required=True, help="この PC の名前（英数字と -）")
@@ -80,37 +110,22 @@ def main() -> None:
     ap.add_argument("--once", action="store_true")
     a = ap.parse_args()
     workers = max(1, (os.cpu_count() or 2) - a.spare)
+    n = 0
     while True:
-        with tempfile.TemporaryDirectory() as d:
-            tmp = Path(d)
-            st = fetch_state(tmp)
-            r = st["round"]
-            extra = shlex.split(st.get("args", ""))
-            print(
-                f"回 {r} の重みから {workers} コアで {a.minutes} 分学びます（引数 {extra}）",
-                flush=True,
-            )
-            out = tmp / "out.npy"
-            subprocess.run(
-                [
-                    sys.executable, str(ROOT / "scripts" / "mass_train.py"), "work",
-                    "--init", str(tmp / "current.npy"), "--minutes", str(a.minutes),
-                    "--workers", str(workers), "--seed", str(int(time.time()) % 1000000),
-                    "--out", str(out), *extra,
-                ],
-                check=True,
-            )  # fmt: skip
-            info = json.loads(out.with_suffix(".json").read_text(encoding="utf-8"))
-            info.update(
-                base_round=r,
-                args=st.get("args", ""),
-                id=uuid.uuid4().hex,
-                time=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-            )
-            push_result(a.name, out, info)
-            print(f"置きました: mass-extra-{a.name}（{info['games']:,} 局）", flush=True)
+        try:
+            one_round(a, workers)
+        except (subprocess.CalledProcessError, OSError, RuntimeError, ValueError) as e:
+            # 通信の失敗などで止まらない（2026-11-30: 取得1回・push 4回の失敗で終了していた）。少し待って次の回へ
+            if a.once:
+                raise
+            print(f"失敗したので5分後にやり直します: {e}", flush=True)
+            time.sleep(300)
         if a.once:
             break
+        n += 1
+        if n % 10 == 0:
+            # 結果のたびに .git に1〜2MB の使わないオブジェクトが残るので片付ける（E: の空きが少ない）
+            subprocess.run(["git", "-C", str(ROOT), "gc", "-q", "--prune=now"], check=False)
 
 
 if __name__ == "__main__":

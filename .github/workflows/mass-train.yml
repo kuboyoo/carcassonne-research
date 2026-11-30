@@ -16,8 +16,8 @@ on:
   workflow_dispatch:
     inputs:
       jobs:
-        description: "同時に回すジョブの数（無料の同時実行の上限は20。ほかのワークフローの分を残す）"
-        default: "12"
+        description: "同時に回すジョブの数（無料の同時実行の上限は20。判定6本・自己対戦ループ1本・CI の分を残して10）"
+        default: "10"
       minutes:
         description: "1ジョブの学ぶ分数"
         default: "60"
@@ -41,7 +41,7 @@ jobs:
     steps:
       - id: s
         env:
-          JOBS: ${{ inputs.jobs || '12' }}
+          JOBS: ${{ inputs.jobs || '10' }}
         run: |
           echo "shards=$(python3 -c "import json,os;print(json.dumps(list(range(int(os.environ['JOBS'])))))")" >> "$GITHUB_OUTPUT"
 
@@ -154,4 +154,4 @@ jobs:
             exit 0
           fi
           ghr gh workflow run mass-train.yml --ref main \
-            -f jobs="${{ inputs.jobs || '12' }}" -f minutes="${{ inputs.minutes || '60' }}"
+            -f jobs="${{ inputs.jobs || '10' }}" -f minutes="${{ inputs.minutes || '60' }}"

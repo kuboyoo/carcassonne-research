@@ -2,7 +2,7 @@ name: mass-gate
 
 # 大量の速い自己対戦で学んだ重み（mass-train.yml、ブランチ mass-state の mass/current.npy）を「最強」の探索に載せ、
 # 今の「最強」と対戦させる判定（BACKLOG R-029）。satou「標準ではなく、最強だけでよい」（2026-11-29）。
-# 6時間ごと（当面。もとは1日1回）、jobs 本 × 25山札 × 先後 = 400局（既定）。結果はブランチ mass-gate の gate.md に1行ずつたまる。
+# 6時間ごと（当面。もとは1日1回）、jobs 本 × 34山札 × 先後 = 408局（既定6本）。結果はブランチ mass-gate の gate.md に1行ずつたまる。
 # 勝率の95%区間の下が0.5を上回ったら「候補」として Issue で知らせる（毎日見るので偶然の通過もありうる。
 # 採用の前に、新しい山札でもう400局の確かめをする。採用は人か研究の回が PR で行う）。
 
@@ -13,8 +13,11 @@ on:
   workflow_dispatch:
     inputs:
       jobs:
-        description: "同時に回すジョブの数（1ジョブ50局）"
-        default: "8"
+        description: "同時に回すジョブの数（1ジョブ68局、6本で408局）"
+        default: "6"
+      cand:
+        description: "判定する重み（ブランチ mass-state の中のパス）。前の方式の重みを確かめ直すときは mass/prev1_current.npy など"
+        default: "mass/current.npy"
 
 concurrency:
   group: mass-gate
@@ -34,14 +37,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - id: s
         env:
-          JOBS: ${{ inputs.jobs || '8' }}
+          JOBS: ${{ inputs.jobs || '6' }}
         run: echo "shards=$(python3 -c "import json,os;print(json.dumps(list(range(int(os.environ['JOBS'])))))")" >> "$GITHUB_OUTPUT"
       - name: 判定する重みを取る（途中で mass-train が進めても、全ジョブが同じ重みを使うように）
         id: w
+        env:
+          CAND: ${{ inputs.cand || 'mass/current.npy' }}
         run: |
           if git fetch -q --depth 1 origin mass-state 2>/dev/null; then
             git archive FETCH_HEAD mass | tar x
-            mkdir -p gate && cp mass/current.npy gate/cand.npy && cp mass/state.json gate/state.json
+            mkdir -p gate && cp "$CAND" gate/cand.npy && cp mass/state.json gate/state.json
+            # 前の方式の重みなら、その方式の記録（回・累計）を表に出す
+            st="${CAND%current.npy}state.json"
+            [ "$CAND" != mass/current.npy ] && [ -f "$st" ] && cp "$st" gate/state.json || true
             echo "ok=true" >> "$GITHUB_OUTPUT"
           else
             echo "::notice::mass-state がまだ無いので判定しません"
@@ -79,9 +87,11 @@ jobs:
           RESEARCH_OUT: out
         run: |
           # 山札は実行ごとに変える（同じ山札を何度も使って選び過ぎないように）
-          start=$(( 300000 + (GITHUB_RUN_ID % 100000) * 1000 + ${{ matrix.shard }} * 25 ))
+          # 同時20本の枠（無料）を学習（mass-train 10本）・自己対戦ループ・CI と分け合うため、判定は6本×34山札（2026-11-30、
+          # 8本のときは学習の回が判定の約3時間ずっと枠待ちになった）
+          start=$(( 300000 + (GITHUB_RUN_ID % 100000) * 1000 + ${{ matrix.shard }} * 34 ))
           rs="rsel=0.8,rk=6,rr=2,rb=3"
-          BASE=strong A="eval=gate/cand.npy,$rs" B="$rs" START=$start SEEDS=25 \
+          BASE=strong A="eval=gate/cand.npy,$rs" B="$rs" START=$start SEEDS=34 \
             timeout 330m bash scripts/sweeps/r019.sh || true
           mv out/m.jsonl "out/m${{ matrix.shard }}.jsonl"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
