@@ -63,7 +63,7 @@ def test_page_data_has_the_deep_level():
     assert hashlib.sha256(model.read_bytes()).hexdigest() == meta["sha256"]
     for lang, base in (("", "deep/"), ("en", "../deep/")):
         lv = play_data(lang)["levels"]["deep"]
-        assert meta["name"] in lv["label"]
+        assert "シャラクソンヌ" in lv["label"] or "Sharakusonne" in lv["label"]
         assert lv["deep"]["base"] == base and lv["deep"]["model"] == meta
         assert lv["deep"]["maxMs"] < 10000 and lv["deep"]["maxSims"] == 3200
         assert not {"sims", "eg"} & lv.keys()  # JS エンジンの探索の設定は持たない

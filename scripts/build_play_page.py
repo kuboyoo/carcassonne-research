@@ -79,8 +79,8 @@ DEEP = {
     },
 }
 DEEP_LABEL = {
-    "ja": "シャラクソンヌ（深層学習の最強AI。方策と価値の網 {name} と探索。WebGPU が必要・初回に約{mb}MBを読み込む・1手10秒以内）",
-    "en": "Sharakusonne (the strongest, deep learning AI; policy/value network {name} with search; needs WebGPU, loads about {mb} MB once, up to 10 s per move)",
+    "ja": "シャラクソンヌ（深層強化学習AI）",
+    "en": "Sharakusonne (deep reinforcement learning AI)",
 }
 # 強さ（ブラウザ版）。sims・depth・選び直しは Python 版の webplay.make_agent と同じ
 LEVELS = {
@@ -134,7 +134,7 @@ def play_data(lang: str = "ja") -> dict:
     if DEEP_MODEL.exists():
         model = json.loads(DEEP_MODEL.read_text(encoding="utf-8"))
         levels["deep"] = {
-            "label": DEEP_LABEL[lang].format(name=model["name"], mb=round(model["bytes"] / 1e6)),
+            "label": DEEP_LABEL[lang],
             # base: ページから見た docs/deep/ の場所（英語版は日本語版と同じものを読む）
             "deep": {**DEEP, "base": "../deep/" if lang == "en" else "deep/", "model": model},
         }
