@@ -29,7 +29,7 @@ from .fast import (
     piece_free,
 )
 from .fast_eval import NF, features_with, min_fit
-from .fast_mcts import copy_into
+from .fast_mcts import copy_into, next_tile_reply_value
 from .nnue import MAXTOK, Net, evaluate, pack, tokens_with, unpack
 
 MAXPOS = NT  # 1局の手番の数の上限
@@ -122,6 +122,102 @@ def play_game(
     return n
 
 
+@njit(cache=True)
+def play_game_search(
+    S,
+    Z,
+    T,
+    P,
+    w,
+    mode,
+    topk,
+    eps,
+    fbuf,
+    stamp,
+    stamp_box,
+    out_cell,
+    out_g,
+    rc,
+    rg,
+    F,
+    TK,
+    NK,
+    LB,
+    MV,
+):
+    """将棋・チェスの NNUE の教師作り（elmo 式）に合わせた自己対戦（R-030）。
+
+    各手番で、全部の手を1手読みの評価で並べ、上位 topk 手だけを「相手が次に引くタイルごとの相手の一番良い返し手」
+    まで読んで（`next_tile_reply_value`、未公開のタイルの枚数で平均）一番良い手を指す。確率 eps で上位からの無作為。
+    着手後の局面を記録し、LB[n] にその手の読みの値（手番の人の視点）、MV[n] に手番の人を書く。記録した数を返す。
+    """
+    n = 0
+    kc = np.empty(topk, np.int32)
+    kg = np.empty(topk, np.int16)
+    kp = np.empty(topk, np.int32)
+    kv = np.empty(topk, np.float64)
+    while S[10][SC_OVER] == 0:
+        mover = S[10][SC_PL]
+        t = S[10][SC_CUR]
+        stamp_box[0] += 1
+        k = gen_placements(S, T, t, stamp, stamp_box[0], out_cell, out_g, False)
+        for q in range(k):
+            rc[q] = out_cell[q]
+            rg[q] = out_g[q]
+        nk = 0
+        for q in range(k):
+            npc = T[1][rg[q]] if S[10][SC_SUP0 + mover] > 0 else 0
+            for pi in range(-1, npc):
+                if pi >= 0 and not piece_free(S, T, P, rc[q], rg[q], pi):
+                    continue
+                copy_into(Z, S)
+                apply_move(Z, T, P, rc[q], rg[q], pi, stamp, stamp_box, out_cell, out_g)
+                if Z[10][SC_OVER] != 0:
+                    d = float(Z[10][SC_S0] - Z[10][SC_S1])
+                    v = d if mover == 0 else -d
+                else:
+                    v = evaluate(Z, T, P, mover, fbuf, w, mode)
+                v += np.random.random() * 1e-6
+                # 上位 topk を値の大きい順に保つ
+                if nk < topk:
+                    j = nk
+                    nk += 1
+                elif v > kv[nk - 1]:
+                    j = nk - 1
+                else:
+                    continue
+                while j > 0 and kv[j - 1] < v:
+                    kc[j] = kc[j - 1]
+                    kg[j] = kg[j - 1]
+                    kp[j] = kp[j - 1]
+                    kv[j] = kv[j - 1]
+                    j -= 1
+                kc[j] = rc[q]
+                kg[j] = rg[q]
+                kp[j] = pi
+                kv[j] = v
+        vals = next_tile_reply_value(
+            S, T, P, kc[:nk], kg[:nk], kp[:nk], w, mode, fbuf, stamp, stamp_box, out_cell, out_g
+        )
+        b = 0
+        bv = -1e30
+        for j in range(nk):
+            x = vals[j] if not np.isnan(vals[j]) else kv[j]
+            vals[j] = x
+            if x > bv:
+                bv = x
+                b = j
+        if nk > 1 and np.random.random() < eps:
+            b = np.random.randint(0, nk)
+        apply_move(S, T, P, kc[b], kg[b], kp[b], stamp, stamp_box, out_cell, out_g)
+        if S[10][SC_OVER] == 0 and n < F.shape[0]:
+            _record(S, T, P, F, TK, NK, n, fbuf)
+            LB[n] = vals[b]
+            MV[n] = mover
+            n += 1
+    return n
+
+
 class Games:
     """`play_game` を続けて回し、局面を CSR 形式（`Net.forward` の形）にためる。"""
 
@@ -141,6 +237,8 @@ class Games:
         self.rc = np.zeros(n, np.int32)
         self.rg = np.zeros(n, np.int16)
         self.P = P
+        self.LB = np.zeros(MAXPOS)
+        self.MV = np.zeros(MAXPOS, np.int64)
 
     def deck(self):
         ts = self.fast.ts
@@ -182,15 +280,33 @@ class Games:
         d = float(S[10][SC_S0] - S[10][SC_S1])
         return n, d
 
+    def play_search(self, w, mode, topk=3, eps=0.0):
+        """`play_game_search` で1局指し、(記録した局面の数, 終局得点差(手番0視点)) を返す。読みの値は self.LB・MV。"""
+        from .fast import make_state
 
-def to_rows(F, TK, NK, n, d):
+        fast = self.fast
+        S = fast.new_game(self.deck())
+        if self.Z is None:
+            self.Z = make_state(self.P)
+        sc = fast.scratch
+        n = play_game_search(
+            S, self.Z, fast.T, self.P, w, mode, topk, eps, self.f, sc.stamp, sc.stamp_box,
+            sc.out_cell, sc.out_g, self.rc, self.rg, self.F, self.TK, self.NK, self.LB, self.MV,
+        )  # fmt: skip
+        return n, float(S[10][SC_S0] - S[10][SC_S1])
+
+
+def to_rows(F, TK, NK, n, d, LB=None, MV=None):
     """1局の記録を、視点ごとの局面列にする。視点 v の行: 特徴 F[:, v]、自分のトークン TK[:, v]、
-    相手のトークン TK[:, 1-v]、終局得点差（v 視点）。"""
+    相手のトークン TK[:, 1-v]、終局得点差（v 視点）、読みの値（v 視点、LB が無ければ None）。"""
     out = []
     for v in range(2):
         tm = [TK[i, v, : NK[i, v]] for i in range(n)]
         tt = [TK[i, 1 - v, : NK[i, 1 - v]] for i in range(n)]
-        out.append((F[:n, v].copy(), tm, tt, d if v == 0 else -d))
+        lb = None
+        if LB is not None:
+            lb = np.where(MV[:n] == v, LB[:n], -LB[:n])
+        out.append((F[:n, v].copy(), tm, tt, d if v == 0 else -d, lb))
     return out
 
 
@@ -206,9 +322,10 @@ class Learner:
 
     NAMES = ("E", "b0", "W1", "b1", "w2")
 
-    def __init__(self, p, lr=3e-4, lam=0.7, l2=1e-5, train_lin=True, lin_lr=1e-5):
+    def __init__(self, p, lr=3e-4, lam=0.7, l2=1e-5, train_lin=True, lin_lr=1e-5, mix=0.3):
         self.net = Net.from_packed(p)
         self.lr, self.lam, self.l2 = lr, lam, l2
+        self.mix = mix  # 読みの値があるとき: 目標 = (1−mix)·読みの値 + mix·TD(λ)（elmo 式）
         self.train_lin, self.lin_lr = train_lin, lin_lr
         names = list(self.NAMES) + (["lin"] if train_lin else [])
         self.m1 = {k: np.zeros_like(getattr(self.net, k)) for k in names}
@@ -217,7 +334,7 @@ class Learner:
         self.names = names
 
     def targets(self, seqs):
-        """seqs: [(F, tm, tt, y)] の列（各要素が1局の1視点）。TD(λ) の目標と、まとめた入力を返す。"""
+        """seqs: [(F, tm, tt, y[, 読みの値])] の列（各要素が1局の1視点）。TD(λ) の目標と、まとめた入力を返す。"""
         F = np.concatenate([s[0] for s in seqs])
         tm, om = _csr([t for s in seqs for t in s[1]])
         tt, ot = _csr([t for s in seqs for t in s[2]])
@@ -231,6 +348,8 @@ class Learner:
             for i in range(m - 1, -1, -1):
                 tgt[o + i] = g
                 g = (1 - self.lam) * v[o + i] + self.lam * g
+            if len(s) > 4 and s[4] is not None:
+                tgt[o : o + m] = (1 - self.mix) * s[4] + self.mix * tgt[o : o + m]
             o += m
         return (F, tm, om, tt, ot), tgt
 

@@ -99,3 +99,64 @@ def test_mass_train_cli(tmp_path):
     assert np.allclose(np.load(root / "current.npy"), np.load(out))
     subprocess.run([*run, "note", "--root", str(root)], check=True)
     assert "回 1" in (root / "progress.md").read_text(encoding="utf-8")
+
+
+def test_play_search_labels_and_mix():
+    fast = Fast()
+    p = _net().pack()
+    g = Games(fast, 13)
+    n, d = g.play_search(p, -2, 2, 0.0)
+    assert 60 <= n <= 72
+    assert set(np.unique(g.MV[:n])) <= {0, 1}
+    rows = to_rows(g.F, g.TK, g.NK, n, d, g.LB, g.MV)
+    assert np.allclose(rows[0][4], -rows[1][4])  # 読みの値は視点で符号が反転する
+    L = Learner(p, mix=0.0)
+    _, tgt = L.targets(rows)
+    assert np.allclose(tgt[:n], rows[0][4])  # mix=0 なら目標は読みの値そのもの
+
+
+def test_init_args_and_switch(tmp_path):
+    root = tmp_path / "mass"
+    run = [sys.executable, "scripts/mass_train.py"]
+    subprocess.run([*run, "init", "--root", str(root)], check=True)
+    out = subprocess.run(
+        [*run, "args", "--root", str(root)], check=True, capture_output=True, text=True
+    )
+    assert out.stdout.strip() == ""
+    subprocess.run([*run, "init", "--root", str(root), "--args", "--search --batch 8"], check=True)
+    out = subprocess.run(
+        [*run, "args", "--root", str(root)], check=True, capture_output=True, text=True
+    )
+    assert out.stdout.strip() == "--search --batch 8"
+    assert (root / "prev1_state.json").exists() and (root / "prev1_current.npy").exists()
+
+
+def test_extras_picks_fresh_results_once(tmp_path):
+    root = tmp_path / "mass"
+    run = [sys.executable, "scripts/mass_train.py"]
+    subprocess.run([*run, "init", "--root", str(root)], check=True)
+    st = json.loads((root / "state.json").read_text(encoding="utf-8"))
+    st["round"] = 5
+    (root / "state.json").write_text(json.dumps(st), encoding="utf-8")
+    src = tmp_path / "ex"
+    src.mkdir()
+    p = np.load(root / "current.npy")
+    for name, base, args in (("ok", 5, ""), ("old", 3, ""), ("other", 5, "--search")):
+        np.save(src / f"{name}.npy", p)
+        info = {
+            "games": 10,
+            "positions": 700,
+            "loss": 1.0,
+            "base_round": base,
+            "args": args,
+            "id": name,
+        }
+        (src / f"{name}.json").write_text(json.dumps(info), encoding="utf-8")
+    dst = tmp_path / "out"
+    cmd = [*run, "extras", "--root", str(root), "--src", str(src), "--dst", str(dst)]
+    subprocess.run(cmd, check=True)
+    assert sorted(x.name for x in dst.glob("*.npy")) == ["pc_ok.npy"]
+    for x in dst.iterdir():
+        x.unlink()
+    subprocess.run(cmd, check=True)  # 同じ結果は2度使わない
+    assert not list(dst.glob("*.npy"))

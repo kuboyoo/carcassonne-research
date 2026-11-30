@@ -26,14 +26,14 @@ sys.path[:0] = [str(ROOT / "src")]
 
 
 def _proc(args):
-    init, minutes, eps, seed, batch, lr, lam, train_lin = args
+    init, minutes, eps, seed, batch, lr, lam, train_lin, search, topk, mix = args
     from carcassonne.fast import Fast
     from carcassonne.mass_selfplay import Games, Learner, to_rows
     from carcassonne.nnue import with_cache
 
     fast = Fast()
     g = Games(fast, seed)
-    L = Learner(np.load(init), lr=lr, lam=lam, train_lin=train_lin)
+    L = Learner(np.load(init), lr=lr, lam=lam, train_lin=train_lin, mix=mix)
     rng = np.random.default_rng(seed)
     t0 = time.time()
     games = pos = 0
@@ -42,8 +42,12 @@ def _proc(args):
         w = with_cache(L.packed())
         seqs = []
         for _ in range(batch):
-            n, d = g.play(w, -2, eps)
-            seqs += to_rows(g.F, g.TK, g.NK, n, d)
+            if search:
+                n, d = g.play_search(w, -2, topk, eps)
+                seqs += to_rows(g.F, g.TK, g.NK, n, d, g.LB, g.MV)
+            else:
+                n, d = g.play(w, -2, eps)
+                seqs += to_rows(g.F, g.TK, g.NK, n, d)
             games += 1
             pos += n
         loss.append(L.train(seqs, rng=rng))
@@ -55,7 +59,19 @@ def work(a) -> None:
 
     n = a.workers or mp.cpu_count()
     jobs = [
-        (a.init, a.minutes, a.eps, a.seed * 1000 + i, a.batch, a.lr, a.lam, not a.fixed_lin)
+        (
+            a.init,
+            a.minutes,
+            a.eps,
+            a.seed * 1000 + i,
+            a.batch,
+            a.lr,
+            a.lam,
+            not a.fixed_lin,
+            a.search,
+            a.topk,
+            a.mix,
+        )
         for i in range(n)
     ]
     t0 = time.time()
@@ -184,15 +200,29 @@ def init(a) -> None:
 
     root = Path(a.root)
     root.mkdir(parents=True, exist_ok=True)
+    old = root / "state.json"
+    if old.exists():
+        # 方式を切り替えるときは、前の状態を prev<k>_ として残す
+        k = 1
+        while (root / f"prev{k}_state.json").exists():
+            k += 1
+        old.rename(root / f"prev{k}_state.json")
+        (root / "current.npy").rename(root / f"prev{k}_current.npy")
     lin_c, mode = load_eval(a.champion)
     assert mode == 1
     _, E, b0, W1, b1, w2, b2 = unpack(np.load(a.net))
     p = pack(lin_c[:NF], E, b0, W1, b1, w2, b2)
     np.save(root / "current.npy", p)
     np.save(root / "start.npy", p)
-    st = {"round": 0, "games": 0, "positions": 0, "history": []}
-    (root / "state.json").write_text(json.dumps(st, indent=1), encoding="utf-8")
-    print(f"{root}: 作りました（網 {a.net}、線形 {a.champion}）")
+    st = {"round": 0, "games": 0, "positions": 0, "args": a.args, "history": []}
+    write_progress(root, st)
+    print(f"{root}: 作りました（網 {a.net}、線形 {a.champion}、work の引数「{a.args}」）")
+
+
+def args_cmd(a) -> None:
+    """状態に記録した work の引数を表示する（ワークフローが読む）。"""
+    st = json.loads((Path(a.root) / "state.json").read_text(encoding="utf-8"))
+    print(st.get("args", ""))
 
 
 def write_progress(root: Path, st: dict) -> None:
@@ -200,7 +230,7 @@ def write_progress(root: Path, st: dict) -> None:
     lines = [
         "# 大量の速い自己対戦（R-029）の記録",
         "",
-        f"回 {st['round']}・対局 {st['games']:,} 局・局面 {st['positions']:,}",
+        f"回 {st['round']}・対局 {st['games']:,} 局・局面 {st['positions']:,}・work の引数「{st.get('args', '')}」",
         "",
         "「速い対局」は探索なし・1手読みで、今の重みが最初の重みに勝つ割合（1000局、学びの進み具合の目安）。",
         "最強の探索に載せたときの強さは mass-gate.yml の判定（gate.md）を見る。",
@@ -215,6 +245,35 @@ def write_progress(root: Path, st: dict) -> None:
             f"| {h['round']} | {h['time']} | {h['jobs']} | {h['games']:,} | {h['loss']} | {h['total_games']:,} | {ms} |"
         )
     (root / "progress.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def extras(a) -> None:
+    """手元の PC の結果（`scripts/mass_local.py`、src/<名前>.npy・.json）のうち、今の回か1つ前の回の重みから
+    同じ方式で学び、まだ使っていないものを dst にコピーする（このあとの average が平均に混ぜる）。"""
+    import shutil
+
+    root = Path(a.root)
+    st = json.loads((root / "state.json").read_text(encoding="utf-8"))
+    used = st.get("used_extra", [])
+    dst = Path(a.dst)
+    dst.mkdir(parents=True, exist_ok=True)
+    for js in sorted(Path(a.src).glob("*.json")) if Path(a.src).exists() else []:
+        info = json.loads(js.read_text(encoding="utf-8"))
+        ok = (
+            info.get("id") not in used
+            and info.get("args", "") == st.get("args", "")
+            and st["round"] - 1 <= info.get("base_round", -9) <= st["round"]
+            and js.with_suffix(".npy").exists()
+        )
+        print(
+            f"{js.stem}: 回{info.get('base_round')}・{info.get('games', 0):,}局 → {'混ぜる' if ok else '使わない'}"
+        )
+        if ok:
+            shutil.copy(js.with_suffix(".npy"), dst / f"pc_{js.stem}.npy")
+            shutil.copy(js, dst / f"pc_{js.stem}.json")
+            used.append(info["id"])
+    st["used_extra"] = used[-100:]
+    (root / "state.json").write_text(json.dumps(st, indent=1), encoding="utf-8")
 
 
 def note(a) -> None:
@@ -277,10 +336,22 @@ def main() -> None:
     s.add_argument("--lam", type=float, default=0.7)
     s.add_argument("--fixed-lin", action="store_true", help="線形の部分は学ばない")
     s.add_argument("--seed", type=int, default=0)
+    s.add_argument(
+        "--search",
+        action="store_true",
+        help="将棋・チェス式（R-030）: 上位の手を相手の返し手まで読んで指し、読みの値と結果を混ぜて学ぶ",
+    )
+    s.add_argument("--topk", type=int, default=3, help="--search で返し手まで読む上位の手の数")
+    s.add_argument("--mix", type=float, default=0.3, help="--search の目標で結果（TD）を混ぜる割合")
     s = sub.add_parser("init")
     s.add_argument("--root", required=True)
     s.add_argument("--net", default=str(ROOT / "models" / "nnue_standard.npy"))
     s.add_argument("--champion", default=str(ROOT / "models" / "eval_champion.npy"))
+    s.add_argument(
+        "--args", default="", help="work に足す引数（例: --search --batch 8）。状態に記録する"
+    )
+    s = sub.add_parser("args")
+    s.add_argument("--root", required=True)
     s = sub.add_parser("average")
     s.add_argument("--root", required=True)
     s.add_argument("--outs", nargs="+", required=True)
@@ -292,6 +363,10 @@ def main() -> None:
     s.add_argument("--start", type=int, default=900000)
     s.add_argument("--workers", type=int, default=0)
     s.add_argument("--out", default="")
+    s = sub.add_parser("extras")
+    s.add_argument("--root", required=True)
+    s.add_argument("--src", required=True)
+    s.add_argument("--dst", required=True)
     s = sub.add_parser("gate")
     s.add_argument("--logs", nargs="+", required=True)
     s.add_argument("--cand", required=True)
@@ -309,6 +384,8 @@ def main() -> None:
         "match": match,
         "note": note,
         "gate": gate,
+        "args": args_cmd,
+        "extras": extras,
     }[a.cmd](a)
 
 

@@ -2,13 +2,14 @@ name: mass-gate
 
 # 大量の速い自己対戦で学んだ重み（mass-train.yml、ブランチ mass-state の mass/current.npy）を「最強」の探索に載せ、
 # 今の「最強」と対戦させる判定（BACKLOG R-029）。satou「標準ではなく、最強だけでよい」（2026-11-29）。
-# 1日1回、jobs 本 × 25山札 × 先後 = 400局（既定）。結果はブランチ mass-gate の gate.md に1行ずつたまる。
+# 6時間ごと（当面。もとは1日1回）、jobs 本 × 25山札 × 先後 = 400局（既定）。結果はブランチ mass-gate の gate.md に1行ずつたまる。
 # 勝率の95%区間の下が0.5を上回ったら「候補」として Issue で知らせる（毎日見るので偶然の通過もありうる。
 # 採用の前に、新しい山札でもう400局の確かめをする。採用は人か研究の回が PR で行う）。
 
 on:
   schedule:
-    - cron: "23 3 * * *"
+    # 2026-11-30 satou「今だけ頻度高めに」: しばらく6時間ごと（落ち着いたら1日1回 "23 3 * * *" に戻す）
+    - cron: "23 3,9,15,21 * * *"
   workflow_dispatch:
     inputs:
       jobs:
@@ -77,8 +78,8 @@ jobs:
         env:
           RESEARCH_OUT: out
         run: |
-          # 山札は日ごとに変える（同じ山札を何度も使って選び過ぎないように）
-          start=$(( 300000 + ($(date -u +%s) / 86400 % 10000) * 1000 + ${{ matrix.shard }} * 25 ))
+          # 山札は実行ごとに変える（同じ山札を何度も使って選び過ぎないように）
+          start=$(( 300000 + (GITHUB_RUN_ID % 100000) * 1000 + ${{ matrix.shard }} * 25 ))
           rs="rsel=0.8,rk=6,rr=2,rb=3"
           BASE=strong A="eval=gate/cand.npy,$rs" B="$rs" START=$start SEEDS=25 \
             timeout 330m bash scripts/sweeps/r019.sh || true

@@ -17,10 +17,13 @@ on:
     inputs:
       jobs:
         description: "同時に回すジョブの数（無料の同時実行の上限は20。ほかのワークフローの分を残す）"
-        default: "10"
+        default: "12"
       minutes:
         description: "1ジョブの学ぶ分数"
         default: "60"
+      reset_args:
+        description: "方式を切り替えるときだけ: 最初の重みからやり直し、以後の work の引数をこれにする（例: --search --batch 8）"
+        default: ""
 
 concurrency:
   group: mass-train
@@ -38,7 +41,7 @@ jobs:
     steps:
       - id: s
         env:
-          JOBS: ${{ inputs.jobs || '10' }}
+          JOBS: ${{ inputs.jobs || '12' }}
         run: |
           echo "shards=$(python3 -c "import json,os;print(json.dumps(list(range(int(os.environ['JOBS'])))))")" >> "$GITHUB_OUTPUT"
 
@@ -58,19 +61,27 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: 状態（mass-state ブランチの mass/）を取る。まだ無ければ作る
+        env:
+          RESET_ARGS: ${{ inputs.reset_args || '' }}
         run: |
           if git fetch -q --depth 1 origin mass-state 2>/dev/null; then
             git archive FETCH_HEAD mass | tar x
           else
             python scripts/mass_train.py init --root mass
           fi
+          # 方式の切り替え（全部のジョブと merge が同じように作り直すので、結果はそろう）
+          if [ -n "$RESET_ARGS" ] && [ "$(python scripts/mass_train.py args --root mass)" != "$RESET_ARGS" ]; then
+            python scripts/mass_train.py init --root mass --args "$RESET_ARGS"
+          fi
       - name: 速い自己対戦で学ぶ
         env:
           MINUTES: ${{ inputs.minutes || '60' }}
         run: |
           seed=$(( GITHUB_RUN_ID % 100000 * 100 + ${{ matrix.shard }} ))
+          # work の引数は状態に記録したもの（方式の切り替えは reset_args）
+          read -r -a extra <<< "$(python scripts/mass_train.py args --root mass)"
           python scripts/mass_train.py work --init mass/current.npy --minutes "$MINUTES" \
-            --seed "$seed" --out "out/j${{ matrix.shard }}.npy"
+            --seed "$seed" --out "out/j${{ matrix.shard }}.npy" "${extra[@]}"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: mass-${{ matrix.shard }}
@@ -90,11 +101,17 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: 状態（mass-state ブランチの mass/）を取る。まだ無ければ作る
+        env:
+          RESET_ARGS: ${{ inputs.reset_args || '' }}
         run: |
           if git fetch -q --depth 1 origin mass-state 2>/dev/null; then
             git archive FETCH_HEAD mass | tar x
           else
             python scripts/mass_train.py init --root mass
+          fi
+          # 方式の切り替え（全部のジョブと merge が同じように作り直すので、結果はそろう）
+          if [ -n "$RESET_ARGS" ] && [ "$(python scripts/mass_train.py args --root mass)" != "$RESET_ARGS" ]; then
+            python scripts/mass_train.py init --root mass --args "$RESET_ARGS"
           fi
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -103,6 +120,12 @@ jobs:
           merge-multiple: true
       - name: 重みを平均して状態を進める
         run: |
+          # 手元の PC の結果（scripts/mass_local.py がブランチ mass-extra-<名前> に置く）も混ぜる
+          mkdir -p ex
+          for b in $(git ls-remote --heads origin 'mass-extra-*' | awk '{print $2}'); do
+            git fetch -q --depth 1 origin "$b" && git archive FETCH_HEAD extra | tar x -C ex || true
+          done
+          python scripts/mass_train.py extras --root mass --src ex/extra --dst out
           ls out || true
           python scripts/mass_train.py average --root mass --outs out/*.npy
           # 学びの進み具合の目安: 速い対局（1手読み）で最初の重みと比べる（数分）
@@ -131,4 +154,4 @@ jobs:
             exit 0
           fi
           ghr gh workflow run mass-train.yml --ref main \
-            -f jobs="${{ inputs.jobs || '10' }}" -f minutes="${{ inputs.minutes || '60' }}"
+            -f jobs="${{ inputs.jobs || '12' }}" -f minutes="${{ inputs.minutes || '60' }}"
