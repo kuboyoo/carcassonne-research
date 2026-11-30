@@ -28,6 +28,9 @@ on:
       minutes:
         description: "1ジョブの自己対戦の分数（空なら az_lines.json）"
         default: ""
+      extra_run:
+        description: "ほかの回（学習役が止まった・取り消した回）の実行番号。その回の自己対戦の記録も学ぶ（空ならなし）"
+        default: ""
 
 permissions:
   contents: write
@@ -136,10 +139,20 @@ jobs:
           merge-multiple: true
           run-id: ${{ steps.prev.outputs.run }}
           github-token: ${{ github.token }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: inputs.extra_run != ''
+        continue-on-error: true
+        with:
+          pattern: az-games-*
+          path: xrun
+          merge-multiple: true
+          run-id: ${{ inputs.extra_run }}
+          github-token: ${{ github.token }}
       - name: 前の回の記録の名前をそろえる
         run: |
           mkdir -p out
           for f in prev/*.npz; do [ -e "$f" ] && mv "$f" "out/prev_$(basename "$f")"; done
+          for f in xrun/*.npz; do [ -e "$f" ] && mv "$f" "out/xrun_$(basename "$f")"; done
           true
       - name: 手元の PC の記録（ブランチ az-extra-*）も集める
         if: needs.prep.outputs.extras == 'true'
