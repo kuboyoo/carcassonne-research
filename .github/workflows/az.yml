@@ -1,0 +1,134 @@
+name: az
+
+# AlphaZero 型の自己対戦学習（BACKLOG R-032、scripts/az_train.py・src/carcassonne/az.py）。
+# satou「AlphaZero 型で学習し直す」「とにかく数をこなす」（2026-11-30）。Claude を起こさず、無料の Actions だけで回し続ける。
+#
+# 1回 = 自己対戦 jobs 本 × minutes 分（各ジョブ4コア。10分ごとに最新の網を読み直す）
+#       → 学習役（1本）が全部の記録（＋手元の PC の記録、ブランチ az-extra-*）を再生して方策と価値を学び、
+#         ブランチ az-state の az/current.npy を進める。学習役は始めにすぐ次の回を起こすので、
+#         学習している間も次の回の自己対戦が進む（AlphaZero と同じく、自己対戦と学習を並べて回す）。
+# 状態（網・state.json・progress.md・snap/）は az-state ブランチに1コミットだけで上書きする（main には入れない）。
+# 最強との判定は az-gate.yml（毎日）。
+
+on:
+  schedule:
+    # 鎖（終わったら次の回を起こす）が切れたときの控え
+    - cron: "17 */4 * * *"
+  workflow_dispatch:
+    inputs:
+      jobs:
+        description: "自己対戦のジョブの数（無料の同時実行の上限は20。学習役1本・判定・CI の分を残す）"
+        default: "14"
+      minutes:
+        description: "1ジョブの自己対戦の分数"
+        default: "50"
+
+permissions:
+  contents: write
+  actions: write # 次の回を起こす
+
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.s.outputs.shards }}
+    steps:
+      - id: s
+        env:
+          JOBS: ${{ inputs.jobs || '14' }}
+        run: echo "shards=$(python3 -c "import json,os;print(json.dumps(list(range(int(os.environ['JOBS'])))))")" >> "$GITHUB_OUTPUT"
+
+  selfplay:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJson(needs.prep.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: 今の網（az-state ブランチ）を取る。まだ無ければ最初の網を作る
+        run: |
+          if git fetch -q --depth 1 origin az-state 2>/dev/null; then
+            git archive FETCH_HEAD az | tar x
+          else
+            python scripts/az_train.py init --root az
+          fi
+      - name: 自己対戦
+        env:
+          MINUTES: ${{ inputs.minutes || '50' }}
+        run: |
+          seed=$(( GITHUB_RUN_ID % 100000 * 100 + ${{ matrix.shard }} ))
+          refresh='git fetch -q --depth 1 origin az-state 2>/dev/null && git show FETCH_HEAD:az/current.npy > az/next.npy && mv az/next.npy az/current.npy'
+          python scripts/az_train.py selfplay --net az/current.npy --minutes "$MINUTES" --seed "$seed" \
+            --out "out/g${{ matrix.shard }}.npz" --refresh-cmd "$refresh"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: az-games-${{ matrix.shard }}
+          path: out/
+          retention-days: 3
+
+  train:
+    needs: [prep, selfplay]
+    if: always() && needs.prep.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    # 学習役は1本ずつ（前の回の学習が終わってから、その網を元に学ぶ）
+    concurrency:
+      group: az-train
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: 次の回をすぐ起こす（学習している間も自己対戦を進める）
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOBS: ${{ inputs.jobs || '14' }}
+          MINUTES: ${{ inputs.minutes || '50' }}
+        run: |
+          source scripts/gh_retry.sh
+          waiting=$(ghr gh api "repos/$GITHUB_REPOSITORY/actions/workflows/az.yml/runs?per_page=30" \
+            --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID) | select(.status == \"queued\" or .status == \"pending\" or .status == \"waiting\" or .status == \"requested\")] | length")
+          if [ "$waiting" -gt 0 ]; then echo "次の回はもう待っています（$waiting 件）"; exit 0; fi
+          ghr gh workflow run az.yml --repo "$GITHUB_REPOSITORY" --ref main -f jobs="$JOBS" -f minutes="$MINUTES"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: 状態を取る
+        run: |
+          if git fetch -q --depth 1 origin az-state 2>/dev/null; then
+            git archive FETCH_HEAD az | tar x
+          else
+            python scripts/az_train.py init --root az
+          fi
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: az-games-*
+          path: out
+          merge-multiple: true
+      - name: 手元の PC の記録（ブランチ az-extra-*）も集める
+        run: |
+          mkdir -p ex
+          for b in $(git ls-remote --heads origin 'az-extra-*' | awk '{print $2}'); do
+            git fetch -q --depth 1 origin "$b" && git archive FETCH_HEAD extra | tar x -C ex || true
+          done
+          python scripts/az_train.py extras --root az --src ex/extra --dst out
+          ls -la out || true
+      - name: 学ぶ
+        run: python scripts/az_train.py train --root az --games out/*.npz --max-minutes 70
+      - name: 状態を保存する
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan tmp
+          git rm -rq --cached .
+          git add -f az
+          git commit -q -m "AlphaZero 型の状態 $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4; do git push -f origin tmp:az-state && break; sleep $((i * 10)); done

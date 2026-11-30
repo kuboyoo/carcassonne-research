@@ -5,7 +5,7 @@ name: CI failure issue
 # 中身は共通部品 satou-aaaaa/shared-workflows にある。ここには見張るワークフローの名前（name:）だけを書く。
 on:
   workflow_run:
-    workflows: ["test", "selfplay", "Link check", "Secret scan", "Site watch", "Setup check", "AI content", "Stale check", "Human games", "Data backup", "Selfplay watch", "mass-train", "mass-gate"]
+    workflows: ["test", "selfplay", "Link check", "Secret scan", "Site watch", "Setup check", "AI content", "Stale check", "Human games", "Data backup", "Selfplay watch", "mass-train", "mass-gate", "az", "az-gate"]
     types: [completed]
   # 見回り: GITHUB_TOKEN で起こした実行（selfplay が起こす AI content）は workflow_run を起こさないので、
   # 6時間ごとに見張る名前の main の最新の実行を見て、Issue を立てる・閉じる（上の workflows: は1行で書く。#83）

@@ -19,6 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from carcassonne.agents import GreedyAgent, RandomAgent
 from carcassonne.arena import run_match
+from carcassonne.az import AZAgent
 from carcassonne.fast_mcts import FastMCTSAgent
 from carcassonne.mcts import MCTSAgent
 
@@ -27,6 +28,7 @@ FACTORIES = {
     "greedy": GreedyAgent,
     "mcts": MCTSAgent,
     "fmcts": FastMCTSAgent,
+    "az": AZAgent,
 }
 INT_KEYS = {
     "sims": "n_sims",

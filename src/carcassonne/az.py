@@ -1,0 +1,952 @@
+"""AlphaZero 型の自己対戦学習（BACKLOG R-032）。
+
+satou「AlphaZero 型で学習し直す」「一番結果が出そうな方法で」「とにかく数をこなす」（2026-11-30）。
+やり方の元: AlphaZero（Silver et al., Science 2018）と KataGo（Wu 2019, arXiv:1902.10565）。
+
+網（方策＋価値、`pack`/`unpack`）:
+  NNUE 風の入力（`nnue.tokens_with` のトークンと38特徴）を共有の埋め込み E で H 次元の
+  アキュムレータにし、その上に2つの頭を持つ。
+    価値 V(s, me) = lin·f(me) + g(a_me, a_op) − g(a_op, a_me)        （点差の予測。視点を入れ替えると反転）
+    方策 logit(手) = pa·V(置いた直後, 手番) + q(a_me', a_op')       （置いた直後の局面＝次のタイルを引く前）
+  g・q は 2H → H2 → 1 の小さな全結合（crelu）。pa は学ぶ係数で、最初は 1/3
+  （今の PUCT の事前確率 softmax(値/3点) と同じ）。最初の重みは「標準」の NNUE（H=16）を幅を広げて写す
+  （広げた分は0なので、最初は今の網と同じ値を返す）。
+
+探索（`search`）: PUCT（Q + c·P·√N/(1+n)）の木。配置の節点 → ミープルの節点 → 次のタイル（確率節点）。
+  反復ごとに山札の未公開部分を引き直し（決定化）、引いたタイルの種別で子を分ける。葉は網の価値だけで
+  評価する（ロールアウトなし）。根の配置の事前確率には、自己対戦の本読みのときだけディリクレ雑音を混ぜる。
+
+自己対戦（`play_game`）: KataGo の「探索回数を手ごとに変える」（playout cap randomization）で、
+  確率 p_full の手は本読み（sims_full 回）、それ以外は軽い読み（sims_fast 回）。学びに使うのは本読みの手だけ。
+  序盤 temp_moves 手は訪問数に比例して手を選び、以後は最多訪問の手。
+  記録は小さく（山札・着手・本読みの手の訪問数）、学習役が局面を再生してトークンを作り直す（`extract`）。
+
+学習（`Learner`）: 価値は終局の点差（各視点）への二乗誤差、方策は訪問数の分布への交差エントロピー。
+  Adam（埋め込みは出てきた行だけ動かす LazyAdam。2026-11-30 の点検で、L2 を Adam に通すと
+  出てこない行が毎歩0へ引かれて学んだ埋め込みが消えていたため）。
+"""
+
+from __future__ import annotations
+
+import numpy as np
+from numba import njit
+
+from .fast import (
+    NT,
+    SC_CUR,
+    SC_DRAW,
+    SC_END,
+    SC_OVER,
+    SC_PL,
+    SC_S0,
+    SC_S1,
+    SC_SUP0,
+    apply_move,
+    copy_state,
+    end_points,
+    find,
+    gen_placements,
+    piece_free,
+    place_tile,
+    score_after_placement,
+)
+from .fast_eval import NF, features_with, min_fit
+from .fast_mcts import copy_into, shuffle_rest
+from .nnue import MAXTOK, NTOK, tokens_with
+
+TAG = -31031.0  # パラメータ配列の先頭の目印
+HEAD = 5  # TAG, H, H2, NTOK, HP
+MAXP = 10  # 1つの配置の断片の数の上限＋1（ミープルなし）
+MAXMOVES = 4096
+
+
+# ---- パラメータ --------------------------------------------------------------------
+
+
+def sizes(H, H2, HP, nt=NTOK):
+    return dict(  # noqa: C408
+        lin=NF, E=nt * H, b0=H, W1=2 * H * H2, b1=H2, w2=H2, b2=1, Wp=2 * H * HP, bp=HP, wp=HP, pa=1
+    )
+
+
+NAMES = ("lin", "E", "b0", "W1", "b1", "w2", "b2", "Wp", "bp", "wp", "pa")
+
+
+def pack(d: dict) -> np.ndarray:
+    H, H2, HP, nt = d["E"].shape[1], d["W1"].shape[1], d["Wp"].shape[1], d["E"].shape[0]
+    head = np.array([TAG, H, H2, nt, HP], float)
+    return np.concatenate([head] + [np.asarray(d[k], float).ravel() for k in NAMES])
+
+
+def unpack(p: np.ndarray) -> dict:
+    H, H2, nt, HP = int(p[1]), int(p[2]), int(p[3]), int(p[4])
+    shapes = dict(  # noqa: C408
+        lin=(NF,), E=(nt, H), b0=(H,), W1=(2 * H, H2), b1=(H2,), w2=(H2,), b2=(1,),
+        Wp=(2 * H, HP), bp=(HP,), wp=(HP,), pa=(1,),
+    )  # fmt: skip
+    d = {}
+    o = HEAD
+    for k in NAMES:
+        n = int(np.prod(shapes[k]))
+        d[k] = np.array(p[o : o + n], float).reshape(shapes[k])
+        o += n
+    return d
+
+
+def is_az(p) -> bool:
+    return len(p) > HEAD and p[0] == TAG
+
+
+def init_from_nnue(nn: np.ndarray, H=64, H2=32, HP=32, seed=0) -> np.ndarray:
+    """「標準」の NNUE（`nnue.pack`）を幅を広げて写す。最初は元の網と同じ価値を返す。"""
+    from .nnue import unpack as nn_unpack
+
+    lin, E0, b00, W10, b10, w20, b2 = nn_unpack(nn)
+    h0, h20 = E0.shape[1], W10.shape[1]
+    assert H >= h0 and H2 >= h20
+    rng = np.random.default_rng(seed)
+    nt = E0.shape[0]
+    E = np.zeros((nt, H))
+    E[:, :h0] = E0
+    E[:, h0:] = rng.normal(0, 0.02, (nt, H - h0))
+    b0 = np.zeros(H)
+    b0[:h0] = b00
+    b0[h0:] = 0.3
+    W1 = np.zeros((2 * H, H2))
+    W1[:h0, :h20] = W10[:h0]
+    W1[H : H + h0, :h20] = W10[h0:]
+    W1[:, h20:] = rng.normal(0, 0.5 / np.sqrt(2 * H), (2 * H, H2 - h20))
+    b1 = np.zeros(H2)
+    b1[:h20] = b10
+    b1[h20:] = 0.3
+    w2 = np.zeros(H2)
+    w2[:h20] = w20
+    d = dict(  # noqa: C408
+        lin=lin, E=E, b0=b0, W1=W1, b1=b1, w2=w2, b2=np.array([b2]),
+        Wp=rng.normal(0, 1 / np.sqrt(2 * H), (2 * H, HP)), bp=np.full(HP, 0.3), wp=np.zeros(HP),
+        pa=np.array([1 / 3]),
+    )  # fmt: skip
+    return pack(d)
+
+
+# ---- 評価（Numba） -----------------------------------------------------------------
+
+
+@njit(cache=True)
+def _offsets(p):
+    H, H2, nt, HP = int(p[1]), int(p[2]), int(p[3]), int(p[4])
+    oL = HEAD
+    oE = oL + NF
+    ob0 = oE + nt * H
+    oW1 = ob0 + H
+    ob1 = oW1 + 2 * H * H2
+    ow2 = ob1 + H2
+    ob2 = ow2 + H2
+    oWp = ob2 + 1
+    obp = oWp + 2 * H * HP
+    owp = obp + HP
+    opa = owp + HP
+    return H, H2, HP, oL, oE, ob0, oW1, ob1, ow2, ob2, oWp, obp, owp, opa
+
+
+@njit(cache=True)
+def _acc(p, oE, ob0, H, tok, n, a):
+    for i in range(H):
+        a[i] = p[ob0 + i]
+    for q in range(n):
+        b = oE + tok[q] * H
+        for i in range(H):
+            a[i] += p[b + i]
+
+
+@njit(cache=True)
+def _mlp(p, oW, ob, ow, H, K, x, y):
+    """w·crelu(W·crelu([x, y]) + b)（出力の偏りは含めない）。"""
+    z = np.empty(K)
+    for j in range(K):
+        z[j] = p[ob + j]
+    for i in range(H):
+        xi = min(x[i], 1.0)
+        if xi > 0.0:
+            o = oW + i * K
+            for j in range(K):
+                z[j] += xi * p[o + j]
+        yi = min(y[i], 1.0)
+        if yi > 0.0:
+            o = oW + (H + i) * K
+            for j in range(K):
+                z[j] += yi * p[o + j]
+    v = 0.0
+    for j in range(K):
+        if z[j] > 0.0:
+            v += min(z[j], 1.0) * p[ow + j]
+    return v
+
+
+@njit(cache=True)
+def evaluate(S, T, P, me, p, f, tok, am, at, want_policy):
+    """(価値 V(S, me), 方策の頭 q(a_me, a_op)) を返す。want_policy=False なら q は0。"""
+    H, H2, HP, oL, oE, ob0, oW1, ob1, ow2, _ob2, oWp, obp, owp, _opa = _offsets(p)
+    NN = NT * P
+    pts = np.zeros(NN, np.int32)
+    end_points(S, T, P, pts)
+    mf = np.empty(NN, np.int32)
+    min_fit(S, T, P, mf)
+    features_with(S, T, P, me, f, pts, mf)
+    v = 0.0
+    for q in range(NF):
+        v += p[oL + q] * f[q]
+    n = tokens_with(S, T, P, me, tok, pts, mf)
+    _acc(p, oE, ob0, H, tok, n, am)
+    n = tokens_with(S, T, P, 1 - me, tok, pts, mf)
+    _acc(p, oE, ob0, H, tok, n, at)
+    v += _mlp(p, oW1, ob1, ow2, H, H2, am, at) - _mlp(p, oW1, ob1, ow2, H, H2, at, am)
+    q = 0.0
+    if want_policy:
+        q = _mlp(p, oWp, obp, owp, H, HP, am, at)
+    return v, q
+
+
+@njit(cache=True)
+def apply_nodraw(S, T, P, cell, g, piece):
+    """配置＋ミープル＋得点まで（次のタイルは引かない）。方策の頭が見る「置いた直後」の局面。"""
+    sc = S[10]
+    player = sc[SC_PL]
+    place_tile(S, T, P, cell, g)
+    if piece >= 0:
+        t = S[0][cell] - 1
+        r = find(S[3], t * P + piece)
+        S[9][r * 2 + player] += 1
+        sc[SC_SUP0 + player] -= 1
+    score_after_placement(S, T, P, cell, g)
+    sc[SC_PL] = 1 - player
+    sc[SC_CUR] = -1  # 置いたタイルを残りの数に入れない
+
+
+@njit(cache=True)
+def is_last(S):
+    """手元のタイルが最後の1枚か（置いたら終局）。捨て札で終わる場合は置いた後に分かる。"""
+    return S[10][SC_DRAW] >= S[10][SC_END]
+
+
+@njit(cache=True)
+def after_logit(
+    X, Y, T, P, mover, cell, g, piece, p, f, tok, am, at, opa, stamp, stamp_box, oc, og
+):
+    """X から (cell, g, piece) を指した直後の局面の方策 logit（Y は作業用）。終局なら実際の点差を使う。"""
+    copy_into(Y, X)
+    if is_last(X):
+        apply_move(Y, T, P, cell, g, piece, stamp, stamp_box, oc, og)
+        d = float(Y[10][SC_S0] - Y[10][SC_S1])
+        v = d if mover == 0 else -d
+        return p[opa] * v
+    apply_nodraw(Y, T, P, cell, g, piece)
+    v, q = evaluate(Y, T, P, mover, p, f, tok, am, at, True)
+    return p[opa] * v + q
+
+
+# ---- 探索（Numba） -----------------------------------------------------------------
+
+
+@njit(cache=True)
+def _softmax_inplace(x, o, n):
+    m = -1e30
+    for j in range(n):
+        m = max(m, x[o + j])
+    z = 0.0
+    for j in range(n):
+        x[o + j] = np.exp(x[o + j] - m)
+        z += x[o + j]
+    for j in range(n):
+        x[o + j] /= z
+
+
+@njit(cache=True)
+def search(
+    root, T, P, p, sims, cpuct, scale, fpu, noise_eps, noise_alpha, stamp, stamp_box, oc, og,
+    out_cell, out_g, out_n, out_m, out_q,
+):  # fmt: skip
+    """根 root（手番側が指す局面）から sims 回の PUCT 探索をする。
+
+    戻り値 k（根の配置の数）。out_cell/out_g[:k] は配置（`gen_placements` の順）、out_n[:k] は訪問数、
+    out_m[:k, piece+1] はその配置の下のミープルの選択肢の訪問数、out_q は根の平均報酬（手番側、0〜1）。
+    """
+    H = int(p[1])
+    opa = _offsets(p)[13]
+    f = np.zeros(NF)
+    tok = np.empty(MAXTOK, np.int64)
+    am = np.empty(H)
+    at = np.empty(H)
+    # 節点: 0 = 配置の節点（手元のタイルが決まった局面）、1 = ミープルの節点
+    NMAX = 2 * sims + 4
+    EMAX = NMAX * 64 + 4096
+    ntype = np.zeros(NMAX, np.int8)
+    nmover = np.zeros(NMAX, np.int8)
+    estart = np.zeros(NMAX, np.int32)
+    ecnt = np.zeros(NMAX, np.int32)
+    nvis = np.zeros(NMAX, np.int32)
+    nw = np.zeros(NMAX, np.float64)
+    ktile = np.zeros(NMAX, np.int16)
+    sib = np.full(NMAX, -1, np.int32)
+    ea = np.zeros(EMAX, np.int32)  # 配置: マス / ミープル: 断片（-1 = 置かない）
+    eb = np.zeros(EMAX, np.int16)  # 配置: 向きID
+    ep = np.zeros(EMAX, np.float64)
+    en = np.zeros(EMAX, np.int32)
+    ew = np.zeros(EMAX, np.float64)
+    ech = np.full(EMAX, -1, np.int32)
+    W = copy_state(root)
+    copy_state(root)
+    Y = copy_state(root)
+    nn = 0
+    ne = 0
+    pe = np.zeros(4 * NT + 8, np.int32)  # 経路の辺
+    pn = np.zeros(4 * NT + 8, np.int32)  # 経路の節点
+
+    gam = np.zeros(MAXMOVES)
+    for it in range(sims + 1):
+        copy_into(W, root)
+        if it > 0:
+            shuffle_rest(W)
+        node = 0 if it > 0 else -1  # -1: 新しい配置の節点を作る（最初の反復は根）
+        plen = 0
+        leaf_v0 = 0.0
+        while True:
+            if node < 0:
+                # 新しい配置の節点を作り、展開して葉にする（価値は網）
+                new = nn
+                nn += 1
+                ntype[new] = 0
+                mover = W[10][SC_PL]
+                nmover[new] = mover
+                ktile[new] = W[10][SC_CUR]
+                stamp_box[0] += 1
+                k = gen_placements(W, T, W[10][SC_CUR], stamp, stamp_box[0], oc, og, False)
+                k = min(k, EMAX - ne - 16)
+                o = ne
+                for j in range(k):
+                    ea[o + j] = oc[j]
+                    eb[o + j] = og[j]
+                    en[o + j] = 0
+                    ew[o + j] = 0.0
+                    ech[o + j] = -1
+                for j in range(k):  # after_logit は oc/og を書き換えることがあるので、写してから
+                    ep[o + j] = after_logit(
+                        W, Y, T, P, mover, ea[o + j], eb[o + j], -1, p, f, tok, am, at, opa,
+                        stamp, stamp_box, oc, og,
+                    )  # fmt: skip
+                _softmax_inplace(ep, o, k)
+                if new == 0 and noise_eps > 0.0 and k > 1:
+                    z = 0.0
+                    for j in range(k):
+                        gam[j] = np.random.gamma(noise_alpha, 1.0)
+                        z += gam[j]
+                    for j in range(k):
+                        ep[o + j] = (1 - noise_eps) * ep[o + j] + noise_eps * gam[j] / z
+                estart[new] = o
+                ecnt[new] = k
+                ne += k
+                if plen > 0:
+                    # 親のミープルの辺の確率節点の鎖につなぐ
+                    par_e = pe[plen - 1]
+                    sib[new] = ech[par_e]
+                    ech[par_e] = new
+                v, _ = evaluate(W, T, P, 0, p, f, tok, am, at, False)
+                leaf_v0 = v
+                pn[plen] = new
+                pe[plen] = -1
+                plen += 1
+                break
+            t = ntype[node]
+            n_e = ecnt[node]
+            o = estart[node]
+            sq = np.sqrt(nvis[node] + 1.0)
+            mq = nw[node] / nvis[node] if nvis[node] > 0 else 0.5
+            best = -1
+            bv = -1e30
+            for j in range(n_e):
+                e = o + j
+                q = ew[e] / en[e] if en[e] > 0 else mq - fpu
+                u = q + cpuct * ep[e] * sq / (1.0 + en[e])
+                if u > bv:
+                    bv = u
+                    best = e
+            pn[plen] = node
+            pe[plen] = best
+            plen += 1
+            if t == 0:
+                if ech[best] < 0:
+                    # ミープルの節点を作る（選択肢: 置かない＋置ける断片）
+                    new = nn
+                    nn += 1
+                    ntype[new] = 1
+                    mover = W[10][SC_PL]
+                    nmover[new] = mover
+                    cell = ea[best]
+                    g = eb[best]
+                    o2 = ne
+                    cnt = 1
+                    ea[o2] = -1
+                    if W[10][SC_SUP0 + mover] > 0:
+                        for pi in range(T[1][g]):
+                            if piece_free(W, T, P, cell, g, pi):
+                                ea[o2 + cnt] = pi
+                                cnt += 1
+                    for j in range(cnt):
+                        eb[o2 + j] = g
+                        en[o2 + j] = 0
+                        ew[o2 + j] = 0.0
+                        ech[o2 + j] = -1
+                    if cnt == 1:
+                        ep[o2] = 1.0
+                    else:
+                        for j in range(cnt):
+                            ep[o2 + j] = after_logit(
+                                W, Y, T, P, mover, cell, g, ea[o2 + j], p, f, tok, am, at, opa,
+                                stamp, stamp_box, oc, og,
+                            )  # fmt: skip
+                        _softmax_inplace(ep, o2, cnt)
+                    estart[new] = o2
+                    ecnt[new] = cnt
+                    ne += cnt
+                    ech[best] = new
+                node = ech[best]
+                continue
+            # ミープルの辺: 指して、次のタイル（確率節点）へ
+            pcell = ea[pe[plen - 2]]
+            pg = eb[pe[plen - 2]]
+            apply_move(W, T, P, pcell, pg, ea[best], stamp, stamp_box, oc, og)
+            if W[10][SC_OVER] != 0:
+                leaf_v0 = float(W[10][SC_S0] - W[10][SC_S1])
+                break
+            tile = W[10][SC_CUR]
+            ch = ech[best]
+            while ch >= 0 and ktile[ch] != tile:
+                ch = sib[ch]
+            node = ch  # 無ければ -1（作る）
+        # 逆伝播（報酬は点差の tanh、手番側の視点）
+        r0 = 0.5 + 0.5 * np.tanh(leaf_v0 / scale)
+        for q in range(plen):
+            nd = pn[q]
+            r = r0 if nmover[nd] == 0 else 1.0 - r0
+            nvis[nd] += 1
+            nw[nd] += r
+            e = pe[q]
+            if e >= 0:
+                en[e] += 1
+                ew[e] += r
+    k = ecnt[0]
+    o = estart[0]
+    for j in range(k):
+        e = o + j
+        out_cell[j] = ea[e]
+        out_g[j] = eb[e]
+        out_n[j] = en[e]
+        for c in range(MAXP):
+            out_m[j, c] = 0
+        m = ech[e]
+        if m >= 0:
+            for jj in range(ecnt[m]):
+                e2 = estart[m] + jj
+                out_m[j, ea[e2] + 1] = en[e2]
+    out_q[0] = nw[0] / max(1, nvis[0])
+    return k
+
+
+# ---- 自己対戦（記録は小さく） -------------------------------------------------------
+
+
+class SelfPlay:
+    """1プロセスぶんの自己対戦。`play` が1局指して、小さな記録（dict）を返す。"""
+
+    def __init__(self, fast, seed: int, sims_full=400, sims_fast=80, p_full=0.25, temp_moves=8,
+                 cpuct=1.5, scale=20.0, fpu=0.1, noise_eps=0.25, noise_alpha=0.3):  # fmt: skip
+        from .fast import seed_rng
+
+        self.fast = fast
+        seed_rng(seed)
+        self.rng = np.random.default_rng(seed)
+        self.cfg = (
+            sims_full,
+            sims_fast,
+            p_full,
+            temp_moves,
+            cpuct,
+            scale,
+            fpu,
+            noise_eps,
+            noise_alpha,
+        )
+        n = 145 * 145 // 4
+        self.out_cell = np.zeros(MAXMOVES, np.int32)
+        self.out_g = np.zeros(MAXMOVES, np.int16)
+        self.out_n = np.zeros(MAXMOVES, np.int32)
+        self.out_m = np.zeros((MAXMOVES, MAXP), np.int32)
+        self.out_q = np.zeros(1)
+        self.oc = np.zeros(n, np.int32)
+        self.og = np.zeros(n, np.int16)
+
+    def deck(self):
+        ts = self.fast.ts
+        d = [i for i, t in enumerate(ts.types) for _ in range(t.count)]
+        d.remove(ts.start)
+        self.rng.shuffle(d)
+        return d
+
+    def think(self, S, p, sims, noise_eps):
+        _sims_full, _sims_fast, _p_full, _temp_moves, cpuct, scale, fpu, _, alpha = self.cfg
+        sc = self.fast.scratch
+        k = search(
+            S, self.fast.T, self.fast.P, p, sims, cpuct, scale, fpu, noise_eps, alpha,
+            sc.stamp, sc.stamp_box, self.oc, self.og,
+            self.out_cell, self.out_g, self.out_n, self.out_m, self.out_q,
+        )  # fmt: skip
+        return k
+
+    def pick(self, k, sample: bool):
+        n = self.out_n[:k].astype(float)
+        if sample and n.sum() > 0:
+            j = int(self.rng.choice(k, p=n / n.sum()))
+        else:
+            j = int(np.flatnonzero(n == n.max())[self.rng.integers((n == n.max()).sum())])
+        m = self.out_m[j].astype(float)
+        if m.sum() == 0:
+            piece = -1
+        elif sample:
+            piece = int(self.rng.choice(MAXP, p=m / m.sum())) - 1
+        else:
+            piece = int(np.argmax(m)) - 1
+        return j, piece
+
+    def play(self, p):
+        sims_full, sims_fast, p_full, temp_moves, *_ = self.cfg
+        noise = self.cfg[7]
+        fast = self.fast
+        deck = self.deck()
+        S = fast.new_game(deck)
+        sc = fast.scratch
+        moves, full_t, pv, mv = [], [], [], []
+        t = 0
+        while S[10][SC_OVER] == 0:
+            full = self.rng.random() < p_full
+            k = self.think(S, p, sims_full if full else sims_fast, noise if full else 0.0)
+            j, piece = self.pick(k, sample=full and t < temp_moves)
+            if full:
+                full_t.append(t)
+                pv.append(self.out_n[:k].copy())
+                mv.append(self.out_m[j].copy())
+            cell, g = int(self.out_cell[j]), int(self.out_g[j])
+            moves.append((cell, g, piece))
+            apply_move(
+                S, fast.T, fast.P, cell, g, piece, sc.stamp, sc.stamp_box, sc.out_cell, sc.out_g
+            )
+            t += 1
+        return dict(  # noqa: C408
+            deck=np.array(deck, np.int8), moves=np.array(moves, np.int32).reshape(-1, 3),
+            full_t=np.array(full_t, np.int16), pv=pv, mv=np.array(mv, np.int32).reshape(-1, MAXP),
+            z=float(S[10][SC_S0] - S[10][SC_S1]),
+        )  # fmt: skip
+
+
+def save_games(path, games: list[dict], meta: dict) -> None:
+    """自己対戦の記録をまとめて npz に書く（1局 数KB）。"""
+    import json
+
+    G = len(games)
+    moff = np.zeros(G + 1, np.int64)
+    foff = np.zeros(G + 1, np.int64)
+    for i, g in enumerate(games):
+        moff[i + 1] = moff[i] + len(g["moves"])
+        foff[i + 1] = foff[i] + len(g["full_t"])
+    pvs = [v for g in games for v in g["pv"]]
+    poff = np.zeros(len(pvs) + 1, np.int64)
+    for i, v in enumerate(pvs):
+        poff[i + 1] = poff[i] + len(v)
+    np.savez_compressed(
+        path,
+        decks=np.array([g["deck"] for g in games], np.int8).reshape(G, -1),
+        moves=np.concatenate([g["moves"] for g in games]) if G else np.zeros((0, 3), np.int32),
+        moff=moff,
+        z=np.array([g["z"] for g in games]),
+        full_t=np.concatenate([g["full_t"] for g in games]) if G else np.zeros(0, np.int16),
+        foff=foff,
+        pv=np.concatenate(pvs).astype(np.int32) if pvs else np.zeros(0, np.int32),
+        poff=poff,
+        mv=np.concatenate([g["mv"] for g in games]) if G else np.zeros((0, MAXP), np.int32),
+        meta=np.array(json.dumps(meta)),
+    )
+
+
+# ---- 学習用に局面を作り直す ----------------------------------------------------------
+
+TW = 80  # 記録するトークンの幅（1局面で実際は多くても60ほど）
+
+
+@njit(cache=True)
+def _write_after(Y, T, P, mover, f, tok, F, TK, NK, TV, TM, r):
+    """置いた直後の局面 Y を行 r に書く（手番 mover の視点の特徴と、両視点のトークン）。"""
+    NN = NT * P
+    pts = np.zeros(NN, np.int32)
+    end_points(Y, T, P, pts)
+    mf = np.empty(NN, np.int32)
+    min_fit(Y, T, P, mf)
+    features_with(Y, T, P, mover, f, pts, mf)
+    for q in range(NF):
+        F[r, q] = f[q]
+    for v in range(2):
+        n = tokens_with(Y, T, P, mover if v == 0 else 1 - mover, tok, pts, mf)
+        n = min(n, TW)
+        for q in range(n):
+            TK[r, v, q] = tok[q]
+        NK[r, v] = n
+    TM[r] = 0
+    TV[r] = 0.0
+
+
+@njit(cache=True)
+def extract(
+    S, T, P, chosen_cell, chosen_g, stamp, stamp_box, oc, og, VF, VT, VN, F, TK, NK, TV, TM, r0
+):
+    """局面 S の学習用の行を作る。VF/VT/VN[2] に両視点の価値の入力、F/TK/NK/TV/TM[r0:] に
+    根の配置（ミープルなし、`gen_placements` の順）とその後に選んだ配置のミープルの選択肢（置かない・断片の順）の
+    置いた直後の局面を書く。戻り値 (配置の数, ミープルの選択肢の数, 選択肢の断片番号の並び)。"""
+    f = np.zeros(NF)
+    tok = np.empty(MAXTOK, np.int64)
+    NN = NT * P
+    pts = np.zeros(NN, np.int32)
+    end_points(S, T, P, pts)
+    mf = np.empty(NN, np.int32)
+    min_fit(S, T, P, mf)
+    for v in range(2):
+        features_with(S, T, P, v, f, pts, mf)
+        for q in range(NF):
+            VF[v, q] = f[q]
+        n = min(tokens_with(S, T, P, v, tok, pts, mf), TW)
+        for q in range(n):
+            VT[v, q] = tok[q]
+        VN[v] = n
+    mover = S[10][SC_PL]
+    stamp_box[0] += 1
+    k = gen_placements(S, T, S[10][SC_CUR], stamp, stamp_box[0], oc, og, False)
+    cells = oc[:k].copy()
+    gs = og[:k].copy()
+    Y = copy_state(S)
+    last = is_last(S)
+    r = r0
+    for j in range(k):
+        copy_into(Y, S)
+        if last:
+            apply_move(Y, T, P, cells[j], gs[j], -1, stamp, stamp_box, oc, og)
+            d = float(Y[10][SC_S0] - Y[10][SC_S1])
+            TV[r] = d if mover == 0 else -d
+            TM[r] = 1
+            NK[r, 0] = 0
+            NK[r, 1] = 0
+        else:
+            apply_nodraw(Y, T, P, cells[j], gs[j], -1)
+            _write_after(Y, T, P, mover, f, tok, F, TK, NK, TV, TM, r)
+        r += 1
+    pieces = np.zeros(MAXP, np.int64)
+    cnt = 1
+    pieces[0] = -1
+    if S[10][SC_SUP0 + mover] > 0:
+        for pi in range(T[1][chosen_g]):
+            if piece_free(S, T, P, chosen_cell, chosen_g, pi):
+                pieces[cnt] = pi
+                cnt += 1
+    for j in range(cnt):
+        copy_into(Y, S)
+        if last:
+            apply_move(Y, T, P, chosen_cell, chosen_g, pieces[j], stamp, stamp_box, oc, og)
+            d = float(Y[10][SC_S0] - Y[10][SC_S1])
+            TV[r] = d if mover == 0 else -d
+            TM[r] = 1
+            NK[r, 0] = 0
+            NK[r, 1] = 0
+        else:
+            apply_nodraw(Y, T, P, chosen_cell, chosen_g, pieces[j])
+            _write_after(Y, T, P, mover, f, tok, F, TK, NK, TV, TM, r)
+        r += 1
+    return k, cnt, pieces
+
+
+class Batch:
+    """学習の材料（局面の価値の行と、方策の行のまとまり）。"""
+
+    def __init__(self, cap_pos, cap_rows):
+        self.VF = np.zeros((cap_pos, 2, NF))
+        self.VT = np.zeros((cap_pos, 2, TW), np.int16)
+        self.VN = np.zeros((cap_pos, 2), np.int16)
+        self.Z = np.zeros(cap_pos)
+        self.F = np.zeros((cap_rows, NF), np.float32)
+        self.TK = np.zeros((cap_rows, 2, TW), np.int16)
+        self.NK = np.zeros((cap_rows, 2), np.int16)
+        self.TV = np.zeros(cap_rows)
+        self.TM = np.zeros(cap_rows, np.int8)
+        self.PI = np.zeros(cap_rows)  # 方策の目標（まとまりの中で和1）
+        self.gstart = []  # まとまりの開始行
+        self.gpos = []  # まとまりの局面
+        self.n = 0
+        self.r = 0
+
+
+def load_positions(fast, path, batch: Batch, games=None, rng=None):
+    """npz の記録を再生して batch に足す（入りきらない局は残す）。戻り値は使った局の数。"""
+    d = np.load(path)
+    decks, moves, moff, z = d["decks"], d["moves"], d["moff"], d["z"]
+    full_t, foff, pv, poff, mv = d["full_t"], d["foff"], d["pv"], d["poff"], d["mv"]
+    sc = fast.scratch
+    T, P = fast.T, fast.P
+    idx = range(len(decks)) if games is None else games
+    used = 0
+    vt = np.zeros((2, NF))
+    for gi in idx:
+        need_pos = int(foff[gi + 1] - foff[gi])
+        need_rows = int(poff[foff[gi + 1]] - poff[foff[gi]]) + need_pos * MAXP
+        if batch.n + need_pos > len(batch.Z) or batch.r + need_rows > len(batch.TV):
+            break
+        S = fast.new_game(list(decks[gi]))
+        fl = {int(full_t[q]): q for q in range(foff[gi], foff[gi + 1])}
+        for t in range(int(moff[gi + 1] - moff[gi])):
+            cell, g, piece = (int(x) for x in moves[moff[gi] + t])
+            if t in fl:
+                q = fl[t]
+                b = batch
+                k, cnt, pieces = extract(
+                    S, T, P, cell, g, sc.stamp, sc.stamp_box, sc.out_cell, sc.out_g,
+                    vt, b.VT[b.n], b.VN[b.n], b.F, b.TK, b.NK, b.TV, b.TM, b.r,
+                )  # fmt: skip
+                b.VF[b.n] = vt
+                b.Z[b.n] = z[gi]
+                visits = pv[poff[q] : poff[q + 1]].astype(float)
+                if len(visits) != k or visits.sum() <= 0:
+                    # 記録と再生が食い違う局面は学びに使わない（1局面の不一致で学習役全体を止めない）
+                    print(
+                        f"記録の配置の数が合いません（局 {gi} 手 {t}: {len(visits)} と {k}）。飛ばします"
+                    )
+                    apply_move(
+                        S, T, P, cell, g, piece, sc.stamp, sc.stamp_box, sc.out_cell, sc.out_g
+                    )
+                    continue
+                b.PI[b.r : b.r + k] = visits / visits.sum()
+                b.gstart.append(b.r)
+                b.gpos.append(b.n)
+                mvis = np.array([mv[q, pieces[j] + 1] for j in range(cnt)], float)
+                if cnt > 1 and mvis.sum() > 0:
+                    b.PI[b.r + k : b.r + k + cnt] = mvis / mvis.sum()
+                    b.gstart.append(b.r + k)
+                    b.gpos.append(b.n)
+                    b.r += k + cnt
+                else:
+                    b.r += k
+                b.n += 1
+            apply_move(S, T, P, cell, g, piece, sc.stamp, sc.stamp_box, sc.out_cell, sc.out_g)
+        used += 1
+    return used
+
+
+# ---- 学習（numpy・scipy の疎行列） -----------------------------------------------------
+
+
+def _crelu(x):
+    return np.clip(x, 0.0, 1.0)
+
+
+def _mlp_fwd(W, b, w, x, y):
+    h = np.concatenate([x, y], 1)
+    hc = _crelu(h)
+    z = hc @ W + b
+    zc = _crelu(z)
+    return zc @ w, (h, hc, z, zc)
+
+
+def _mlp_bwd(W, w, c, dout, g, kW, kb, kw):
+    h, hc, z, zc = c
+    g[kw] += zc.T @ dout
+    dz = np.outer(dout, w) * ((z > 0) & (z < 1))
+    g[kW] += hc.T @ dz
+    g[kb] += dz.sum(0)
+    dh = (dz @ W.T) * ((h > 0) & (h < 1))
+    H = dh.shape[1] // 2
+    return dh[:, :H], dh[:, H:]
+
+
+def _csr(tok, cnt, nt):
+    import scipy.sparse as sp
+
+    cnt = cnt.astype(np.int64)
+    mask = np.arange(tok.shape[1])[None, :] < cnt[:, None]
+    indptr = np.concatenate([[0], np.cumsum(cnt)])
+    ind = tok[mask].astype(np.int64)
+    return sp.csr_matrix((np.ones(len(ind)), ind, indptr), shape=(len(cnt), nt))
+
+
+class Learner:
+    """Adam で方策と価値を学ぶ。埋め込みは出てきた行だけ動かす（LazyAdam）。"""
+
+    def __init__(self, p, lr=1e-3, lin_lr=1e-4, l2=1e-6, cv=0.01):
+        self.d = unpack(np.asarray(p, float))
+        self.lr, self.lin_lr, self.l2, self.cv = lr, lin_lr, l2, cv
+        self.m1 = {k: np.zeros_like(v) for k, v in self.d.items()}
+        self.m2 = {k: np.zeros_like(v) for k, v in self.d.items()}
+        self.step = 0
+
+    def packed(self):
+        return pack(self.d)
+
+    def _value(self, F, M1, M2):
+        d = self.d
+        a1 = M1 @ d["E"] + d["b0"]
+        a2 = M2 @ d["E"] + d["b0"]
+        o1, c1 = _mlp_fwd(d["W1"], d["b1"], d["w2"], a1, a2)
+        o2, c2 = _mlp_fwd(d["W1"], d["b1"], d["w2"], a2, a1)
+        return F @ d["lin"] + o1 - o2, (a1, a2, c1, c2)
+
+    def _value_bwd(self, F, M1, M2, cache, dv, g):
+        d = self.d
+        _a1, _a2, c1, c2 = cache
+        g["lin"] += F.T @ dv
+        dx1, dy1 = _mlp_bwd(d["W1"], d["w2"], c1, dv, g, "W1", "b1", "w2")
+        dx2, dy2 = _mlp_bwd(d["W1"], d["w2"], c2, -dv, g, "W1", "b1", "w2")
+        return dx1 + dy2, dy1 + dx2  # d a1, d a2
+
+    def losses(self, b: Batch, pos):
+        """局面 pos（Batch の番号）の (価値の損失, 方策の損失, 勾配)。"""
+        d = self.d
+        nt = d["E"].shape[0]
+        g = {k: np.zeros_like(v) for k, v in d.items()}
+        gE_rows = []
+        # 価値: 両視点
+        F = np.concatenate([b.VF[pos, 0], b.VF[pos, 1]])
+        M1 = _csr(
+            np.concatenate([b.VT[pos, 0], b.VT[pos, 1]]),
+            np.concatenate([b.VN[pos, 0], b.VN[pos, 1]]),
+            nt,
+        )
+        M2 = _csr(
+            np.concatenate([b.VT[pos, 1], b.VT[pos, 0]]),
+            np.concatenate([b.VN[pos, 1], b.VN[pos, 0]]),
+            nt,
+        )
+        y = np.concatenate([b.Z[pos], -b.Z[pos]])
+        v, cache = self._value(F, M1, M2)
+        err = v - y
+        lv = float(np.mean(err**2))
+        dv = 2 * err * self.cv / len(y)
+        da1, da2 = self._value_bwd(F, M1, M2, cache, dv, g)
+        g["b0"] += da1.sum(0) + da2.sum(0)
+        gE = M1.T @ da1 + M2.T @ da2
+        gE_rows.append(M1.indices)
+        gE_rows.append(M2.indices)
+        # 方策: 局面に属するまとまり
+        gs = np.array(b.gstart + [b.r])
+        gp = np.array(b.gpos)
+        sel = np.flatnonzero(np.isin(gp, pos))
+        rows = np.concatenate([np.arange(gs[i], gs[i + 1]) for i in sel])
+        lens = gs[sel + 1] - gs[sel]
+        seg = np.repeat(np.arange(len(sel)), lens)
+        Fp = b.F[rows].astype(float)
+        P1 = _csr(b.TK[rows, 0], b.NK[rows, 0], nt)
+        P2 = _csr(b.TK[rows, 1], b.NK[rows, 1], nt)
+        term = b.TM[rows] == 1
+        va, cv_ = self._value(Fp, P1, P2)
+        va = np.where(term, b.TV[rows], va)
+        a1, a2 = cv_[0], cv_[1]
+        q, cq = _mlp_fwd(d["Wp"], d["bp"], d["wp"], a1, a2)
+        q = np.where(term, 0.0, q)
+        pa = d["pa"][0]
+        logit = pa * va + q
+        starts = np.concatenate([[0], np.cumsum(lens)[:-1]])
+        mx = np.maximum.reduceat(logit, starts)
+        e = np.exp(logit - mx[seg])
+        s = np.add.reduceat(e, starts)
+        prob = e / s[seg]
+        pi = b.PI[rows]
+        lp = float(-(pi * np.log(prob + 1e-12)).sum() / len(sel))
+        ent = float(-(pi * np.log(pi + 1e-12)).sum() / len(sel))
+        dl = (prob - pi) / len(sel)
+        g["pa"][0] += float((dl * va).sum())
+        dva = np.where(term, 0.0, dl * pa)
+        dq = np.where(term, 0.0, dl)
+        dp1, dp2 = _mlp_bwd(d["Wp"], d["wp"], cq, dq, g, "Wp", "bp", "wp")
+        dpa1, dpa2 = self._value_bwd(Fp, P1, P2, cv_, dva, g)
+        da1 = dp1 + dpa1
+        da2 = dp2 + dpa2
+        g["b0"] += da1.sum(0) + da2.sum(0)
+        gE = gE + P1.T @ da1 + P2.T @ da2
+        gE_rows += [P1.indices, P2.indices]
+        g["E"] = np.asarray(gE)
+        touched = np.unique(np.concatenate(gE_rows))
+        return lv, lp - ent, g, touched
+
+    def train(self, b: Batch, bs=64, rng=None, epochs=1):
+        """Batch の局面を bs 個ずつ学ぶ。戻り値 (価値の二乗誤差, 方策の KL) の平均。"""
+        rng = rng or np.random.default_rng()
+        LV, LP = [], []
+        for _ in range(epochs):
+            perm = rng.permutation(b.n)
+            for i in range(0, len(perm), bs):
+                lv, lp, g, touched = self.losses(b, perm[i : i + bs])
+                self._adam(g, touched)
+                LV.append(lv)
+                LP.append(lp)
+        return float(np.mean(LV)) if LV else float("nan"), float(np.mean(LP)) if LP else float(
+            "nan"
+        )
+
+    def _adam(self, g, touched):
+        self.step += 1
+        b1c, b2c = 1 - 0.9**self.step, 1 - 0.999**self.step
+        for k, x in self.d.items():
+            if k == "b2":
+                continue
+            lr = self.lin_lr if k in ("lin", "pa") else self.lr
+            if k == "E":
+                gk, m1, m2 = g[k][touched], self.m1[k][touched], self.m2[k][touched]
+            else:
+                gk, m1, m2 = g[k], self.m1[k], self.m2[k]
+            m1 = 0.9 * m1 + 0.1 * gk
+            m2 = 0.999 * m2 + 0.001 * gk**2
+            upd = lr * (m1 / b1c) / (np.sqrt(m2 / b2c) + 1e-8)
+            if k == "E":
+                self.m1[k][touched], self.m2[k][touched] = m1, m2
+                x[touched] -= upd + lr * self.l2 * x[touched]
+            else:
+                self.m1[k], self.m2[k] = m1, m2
+                if k in ("W1", "Wp"):
+                    upd = upd + lr * self.l2 * x
+                x -= upd
+
+
+class AZAgent:
+    """対戦用（`run_match.py` の az:sims=800,eval=網.npy）。雑音なし、最多訪問の手を指す。"""
+
+    def __init__(self, n_sims: int = 800, eval_path: str | None = None, seed: int = 0, **_):
+        from .fast import Fast
+
+        self.fast = Fast()
+        self.p = np.load(eval_path or "models/az_champion.npy")
+        assert is_az(self.p), "AlphaZero 型の網ではありません"
+        self.sims = int(n_sims)
+        self.sp = SelfPlay(self.fast, seed, sims_full=self.sims, noise_eps=0.0)
+        self.name = f"az:sims={self.sims}"
+
+    def choose(self, S):
+        k = self.sp.think(S, self.p, self.sims, 0.0)
+        j, piece = self.sp.pick(k, sample=False)
+        return int(self.sp.out_cell[j]), int(self.sp.out_g[j]), piece
+
+    def act(self, state, rng):
+        from .fast import C0, G, seed_rng
+        from .state import Move
+
+        moves = state.legal_moves()
+        if len(moves) == 1:
+            return moves[0]
+        seed_rng(rng.getrandbits(31))
+        self.sp.rng = np.random.default_rng(rng.getrandbits(31))
+        S = self.fast.new_game(state.deck, getattr(state, "komi", 0))
+        for x, y, ti, vi, piece in state.history:
+            self.fast.apply(S, x, y, ti, vi, piece)
+        cell, g, piece = self.choose(S)
+        vi = g - int(self.fast.T[11][state.current])
+        return Move(cell // G - C0, cell % G - C0, vi, None if piece < 0 else piece)

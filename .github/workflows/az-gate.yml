@@ -1,0 +1,138 @@
+name: az-gate
+
+# AlphaZero 型（az.yml、ブランチ az-state の az/current.npy）を今の「最強」と対戦させる判定（BACKLOG R-032）。
+# 1日1回、jobs 本 × 34山札 × 先後 = 408局（既定6本）。結果はブランチ az-gate の gate.md に1行ずつたまる。
+# 勝率の95%区間の下が0.5を上回ったら「候補」として Issue で知らせる（採用の前に新しい山札でもう400局確かめる）。
+
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+    inputs:
+      jobs:
+        description: "同時に回すジョブの数（1ジョブ68局、6本で408局）"
+        default: "6"
+      sims:
+        description: "AlphaZero 型の1手の探索回数"
+        default: "800"
+      cand:
+        description: "判定する網（ブランチ az-state の中のパス）"
+        default: "az/current.npy"
+
+concurrency:
+  group: az-gate
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.s.outputs.shards }}
+      ok: ${{ steps.w.outputs.ok }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: s
+        env:
+          JOBS: ${{ inputs.jobs || '6' }}
+        run: echo "shards=$(python3 -c "import json,os;print(json.dumps(list(range(int(os.environ['JOBS'])))))")" >> "$GITHUB_OUTPUT"
+      - name: 判定する網を取る（全ジョブが同じ網を使うように）
+        id: w
+        env:
+          CAND: ${{ inputs.cand || 'az/current.npy' }}
+        run: |
+          if git fetch -q --depth 1 origin az-state 2>/dev/null; then
+            git archive FETCH_HEAD az | tar x
+            mkdir -p gate && cp "$CAND" gate/cand.npy && cp az/state.json gate/state.json
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::az-state がまだ無いので判定しません"
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.w.outputs.ok == 'true'
+        with:
+          name: azgate-cand
+          path: gate/
+          retention-days: 7
+
+  play:
+    needs: prep
+    if: needs.prep.outputs.ok == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJson(needs.prep.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: azgate-cand
+          path: gate
+      - name: 対戦（A = AlphaZero 型、B = 今の最強）
+        env:
+          SIMS: ${{ inputs.sims || '800' }}
+        run: |
+          # 山札は実行ごとに変える（同じ山札を何度も使って選び過ぎないように）
+          start=$(( 500000 + (GITHUB_RUN_ID % 100000) * 1000 + ${{ matrix.shard }} * 34 ))
+          strong="fmcts:sims=12000,depth=10,eval=models/eval_champion.npy,eg=3,rsel=0.8,rk=6,rr=2,rb=3"
+          mkdir -p out
+          timeout 330m python scripts/run_match.py "az:sims=$SIMS,eval=gate/cand.npy" "$strong" \
+            --seeds 34 --start "$start" --workers "$(nproc)" --log "out/m${{ matrix.shard }}.jsonl" || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: azgate-log-${{ matrix.shard }}
+          path: out/m*.jsonl
+          retention-days: 7
+
+  summary:
+    needs: [prep, play]
+    if: always() && needs.prep.outputs.ok == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: azgate-*
+          path: dl
+          merge-multiple: true
+      - name: 集計して az-gate ブランチに残す
+        id: g
+        run: |
+          mkdir -p hist
+          if git fetch -q --depth 1 origin az-gate 2>/dev/null; then git archive FETCH_HEAD | tar x -C hist; fi
+          python scripts/az_train.py gate --logs dl/m*.jsonl --cand dl/cand.npy --state dl/state.json \
+            --root hist --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+      - name: 保存する
+        run: |
+          cd hist
+          git init -q
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "AlphaZero 型の判定 $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:az-gate
+      - name: 候補が出たら Issue で知らせる
+        if: steps.g.outputs.pass == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          source scripts/gh_retry.sh
+          gh_issue_create_once "AlphaZero 型: 最強に勝つ候補（${{ steps.g.outputs.label }}）" hist/issue.md >/dev/null

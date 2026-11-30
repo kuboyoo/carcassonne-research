@@ -366,21 +366,33 @@ class Learner:
             loss += float((err**2).sum())
             dv = 2 * err / len(rows)
             gr = net.backward(dv, c)
-            gr["E"] += self.l2 * net.E
-            gr["W1"] += self.l2 * net.W1
             if self.train_lin:
                 gr["lin"] = args[0][rows].T @ dv
             self.step += 1
+            b1c, b2c = 1 - 0.9**self.step, 1 - 0.999**self.step
+            # 埋め込み E は、この組に出てきたトークンの行だけ動かす（LazyAdam）。
+            # 2026-11-30 点検: L2 を勾配に足して全部の行を Adam に通していたため、出てこないトークンの行が
+            # 毎歩ほぼ lr ずつ0へ引かれ（Adam は勾配の大きさで割るので L2 が小さくても効く）、学んだ埋め込みが消えていた。
+            # L2 は Adam の外で小さく掛ける（AdamW と同じ考え方）。
+            tok = np.unique(np.concatenate([c[3], c[5]]))
             for k in self.names:
                 lr = self.lin_lr if k == "lin" else self.lr
-                self.m1[k] = 0.9 * self.m1[k] + 0.1 * gr[k]
-                self.m2[k] = 0.999 * self.m2[k] + 0.001 * gr[k] ** 2
-                upd = (
-                    lr
-                    * (self.m1[k] / (1 - 0.9**self.step))
-                    / (np.sqrt(self.m2[k] / (1 - 0.999**self.step)) + 1e-8)
-                )
-                setattr(net, k, getattr(net, k) - upd)
+                x = getattr(net, k)
+                if k == "E":
+                    g, m1, m2 = gr[k][tok], self.m1[k][tok], self.m2[k][tok]
+                else:
+                    g, m1, m2 = gr[k], self.m1[k], self.m2[k]
+                m1 = 0.9 * m1 + 0.1 * g
+                m2 = 0.999 * m2 + 0.001 * g**2
+                upd = lr * (m1 / b1c) / (np.sqrt(m2 / b2c) + 1e-8)
+                if k == "E":
+                    self.m1[k][tok], self.m2[k][tok] = m1, m2
+                    x[tok] -= upd + lr * self.l2 * x[tok]
+                else:
+                    self.m1[k], self.m2[k] = m1, m2
+                    if k == "W1":
+                        upd = upd + lr * self.l2 * x
+                    setattr(net, k, x - upd)
         return loss / max(1, len(tgt))
 
     def packed(self):
