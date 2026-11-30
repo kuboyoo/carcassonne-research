@@ -57,7 +57,11 @@ once() {  # FAKE_FAIL_ONCE に書いたコマンドは、1回目だけ 504 で�
 }
 case "$1 $2" in
   "workflow run") once dispatch; echo "https://github.com/o/r/actions/runs/$((RANDOM + 100))" ;;
-  "run view") echo "completed ${FAKE_CONCLUSION:-success} $(git rev-parse HEAD)" ;;
+  "run view")  # FAKE_STATES に書いた順に答え（例 "queued queued in_progress"）、使い切ったら completed
+    n=$(cat "$GH_LOG.view" 2>/dev/null || echo 0); echo $((n + 1)) > "$GH_LOG.view"
+    read -r -a states <<<"${FAKE_STATES:-}"
+    if [ "$n" -lt "${#states[@]}" ]; then echo "${states[$n]}  $(git rev-parse HEAD)"
+    else echo "completed ${FAKE_CONCLUSION:-success} $(git rev-parse HEAD)"; fi ;;
   "pr list") [ -e "$GH_LOG.pr" ] && echo "https://github.com/o/r/pull/1"; true ;;
   "pr create") touch "$GH_LOG.pr"; once pr_create; echo "https://github.com/o/r/pull/1" ;;
   "pr merge") once pr_merge; true ;;
@@ -174,3 +178,35 @@ def test_transient_504_is_retried_without_a_second_pr(tmp_path):
     log = calls(tmp_path)
     assert sum(c.startswith("gh pr create") for c in log) == 1, "PR を2回作ろうとした"
     assert "マージしました" in r.stdout
+
+
+def test_waiting_for_a_runner_does_not_count_as_running(tmp_path):
+    """Actions の枠が詰まった夜、検査が44分空きを待ち、通る検査を「時間切れ」にした（2026-11-30 Issue #311）。
+    空き待ちの時間は、動き出してからの上限（CHECK_TIMEOUT）に数えない。"""
+    _origin, work = new_change(tmp_path)
+
+    r = run(work, tmp_path, FAKE_STATES="queued queued queued", CHECK_TIMEOUT="0")
+
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "マージしました" in r.stdout
+
+
+def test_too_long_a_wait_for_a_runner_still_stops(tmp_path):
+    origin, work = new_change(tmp_path)
+
+    r = run(work, tmp_path, FAKE_STATES="queued " * 50, CHECK_QUEUE_TIMEOUT="0")
+
+    assert r.returncode == 1
+    assert "空き待ちで時間切れ" in r.stdout
+    assert not any(c.startswith("gh pr create") for c in calls(tmp_path))
+    assert git(origin, "for-each-ref", "refs/heads/auto/") == "", "通らなかったブランチを残した"
+
+
+def test_a_check_running_too_long_stops(tmp_path):
+    _origin, work = new_change(tmp_path)
+
+    r = run(work, tmp_path, FAKE_STATES="in_progress " * 50, CHECK_TIMEOUT="0")
+
+    assert r.returncode == 1
+    assert "(時間切れ)" in r.stdout
+    assert not any(c.startswith("gh pr create") for c in calls(tmp_path))

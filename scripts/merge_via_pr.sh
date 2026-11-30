@@ -27,7 +27,11 @@ body_file=${3:-}
 # 自動で入れてよいのは生成物だけ（重み・公開ページ・クイズ・コツ集の保留メモ・人から受け取った棋譜）
 AUTO_PATHS=${AUTO_PATHS:-'^(docs/|models/eval_champion\.(npy|json)$|data/puzzles\.json$|data/tips_blocked\.json$|data/human_games\.jsonl$)'}
 CHECK_WORKFLOWS=${CHECK_WORKFLOWS:-"test.yml secret-scan.yml"}
-CHECK_TIMEOUT=${CHECK_TIMEOUT:-2400} # 検査を待つ上限（秒）
+# 検査を待つ上限（秒）。空き待ち（queued）と、動き出してから（in_progress）を分けて数える。
+# 前は合わせて40分で、Actions の枠が詰まった夜に検査が44分空きを待ち、通る検査を時間切れにした（2026-11-30 Issue #311）。
+# 合わせて80分は、呼ぶジョブのいちばん短い timeout-minutes（human-games の90分）より短くしておく。
+CHECK_QUEUE_TIMEOUT=${CHECK_QUEUE_TIMEOUT:-3000} # 空きを待つ上限（全部の検査で合わせて）
+CHECK_TIMEOUT=${CHECK_TIMEOUT:-1800}             # 1つの検査が動き出してから終わるまでの上限（test は約10分）
 CHECK_POLL=${CHECK_POLL:-20}
 # shellcheck source=scripts/gh_retry.sh
 source "$(dirname "$0")/gh_retry.sh"
@@ -78,10 +82,11 @@ for wf in $CHECK_WORKFLOWS; do
   echo "検査 $wf: ${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY:-}/actions/runs/${runs[$wf]}"
 done
 
-deadline=$(($(date +%s) + CHECK_TIMEOUT))
+queue_deadline=$(($(date +%s) + CHECK_QUEUE_TIMEOUT))
 failed=""
 for wf in $CHECK_WORKFLOWS; do
   id=${runs[$wf]}
+  run_deadline=""
   while :; do
     state=$(ghr gh run view "$id" --json status,conclusion,headSha --jq '"\(.status) \(.conclusion) \(.headSha)"' || echo "unknown")
     read -r status conclusion head <<<"$state"
@@ -90,8 +95,15 @@ for wf in $CHECK_WORKFLOWS; do
       if [ "$head" != "$sha" ]; then failed="$failed $wf(別のコミット $head)"; fi
       break
     fi
-    if [ "$(date +%s)" -ge "$deadline" ]; then
-      failed="$failed $wf(時間切れ)"
+    now=$(date +%s)
+    if [ "$status" = in_progress ]; then
+      [ -n "$run_deadline" ] || run_deadline=$((now + CHECK_TIMEOUT))
+      if [ "$now" -ge "$run_deadline" ]; then
+        failed="$failed $wf(時間切れ)"
+        break
+      fi
+    elif [ "$now" -ge "$queue_deadline" ]; then
+      failed="$failed $wf(空き待ちで時間切れ)"
       break
     fi
     sleep "$CHECK_POLL"
