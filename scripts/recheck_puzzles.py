@@ -16,6 +16,7 @@
 
 終盤編の問題（"exact": true）は、AIではなく終局までの読み切り（`endgame.solve`）で各選択肢の勝つ確率を
 計算し直す。答えはAIの強さに依らないが、ルールやエンジンを変えたときの確かめになる。
+`"obj": "diff"` の問題（勝ち負けが動かない局面、R-020）は、勝つ確率の代わりに終局の点差の期待値（`diff`）で比べる。
 """
 
 from __future__ import annotations
@@ -71,24 +72,29 @@ def recheck(p: dict, sims: int = 12000) -> dict:
 
 
 def recheck_exact(p: dict) -> dict:
-    """終盤編の問題を読み切り直す（各選択肢の勝つ確率。正解＝先頭の選択肢が最大のままか）。"""
+    """終盤編の問題を読み切り直す（各選択肢の勝つ確率。正解＝先頭の選択肢が最大のままか）。
+
+    "obj": "diff" の問題は、終局の点差の期待値（diffs）で比べる。勝つ確率（wins）はどちらでも書き直す。"""
     import endgame_quiz
 
     from carcassonne.webplay import make_agent
 
     fast = make_agent("strong").fast
     S = endgame_quiz.fast_state(fast, p)
-    wins = [
-        round(endgame_quiz.exact_win(fast, S, [x, y, p["current"], vi, piece]), 6)
-        for x, y, vi, piece in (o["move"] for o in p["options"])
+    moves = [
+        [x, y, p["current"], vi, piece] for x, y, vi, piece in (o["move"] for o in p["options"])
     ]
-    top = max(range(len(wins)), key=lambda i: (wins[i], -i))
-    return {
-        "id": p["id"],
-        "wins": wins,
-        "best_ok": top == 0 and all(w < wins[0] for w in wins[1:]),
-        "top": top,
-    }
+    wins = [round(endgame_quiz.exact_value(fast, S, m, "win"), 6) for m in moves]
+    out = {"id": p["id"], "wins": wins}
+    vals = wins
+    if p.get("obj") == "diff":
+        vals = out["diffs"] = [
+            round(endgame_quiz.exact_value(fast, S, m, "diff"), 6) for m in moves
+        ]
+    top = max(range(len(vals)), key=lambda i: (vals[i], -i))
+    out["best_ok"] = top == 0 and all(v < vals[0] for v in vals[1:])
+    out["top"] = top
+    return out
 
 
 def reason(r: dict) -> str:
@@ -127,12 +133,15 @@ def apply_results(puzzles: list[dict], results: list[dict], ai: dict) -> list[st
         if "wins" in r:  # 終盤編（読み切り）
             for o, w in zip(p["options"], r["wins"]):
                 o["win"] = w
+            for o, d in zip(p["options"], r.get("diffs", [])):
+                o["diff"] = d
             p["checked_by"] = {"name": "読み切り", "date": ai.get("date")}
             if r["best_ok"]:
                 p.pop("disputed", None)
             else:
                 # 読み切りは世代に依らないので、外さず人に見直してもらう
-                p["disputed"] = f"読み切り: 選択肢{r['top'] + 1}の勝つ確率が最大"
+                what = "終局の点差" if "diffs" in r else "勝つ確率"
+                p["disputed"] = f"読み切り: 選択肢{r['top'] + 1}の{what}が最大"
                 bad.append(p["id"])
             continue
         for o, d, v in zip(p["options"], r["diffs"], r["visits"]):
@@ -166,10 +175,8 @@ def main() -> None:
         results += pool.map(recheck_exact, [p for p in todo if p.get("exact")])
     for r in results:
         if "wins" in r:
-            print(
-                f"{r['id']}: {'OK' if r['best_ok'] else 'NG'} 勝つ確率 {r['wins']}（読み切り）",
-                flush=True,
-            )
+            vals = f"点差 {r['diffs']}" if "diffs" in r else f"勝つ確率 {r['wins']}"
+            print(f"{r['id']}: {'OK' if r['best_ok'] else 'NG'} {vals}（読み切り）", flush=True)
             continue
         mark = "OK" if r["best_ok"] else f"NG（{reason(r)}）"
         extra = "" if r["ai_top_listed"] else "（AIの一番手は選択肢の外）"

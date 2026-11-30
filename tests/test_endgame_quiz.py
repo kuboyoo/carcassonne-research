@@ -47,3 +47,42 @@ def test_page_data_and_order():
     assert ex and all("win" in o for q in ex for o in q["options"])
     # 終盤編は AI の世代の一文に混ぜない（読み切りなのでAIに依らない）
     assert "読み切り" not in build_puzzles.ai_note(PUZ)
+
+
+def test_diff_objective_puzzles():
+    """勝ち負けが動かない局面の問題（"obj": "diff"、R-020）は、読み切りの終局の点差で正解が1つに決まる。"""
+    diff = [p for p in EXACT if p.get("obj") == "diff"]
+    assert diff
+    for p in diff:
+        r = recheck_puzzles.recheck_exact(p)
+        assert r["best_ok"], p["id"]
+        assert r["diffs"] == [o["diff"] for o in p["options"]], p["id"]
+        q = build_puzzles.to_page(p)
+        assert q["obj"] == "diff" and all("diff" in o for o in q["options"])
+
+
+def test_human_game_puzzles_match_the_record():
+    """人の棋譜から作った問題（R-020）は、その対局のその手の局面で、人が実際に指した手は正解ではない。"""
+    hum = [p for p in EXACT if str(p.get("source", "")).startswith("human:")]
+    assert len(hum) >= 2
+    for p in hum:
+        _, key, ply = p["source"].split(":")
+        r = endgame_quiz.human_record(key, int(ply))
+        assert r["deck"] == p["deck"] and r["history"] == p["history"], p["id"]
+        h = r["human"]
+        assert p["options"][p["human_move"]]["move"] == [h[0], h[1], h[3], h[4]]
+        assert p["human_move"] != 0, p["id"]
+        # 人の名前は持たない（棋譜のキーと手数だけ）
+        assert not any(k in p for k in ("name", "player_name", "author"))
+
+
+def test_last_tile_facts_do_not_count_final_scoring_as_immediate():
+    """最後の1枚の手の「置いた直後の点」に終局の得点（未完成・草原）を入れない（R-020 で +40点と出ていた）。"""
+    last = [p for p in EXACT if p["deck_left"] == 0]
+    assert last
+    for p in last:
+        for o in p["options"]:
+            f = o["facts"]
+            assert f.get("ends_game"), p["id"]
+            assert (f["gain_me"], f["gain_opp"]) == (f["proj_me"], f["proj_opp"]), p["id"]
+            assert not (f["meeple"] or {}).get("returned"), p["id"]

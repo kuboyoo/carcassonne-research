@@ -6,7 +6,7 @@
 data/puzzles.json は scripts/make_puzzles.py の候補から採用した局面に、題名・問題文・解説を
 書き足したもの。英語ページ（docs/en/quiz.html）の文は各問題の "en"（title・prompt・explain・lesson・notes）。
 "level": "入門" の問題は先頭にまとめて出す（無ければ実戦編）。"exact": true の問題（終盤編、scripts/endgame_quiz.py）は
-最後にまとめ、選択肢を終局まで読み切った勝つ確率（各選択肢の "win"）で比べる。選択肢の並びは問題ごとに固定の乱数で入れ替える（正解がいつもAにならないように）。
+最後にまとめ、選択肢を終局まで読み切った勝つ確率（各選択肢の "win"）で比べる（"obj": "diff" の問題は終局の点差 "diff"）。選択肢の並びは問題ごとに固定の乱数で入れ替える（正解がいつもAにならないように）。
 """
 
 from __future__ import annotations
@@ -60,6 +60,8 @@ def to_page(p: dict, lang: str = "ja") -> dict:
     out["level"] = "intro" if p.get("level") == "入門" else "real"
     if p.get("exact"):  # 終盤の問題: 選択肢を読み切りの勝つ確率（win）で比べる
         out["exact"] = True
+        if p.get("obj") == "diff":  # 勝ち負けが動かない局面: 終局の点差（diff、読み切り）で比べる
+            out["obj"] = "diff"
     opts = [json.loads(json.dumps(o)) for o in p["options"]]  # 先頭が最善手
     for o, note in zip(opts, p.get("notes", [])):
         o["note"] = note

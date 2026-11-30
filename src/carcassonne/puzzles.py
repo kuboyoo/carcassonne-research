@@ -86,18 +86,31 @@ def move_facts(st: State, move: Move) -> dict:
     nxt = st.copy()
     nxt.apply(move)
     proj_after = nxt.projected_scores()
+    # 最後の1枚で終局すると scores に終局の得点（未完成・草原）まで入る。それは「置いた直後の点」ではないので、
+    # 終局する手は「その手で終局の得点がどれだけ動いたか」（予測得点の変化）を直後の点として扱う（R-020）。
+    ends = nxt.over
     facts: dict = {
-        "gain_me": nxt.scores[me] - before[me],
-        "gain_opp": nxt.scores[1 - me] - before[1 - me],
+        "gain_me": (proj_after[me] - proj_before[me]) if ends else nxt.scores[me] - before[me],
+        "gain_opp": (
+            (proj_after[1 - me] - proj_before[1 - me])
+            if ends
+            else nxt.scores[1 - me] - before[1 - me]
+        ),
         "proj_me": proj_after[me] - proj_before[me],
         "proj_opp": proj_after[1 - me] - proj_before[1 - me],
         "meeple": None,
     }
+    if ends:
+        facts["ends_game"] = True
     if move.piece is not None:
         p = v.pieces[move.piece]
         r = nxt._find(nxt.tile_nodes[(move.x, move.y)][move.piece])
         m = nxt.meeples[r]
-        info = {"kind": p.kind, "kind_ja": KIND_JA[p.kind], "returned": m[me] == 0}
+        # 終局で数えて外したミープルは「すぐ戻る」ではない
+        info = {"kind": p.kind, "kind_ja": KIND_JA[p.kind], "returned": m[me] == 0 and not ends}
+        if ends:
+            facts["meeple"] = info
+            return facts
         if p.kind in (CITY, ROAD) and m[me] > 0:
             info["tiles"] = len(nxt.tiles[r])
             info["shared"] = m[1 - me] > 0

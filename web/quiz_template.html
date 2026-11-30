@@ -135,7 +135,7 @@ __SITE_NAV__
     「この手を選んだ場合の最終的な点差（あなた−相手）」です。山札の順番は分からない前提で計算しているので、
     実際の対局ではAIの予想どおりにならないこともあります。数点の差は「どちらも悪くない」くらいに受け取ってください。
     __AI_NOTE__
-    終盤編の勝つ確率はAIの予想ではなく、残りのタイルのすべての引き方と、両者のすべての手を終局まで読み切った値です（山札の順番は分からないので、残りのタイルはどれも同じ確率で出るとして計算）。
+    終盤編の勝つ確率（と終局の点差）はAIの予想ではなく、残りのタイルのすべての引き方と、両者のすべての手を終局まで読み切った値です（山札の順番は分からないので、残りのタイルはどれも同じ確率で出るとして計算）。
   </footer>
   __SITE_SUPPORT__
 </div>
@@ -310,11 +310,15 @@ function optLabel(o) {
 }
 function optSub(o) {
   const f = o.facts, parts = [];
-  if (f.gain_me || f.gain_opp) parts.push(`置いた直後に あなた+${f.gain_me}点` + (f.gain_opp ? `・相手+${f.gain_opp}点` : ""));
+  // 最後の1枚（ends_game）は、その手で終局の得点がどれだけ動くか
+  if (f.ends_game) parts.push(`終局の見込み あなた${f.gain_me >= 0 ? "+" : "−"}${Math.abs(f.gain_me)}点` + (f.gain_opp ? `・相手${f.gain_opp >= 0 ? "+" : "−"}${Math.abs(f.gain_opp)}点` : ""));
+  else if (f.gain_me || f.gain_opp) parts.push(`置いた直後に あなた+${f.gain_me}点` + (f.gain_opp ? `・相手+${f.gain_opp}点` : ""));
   if (f.meeple && f.meeple.returned) parts.push("ミープルはすぐ戻る");
   return parts.join(" ／ ") || "その場の得点なし";
 }
 const fmt = d => (d >= 0 ? "+" : "−") + Math.abs(d).toFixed(1);
+// 読み切りの点差（最後の1枚なら整数、引きが残ると .5 などになる）
+const fmtInt = d => (d >= 0 ? "+" : "−") + String(Math.round(Math.abs(d) * 10) / 10);
 function select(i) {
   sel = i; peek = null; draw();
   document.querySelectorAll(".opt").forEach((b, j) => b.classList.toggle("sel", j === i));
@@ -331,7 +335,7 @@ function render() {
   card.innerHTML = `
     <div class="eyebrow">${P.level === "intro" ? '<span class="lvl easy">入門</span>' : P.exact ? '<span class="lvl end">終盤</span>' : '<span class="lvl">実戦</span>'}問題 ${idx + 1} / ${PUZ.length} ・ 第${P.turn}手 ・ 山札の残り ${P.deck_left}枚</div>
     <h2>${P.title}</h2>
-    <p class="prompt">${P.prompt} <b>${P.exact ? "勝つ確率がいちばん高い手はどれでしょう？" : "AIならどの手を選ぶでしょう？"}</b></p>
+    <p class="prompt">${P.prompt} <b>${P.obj === "diff" ? "終局の点差がいちばん大きくなる手はどれでしょう？" : P.exact ? "勝つ確率がいちばん高い手はどれでしょう？" : "AIならどの手を選ぶでしょう？"}</b></p>
     <div class="situ">
       <canvas id="curTile" width="152" height="152" aria-label="引いたタイル"></canvas>
       <div class="who me">あなた（${colorJa(me)}）<b>${P.scores[me]}点</b>手持ちミープル ${P.supply[me]}</div>
@@ -342,8 +346,9 @@ function render() {
     <div class="row" id="actions"></div>
     <details${P.exact ? " open" : ""}><summary>山札に残っているタイル（公開情報）</summary><div id="remain"></div></details>`;
   $("curTile").getContext("2d").drawImage(tileCanvas(P.current, 0), 0, 0, 152, 152);
-  // 終盤の問題（exact）は、点差の予想ではなく終局まで読み切った勝つ確率（win）で比べる
-  const val = o => P.exact ? o.win * 100 : o.diff;
+  // 終盤の問題（exact）は、点差の予想ではなく終局まで読み切った勝つ確率（win）で比べる。
+  // 勝ち負けが動かない局面（obj: "diff"）は、読み切った終局の点差（diff）で比べる
+  const val = o => P.obj === "diff" ? o.diff : P.exact ? o.win * 100 : o.diff;
   const bestDiff = val(P.options[P.best]), worst = Math.min(...P.options.map(val));
   P.options.forEach((o, i) => {
     const b = document.createElement("button");
@@ -356,7 +361,9 @@ function render() {
     if (done) {
       html += `<small>${optSub(o)}</small>`;
       const gap = val(o) - bestDiff, w = worst < bestDiff ? 35 + 65 * (val(o) - worst) / (bestDiff - worst) : 100;
-      html += P.exact
+      html += P.obj === "diff"
+        ? `<small>終局の点差（終局まで読み切り） <b>${fmtInt(o.diff)}</b>${i === P.best ? "（最善）" : `（最善より ${Math.round(Math.abs(gap) * 10) / 10}点 少ない）`}${i === ans ? " ← あなたの答え" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`
+        : P.exact
         ? `<small>勝つ確率（終局まで読み切り） <b>${Math.round(val(o))}%</b>${i === P.best ? "（最善）" : `（最善より ${Math.round(Math.abs(gap))}ポイント低い）`}${i === ans ? " ← あなたの答え" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`
         : `<small>AIの予想点差 <b>${fmt(o.diff)}</b>${i === P.best ? "（最善）" : `（最善より ${Math.abs(gap).toFixed(1)}点 損）`}${i === ans ? " ← あなたの答え" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`;
       if (o.note) html += `<small>${o.note}</small>`;
@@ -491,6 +498,7 @@ function renderDaily() {
 { const ne = PUZ.filter(p => p.level === "intro").length, nx = PUZ.filter(p => p.exact).length;
   let t = ne ? ` 1〜${ne}問目は入門編（点線の番号）、そのあとは実戦編です。` : "";
   if (nx) t += ` 最後の${nx}問は終盤編で、山札の残りがわずかな局面を終局まで読み切り、勝つ確率がいちばん高い手を答えにしています。`;
+  if (PUZ.some(p => p.obj === "diff")) t += ` 勝ち負けがもう動かない局面は、終局の点差がいちばん大きい手を答えにしています。`;
   $("levels").textContent = t; }
 go(location.hash === "#today" ? TI : Math.max(0, PUZ.findIndex(p => answers[p.id] === undefined)));
 </script>
