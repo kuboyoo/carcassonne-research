@@ -54,7 +54,9 @@ from .fast_eval import NF, features_with, min_fit
 from .fast_mcts import copy_into, shuffle_rest
 from .nnue import MAXTOK, NTOK, tokens_with
 
-TAG = -31031.0  # パラメータ配列の先頭の目印
+TAG = -31032.0  # パラメータ配列の先頭の目印（勝ち負けの出口つき）
+TAG_OLD = -31031.0  # 勝ち負けの出口がない前の形（読むときに足す）
+SCORE_UTIL = 0.4  # 探索の報酬での点差の重み（勝率 1 に対して。KataGo の静的0.1＋動的0.3に合わせる）
 HEAD = 5  # TAG, H, H2, NTOK, HP
 MAXP = 10  # 1つの配置の断片の数の上限＋1（ミープルなし）
 MAXMOVES = 4096
@@ -65,11 +67,14 @@ MAXMOVES = 4096
 
 def sizes(H, H2, HP, nt=NTOK):
     return dict(  # noqa: C408
-        lin=NF, E=nt * H, b0=H, W1=2 * H * H2, b1=H2, w2=H2, b2=1, Wp=2 * H * HP, bp=HP, wp=HP, pa=1
-    )
+        lin=NF, E=nt * H, b0=H, W1=2 * H * H2, b1=H2, w2=H2, b2=1, Wp=2 * H * HP, bp=HP, wp=HP, pa=1,
+        ww=H2, wc=1,
+    )  # fmt: skip
 
 
-NAMES = ("lin", "E", "b0", "W1", "b1", "w2", "b2", "Wp", "bp", "wp", "pa")
+# ww・wc は勝ち負けの出口（KataGo と同じく、価値は「勝つ確率」と「点差」の両方を学ぶ）:
+#   勝つ確率のロジット = wc·V + ww·crelu(z(x, y)) − ww·crelu(z(y, x))（z は価値の網の隠れ層、V は点差の予測）
+NAMES = ("lin", "E", "b0", "W1", "b1", "w2", "b2", "Wp", "bp", "wp", "pa", "ww", "wc")
 
 
 def pack(d: dict) -> np.ndarray:
@@ -82,11 +87,15 @@ def unpack(p: np.ndarray) -> dict:
     H, H2, nt, HP = int(p[1]), int(p[2]), int(p[3]), int(p[4])
     shapes = dict(  # noqa: C408
         lin=(NF,), E=(nt, H), b0=(H,), W1=(2 * H, H2), b1=(H2,), w2=(H2,), b2=(1,),
-        Wp=(2 * H, HP), bp=(HP,), wp=(HP,), pa=(1,),
+        Wp=(2 * H, HP), bp=(HP,), wp=(HP,), pa=(1,), ww=(H2,), wc=(1,),
     )  # fmt: skip
     d = {}
     o = HEAD
     for k in NAMES:
+        if p[0] == TAG_OLD and k in ("ww", "wc"):
+            # 前の形: 勝つ確率 σ(V/10) = 0.5 + 0.5·tanh(V/20) から始める（前の探索の報酬と同じ）
+            d[k] = np.zeros(H2) if k == "ww" else np.array([0.1])
+            continue
         n = int(np.prod(shapes[k]))
         d[k] = np.array(p[o : o + n], float).reshape(shapes[k])
         o += n
@@ -94,7 +103,13 @@ def unpack(p: np.ndarray) -> dict:
 
 
 def is_az(p) -> bool:
-    return len(p) > HEAD and p[0] == TAG
+    return len(p) > HEAD and p[0] in (TAG, TAG_OLD)
+
+
+def upgrade(p) -> np.ndarray:
+    """前の形の網（勝ち負けの出口なし）を今の形にする。今の形ならそのまま返す。"""
+    p = np.asarray(p, float)
+    return pack(unpack(p)) if p[0] == TAG_OLD else p
 
 
 def init_from_nnue(nn: np.ndarray, H=64, H2=32, HP=32, seed=0) -> np.ndarray:
@@ -124,7 +139,7 @@ def init_from_nnue(nn: np.ndarray, H=64, H2=32, HP=32, seed=0) -> np.ndarray:
     d = dict(  # noqa: C408
         lin=lin, E=E, b0=b0, W1=W1, b1=b1, w2=w2, b2=np.array([b2]),
         Wp=rng.normal(0, 1 / np.sqrt(2 * H), (2 * H, HP)), bp=np.full(HP, 0.3), wp=np.zeros(HP),
-        pa=np.array([1 / 3]),
+        pa=np.array([1 / 3]), ww=np.zeros(H2), wc=np.array([0.1]),
     )  # fmt: skip
     return pack(d)
 
@@ -146,7 +161,9 @@ def _offsets(p):
     obp = oWp + 2 * H * HP
     owp = obp + HP
     opa = owp + HP
-    return H, H2, HP, oL, oE, ob0, oW1, ob1, ow2, ob2, oWp, obp, owp, opa
+    oww = opa + 1
+    owc = oww + H2
+    return H, H2, HP, oL, oE, ob0, oW1, ob1, ow2, ob2, oWp, obp, owp, opa, oww, owc
 
 
 @njit(cache=True)
@@ -184,8 +201,10 @@ def _mlp(p, oW, ob, ow, H, K, x, y):
 
 
 @njit(cache=True)
-def _mlp_pair(p, oW, ob, ow, H, K, x, y):
-    """g(x, y) − g(y, x) を1回の走査で（`_mlp` を2回呼ぶのと足し算の順まで同じなので、結果も完全に同じ）。"""
+def _mlp_pair(p, oW, ob, ow, oww, H, K, x, y):
+    """(g(x, y) − g(y, x), h(x, y) − h(y, x)) を1回の走査で。g は出口 ow、h は出口 oww（隠れ層は共通）。
+
+    `_mlp` を2回呼ぶのと足し算の順まで同じなので、結果も完全に同じ。"""
     z1 = np.empty(K)
     z2 = np.empty(K)
     for j in range(K):
@@ -210,18 +229,24 @@ def _mlp_pair(p, oW, ob, ow, H, K, x, y):
                 z2[j] += xi * p[obt + j]
     v1 = 0.0
     v2 = 0.0
+    w1 = 0.0
+    w2 = 0.0
     for j in range(K):
         if z1[j] > 0.0:
-            v1 += min(z1[j], 1.0) * p[ow + j]
+            c = min(z1[j], 1.0)
+            v1 += c * p[ow + j]
+            w1 += c * p[oww + j]
         if z2[j] > 0.0:
-            v2 += min(z2[j], 1.0) * p[ow + j]
-    return v1 - v2
+            c = min(z2[j], 1.0)
+            v2 += c * p[ow + j]
+            w2 += c * p[oww + j]
+    return v1 - v2, w1 - w2
 
 
 @njit(cache=True)
 def evaluate(S, T, P, me, p, f, tok, am, at, want_policy):
-    """(価値 V(S, me), 方策の頭 q(a_me, a_op)) を返す。want_policy=False なら q は0。"""
-    H, H2, HP, oL, oE, ob0, oW1, ob1, ow2, _ob2, oWp, obp, owp, _opa = _offsets(p)
+    """(価値 V(S, me), 方策の頭 q(a_me, a_op), me が勝つ確率のロジット) を返す。want_policy=False なら q は0。"""
+    H, H2, HP, oL, oE, ob0, oW1, ob1, ow2, _ob2, oWp, obp, owp, _opa, oww, owc = _offsets(p)
     NN = NT * P
     pts = np.zeros(NN, np.int32)
     end_points(S, T, P, pts)
@@ -235,11 +260,13 @@ def evaluate(S, T, P, me, p, f, tok, am, at, want_policy):
     _acc(p, oE, ob0, H, tok, n, am)
     n = tokens_with(S, T, P, 1 - me, tok, pts, mf)
     _acc(p, oE, ob0, H, tok, n, at)
-    v += _mlp_pair(p, oW1, ob1, ow2, H, H2, am, at)
+    dv, dw = _mlp_pair(p, oW1, ob1, ow2, oww, H, H2, am, at)
+    v += dv
+    w = p[owc] * v + dw
     q = 0.0
     if want_policy:
         q = _mlp(p, oWp, obp, owp, H, HP, am, at)
-    return v, q
+    return v, q, w
 
 
 @njit(cache=True)
@@ -296,7 +323,7 @@ def after_logit(
         Y[0][cell] = X[0][cell]
         return p[opa] * v
     apply_nodraw(Y, T, P, cell, g, piece)
-    v, q = evaluate(Y, T, P, mover, p, f, tok, am, at, True)
+    v, q, _ = evaluate(Y, T, P, mover, p, f, tok, am, at, True)
     Y[0][cell] = X[0][cell]
     return p[opa] * v + q
 
@@ -400,6 +427,7 @@ def search_tree(
         node = root_node if it > 0 else -1  # -1: 新しい配置の節点を作る（最初の反復は根）
         plen = 0
         leaf_v0 = 0.0
+        leaf_w0 = 0.5
         while True:
             if node < 0:
                 # 新しい配置の節点を作って葉にする（価値は網）
@@ -438,8 +466,9 @@ def search_tree(
                     par_e = pe[plen - 1]
                     sib[new] = ech[par_e]
                     ech[par_e] = new
-                v, _ = evaluate(W, T, P, 0, p, f, tok, am, at, False)
+                v, _, wl = evaluate(W, T, P, 0, p, f, tok, am, at, False)
                 leaf_v0 = v
+                leaf_w0 = 1.0 / (1.0 + np.exp(-wl))
                 pn[plen] = new
                 pe[plen] = -1
                 plen += 1
@@ -527,14 +556,15 @@ def search_tree(
             npl += 1
             if W[10][SC_OVER] != 0:
                 leaf_v0 = float(W[10][SC_S0] - W[10][SC_S1])
+                leaf_w0 = 1.0 if leaf_v0 > 0 else (0.0 if leaf_v0 < 0 else 0.5)
                 break
             tile = W[10][SC_CUR]
             ch = ech[best]
             while ch >= 0 and ktile[ch] != tile:
                 ch = sib[ch]
             node = ch  # 無ければ -1（作る）
-        # 逆伝播（報酬は点差の tanh、手番側の視点）
-        r0 = 0.5 + 0.5 * np.tanh(leaf_v0 / scale)
+        # 逆伝播（報酬は勝つ確率と点差の tanh の重み付き平均、KataGo と同じ。手番側の視点）
+        r0 = (leaf_w0 + SCORE_UTIL * (0.5 + 0.5 * np.tanh(leaf_v0 / scale))) / (1.0 + SCORE_UTIL)
         for q in range(plen):
             nd = pn[q]
             r = r0 if nmover[nd] == 0 else 1.0 - r0
@@ -687,6 +717,7 @@ class SelfPlay:
         return j, piece
 
     def play(self, p):
+        p = upgrade(p)
         sims_full, sims_fast, p_full, temp_moves, *_ = self.cfg
         noise = self.cfg[7]
         fast = self.fast
@@ -932,10 +963,15 @@ def _mlp_fwd(W, b, w, x, y):
     return zc @ w, (h, hc, z, zc)
 
 
-def _mlp_bwd(W, w, c, dout, g, kW, kb, kw):
+def _mlp_bwd(W, w, c, dout, g, kW, kb, kw, extra=()):
+    """逆伝播。extra は同じ隠れ層の別の出口 (dout2, w2, kw2) の並び（勝ち負けの出口）。"""
     h, hc, z, zc = c
     g[kw] += zc.T @ dout
-    dz = np.outer(dout, w) * ((z > 0) & (z < 1))
+    dzc = np.outer(dout, w)
+    for d2, w2, k2 in extra:
+        g[k2] += zc.T @ d2
+        dzc = dzc + np.outer(d2, w2)
+    dz = dzc * ((z > 0) & (z < 1))
     g[kW] += hc.T @ dz
     g[kb] += dz.sum(0)
     dh = (dz @ W.T) * ((h > 0) & (h < 1))
@@ -956,15 +992,35 @@ def _csr(tok, cnt, nt):
 class Learner:
     """Adam で方策と価値を学ぶ。埋め込みは出てきた行だけ動かす（LazyAdam）。"""
 
-    def __init__(self, p, lr=1e-3, lin_lr=1e-4, l2=1e-6, cv=0.01):
+    def __init__(self, p, lr=1e-3, lin_lr=1e-4, l2=1e-6, cv=0.01, cw=1.0):
         self.d = unpack(np.asarray(p, float))
-        self.lr, self.lin_lr, self.l2, self.cv = lr, lin_lr, l2, cv
+        self.lr, self.lin_lr, self.l2, self.cv, self.cw = lr, lin_lr, l2, cv, cw
         self.m1 = {k: np.zeros_like(v) for k, v in self.d.items()}
         self.m2 = {k: np.zeros_like(v) for k, v in self.d.items()}
         self.step = 0
 
     def packed(self):
         return pack(self.d)
+
+    def save_opt(self, path) -> None:
+        """Adam の状態（1次・2次の平均と歩数）を保存する。世代をまたいで引き継ぐ（AlphaZero・KataGo と同じく、学習は1本の続き）。"""
+        arrs = {f"m1_{k}": v for k, v in self.m1.items()} | {
+            f"m2_{k}": v for k, v in self.m2.items()
+        }
+        np.savez(path, step=np.array(self.step), **arrs)
+
+    def load_opt(self, path) -> bool:
+        """save_opt の状態を読む。網の形が変わっていたら読まずに False（新しく始める）。"""
+        z = np.load(path)
+        for k, v in self.d.items():
+            if f"m1_{k}" in z.files and z[f"m1_{k}"].shape != v.shape:
+                return False
+        for k in self.d:
+            if f"m1_{k}" in z.files:  # 新しく足した重み（勝ち負けの出口など）は0から
+                self.m1[k] = z[f"m1_{k}"].astype(float)
+                self.m2[k] = z[f"m2_{k}"].astype(float)
+        self.step = int(z["step"])
+        return True
 
     def _value(self, F, M1, M2):
         d = self.d
@@ -974,16 +1030,25 @@ class Learner:
         o2, c2 = _mlp_fwd(d["W1"], d["b1"], d["w2"], a2, a1)
         return F @ d["lin"] + o1 - o2, (a1, a2, c1, c2)
 
-    def _value_bwd(self, F, M1, M2, cache, dv, g):
+    def _win(self, v, cache):
+        """勝つ確率のロジット（評価の evaluate と同じ式）。"""
+        d = self.d
+        c1, c2 = cache[2], cache[3]
+        return d["wc"][0] * v + c1[3] @ d["ww"] - c2[3] @ d["ww"]
+
+    def _value_bwd(self, F, M1, M2, cache, dv, g, dw=None):
+        """dv は点差の予測への勾配、dw は勝つ確率のロジットの「網の部分」への勾配。"""
         d = self.d
         _a1, _a2, c1, c2 = cache
         g["lin"] += F.T @ dv
-        dx1, dy1 = _mlp_bwd(d["W1"], d["w2"], c1, dv, g, "W1", "b1", "w2")
-        dx2, dy2 = _mlp_bwd(d["W1"], d["w2"], c2, -dv, g, "W1", "b1", "w2")
+        e1 = () if dw is None else ((dw, d["ww"], "ww"),)
+        e2 = () if dw is None else ((-dw, d["ww"], "ww"),)
+        dx1, dy1 = _mlp_bwd(d["W1"], d["w2"], c1, dv, g, "W1", "b1", "w2", e1)
+        dx2, dy2 = _mlp_bwd(d["W1"], d["w2"], c2, -dv, g, "W1", "b1", "w2", e2)
         return dx1 + dy2, dy1 + dx2  # d a1, d a2
 
     def losses(self, b: Batch, pos):
-        """局面 pos（Batch の番号）の (価値の損失, 方策の損失, 勾配)。"""
+        """局面 pos（Batch の番号）の (点差の損失, 方策の損失, 勾配, 動かす埋め込みの行, 勝ち負けの損失)。"""
         d = self.d
         nt = d["E"].shape[0]
         g = {k: np.zeros_like(v) for k, v in d.items()}
@@ -1005,7 +1070,15 @@ class Learner:
         err = v - y
         lv = float(np.mean(err**2))
         dv = 2 * err * self.cv / len(y)
-        da1, da2 = self._value_bwd(F, M1, M2, cache, dv, g)
+        # 勝ち負け（引き分けは 0.5）の交差エントロピー
+        t = (y > 0) + 0.5 * (y == 0)
+        wl = self._win(v, cache)
+        pw = 1 / (1 + np.exp(-np.clip(wl, -30, 30)))
+        lw = float(-np.mean(t * np.log(pw + 1e-12) + (1 - t) * np.log(1 - pw + 1e-12)))
+        dwl = (pw - t) * self.cw / len(y)
+        g["wc"][0] += float((dwl * v).sum())
+        dv = dv + dwl * d["wc"][0]
+        da1, da2 = self._value_bwd(F, M1, M2, cache, dv, g, dwl)
         g["b0"] += da1.sum(0) + da2.sum(0)
         gE = M1.T @ da1 + M2.T @ da2
         gE_rows.append(M1.indices)
@@ -1049,22 +1122,25 @@ class Learner:
         gE_rows += [P1.indices, P2.indices]
         g["E"] = np.asarray(gE)
         touched = np.unique(np.concatenate(gE_rows))
-        return lv, lp - ent, g, touched
+        return lv, lp - ent, g, touched, lw
 
     def train(self, b: Batch, bs=64, rng=None, epochs=1):
-        """Batch の局面を bs 個ずつ学ぶ。戻り値 (価値の二乗誤差, 方策の KL) の平均。"""
+        """Batch の局面を bs 個ずつ学ぶ。戻り値 (点差の二乗誤差, 方策の KL, 勝ち負けの交差エントロピー) の平均。"""
         rng = rng or np.random.default_rng()
-        LV, LP = [], []
+        LV, LP, LW = [], [], []
         for _ in range(epochs):
             perm = rng.permutation(b.n)
             for i in range(0, len(perm), bs):
-                lv, lp, g, touched = self.losses(b, perm[i : i + bs])
+                lv, lp, g, touched, lw = self.losses(b, perm[i : i + bs])
                 self._adam(g, touched)
                 LV.append(lv)
                 LP.append(lp)
-        return float(np.mean(LV)) if LV else float("nan"), float(np.mean(LP)) if LP else float(
-            "nan"
-        )
+                LW.append(lw)
+
+        def mean(x):
+            return float(np.mean(x)) if x else float("nan")
+
+        return mean(LV), mean(LP), mean(LW)
 
     def _adam(self, g, touched):
         self.step += 1
@@ -1072,7 +1148,7 @@ class Learner:
         for k, x in self.d.items():
             if k == "b2":
                 continue
-            lr = self.lin_lr if k in ("lin", "pa") else self.lr
+            lr = self.lin_lr if k in ("lin", "pa", "wc") else self.lr
             if k == "E":
                 gk, m1, m2 = g[k][touched], self.m1[k][touched], self.m2[k][touched]
             else:
@@ -1099,6 +1175,7 @@ class AZAgent:
         self.fast = Fast()
         self.p = np.load(eval_path or "models/az_champion.npy")
         assert is_az(self.p), "AlphaZero 型の網ではありません"
+        self.p = upgrade(self.p)
         self.sims = int(n_sims)
         self.sp = SelfPlay(self.fast, seed, sims_full=self.sims, noise_eps=0.0)
         self.name = f"az:sims={self.sims}"

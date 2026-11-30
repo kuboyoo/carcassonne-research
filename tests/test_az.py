@@ -24,7 +24,7 @@ def test_init_keeps_nnue_value():
     p = _p()
     H = int(p[1])
     for me in range(2):
-        v, _ = az.evaluate(S, fast.T, fast.P, me, p, np.zeros(NF), np.empty(MAXTOK, np.int64),
+        v, _, _ = az.evaluate(S, fast.T, fast.P, me, p, np.zeros(NF), np.empty(MAXTOK, np.int64),
                            np.empty(H), np.empty(H), False)  # fmt: skip
         want = nnue_value(S, fast.T, fast.P, me, np.zeros(NF), w)
         assert abs(v - want) < 1e-8
@@ -162,3 +162,74 @@ def test_lazy_expansion_only_on_second_visit():
     assert len(lazy) > 0
     assert (nvis[lazy] <= 1).all()
     assert (nvis[d[ecnt[d] >= 0]] >= 1).all()
+
+
+def test_adam_state_round_trip(tmp_path):
+    """Adam の状態を保存して読み直すと、同じ続きの1歩になる（世代をまたいで学習を続ける）。"""
+    fast = Fast()
+    sp = az.SelfPlay(fast, 3, sims_full=16, sims_fast=4, p_full=0.5)
+    p = _p()
+    az.save_games(tmp_path / "g.npz", [sp.play(p) for _ in range(2)], {})
+    b = az.Batch(200, 40000)
+    az.load_positions(fast, tmp_path / "g.npz", b)
+    A = az.Learner(p)
+    A.train(b, bs=16, rng=np.random.default_rng(0))
+    A.save_opt(tmp_path / "adam.npz")
+    B = az.Learner(A.packed())
+    assert B.load_opt(tmp_path / "adam.npz") and B.step == A.step > 0
+    A.train(b, bs=16, rng=np.random.default_rng(1))
+    B.train(b, bs=16, rng=np.random.default_rng(1))
+    assert np.allclose(A.packed(), B.packed())
+
+
+def _old_format(p):
+    """勝ち負けの出口がない前の形（TAG_OLD）に戻す。"""
+    d = az.unpack(p)
+    head = np.array([az.TAG_OLD, *p[1 : az.HEAD]])
+    return np.concatenate([head] + [d[k].ravel() for k in az.NAMES if k not in ("ww", "wc")])
+
+
+def test_old_net_upgrades_to_same_win_curve():
+    """前の形の網は σ(V/10) の勝率で始まる（= 前の探索の報酬 0.5+0.5·tanh(V/20)）。"""
+    p = _p()
+    old = _old_format(p)
+    assert az.is_az(old)
+    q = az.upgrade(old)
+    assert q[0] == az.TAG and np.array_equal(q, p)
+    fast = Fast()
+    S = fast.new_game(az.SelfPlay(fast, 4).deck())
+    H = int(p[1])
+    v, _, w = az.evaluate(S, fast.T, fast.P, 0, q, np.zeros(NF), np.empty(MAXTOK, np.int64),
+                          np.empty(H), np.empty(H), False)  # fmt: skip
+    assert abs(1 / (1 + np.exp(-w)) - (0.5 + 0.5 * np.tanh(v / 20))) < 1e-12
+
+
+def test_win_head_gradient_matches_numeric(tmp_path):
+    """勝ち負けの出口を足した勾配を数値微分で確かめる（ww・wc・W1・b0）。"""
+    fast = Fast()
+    sp = az.SelfPlay(fast, 9, sims_full=8, sims_fast=4, p_full=0.5)
+    p = _p()
+    d = az.unpack(p)
+    d["ww"] = np.random.default_rng(0).normal(0, 0.3, d["ww"].shape)
+    p = az.pack(d)
+    az.save_games(tmp_path / "g.npz", [sp.play(p)], {})
+    b = az.Batch(200, 40000)
+    az.load_positions(fast, tmp_path / "g.npz", b)
+    pos = np.arange(min(6, b.n))
+    L = az.Learner(p, cv=0.0, cw=1.0)
+    _, _, g, _, _ = L.losses(b, pos)
+
+    def loss():  # 勾配は 点差(cv=0)＋方策の KL＋勝ち負け の和に対するもの
+        r = L.losses(b, pos)
+        return r[1] + r[4]
+
+    for k, idx in (("ww", 3), ("wc", 0), ("W1", 5), ("W1", 777), ("b0", 2)):
+        x = L.d[k].reshape(-1)
+        old = x[idx]
+        x[idx] = old + 1e-6
+        up = loss()
+        x[idx] = old - 1e-6
+        dn = loss()
+        x[idx] = old
+        num = (up - dn) / 2e-6
+        assert abs(num - g[k].reshape(-1)[idx]) < 1e-5 + 1e-3 * abs(num), k

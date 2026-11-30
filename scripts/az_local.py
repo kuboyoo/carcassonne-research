@@ -52,15 +52,15 @@ def push_result(name: str, npz: Path, info: dict) -> None:
     stem = f"{name}-{time.strftime('%Y%m%d%H%M%S', time.gmtime())}"
     keep: dict[str, list[str]] = {}
     ref = f"refs/remotes/origin/az-extra-{name}"
-    try:
+    # ブランチがあるかは ls-remote で確かめる（通信の失敗を「まだない」と取り違えて前の回を消さない。
+    # 失敗したら例外のまま上に返し、この回は5分後にやり直す）
+    if git("ls-remote", "--heads", "origin", f"az-extra-{name}").strip():
         git("fetch", "-q", "origin", f"+refs/heads/az-extra-{name}:{ref}")
         for ln in git("ls-tree", f"{ref}:extra").decode().splitlines():
             meta, fname = ln.split("\t", 1)
             old = fname.rsplit(".", 1)[0]
             if old == name or old.startswith(f"{name}-"):  # 前の版の名前（<name>.npz）も残す
                 keep.setdefault(old, []).append(f"{meta}\t{fname}")
-    except subprocess.CalledProcessError:
-        pass  # まだブランチがない
     rows = [r for old in sorted(keep)[-(KEEP - 1) :] for r in keep[old]]
     b1 = git("hash-object", "-w", str(npz)).decode().strip()
     b2 = git("hash-object", "-w", "--stdin", input=json.dumps(info).encode()).decode().strip()
@@ -111,7 +111,14 @@ def one_round(a, workers: int) -> None:
             id=uuid.uuid4().hex,
             time=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         )
-        push_result(a.name, out, info)
+        for i in range(5):  # 通信の失敗で、指し終えた回の記録を捨てない
+            try:
+                push_result(a.name, out, info)
+                break
+            except (subprocess.CalledProcessError, RuntimeError):
+                if i == 4:
+                    raise
+                time.sleep(30 * 2**i)
         print(f"置きました: az-extra-{a.name}（{info['games']:,} 局）", flush=True)
 
 

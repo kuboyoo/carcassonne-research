@@ -34,11 +34,11 @@ SP = dict(sims_full=160, sims_fast=32, p_full=0.25, temp_moves=8, cpuct=1.5, sca
 
 def _sp_proc(args):
     net, minutes, seed, cfg = args
-    from carcassonne.az import SelfPlay
+    from carcassonne.az import SelfPlay, upgrade
     from carcassonne.fast import Fast
 
     sp = SelfPlay(Fast(), seed, **cfg)
-    p = np.load(net)
+    p = upgrade(np.load(net))
     mt = os.path.getmtime(net)
     t0 = time.time()
     games = []
@@ -46,7 +46,7 @@ def _sp_proc(args):
         try:
             m = os.path.getmtime(net)
             if m != mt:
-                p, mt = np.load(net), m
+                p, mt = upgrade(np.load(net)), m
         except (OSError, ValueError):
             pass
         games.append(sp.play(p))
@@ -136,6 +136,9 @@ def train(a) -> None:
     root = Path(a.root)
     st = json.loads((root / "state.json").read_text(encoding="utf-8"))
     L = Learner(np.load(root / "current.npy"), lr=a.lr)
+    opt = root / "adam.npz"
+    if opt.exists() and L.load_opt(opt):
+        print(f"Adam の状態を引き継ぎます（{L.step} 歩目から）", flush=True)
     rng = np.random.default_rng(a.seed)
     files = [f for f in a.games if Path(f).exists()]
     jobs = []
@@ -147,7 +150,7 @@ def train(a) -> None:
     rng.shuffle(jobs)
     t0 = time.time()
     ngames = npos = 0
-    LV, LP = [], []
+    LV, LP, LW = [], [], []
     workers = a.workers or mp.cpu_count()
     with mp.get_context("spawn").Pool(workers) as pool:
         # 局面の作り直し（並列）と学習（このプロセス）を重ねる
@@ -159,12 +162,13 @@ def train(a) -> None:
             if sum(x.n for x in pend) >= a.block:
                 B = _merge(pend)
                 pend = []
-                lv, lp = L.train(B, bs=a.bs, rng=rng, epochs=a.epochs)
+                lv, lp, lw = L.train(B, bs=a.bs, rng=rng, epochs=a.epochs)
                 npos += B.n
                 LV.append(lv)
                 LP.append(lp)
+                LW.append(lw)
                 print(
-                    f"  {ngames} 局 {npos} 局面 価値 {lv:.1f} 方策 {lp:.3f} {time.time() - t0:.0f}秒",
+                    f"  {ngames} 局 {npos} 局面 点差 {lv:.1f} 勝敗 {lw:.3f} 方策 {lp:.3f} {time.time() - t0:.0f}秒",
                     flush=True,
                 )
             if a.max_minutes and time.time() - t0 > a.max_minutes * 60:
@@ -172,11 +176,13 @@ def train(a) -> None:
                 break
         if pend:
             B = _merge(pend)
-            lv, lp = L.train(B, bs=a.bs, rng=rng, epochs=a.epochs)
+            lv, lp, lw = L.train(B, bs=a.bs, rng=rng, epochs=a.epochs)
             npos += B.n
             LV.append(lv)
             LP.append(lp)
+            LW.append(lw)
     np.save(root / "current.npy", L.packed())
+    L.save_opt(opt)
     st["gen"] += 1
     st["games"] += ngames
     st["positions"] += npos
@@ -187,6 +193,7 @@ def train(a) -> None:
         "positions": npos,
         "value_mse": round(float(np.mean(LV)), 1) if LV else None,
         "policy_kl": round(float(np.mean(LP)), 4) if LP else None,
+        "win_ce": round(float(np.mean(LW)), 4) if LW else None,
         "pa": round(float(L.d["pa"][0]), 4),
         "total_games": st["games"],
         "seconds": round(time.time() - t0),
@@ -209,16 +216,16 @@ def write_progress(root: Path, st: dict) -> None:
         "",
         f"世代 {st['gen']}・累計 {st['games']:,} 局・{st['positions']:,} 局面（本読みの手のみ）",
         "",
-        "価値 = 終局の点差の二乗誤差（点²）、方策 = 探索の訪問分布との KL（0に近いほど、網だけで探索と同じ手を選べる）。",
+        "価値 = 終局の点差の二乗誤差（点²）、勝敗 = 勝ち負けの交差エントロピー（世代4から。0.69 が当てずっぽう）、方策 = 探索の訪問分布との KL（0に近いほど、網だけで探索と同じ手を選べる）。",
         "強さは az-gate.yml の判定（ブランチ az-gate の gate.md）を見る。",
         "",
-        "| 世代 | 時刻(UTC) | 対局 | 局面 | 価値 | 方策 | pa | 累計 |",
-        "|---:|---|---:|---:|---:|---:|---:|---:|",
+        "| 世代 | 時刻(UTC) | 対局 | 局面 | 価値 | 勝敗 | 方策 | pa | 累計 |",
+        "|---:|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for h in st["history"][-200:]:
         lines.append(
             f"| {h['gen']} | {h['time']} | {h['games']:,} | {h['positions']:,} | {h['value_mse']} | "
-            f"{h['policy_kl']} | {h['pa']} | {h['total_games']:,} |"
+            f"{h.get('win_ce', '')} | {h['policy_kl']} | {h['pa']} | {h['total_games']:,} |"
         )
     (root / "progress.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 

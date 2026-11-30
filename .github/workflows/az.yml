@@ -20,8 +20,8 @@ on:
         description: "自己対戦のジョブの数（無料の同時実行の上限は20。学習役1本・判定・CI の分を残す）"
         default: "14"
       minutes:
-        description: "1ジョブの自己対戦の分数"
-        default: "50"
+        description: "1ジョブの自己対戦の分数（短いほど新しい網に早く入れ替わる。学習役が1回で学びきれる量に合わせる）"
+        default: "25"
 
 permissions:
   contents: write
@@ -62,7 +62,7 @@ jobs:
           fi
       - name: 自己対戦
         env:
-          MINUTES: ${{ inputs.minutes || '50' }}
+          MINUTES: ${{ inputs.minutes || '25' }}
         run: |
           seed=$(( GITHUB_RUN_ID % 100000 * 100 + ${{ matrix.shard }} ))
           refresh='git fetch -q --depth 1 origin az-state 2>/dev/null && git show FETCH_HEAD:az/current.npy > az/next.npy && mv az/next.npy az/current.npy'
@@ -89,7 +89,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           JOBS: ${{ inputs.jobs || '14' }}
-          MINUTES: ${{ inputs.minutes || '50' }}
+          MINUTES: ${{ inputs.minutes || '25' }}
         run: |
           source scripts/gh_retry.sh
           waiting=$(ghr gh api "repos/$GITHUB_REPOSITORY/actions/workflows/az.yml/runs?per_page=30" \
@@ -139,7 +139,7 @@ jobs:
           python scripts/az_train.py extras --root az --src ex/extra --dst out
           ls -la out || true
       - name: 学ぶ
-        run: python scripts/az_train.py train --root az --games out/*.npz --max-minutes 75 --run-id "$GITHUB_RUN_ID"
+        run: python scripts/az_train.py train --root az --games out/*.npz --max-minutes 45 --run-id "$GITHUB_RUN_ID"
       - name: 状態を保存する
         run: |
           git config user.name "github-actions[bot]"
