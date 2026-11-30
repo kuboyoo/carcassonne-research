@@ -398,3 +398,20 @@ def test_split_games_file_keeps_every_game(tmp_path):
     assert whole.n == split.n and whole.r == split.r
     assert np.array_equal(whole.PI[: whole.r], split.PI[: split.r])
     assert np.array_equal(whole.Z[: whole.n], split.Z[: split.n])
+
+
+def test_worker_jobs_cover_all_and_group_by_file():
+    """塊はちょうど1回ずつ配られ、各手伝いはファイルを1つずつ順に読む（展開を使い回すため、2026-12-01）。"""
+    sys.path.insert(0, "scripts")
+    import az_train
+
+    rng = np.random.default_rng(0)
+    jobs = [(f"f{f}.npz", [g], 1.0, 0) for f in range(5) for g in range(7)]
+    rng.shuffle(jobs)
+    work = az_train._worker_jobs(jobs, 3, rng)
+    assert sorted(j for w in work for j in w) == sorted(jobs)
+    for w in work:
+        seen = [j[0] for j in w]
+        runs = [f for i, f in enumerate(seen) if i == 0 or seen[i - 1] != f]
+        assert len(runs) == len(set(runs))  # 一度離れたファイルに戻らない
+    assert len({w[0][0] for w in work}) > 1  # 手伝いごとに始めのファイルがずれる

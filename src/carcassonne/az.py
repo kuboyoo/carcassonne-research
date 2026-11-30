@@ -1115,7 +1115,7 @@ def load_positions(fast, path, batch: Batch, games=None, rng=None, sample=1.0):
     sample < 1 なら、1局の記録した局面からその割合だけ無作為に選んで学ぶ（AlphaZero・KataGo と同じく、
     ためた記録から局面を抜き出して学ぶ。同じ学習の量でより多くの局を使い、1局の中の似た局面の偏りを減らす）。"""
     rng = rng or np.random.default_rng(0)
-    d = np.load(path)
+    d = path if isinstance(path, dict) else np.load(path)  # 展開済みの記録（dict）も受け取る
     decks, moves, moff, z = d["decks"], d["moves"], d["moff"], d["z"]
     full_t, foff, pv, poff, mv = d["full_t"], d["foff"], d["pv"], d["poff"], d["mv"]
     sc = fast.scratch

@@ -93,20 +93,32 @@ def init(a) -> None:
     print(f"{root}: 最初の網（H={a.H}, H2={a.H2}, HP={a.HP}）")
 
 
+_FILE: dict = {}  # このプロセスで最後に展開した記録（同じファイルの続きの塊を、展開し直さずに再生する）
+
+
+def _open(path) -> dict:
+    """記録 npz を展開して返す。直前と同じファイルなら使い回す（1ファイル約2万局。50局の塊ごとに全体を展開し直すと、
+    展開が再生の数倍かかり学習役が5分の1の速さになっていた。2026-12-01）。"""
+    key = str(path)
+    if _FILE.get("key") != key:
+        _FILE.clear()
+        _FILE["d"] = dict(np.load(path))
+        _FILE["key"] = key
+    return _FILE["d"]
+
+
 def _load_chunk(args):
     path, games, sample, seed = args
     from carcassonne.az import MAXP, Batch, load_positions
     from carcassonne.fast import Fast
 
     fast = Fast()
-    d = np.load(path)
+    d = _open(path)
     foff, poff = d["foff"], d["poff"]
     npos = sum(int(foff[g + 1] - foff[g]) for g in games)
     nrow = sum(int(poff[foff[g + 1]] - poff[foff[g]]) for g in games) + npos * MAXP
     b = Batch(npos + 1, nrow + 1)
-    used = load_positions(
-        fast, path, b, games=games, rng=np.random.default_rng(seed), sample=sample
-    )
+    used = load_positions(fast, d, b, games=games, rng=np.random.default_rng(seed), sample=sample)
     # 使った分だけにして返す（プロセス間で受け渡す量を減らす）
     for k in ("VF", "VT", "VN", "Z"):
         setattr(b, k, getattr(b, k)[: b.n])
@@ -189,6 +201,20 @@ def _tw(i, W, shm_p, shm_g, plen, jobs, block, seed, conn):
         sg.close()
 
 
+def _worker_jobs(jobs, W, rng):
+    """塊を手伝い W 人に分ける。各人はファイルを1つずつ順に（中の塊は無作為の順に）読む。展開を使い回すため。
+    手伝いごとにファイルの順をずらし、同じ1歩に違うファイル（違う自己対戦のジョブ）の局面が混ざるようにする。"""
+    files = sorted({j[0] for j in jobs})
+    rank = dict(zip(files, rng.permutation(len(files)).tolist(), strict=True))
+    nf = max(1, len(files))
+    out = []
+    for i in range(W):
+        mine = jobs[i::W]  # jobs はすでに無作為の順
+        off = i * nf // W
+        out.append(sorted(mine, key=lambda j, off=off: (rank[j[0]] - off) % nf))
+    return out
+
+
 def _recv(conn, proc):
     """手伝いの返事を待つ。手伝いが落ちていたら待ち続けずに止める。"""
     while not conn.poll(5):
@@ -236,6 +262,7 @@ def train(a) -> None:
     rng.shuffle(jobs)
     t0 = time.time()
     W = max(1, a.workers or mp.cpu_count())
+    work = _worker_jobs(jobs, W, rng)
     flat0 = L.packed()
     plen = len(flat0)
     sp = shared_memory.SharedMemory(create=True, size=flat0.nbytes)
@@ -259,7 +286,7 @@ def train(a) -> None:
         pc, cc = ctx.Pipe()
         pr = ctx.Process(
             target=_tw,
-            args=(i, W, sp.name, sg.name, plen, jobs[i::W], max(1, a.block // W),
+            args=(i, W, sp.name, sg.name, plen, work[i], max(1, a.block // W),
                   int(rng.integers(1 << 31)), cc),
         )  # fmt: skip
         pr.start()
