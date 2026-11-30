@@ -102,6 +102,23 @@ def unpack(p: np.ndarray) -> dict:
     return d
 
 
+def views(p: np.ndarray) -> dict:
+    """今の形の網 p（float64 の1本の配列）の各重みを、写さずに p の中を指す配列として返す（共有メモリで学ぶため）。"""
+    assert p[0] == TAG
+    H, H2, nt, HP = int(p[1]), int(p[2]), int(p[3]), int(p[4])
+    shapes = dict(  # noqa: C408
+        lin=(NF,), E=(nt, H), b0=(H,), W1=(2 * H, H2), b1=(H2,), w2=(H2,), b2=(1,),
+        Wp=(2 * H, HP), bp=(HP,), wp=(HP,), pa=(1,), ww=(H2,), wc=(1,),
+    )  # fmt: skip
+    d = {}
+    o = HEAD
+    for k in NAMES:
+        n = int(np.prod(shapes[k]))
+        d[k] = p[o : o + n].reshape(shapes[k])
+        o += n
+    return d
+
+
 def is_az(p) -> bool:
     return len(p) > HEAD and p[0] in (TAG, TAG_OLD)
 
@@ -1161,6 +1178,35 @@ def _csr(tok, cnt, nt):
     return sp.csr_matrix((np.ones(len(ind)), ind, indptr), shape=(len(cnt), nt))
 
 
+def _groups(b):
+    """Batch のまとまりの開始行と局面を配列で（作り直すたびに写さないよう、長さが変わるまで使い回す）。"""
+    c = getattr(b, "_gcache", None)
+    if c is None or c[0] != len(b.gpos):
+        c = (len(b.gpos), np.array([*b.gstart, b.r]), np.array(b.gpos))
+        b._gcache = c
+    return c[1], c[2]
+
+
+def _ranges(lo, hi):
+    """[lo[i], hi[i]) を順につないだ番号（np.concatenate([np.arange(l, h) ...]) と同じ）。"""
+    lo = np.asarray(lo, np.int64)
+    n = np.asarray(hi, np.int64) - lo
+    tot = int(n.sum())
+    if tot == 0:
+        return np.zeros(0, np.int64)
+    starts = np.cumsum(n) - n
+    return np.repeat(lo - starts, n) + np.arange(tot)
+
+
+def _remap(m, touched):
+    """疎行列 m の列番号を touched（昇順・一意）の中の位置に詰め直す。"""
+    import scipy.sparse as sp
+
+    return sp.csr_matrix(
+        (m.data, np.searchsorted(touched, m.indices), m.indptr), shape=(m.shape[0], len(touched))
+    )
+
+
 class Learner:
     """Adam で方策と価値を学ぶ。埋め込みは出てきた行だけ動かす（LazyAdam）。"""
 
@@ -1223,8 +1269,7 @@ class Learner:
         """局面 pos（Batch の番号）の (点差の損失, 方策の損失, 勾配, 動かす埋め込みの行, 勝ち負けの損失)。"""
         d = self.d
         nt = d["E"].shape[0]
-        g = {k: np.zeros_like(v) for k, v in d.items()}
-        gE_rows = []
+        g = {k: np.zeros(v.shape) for k, v in d.items() if k != "E"}
         # 価値: 両視点
         F = np.concatenate([b.VF[pos, 0], b.VF[pos, 1]])
         M1 = _csr(
@@ -1252,15 +1297,13 @@ class Learner:
         dv = dv + dwl * d["wc"][0]
         da1, da2 = self._value_bwd(F, M1, M2, cache, dv, g, dwl)
         g["b0"] += da1.sum(0) + da2.sum(0)
-        gE = M1.T @ da1 + M2.T @ da2
-        gE_rows.append(M1.indices)
-        gE_rows.append(M2.indices)
-        # 方策: 局面に属するまとまり
-        gs = np.array(b.gstart + [b.r])
-        gp = np.array(b.gpos)
-        sel = np.flatnonzero(np.isin(gp, pos))
-        rows = np.concatenate([np.arange(gs[i], gs[i + 1]) for i in sel])
+        da_v = (da1, da2)
+        # 方策: 局面に属するまとまり（まとまりは局面の順に並ぶので、二分探索で範囲を取る）
+        gs, gp = _groups(b)
+        ps = np.unique(np.asarray(pos))
+        sel = _ranges(np.searchsorted(gp, ps, "left"), np.searchsorted(gp, ps, "right"))
         lens = gs[sel + 1] - gs[sel]
+        rows = _ranges(gs[sel], gs[sel + 1])
         seg = np.repeat(np.arange(len(sel)), lens)
         Fp = b.F[rows].astype(float)
         P1 = _csr(b.TK[rows, 0], b.NK[rows, 0], nt)
@@ -1290,10 +1333,15 @@ class Learner:
         da1 = dp1 + dpa1
         da2 = dp2 + dpa2
         g["b0"] += da1.sum(0) + da2.sum(0)
-        gE = gE + P1.T @ da1 + P2.T @ da2
-        gE_rows += [P1.indices, P2.indices]
-        g["E"] = np.asarray(gE)
-        touched = np.unique(np.concatenate(gE_rows))
+        # 埋め込みの勾配は、出てきた行だけを詰めて計算する（全行の密な行列を作らない。足す順は同じなので値も同じ）
+        mats = (M1, M2, P1, P2)
+        touched = np.unique(np.concatenate([m.indices for m in mats]))
+        gc = None
+        for m, da in zip(mats, (*da_v, da1, da2), strict=True):
+            mc = _remap(m, touched)
+            gc = mc.T @ da if gc is None else gc + mc.T @ da
+        g["E"] = np.zeros(d["E"].shape)  # 出てこない行は 0（calloc なので確保は安い）
+        g["E"][touched] = gc
         return lv, lp - ent, g, touched, lw
 
     def train(self, b: Batch, bs=64, rng=None, epochs=1):

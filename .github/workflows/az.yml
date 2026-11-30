@@ -151,7 +151,7 @@ jobs:
           python scripts/az_train.py extras --root az --src ex/extra --dst out
           ls -la out || true
       - name: 学ぶ
-        run: python scripts/az_train.py train --root az --games out/*.npz --max-minutes 45 --sample 0.25 --run-id "$GITHUB_RUN_ID"
+        run: python scripts/az_train.py train --root az --games out/*.npz --max-minutes 45 --sample 0 --run-id "$GITHUB_RUN_ID"
       - name: 状態を保存する
         env:
           STATE: ${{ needs.prep.outputs.state }}

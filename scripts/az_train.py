@@ -132,8 +132,76 @@ def _merge(bs):
     return out
 
 
+def _tw(i, W, shm_p, shm_g, plen, jobs, block, seed, conn):
+    """学習の手伝い（1プロセス）: 自分の分の記録を再生して持ち、言われた数の局面の勾配を共有メモリに書く。"""
+    from multiprocessing import shared_memory
+
+    from carcassonne.az import Learner, views
+
+    sp = shared_memory.SharedMemory(name=shm_p)
+    sg = shared_memory.SharedMemory(name=shm_g)
+    flat = np.ndarray((plen,), np.float64, buffer=sp.buf)
+    gv = views(np.ndarray((W, plen), np.float64, buffer=sg.buf)[i])
+    L = Learner(flat.copy())
+    L.d = views(flat)  # 重みは親が共有メモリの上で直す
+    rng = np.random.default_rng(seed)
+    it = iter(jobs)
+    B, perm, ptr = None, None, 0
+    games = 0
+
+    def next_block():
+        nonlocal games
+        pend, n = [], 0
+        for job in it:
+            b, used = _load_chunk(job)
+            games += used
+            pend.append(b)
+            n += b.n
+            if n >= block:
+                break
+        return _merge(pend) if pend and n > 0 else None
+
+    try:
+        while True:
+            msg = conn.recv()
+            if msg[0] == "stop":
+                break
+            k = msg[1]
+            if B is None or ptr >= B.n:
+                B = next_block()
+                if B is None:
+                    conn.send(("done", games))
+                    continue
+                perm, ptr = rng.permutation(B.n), 0
+            pos = perm[ptr : ptr + k]
+            ptr += len(pos)
+            lv, lp, g, touched, lw = L.losses(B, pos)
+            for key, v in g.items():
+                if key == "E":  # 大きな埋め込みは、この歩で使った行だけ書く（親も使った行だけ読む）
+                    gv[key][touched] = v[touched]
+                else:
+                    gv[key][...] = v
+            conn.send(("ok", len(pos), lv, lp, lw, touched, games))
+    finally:
+        del flat, gv
+        sp.close()
+        sg.close()
+
+
+def _recv(conn, proc):
+    """手伝いの返事を待つ。手伝いが落ちていたら待ち続けずに止める。"""
+    while not conn.poll(5):
+        if not proc.is_alive():
+            raise RuntimeError(f"学習の手伝いが止まりました（終了コード {proc.exitcode}）")
+    return conn.recv()
+
+
 def train(a) -> None:
-    from carcassonne.az import Learner
+    """記録を再生して学ぶ。W 個のプロセスがそれぞれ自分の分の記録を再生し、同じ1歩の勾配を分けて計算する
+    （データ並列の同期 SGD。1歩の大きさ --bs は1プロセスのときと同じ。KataGo・Lc0 も複数の計算機で同じことをする）。"""
+    from multiprocessing import shared_memory
+
+    from carcassonne.az import HEAD, Learner, views
 
     root = Path(a.root)
     st = json.loads((root / "state.json").read_text(encoding="utf-8"))
@@ -146,46 +214,124 @@ def train(a) -> None:
     if not files:
         # 記録が1つも無いときは世代を進めない（2026-11-30 取り消した回が0局で世代を進めた）
         raise SystemExit("学ぶ記録がありません")
+    total = sum(len(np.load(f)["full_t"]) for f in files)
+    sample = a.sample
+    if sample <= 0:
+        # 自動: 前の世代の速さ（局面/秒）から、時間内に学べる局面の数を見積もり、すべての局から少しずつ学ぶ
+        last = st["history"][-1] if st.get("history") else {}
+        rate = last.get("positions", 0) / max(1, last.get("seconds", 0)) or 2000.0
+        budget = rate * (a.max_minutes or 60) * 60 * 0.9
+        sample = float(min(1.0, max(0.05, budget / max(1, total))))
+        print(
+            f"記録した局面 {total:,}、学べる見込み {budget:,.0f} → 1局の {sample:.0%} を使います",
+            flush=True,
+        )
     jobs = []
     for f in files:
         n = len(np.load(f)["z"])
         idx = list(range(n))
         for i in range(0, n, a.chunk):
-            jobs.append((f, idx[i : i + a.chunk], a.sample, int(rng.integers(1 << 31))))
+            jobs.append((f, idx[i : i + a.chunk], sample, int(rng.integers(1 << 31))))
     rng.shuffle(jobs)
     t0 = time.time()
-    ngames = npos = 0
+    W = max(1, a.workers or mp.cpu_count())
+    flat0 = L.packed()
+    plen = len(flat0)
+    sp = shared_memory.SharedMemory(create=True, size=flat0.nbytes)
+    sg = shared_memory.SharedMemory(create=True, size=flat0.nbytes * W)
+    flat = np.ndarray((plen,), np.float64, buffer=sp.buf)
+    flat[:] = flat0
+    m1, m2, step = L.m1, L.m2, L.step
+    L.d = views(flat)
+    L.m1, L.m2, L.step = m1, m2, step
+    grads = np.ndarray((W, plen), np.float64, buffer=sg.buf)
+    grads[:, :HEAD] = flat0[:HEAD]  # 各行の先頭に網の大きさを書いておく（views が読む）
+    gsum = flat0.copy()
+    gs = views(gsum)
+    gvs = [views(grads[i]) for i in range(W)]
+    # 手伝いの行列計算は1スレッドずつにする（各プロセスが全コアのスレッドを立てると取り合って3倍遅くなった）
+    for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+        os.environ.setdefault(v, "1")
+    ctx = mp.get_context("spawn")
+    procs, conns = [], []
+    for i in range(W):
+        pc, cc = ctx.Pipe()
+        pr = ctx.Process(
+            target=_tw,
+            args=(i, W, sp.name, sg.name, plen, jobs[i::W], max(1, a.block // W),
+                  int(rng.integers(1 << 31)), cc),
+        )  # fmt: skip
+        pr.start()
+        procs.append(pr)
+        conns.append(pc)
+    per = max(1, a.bs // W)
+    active = list(range(W))
+    games_w = [0] * W
+    npos = 0
     LV, LP, LW = [], [], []
-    workers = a.workers or mp.cpu_count()
-    with mp.get_context("spawn").Pool(workers) as pool:
-        # 局面の作り直し（並列）と学習（このプロセス）を重ねる
-        it = pool.imap_unordered(_load_chunk, jobs)
-        pend = []
-        for b, used in it:
-            pend.append(b)
-            ngames += used
-            if sum(x.n for x in pend) >= a.block:
-                B = _merge(pend)
-                pend = []
-                lv, lp, lw = L.train(B, bs=a.bs, rng=rng, epochs=a.epochs)
-                npos += B.n
+    last_print = t0
+    try:
+        while active:
+            for i in active:
+                conns[i].send(("step", per))
+            got = []
+            for i in list(active):
+                r = _recv(conns[i], procs[i])
+                if r[0] == "done":
+                    games_w[i] = r[1]
+                    active.remove(i)
+                else:
+                    got.append((i, *r[1:]))
+            if not got:
+                break
+            n = sum(x[1] for x in got)
+            touched = np.unique(np.concatenate([x[5] for x in got]))
+            for key, v in gs.items():
+                if key == "E":
+                    v[touched] = 0.0
+                else:
+                    v[...] = 0.0
+            for i, k, lv, lp, lw, tch, gm in got:
+                w = k / n
+                for key, v in gs.items():
+                    if key == "E":
+                        v[tch] += gvs[i][key][tch] * w
+                    else:
+                        v += gvs[i][key] * w
+                games_w[i] = gm
                 LV.append(lv)
                 LP.append(lp)
                 LW.append(lw)
+            L._adam(gs, touched)
+            npos += n
+            now = time.time()
+            if now - last_print > 60:
+                last_print = now
+                k = 200
                 print(
-                    f"  {ngames} 局 {npos} 局面 点差 {lv:.1f} 勝敗 {lw:.3f} 方策 {lp:.3f} {time.time() - t0:.0f}秒",
+                    f"  {sum(games_w)} 局 {npos} 局面 点差 {np.mean(LV[-k:]):.1f} 勝敗 {np.mean(LW[-k:]):.3f} "
+                    f"方策 {np.mean(LP[-k:]):.3f} {now - t0:.0f}秒",
                     flush=True,
                 )
-            if a.max_minutes and time.time() - t0 > a.max_minutes * 60:
-                pool.terminate()
+            if a.max_minutes and now - t0 > a.max_minutes * 60:
                 break
-        if pend:
-            B = _merge(pend)
-            lv, lp, lw = L.train(B, bs=a.bs, rng=rng, epochs=a.epochs)
-            npos += B.n
-            LV.append(lv)
-            LP.append(lp)
-            LW.append(lw)
+    finally:
+        for c in conns:
+            try:
+                c.send(("stop",))
+            except (BrokenPipeError, OSError):
+                pass
+        for pr in procs:
+            pr.join(timeout=30)
+            if pr.is_alive():
+                pr.terminate()
+        packed = flat.copy()
+        L.d = views(packed)
+        del flat, grads, gvs
+        for sm in (sp, sg):  # 落ちたときも共有メモリを残さない
+            sm.close()
+            sm.unlink()
+    ngames = sum(games_w)
     np.save(root / "current.npy", L.packed())
     L.save_opt(opt)
     st["gen"] += 1
@@ -354,7 +500,8 @@ def main() -> None:
         "--sample",
         type=float,
         default=1.0,
-        help="1局の記録した局面のうち学びに使う割合（無作為に選ぶ）",
+        help="1局の記録した局面のうち学びに使う割合（無作為に選ぶ）。0 なら前の世代の速さから"
+        "時間内に学びきれる割合を自動で決める",
     )
     p.add_argument(
         "--run-id", default="", help="この回の Actions の実行番号（次の回が記録を取りに来る）"

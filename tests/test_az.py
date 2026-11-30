@@ -316,3 +316,67 @@ def test_load_positions_sample(tmp_path):
     assert az.load_positions(fast, tmp_path / "g.npz", part, sample=0.25) == 2
     want = sum(max(1, round(len(g["full_t"]) * 0.25)) for g in games)
     assert part.n == want < full.n
+
+
+def test_ranges_same_as_concat():
+    rng = np.random.default_rng(1)
+    lo = rng.integers(0, 50, 30)
+    hi = lo + rng.integers(0, 5, 30)
+    ref = np.concatenate([np.arange(a, b) for a, b in zip(lo, hi, strict=True)])
+    assert np.array_equal(az._ranges(lo, hi), ref)
+    assert len(az._ranges([3], [3])) == 0
+
+
+def test_embedding_gradient_matches_numeric(tmp_path):
+    """埋め込みの勾配は出てきた行だけ詰めて計算する。数値微分と合い、出てこない行は 0。"""
+    fast = Fast()
+    sp = az.SelfPlay(fast, 11, sims_full=8, sims_fast=4, p_full=0.5)
+    p = _p()
+    az.save_games(tmp_path / "g.npz", [sp.play(p)], {})
+    b = az.Batch(200, 40000)
+    az.load_positions(fast, tmp_path / "g.npz", b)
+    pos = np.arange(min(6, b.n))
+    L = az.Learner(p, cv=0.5, cw=1.0)
+    _, _, g, touched, _ = L.losses(b, pos)
+    other = np.setdiff1d(np.arange(g["E"].shape[0]), touched)
+    assert len(other) and not g["E"][other].any()
+
+    def loss():
+        r = L.losses(b, pos)
+        return 0.5 * r[0] + r[1] + r[4]
+
+    for row in (touched[0], touched[len(touched) // 2], touched[-1]):
+        x = L.d["E"]
+        old = x[row, 1]
+        x[row, 1] = old + 1e-6
+        up = loss()
+        x[row, 1] = old - 1e-6
+        dn = loss()
+        x[row, 1] = old
+        num = (up - dn) / 2e-6
+        assert abs(num - g["E"][row, 1]) < 1e-5 + 1e-3 * abs(num)
+
+
+def test_parallel_train(tmp_path):
+    """手伝い2プロセスで学ぶ（データ並列）。世代が進み、全部の局を使い、共有メモリを残さない。"""
+    import glob
+
+    fast = Fast()
+    sp = az.SelfPlay(fast, 5, sims_full=8, sims_fast=2, p_full=0.5)
+    p = az.init_from_nnue(np.load("models/nnue_standard.npy"), H=16, H2=16, HP=8)
+    root = tmp_path / "az"
+    run = [sys.executable, "scripts/az_train.py"]
+    subprocess.run(
+        [*run, "init", "--root", str(root), "--H", "16", "--H2", "16", "--HP", "8"], check=True
+    )
+    for i in range(2):
+        az.save_games(tmp_path / f"g{i}.npz", [sp.play(p) for _ in range(3)], {})
+    before = set(glob.glob("/dev/shm/psm_*"))
+    subprocess.run([*run, "train", "--root", str(root), "--games", str(tmp_path / "g0.npz"),
+                    str(tmp_path / "g1.npz"), "--workers", "2", "--chunk", "2", "--sample", "1",
+                    "--bs", "16"], check=True)  # fmt: skip
+    st = json.loads((root / "state.json").read_text(encoding="utf-8"))
+    assert st["gen"] == 1 and st["games"] == 6
+    q = np.load(root / "current.npy")
+    assert az.is_az(q) and np.isfinite(q).all()
+    assert set(glob.glob("/dev/shm/psm_*")) <= before
