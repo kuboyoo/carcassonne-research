@@ -958,6 +958,42 @@ def save_games(path, games: list[dict], meta: dict) -> None:
     )
 
 
+def split_games_file(path, max_bytes: int) -> list:
+    """記録 path が max_bytes を超えるなら、局の切れ目でほぼ同じ大きさに分けて <名前>-p<i>.npz に書き、その一覧を返す。
+    超えなければ [path]。GitHub は1ファイル100MBまでなので、PC の記録（az_local.py）を分けて置くのに使う。"""
+    from pathlib import Path
+
+    path = Path(path)
+    size = path.stat().st_size
+    if size <= max_bytes:
+        return [path]
+    d = dict(np.load(path))
+    G = len(d["z"])
+    k = min(G, -(-size // max_bytes))
+    cuts = [round(G * i / k) for i in range(k + 1)]
+    moff, foff, poff = d["moff"], d["foff"], d["poff"]
+    outs = []
+    for i in range(k):
+        a, b = cuts[i], cuts[i + 1]
+        fa, fb = foff[a], foff[b]
+        part = dict(  # noqa: C408
+            decks=d["decks"][a:b],
+            moves=d["moves"][moff[a] : moff[b]],
+            moff=moff[a : b + 1] - moff[a],
+            z=d["z"][a:b],
+            full_t=d["full_t"][fa:fb],
+            foff=foff[a : b + 1] - fa,
+            pv=d["pv"][poff[fa] : poff[fb]],
+            poff=poff[fa : fb + 1] - poff[fa],
+            mv=d["mv"][fa:fb],
+            meta=d["meta"],
+        )
+        q = path.with_name(f"{path.stem}-p{i}.npz")
+        np.savez_compressed(q, **part)
+        outs.append(q)
+    return outs
+
+
 # ---- 学習用に局面を作り直す ----------------------------------------------------------
 
 TW = 80  # 記録するトークンの幅（1局面で実際は多くても60ほど）

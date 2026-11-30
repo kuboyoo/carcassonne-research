@@ -14,6 +14,7 @@ python scripts/az_train.py train --root runs/az --games runs/az/out/*.npz
 from __future__ import annotations
 
 import argparse
+import calendar
 import json
 import multiprocessing as mp
 import os
@@ -370,6 +371,11 @@ def write_progress(root: Path, st: dict) -> None:
         "価値 = 終局の点差の二乗誤差（点²）、勝敗 = 勝ち負けの交差エントロピー（世代4から。0.69 が当てずっぽう）、方策 = 探索の訪問分布との KL（0に近いほど、網だけで探索と同じ手を選べる）。",
         "強さは az-gate.yml の判定（ブランチ az-gate の gate.md）を見る。",
         "",
+        *[
+            f"手元の PC {pc} の最新の記録: {t}（3時間より古ければ PC の push が止まっている）"
+            for pc, t in sorted(st.get("extras_latest", {}).items())
+        ],
+        "",
         "| 世代 | 時刻(UTC) | 対局 | 局面 | 価値 | 勝敗 | 方策 | pa | 累計 |",
         "|---:|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
@@ -391,8 +397,12 @@ def extras(a) -> None:
     dst = Path(a.dst)
     dst.mkdir(parents=True, exist_ok=True)
     src = Path(a.src)
+    latest = st.setdefault("extras_latest", {})
     for js in sorted(src.glob("*.json")) if src.exists() else []:
         info = json.loads(js.read_text(encoding="utf-8"))
+        pc = js.stem.split("-", 1)[0]
+        if info.get("time", "") > latest.get(pc, ""):
+            latest[pc] = info["time"]
         npz = js.with_suffix(".npz")
         # 2世代より古い網で指した記録は使わない（今の網から離れすぎる）
         if info.get("id") in used or not npz.exists() or info.get("gen", -99) < st["gen"] - 2:
@@ -400,6 +410,12 @@ def extras(a) -> None:
         shutil.copy(npz, dst / f"pc_{js.stem}.npz")
         used.add(info["id"])
         print(f"手元の記録を使います: {js.stem}（{info.get('games')} 局、世代 {info.get('gen')}）")
+    # PC の記録が届かなくなったら気づけるように（2026-12-01 1ファイル100MB超えで push が失敗し続けた）
+    now = time.time()
+    for pc, t in latest.items():
+        age = (now - calendar.timegm(time.strptime(t, "%Y-%m-%dT%H:%M:%SZ"))) / 3600
+        if age > 3:
+            print(f"::warning::手元の PC {pc} の記録が {age:.1f} 時間届いていません（最新 {t}）")
     st["used"] = sorted(used)[-200:]
     (root / "state.json").write_text(json.dumps(st, indent=1), encoding="utf-8")
 

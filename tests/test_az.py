@@ -380,3 +380,21 @@ def test_parallel_train(tmp_path):
     q = np.load(root / "current.npy")
     assert az.is_az(q) and np.isfinite(q).all()
     assert set(glob.glob("/dev/shm/psm_*")) <= before
+
+
+def test_split_games_file_keeps_every_game(tmp_path):
+    """PC の大きな記録を局の切れ目で分ける（GitHub は1ファイル100MBまで、2026-12-01）。分けても同じ局面が読める。"""
+    fast = Fast()
+    sp = az.SelfPlay(fast, 13, sims_full=8, sims_fast=2, p_full=0.5)
+    p = _p()
+    path = tmp_path / "big.npz"
+    az.save_games(path, [sp.play(p) for _ in range(5)], {"x": 1})
+    assert az.split_games_file(path, 10**9) == [path]
+    parts = az.split_games_file(path, path.stat().st_size // 3)
+    assert len(parts) >= 3 and all(q.stat().st_size < path.stat().st_size for q in parts)
+    whole, split = az.Batch(400, 80000), az.Batch(400, 80000)
+    assert az.load_positions(fast, path, whole) == 5
+    assert sum(az.load_positions(fast, q, split) for q in parts) == 5
+    assert whole.n == split.n and whole.r == split.r
+    assert np.array_equal(whole.PI[: whole.r], split.PI[: split.r])
+    assert np.array_equal(whole.Z[: whole.n], split.Z[: split.n])
