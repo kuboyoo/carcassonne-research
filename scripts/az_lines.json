@@ -1,5 +1,4 @@
 {
-  "_": "az.yml の系統ごとの設定。main はブランチ az-state、ほかは az-state-<名前>（最初は main の今の網から分かれる）。jobs は自己対戦のジョブの数、cfg は az_train.py selfplay --cfg、extras は手元の PC の記録を混ぜるか。2026-11-30 Gumbel 型と今の方式（PUCT）を同じ計算量で比べる（satou「比べてから替える」）。比べている間は公平にするため、どちらも PC の記録を混ぜない。",
-  "main": {"jobs": 7, "minutes": 25, "cfg": {}, "extras": false},
-  "gumbel": {"jobs": 7, "minutes": 25, "cfg": {"sims_full": 32, "sims_fast": 32, "p_full": 1.0, "gumbel_m": 16}, "extras": false}
+  "_": "az.yml の系統ごとの設定。main はブランチ az-state、ほかは az-state-<名前>（最初は main の今の網から分かれる）。jobs は自己対戦のジョブの数、cfg は az_train.py selfplay --cfg（手元の PC の az_local.py も main の cfg を使う）、extras は手元の PC の記録を混ぜるか。2026-11-30 satou「Gumbel 型で確定、とにかく局数を」: main を Gumbel AlphaZero（32回・全部の手を記録）にし、Actions 15本＋PC で回す。",
+  "main": {"jobs": 15, "minutes": 25, "cfg": {"sims_full": 32, "sims_fast": 32, "p_full": 1.0, "gumbel_m": 16}, "extras": true}
 }

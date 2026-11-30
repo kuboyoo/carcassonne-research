@@ -83,6 +83,12 @@ def push_result(name: str, npz: Path, info: dict) -> None:
     raise RuntimeError("push に失敗しました")
 
 
+def main_cfg() -> dict:
+    """自己対戦の設定は Actions（az.yml の main 系統）と同じにする（scripts/az_lines.json）。"""
+    lines = json.loads((ROOT / "scripts" / "az_lines.json").read_text(encoding="utf-8"))
+    return lines["main"].get("cfg", {})
+
+
 def one_round(a, workers: int) -> None:
     with tempfile.TemporaryDirectory() as d:
         tmp = Path(d)
@@ -102,6 +108,7 @@ def one_round(a, workers: int) -> None:
                 "--net", str(tmp / "current.npy"), "--minutes", str(a.minutes),
                 "--workers", str(workers), "--seed", str(int(time.time()) % 1000000),
                 "--out", str(out), "--refresh-cmd", refresh,
+                "--cfg", json.dumps(main_cfg()),
             ],
             check=True,
         )  # fmt: skip

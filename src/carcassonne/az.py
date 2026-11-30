@@ -1056,8 +1056,12 @@ class Batch:
         self.r = 0
 
 
-def load_positions(fast, path, batch: Batch, games=None, rng=None):
-    """npz の記録を再生して batch に足す（入りきらない局は残す）。戻り値は使った局の数。"""
+def load_positions(fast, path, batch: Batch, games=None, rng=None, sample=1.0):
+    """npz の記録を再生して batch に足す（入りきらない局は残す）。戻り値は使った局の数。
+
+    sample < 1 なら、1局の記録した局面からその割合だけ無作為に選んで学ぶ（AlphaZero・KataGo と同じく、
+    ためた記録から局面を抜き出して学ぶ。同じ学習の量でより多くの局を使い、1局の中の似た局面の偏りを減らす）。"""
+    rng = rng or np.random.default_rng(0)
     d = np.load(path)
     decks, moves, moff, z = d["decks"], d["moves"], d["moff"], d["z"]
     full_t, foff, pv, poff, mv = d["full_t"], d["foff"], d["pv"], d["poff"], d["mv"]
@@ -1073,6 +1077,11 @@ def load_positions(fast, path, batch: Batch, games=None, rng=None):
             break
         S = fast.new_game(list(decks[gi]))
         fl = {int(full_t[q]): q for q in range(foff[gi], foff[gi + 1])}
+        if sample < 1.0 and fl:
+            keep = max(1, round(len(fl) * sample))
+            ts = sorted(fl)
+            pick = set(rng.choice(len(ts), size=keep, replace=False).tolist())
+            fl = {ts[i]: fl[ts[i]] for i in range(len(ts)) if i in pick}
         for t in range(int(moff[gi + 1] - moff[gi])):
             cell, g, piece = (int(x) for x in moves[moff[gi] + t])
             if t in fl:

@@ -93,7 +93,7 @@ def init(a) -> None:
 
 
 def _load_chunk(args):
-    path, games = args
+    path, games, sample, seed = args
     from carcassonne.az import MAXP, Batch, load_positions
     from carcassonne.fast import Fast
 
@@ -103,7 +103,9 @@ def _load_chunk(args):
     npos = sum(int(foff[g + 1] - foff[g]) for g in games)
     nrow = sum(int(poff[foff[g + 1]] - poff[foff[g]]) for g in games) + npos * MAXP
     b = Batch(npos + 1, nrow + 1)
-    used = load_positions(fast, path, b, games=games)
+    used = load_positions(
+        fast, path, b, games=games, rng=np.random.default_rng(seed), sample=sample
+    )
     # 使った分だけにして返す（プロセス間で受け渡す量を減らす）
     for k in ("VF", "VT", "VN", "Z"):
         setattr(b, k, getattr(b, k)[: b.n])
@@ -141,12 +143,15 @@ def train(a) -> None:
         print(f"Adam の状態を引き継ぎます（{L.step} 歩目から）", flush=True)
     rng = np.random.default_rng(a.seed)
     files = [f for f in a.games if Path(f).exists()]
+    if not files:
+        # 記録が1つも無いときは世代を進めない（2026-11-30 取り消した回が0局で世代を進めた）
+        raise SystemExit("学ぶ記録がありません")
     jobs = []
     for f in files:
         n = len(np.load(f)["z"])
         idx = list(range(n))
         for i in range(0, n, a.chunk):
-            jobs.append((f, idx[i : i + a.chunk]))
+            jobs.append((f, idx[i : i + a.chunk], a.sample, int(rng.integers(1 << 31))))
     rng.shuffle(jobs)
     t0 = time.time()
     ngames = npos = 0
@@ -345,6 +350,12 @@ def main() -> None:
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--keep-every", type=int, default=6)
     p.add_argument("--max-minutes", type=float, default=0)
+    p.add_argument(
+        "--sample",
+        type=float,
+        default=1.0,
+        help="1局の記録した局面のうち学びに使う割合（無作為に選ぶ）",
+    )
     p.add_argument(
         "--run-id", default="", help="この回の Actions の実行番号（次の回が記録を取りに来る）"
     )
