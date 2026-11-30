@@ -233,3 +233,64 @@ def test_win_head_gradient_matches_numeric(tmp_path):
         x[idx] = old
         num = (up - dn) / 2e-6
         assert abs(num - g[k].reshape(-1)[idx]) < 1e-5 + 1e-3 * abs(num), k
+
+
+def _mctx_sequence(m, n):
+    """mctx（DeepMind）の get_sequence_of_considered_visits をそのまま写した参照。"""
+    if m <= 1:
+        return list(range(n))
+    log2max = int(np.ceil(np.log2(m)))
+    seq, visits, k = [], [0] * m, m
+    while len(seq) < n:
+        extra = max(1, int(n / (log2max * k)))
+        for _ in range(extra):
+            seq.extend(visits[:k])
+            for i in range(k):
+                visits[i] += 1
+        k = max(2, k // 2)
+    return seq[:n]
+
+
+def test_gumbel_halving_schedule_matches_mctx():
+    for m, n in ((1, 5), (2, 8), (4, 16), (16, 32), (16, 200), (5, 7), (32, 32)):
+        out = np.zeros(n + 1, np.int64)
+        az._considered_visits(m, n, out)
+        assert list(out[:n]) == _mctx_sequence(m, n), (m, n)
+
+
+def test_gumbel_selfplay_records_improved_policy():
+    """Gumbel の自己対戦: 根の訪問は sims 回ぶん、目標は改善した方策（和 ≈ 10000）、指す手は候補のうち最多訪問。"""
+    fast = Fast()
+    sp = az.SelfPlay(fast, 13, sims_full=24, sims_fast=24, p_full=1.0, gumbel_m=8)
+    p = _p()
+    S = fast.new_game(sp.deck())
+    k = sp.think(S, p, 24, 0.0)
+    assert abs(int(sp.out_n[:k].sum()) - 10000) <= k
+    j = int(sp.tree.meta[3])
+    assert 0 <= j < k
+    e = sp.tree.a[11][sp.tree.a[2][int(sp.tree.a[0].size and 0)] :][:k]  # 根の辺の訪問数
+    assert int(e.sum()) == 24 and e[j] == e.max()
+    assert int(sp.tree.meta[0]) == -1  # 木は引き継がない
+    g = sp.play(p)
+    assert len(g["full_t"]) == len(g["moves"])
+
+
+def test_az_lines_config():
+    """az.yml の系統の設定（scripts/az_lines.json）: main は az-state、ほかは az-state-<名前>、cfg は SelfPlay に渡せる。"""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("az_line", "scripts/az_line.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    from pathlib import Path
+
+    lines = json.loads(Path("scripts/az_lines.json").read_text(encoding="utf-8"))
+    total = 0
+    for name in (k for k in lines if not k.startswith("_")):
+        o = m.outputs(name)
+        assert o["state"] == ("az-state" if name == "main" else f"az-state-{name}")
+        cfg = json.loads(o["cfg"])
+        az.SelfPlay(Fast(), 0, **cfg)  # 知らない名前があれば落ちる
+        total += len(json.loads(o["shards"]))
+    assert total <= 15  # 無料の同時実行20本から、学習役・判定・CI の分を残す
+    assert m.outputs("main", jobs="3")["shards"] == "[0, 1, 2]"

@@ -370,12 +370,75 @@ def _expand(
 
 
 @njit(cache=True)
+def _considered_visits(m, n, out):
+    """Gumbel の根の「順に半分にする」予定（mctx の get_sequence_of_considered_visits と同じ）。
+
+    out[s] は s 回目の探索で、候補の手が持つべき訪問数。m は候補の数、n は探索の回数。"""
+    if m <= 1:
+        for s in range(n):
+            out[s] = s
+        return
+    log2m = int(np.ceil(np.log2(m)))
+    visits = np.zeros(m, np.int64)
+    k = m
+    L = 0
+    while L < n:
+        extra = max(1, int(n / (log2m * k)))
+        for _ in range(extra):
+            for i in range(k):
+                if L < n:
+                    out[L] = visits[i]
+                L += 1
+            for i in range(k):
+                visits[i] += 1
+        k = max(2, k // 2)
+
+
+@njit(cache=True)
+def _completed_sigma(node, o, n_e, ep, en, ew, nraw, c_visit, c_scale, out):
+    """σ(完成させた Q) を out[:n_e] に（mctx の qtransform_completed_by_mix_value と同じ）。
+
+    訪れた手は Q、まだの手は「網の価値と訪れた手の Q の混ぜ値」。最小〜最大で 0〜1 に直し、
+    (c_visit + 最大の訪問数)·c_scale を掛ける。Q は節点の手番側の視点（0〜1）。"""
+    sum_n = 0
+    max_n = 0
+    sp = 0.0
+    spq = 0.0
+    for j in range(n_e):
+        e = o + j
+        sum_n += en[e]
+        max_n = max(max_n, en[e])
+        if en[e] > 0:
+            sp += ep[e]
+            spq += ep[e] * ew[e] / en[e]
+    raw = nraw[node]
+    mixed = raw
+    if sum_n > 0 and sp > 0.0:
+        mixed = (raw + sum_n * (spq / sp)) / (sum_n + 1)
+    lo = 1e30
+    hi = -1e30
+    for j in range(n_e):
+        e = o + j
+        c = ew[e] / en[e] if en[e] > 0 else mixed
+        out[j] = c
+        lo = min(lo, c)
+        hi = max(hi, c)
+    sc = (c_visit + max_n) * c_scale / max(hi - lo, 1e-8)
+    for j in range(n_e):
+        out[j] = (out[j] - lo) * sc
+
+
+@njit(cache=True)
 def search_tree(
     root, T, P, p, sims, cpuct, scale, fpu, noise_eps, noise_alpha, stamp, stamp_box, oc, og,
     out_cell, out_g, out_n, out_m, out_q,
-    ntype, nmover, estart, ecnt, nvis, nw, ktile, sib, ea, eb, ep, en, ew, ech, meta,
+    ntype, nmover, estart, ecnt, nvis, nw, ktile, sib, ea, eb, ep, en, ew, ech, nraw, meta, gum,
 ):  # fmt: skip
     """根 root（手番側が指す局面）から sims 回の PUCT 探索をする。
+
+    gum = [候補の数 m, c_visit, c_scale]。m > 0 なら Gumbel AlphaZero（Danihelka ら ICLR 2022、mctx と同じ）:
+    根は Gumbel で m 手を選んで「順に半分にする」で読み、根より下は改善した方策に訪問数を合わせる。
+    このときの out_n[:k] は改善した方策（学びの目標）×10000、meta[3] は指す手（根の j）。木は引き継がない。
 
     戻り値 k（根の配置の数）。out_cell/out_g[:k] は配置（`gen_placements` の順）、out_n[:k] は訪問数、
     out_m[:k, piece+1] はその配置の下のミープルの選択肢の訪問数、out_q は根の平均報酬（手番側、0〜1）。
@@ -392,6 +455,11 @@ def search_tree(
     nn = meta[1]
     ne = meta[2]
     root_node = meta[0]
+    gm = int(gum[0])
+    if gm > 0:
+        nn = 0
+        ne = 0
+        root_node = -1
     if nn + 2 * sims + 4 > len(ntype) or ne + (2 * sims + 4) * 64 + 4096 > len(ea):
         nn = 0
         ne = 0
@@ -404,6 +472,10 @@ def search_tree(
     pn = np.zeros(4 * NT + 8, np.int32)  # 経路の節点
 
     gam = np.zeros(MAXMOVES)
+    gmb = np.zeros(MAXMOVES)  # 根の Gumbel(0,1)＋ロジット（Gumbel のとき）
+    cons = np.zeros(MAXMOVES, np.bool_)  # 根の候補
+    sig = np.zeros(MAXMOVES)
+    table = np.zeros(sims + 1, np.int64)
     placed = np.zeros(4 * NT + 8, np.int32)  # 前の反復で W の盤に置いたマス（戻す）
     npl = 0
     if root_node >= 0 and noise_eps > 0.0 and ecnt[root_node] > 1:
@@ -469,6 +541,25 @@ def search_tree(
                 v, _, wl = evaluate(W, T, P, 0, p, f, tok, am, at, False)
                 leaf_v0 = v
                 leaf_w0 = 1.0 / (1.0 + np.exp(-wl))
+                rr = (leaf_w0 + SCORE_UTIL * (0.5 + 0.5 * np.tanh(v / scale))) / (1.0 + SCORE_UTIL)
+                nraw[new] = rr if mover == 0 else 1.0 - rr
+                if gm > 0 and new == root_node:
+                    # 根の手に Gumbel(0,1) を足し、上位 m 手を候補にする
+                    k = ecnt[new]
+                    o = estart[new]
+                    for j in range(k):
+                        gmb[j] = np.log(ep[o + j] + 1e-30) - np.log(
+                            -np.log(np.random.random() + 1e-300)
+                        )
+                        cons[j] = False
+                    mm = min(gm, k)
+                    for _ in range(mm):
+                        bj = -1
+                        for j in range(k):
+                            if not cons[j] and (bj < 0 or gmb[j] > gmb[bj]):
+                                bj = j
+                        cons[bj] = True
+                    _considered_visits(mm, sims, table)
                 pn[plen] = new
                 pe[plen] = -1
                 plen += 1
@@ -492,17 +583,50 @@ def search_tree(
             t = ntype[node]
             n_e = ecnt[node]
             o = estart[node]
-            sq = np.sqrt(nvis[node] + 1.0)
-            mq = nw[node] / nvis[node] if nvis[node] > 0 else 0.5
             best = -1
             bv = -1e30
-            for j in range(n_e):
-                e = o + j
-                q = ew[e] / en[e] if en[e] > 0 else mq - fpu
-                u = q + cpuct * ep[e] * sq / (1.0 + en[e])
-                if u > bv:
-                    bv = u
-                    best = e
+            if gm > 0 and node == root_node:
+                # 根: 候補のうち、予定の訪問数に届いていない手から g + ロジット + σ(Q) が最大の手
+                _completed_sigma(node, o, n_e, ep, en, ew, nraw, gum[1], gum[2], sig)
+                want = table[it - 1]
+                for j in range(n_e):
+                    if cons[j] and en[o + j] == want:
+                        u = gmb[j] + sig[j]
+                        if u > bv:
+                            bv = u
+                            best = o + j
+                if best < 0:  # 念のため（予定から外れたら候補の中で一番少ない手）
+                    for j in range(n_e):
+                        if cons[j] and (best < 0 or en[o + j] < en[best]):
+                            best = o + j
+            elif gm > 0:
+                # 根より下: 改善した方策 π' に訪問数の割合を合わせる（π'(a) − N(a)/(1+ΣN) が最大の手）
+                _completed_sigma(node, o, n_e, ep, en, ew, nraw, gum[1], gum[2], sig)
+                mx = -1e30
+                tot = 0
+                for j in range(n_e):
+                    sig[j] += np.log(ep[o + j] + 1e-30)
+                    mx = max(mx, sig[j])
+                    tot += en[o + j]
+                z = 0.0
+                for j in range(n_e):
+                    sig[j] = np.exp(sig[j] - mx)
+                    z += sig[j]
+                for j in range(n_e):
+                    u = sig[j] / z - en[o + j] / (1.0 + tot)
+                    if u > bv:
+                        bv = u
+                        best = o + j
+            else:
+                sq = np.sqrt(nvis[node] + 1.0)
+                mq = nw[node] / nvis[node] if nvis[node] > 0 else 0.5
+                for j in range(n_e):
+                    e = o + j
+                    q = ew[e] / en[e] if en[e] > 0 else mq - fpu
+                    u = q + cpuct * ep[e] * sq / (1.0 + en[e])
+                    if u > bv:
+                        bv = u
+                        best = e
             pn[plen] = node
             pe[plen] = best
             plen += 1
@@ -515,6 +639,7 @@ def search_tree(
                     nvis[new] = 0
                     nw[new] = 0.0
                     sib[new] = -1
+                    nraw[new] = nraw[node]  # 同じ局面・同じ手番（ミープルを決める前）
                     mover = W[10][SC_PL]
                     nmover[new] = mover
                     cell = ea[best]
@@ -589,6 +714,31 @@ def search_tree(
                 e2 = estart[m] + jj
                 out_m[j, ea[e2] + 1] = en[e2]
     out_q[0] = nw[root_node] / max(1, nvis[root_node])
+    if gm > 0:
+        # 指す手: 候補のうち一番多く読んだ手の中で g + ロジット + σ(Q) が最大。目標: softmax(ロジット + σ(完成 Q))
+        _completed_sigma(root_node, o, k, ep, en, ew, nraw, gum[1], gum[2], sig)
+        mxn = 0
+        for j in range(k):
+            if cons[j]:
+                mxn = max(mxn, en[o + j])
+        bj = -1
+        bv = -1e30
+        for j in range(k):
+            if cons[j] and en[o + j] == mxn and gmb[j] + sig[j] > bv:
+                bv = gmb[j] + sig[j]
+                bj = j
+        meta[3] = bj
+        mx = -1e30
+        for j in range(k):
+            sig[j] += np.log(ep[o + j] + 1e-30)
+            mx = max(mx, sig[j])
+        z = 0.0
+        for j in range(k):
+            sig[j] = np.exp(sig[j] - mx)
+            z += sig[j]
+        for j in range(k):
+            out_n[j] = round(10000.0 * sig[j] / z)
+        root_node = -1  # Gumbel では木を引き継がない
     meta[0] = root_node
     meta[1] = nn
     meta[2] = ne
@@ -606,11 +756,12 @@ class Tree:
             np.zeros(cap * 64 + 8192, np.int32), np.zeros(cap * 64 + 8192, np.int16),
             np.zeros(cap * 64 + 8192, np.float64), np.zeros(cap * 64 + 8192, np.int32),
             np.zeros(cap * 64 + 8192, np.float64), np.full(cap * 64 + 8192, -1, np.int32),
+            np.zeros(cap, np.float64),
         )  # fmt: skip
-        self.meta = np.array([-1, 0, 0], np.int64)
+        self.meta = np.array([-1, 0, 0, -1], np.int64)  # 根・節点の数・辺の数・Gumbel で指す手
 
     def reset(self):
-        self.meta[:] = (-1, 0, 0)
+        self.meta[:] = (-1, 0, 0, -1)
 
 
 @njit(cache=True)
@@ -634,13 +785,14 @@ def advance(meta, estart, ecnt, ech, ea, ktile, sib, j, piece, tile):
 
 def search(
     root, T, P, p, sims, cpuct, scale, fpu, noise_eps, noise_alpha, stamp, stamp_box, oc, og,
-    out_cell, out_g, out_n, out_m, out_q,
+    out_cell, out_g, out_n, out_m, out_q, gum=None,
 ):  # fmt: skip
     """木を引き継がない1回の探索（`search_tree` を新しい木で呼ぶ）。"""
     t = Tree(2 * sims + 8)
+    gum = np.zeros(3) if gum is None else gum
     return search_tree(
         root, T, P, p, sims, cpuct, scale, fpu, noise_eps, noise_alpha, stamp, stamp_box, oc, og,
-        out_cell, out_g, out_n, out_m, out_q, *t.a, t.meta,
+        out_cell, out_g, out_n, out_m, out_q, *t.a, t.meta, gum,
     )  # fmt: skip
 
 
@@ -651,12 +803,15 @@ class SelfPlay:
     """1プロセスぶんの自己対戦。`play` が1局指して、小さな記録（dict）を返す。"""
 
     def __init__(self, fast, seed: int, sims_full=400, sims_fast=80, p_full=0.25, temp_moves=8,
-                 cpuct=1.5, scale=20.0, fpu=0.1, noise_eps=0.25, noise_alpha=0.3):  # fmt: skip
+                 cpuct=1.5, scale=20.0, fpu=0.1, noise_eps=0.25, noise_alpha=0.3,
+                 gumbel_m=0, c_visit=50.0, c_scale=0.1):  # fmt: skip
         from .fast import seed_rng
 
         self.fast = fast
         seed_rng(seed)
         self.rng = np.random.default_rng(seed)
+        if gumbel_m > 0:
+            noise_eps = 0.0
         self.cfg = (
             sims_full,
             sims_fast,
@@ -668,6 +823,8 @@ class SelfPlay:
             noise_eps,
             noise_alpha,
         )
+        # gumbel_m > 0: Gumbel AlphaZero（雑音・温度は使わず、Gumbel が手の散らばりを作る。mctx の既定値）
+        self.gum = np.array([gumbel_m, c_visit, c_scale], float)
         n = 145 * 145 // 4
         self.out_cell = np.zeros(MAXMOVES, np.int32)
         self.out_g = np.zeros(MAXMOVES, np.int16)
@@ -693,6 +850,7 @@ class SelfPlay:
             S, self.fast.T, self.fast.P, p, sims, cpuct, scale, fpu, noise_eps, alpha,
             sc.stamp, sc.stamp_box, self.oc, self.og,
             self.out_cell, self.out_g, self.out_n, self.out_m, self.out_q, *self.tree.a, self.tree.meta,
+            self.gum,
         )  # fmt: skip
         return k
 
@@ -702,6 +860,11 @@ class SelfPlay:
         advance(self.tree.meta, a[2], a[3], a[13], a[8], a[6], a[7], j, piece, tile)
 
     def pick(self, k, sample: bool):
+        if self.gum[0] > 0:
+            # Gumbel: 探索が選んだ手を指す。ミープルはその下で一番多く読んだもの
+            j = int(self.tree.meta[3])
+            m = self.out_m[j]
+            return j, (int(np.argmax(m)) - 1 if m.sum() > 0 else -1)
         n = self.out_n[:k].astype(float)
         if sample and n.sum() > 0:
             j = int(self.rng.choice(k, p=n / n.sum()))
