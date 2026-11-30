@@ -6,7 +6,7 @@ satou「PC つけっぱにしているので、使ってもらっても大丈夫
 くり返し:
   1. ブランチ az-state から今の網（az/current.npy）と世代を取る
   2. `az_train.py selfplay` を --minutes 分回す（PC の全コア − --spare。10分ごとに最新の網を読み直す）
-  3. 記録をブランチ az-extra-<名前> に1コミットで置く（force push、履歴は増やさない）
+  3. 記録をブランチ az-extra-<名前> に1コミットで置く（直近4回ぶんのファイルを残す。force push、履歴は増やさない）
 az.yml の学習役が、まだ使っていない記録を学びに混ぜる（`az_train.py extras`）。
 
   python scripts/az_local.py --name pc1            # 止めるまで続ける（Ctrl+C）
@@ -40,13 +40,32 @@ def fetch_state(tmp: Path) -> dict:
     return st
 
 
+KEEP = 4  # ブランチに残す回数（学習役が取りに来るのが遅れても、前の回の記録を上書きで失わない）
+
+
 def push_result(name: str, npz: Path, info: dict) -> None:
-    """extra/<name>.npz と .json だけのコミットを作り、az-extra-<name> に force push する（作業ツリーは触らない）。"""
+    """extra/<name>-<時刻>.npz と .json を、直近 KEEP 回ぶん残したコミットにして az-extra-<name> に force push する。
+
+    1つのファイルを毎回上書きすると、学習役（az.yml）が取りに来る前に次の回を置いたとき前の回が使われずに消える。
+    学習役は id で使ったものを覚えているので、同じ記録を二度使うことはない。作業ツリーは触らない。
+    """
+    stem = f"{name}-{time.strftime('%Y%m%d%H%M%S', time.gmtime())}"
+    keep: dict[str, list[str]] = {}
+    ref = f"refs/remotes/origin/az-extra-{name}"
+    try:
+        git("fetch", "-q", "origin", f"+refs/heads/az-extra-{name}:{ref}")
+        for ln in git("ls-tree", f"{ref}:extra").decode().splitlines():
+            meta, fname = ln.split("\t", 1)
+            old = fname.rsplit(".", 1)[0]
+            if old == name or old.startswith(f"{name}-"):  # 前の版の名前（<name>.npz）も残す
+                keep.setdefault(old, []).append(f"{meta}\t{fname}")
+    except subprocess.CalledProcessError:
+        pass  # まだブランチがない
+    rows = [r for old in sorted(keep)[-(KEEP - 1) :] for r in keep[old]]
     b1 = git("hash-object", "-w", str(npz)).decode().strip()
     b2 = git("hash-object", "-w", "--stdin", input=json.dumps(info).encode()).decode().strip()
-    inner = git(
-        "mktree", input=f"100644 blob {b1}\t{name}.npz\n100644 blob {b2}\t{name}.json\n".encode()
-    )
+    rows += [f"100644 blob {b1}\t{stem}.npz", f"100644 blob {b2}\t{stem}.json"]
+    inner = git("mktree", input=("\n".join(rows) + "\n").encode())
     tree = (
         git("mktree", input=f"040000 tree {inner.decode().strip()}\textra\n".encode())
         .decode()
