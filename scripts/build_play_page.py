@@ -79,13 +79,13 @@ DEEP = {
     },
 }
 DEEP_LABEL = {
-    "ja": "シャラクソンヌ（深層強化学習AI）",
-    "en": "Sharakusonne (deep reinforcement learning AI)",
+    "ja": "最強: シャラクソンヌ（深層強化学習AI。WebGPU が必要、1手10秒以内）",
+    "en": "Strongest: Sharakusonne (deep reinforcement learning AI; needs WebGPU, under 10 s per move)",
 }
 # 強さ（ブラウザ版）。sims・depth・選び直しは Python 版の webplay.make_agent と同じ
 LEVELS = {
     "strong": {
-        "label": "最強（自己対戦で学んだ最新AI。1手数秒）",
+        "label": "強い（自己対戦で学んだ線形評価のAI。1手数秒）",
         "sims": 12000,
         "depth": 10,
         **STRONG_RESELECT,  # 自分の次の手まで読む選び直し（webplay.make_agent と同じ）
@@ -106,7 +106,7 @@ LEVELS = {
     "greedy": {"label": "やさしい（目先の点だけを見る練習相手）"},
 }
 LABELS_EN = {
-    "strong": "Strongest (latest self-play AI {name}{adopted}; a few seconds per move)",
+    "strong": "Strong (self-play AI with a linear evaluation {name}{adopted}; a few seconds per move)",
     "standard": "Standard (lighter search with an NNUE-style evaluation; about 1 s per move)",
     "greedy": "Easy (practice opponent that only looks at immediate points)",
 }
@@ -126,18 +126,22 @@ def play_data(lang: str = "ja") -> dict:
     info = json.loads((ROOT / CHAMPION).read_text(encoding="utf-8"))
     levels = json.loads(json.dumps(LEVELS))
     adopted = f"、{info['date']} 採用" if info.get("date") else ""
-    levels["strong"]["label"] = f"最強（自己対戦で学んだ最新AI {info['name']}{adopted}。1手数秒）"
+    levels["strong"]["label"] = (
+        f"強い（自己対戦で学んだ線形評価のAI {info['name']}{adopted}。1手数秒）"
+    )
     if lang == "en":
         adopted = f", adopted {info['date']}" if info.get("date") else ""
         for k, v in LABELS_EN.items():
             levels[k]["label"] = v.format(name=info["name"], adopted=adopted)
     if DEEP_MODEL.exists():
         model = json.loads(DEEP_MODEL.read_text(encoding="utf-8"))
-        levels["deep"] = {
+        # 一番強いので選択肢の先頭に置く（R-033: 線形評価の「強い」に 210局 0.938）。既定の選択は「やさしい」のまま
+        deep = {
             "label": DEEP_LABEL[lang],
             # base: ページから見た docs/deep/ の場所（英語版は日本語版と同じものを読む）
             "deep": {**DEEP, "base": "../deep/" if lang == "en" else "deep/", "model": model},
         }
+        levels = {"deep": deep, **levels}
     tables = {name: arr.reshape(-1).tolist() for name, arr in zip(TABLE_NAMES, T)}
     return {
         "tables": {
