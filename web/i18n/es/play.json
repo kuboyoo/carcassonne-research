@@ -198,7 +198,7 @@
  "カルカソンヌ AIと対戦（AI: ${levelShort(r.level)}）": "Carcassonne contra la IA (IA: ${levelShort(r.level)})",
  "ブラウザで強いAIとカルカソンヌ（2人・基本セット）を対戦。無料・登録なし。初心者モードではAIが1手ずつ採点し、終局後に損の大きかった手を振り返れます。": "Juega a Carcassonne a dos (juego básico) contra una IA fuerte en tu navegador. Gratis y sin registro. En el modo principiante la IA califica cada jugada y, tras la partida, puedes repasar tus jugadas más costosas.",
  "盤面の画像を保存": "Guardar imagen del tablero",
- "投稿画面が開くだけで、押すまで投稿されません。入るのは点数・AIの強さ・このページのURLだけです。最終盤面も載せたいときは、保存した画像を投稿に添付してください。": "Esto solo abre la pantalla de publicación; no se publica nada hasta que pulses Publicar. Incluye solo la puntuación, la fuerza de la IA y la URL de esta página. Para mostrar también tu tablero final, adjunta la imagen guardada a tu publicación.",
+ "投稿画面が開くだけで、押すまで投稿されません。入るのは点数・AIの強さ・対戦ページへのリンクだけです。リンクには勝ち負けと点差・AIの強さに合わせた絵のカードが付きます（28種類）。この対局の最終盤面を載せたいときは、保存した画像を投稿に添付してください。": "Solo abre la pantalla de publicación; no se publica nada hasta que pulses Publicar. Incluye solo la puntuación, la fuerza de la IA y un enlace a la página de juego. El enlace muestra una tarjeta con imagen según tu resultado, la diferencia de puntos y la fuerza de la IA (28 variantes). Para mostrar el tablero final de esta partida, adjunta la imagen guardada a tu publicación.",
  "得点": "Puntuación",
  "「予測」は今終局した場合の点": "“prev.” = puntos si la partida terminara ahora",
  "棋譜ログ": "Registro de jugadas",

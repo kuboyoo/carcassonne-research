@@ -198,7 +198,7 @@
  "カルカソンヌ AIと対戦（AI: ${levelShort(r.level)}）": "Carcassonne gegen KI (KI: ${levelShort(r.level)})",
  "ブラウザで強いAIとカルカソンヌ（2人・基本セット）を対戦。無料・登録なし。初心者モードではAIが1手ずつ採点し、終局後に損の大きかった手を振り返れます。": "Spiele Carcassonne zu zweit (Grundspiel) im Browser gegen eine starke KI. Kostenlos, ohne Anmeldung. Im Anfängermodus bewertet die KI jeden Zug, und nach der Partie kannst du deine teuersten Züge durchgehen.",
  "盤面の画像を保存": "Spielfeld als Bild speichern",
- "投稿画面が開くだけで、押すまで投稿されません。入るのは点数・AIの強さ・このページのURLだけです。最終盤面も載せたいときは、保存した画像を投稿に添付してください。": "Das öffnet nur das Beitragsfenster; gepostet wird erst, wenn du auf Posten drückst. Enthalten sind nur das Ergebnis, die KI-Stärke und die Adresse dieser Seite. Um auch dein Endspielfeld zu zeigen, hänge das gespeicherte Bild an.",
+ "投稿画面が開くだけで、押すまで投稿されません。入るのは点数・AIの強さ・対戦ページへのリンクだけです。リンクには勝ち負けと点差・AIの強さに合わせた絵のカードが付きます（28種類）。この対局の最終盤面を載せたいときは、保存した画像を投稿に添付してください。": "Dies öffnet nur das Beitragsfenster; nichts wird veröffentlicht, bevor du auf Posten drückst. Enthalten sind nur der Punktestand, die KI-Stärke und ein Link zur Spielseite. Der Link zeigt eine Bildkarte passend zu Ergebnis, Punkteabstand und KI-Stärke (28 Varianten). Um das Endbrett dieser Partie zu zeigen, hänge das gespeicherte Bild an deinen Beitrag an.",
  "得点": "Punkte",
  "「予測」は今終局した場合の点": "„Progn.“ = Punkte, wenn das Spiel jetzt enden würde",
  "棋譜ログ": "Zugliste",

@@ -198,7 +198,7 @@
  "カルカソンヌ AIと対戦（AI: ${levelShort(r.level)}）": "Carcassonne tegen de AI (AI: ${levelShort(r.level)})",
  "ブラウザで強いAIとカルカソンヌ（2人・基本セット）を対戦。無料・登録なし。初心者モードではAIが1手ずつ採点し、終局後に損の大きかった手を振り返れます。": "Speel Carcassonne voor twee (basisspel) in je browser tegen een sterke AI. Gratis, zonder aanmelden. In de beginnersmodus beoordeelt de AI elke zet, en na de partij kun je je duurste zetten nabespreken.",
  "盤面の画像を保存": "Bordafbeelding opslaan",
- "投稿画面が開くだけで、押すまで投稿されません。入るのは点数・AIの強さ・このページのURLだけです。最終盤面も載せたいときは、保存した画像を投稿に添付してください。": "Dit opent alleen het berichtscherm; er wordt niets geplaatst tot je op Plaatsen drukt. Het bevat alleen de score, de sterkte van de AI en de URL van deze pagina. Wil je ook je eindbord laten zien, voeg dan de opgeslagen afbeelding toe aan je bericht.",
+ "投稿画面が開くだけで、押すまで投稿されません。入るのは点数・AIの強さ・対戦ページへのリンクだけです。リンクには勝ち負けと点差・AIの強さに合わせた絵のカードが付きます（28種類）。この対局の最終盤面を載せたいときは、保存した画像を投稿に添付してください。": "Dit opent alleen het berichtvenster; er wordt niets geplaatst totdat je op Posten drukt. Het bevat alleen de score, de sterkte van de AI en een link naar de spelpagina. De link toont een afbeeldingskaart die past bij je uitslag, het puntenverschil en de AI-sterkte (28 varianten). Wil je het eindbord van deze partij laten zien, voeg dan de opgeslagen afbeelding toe aan je bericht.",
  "得点": "Score",
  "「予測」は今終局した場合の点": "„verw.” = punten als het spel nu zou eindigen",
  "棋譜ログ": "Zettenlijst",

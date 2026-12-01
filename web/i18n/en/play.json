@@ -198,7 +198,7 @@
  "カルカソンヌ AIと対戦（AI: ${levelShort(r.level)}）": "Carcassonne vs AI (AI: ${levelShort(r.level)})",
  "ブラウザで強いAIとカルカソンヌ（2人・基本セット）を対戦。無料・登録なし。初心者モードではAIが1手ずつ採点し、終局後に損の大きかった手を振り返れます。": "Play two-player Carcassonne (base game) against a strong AI in your browser. Free, no sign-up. In beginner mode the AI grades each move, and after the game you can review your costliest moves.",
  "盤面の画像を保存": "Save board image",
- "投稿画面が開くだけで、押すまで投稿されません。入るのは点数・AIの強さ・このページのURLだけです。最終盤面も載せたいときは、保存した画像を投稿に添付してください。": "This only opens the post screen; nothing is posted until you press Post. It includes just the score, the AI strength and this page’s URL. To show your final board too, attach the saved image to your post.",
+ "投稿画面が開くだけで、押すまで投稿されません。入るのは点数・AIの強さ・対戦ページへのリンクだけです。リンクには勝ち負けと点差・AIの強さに合わせた絵のカードが付きます（28種類）。この対局の最終盤面を載せたいときは、保存した画像を投稿に添付してください。": "This only opens the post screen; nothing is posted until you press Post. It includes just the score, the AI strength and a link to this game page. The link shows a picture card matched to your result, margin and AI strength (28 kinds). To show this game’s final board, attach the saved image to your post.",
  "得点": "Score",
  "「予測」は今終局した場合の点": "“proj.” = points if the game ended now",
  "棋譜ログ": "Move log",

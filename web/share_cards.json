@@ -1,0 +1,24 @@
+{
+ "_doc": "対戦ページの「Xでシェア」で貼るリンクのカード。結果（点差）×AIの強さで画像を変える。画像は node scripts/make_share_cards.mjs、ページは scripts/build_share_pages.py。点差のしきい値は web/play.html の SHARE_CLOSE・SHARE_BIG と同じにする（build_share_pages.py が確かめる）",
+ "close": 5,
+ "big": 25,
+ "results": [
+  {"id": "win-big", "theme": ["#fff3cf", "#c27c00"], "ja": ["圧勝！", "AIに大差をつけて勝ちました"], "en": ["Crushed it!", "Beat the AI by a wide margin"]},
+  {"id": "win", "theme": ["#eaf5e1", "#2f6b2f"], "ja": ["勝利！", "AIに勝ちました"], "en": ["Victory!", "Beat the AI"]},
+  {"id": "win-close", "theme": ["#ffeedd", "#c25a12"], "ja": ["競り勝ち！", "最後まで分からない接戦を制しました"], "en": ["Close win!", "Won a nail-biter against the AI"]},
+  {"id": "draw", "theme": ["#e9edf5", "#44557a"], "ja": ["引き分け", "AIと互角の勝負でした"], "en": ["A draw", "Dead even with the AI"]},
+  {"id": "lose-close", "theme": ["#fbe6e2", "#b5432f"], "ja": ["惜敗…", "あと少しでAIに勝てた接戦"], "en": ["So close…", "Lost to the AI by a hair"]},
+  {"id": "lose", "theme": ["#e3ecf9", "#2f5aa8"], "ja": ["敗北", "次こそAIにリベンジ"], "en": ["Defeated", "Revenge next time"]},
+  {"id": "lose-big", "theme": ["#ebe6f5", "#5b3fa0"], "ja": ["完敗…", "AIの壁は厚かった"], "en": ["Crushed…", "The AI was too strong this time"]}
+ ],
+ "levels": [
+  {"id": "deep", "stars": 4, "ja": "最強AI「シャラクソンヌ」", "en": "Strongest AI \"Sharakusonne\""},
+  {"id": "strong", "stars": 3, "ja": "強いAI", "en": "Strong AI"},
+  {"id": "standard", "stars": 2, "ja": "標準のAI", "en": "Standard AI"},
+  {"id": "greedy", "stars": 1, "ja": "やさしいAI", "en": "Easy AI"}
+ ],
+ "text": {
+  "ja": {"brand": "カルカソンヌ AI対戦", "vs": "相手", "cta": "あなたも挑戦 ▶", "cta2": "ブラウザで無料・登録なし", "title": "カルカソンヌ: {head}（{level}）", "desc": "{sub}。強いAIとブラウザで無料対戦できます。", "go": "対戦ページへ"},
+  "en": {"brand": "Carcassonne vs AI", "vs": "vs", "cta": "Your turn ▶", "cta2": "Free in your browser, no sign-up", "title": "Carcassonne: {head} ({level})", "desc": "{sub}. Play a strong AI free in your browser.", "go": "Go to the game"}
+ }
+}

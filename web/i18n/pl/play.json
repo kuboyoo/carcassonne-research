@@ -198,7 +198,7 @@
  "カルカソンヌ AIと対戦（AI: ${levelShort(r.level)}）": "Carcassonne z SI (SI: ${levelShort(r.level)})",
  "ブラウザで強いAIとカルカソンヌ（2人・基本セット）を対戦。無料・登録なし。初心者モードではAIが1手ずつ採点し、終局後に損の大きかった手を振り返れます。": "Zagraj w dwuosobowe Carcassonne (gra podstawowa) z silną SI w przeglądarce. Za darmo, bez rejestracji. W trybie dla początkujących SI ocenia każdy ruch, a po partii możesz przejrzeć swoje najkosztowniejsze ruchy.",
  "盤面の画像を保存": "Zapisz obraz planszy",
- "投稿画面が開くだけで、押すまで投稿されません。入るのは点数・AIの強さ・このページのURLだけです。最終盤面も載せたいときは、保存した画像を投稿に添付してください。": "To tylko otwiera ekran wpisu; nic nie zostanie opublikowane, dopóki nie naciśniesz Opublikuj. Zawiera tylko wynik, siłę SI i adres tej strony. Aby pokazać też końcową planszę, dołącz zapisany obraz do wpisu.",
+ "投稿画面が開くだけで、押すまで投稿されません。入るのは点数・AIの強さ・対戦ページへのリンクだけです。リンクには勝ち負けと点差・AIの強さに合わせた絵のカードが付きます（28種類）。この対局の最終盤面を載せたいときは、保存した画像を投稿に添付してください。": "To tylko otwiera okno publikacji; nic nie zostanie opublikowane, dopóki nie naciśniesz Opublikuj. Zawiera wyłącznie wynik, siłę SI i link do strony gry. Link pokazuje kartę z obrazkiem dopasowaną do wyniku, różnicy punktów i siły SI (28 wariantów). Aby pokazać końcową planszę tej partii, dołącz zapisany obraz do wpisu.",
  "得点": "Wynik",
  "「予測」は今終局した場合の点": "„progn.” = punkty, gdyby gra skończyła się teraz",
  "棋譜ログ": "Dziennik ruchów",

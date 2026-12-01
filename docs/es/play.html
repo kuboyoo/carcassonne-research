@@ -1516,11 +1516,26 @@ function bragText() {
   return `¡He empatado con la IA de Carcassonne (${lv}) ${me} − ${ai}! ¿Puedes ganarle?`;
 }
 const BRAG_TAG = "Carcassonne";
-function bragXUrl() {
-  return `https://x.com/intent/tweet?text=${encodeURIComponent(bragText())}&url=${encodeURIComponent(SITE_PLAY)}&hashtags=${encodeURIComponent(BRAG_TAG)}`;
+// 貼るリンク: 結果（点差）×Fuerza de la IAごとに別の画像のカードが出るページ（docs/share/<結果>-<強さ>.html）。
+// X のカードは貼った URL の HTML から静的に作られるので、組ごとにページと画像を用意してある
+// （scripts/build_share_pages.py・make_share_cards.mjs、組と文言は web/share_cards.json。しきい値はそちらと同じにする）。
+// 開いたHumanoはすぐ対戦ページへ移る。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
+const SHARE_CLOSE = 5, SHARE_BIG = 25;
+const SHARE_LEVELS = ["deep","strong","standard","greedy"];
+function shareResult(d) {
+  if (d === 0) return "draw";
+  const side = d > 0 ? "win" : "lose", a = Math.abs(d);
+  return a <= SHARE_CLOSE ? side + "-close" : a >= SHARE_BIG ? side + "-big" : side;
 }
-// リンクを貼ると、サイト共通のカード（docs/og-card.png、<head> の og:・twitter: は scripts/i18n.py の social_head）が出る。
-// X の投稿リンクには画像を付けられない（項目は text・url・hashtags など）ので、この対局の最終盤面は「Guardar imagen del tablero」で渡す
+function bragUrl() {
+  const r = G.record, h = r.human_seat;
+  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY;
+  return SITE_PLAY.replace(/play\.html$/, "share/" + shareResult(r.scores[h] - r.scores[1 - h]) + "-" + r.level + ".html");
+}
+function bragXUrl() {
+  return `https://x.com/intent/tweet?text=${encodeURIComponent(bragText())}&url=${encodeURIComponent(bragUrl())}&hashtags=${encodeURIComponent(BRAG_TAG)}`;
+}
+// X の投稿リンクには画像を付けられない（項目は text・url・hashtags など）ので、この対局の最終盤面そのものは「Guardar imagen del tablero」で渡す
 let bragImg = null;  // {id, url}: 対局ごとに1回だけ描く
 function bragCanvas() {
   const r = G.record, h = r.human_seat, me = r.scores[h], ai = r.scores[1 - h];
@@ -1564,10 +1579,10 @@ function bragHtml() {
   const sheet = navigator.share ? `<button type="button" id="btnBragShare">Compartir con una app</button>` : "";
   return `<div class="brag"><b>Comparte tu resultado</b><div class="row"><a class="btnlike" id="btnBragX" href="${bragXUrl()}" target="_blank" rel="noopener">Compartir en X</a>${sheet}` +
     `<button type="button" id="btnBragSave">Guardar imagen del tablero</button></div>` +
-    `<details class="fine"><summary>Qué se publica</summary>Esto solo abre la pantalla de publicación; no se publica nada hasta que pulses Publicar. Incluye solo la puntuación, la fuerza de la IA y la URL de esta página. Para mostrar también tu tablero final, adjunta la imagen guardada a tu publicación.</details></div>`;
+    `<details class="fine"><summary>Qué se publica</summary>Solo abre la pantalla de publicación; no se publica nada hasta que pulses Publicar. Incluye solo la puntuación, la fuerza de la IA y un enlace a la página de juego. El enlace muestra una tarjeta con imagen según tu resultado, la diferencia de puntos y la fuerza de la IA (28 variantes). Para mostrar el tablero final de esta partida, adjunta la imagen guardada a tu publicación.</details></div>`;
 }
 function bragShare() {
-  navigator.share({text: bragText() + " #" + BRAG_TAG, url: SITE_PLAY}).catch(() => {});  // 閉じただけなら何もしない
+  navigator.share({text: bragText() + " #" + BRAG_TAG, url: bragUrl()}).catch(() => {});  // 閉じただけなら何もしない
 }
 function bragSave() {
   const link = document.createElement("a");
