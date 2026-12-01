@@ -53,3 +53,13 @@ def test_build_rejects_bad_inputs(tmp_path, minutes, ref):
 )
 def test_parse_status(text, state):
     assert kaggle_job.parse_status(text) == state
+
+
+def test_workflow_pins_cli_and_fails_on_push_error():
+    """kaggle の CLI は版を固定して起動を確かめ、push が全部失敗したら止まる（2026-12-01 six が無くて静かに通った）。"""
+    wf = (Path(__file__).resolve().parents[1] / ".github" / "workflows" / "kaggle.yml").read_text(
+        encoding="utf-8"
+    )
+    assert '"kaggle==' in wf
+    assert "kaggle --version" in wf
+    assert 'push に3回失敗した"; exit 1' in wf

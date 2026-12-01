@@ -54,7 +54,9 @@ jobs:
         run: |
           [[ "$NAME" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "name の形がおかしい"; exit 1; }
           [ -n "$KAGGLE_API_TOKEN" ] || { echo "秘密 KAGGLE_API_TOKEN が無い"; exit 1; }
-          pip install --quiet "kaggle>=1.8"
+          # 版を固定し、足りない依存（kaggle 2.2.5 は six を宣言していない）も入れる。動くかをここで確かめる
+          pip install --quiet "kaggle==2.2.5" "six==1.17.0"
+          kaggle --version
       - name: push to Kaggle
         if: inputs.harvest_only != 'true'
         env:
@@ -64,7 +66,12 @@ jobs:
           ACCEL: ${{ inputs.accelerator }}
         run: |
           python scripts/kaggle_job.py build --command "$COMMAND" --minutes "$MINUTES" --ref "$REF" --accelerator "$ACCEL" --dir build/kaggle
-          for i in 1 2 3; do kaggle kernels push -p build/kaggle && break; sleep $((i * 30)); done
+          ok=""
+          for i in 1 2 3; do
+            if kaggle kernels push -p build/kaggle ${ACCEL:+--accelerator "$ACCEL"}; then ok=1; break; fi
+            sleep $((i * 30))
+          done
+          [ -n "$ok" ] || { echo "push に3回失敗した"; exit 1; }
       - name: wait
         if: inputs.harvest_only != 'true'
         run: python scripts/kaggle_job.py wait --minutes 345
