@@ -398,16 +398,33 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
   await page.waitForTimeout(500);
   if ((await page.locator("#remainSec").isVisible()) || (await page.locator("#tabRemain").isVisible())) problems.push("終局後も「山札に残るタイル」（全部 ×0）が出たまま");
   if (await page.locator("#btnHint").isVisible()) problems.push("終局後も空の「引いたタイル」と押せないヒント・待ったが場所を取る");
-  // 終局したら応援（Ko-fi）の1行が結果の欄の上の方に見える（2026-12 satou「寄付のボタンが下の方に隠れている」）
-  const kofi = await page.evaluate(() => {
-    const k = document.getElementById("btnKofi"), rv = document.querySelector("#result .review");
+  // 終局したら応援（Ko-fi）の欄が、どの画面幅でもスクロールせずに見える（2026-12 satou「下の方だと端末によって見えず、誰も気づいていない」）
+  await page.waitForTimeout(700);  // 終局時のスクロール（smooth）が終わるのを待つ
+  const kofiAt = () => page.evaluate(() => {
+    const k = document.getElementById("btnKofi");
     if (!k || !k.offsetParent) return "none";
     if (!/^https:\/\/ko-fi\.com\//.test(k.href)) return "href";
-    return rv && k.getBoundingClientRect().top > rv.getBoundingClientRect().top ? "low" : "ok";
+    const r = k.getBoundingClientRect(), nav = document.getElementById("botNav");
+    const bottom = nav && nav.offsetParent ? nav.getBoundingClientRect().top : innerHeight;
+    return r.top >= 0 && r.bottom <= bottom ? "ok" : `out:${Math.round(r.top)}`;
   });
-  if (kofi === "none") problems.push("終局後に応援（Ko-fi）のボタンが結果の欄に出ない");
+  let kofi = await kofiAt();
+  // 小さいスマホ・PC の幅でも、終局時と同じ動き（showEnd）のあとに見えるか
+  for (const [w, hh] of kofi === "ok" ? [[320, 568], [1280, 720], [390, 844]] : []) {
+    await page.setViewportSize({ width: w, height: hh });
+    await page.evaluate(() => { layoutMobile(); window.scrollTo(0, 0); showEnd(false); });
+    await page.waitForTimeout(200);
+    if (shotDir) await page.screenshot({ path: path.join(shotDir, `${file.replace(/\W+/g, "_")}_kofi_${w}.png`) });
+    const k = await kofiAt();
+    if (k !== "ok") { kofi = `${k} @${w}px`; break; }
+  }
+  if (kofi === "none") problems.push("終局後に応援（Ko-fi）のボタンが出ない");
   else if (kofi === "href") problems.push("応援ボタンの行き先が Ko-fi でない");
-  else if (kofi === "low") problems.push("応援（Ko-fi）のボタンが振り返りより下にあり、終局直後に見えにくい");
+  else if (kofi !== "ok") problems.push(`終局直後に応援（Ko-fi）のボタンが画面の外にある（${kofi}）。スクロールせずに見える位置に出す`);
+  else {
+    await page.locator("#btnKofiHide").click();
+    if (await page.locator("#kofiPop").isVisible()) problems.push("応援の欄の ✕ で閉じられない");
+  }
   // 結果のシェア: X の投稿画面（Web Intent）を開くリンク。点数とページのURLとハッシュタグだけを入れる（名前・棋譜は入れない）
   const bx = page.locator("#btnBragX");
   if (!(await bx.count())) problems.push("終局の欄に「Xでシェア」が無い");

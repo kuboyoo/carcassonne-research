@@ -195,13 +195,15 @@
   #nextBox .nrow label { flex:1; margin:0; min-width:0; }
   #nextBox label.chk { margin-top:0; color:var(--ink); }
   #result .again { margin-top:8px; }
-  #result .kofi { margin-top:8px; padding:6px 6px 6px 10px; display:flex; align-items:center; gap:8px; background:var(--bg); border-radius:8px; font-size:13px; }
-  #result .kofi.fresh { animation:kofiIn .6s ease-out .4s both; }
-  #result .kofi .txt { flex:1 1 0; min-width:0; color:var(--muted); }
-  #result .kofi .btnlike { display:inline-flex; align-items:center; min-height:36px; padding:0 12px; border-radius:6px; background:#ff5e5b; color:#fff; font-weight:600; text-decoration:none; white-space:nowrap; }
-  #result .kofi button { min-width:36px; min-height:36px; padding:0; background:transparent; border-color:transparent; color:var(--muted); }
-  @keyframes kofiIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
-  @media (prefers-reduced-motion: reduce) { #result .kofi.fresh { animation:none; } }
+  #kofiPop { position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:10px 44px 12px 12px; border:2px solid #ff5e5b; border-radius:10px; background:color-mix(in srgb, #ff5e5b 9%, var(--panel)); font-size:13.5px; }
+  #kofiPop[hidden] { display:none; }
+  #kofiPop.fresh { animation:kofiIn .6s ease-out .2s both; }
+  #kofiPop .txt { line-height:1.45; }
+  #kofiPop .txt b { display:block; font-size:14.5px; }
+  #kofiPop .btnlike { display:inline-flex; align-items:center; min-height:40px; padding:0 14px; border-radius:8px; background:#ff5e5b; color:#fff; font-weight:700; text-decoration:none; white-space:nowrap; }
+  #kofiPop button { position:absolute; top:4px; right:4px; min-width:36px; min-height:36px; padding:0; background:transparent; border-color:transparent; color:var(--muted); }
+  @keyframes kofiIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:none; } }
+  @media (prefers-reduced-motion: reduce) { #kofiPop.fresh { animation:none; } }
   #result details.fine { margin-top:4px; font-size:12.5px; }
   #result .brag { margin-top:8px; padding-top:8px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted); line-height:1.5; }
   #result .brag b { color:var(--ink); }
@@ -232,8 +234,8 @@
     summary { padding-block:13px; } /* display を変えると開閉の三角が消えるので、余白で高さを取る */
     label.chk { min-height:44px; }
     label.chk input { width:20px; height:20px; }
-    #home a, #result .brag .btnlike, #result .kofi .btnlike, #result .kofi button { min-height:44px; }
-    #result .kofi button { min-width:44px; }
+    #home a, #result .brag .btnlike, #kofiPop .btnlike, #kofiPop button { min-height:44px; }
+    #kofiPop button { min-width:44px; }
   }
   @media (max-width: 760px) {
     body { flex-direction:column; height:auto; }
@@ -256,7 +258,7 @@
     #rpNote { height:4.5em; overflow-y:auto; }
     #rpEvalLbl { order:2; margin-top:0; font-size:12.5px; } #replayBar > .row:last-child { order:3; }
     aside { width:auto; border-left:0; border-top:1px solid var(--line); overflow:visible; padding:8px 10px; gap:8px; }
-    #scoreSec { order:-3; } #tileSec { order:-2; } #nextBox, #result { order:-1; } #foot { order:10; }
+    #scoreSec { order:-3; } #tileSec { order:-2; } #nextBox, #result { order:-1; } #kofiPop { order:-4; } #foot { order:10; }
     /* 再生中は ◀ ▶ をСчётのすぐ下に出し、盤と同じ1画面に収める（Взятый квадратの欄は畳む） */
     body.replaying #replayBar { order:-2; } body.replaying #tileSec { display:none; }
     #scoreSec h2, #coachBox { display:none; }
@@ -330,6 +332,7 @@ details.langs .langmenu a[aria-current] { font-weight: 700; box-shadow: inset 3p
   </div>
 </div>
 <aside>
+  <div id="kofiPop" hidden></div>
   <div class="row" id="newRow">
     <button class="primary" id="btnNew">Новая партия</button>
     <button id="btnRematch" hidden>Реванш: те же квадраты, игроки меняются местами</button>
@@ -1298,7 +1301,13 @@ function setState(next) {
   if (prev && G && prev.seed === G.seed && prev.human_seat === G.human_seat && G.board.length >= prev.board.length) animateDiff(prev, G, sent);
   refresh();
   if (G && G.over && G.record && !G.replay) rememberGame(G.record);
-  if (G && G.over && !G.replay && (!prev || !prev.over) && matchMedia("(max-width: 760px)").matches) $("result").scrollIntoView({behavior: "smooth", block: "center"});
+  if (G && G.over && !G.replay && (!prev || !prev.over)) showEnd();
+}
+// Конец партииしたら応援・Счёт・次の対局が見える所へ（スマホは盤の下の欄の頭、PC は右の欄の一番上）
+function showEnd(smooth = true) {
+  const side = document.querySelector("aside");
+  if (matchMedia("(max-width: 760px)").matches) side.scrollIntoView({behavior: smooth ? "smooth" : "auto", block: "start"});
+  else { side.scrollTop = 0; window.scrollTo(0, 0); }
 }
 function animateDiff(prev, next, sent) {
   const had = new Set(prev.board.map(b => keyOf(b.x, b.y)));
@@ -1360,7 +1369,7 @@ function refreshInfo() {
   $("featInfo").textContent = t;
 }
 function refresh() {
-  if (!G) { $("readSec").hidden = true; draw(); return; }
+  if (!G) { $("readSec").hidden = true; syncKofi(); draw(); return; }
   refreshRead();
   const h = G.human_seat, a = 1 - h;
   $("scMe").textContent = G.scores[h]; $("scAi").textContent = G.scores[a];
@@ -1441,6 +1450,7 @@ function refresh() {
   $("replayBar").hidden = !G.replay;
   document.body.classList.toggle("replaying", !!G.replay);
   document.body.classList.toggle("over", !!(G.over && !G.replay));
+  syncKofi();
   if (G.replay) {
     const r = G.replay;
     $("rpNum").textContent = `Ход ${r.ply} / ${r.total}`;
@@ -1500,7 +1510,6 @@ function resultHtml() {
     `<table><tr><th></th><th style="color:${PCOL[h]}">${G.replay ? "Человек" : "Вы"}</th><th style="color:${PCOL[a]}">AI</th></tr>` +
     rows.map(([l, f]) => tr(l, f)).join("") + tr("Всего", p => G.scores[p], "sum") + "</table>" +
     (G.saved === false ? "" : `<div style="font-size:12px;color:var(--muted);margin-top:4px">Запись сохранена.</div>`) +
-    (G.record && !G.replay ? kofiHtml() : "") +
     // 学び（振り返り・再生）を先に、シェアとХодыの提供はその下に
     (G.record ? reviewHtml() + againHtml() : "") +
     (G.record && !G.replay ? bragHtml() : "") +
@@ -1630,19 +1639,25 @@ function markSent(rec, via) {
 }
 // Конец партии後の「Ходыを送る」欄。Google フォーム（アカウント不要）は設定があるときだけ出す（data/human_games_form.json）
 // sent はこの対局を送ったときの記録（markSent）。送った対局は「送信済み」の欄にする
-// Конец партииしたら、Счётの表のすぐ下に控えめな応援（Ko-fi）の1行を出す（ページの一番下のリンクは対局中は見えないため）。
-// 公開ページ（#home が出る版）だけ。押しつけないよう、色は控えめ・Закрытьボタン付き・閉じたらこのブラウザでは出さない
-const KOFI_URL = "https://ko-fi.com/satouaaaaa", KOFI_HIDE = "cc_kofi_hide";
-let kofiSeen = null;  // ふわっと出す動きは対局ごとに1回だけ（結果の欄は画面を更新するたびに作り直すため）
-function kofiHtml() {
-  const home = $("home");
-  if (!home || getComputedStyle(home).display === "none" || store.get(KOFI_HIDE)) return "";
-  const id = recordId(G.record), fresh = kofiSeen !== id;
-  kofiSeen = id;
-  return `<div class="kofi${fresh ? " fresh" : ""}" id="kofiBox"><span class="txt">Понравилось? Будем рады поддержке сайта</span>` +
+// Конец партииしたら、応援（Ko-fi）の欄を右の欄（スマホは盤の下）の一番上に出す。どの端末でもスクロールせずに見える位置
+// （2026-12 satou「下の方だと端末によって見えず、誰も気づいていない」）。公開ページ（#home が出る版）だけ。
+// 押しつけないよう、✕ でその対局のあいだは閉じられる（次の対局のКонец партииではまた出す）
+const KOFI_URL = "https://ko-fi.com/satouaaaaa";
+let kofiSeen = null, kofiClosed = null;  // ふわっと出す動きは対局ごとに1回だけ・✕ で閉じた対局
+function syncKofi() {
+  const box = $("kofiPop"), home = $("home");
+  const id = G && G.over && G.record && !G.replay && home && getComputedStyle(home).display !== "none" ? recordId(G.record) : null;
+  if (!id || kofiClosed === id) { box.hidden = true; box.innerHTML = ""; return; }
+  if (!box.hidden && kofiSeen === id) return;
+  box.className = kofiSeen !== id ? "fresh" : ""; kofiSeen = id;
+  box.innerHTML = `<span class="txt"><b>Спасибо за партию!</b>Понравилось? Будем рады поддержке сайта</span>` +
     `<a class="btnlike" id="btnKofi" href="${KOFI_URL}" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>&nbsp;Поддержать на Ko-fi</a>` +
-    `<button type="button" id="btnKofiHide" aria-label="Закрыть это сообщение" title="Закрыть это сообщение (больше не показывать)">✕</button></div>`;
+    `<button type="button" id="btnKofiHide" aria-label="Закрыть это сообщение" title="Закрыть это сообщение">✕</button>`;
+  box.hidden = false;
 }
+$("kofiPop").addEventListener("click", e => {
+  if (e.target.id === "btnKofiHide") { kofiClosed = kofiSeen; syncKofi(); }
+});
 function againHtml() {
   return `<div class="row again"><button type="button" id="btnReplayThis">Посмотреть эту партию</button><button type="button" id="btnLinkThis">Скопировать ссылку на повтор</button></div>`;
 }
@@ -1688,7 +1703,6 @@ $("result").addEventListener("click", e => {
   const toBoard = () => window.scrollTo({ top: 0, behavior: "smooth" });
   if (e.target.id === "btnBragShare") bragShare();
   if (e.target.id === "btnBragSave") bragSave();
-  if (e.target.id === "btnKofiHide") { store.set(KOFI_HIDE, "1"); $("kofiBox").remove(); }
   if (e.target.id === "btnReplayThis") { replayOpen(G.record, 0); toBoard(); }
   if (e.target.classList.contains("rvGo")) { replayOpen(G.record, +e.target.dataset.ply); toBoard(); }
   if (e.target.id === "btnLinkThis") copyReplayLink(G.record, e.target);
