@@ -749,7 +749,7 @@
      3,
      null
     ],
-    "visits": 0.8536,
+    "visits": 0.9984,
     "diff": 20.19,
     "facts": {
      "gain_me": 20,
@@ -757,7 +757,8 @@
      "proj_me": 11,
      "proj_opp": 3,
      "meeple": null
-    }
+    },
+    "ai_win": 0.9659
    },
    {
     "move": [
@@ -766,7 +767,7 @@
      1,
      null
     ],
-    "visits": 0.0127,
+    "visits": 0.0001,
     "diff": 12.47,
     "facts": {
      "gain_me": 4,
@@ -774,7 +775,8 @@
      "proj_me": 1,
      "proj_opp": 0,
      "meeple": null
-    }
+    },
+    "ai_win": 0.6678
    },
    {
     "move": [
@@ -783,7 +785,7 @@
      3,
      null
     ],
-    "visits": 0.0145,
+    "visits": 0.0001,
     "diff": 13.0,
     "facts": {
      "gain_me": 4,
@@ -791,7 +793,8 @@
      "proj_me": 1,
      "proj_opp": 0,
      "meeple": null
-    }
+    },
+    "ai_win": 0.7271
    },
    {
     "move": [
@@ -800,7 +803,7 @@
      2,
      null
     ],
-    "visits": 0.0138,
+    "visits": 0.0001,
     "diff": 12.92,
     "facts": {
      "gain_me": 4,
@@ -808,7 +811,8 @@
      "proj_me": 1,
      "proj_opp": 0,
      "meeple": null
-    }
+    },
+    "ai_win": 0.742
    }
   ],
   "title": "都市と道、どちらを閉じる？",
@@ -827,8 +831,8 @@
   ],
   "level": "入門",
   "checked_by": {
-   "name": "gen1726",
-   "date": "2026-11-29"
+   "name": "e9-h384-060000",
+   "date": "2026-12-01"
   },
   "en": {
    "title": "Close the city or the road?",
@@ -1126,7 +1130,7 @@
      1,
      0
     ],
-    "visits": 0.6469,
+    "visits": 0.9935,
     "diff": 8.1,
     "facts": {
      "gain_me": 4,
@@ -1138,7 +1142,8 @@
       "kind_ja": "都市",
       "returned": true
      }
-    }
+    },
+    "ai_win": 0.8021
    },
    {
     "move": [
@@ -1147,7 +1152,7 @@
      1,
      2
     ],
-    "visits": 0.0258,
+    "visits": 0.0006,
     "diff": 4.18,
     "facts": {
      "gain_me": 0,
@@ -1161,7 +1166,8 @@
       "done_cities": 1,
       "shared": false
      }
-    }
+    },
+    "ai_win": 0.7289
    },
    {
     "move": [
@@ -1170,7 +1176,7 @@
      3,
      0
     ],
-    "visits": 0.0109,
+    "visits": 0.0002,
     "diff": 5.07,
     "facts": {
      "gain_me": 0,
@@ -1184,7 +1190,8 @@
       "tiles": 1,
       "shared": false
      }
-    }
+    },
+    "ai_win": 0.7006
    },
    {
     "move": [
@@ -1193,7 +1200,7 @@
      3,
      null
     ],
-    "visits": 0.007,
+    "visits": 0.0001,
     "diff": 3.64,
     "facts": {
      "gain_me": 0,
@@ -1201,7 +1208,8 @@
      "proj_me": 0,
      "proj_opp": 0,
      "meeple": null
-    }
+    },
+    "ai_win": 0.6724
    }
   ],
   "title": "誰のものでもない都市",
@@ -1220,8 +1228,8 @@
   ],
   "level": "入門",
   "checked_by": {
-   "name": "gen1726",
-   "date": "2026-11-29"
+   "name": "e9-h384-060000",
+   "date": "2026-12-01"
   },
   "en": {
    "title": "A city nobody owns",
@@ -2462,7 +2470,7 @@
      2,
      2
     ],
-    "visits": 0.3047,
+    "visits": 0.8194,
     "diff": 16.82,
     "facts": {
      "gain_me": 0,
@@ -2474,7 +2482,8 @@
       "kind_ja": "修道院",
       "returned": false
      }
-    }
+    },
+    "ai_win": 0.9983
    },
    {
     "move": [
@@ -2483,7 +2492,7 @@
      2,
      null
     ],
-    "visits": 0.0255,
+    "visits": 0.012,
     "diff": 12.71,
     "facts": {
      "gain_me": 0,
@@ -2491,7 +2500,8 @@
      "proj_me": 3,
      "proj_opp": 0,
      "meeple": null
-    }
+    },
+    "ai_win": 0.9894
    },
    {
     "move": [
@@ -2500,7 +2510,7 @@
      0,
      2
     ],
-    "visits": 0.0096,
+    "visits": 0.0355,
     "diff": 12.39,
     "facts": {
      "gain_me": 0,
@@ -2512,7 +2522,8 @@
       "kind_ja": "修道院",
       "returned": false
      }
-    }
+    },
+    "ai_win": 0.9956
    }
   ],
   "title": "修道院をどこに建てる？",
@@ -2529,8 +2540,8 @@
    "周りが4マスしか埋まっていない場所。今は5点の見込み。"
   ],
   "checked_by": {
-   "name": "gen1726",
-   "date": "2026-11-29"
+   "name": "e9-h384-060000",
+   "date": "2026-12-01"
   },
   "en": {
    "title": "Where to build the monastery?",
@@ -3046,7 +3057,7 @@
      0,
      null
     ],
-    "visits": 0.2133,
+    "visits": 0.9914,
     "diff": 2.43,
     "facts": {
      "gain_me": 12,
@@ -3054,7 +3065,8 @@
      "proj_me": 7,
      "proj_opp": 3,
      "meeple": null
-    }
+    },
+    "ai_win": 0.6216
    },
    {
     "move": [
@@ -3063,7 +3075,7 @@
      1,
      0
     ],
-    "visits": 0.013,
+    "visits": 0.0013,
     "diff": -0.45,
     "facts": {
      "gain_me": 0,
@@ -3077,7 +3089,8 @@
       "tiles": 1,
       "shared": false
      }
-    }
+    },
+    "ai_win": 0.5616
    },
    {
     "move": [
@@ -3086,7 +3099,7 @@
      2,
      0
     ],
-    "visits": 0.0098,
+    "visits": 0.0001,
     "diff": -1.14,
     "facts": {
      "gain_me": 0,
@@ -3100,7 +3113,8 @@
       "tiles": 1,
       "shared": false
      }
-    }
+    },
+    "ai_win": 0.4936
    },
    {
     "move": [
@@ -3109,7 +3123,7 @@
      1,
      0
     ],
-    "visits": 0.0096,
+    "visits": 0.0001,
     "diff": -1.2,
     "facts": {
      "gain_me": 0,
@@ -3123,7 +3137,8 @@
       "tiles": 1,
       "shared": false
      }
-    }
+    },
+    "ai_win": 0.4816
    }
   ],
   "title": "ミープルは残り1人",
@@ -3141,8 +3156,8 @@
    "最後のミープルで新しい都市を始める。今は1点の見込み。"
   ],
   "checked_by": {
-   "name": "gen1726",
-   "date": "2026-11-29"
+   "name": "e9-h384-060000",
+   "date": "2026-12-01"
   },
   "en": {
    "title": "One meeple left",
@@ -3834,7 +3849,7 @@
      3,
      2
     ],
-    "visits": 0.729,
+    "visits": 0.9868,
     "diff": 5.97,
     "facts": {
      "gain_me": 8,
@@ -3846,7 +3861,8 @@
       "kind_ja": "修道院",
       "returned": false
      }
-    }
+    },
+    "ai_win": 0.5382
    },
    {
     "move": [
@@ -3855,7 +3871,7 @@
      3,
      null
     ],
-    "visits": 0.0162,
+    "visits": 0.0001,
     "diff": -0.09,
     "facts": {
      "gain_me": 8,
@@ -3863,7 +3879,8 @@
      "proj_me": 1,
      "proj_opp": 0,
      "meeple": null
-    }
+    },
+    "ai_win": 0.3376
    },
    {
     "move": [
@@ -3872,7 +3889,7 @@
      2,
      2
     ],
-    "visits": 0.0179,
+    "visits": 0.0021,
     "diff": 2.12,
     "facts": {
      "gain_me": 0,
@@ -3884,7 +3901,8 @@
       "kind_ja": "修道院",
       "returned": false
      }
-    }
+    },
+    "ai_win": 0.5042
    }
   ],
   "title": "道つき修道院の使い道",
@@ -3901,8 +3919,8 @@
    "修道院は8点の見込みだが、道は未完成のまま。"
   ],
   "checked_by": {
-   "name": "gen1726",
-   "date": "2026-11-29"
+   "name": "e9-h384-060000",
+   "date": "2026-12-01"
   },
   "en": {
    "title": "Using a monastery with a road",
@@ -4729,7 +4747,7 @@
      0,
      1
     ],
-    "visits": 0.2278,
+    "visits": 0.0001,
     "diff": 0.53,
     "facts": {
      "gain_me": 0,
@@ -4743,7 +4761,8 @@
       "done_cities": 2,
       "shared": false
      }
-    }
+    },
+    "ai_win": 0.0614
    },
    {
     "move": [
@@ -4752,7 +4771,7 @@
      0,
      0
     ],
-    "visits": 0.0358,
+    "visits": 0.0001,
     "diff": -1.82,
     "facts": {
      "gain_me": 0,
@@ -4766,7 +4785,8 @@
       "tiles": 3,
       "shared": false
      }
-    }
+    },
+    "ai_win": 0.0851
    },
    {
     "move": [
@@ -4775,7 +4795,7 @@
      0,
      null
     ],
-    "visits": 0.0142,
+    "visits": 0.0007,
     "diff": -3.52,
     "facts": {
      "gain_me": 0,
@@ -4783,7 +4803,8 @@
      "proj_me": 0,
      "proj_opp": 0,
      "meeple": null
-    }
+    },
+    "ai_win": 0.1155
    },
    {
     "move": [
@@ -4792,7 +4813,7 @@
      0,
      0
     ],
-    "visits": 0.0208,
+    "visits": 0.0002,
     "diff": -2.67,
     "facts": {
      "gain_me": 0,
@@ -4806,7 +4827,8 @@
       "tiles": 2,
       "shared": false
      }
-    }
+    },
+    "ai_win": 0.094
    }
   ],
   "title": "最後のミープルの置き場所",
@@ -4824,8 +4846,8 @@
    "別の場所の道にミープル。今は2点の見込み。"
   ],
   "checked_by": {
-   "name": "gen1726",
-   "date": "2026-11-29"
+   "name": "e9-h384-060000",
+   "date": "2026-12-01"
   },
   "en": {
    "title": "Where to put your last meeple",
@@ -4842,7 +4864,11 @@
     "Just places the tile elsewhere. No change in points.",
     "A meeple on a road elsewhere. Worth 2 points for now."
    ]
-  }
+  },
+  "disputes": [
+   "e9-h384-060000"
+  ],
+  "disputed": "e9-h384-060000: 選択肢3の訪問数が最大、一番よく選ぶ手は選択肢の外"
  },
  {
   "id": "s2t30",
@@ -5354,7 +5380,7 @@
      1,
      null
     ],
-    "visits": 0.5136,
+    "visits": 0.0204,
     "diff": 14.97,
     "facts": {
      "gain_me": 0,
@@ -5362,7 +5388,8 @@
      "proj_me": 0,
      "proj_opp": -9,
      "meeple": null
-    }
+    },
+    "ai_win": 0.519
    },
    {
     "move": [
@@ -5371,7 +5398,7 @@
      1,
      null
     ],
-    "visits": 0.0156,
+    "visits": 0.0001,
     "diff": 9.12,
     "facts": {
      "gain_me": 0,
@@ -5379,7 +5406,8 @@
      "proj_me": 2,
      "proj_opp": 0,
      "meeple": null
-    }
+    },
+    "ai_win": 0.4351
    },
    {
     "move": [
@@ -5388,7 +5416,7 @@
      2,
      null
     ],
-    "visits": 0.0172,
+    "visits": 0.0002,
     "diff": 9.7,
     "facts": {
      "gain_me": 0,
@@ -5396,7 +5424,8 @@
      "proj_me": 2,
      "proj_opp": 0,
      "meeple": null
-    }
+    },
+    "ai_win": 0.4458
    },
    {
     "move": [
@@ -5405,7 +5434,7 @@
      0,
      null
     ],
-    "visits": 0.0188,
+    "visits": 0.0001,
     "diff": 9.85,
     "facts": {
      "gain_me": 0,
@@ -5413,7 +5442,8 @@
      "proj_me": 1,
      "proj_opp": 0,
      "meeple": null
-    }
+    },
+    "ai_win": 0.4377
    }
   ],
   "title": "ミープルがなくてもできること",
@@ -5431,8 +5461,8 @@
    "修道院の周りが1マス埋まるだけ。"
   ],
   "checked_by": {
-   "name": "gen1726",
-   "date": "2026-11-29"
+   "name": "e9-h384-060000",
+   "date": "2026-12-01"
   },
   "en": {
    "title": "What you can do without meeples",
@@ -5449,7 +5479,11 @@
     "Extends a road by one tile and fills one square around a monastery.",
     "Only fills one square around a monastery."
    ]
-  }
+  },
+  "disputes": [
+   "e9-h384-060000"
+  ],
+  "disputed": "e9-h384-060000: 一番よく選ぶ手は選択肢の外"
  },
  {
   "id": "s19t62",
@@ -6389,7 +6423,7 @@
      0,
      1
     ],
-    "visits": 0.7408,
+    "visits": 0.0752,
     "diff": 45.75,
     "facts": {
      "gain_me": 0,
@@ -6401,7 +6435,8 @@
       "kind_ja": "修道院",
       "returned": false
      }
-    }
+    },
+    "ai_win": 0.9995
    },
    {
     "move": [
@@ -6410,7 +6445,7 @@
      0,
      null
     ],
-    "visits": 0.1405,
+    "visits": 0.0563,
     "diff": 40.19,
     "facts": {
      "gain_me": 0,
@@ -6418,7 +6453,8 @@
      "proj_me": 25,
      "proj_opp": 3,
      "meeple": null
-    }
+    },
+    "ai_win": 0.9991
    },
    {
     "move": [
@@ -6427,7 +6463,7 @@
      0,
      1
     ],
-    "visits": 0.0096,
+    "visits": 0.1226,
     "diff": 28.87,
     "facts": {
      "gain_me": 0,
@@ -6439,7 +6475,8 @@
       "kind_ja": "修道院",
       "returned": false
      }
-    }
+    },
+    "ai_win": 1.0
    }
   ],
   "title": "負けている大草原",
@@ -6456,8 +6493,8 @@
    "修道院は8点の見込みだが、大草原は赤のまま。"
   ],
   "checked_by": {
-   "name": "gen1726",
-   "date": "2026-11-29"
+   "name": "e9-h384-060000",
+   "date": "2026-12-01"
   },
   "en": {
    "title": "Losing the big field",
@@ -6473,7 +6510,11 @@
     "The big field becomes a tie, but the monastery is left empty.",
     "The monastery is worth 8 points, but the big field stays Red's."
    ]
-  }
+  },
+  "disputes": [
+   "e9-h384-060000"
+  ],
+  "disputed": "e9-h384-060000: 選択肢3の訪問数が最大"
  },
  {
   "id": "s8t65",
@@ -7452,7 +7493,7 @@
      0,
      null
     ],
-    "visits": 0.8166,
+    "visits": 0.0017,
     "diff": -2.41,
     "facts": {
      "gain_me": 0,
@@ -7460,7 +7501,8 @@
      "proj_me": 0,
      "proj_opp": -8,
      "meeple": null
-    }
+    },
+    "ai_win": 0.0219
    },
    {
     "move": [
@@ -7469,7 +7511,7 @@
      0,
      null
     ],
-    "visits": 0.011,
+    "visits": 0.0223,
     "diff": -9.07,
     "facts": {
      "gain_me": 0,
@@ -7477,7 +7519,8 @@
      "proj_me": 0,
      "proj_opp": 0,
      "meeple": null
-    }
+    },
+    "ai_win": 0.0752
    },
    {
     "move": [
@@ -7486,7 +7529,7 @@
      0,
      null
     ],
-    "visits": 0.0114,
+    "visits": 0.007,
     "diff": -8.9,
     "facts": {
      "gain_me": 0,
@@ -7494,7 +7537,8 @@
      "proj_me": 0,
      "proj_opp": 0,
      "meeple": null
-    }
+    },
+    "ai_win": 0.0555
    },
    {
     "move": [
@@ -7503,7 +7547,7 @@
      0,
      null
     ],
-    "visits": 0.0112,
+    "visits": 0.0077,
     "diff": -9.01,
     "facts": {
      "gain_me": 0,
@@ -7511,7 +7555,8 @@
      "proj_me": 0,
      "proj_opp": 0,
      "meeple": null
-    }
+    },
+    "ai_win": 0.0551
    }
   ],
   "title": "手持ちゼロの終盤",
@@ -7529,8 +7574,8 @@
    "タイルを置くだけ。点は動かない。"
   ],
   "checked_by": {
-   "name": "gen1726",
-   "date": "2026-11-29"
+   "name": "e9-h384-060000",
+   "date": "2026-12-01"
   },
   "en": {
    "title": "No meeples, late in the game",
@@ -7547,7 +7592,11 @@
     "Just places the tile. No change in points.",
     "Just places the tile. No change in points."
    ]
-  }
+  },
+  "disputes": [
+   "e9-h384-060000"
+  ],
+  "disputed": "e9-h384-060000: 選択肢2の訪問数が最大、一番よく選ぶ手は選択肢の外"
  },
  {
   "id": "s29t30",
@@ -8065,7 +8114,7 @@
      1,
      null
     ],
-    "visits": 0.317,
+    "visits": 0.9943,
     "diff": 1.76,
     "facts": {
      "gain_me": 10,
@@ -8073,7 +8122,8 @@
      "proj_me": 9,
      "proj_opp": 0,
      "meeple": null
-    }
+    },
+    "ai_win": 0.2834
    },
    {
     "move": [
@@ -8082,7 +8132,7 @@
      3,
      null
     ],
-    "visits": 0.0286,
+    "visits": 0.0001,
     "diff": -1.32,
     "facts": {
      "gain_me": 0,
@@ -8090,7 +8140,8 @@
      "proj_me": 1,
      "proj_opp": 0,
      "meeple": null
-    }
+    },
+    "ai_win": 0.1778
    },
    {
     "move": [
@@ -8099,7 +8150,7 @@
      3,
      null
     ],
-    "visits": 0.0238,
+    "visits": 0.0009,
     "diff": -1.79,
     "facts": {
      "gain_me": 0,
@@ -8107,7 +8158,8 @@
      "proj_me": 1,
      "proj_opp": 0,
      "meeple": null
-    }
+    },
+    "ai_win": 0.2356
    },
    {
     "move": [
@@ -8116,7 +8168,7 @@
      2,
      null
     ],
-    "visits": 0.0259,
+    "visits": 0.0012,
     "diff": -1.6,
     "facts": {
      "gain_me": 0,
@@ -8124,7 +8176,8 @@
      "proj_me": 1,
      "proj_opp": 0,
      "meeple": null
-    }
+    },
+    "ai_win": 0.2359
    }
   ],
   "title": "すぐ完成できる都市",
@@ -8143,8 +8196,8 @@
   ],
   "level": "入門",
   "checked_by": {
-   "name": "gen1726",
-   "date": "2026-11-29"
+   "name": "e9-h384-060000",
+   "date": "2026-12-01"
   },
   "en": {
    "title": "A city you can complete right now",
@@ -8717,7 +8770,7 @@
      3,
      null
     ],
-    "visits": 0.538,
+    "visits": 0.997,
     "diff": -0.09,
     "facts": {
      "gain_me": 8,
@@ -8725,7 +8778,8 @@
      "proj_me": 11,
      "proj_opp": 1,
      "meeple": null
-    }
+    },
+    "ai_win": 0.4369
    },
    {
     "move": [
@@ -8734,7 +8788,7 @@
      2,
      null
     ],
-    "visits": 0.0364,
+    "visits": 0.0005,
     "diff": -3.54,
     "facts": {
      "gain_me": 0,
@@ -8742,7 +8796,8 @@
      "proj_me": 1,
      "proj_opp": 0,
      "meeple": null
-    }
+    },
+    "ai_win": 0.303
    },
    {
     "move": [
@@ -8751,7 +8806,7 @@
      2,
      null
     ],
-    "visits": 0.0121,
+    "visits": 0.0001,
     "diff": -6.57,
     "facts": {
      "gain_me": 0,
@@ -8759,7 +8814,8 @@
      "proj_me": 6,
      "proj_opp": 1,
      "meeple": null
-    }
+    },
+    "ai_win": 0.1461
    },
    {
     "move": [
@@ -8768,7 +8824,7 @@
      3,
      null
     ],
-    "visits": 0.0194,
+    "visits": 0.0002,
     "diff": -5.12,
     "facts": {
      "gain_me": 0,
@@ -8776,7 +8832,8 @@
      "proj_me": 1,
      "proj_opp": 0,
      "meeple": null
-    }
+    },
+    "ai_win": 0.2662
    }
   ],
   "title": "ミープルが0個のときは",
@@ -8795,8 +8852,8 @@
   ],
   "level": "入門",
   "checked_by": {
-   "name": "gen1726",
-   "date": "2026-11-29"
+   "name": "e9-h384-060000",
+   "date": "2026-12-01"
   },
   "en": {
    "title": "When you have no meeples",
@@ -9247,7 +9304,7 @@
      0,
      null
     ],
-    "visits": 0.6779,
+    "visits": 0.998,
     "diff": 5.65,
     "facts": {
      "gain_me": 9,
@@ -9255,7 +9312,8 @@
      "proj_me": 3,
      "proj_opp": 0,
      "meeple": null
-    }
+    },
+    "ai_win": 0.5101
    },
    {
     "move": [
@@ -9264,7 +9322,7 @@
      2,
      null
     ],
-    "visits": 0.0431,
+    "visits": 0.0003,
     "diff": 1.58,
     "facts": {
      "gain_me": 4,
@@ -9272,7 +9330,8 @@
      "proj_me": 3,
      "proj_opp": 0,
      "meeple": null
-    }
+    },
+    "ai_win": 0.3719
    },
    {
     "move": [
@@ -9281,7 +9340,7 @@
      3,
      null
     ],
-    "visits": 0.0318,
+    "visits": 0.0002,
     "diff": 1.42,
     "facts": {
      "gain_me": 0,
@@ -9289,7 +9348,8 @@
      "proj_me": 1,
      "proj_opp": 0,
      "meeple": null
-    }
+    },
+    "ai_win": 0.3237
    },
    {
     "move": [
@@ -9298,7 +9358,7 @@
      2,
      null
     ],
-    "visits": 0.0204,
+    "visits": 0.0002,
     "diff": 0.19,
     "facts": {
      "gain_me": 0,
@@ -9306,7 +9366,8 @@
      "proj_me": 1,
      "proj_opp": 0,
      "meeple": null
-    }
+    },
+    "ai_win": 0.3175
    }
   ],
   "title": "修道院と都市、どちらを完成させる？",
@@ -9325,8 +9386,8 @@
   ],
   "level": "入門",
   "checked_by": {
-   "name": "gen1726",
-   "date": "2026-11-29"
+   "name": "e9-h384-060000",
+   "date": "2026-12-01"
   },
   "en": {
    "title": "Complete the monastery or the city?",
@@ -9686,7 +9747,7 @@
      3,
      null
     ],
-    "visits": 0.6742,
+    "visits": 0.997,
     "diff": 8.47,
     "facts": {
      "gain_me": 0,
@@ -9694,7 +9755,8 @@
      "proj_me": 0,
      "proj_opp": 1,
      "meeple": null
-    }
+    },
+    "ai_win": 0.6176
    },
    {
     "move": [
@@ -9703,7 +9765,7 @@
      3,
      null
     ],
-    "visits": 0.0229,
+    "visits": 0.0005,
     "diff": 3.93,
     "facts": {
      "gain_me": 0,
@@ -9711,7 +9773,8 @@
      "proj_me": 1,
      "proj_opp": 0,
      "meeple": null
-    }
+    },
+    "ai_win": 0.529
    },
    {
     "move": [
@@ -9720,7 +9783,7 @@
      1,
      null
     ],
-    "visits": 0.0239,
+    "visits": 0.0005,
     "diff": 4.04,
     "facts": {
      "gain_me": 0,
@@ -9728,7 +9791,8 @@
      "proj_me": 1,
      "proj_opp": 0,
      "meeple": null
-    }
+    },
+    "ai_win": 0.5361
    },
    {
     "move": [
@@ -9737,7 +9801,7 @@
      1,
      null
     ],
-    "visits": 0.0218,
+    "visits": 0.0001,
     "diff": 3.72,
     "facts": {
      "gain_me": 0,
@@ -9745,7 +9809,8 @@
      "proj_me": 1,
      "proj_opp": 0,
      "meeple": null
-    }
+    },
+    "ai_win": 0.5074
    }
   ],
   "title": "相手の都市を「完成できない形」に",
@@ -9779,8 +9844,8 @@
    ]
   },
   "checked_by": {
-   "name": "gen1726",
-   "date": "2026-11-29"
+   "name": "e9-h384-060000",
+   "date": "2026-12-01"
   }
  },
  {
@@ -10487,7 +10552,7 @@
      1,
      null
     ],
-    "visits": 0.4986,
+    "visits": 0.9967,
     "diff": 5.36,
     "facts": {
      "gain_me": 0,
@@ -10495,7 +10560,8 @@
      "proj_me": 3,
      "proj_opp": 0,
      "meeple": null
-    }
+    },
+    "ai_win": 0.4759
    },
    {
     "move": [
@@ -10504,7 +10570,7 @@
      2,
      null
     ],
-    "visits": 0.0221,
+    "visits": 0.0002,
     "diff": 1.29,
     "facts": {
      "gain_me": 0,
@@ -10512,7 +10578,8 @@
      "proj_me": 2,
      "proj_opp": 0,
      "meeple": null
-    }
+    },
+    "ai_win": 0.3252
    },
    {
     "move": [
@@ -10521,7 +10588,7 @@
      0,
      null
     ],
-    "visits": 0.021,
+    "visits": 0.0002,
     "diff": 1.15,
     "facts": {
      "gain_me": 0,
@@ -10529,7 +10596,8 @@
      "proj_me": 2,
      "proj_opp": 0,
      "meeple": null
-    }
+    },
+    "ai_win": 0.3211
    },
    {
     "move": [
@@ -10538,7 +10606,7 @@
      3,
      null
     ],
-    "visits": 0.022,
+    "visits": 0.0002,
     "diff": 1.25,
     "facts": {
      "gain_me": 0,
@@ -10546,7 +10614,8 @@
      "proj_me": 2,
      "proj_opp": 0,
      "meeple": null
-    }
+    },
+    "ai_win": 0.3237
    }
   ],
   "title": "都市をのばすなら、口を減らす",
@@ -10580,8 +10649,8 @@
    ]
   },
   "checked_by": {
-   "name": "gen1726",
-   "date": "2026-11-29"
+   "name": "e9-h384-060000",
+   "date": "2026-12-01"
   }
  },
  {
@@ -11075,7 +11144,7 @@
      3,
      0
     ],
-    "visits": 0.3454,
+    "visits": 0.9442,
     "diff": 5.27,
     "facts": {
      "gain_me": 0,
@@ -11089,7 +11158,8 @@
       "tiles": 2,
       "shared": false
      }
-    }
+    },
+    "ai_win": 0.8586
    },
    {
     "move": [
@@ -11098,7 +11168,7 @@
      3,
      null
     ],
-    "visits": 0.0288,
+    "visits": 0.0002,
     "diff": 1.72,
     "facts": {
      "gain_me": 0,
@@ -11106,7 +11176,8 @@
      "proj_me": 0,
      "proj_opp": 0,
      "meeple": null
-    }
+    },
+    "ai_win": 0.8311
    },
    {
     "move": [
@@ -11115,7 +11186,7 @@
      2,
      null
     ],
-    "visits": 0.0223,
+    "visits": 0.008,
     "diff": 2.13,
     "facts": {
      "gain_me": 0,
@@ -11123,7 +11194,8 @@
      "proj_me": 1,
      "proj_opp": 0,
      "meeple": null
-    }
+    },
+    "ai_win": 0.8466
    },
    {
     "move": [
@@ -11132,7 +11204,7 @@
      2,
      0
     ],
-    "visits": 0.0194,
+    "visits": 0.0001,
     "diff": 2.7,
     "facts": {
      "gain_me": 0,
@@ -11146,7 +11218,8 @@
       "tiles": 2,
       "shared": false
      }
-    }
+    },
+    "ai_win": 0.8121
    }
   ],
   "title": "同じマス、どの向きで置く？",
@@ -11180,8 +11253,8 @@
    ]
   },
   "checked_by": {
-   "name": "gen1726",
-   "date": "2026-11-29"
+   "name": "e9-h384-060000",
+   "date": "2026-12-01"
   }
  },
  {
@@ -12011,7 +12084,7 @@
      3,
      null
     ],
-    "visits": 0.6093,
+    "visits": 0.952,
     "diff": 36.03,
     "facts": {
      "gain_me": 0,
@@ -12019,7 +12092,8 @@
      "proj_me": 2,
      "proj_opp": -13,
      "meeple": null
-    }
+    },
+    "ai_win": 0.9959
    },
    {
     "move": [
@@ -12028,7 +12102,7 @@
      3,
      null
     ],
-    "visits": 0.0155,
+    "visits": 0.0107,
     "diff": 23.81,
     "facts": {
      "gain_me": 0,
@@ -12036,7 +12110,8 @@
      "proj_me": 1,
      "proj_opp": 0,
      "meeple": null
-    }
+    },
+    "ai_win": 0.986
    },
    {
     "move": [
@@ -12045,7 +12120,7 @@
      2,
      null
     ],
-    "visits": 0.0165,
+    "visits": 0.007,
     "diff": 24.16,
     "facts": {
      "gain_me": 0,
@@ -12053,7 +12128,8 @@
      "proj_me": 1,
      "proj_opp": 0,
      "meeple": null
-    }
+    },
+    "ai_win": 0.9796
    },
    {
     "move": [
@@ -12062,7 +12138,7 @@
      1,
      null
     ],
-    "visits": 0.0144,
+    "visits": 0.0052,
     "diff": 23.43,
     "facts": {
      "gain_me": 0,
@@ -12070,7 +12146,8 @@
      "proj_me": 1,
      "proj_opp": 0,
      "meeple": null
-    }
+    },
+    "ai_win": 0.9759
    }
   ],
   "title": "相乗りの大都市を自分のものに",
@@ -12104,8 +12181,8 @@
    ]
   },
   "checked_by": {
-   "name": "gen1726",
-   "date": "2026-11-29"
+   "name": "e9-h384-060000",
+   "date": "2026-12-01"
   }
  },
  {

@@ -149,7 +149,7 @@ nav.nextread a.next { border-color: var(--field); }
 
 <section id="findings">
   <h2>Research notes: what the games have shown so far</h2>
-  <p>Every human move in the games received is scored by the strongest AI, the same way as the hints on the play page. A move that loses <span class="num">3</span> or more points by the AI's estimate counts as a mistake, and the notes below show where points tend to slip away. They are recounted automatically whenever a new game arrives. The AI's estimates are not exact either, so treat the points for a single move as a rough guide.</p>
+  <p>Every human move in the games received is scored by the "Strong" AI on the play page, the same way as its hints. A move that loses <span class="num">3</span> or more points by the AI's estimate counts as a mistake, and the notes below show where points tend to slip away. They are recounted automatically whenever a new game arrives. The AI's estimates are not exact either, so treat the points for a single move as a rough guide.</p>
   <p class="note" id="fNote"></p>
   <p class="lead" id="fLead"></p>
   <div class="tiles-row" id="fStats"></div>
@@ -223,7 +223,7 @@ nav.nextread a.next { border-color: var(--field); }
 (() => {
   const EN = document.documentElement.lang === "en";
   const SRC = EN ? "../../human_games/index.json" : "../human_games/index.json";
-  const LEVELS = {strong: "Strongest", standard: "Standard", greedy: "Easy", deep: "Sharakusonne"};
+  const LEVELS = {strong: "Strong", standard: "Standard", greedy: "Easy", deep: "Sharakusonne"};
   const PAGE = 30;
   const $ = id => document.getElementById(id);
   const stat = (big, label) => `<div class="stat"><b>${big}</b><span>${label}</span></div>`;

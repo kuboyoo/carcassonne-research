@@ -366,6 +366,8 @@ function render() {
         : P.exact
         ? `<small>勝つ確率（終局まで読み切り） <b>${Math.round(val(o))}%</b>${i === P.best ? "（最善）" : `（最善より ${Math.round(Math.abs(gap))}ポイント低い）`}${i === ans ? " ← あなたの答え" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`
         : `<small>AIの予想点差 <b>${fmt(o.diff)}</b>${i === P.best ? "（最善）" : `（最善より ${Math.abs(gap).toFixed(1)}点 損）`}${i === ans ? " ← あなたの答え" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`;
+      // 最強のAI（シャラクソンヌ）が見積もった勝つ見込み（scripts/recheck_puzzles.py --deep。答えもこのAIで確かめている）
+      if (o.ai_win != null) html += `<small>シャラクソンヌの勝つ見込み <b>${Math.round(o.ai_win * 100)}%</b></small>`;
       if (o.note) html += `<small>${o.note}</small>`;
     }
     t.innerHTML = html;

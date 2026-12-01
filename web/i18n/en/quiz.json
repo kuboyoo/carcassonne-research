@@ -82,5 +82,6 @@
  "前に解いた問題です。下の「解き直す」で今日の分になります": "You solved this one before. Press “Try again” below to count it for today.",
  "${streak}日続けて解いています": "${streak}-day streak",
  "（最長${daily.best}日）": " (best: ${daily.best} days)",
- "毎日1問、日付で変わります": "A new problem every day"
+ "毎日1問、日付で変わります": "A new problem every day",
+ "シャラクソンヌの勝つ見込み": "Sharakusonne's estimated chance to win"
 }

@@ -21,7 +21,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from carcassonne.agents import GreedyAgent
-from carcassonne.state import AROUND, DIRS, State
+from carcassonne.state import AROUND, DIRS, Move, State
 from carcassonne.tiles import CITY, FIELD, MONASTERY, ROAD
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,6 +34,12 @@ def make_agent(level: str):
 
     if level in ("strong", "standard"):  # 対戦ページと同じ設定・同じ最新チャンピオン
         return web_agent(level)
+    if (
+        level == "deep"
+    ):  # 対戦ページの「最強」シャラクソンヌ（docs/PLAY_DEEP.md、node と onnxruntime-node が要る）
+        from carcassonne.deep_agent import DeepAgent
+
+        return DeepAgent()
     raise SystemExit(f"未知のレベル: {level}")
 
 
@@ -242,11 +248,22 @@ def play(args):
     supply_curve = []
     while not st.over:
         p = st.player
-        mv = agent.act(st, rngs[p])
+        value = None
+        if (
+            level == "deep"
+        ):  # 根の価値（手番側から見た [-1, 1]）も残す（勝つ確率との対応を調べるため）
+            res = agent.ask(st, rngs[p].randrange(1 << 30))
+            mv, value = Move(*res["move"]), res["value"]
+        else:
+            mv = agent.act(st, rngs[p])
         gmv = greedy.act(st, grng) if level != "greedy" else None
         supply_curve.append([st.supply[0], st.supply[1]])
         moves.append(record_move(st, mv, gmv))
+        if value is not None:
+            moves[-1]["value"] = value
     State._award = orig_award
+    if hasattr(agent, "close"):
+        agent.close()
     return {
         "level": level,
         "seed": seed,
@@ -260,7 +277,7 @@ def play(args):
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    ap.add_argument("level", choices=["strong", "standard", "greedy"])
+    ap.add_argument("level", choices=["deep", "strong", "standard", "greedy"])
     ap.add_argument("--seeds", type=int, default=20)
     ap.add_argument("--start", type=int, default=0)
     ap.add_argument("--workers", type=int, default=1)

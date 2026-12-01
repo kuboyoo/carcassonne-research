@@ -137,7 +137,7 @@ a { color: var(--field); }
 <header class="hero">
   <span class="eyebrow">カルカソンヌ ・ 基本ルール ・ 2人対戦</span>
   <h1>強いAIは、<span class="accent">どこに置いているか</span></h1>
-  <p class="lede">このプロジェクトでいま一番強いAI（{{ai_name}}{{ai_when}}。対戦ページの「最強」と同じAIです）同士を{{games_strong}}局戦わせ、全部の手を記録しました。比べる相手は「その手番で一番点が増える手を選ぶだけのAI」（以下、目先の点だけのAI）です。強いAIがこのAIと同じ手を選んだのは{{same_as_greedy}}%だけでした。残りの{{differ_from_greedy}}%の手に、初心者がまねできるコツが詰まっています。</p>
+  <p class="lede">いま一番強いAI（{{ai_name}}{{ai_when}}。対戦ページの「最強」と同じAIです）同士を{{games_strong}}局戦わせ、全部の手を記録しました。比べる相手は「その手番で一番点が増える手を選ぶだけのAI」（以下、目先の点だけのAI）です。強いAIがこのAIと同じ手を選んだのは{{same_as_greedy}}%だけでした。残りの{{differ_from_greedy}}%の手に、初心者がまねできるコツが詰まっています。</p>
   <ul class="method">
     <li>強いAI同士 <b>{{games_strong}}</b>局</li>
     <li>目先の点だけのAI同士 <b>{{games_greedy}}</b>局</li>
@@ -199,7 +199,7 @@ a { color: var(--field); }
 
   <article class="tip" id="city">
     <h3>都市は、自分で新しく始めて育てる</h3>
-    <p>強いAIは置いたミープルの{{city_share_strong}}%が都市でした（目先の点だけのAIは{{city_share_greedy}}%）。しかもその{{city_new_strong}}%は、まだ誰のものでもない新しい都市の1枚目に乗せています。完成した都市は1タイル2点、盾はさらに2点と高く、自分だけの都市なら他人に邪魔されにくいからです。</p>
+    <p>強いAIは置いたミープルの{{city_share_strong}}%が都市でした（目先の点だけのAIは{{city_share_greedy}}%）。そのうち約半分（{{city_new_strong}}%）は、まだ誰のものでもない新しい都市の1枚目に乗せていて、目先の点だけのAIよりずっと多くなっています。完成した都市は1タイル2点、盾はさらに2点と高く、自分だけの都市なら他人に邪魔されにくいからです。</p>
     <div class="pair">
       <div class="s"><span class="who">強いAI</span><span class="n">{{city_new_strong}}<small>%</small></span></div>
       <div><span class="who">目先の点だけのAI</span><span class="n">{{city_new_greedy}}<small>%</small></span></div>
@@ -287,7 +287,7 @@ a { color: var(--field); }
 <section class="summary" id="recap">
   <h2>まとめ</h2>
   <ol>
-    <li>ミープルは序盤に一気に使い切らない。序盤の終わりに2個前後残っているくらいがよい。</li>
+    <li>ミープルは序盤に一気に使い切らない。序盤の終わりに2〜3個残っているくらいがよい。</li>
     <li>道に乗せるのは、すぐ終わりそうな道だけ。</li>
     <li>都市は自分で新しく始めて育てる。勝った側は都市でも多く取る（草原の点も完成した都市から生まれる）。</li>
     <li>農民は数を絞る。終盤に余ったミープルは、完成した都市にたくさん接する草原へ。</li>
@@ -301,7 +301,7 @@ a { color: var(--field); }
 <aside class="note">
   <h2>このページの数字について</h2>
   <ul>
-    <li>強いAIは、対戦ページの「最強」と同じAI（{{ai_name}}{{ai_when}}。学習した評価関数＋モンテカルロ木探索12000回＋10手の先読み＋自分の次の手まで読む選び直し）です。AIが強くなるたびに対局を取り直し、このページの数字と図を作り直しています。人間の上級者の打ち方とは違う癖もあり得ます。</li>
+    <li>強いAIは、対戦ページの「最強」と同じAI（{{ai_name}}{{ai_when}}。{{ai_method}}）です。AIが強くなるたびに対局を取り直し、このページの数字と図を作り直しています。人間の上級者の打ち方とは違う癖もあり得ます。</li>
     <li>強いAIは{{games_strong}}局と少なめなので、数%の差は誤差の範囲です。このページでは差の大きい傾向だけを取り上げました。</li>
     <li>ルールは基本セット・2人対戦、農民は完成した都市1つにつき3点（第3版）です。</li>
     <li>再現方法: <code>scripts/record_habits.py</code> で記録、<code>scripts/summarize_habits.py</code> で集計、<code>scripts/pick_examples.py</code> と <code>scripts/build_tips_page.py</code> でこのページを作成。</li>

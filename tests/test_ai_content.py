@@ -181,7 +181,7 @@ def test_flipped_claim_holds_the_tips_page_instead_of_failing(tmp_path, monkeypa
     assert any("#citywins" in m for m in bad)
 
     monkeypatch.setattr(refresh_ai_content, "BLOCKED", tmp_path / "tips_blocked.json")
-    monkeypatch.setattr(refresh_ai_content, "champion_info", lambda: {"name": "genX"})
+    monkeypatch.setattr(refresh_ai_content, "current_ai", lambda: {"name": "genX"})
     monkeypatch.setattr(
         refresh_ai_content, "content_ai", lambda: {"tips": "gen1", "quiz": ["genX"]}
     )
@@ -194,7 +194,7 @@ def test_flipped_claim_holds_the_tips_page_instead_of_failing(tmp_path, monkeypa
         "habits_greedy",
     }  # 直すときに tests/data/habits_history/ へ足せる
     assert not refresh_ai_content.is_stale()  # 同じAIでは毎日作り直さない
-    monkeypatch.setattr(refresh_ai_content, "champion_info", lambda: {"name": "genY"})
+    monkeypatch.setattr(refresh_ai_content, "current_ai", lambda: {"name": "genY"})
     assert refresh_ai_content.is_stale()  # 次のAIが出たら、また試す
 
 

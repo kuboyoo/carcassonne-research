@@ -149,7 +149,7 @@ nav.nextread a.next { border-color: var(--field); }
 
 <section id="findings">
   <h2>研究ノート：人との対局から分かったこと</h2>
-  <p>届いた対局の人の手を、1手ずつ最強AIで採点しています（対戦ページの「ヒント」と同じ採点）。AIの見積もりで<span class="num">3</span>点以上損した手を「悪手」と数え、どんな場面で損しやすいかをまとめます。新しい対局が届くたびに自動で数え直します。AIの見積もりにも誤差があるので、1手ごとの点数は目安です。</p>
+  <p>届いた対局の人の手を、1手ずつ対戦ページの「強い」AIで採点しています（「ヒント」と同じ採点）。AIの見積もりで<span class="num">3</span>点以上損した手を「悪手」と数え、どんな場面で損しやすいかをまとめます。新しい対局が届くたびに自動で数え直します。AIの見積もりにも誤差があるので、1手ごとの点数は目安です。</p>
   <p class="note" id="fNote"></p>
   <p class="lead" id="fLead"></p>
   <div class="tiles-row" id="fStats"></div>
@@ -223,7 +223,7 @@ nav.nextread a.next { border-color: var(--field); }
 (() => {
   const EN = document.documentElement.lang === "en";
   const SRC = EN ? "../../human_games/index.json" : "../human_games/index.json";
-  const LEVELS = {strong: "最強", standard: "標準", greedy: "やさしい", deep: "シャラクソンヌ"};
+  const LEVELS = {strong: "強い", standard: "標準", greedy: "やさしい", deep: "シャラクソンヌ"};
   const PAGE = 30;
   const $ = id => document.getElementById(id);
   const stat = (big, label) => `<div class="stat"><b>${big}</b><span>${label}</span></div>`;

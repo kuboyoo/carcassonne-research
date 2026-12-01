@@ -288,12 +288,15 @@ def failed_claims(s: dict, g: dict, lead: dict) -> list[str]:
         # 手持ちの数は世代で変わる（ミープル温存の判定を入れた gen1144 以降は多め。gen1198 で 48枚 2.6・24枚 1.0、
         # 2026-11-14）。「1〜2個」「ほぼ使い切る」では止まったので、過去の全世代（48枚 1.4〜2.6、24枚 0.3〜1.3）が入る幅にする。
         # gen1420 で 24枚 1.3 になり「1個前後」（<= 1.3）が止まった（Issue #268、2026-11-22）ので「2個を切る」と言う。
-        (1.3 <= s["supply_curve"]["48"] <= 2.8, "#keep, #recap: 序盤の終わりに2個前後残る"),
+        # シャラクソンヌ（R-034、2026-12-01）は 48枚 3.1 とさらに温存するので「2〜3個」と言う（<= 3.5）
+        (1.3 <= s["supply_curve"]["48"] <= 3.5, "#keep, #recap: 序盤の終わりに2〜3個残る"),
         (s["supply_curve"]["24"] < 2.0, "#keep: 中盤以降は強いAIも手持ちが減って2個を切る"),
         (1 - s["road_meeple_new"] >= 0.6, "#road: 道ミープルのほとんどは既存の道に乗せる"),
         (s["meeple_life"]["R"]["turns"] < g["meeple_life"]["R"]["turns"],
          "#road: 道のミープルが早く戻る"),
-        (s["city_meeple_new"] >= 0.5, "#city: 都市ミープルの半分以上は新しい都市"),
+        # シャラクソンヌは 0.47（線形評価の世代は 0.56〜0.67）なので「半分以上」ではなく「約半分・目先の点だけのAIより多い」
+        (0.4 <= s["city_meeple_new"] and s["city_meeple_new"] >= 1.3 * g["city_meeple_new"],
+         "#city: 都市ミープルの約半分は新しい都市で、目先の点だけのAIより多い"),
         (farm_early <= 2.2, "#farm: 農民を序盤に置きすぎない"),
         (s["farm_per_player_game"] < g["farm_per_player_game"],
          "#farm: 強いAIの農民は目先の点だけのAIより少ない"),
@@ -371,6 +374,30 @@ def drop_missing_figures(tpl: str, ex: dict) -> str:
         tpl,
         flags=re.DOTALL,
     )
+
+
+# コツ集を作ったAIの仕組みの説明（habits_summary.json の ai.kind。R-033 からシャラクソンヌ）
+AI_METHOD = {
+    "linear": {
+        "ja": "学習した評価関数＋モンテカルロ木探索12000回＋10手の先読み＋自分の次の手まで読む選び直し",
+        "en": "a learned evaluation function + 12,000 Monte Carlo tree search simulations + 10-move lookahead "
+        "+ a final check of the top candidates that reads the opponent's best reply and its own next move, "
+        "averaged over the tiles that could be drawn",
+    },
+    "deep": {
+        "ja": "kuboyoo さんが作った深層学習のAI。方策と価値を出す Transformer の網＋探索3200回の AlphaZero 型",
+        "en": "a deep-learning AI made by kuboyoo: a Transformer network that outputs a policy and a value "
+        "+ 3,200 search simulations, AlphaZero style",
+    },
+}
+
+
+def ai_name(ai: dict, lang: str) -> str:
+    """コツ集に書くAIの名前（シャラクソンヌなら「シャラクソンヌ（網の名前）」）。"""
+    name = ai.get("name") or ("最強設定のAI" if lang == "ja" else "the strongest AI setting")
+    if ai.get("kind") == "deep":
+        return f"{'シャラクソンヌ' if lang == 'ja' else 'Sharakusonne'} {name}"
+    return name
 
 
 def _load(name: str) -> dict:
@@ -467,8 +494,9 @@ def main() -> None:
         "block_ratio": f"{blk_s / blk_g:.1f}" if blk_g else "何",
         "block_every": f"{1 / blk_s:.0f}" if blk_s else "—",
         "supply24_strong": f"{s['supply_curve']['24']:.1f}",
-        "ai_name": ai.get("name", "最強設定のAI"),
+        "ai_name": ai_name(ai, "ja"),
         "ai_when": f"、{ai['date']} 採用" if ai.get("date") else "",
+        "ai_method": AI_METHOD[ai.get("kind", "linear")]["ja"],
         "road_new": pct(s["road_meeple_new"]),
         "shared_share": pct(s["shared_points_share"]),
         "lead_C": f"{lead['C']:.0f}",
@@ -500,8 +528,9 @@ def main() -> None:
         **charts("en"),
         "site_nav": "__NAV__",
         "block_ratio": f"{blk_s / blk_g:.1f}" if blk_g else "many",
-        "ai_name": ai.get("name", "the strongest AI setting"),
+        "ai_name": ai_name(ai, "en"),
         "ai_when": f", adopted {ai['date']}" if ai.get("date") else "",
+        "ai_method": AI_METHOD[ai.get("kind", "linear")]["en"],
         "site_support": support_html("en"),
     }
     nums.update(captions(ex))

@@ -35,7 +35,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_tips_page
 
-from carcassonne.webplay import champion_info
+from carcassonne.webplay import content_ai as current_ai
 
 RESULTS = ROOT / "docs" / "results"
 SUMMARY = RESULTS / "habits_summary.json"
@@ -69,7 +69,7 @@ def blocked() -> dict | None:
 
 
 def is_stale() -> bool:
-    name = champion_info()["name"]
+    name = current_ai()["name"]
     have = content_ai()
     held = (blocked() or {}).get("ai", {}).get(
         "name"
@@ -82,14 +82,23 @@ def run(*args: str) -> None:
     subprocess.run([sys.executable, *args], check=True, cwd=ROOT)
 
 
-def refresh(games: int, workers: int) -> None:
-    ai = champion_info()
+def refresh(games: int, workers: int, habits: str | None = None) -> None:
+    """habits: 取り終えた強いAIの対局の記録（record_habits.py の出力）。シャラクソンヌは1局が重い
+    （CPU で1局1時間ほど）ので、Actions の並列（research-run.yml）で取った記録を渡す。"""
+    ai = current_ai()
     runs = ROOT / "runs"
     runs.mkdir(exist_ok=True)
     rec = runs / "habits_strong.jsonl"
-    rec.unlink(missing_ok=True)  # record_habits.py は追記するので、前の記録を消してから
-    run("scripts/record_habits.py", "strong", "--seeds", str(games), "--workers", str(workers),
-        "--out", str(rec))  # fmt: skip
+    if habits:
+        rec.write_text(Path(habits).read_text(encoding="utf-8"), encoding="utf-8")
+    elif ai.get("kind") == "deep":
+        raise SystemExit(
+            "シャラクソンヌの対局は重いので --habits で取り終えた記録を渡す（docs/PLAY_DEEP.md）"
+        )
+    else:
+        rec.unlink(missing_ok=True)  # record_habits.py は追記するので、前の記録を消してから
+        run("scripts/record_habits.py", "strong", "--seeds", str(games), "--workers", str(workers),
+            "--out", str(rec))  # fmt: skip
     new = runs / "habits_strong_summary.json"
     run("scripts/summarize_habits.py", str(rec), "--json", str(new))
     summ = json.loads(SUMMARY.read_text(encoding="utf-8"))
@@ -126,6 +135,7 @@ def main() -> None:
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--games", type=int, default=48)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--habits", help="取り終えた強いAIの対局の記録（シャラクソンヌのとき）")
     args = ap.parse_args()
     stale = is_stale()
     if args.check:
@@ -134,8 +144,8 @@ def main() -> None:
     if not (stale or args.force):
         print("fresh（作り直し不要）")
         return
-    refresh(args.games, args.workers)
-    print(f"作り直した: {champion_info()['name']}")
+    refresh(args.games, args.workers, args.habits)
+    print(f"作り直した: {current_ai()['name']}")
 
 
 if __name__ == "__main__":

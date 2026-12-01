@@ -71,6 +71,39 @@ def recheck(p: dict, sims: int = 12000) -> dict:
     }
 
 
+def recheck_deep(p: dict, sims: int = 12800) -> dict:
+    """シャラクソンヌ（docs/PLAY_DEEP.md）で解析し直す。AIの答えは訪問数が最多の手、選択肢ごとに
+    根の値（手番側から見た [-1, 1]）を勝つ見込み（0〜1）に直して残す。一度も読まなかった手は None。"""
+    from carcassonne.deep_agent import DeepAgent
+
+    st = State.new_game(p["seed"])
+    for x, y, _ti, vi, piece in p["history"]:
+        st.apply(Move(x, y, vi, piece))
+    agent = DeepAgent(sims=sims)
+    try:
+        opts = agent.analyze(st, p["seed"] * 1000 + p["turn"] + 500)
+    finally:
+        agent.close()
+    total = sum(o.visits for o in opts) or 1
+    by_move = {tuple(o.move): o for o in opts}
+    wins, visits = [], []
+    for o in p["options"]:
+        hit = by_move.get(tuple(o["move"]))
+        ok = hit is not None and hit.visits > 0
+        wins.append(round((hit.q + 1) / 2, 4) if ok else None)
+        visits.append(round(hit.visits / total, 4) if ok else 0.0)
+    top = max(range(len(visits)), key=lambda i: (visits[i], -i))  # 同じなら先頭（正解）を優先
+    listed = bool(opts) and any(tuple(o["move"]) == tuple(opts[0].move) for o in p["options"])
+    return {
+        "id": p["id"],
+        "ai_wins": wins,
+        "visits": visits,
+        "best_ok": top == 0 and listed,
+        "top": top,
+        "ai_top_listed": listed,
+    }
+
+
 def recheck_exact(p: dict) -> dict:
     """終盤編の問題を読み切り直す（各選択肢の勝つ確率。正解＝先頭の選択肢が最大のままか）。
 
@@ -101,7 +134,8 @@ def reason(r: dict) -> str:
     """正解が成り立たなくなった理由（選択肢の中の点差と、AIが一番よく選ぶ手の両方を見る）。"""
     out = []
     if r["top"] != 0:
-        out.append(f"選択肢{r['top'] + 1}の点差が最大")
+        what = "訪問数" if "ai_wins" in r else "点差"
+        out.append(f"選択肢{r['top'] + 1}の{what}が最大")
     if not r.get("ai_top_listed", True):
         out.append("一番よく選ぶ手は選択肢の外")
     return "、".join(out)
@@ -144,10 +178,15 @@ def apply_results(puzzles: list[dict], results: list[dict], ai: dict) -> list[st
                 p["disputed"] = f"読み切り: 選択肢{r['top'] + 1}の{what}が最大"
                 bad.append(p["id"])
             continue
-        for o, d, v in zip(p["options"], r["diffs"], r["visits"]):
-            if d is not None:
-                o["diff"] = d
-            o["visits"] = v
+        if "ai_wins" in r:  # シャラクソンヌ（点差ではなく勝つ見込みを出す）
+            for o, w, v in zip(p["options"], r["ai_wins"], r["visits"]):
+                o["ai_win"] = w
+                o["visits"] = v
+        else:
+            for o, d, v in zip(p["options"], r["diffs"], r["visits"]):
+                if d is not None:
+                    o["diff"] = d
+                o["visits"] = v
         p["checked_by"] = {"name": ai["name"], "date": ai.get("date")}
         if r["best_ok"]:
             p.pop("disputed", None)
@@ -161,17 +200,25 @@ def main() -> None:
     ap.add_argument("--src", default=str(SRC))
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--sims", type=int, default=12000)
+    ap.add_argument(
+        "--deep",
+        action="store_true",
+        help="シャラクソンヌで確かめる（--sims は探索の回数、既定 12800）",
+    )
     ap.add_argument("--workers", type=int, default=4)
     args = ap.parse_args()
-    from carcassonne.webplay import champion_info
+    from carcassonne.webplay import content_ai
 
-    ai = champion_info()
+    ai = content_ai()
+    deep = args.deep or ai.get("kind") == "deep"
+    sims = args.sims if args.sims != 12000 or not deep else 12800
     src = Path(args.src)
     puzzles = json.loads(src.read_text(encoding="utf-8"))
     # 外した問題（retired）は確かめ直さない
     todo = [p for p in puzzles if not p.get("retired") and (not args.only or p["id"] in args.only)]
     with Pool(args.workers) as pool:
-        results = pool.starmap(recheck, [(p, args.sims) for p in todo if not p.get("exact")])
+        fn = recheck_deep if deep else recheck
+        results = pool.starmap(fn, [(p, sims) for p in todo if not p.get("exact")])
         results += pool.map(recheck_exact, [p for p in todo if p.get("exact")])
     for r in results:
         if "wins" in r:
@@ -180,7 +227,8 @@ def main() -> None:
             continue
         mark = "OK" if r["best_ok"] else f"NG（{reason(r)}）"
         extra = "" if r["ai_top_listed"] else "（AIの一番手は選択肢の外）"
-        print(f"{r['id']}: {mark} 点差 {r['diffs']}{extra}", flush=True)
+        vals = f"勝つ見込み {r['ai_wins']}" if "ai_wins" in r else f"点差 {r['diffs']}"
+        print(f"{r['id']}: {mark} {vals} 訪問 {r['visits']}{extra}", flush=True)
     bad = apply_results(puzzles, results, ai)
     src.write_text(json.dumps(puzzles, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{ai['name']} で {len(results)} 問を確かめた。正解が変わった問題: {bad or 'なし'}")

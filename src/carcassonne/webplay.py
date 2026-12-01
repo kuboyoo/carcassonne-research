@@ -56,6 +56,8 @@ NNUE_STANDARD = ROOT / "models" / "nnue_standard.npy"
 STANDARD_SIMS = 2000
 CHAMPION_EVAL = ROOT / "models" / "eval_champion.npy"
 CHAMPION_INFO = ROOT / "models" / "eval_champion.json"
+# 学習ページ（コツ集・クイズ）を作るAI。シャラクソンヌ（docs/PLAY_DEEP.md）を採用したときに置く（R-033）
+CONTENT_AI = ROOT / "models" / "content_ai.json"
 
 
 def champion_eval_path() -> str:
@@ -71,6 +73,17 @@ def champion_info() -> dict:
     if CHAMPION_INFO.exists():
         return json.loads(CHAMPION_INFO.read_text(encoding="utf-8"))
     return {"name": Path(best_eval_path()).stem, "attempt": None, "date": None}
+
+
+def content_ai() -> dict:
+    """学習ページ（コツ集・クイズ）を作るAI。対戦ページの「最強」と同じAI。
+
+    シャラクソンヌなら models/content_ai.json（{"name", "kind": "deep", "date"}）。無ければ線形評価の
+    最新チャンピオン（champion_info() に "kind": "linear" を足したもの）。
+    """
+    if CONTENT_AI.exists():
+        return json.loads(CONTENT_AI.read_text(encoding="utf-8"))
+    return {**champion_info(), "kind": "linear"}
 
 
 def make_agent(level: str):

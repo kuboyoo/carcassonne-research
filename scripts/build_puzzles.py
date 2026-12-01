@@ -71,7 +71,7 @@ def to_page(p: dict, lang: str = "ja") -> dict:
     order = list(range(len(opts)))
     random.Random(p["id"]).shuffle(order)
     out["options"] = [
-        {k: opts[i][k] for k in ("move", "diff", "win", "facts", "note") if k in opts[i]}
+        {k: opts[i][k] for k in ("move", "diff", "win", "ai_win", "facts", "note") if k in opts[i]}
         for i in order
     ]
     out["best"] = order.index(0)
@@ -85,6 +85,24 @@ def ai_note(puzzles: list[dict], lang: str = "ja") -> str:
     if len(names) != 1 or None in names:
         return ""
     by = next(p["checked_by"] for p in puzzles)
+    if any(
+        "ai_win" in o for p in puzzles for o in p["options"]
+    ):  # シャラクソンヌで確かめた（R-033）
+        if lang == "en":
+            return (
+                f"The answers were rechecked with the strongest AI on the play page, Sharakusonne ({by['name']}"
+                + (f", adopted {by['date']}" if by.get("date") else "")
+                + "), "
+                "a deep-learning AI that thinks in chances to win rather than points; its estimate is shown for each option. "
+                "The predicted margins are from our earlier search AI. Problems where Sharakusonne picks another answer are removed until reviewed."
+            )
+        return (
+            f"答えは、対戦ページの「最強」と同じシャラクソンヌ（{by['name']}"
+            + (f"、{by['date']} 採用" if by.get("date") else "")
+            + "）で確かめ直したものです。"
+            "シャラクソンヌは点差ではなく勝つ見込みで考えるAIなので、選択肢ごとにその値も載せています。"
+            "予想点差は、その前の探索のAIが見積もった値です。シャラクソンヌが別の手を選んだ問題は、見直すまで外しています。"
+        )
     if lang == "en":
         when = f", adopted {by['date']}" if by.get("date") else ""
         return (
