@@ -231,5 +231,14 @@
  "あなたのタイル": "Your tile",
  "考え中…": "Thinking…",
  "<span id=\"curWait\" hidden>考え中…</span>": "<span id=\"curWait\" hidden>Thinking…</span>",
- "AIのタイル": "AI's tile"
+ "AIのタイル": "AI's tile",
+ "楽しめたら、サイトの応援もうれしいです": "Enjoyed it? Support for the site is always welcome",
+ "この案内を閉じる": "Close this note",
+ "この案内を閉じる（もう出しません）": "Close this note (won't show again)",
+ "&nbsp;Ko-fiで応援": "&nbsp;Support on Ko-fi",
+ "<b>次の対局</b>": "<b>Next game</b>",
+ "初心者モード（1手ごとにAIが採点）": "Beginner mode (the AI grades each move)",
+ "この設定で始める": "Start with these settings",
+ "山札のシードなども選べる窓を開く": "Open the full settings (tile order seed, etc.)",
+ "ほかの設定": "More settings"
 }

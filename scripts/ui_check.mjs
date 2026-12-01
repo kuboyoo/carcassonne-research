@@ -398,6 +398,16 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
   await page.waitForTimeout(500);
   if (await page.locator("#remainSec").isVisible()) problems.push("終局後も「山札に残るタイル」（全部 ×0）が出たまま");
   if (await page.locator("#btnHint").isVisible()) problems.push("終局後も空の「引いたタイル」と押せないヒント・待ったが場所を取る");
+  // 終局したら応援（Ko-fi）の1行が結果の欄の上の方に見える（2026-12 satou「寄付のボタンが下の方に隠れている」）
+  const kofi = await page.evaluate(() => {
+    const k = document.getElementById("btnKofi"), rv = document.querySelector("#result .review");
+    if (!k || !k.offsetParent) return "none";
+    if (!/^https:\/\/ko-fi\.com\//.test(k.href)) return "href";
+    return rv && k.getBoundingClientRect().top > rv.getBoundingClientRect().top ? "low" : "ok";
+  });
+  if (kofi === "none") problems.push("終局後に応援（Ko-fi）のボタンが結果の欄に出ない");
+  else if (kofi === "href") problems.push("応援ボタンの行き先が Ko-fi でない");
+  else if (kofi === "low") problems.push("応援（Ko-fi）のボタンが振り返りより下にあり、終局直後に見えにくい");
   // 結果のシェア: X の投稿画面（Web Intent）を開くリンク。点数とページのURLとハッシュタグだけを入れる（名前・棋譜は入れない）
   const bx = page.locator("#btnBragX");
   if (!(await bx.count())) problems.push("終局の欄に「Xでシェア」が無い");
@@ -467,6 +477,18 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
   // 対局の途中で棋譜の再生を開き、再生中に「新しい対局」を押しても、裏の途中の対局が消える注意が出る
   // （2026-11 の点検: 再生中は注意が出ず、そのまま始めると途中の対局が黙って消えた）
   const rec = await page.evaluate(() => G.record);
+  // 終局したら、次の対局の設定（席・AIの強さ）がその場に出て、そのまま始められる
+  // （2026-12 satou「先手後手やAIの強さの設定を対局のたびに出してほしい。今は『新しい対局』を押さないと出ない」）
+  if (!(await page.locator("#nextBox #nSeat").isVisible()) || !(await page.locator("#nextBox #nLevel").isVisible())) problems.push("終局後に次の対局の設定（席・AIの強さ）が出ない");
+  else {
+    const seat = await page.evaluate(() => 1 - G.human_seat);
+    if ((await page.locator("#nSeat").inputValue()) !== String(seat)) problems.push("次の対局の席が、前の対局と入れ替わっていない");
+    await page.locator("#btnNext").click();
+    try {
+      await page.waitForFunction((s) => G && !G.over && G.human_seat === s && G.board.length, seat, { timeout: 30000 });
+      if (await page.locator("#nextBox").isVisible()) problems.push("次の対局を始めても、設定の欄が出たまま");
+    } catch { problems.push("終局後の「この設定で始める」で次の対局が始まらない"); }
+  }
   await page.evaluate(() => start({ ...lastForm, seed: 3 }));
   await page.waitForFunction(() => G && G.board && myTurn(), null, { timeout: 30000 });
   await page.evaluate(() => { const p = G.placements[0]; sendMove(p.x, p.y, p.v, null); });

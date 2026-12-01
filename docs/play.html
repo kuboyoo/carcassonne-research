@@ -152,7 +152,21 @@
   #result .review li { display:flex; align-items:center; gap:8px; margin:4px 0; }
   #result .review li button { flex:none; min-height:36px; }
   #result .review .learn { margin-top:8px; font-size:12.5px; color:var(--muted); }
+  /* 終局したら、次の対局の設定（席・AIの強さ）をその場に出す（「新しい対局」を押さなくても選べる） */
+  #nextBox { border:2px solid var(--accent); border-radius:8px; padding:8px 10px; display:flex; flex-direction:column; gap:6px; font-size:13.5px; }
+  #nextBox[hidden] { display:none; }
+  body.over #btnNew { display:none; }  /* 終局後は「次の対局」の欄から始める（「ほかの設定」で同じ窓も開ける） */
+  #nextBox .nrow { display:flex; gap:8px; }
+  #nextBox .nrow label { flex:1; margin:0; min-width:0; }
+  #nextBox label.chk { margin-top:0; color:var(--ink); }
   #result .again { margin-top:8px; }
+  #result .kofi { margin-top:8px; padding:6px 6px 6px 10px; display:flex; align-items:center; gap:8px; background:var(--bg); border-radius:8px; font-size:13px; }
+  #result .kofi.fresh { animation:kofiIn .6s ease-out .4s both; }
+  #result .kofi .txt { flex:1 1 0; min-width:0; color:var(--muted); }
+  #result .kofi .btnlike { display:inline-flex; align-items:center; min-height:36px; padding:0 12px; border-radius:6px; background:#ff5e5b; color:#fff; font-weight:600; text-decoration:none; white-space:nowrap; }
+  #result .kofi button { min-width:36px; min-height:36px; padding:0; background:transparent; border-color:transparent; color:var(--muted); }
+  @keyframes kofiIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+  @media (prefers-reduced-motion: reduce) { #result .kofi.fresh { animation:none; } }
   #result details.fine { margin-top:4px; font-size:12.5px; }
   #result .brag { margin-top:8px; padding-top:8px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted); line-height:1.5; }
   #result .brag b { color:var(--ink); }
@@ -183,7 +197,8 @@
     summary { padding-block:13px; } /* display を変えると開閉の三角が消えるので、余白で高さを取る */
     label.chk { min-height:44px; }
     label.chk input { width:20px; height:20px; }
-    #home a, #result .brag .btnlike { min-height:44px; }
+    #home a, #result .brag .btnlike, #result .kofi .btnlike, #result .kofi button { min-height:44px; }
+    #result .kofi button { min-width:44px; }
   }
   @media (max-width: 760px) {
     body { flex-direction:column; height:auto; }
@@ -203,7 +218,7 @@
     #rpNote { height:4.5em; overflow-y:auto; }
     #rpEvalLbl { order:2; margin-top:0; font-size:12.5px; } #replayBar > .row:last-child { order:3; }
     aside { width:auto; border-left:0; border-top:1px solid var(--line); overflow:visible; padding:8px 10px; gap:8px; }
-    #scoreSec { order:-3; } #tileSec { order:-2; } #result { order:-1; } #foot { order:10; }
+    #scoreSec { order:-3; } #tileSec { order:-2; } #nextBox, #result { order:-1; } #foot { order:10; }
     /* 再生中は ◀ ▶ を得点のすぐ下に出し、盤と同じ1画面に収める（引いたタイルの欄は畳む） */
     body.replaying #replayBar { order:-2; } body.replaying #tileSec { display:none; }
     #scoreSec h2, #coachBox { display:none; }
@@ -285,6 +300,15 @@ details.langs .langmenu a[aria-current] { font-weight: 700; box-shadow: inset 3p
     <div id="rpNote" aria-live="polite"></div>
     <div class="row"><button type="button" id="rpLink" title="この棋譜を誰でも再生できるリンクをコピーする">再生リンクをコピー</button><button type="button" id="rpClose">再生を終える</button></div>
   </div>
+  <form id="nextBox" hidden>
+    <b>次の対局</b>
+    <div class="nrow">
+      <label>席<select id="nSeat"><option value="0">先手（赤）</option><option value="1">後手（青）</option></select></label>
+      <label>AIの強さ<select id="nLevel"></select></label>
+    </div>
+    <label class="chk"><input type="checkbox" id="nCoach"> 初心者モード（1手ごとにAIが採点）</label>
+    <div class="row"><button class="primary" id="btnNext">この設定で始める</button><button type="button" id="btnNextMore" title="山札のシードなども選べる窓を開く">ほかの設定</button></div>
+  </form>
   <div id="result" hidden></div>
   <div id="scoreSec">
     <h2>得点</h2>
@@ -1379,6 +1403,11 @@ function refresh() {
   cb.hidden = !G.last_coach || !!G.replay;
   if (G.last_coach) cb.textContent = lastCoachText();
   $("btnRematch").hidden = !G.over || !!G.replay;
+  const nb = $("nextBox"), showNext = !!(G.over && !G.replay);
+  if (showNext && nb.hidden) {  // 出すたびに前回の設定を入れる（席は前の対局と入れ替えて先後を交互に）
+    $("nSeat").value = String(1 - G.human_seat); $("nLevel").value = $("fLevel").value; $("nCoach").checked = $("fCoach").checked;
+  }
+  nb.hidden = !showNext;
   document.body.classList.toggle("playing", playing());
   $("btnNew").classList.toggle("primary", !playing());
   refreshInfo();
@@ -1402,6 +1431,7 @@ function resultHtml() {
     `<table><tr><th></th><th style="color:${PCOL[h]}">${G.replay ? "人" : "あなた"}</th><th style="color:${PCOL[a]}">AI</th></tr>` +
     rows.map(([l, f]) => tr(l, f)).join("") + tr("合計", p => G.scores[p], "sum") + "</table>" +
     (G.saved === false ? "" : `<div style="font-size:12px;color:var(--muted);margin-top:4px">記録を保存しました。</div>`) +
+    (G.record && !G.replay ? kofiHtml() : "") +
     // 学び（振り返り・再生）を先に、シェアと棋譜の提供はその下に
     (G.record ? reviewHtml() + againHtml() : "") +
     (G.record && !G.replay ? bragHtml() : "") +
@@ -1516,6 +1546,19 @@ function markSent(rec, via) {
 }
 // 終局後の「棋譜を送る」欄。Google フォーム（アカウント不要）は設定があるときだけ出す（data/human_games_form.json）
 // sent はこの対局を送ったときの記録（markSent）。送った対局は「送信済み」の欄にする
+// 終局したら、得点の表のすぐ下に控えめな応援（Ko-fi）の1行を出す（ページの一番下のリンクは対局中は見えないため）。
+// 公開ページ（#home が出る版）だけ。押しつけないよう、色は控えめ・閉じるボタン付き・閉じたらこのブラウザでは出さない
+const KOFI_URL = "https://ko-fi.com/satouaaaaa", KOFI_HIDE = "cc_kofi_hide";
+let kofiSeen = null;  // ふわっと出す動きは対局ごとに1回だけ（結果の欄は画面を更新するたびに作り直すため）
+function kofiHtml() {
+  const home = $("home");
+  if (!home || getComputedStyle(home).display === "none" || store.get(KOFI_HIDE)) return "";
+  const id = recordId(G.record), fresh = kofiSeen !== id;
+  kofiSeen = id;
+  return `<div class="kofi${fresh ? " fresh" : ""}" id="kofiBox"><span class="txt">楽しめたら、サイトの応援もうれしいです</span>` +
+    `<a class="btnlike" id="btnKofi" href="${KOFI_URL}" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>&nbsp;Ko-fiで応援</a>` +
+    `<button type="button" id="btnKofiHide" aria-label="この案内を閉じる" title="この案内を閉じる（もう出しません）">✕</button></div>`;
+}
 function againHtml() {
   return `<div class="row again"><button type="button" id="btnReplayThis">この対局を再生</button><button type="button" id="btnLinkThis">再生リンクをコピー</button></div>`;
 }
@@ -1561,6 +1604,7 @@ $("result").addEventListener("click", e => {
   const toBoard = () => window.scrollTo({ top: 0, behavior: "smooth" });
   if (e.target.id === "btnBragShare") bragShare();
   if (e.target.id === "btnBragSave") bragSave();
+  if (e.target.id === "btnKofiHide") { store.set(KOFI_HIDE, "1"); $("kofiBox").remove(); }
   if (e.target.id === "btnReplayThis") { replayOpen(G.record, 0); toBoard(); }
   if (e.target.classList.contains("rvGo")) { replayOpen(G.record, +e.target.dataset.ply); toBoard(); }
   if (e.target.id === "btnLinkThis") copyReplayLink(G.record, e.target);
@@ -1623,6 +1667,14 @@ $("newForm").addEventListener("submit", () => {
   store.set("cc_name", lastForm.name); store.set("cc_level", lastForm.level); store.set("cc_coach", lastForm.coach ? "1" : "0");
   start(lastForm);
 });
+// 終局の欄の「次の対局」: 選んだ席・強さ・初心者モードで、新しい山札から始める（窓の設定にも同じ値を入れる）
+function nextToForm() { $("fSeat").value = $("nSeat").value; $("fLevel").value = $("nLevel").value; $("fCoach").checked = $("nCoach").checked; }
+$("nextBox").addEventListener("submit", e => {
+  e.preventDefault(); nextToForm();
+  $("fSeed").value = Math.floor(Math.random()*1e6);
+  $("newForm").requestSubmit();
+});
+$("btnNextMore").onclick = () => { nextToForm(); $("btnNew").click(); };
 $("btnRematch").onclick = () => start({...lastForm, human_seat: 1 - lastForm.human_seat});
 // ---------- 棋譜の再生（公開ページのみ。web/play_local.js の ReplayGame） ----------
 // 終局した自分の対局はこのブラウザに最近の20局まで残す（名前は入れない。棋譜の形は play_local.js の gameRecord）
@@ -1804,7 +1856,7 @@ async function start(form) {
 async function init() {
   const lib = await api("/api/tiles"); LIB = lib.tiles; LEVELS = lib.levels;
   const off = lib.unavailable || {};  // この端末では選べない強さ（理由を選択肢に添える）
-  for (const [k, v] of Object.entries(LEVELS)) { const o = document.createElement("option"); o.value = k; o.textContent = v + (off[k] || ""); o.disabled = !!off[k]; $("fLevel").appendChild(o); }
+  for (const [k, v] of Object.entries(LEVELS)) { const o = document.createElement("option"); o.value = k; o.textContent = v + (off[k] || ""); o.disabled = !!off[k]; $("fLevel").appendChild(o); $("nLevel").appendChild(o.cloneNode(true)); }
   // 初めての人向けに「やさしい」と初心者モードを既定にする（前回の選択があればそれ）
   const lv = store.get("cc_level");
   $("fLevel").value = lv && LEVELS[lv] && !off[lv] ? lv : (LEVELS.greedy ? "greedy" : Object.keys(LEVELS)[0]);
