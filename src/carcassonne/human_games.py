@@ -7,7 +7,7 @@ Issue の画面が開き、本人が見てから送信する）。Issue は .git
 
 棋譜（1局）の形:
     {"v": 1, "deck": [71枚の種別index], "moves": [[x, y, 向き, 断片(-1=なし)], ...],
-     "human_seat": 0|1, "level": "strong"|"standard"|"greedy", "ai": "gen1144",
+     "human_seat": 0|1, "level": "strong"|"standard"|"greedy"|"deep", "ai": "gen1144",
      "coach": bool, "hints": int, "undos": int, "scores": [先手, 後手]}
 名前などの個人情報は入れない（受け取っても捨てる）。山札は乱数の種ではなく並びそのものを持つ
 （ブラウザ版と Python 版では山札の混ぜ方が違うため）。
@@ -35,7 +35,7 @@ from .tiles import TileSet, load_tileset
 
 VERSION = 1
 MARK = "carcassonne-game-record"  # Issue の本文に入れる目印（ワークフローはこれで棋譜の Issue を見分ける）
-LEVELS = ("strong", "standard", "greedy")
+LEVELS = ("strong", "standard", "greedy", "deep")
 KEEP = ("v", "deck", "moves", "human_seat", "level", "ai", "coach", "hints", "undos", "scores")
 MAX_BODY = 20000  # Issue 本文の上限（これより長いものは読まない）
 

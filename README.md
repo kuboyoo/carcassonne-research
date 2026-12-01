@@ -110,6 +110,7 @@ python scripts/eval_rank.py models/eval_v6_lin.npy --positions 40 --rollouts 30 
 公開ページの [AIと対戦](https://satou-aaaaa.github.io/carcassonne-research/play.html) なら、インストールなしでブラウザだけで遊べる。
 AI（自己対戦ループの最新チャンピオンの評価関数＋MCTS 12000回＋10手のロールアウト＋相手の返し手まで読む選び直し）を JavaScript に移したもの（`web/carcassonne_engine.js`）が
 ブラウザの中で考える。ルールと特徴量は Python 版と毎手一致することを `tests/test_play_js.py` で確かめている（node が必要）。
+強さの選択にはもう1つ「シャラクソンヌ」（方策と価値の網と探索。WebGPU の使えるブラウザで動く）がある。仕組みと網の差し替え方は `docs/PLAY_DEEP.md`。
 評価関数は `models/eval_champion.npy`（世代名は `models/eval_champion.json`）。自己対戦ループで新しいチャンピオンが採用されると、
 `.github/workflows/selfplay.yml` が `scripts/update_champion.py` で差し替えて公開ページを作り直し、PR を作ってすぐマージする（main は PR 必須。`scripts/merge_via_pr.sh`）。
 学習ページ（[強いAIに学ぶコツ](https://satou-aaaaa.github.io/carcassonne-research/learn/ai_tips.html)・

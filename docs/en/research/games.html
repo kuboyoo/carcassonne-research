@@ -223,7 +223,7 @@ nav.nextread a.next { border-color: var(--field); }
 (() => {
   const EN = document.documentElement.lang === "en";
   const SRC = EN ? "../../human_games/index.json" : "../human_games/index.json";
-  const LEVELS = {strong: "Strongest", standard: "Standard", greedy: "Easy"};
+  const LEVELS = {strong: "Strongest", standard: "Standard", greedy: "Easy", deep: "Sharakusonne"};
   const PAGE = 30;
   const $ = id => document.getElementById(id);
   const stat = (big, label) => `<div class="stat"><b>${big}</b><span>${label}</span></div>`;
