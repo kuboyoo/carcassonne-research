@@ -396,7 +396,7 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
     await page.evaluate((k) => { const ps = G.placements, p = ps[(k * 7) % ps.length]; sendMove(p.x, p.y, p.v, null); }, k);
   }
   await page.waitForTimeout(500);
-  if (await page.locator("#remainSec").isVisible()) problems.push("終局後も「山札に残るタイル」（全部 ×0）が出たまま");
+  if ((await page.locator("#remainSec").isVisible()) || (await page.locator("#tabRemain").isVisible())) problems.push("終局後も「山札に残るタイル」（全部 ×0）が出たまま");
   if (await page.locator("#btnHint").isVisible()) problems.push("終局後も空の「引いたタイル」と押せないヒント・待ったが場所を取る");
   // 終局したら応援（Ko-fi）の1行が結果の欄の上の方に見える（2026-12 satou「寄付のボタンが下の方に隠れている」）
   const kofi = await page.evaluate(() => {
@@ -458,7 +458,9 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
     const r = await page.evaluate(() => ({ ply: G.replay.ply, y: Math.round(scrollY), top: Math.round(cv.getBoundingClientRect().top) }));
     if (r.ply !== ply) problems.push(`振り返りの手を押しても、その手から再生しない（${ply}手目 → ${r.ply}手目）`);
     if (r.y > 5 || r.top < 0) problems.push(`振り返りから再生しても盤が画面の上に見えない（scrollY ${r.y}px、盤の上端 ${r.top}px）`);
-    if (!(await page.locator("#remainSec").isVisible())) problems.push("棋譜の再生中に「山札に残るタイル」が出ない");
+    // 残りタイルはタブの1つ（2026-12 の作り直し）。再生中はタブが出て、押すと見える
+    if (!(await page.locator("#tabRemain").isVisible())) problems.push("棋譜の再生中に「山札に残るタイル」のタブが出ない");
+    else { await page.locator("#tabRemain").click(); if (!(await page.locator("#remainSec").isVisible())) problems.push("棋譜の再生中に「山札に残るタイル」が出ない"); await page.locator("#tabLog").click(); }
     await page.click("#rpClose");
     await page.waitForFunction(() => G && G.over && !G.replay, null, { timeout: 30000 });
     if (!(await page.locator("#result .review .rvGo").count())) problems.push("再生を終えると振り返りが消える");

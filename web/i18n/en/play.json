@@ -240,5 +240,21 @@
  "初心者モード（1手ごとにAIが採点）": "Beginner mode (the AI grades each move)",
  "この設定で始める": "Start with these settings",
  "山札のシードなども選べる窓を開く": "Open the full settings (tile order seed, etc.)",
- "ほかの設定": "More settings"
+ "ほかの設定": "More settings",
+ "棋譜": "Moves",
+ "ルール": "Rules",
+ "操作": "Actions",
+ "<b aria-hidden=\"true\">💡</b>ヒント": "<b aria-hidden=\"true\">💡</b>Hint",
+ "<b aria-hidden=\"true\">↶</b>待った": "<b aria-hidden=\"true\">↶</b>Undo",
+ "棋譜ログを見る": "Show the move log",
+ "<b aria-hidden=\"true\">📜</b>棋譜": "<b aria-hidden=\"true\">📜</b>Moves",
+ "山札に残るタイルを見る": "Show the tiles left in the bag",
+ "新しい対局・棋譜の再生・サイト内のページ": "New game, replays and site pages",
+ "<b aria-hidden=\"true\">☰</b>メニュー": "<b aria-hidden=\"true\">☰</b>Menu",
+ "棋譜の再生": "Replay",
+ "終局": "Game over",
+ "あなたの番": "Your turn",
+ "AIの番": "AI's turn",
+ "<b aria-hidden=\"true\">🀫</b><span>残り <span id=\"navDeck\">-</span></span>": "<b aria-hidden=\"true\">🀫</b><span><span id=\"navDeck\">-</span> left</span>",
+ "残りタイル <span id=\"tabDeck\"></span>": "Tiles left <span id=\"tabDeck\"></span>"
 }

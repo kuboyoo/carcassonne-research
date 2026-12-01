@@ -13,25 +13,60 @@
   }
   * { box-sizing: border-box; }
   body { margin:0; font:14px/1.5 system-ui, "Hiragino Sans", "Yu Gothic UI", sans-serif; background:var(--bg); color:var(--ink); height:100vh; display:flex; }
-  #stage { flex:1; position:relative; min-width:0; }
-  canvas#board { width:100%; height:100%; display:block; cursor:grab; touch-action:none; }
-  #hint { position:absolute; left:12px; top:12px; background:var(--panel); border:1px solid var(--line); padding:6px 10px; border-radius:8px; max-width:calc(100% - 330px); z-index:1; }
+  #stage { flex:1; position:relative; min-width:0; display:flex; flex-direction:column; }
+  canvas#board { width:100%; flex:1; min-height:0; display:block; cursor:grab; touch-action:none; }
+  /* 盤の上の手番の帯（誰の番か・次にやること・TippとRückgängig）。帯の上の線と札の色は手番の側の色 */
+  #turnBar { flex:none; display:flex; align-items:center; gap:10px; padding:8px 14px; min-height:58px; background:var(--panel); border-bottom:1px solid var(--line); border-top:4px solid var(--who, var(--line)); z-index:1; height:64px; }
+  #turnTag { flex:none; font-size:12.5px; font-weight:700; color:#fff; background:var(--who, var(--muted)); border-radius:4px; padding:2px 8px; white-space:nowrap; }
+  #turnTag[hidden] { display:none; }
+  /* 案内文は2行まで（行数で帯の高さが変わると盤が上下に動く） */
+  #hint { flex:1; min-width:0; font-size:14.5px; line-height:1.4; max-height:2.8em; overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
+  #turnActs { flex:none; display:flex; gap:8px; }
+  #turnActs button { min-height:40px; padding:6px 14px; }
   /* 右上の盤のボタン（+−・Gebiete・読み・Spielfeld einpassen）に案内文が重ならないように、上の max-width はボタンの幅より広く空ける */
   #hint.busy::before { content:""; display:inline-block; width:10px; height:10px; margin-right:8px; border-radius:50%; border:2px solid var(--accent); border-right-color:transparent; animation:spin .8s linear infinite; vertical-align:-1px; }
   @keyframes spin { to { transform:rotate(360deg); } }
-  #viewBtns { position:absolute; right:12px; top:12px; display:flex; gap:6px; z-index:1; }
+  #viewBtns { position:absolute; right:12px; bottom:12px; display:flex; gap:6px; z-index:1; }
   #viewBtns button { background:var(--panel); padding:4px 10px; }
   #viewBtns button[aria-pressed="true"] { background:var(--accent); color:#fff; border-color:var(--accent); }
-  /* 仮置きしたタイルのすぐ下に出す操作（Drehen・Abbrechen・Bestätigen）。盤から目と指を離さずに置ける */
+  /* 仮置きしたタイルのすぐ下に出すAktionen（Drehen・Abbrechen・Bestätigen）。盤から目と指を離さずに置ける */
   #tileBar { position:absolute; z-index:2; display:flex; gap:6px; padding:5px; background:var(--panel); border:1px solid var(--line); border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.25); }
   #tileBar[hidden] { display:none; }
-  #pieceDock { display:none; }
+  /* ミープル選びは盤の下の端に重ねた1行（PC もスマホも同じ場所） */
+  #pieceDock { display:flex; position:absolute; left:0; right:0; bottom:0; z-index:2; gap:6px; padding:6px 8px; overflow-x:auto; background:color-mix(in srgb, var(--panel) 92%, transparent); border-top:1px solid var(--line); box-shadow:0 -2px 8px rgba(0,0,0,.12); }
+  #pieceDock:empty { display:none; }
+  #pieceDock button { flex:none; min-height:40px; font-size:14px; padding:4px 12px; white-space:nowrap; }
+  #stage:has(#pieceDock:not(:empty)) #viewBtns { display:none; }
   #tileBar button { min-width:40px; min-height:36px; font-size:15px; padding:4px 10px; }
   #tileBar button.primary { font-weight:600; }
   aside { width:360px; background:var(--panel); border-left:1px solid var(--line); padding:12px; overflow-y:auto; display:flex; flex-direction:column; gap:12px; }
   h2 { font-size:13px; margin:0 0 6px; color:var(--muted); font-weight:600; }
-  /* 右の欄: 「Punkte」「Gezogene Karte」「AIの見立て」をひとかたまりの操作欄に、記録（Zugliste・残りタイル）とルール・リンクはその下に控えめに */
+  /* 右の欄: 「Punkte」「Gezogene Karte」「AIの見立て」をひとかたまりのAktionen欄に、記録（Zugliste・残りタイル）とRegeln・リンクはその下に控えめに */
   #scoreSec h2 { display:none; }
+  /* 対局者の札: 上が相手（AI）、下がDu（lichess と同じ並び）。Gezogene Karteは手番のMenschの札の中に出す */
+  .score { flex-direction:column; }
+  #boxAi { order:-1; }
+  .score > div { padding:10px 12px; border-radius:10px; min-height:96px; }
+  .score > div:has(#curBox) { padding-right:96px; }
+  .score b { font-size:26px; }
+  .score #curBox { position:absolute; right:10px; top:50%; transform:translateY(-50%); }
+  #curBox[hidden] { display:none; }
+  #cur { width:76px !important; height:76px !important; border-radius:4px; box-shadow:0 1px 4px rgba(0,0,0,.25); }
+  /* Gezogene Karteの欄は「山札の残り」と特徴の説明だけ（Aktionenは盤の上の帯と、仮置きしたタイルの下のバー） */
+  #tileSec, #tileSec[data-who] { border:0 !important; box-shadow:none !important; padding:0 !important; }
+  #tileWho, #tileCtl { display:none !important; }
+  #tileSec h2 { display:none; }
+  #tabDeck { font-size:12px; color:var(--muted); font-weight:normal; }
+  #featInfo:empty { display:none; }
+  /* 記録・残りタイル・Regelnはタブで1つずつ */
+  #infoTabs { display:flex; gap:2px; border-bottom:1px solid var(--line); }
+  #infoTabs button { border:0; border-radius:6px 6px 0 0; background:transparent; color:var(--muted); padding:8px 12px; font-size:13px; border-bottom:2px solid transparent; }
+  #infoTabs button[aria-selected="true"] { color:var(--ink); font-weight:600; border-bottom-color:var(--accent); }
+  #infoTabs button[hidden] { display:none; }
+  .tabPanel.off { display:none !important; }
+  .tabPanel > h2 { display:none; }
+  #rulesSec { font-size:12.5px; color:var(--muted); }
+  #botNav { display:none; }
   #tileSec { border:1px solid var(--line); border-radius:10px; padding:8px 10px; }
   #tileSec h2 { margin-bottom:8px; }
   /* Gezogene Karteが誰のものか: 手番の側の色の枠と見出し（「Deine Karte」／「Karte der KI」）。Karte der KIがまだ無いときは空の枠に「Denkt nach …」 */
@@ -65,22 +100,22 @@
   button:disabled { opacity:.45; cursor:default; }
   button.sel { outline:2px solid var(--accent); font-weight:600; }
   /* 対局中は「Neue Partie」を控えめな枠線のボタンにして、緑の「Bestätigen」と見分けやすくし、置き場所もZuglisteの下へ離す
-     （押し間違えると対局が消えるため。終局後・対局前は緑に戻して上に出す） */
-  body.playing #newRow { order:1; } body.playing #remainSec { order:2; }
+     （押し間違えると対局が消えるため。Spielende後・対局前は緑に戻して上に出す） */
+  body.playing #newRow { order:1; margin-top:auto; } body.playing #foot { margin-top:0; }
   #newWarn { margin:0 0 8px; padding:6px 8px; border-left:4px solid #d9822b; background:var(--bg); font-size:13.5px; }
   kbd { font:11px/1 system-ui, sans-serif; border:1px solid var(--line); border-radius:3px; padding:1px 4px; margin-left:4px; color:var(--muted); }
   .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
   #tilebox { display:flex; gap:12px; align-items:flex-start; }
   #cur { flex:none; }
   #tileCtl { display:flex; flex-direction:column; gap:6px; min-width:0; flex:1; }
-  /* 操作のボタンは欄の幅にそろえて並べる（大きさがばらばらだと探しにくい） */
+  /* Aktionenのボタンは欄の幅にそろえて並べる（大きさがばらばらだと探しにくい） */
   #tileCtl .row:not(#pieceBtns) { flex-wrap:nowrap; } #tileCtl .row:not(#pieceBtns) > button { flex:1 1 0; white-space:nowrap; padding-inline:8px; }
   /* 「Bestätigen（Kloster）」のように長くなるBestätigenボタンは折り返し、欄からはみ出さない */
   #tileCtl .row > #btnOk { white-space:normal; min-width:0; }
   #pieceBtns { gap:4px; min-height:29px; } #pieceBtns button { padding:3px 8px; font-size:13px; }
   #featInfo { font-size:12.5px; min-height:38px; color:var(--ink); margin-top:6px; }
   #featInfo:empty::before { content:"　"; }
-  #log { height:132px; overflow-y:auto; border:1px solid var(--line); border-radius:8px; padding:6px 8px; font-size:12.5px; }
+  #log { height:180px; overflow-y:auto; border:1px solid var(--line); border-radius:8px; padding:6px 8px; font-size:12.5px; }
   #log div.p0 { color:var(--p0); } #log div.p1 { color:var(--p1); }
   #log div.coach { color:var(--coach); }
   #log div[data-x] { cursor:pointer; } #log div[data-x]:hover { text-decoration:underline; }
@@ -108,7 +143,7 @@
   #replayBar[hidden] { display:none; }
   /* 再生中は置く・Tipp・Rückgängigのボタンを出さない（押せないボタンが並ぶだけになるため） */
   body.replaying #tileCtl { display:none; }
-  /* 終局後（再生でないとき）は、空の「Gezogene Karte」と押せないTipp・Rückgängigを隠し、結果の欄を上に寄せる */
+  /* Spielende後（再生でないとき）は、空の「Gezogene Karte」と押せないTipp・Rückgängigを隠し、結果の欄を上に寄せる */
   body.over #tileSec > h2, body.over #tilebox, body.over #featInfo:empty { display:none; }
   #replayBar .row { align-items:center; justify-content:space-between; flex-wrap:nowrap; }
   #replayBar button { min-width:44px; min-height:40px; }
@@ -152,7 +187,21 @@
   #result .review li { display:flex; align-items:center; gap:8px; margin:4px 0; }
   #result .review li button { flex:none; min-height:36px; }
   #result .review .learn { margin-top:8px; font-size:12.5px; color:var(--muted); }
+  /* Spielendeしたら、次の対局の設定（Platz・KI-Stärke）をその場に出す（「Neue Partie」を押さなくても選べる） */
+  #nextBox { border:2px solid var(--accent); border-radius:8px; padding:8px 10px; display:flex; flex-direction:column; gap:6px; font-size:13.5px; }
+  #nextBox[hidden] { display:none; }
+  body.over #btnNew { display:none; }  /* Spielende後は「次の対局」の欄から始める（「Weitere Einstellungen」で同じ窓も開ける） */
+  #nextBox .nrow { display:flex; gap:8px; }
+  #nextBox .nrow label { flex:1; margin:0; min-width:0; }
+  #nextBox label.chk { margin-top:0; color:var(--ink); }
   #result .again { margin-top:8px; }
+  #result .kofi { margin-top:8px; padding:6px 6px 6px 10px; display:flex; align-items:center; gap:8px; background:var(--bg); border-radius:8px; font-size:13px; }
+  #result .kofi.fresh { animation:kofiIn .6s ease-out .4s both; }
+  #result .kofi .txt { flex:1 1 0; min-width:0; color:var(--muted); }
+  #result .kofi .btnlike { display:inline-flex; align-items:center; min-height:36px; padding:0 12px; border-radius:6px; background:#ff5e5b; color:#fff; font-weight:600; text-decoration:none; white-space:nowrap; }
+  #result .kofi button { min-width:36px; min-height:36px; padding:0; background:transparent; border-color:transparent; color:var(--muted); }
+  @keyframes kofiIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+  @media (prefers-reduced-motion: reduce) { #result .kofi.fresh { animation:none; } }
   #result details.fine { margin-top:4px; font-size:12.5px; }
   #result .brag { margin-top:8px; padding-top:8px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted); line-height:1.5; }
   #result .brag b { color:var(--ink); }
@@ -165,7 +214,7 @@
   #result .share .row { margin:6px 0 4px; flex-wrap:wrap; }
   #result .share button { min-height:36px; }
   #result .share .sent { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
-  /* ルール・サイト内リンクは右の欄の一番下にまとめる（PCでもPunkte・Gezogene Karteを欄の上に出す） */
+  /* Regeln・サイト内リンクは右の欄の一番下にまとめる（PCでもPunkte・Gezogene Karteを欄の上に出す） */
   #foot { order:10; margin-top:auto; padding-top:8px; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:4px; }
   #home { font-size:12.5px; color:var(--muted); }
   #home nav { display:flex; flex-wrap:wrap; gap:0 12px; margin-bottom:2px; }
@@ -183,49 +232,61 @@
     summary { padding-block:13px; } /* display を変えると開閉の三角が消えるので、余白で高さを取る */
     label.chk { min-height:44px; }
     label.chk input { width:20px; height:20px; }
-    #home a, #result .brag .btnlike { min-height:44px; }
+    #home a, #result .brag .btnlike, #result .kofi .btnlike, #result .kofi button { min-height:44px; }
+    #result .kofi button { min-width:44px; }
   }
   @media (max-width: 760px) {
     body { flex-direction:column; height:auto; }
-    /* 盤と操作欄（Punkte・Gezogene Karte）で1画面に収める。高さは操作欄に合わせて画面側で決める */
+    /* 盤とAktionen欄（Punkte・Gezogene Karte）で1画面に収める。高さはAktionen欄に合わせて画面側で決める */
     #stage { height:calc(100vh - var(--barh, 220px)); height:calc(100dvh - var(--barh, 220px)); min-height:240px; flex:none; display:flex; flex-direction:column; }
     /* 案内文は2行の高さに決める（行数が変わると盤が上下に動き、押そうとしたマスが指の下からずれる） */
-    #hint { position:static; max-width:none; border-radius:0; border-width:0 0 1px; padding:4px 10px; font-size:13px; line-height:1.45; height:calc(2.9em + 9px); flex:none; overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
-    canvas#board { flex:1; min-height:0; }
+    #turnBar { padding:4px 10px; min-height:0; height:auto; gap:8px; border-top-width:3px; }
+    /* スマホは案内文を2行に収めるため札（Du bist dran）は出さない。手番は帯の色・札の枠・札の中のタイルで分かる */
+    #turnTag { display:none !important; }
+    #turnActs { display:none; }
+    #hint { font-size:13px; line-height:1.45; height:2.9em; max-height:none; flex:1; overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
     /* 盤の上のボタンは右下に縦に小さくまとめ、盤をふさがない（指で使う端末ではVergrößern・Verkleinernは2本指で行うので隠す） */
-    #viewBtns { top:auto; bottom:8px; right:8px; flex-direction:column; align-items:stretch; gap:4px; }
+    #viewBtns { top:auto; bottom:8px; right:8px; flex-direction:row; align-items:stretch; gap:4px; }
     #viewBtns button { padding:2px 10px; font-size:13px; min-height:44px; background:color-mix(in srgb, var(--panel) 88%, transparent); box-shadow:0 1px 4px rgba(0,0,0,.18); }
     .touch #btnZoomIn, .touch #btnZoomOut { display:none; }
-    /* 再生中の操作欄を低くして盤を広く取る（形勢グラフは細く、説明文は高さを決めて盤の高さが手ごとに変わらないように） */
+    /* 再生中のAktionen欄を低くして盤を広く取る（形勢グラフは細く、説明文は高さを決めて盤の高さが手ごとに変わらないように） */
     #rpPos { white-space:nowrap; font-size:13px; }
     #rpGraphBox .cap { display:none; }
     #rpGraph { height:40px; }
     #rpNote { height:4.5em; overflow-y:auto; }
     #rpEvalLbl { order:2; margin-top:0; font-size:12.5px; } #replayBar > .row:last-child { order:3; }
     aside { width:auto; border-left:0; border-top:1px solid var(--line); overflow:visible; padding:8px 10px; gap:8px; }
-    #scoreSec { order:-3; } #tileSec { order:-2; } #result { order:-1; } #foot { order:10; }
+    #scoreSec { order:-3; } #tileSec { order:-2; } #nextBox, #result { order:-1; } #foot { order:10; }
     /* 再生中は ◀ ▶ をPunkteのすぐ下に出し、盤と同じ1画面に収める（Gezogene Karteの欄は畳む） */
     body.replaying #replayBar { order:-2; } body.replaying #tileSec { display:none; }
     #scoreSec h2, #coachBox { display:none; }
+    /* スマホの札は横に2つ（左がDu、右がAI）。手番のMenschの札にタイルを出す */
+    .score { flex-direction:row; }
+    #boxAi { order:0; }
     .score b { font-size:18px; }
-    .score > div { padding:3px 8px; }
+    .score > div { padding:3px 8px; min-height:66px; }
+    .score > div:has(#curBox) { padding-right:70px; }
+    .score #curBox { right:4px; }
     .score small { display:inline; margin-right:4px; }
-    /* スマホは枠を付けない（操作欄が高くなると盤が狭くなる） */
+    /* スマホは枠を付けない（Aktionen欄が高くなると盤が狭くなる） */
     #tileSec { border:0; border-radius:0; padding:0; }
     #tileSec[data-who] { padding-left:10px; }
     #tileSec h2 { margin-bottom:4px; }
-    #cur { width:76px !important; height:76px !important; }
-    /* スマホではDrehen・Bestätigenは盤の上（#tileBar）で行うので、操作欄の同じボタンは隠して盤を広く取る */
+    #cur { width:60px !important; height:60px !important; }
+    /* スマホではDrehen・Bestätigenは盤の上（#tileBar）で行うので、Aktionen欄の同じボタンは隠して盤を広く取る */
     .dupctl { display:none !important; }
-    #pieceBtns { display:none; }
-    #pieceDock { display:flex; position:absolute; left:0; right:0; bottom:0; z-index:2; gap:6px; padding:6px 8px; overflow-x:auto; background:color-mix(in srgb, var(--panel) 92%, transparent); border-top:1px solid var(--line); box-shadow:0 -2px 8px rgba(0,0,0,.12); }
-    #pieceDock:empty { display:none; }
-    #pieceDock button { flex:none; min-height:44px; font-size:14px; padding:4px 12px; white-space:nowrap; }
-    /* 仮置き・ミープルを選ぶ間は、右下の盤のボタンを隠す（タイルの操作バーやミープル選びと重ならないように） */
+    #pieceDock button { min-height:44px; }
+    /* 仮置き・ミープルを選ぶ間は、右下の盤のボタンを隠す（タイルのAktionenバーやミープル選びと重ならないように） */
     #stage:has(#pieceDock:not(:empty)) #viewBtns, #stage:has(#tileBar:not([hidden])) #viewBtns { display:none; }
-    /* 細い画面でも「Tipp」「Rückgängig」を1行に並べ、操作欄を低くする */
+    /* 細い画面でも「Tipp」「Rückgängig」を1行に並べ、Aktionen欄を低くする */
     #tileCtl .row:not(#pieceBtns) { gap:6px; flex-wrap:nowrap; } #tileCtl .row:not(#pieceBtns) button { padding:6px 9px; white-space:nowrap; }
-    #featInfo { height:54px; min-height:0; overflow-y:auto; font-size:12px; line-height:1.45; }
+    #featInfo, #featInfo:empty { display:block; height:54px; min-height:0; overflow-y:auto; font-size:12px; line-height:1.45; margin-top:2px; }
+    /* 下のボタン列（よく使うAktionen）。盤と札と同じ1画面に入れる（高さは layoutMobile で差し引く） */
+    #botNav { display:flex; position:fixed; left:0; right:0; bottom:0; z-index:5; background:var(--panel); border-top:1px solid var(--line); padding-bottom:env(safe-area-inset-bottom); }
+    #botNav button { flex:1; border:0; border-radius:0; background:transparent; padding:4px 0 6px; font-size:12px; color:var(--muted); min-height:52px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; }
+    #botNav button b { font-size:18px; line-height:1.2; font-weight:normal; color:var(--ink); }
+    #botNav button:disabled b { opacity:.45; }
+    aside { padding-bottom:calc(64px + env(safe-area-inset-bottom)); }
     /* 読みの欄は低く（盤を狭くしない） */
     #readSec { padding:4px 8px; gap:2px; } #readGraph { height:28px; }
   }
@@ -248,7 +309,11 @@ details.langs .langmenu a[aria-current] { font-weight: 700; box-shadow: inset 3p
 </head>
 <body>
 <div id="stage">
-  <div id="hint">Wird geladen …</div>
+  <!-- 手番の帯: 誰の番か・次にやること・TippとRückgängig（Board Game Arena の上の帯と同じ役割） -->
+  <div id="turnBar"><span id="turnTag" hidden></span><div id="hint">Wird geladen …</div><span id="turnActs">
+    <button id="btnHint" disabled title="Zeigen, wohin die KI legen würde">Tipp</button>
+    <button id="btnBack" disabled title="Deinen letzten Zug und die Antwort der KI zurücknehmen">Rückgängig</button>
+  </span></div>
   <canvas id="board"></canvas>
   <div id="viewBtns">
     <button id="btnZoomIn" title="Vergrößern" aria-label="Vergrößern">+</button>
@@ -285,6 +350,15 @@ details.langs .langmenu a[aria-current] { font-weight: 700; box-shadow: inset 3p
     <div id="rpNote" aria-live="polite"></div>
     <div class="row"><button type="button" id="rpLink" title="Einen Link kopieren, mit dem jeder diese Partie nachspielen kann">Wiedergabe-Link kopieren</button><button type="button" id="rpClose">Wiedergabe beenden</button></div>
   </div>
+  <form id="nextBox" hidden>
+    <b>Nächste Partie</b>
+    <div class="nrow">
+      <label>Platz<select id="nSeat"><option value="0">Startspieler (Rot)</option><option value="1">Zweiter (Blau)</option></select></label>
+      <label>KI-Stärke<select id="nLevel"></select></label>
+    </div>
+    <label class="chk"><input type="checkbox" id="nCoach"> Anfängermodus (die KI bewertet jeden Zug)</label>
+    <div class="row"><button class="primary" id="btnNext">Mit diesen Einstellungen starten</button><button type="button" id="btnNextMore" title="Alle Einstellungen öffnen (z. B. Startwert des Stapels)">Weitere Einstellungen</button></div>
+  </form>
   <div id="result" hidden></div>
   <div id="scoreSec">
     <h2>Punkte</h2>
@@ -315,42 +389,51 @@ details.langs .langmenu a[aria-current] { font-weight: 700; box-shadow: inset 3p
         </div>
         <div class="row" id="pieceBtns"></div>
         <div class="row dupctl"><button class="primary" id="btnOk" disabled>Bestätigen<kbd class="kbd-only" style="color:inherit">Enter</kbd></button></div>
-        <div class="row">
-          <button id="btnHint" disabled title="Zeigen, wohin die KI legen würde">Tipp</button>
-          <button id="btnBack" disabled title="Deinen letzten Zug und die Antwort der KI zurücknehmen">Rückgängig</button>
-        </div>
       </div>
     </div>
     <div id="featInfo"></div>
   </div>
   <div id="coachBox" hidden></div>
-  <div id="logSec">
+  <div id="infoTabs" role="tablist">
+    <button type="button" role="tab" id="tabLog" data-tab="log">Züge</button>
+    <button type="button" role="tab" id="tabRemain" data-tab="remain">Restliche Karten <span id="tabDeck"></span></button>
+    <button type="button" role="tab" id="tabRules" data-tab="rules">Regeln</button>
+  </div>
+  <div id="logSec" class="tabPanel">
     <h2>Zugliste</h2>
     <div id="log" title="Tippe auf eine Zeile, um sie auf dem Spielfeld zu zeigen"></div>
   </div>
-  <details id="remainSec">
-    <summary>Restliche Karten im Beutel (öffentlich bekannt)</summary>
+  <div id="remainSec" class="tabPanel">
+    <h2>Restliche Karten im Beutel (öffentlich bekannt)</h2>
     <div id="remain"></div>
-  </details>
+  </div>
+  <div id="rulesSec" class="tabPanel">
+    <h2>Regeln dieser Engine (Ausgaben unterscheiden sich)</h2>
+    <ul style="padding-left:18px;margin:6px 0">
+      <li>Grundspiel, 72 Karten, zwei Personen. Je 7 Gefolgsleute.</li>
+      <li>Fertig: Stadt = Karten × 2 + Wappen × 2, Straße = Karten, Kloster = 9.</li>
+      <li>Spielende: unfertige Städte und Straßen 1 je Karte (Stadtwappen je 1), Klöster 1 + belegte Nachbarfelder, Bauern 3 je angrenzender fertiger Stadt.</li>
+      <li>Wer die meisten Gefolgsleute hat, punktet (bei Gleichstand beide voll).</li>
+      <li>Gefolgsleute auf dem Spielfeld: stehende sind in Städten, auf Straßen und in Klöstern, liegende sind Bauern auf Wiesen (wie im echten Spiel). Die Schaltfläche „Gebiete“ färbt jedes besetzte Gebiet in der Farbe des Besitzers (gelb bei Gleichstand).</li>
+      <li>Eine Karte, die nirgends passt, wird abgelegt und neu gezogen (gleicher Spieler am Zug).</li>
+      <li>Bedienung: Tippe auf ein grünes Feld, um die Karte zu legen → drehe mit ⟳ direkt unter der Karte oder durch erneutes Tippen auf die Karte (nur erlaubte Drehungen) → wähle mit einem Kreis oder einer Schaltfläche einen Platz für den Gefolgsmann → ✓ Bestätigen (erneutes Tippen auf den gewählten Kreis bestätigt ebenfalls). ✕ bricht die Platzierung ab.</li>
+      <li>„Tipp“ zeigt, wie die KI legen würde. „Rückgängig“ nimmt deinen letzten Zug zurück (die lokale Version zählt, wie oft; solche Partien fließen nicht in die Stärkestatistik ein).</li>
+      <li>Fahre über ein leeres Feld (am Handy: tippen), um zu sehen, wie viele Karten im Beutel dort passen.</li>
+      <li>Ziehen verschiebt das Spielfeld; zoomen mit dem Mausrad (am Handy mit zwei Fingern, die zugleich verschieben) oder den Schaltflächen +/−. Fahre über einen eingesetzten Gefolgsmann (am Handy: tippen), um sein Gebiet und seine Punkte zu sehen.</li>
+    </ul>
+  </div>
   <div id="foot">
-    <details>
-      <summary>Regeln dieser Engine (Ausgaben unterscheiden sich)</summary>
-      <ul style="padding-left:18px;margin:6px 0">
-        <li>Grundspiel, 72 Karten, zwei Personen. Je 7 Gefolgsleute.</li>
-        <li>Fertig: Stadt = Karten × 2 + Wappen × 2, Straße = Karten, Kloster = 9.</li>
-        <li>Spielende: unfertige Städte und Straßen 1 je Karte (Stadtwappen je 1), Klöster 1 + belegte Nachbarfelder, Bauern 3 je angrenzender fertiger Stadt.</li>
-        <li>Wer die meisten Gefolgsleute hat, punktet (bei Gleichstand beide voll).</li>
-        <li>Gefolgsleute auf dem Spielfeld: stehende sind in Städten, auf Straßen und in Klöstern, liegende sind Bauern auf Wiesen (wie im echten Spiel). Die Schaltfläche „Gebiete“ färbt jedes besetzte Gebiet in der Farbe des Besitzers (gelb bei Gleichstand).</li>
-        <li>Eine Karte, die nirgends passt, wird abgelegt und neu gezogen (gleicher Spieler am Zug).</li>
-        <li>Bedienung: Tippe auf ein grünes Feld, um die Karte zu legen → drehe mit ⟳ direkt unter der Karte oder durch erneutes Tippen auf die Karte (nur erlaubte Drehungen) → wähle mit einem Kreis oder einer Schaltfläche einen Platz für den Gefolgsmann → ✓ Bestätigen (erneutes Tippen auf den gewählten Kreis bestätigt ebenfalls). ✕ bricht die Platzierung ab.</li>
-        <li>„Tipp“ zeigt, wie die KI legen würde. „Rückgängig“ nimmt deinen letzten Zug zurück (die lokale Version zählt, wie oft; solche Partien fließen nicht in die Stärkestatistik ein).</li>
-        <li>Fahre über ein leeres Feld (am Handy: tippen), um zu sehen, wie viele Karten im Beutel dort passen.</li>
-        <li>Ziehen verschiebt das Spielfeld; zoomen mit dem Mausrad (am Handy mit zwei Fingern, die zugleich verschieben) oder den Schaltflächen +/−. Fahre über einen eingesetzten Gefolgsmann (am Handy: tippen), um sein Gebiet und seine Punkte zu sehen.</li>
-      </ul>
-    </details>
     <div id="home" class="local-only"><nav aria-label="Seiten der Website"><a href="./">← Carcassonne-Einstieg</a><a href="learn/">Kurs</a><a href="research/">Forschung</a><a href="research/games.html">Partien der Community</a><details class="langs lang"><summary aria-label="Sprache: Deutsch"><span aria-hidden="true">🌐</span>Deutsch</summary><div class="langmenu" role="group" aria-label="Sprache"><a href="../play.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../en/play.html" hreflang="en" lang="en" data-lang="en">English</a><a href="play.html" hreflang="de" lang="de" data-lang="de" aria-current="true">Deutsch</a><a href="../fr/play.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../es/play.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../it/play.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../pt/play.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../nl/play.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../pl/play.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../ru/play.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../zh-hans/play.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../zh-hant/play.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="../ko/play.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a></div></details></nav>Die KI rechnet in deinem Browser.<br><a href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>&nbsp;Diese Seite auf Ko-fi unterstützen</a></div>
   </div>
 </aside>
+<!-- スマホの下のボタン列（よく使うAktionenを親指の届く所に。lichess・chess.com のアプリと同じ置き方） -->
+<nav id="botNav" aria-label="Aktionen">
+  <button type="button" id="navHint" title="Zeigen, wohin die KI legen würde"><b aria-hidden="true">💡</b>Tipp</button>
+  <button type="button" id="navBack" title="Deinen letzten Zug und die Antwort der KI zurücknehmen"><b aria-hidden="true">↶</b>Rückgängig</button>
+  <button type="button" id="navLog" title="Zugliste anzeigen"><b aria-hidden="true">📜</b>Züge</button>
+  <button type="button" id="navRemain" title="Restliche Karten im Stapel anzeigen"><b aria-hidden="true">🀫</b><span><span id="navDeck">-</span> übrig</span></button>
+  <button type="button" id="navMenu" title="Neue Partie, Wiederholung und Seiten der Website"><b aria-hidden="true">☰</b>Menü</button>
+</nav>
 
 <dialog id="recDlg">
   <form method="dialog">
@@ -394,7 +477,7 @@ details.langs .langmenu a[aria-current] { font-weight: 700; box-shadow: inset 3p
 const $ = id => document.getElementById(id);
 const KIND_JA = {C:"Stadt", R:"Straße", F:"Wiese", M:"Kloster"};
 const PCOL = ["#d64541", "#2f6fd6"];
-let rpTimer = null;  // 棋譜の自動再生のタイマー（下の rpToggle）
+let rpTimer = null;  // Zügeの自動再生のタイマー（下の rpToggle）
 const COACH = "#8e44ad";
 const TOUCH = matchMedia("(hover: none)").matches;
 if (TOUCH) document.documentElement.classList.add("touch");
@@ -660,7 +743,7 @@ function drawOffMarks(W, H) {
   const t = offMarks.length ? (vis ? `Tippe auf ein grünes Feld, um die Karte zu legen. Weitere liegen außerhalb: Tippe auf einen grünen Pfeil` : `Die Felder, auf die die Karte passt, liegen außerhalb des Bildschirms. Tippe auf einen grünen Pfeil, um dorthin zu gehen`) : "Tippe auf ein grünes Feld, um die Karte zu legen (drehen kannst du danach)";
   if ($("hint").textContent !== t) setHint(t);
 }
-// 仮置きしたタイルの下（入らなければ上）に操作バーを出す。盤の外にはみ出さないよう寄せる
+// 仮置きしたタイルの下（入らなければ上）にAktionenバーを出す。盤の外にはみ出さないよう寄せる
 function placeTileBar() {
   const bar = $("tileBar"), show = !!(G && pending && myTurn());
   if (bar.hidden === show) bar.hidden = !show;
@@ -927,8 +1010,8 @@ function bounds(cells) {
 // 盤の上に重なるボタン・案内文の分だけ、上を空けて使う（PC。スマホのボタンは右下に小さく置く）
 function safeArea() {
   const r = cv.getBoundingClientRect(), mob = matchMedia("(max-width: 760px)").matches;
-  const dock = $("pieceDock"), dh = mob && dock.childElementCount ? dock.offsetHeight : 0;
-  return {w: r.width, top: mob ? 0 : 52, bottom: r.height - dh};
+  const dock = $("pieceDock"), dh = dock.childElementCount ? dock.offsetHeight : 0;
+  return {w: r.width, top: 0, bottom: r.height - dh};
 }
 const isMobile = () => matchMedia("(max-width: 760px)").matches;
 // スマホで自動で合わせるときの、タイル1枚の最小の大きさ（px）。これより小さいと絵もミープルも見分けられない
@@ -1000,9 +1083,9 @@ function dodgeButtons(to, focus) {
   return best;
 }
 
-// ---------- 操作 ----------
+// ---------- Aktionen ----------
 let drag = null;
-// ポインタ操作（マウス・タッチ共通）。2本指はピンチでVergrößernVerkleinern
+// ポインタAktionen（マウス・タッチ共通）。2本指はピンチでVergrößernVerkleinern
 const touches = new Map();
 let pinch = null;
 cv.addEventListener("pointerdown", e => {
@@ -1086,7 +1169,7 @@ function startPending(p, piece = null) {
   pending = {x: p.x, y: p.y, v: p.v, pieces: p.pieces, piece}; selV = p.v; hoverPiece = null; inspect = null; cellInfo = null;
   refresh();
   // スマホで盤が小さいときは、仮置きしたマスに寄ってVergrößernする（ミープルの円を押しやすくする）。
-  // スマホでは、タイルとその下の操作バーが下のミープル選び（#pieceDock）や画面の端に隠れるときも、見える所へ寄せる
+  // スマホでは、タイルとその下のAktionenバーが下のミープル選び（#pieceDock）や画面の端に隠れるときも、見える所へ寄せる
   const big = TOUCH && view.s < 72, a = safeArea(), ns = big ? 84 : view.s, barH = 60;
   const L = cellLeft(p.x), T = cellTop(p.y);
   const hidden = isMobile() && (L < 0 || L + ns > a.w || T < a.top || T + ns + barH > a.bottom);
@@ -1226,7 +1309,7 @@ function animateDiff(prev, next, sent) {
     addAnim({type: "drop", x: b.x, y: b.y, dur: 380, t0: performance.now() + delay}); delay += 200;
   }
   const at = fresh.length ? fresh[fresh.length - 1] : null;
-  // 回収されたミープル = 完成した特徴（終局の一括回収は内訳表で示す）
+  // 回収されたミープル = 完成した特徴（Spielendeの一括回収は内訳表で示す）
   if (!next.over) {
     const ids = new Set(next.meeples.map(m => m.id)), B = CarcFeatures.build(LIB, next.board), done = new Set();
     for (const m of prev.meeples.concat(sent && sent.piece !== null ? [{x: sent.x, y: sent.y, piece: sent.piece, player: next.human_seat, id: -1}] : [])) {
@@ -1237,7 +1320,7 @@ function animateDiff(prev, next, sent) {
       addAnim({type: "flash", feature: f, color: "#ffd600", dur: 1500});
     }
   }
-  // 終局の一括Punkteは結果欄の内訳で示すので、浮き上がり表示はしない
+  // Spielendeの一括Punkteは結果欄の内訳で示すので、浮き上がり表示はしない
   for (const p of next.over ? [] : [0, 1]) {
     const d = next.scores[p] - prev.scores[p];
     if (d <= 0) continue;
@@ -1260,7 +1343,7 @@ function pieceLabel(pi, all) {
   return KIND_JA[k] + (same.length > 1 ? "①②③④"[same.indexOf(pi)] : "");
 }
 function lastCoachText() { return G && G.last_coach ? (G.events.filter(e => e.text.startsWith("Tipp")).slice(-1)[0]?.text ?? "") : ""; }
-// 操作欄の説明: 選んだミープル候補 → 調べている特徴 → 直前のTipp（スマホ）の順
+// Aktionen欄の説明: 選んだミープル候補 → 調べている特徴 → 直前のTipp（スマホ）の順
 function refreshInfo() {
   let t = "";
   if (pending && myTurn()) {
@@ -1288,7 +1371,7 @@ function refresh() {
   $("nameMe").textContent = mob ? (G.replay ? "Mensch" : G.name || "Du") : `${G.replay ? "Mensch" : G.name || "Du"} (${h === 0 ? "Startspieler, Rot" : "Zweiter, Blau"})`;
   $("boxMe").style.borderLeftColor = PCOL[h]; $("boxAi").style.borderLeftColor = PCOL[a];
   $("boxMe").classList.toggle("turn", !G.over && G.player === h); $("boxAi").classList.toggle("turn", !G.over && G.player === a);
-  $("deckLeft").textContent = G.deck_left;
+  $("deckLeft").textContent = $("navDeck").textContent = $("tabDeck").textContent = G.deck_left;
   const log = $("log"); log.innerHTML = "";
   for (const ev of G.events) {
     const d = document.createElement("div");
@@ -1304,24 +1387,33 @@ function refresh() {
   const tileShown = G.current !== null && !inflight;
   if (tileShown) cc.drawImage(tileCanvas(G.current, pending ? pending.v : selV), 0, 0, 192, 192);
   const mine = myTurn();
-  // 誰のタイルか（自分の番＝自分の色で「Deine Karte」、AIの番＝AIの色で「Karte der KI」。AIが置くタイルも同じ場所に出るので、色と見出しで見分ける）
+  // 誰のタイルか（自分の番＝自分の色で「Deine Karte」、KI ist dran＝AIの色で「Karte der KI」。AIが置くタイルも同じ場所に出るので、色と見出しで見分ける）
   const who = G.over || G.replay ? null : mine && !inflight ? h : a;
   const ts = $("tileSec");
   if (who === null) { delete ts.dataset.who; ts.style.removeProperty("--who"); }
   else { ts.dataset.who = who === h ? "me" : "ai"; ts.style.setProperty("--who", PCOL[who]); }
   $("tileWho").textContent = who === null ? "Gezogene Karte" : who === h ? "Deine Karte" : "Karte der KI";
   $("curWait").hidden = who !== a || tileShown;  // Karte der KIがまだ見えないときだけ「Denkt nach …」
+  // Gezogene Karteは手番のMenschの札の中に出す。盤の上の帯にも誰の番かを出す
+  const curB = $("curBox"), box = $(who === a ? "boxAi" : "boxMe");
+  curB.hidden = who === null;
+  if (curB.parentElement !== box) box.appendChild(curB);
+  const tag = $("turnTag"), st = $("stage");
+  tag.hidden = !G.replay && who === null && !G.over;
+  tag.textContent = G.replay ? "Wiederholung" : G.over ? "Spielende" : who === h ? "Du bist dran" : "KI ist dran";
+  if (who === null) st.style.removeProperty("--who"); else st.style.setProperty("--who", PCOL[who]);
   $("btnRot").disabled = !mine || (pending ? cellPlacements(pending.x, pending.y).length <= 1 : curVariants() <= 1);
   $("btnUndo").disabled = !(mine && pending);
   $("btnOk").disabled = !(mine && pending);
   $("btnHint").disabled = !mine || G.current === null;
   $("btnBack").disabled = !(G.can_undo && !busy && G.player === h);
   $("tbRot").disabled = $("btnRot").disabled;
+  $("navHint").disabled = $("btnHint").disabled; $("navBack").disabled = $("btnBack").disabled;
   $("tbOk").title = pending ? (pending.piece !== null ? `Bestätigen (Gefolgsmann: ${pieceLabel(pending.piece, pending.pieces)})` : "Bestätigen (kein Gefolgsmann)") : "Bestätigen";
   $("btnOk").firstChild.textContent = pending ? (pending.piece !== null ? `Bestätigen (Gefolgsmann: ${pieceLabel(pending.piece, pending.pieces)})` : "Bestätigen (kein Gefolgsmann)") : "Bestätigen";
-  // ミープルの選択ボタン。PC は操作欄（#pieceBtns）、スマホは盤の下の端に重ねた1行（#pieceDock、横に送れる）に出す
-  // （スマホで操作欄の高さが変わると盤の高さも変わり、押そうとしたタイルが指の下から動いてしまうため）
-  const pb = $(isMobile() ? "pieceDock" : "pieceBtns"); $("pieceBtns").innerHTML = ""; $("pieceDock").innerHTML = "";
+  // ミープルの選択ボタン。PC はAktionen欄（#pieceBtns）、スマホは盤の下の端に重ねた1行（#pieceDock、横に送れる）に出す
+  // （スマホでAktionen欄の高さが変わると盤の高さも変わり、押そうとしたタイルが指の下から動いてしまうため）
+  const pb = $("pieceDock"); $("pieceBtns").innerHTML = ""; $("pieceDock").innerHTML = "";
   if (mine && pending && pending.pieces.length) {
     for (const pi of [...pending.pieces, null]) {
       const b = document.createElement("button");
@@ -1333,8 +1425,9 @@ function refresh() {
     }
   }
   // 残りタイル
-  // 終局後は全部 ×0 で役に立たないので隠す（棋譜の再生中は途中の山札なので出す）
+  // Spielende後は全部 ×0 で役に立たないので隠す（Wiederholung中は途中の山札なので出す）
   $("remainSec").hidden = !!(G.over && !G.replay);
+  syncTabs();
   const rem = $("remain"); rem.innerHTML = "";
   LIB.forEach((t, i) => {
     const d = document.createElement("div"); if (!G.remaining[i]) d.className = "zero";
@@ -1379,13 +1472,18 @@ function refresh() {
   cb.hidden = !G.last_coach || !!G.replay;
   if (G.last_coach) cb.textContent = lastCoachText();
   $("btnRematch").hidden = !G.over || !!G.replay;
+  const nb = $("nextBox"), showNext = !!(G.over && !G.replay);
+  if (showNext && nb.hidden) {  // 出すたびに前回の設定を入れる（Platzは前の対局と入れ替えて先後を交互に）
+    $("nSeat").value = String(1 - G.human_seat); $("nLevel").value = $("fLevel").value; $("nCoach").checked = $("fCoach").checked;
+  }
+  nb.hidden = !showNext;
   document.body.classList.toggle("playing", playing());
   $("btnNew").classList.toggle("primary", !playing());
   refreshInfo();
   layoutMobile();
   draw();
 }
-// 終局のPunkte内訳: Punkte aus fertigen Gebieten während des Spiels + 終局時のPunkte（未完成のStadt・Straße、Kloster、Wiese）
+// SpielendeのPunkte内訳: Punkte aus fertigen Gebieten während des Spiels + Spielende時のPunkte（未完成のStadt・Straße、Kloster、Wiese）
 function resultHtml() {
   const h = G.human_seat, a = 1 - h, d = G.scores[h] - G.scores[a];
   const E = CarcFeatures.endScores(LIB, G.board, G.end_meeples || []);
@@ -1402,12 +1500,13 @@ function resultHtml() {
     `<table><tr><th></th><th style="color:${PCOL[h]}">${G.replay ? "Mensch" : "Du"}</th><th style="color:${PCOL[a]}">AI</th></tr>` +
     rows.map(([l, f]) => tr(l, f)).join("") + tr("Gesamt", p => G.scores[p], "sum") + "</table>" +
     (G.saved === false ? "" : `<div style="font-size:12px;color:var(--muted);margin-top:4px">Aufzeichnung gespeichert.</div>`) +
-    // 学び（振り返り・再生）を先に、シェアと棋譜の提供はその下に
+    (G.record && !G.replay ? kofiHtml() : "") +
+    // 学び（振り返り・再生）を先に、シェアとZügeの提供はその下に
     (G.record ? reviewHtml() + againHtml() : "") +
     (G.record && !G.replay ? bragHtml() : "") +
     (G.record ? shareHtml() : "");
 }
-// 対戦結果をSNSに共有する（X の投稿画面を開くだけ。送信はしない。名前・棋譜は入れない）。
+// 対戦結果をSNSに共有する（X の投稿画面を開くだけ。送信はしない。名前・Zügeは入れない）。
 // X の Web Intent（https://docs.x.com/x-for-websites/post-button/guides/web-intent）: text・url・hashtags（# なし）を URL エンコードして渡す
 const SITE_PLAY = "https://satou-aaaaa.github.io/carcassonne-research/" + (document.documentElement.lang === "ja" ? "" : document.documentElement.lang.toLowerCase() + "/") + "play.html";
 function bragText() {
@@ -1475,7 +1574,7 @@ function bragSave() {
   link.href = bragImage().url; link.download = BRAG_FILE;
   document.body.appendChild(link); link.click(); link.remove();
 }
-// 終局の振り返り: 初心者モードの採点（G.review）から、いい手の数・損のGesamt・損の大きかった手を出す。
+// Spielendeの振り返り: 初心者モードの採点（G.review）から、いい手の数・損のGesamt・損の大きかった手を出す。
 // 手を押すと、その手を置いた直後の盤から再生する（再生欄にAIの最善手が紫の点線で出る）
 const REVIEW_TOP = 3;
 function reviewHtml() {
@@ -1514,8 +1613,21 @@ function markSent(rec, via) {
   const keep = Object.entries(m).sort((x, y) => y[1].t - x[1].t).slice(0, SENT_MAX);
   store.set(SENT_KEY, JSON.stringify(Object.fromEntries(keep)));
 }
-// 終局後の「棋譜を送る」欄。Google フォーム（アカウント不要）は設定があるときだけ出す（data/human_games_form.json）
+// Spielende後の「Zügeを送る」欄。Google フォーム（アカウント不要）は設定があるときだけ出す（data/human_games_form.json）
 // sent はこの対局を送ったときの記録（markSent）。送った対局は「送信済み」の欄にする
+// Spielendeしたら、Punkteの表のすぐ下に控えめな応援（Ko-fi）の1行を出す（ページの一番下のリンクは対局中は見えないため）。
+// 公開ページ（#home が出る版）だけ。押しつけないよう、色は控えめ・Schließenボタン付き・閉じたらこのブラウザでは出さない
+const KOFI_URL = "https://ko-fi.com/satouaaaaa", KOFI_HIDE = "cc_kofi_hide";
+let kofiSeen = null;  // ふわっと出す動きは対局ごとに1回だけ（結果の欄は画面を更新するたびに作り直すため）
+function kofiHtml() {
+  const home = $("home");
+  if (!home || getComputedStyle(home).display === "none" || store.get(KOFI_HIDE)) return "";
+  const id = recordId(G.record), fresh = kofiSeen !== id;
+  kofiSeen = id;
+  return `<div class="kofi${fresh ? " fresh" : ""}" id="kofiBox"><span class="txt">Hat es Spaß gemacht? Über Unterstützung für die Seite freuen wir uns</span>` +
+    `<a class="btnlike" id="btnKofi" href="${KOFI_URL}" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>&nbsp;Auf Ko-fi unterstützen</a>` +
+    `<button type="button" id="btnKofiHide" aria-label="Hinweis schließen" title="Hinweis schließen (nicht mehr anzeigen)">✕</button></div>`;
+}
 function againHtml() {
   return `<div class="row again"><button type="button" id="btnReplayThis">Diese Partie nachspielen</button><button type="button" id="btnLinkThis">Wiedergabe-Link kopieren</button></div>`;
 }
@@ -1538,7 +1650,7 @@ function shareHtml(sent = sentVia(G && G.record)) {
 }
 const REC_FORM = window.PLAY_DATA ? window.PLAY_DATA.form : null;
 function recordFormUrl() { return `${REC_FORM.url}?usp=pp_url&${REC_FORM.entry}=${encodeURIComponent(recordJson())}`; }
-// 棋譜の送り先（Issue の画面を内容入りで開く。受け取りは .github/workflows/human-games.yml）
+// Zügeの送り先（Issue の画面を内容入りで開く。受け取りは .github/workflows/human-games.yml）
 const REC_REPO = "https://github.com/satou-aaaaa/carcassonne-research";
 function recordJson() { return JSON.stringify(G.record); }
 function recordIssueUrl() {
@@ -1561,6 +1673,7 @@ $("result").addEventListener("click", e => {
   const toBoard = () => window.scrollTo({ top: 0, behavior: "smooth" });
   if (e.target.id === "btnBragShare") bragShare();
   if (e.target.id === "btnBragSave") bragSave();
+  if (e.target.id === "btnKofiHide") { store.set(KOFI_HIDE, "1"); $("kofiBox").remove(); }
   if (e.target.id === "btnReplayThis") { replayOpen(G.record, 0); toBoard(); }
   if (e.target.classList.contains("rvGo")) { replayOpen(G.record, +e.target.dataset.ply); toBoard(); }
   if (e.target.id === "btnLinkThis") copyReplayLink(G.record, e.target);
@@ -1572,12 +1685,12 @@ $("result").addEventListener("click", e => {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 });
-// スマホ: 盤の高さを「画面 − 操作欄（Punkte・Gezogene Karte）」にする
+// スマホ: 盤の高さを「画面 − Aktionen欄（Punkte・Gezogene Karte）」にする
 function layoutMobile() {
   const mob = matchMedia("(max-width: 760px)").matches;
   // 再生中は ◀ ▶・グラフ・説明文までを1画面に入れる（評価の切り替え・リンクのボタンは下へ送る）
   const rb = $("replayBar"), rp = rb.hidden ? 0 : $("rpNote").getBoundingClientRect().bottom - rb.getBoundingClientRect().top + 8;
-  const barh = mob ? $("scoreSec").offsetHeight + $("tileSec").offsetHeight + rp + 30 : 0;
+  const barh = mob ? $("scoreSec").offsetHeight + $("tileSec").offsetHeight + $("botNav").offsetHeight + rp + 30 : 0;
   const cur = document.documentElement.style.getPropertyValue("--barh");
   if (mob && cur !== barh + "px") {
     document.documentElement.style.setProperty("--barh", barh + "px");
@@ -1600,17 +1713,33 @@ $("log").addEventListener("click", e => {
 // ---------- 新規対局 ----------
 const dlg = $("dlg");
 const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* 保存できなくても続ける */ } } };
-// 「山札に残るタイル」は開閉でき、選んだ状態を覚える（はじめは PC で開き、スマホでは閉じて盤の下を短くする）
-{
-  const rs = $("remainSec"), saved = store.get("cc_remain_open"), first = saved === null ? !isMobile() : saved === "1";
-  rs.open = first;
-  let mine = saved !== null;  // 自分で開け閉めしたら覚える（最初の自動の開閉は覚えない）
-  rs.addEventListener("toggle", () => { if (rs.open !== first) mine = true; if (mine) store.set("cc_remain_open", rs.open ? "1" : "0"); });
+// 記録（Züge・残りタイル・Regeln）のタブ。選んだタブを覚える。隠れている欄（空のZüge・Spielende後の残りタイル）のタブは出さない
+var TABS = {log: "logSec", remain: "remainSec", rules: "rulesSec"};
+var curTab = TABS[store.get("cc_tab")] ? store.get("cc_tab") : "log";
+function syncTabs() {
+  if (!TABS) return;  // ページの読み込みの途中（下の var より前に呼ばれたとき）
+  let t = curTab;
+  if ($(TABS[t]).hidden) t = Object.keys(TABS).find(k => !$(TABS[k]).hidden) || t;
+  for (const [k, id] of Object.entries(TABS)) {
+    const b = document.querySelector(`#infoTabs [data-tab="${k}"]`);
+    b.hidden = $(id).hidden; b.setAttribute("aria-selected", k === t ? "true" : "false");
+    $(id).classList.toggle("off", k !== t);
+  }
 }
+function setTab(t) { curTab = t; store.set("cc_tab", t); syncTabs(); }
+$("infoTabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) setTab(b.dataset.tab); });
+syncTabs();
+// スマホの下のボタン列
+const showTab = t => { setTab(t); $("infoTabs").scrollIntoView({behavior: "smooth", block: "start"}); };
+$("navHint").onclick = () => $("btnHint").click();
+$("navBack").onclick = () => $("btnBack").click();
+$("navLog").onclick = () => showTab("log");
+$("navRemain").onclick = () => showTab("remain");
+$("navMenu").onclick = () => $("newRow").scrollIntoView({behavior: "smooth", block: "center"});
 $("btnNew").onclick = () => {
   $("fSeed").value = Math.floor(Math.random()*1e6);
   // 対局の途中なら、消えることを知らせ、Abbrechenを選んだ状態で開く（「Bestätigen」のつもりの押し間違いで対局を消さない）
-  // 棋譜の再生中でも、裏に途中の対局が残っていれば同じ（Wiedergabe beendenと戻るが、新しく始めると消える）
+  // Wiederholung中でも、裏に途中の対局が残っていれば同じ（Wiedergabe beendenと戻るが、新しく始めると消える）
   const mid = playing() || liveKept;
   $("newWarn").hidden = !mid;
   dlg.showModal();
@@ -1623,9 +1752,17 @@ $("newForm").addEventListener("submit", () => {
   store.set("cc_name", lastForm.name); store.set("cc_level", lastForm.level); store.set("cc_coach", lastForm.coach ? "1" : "0");
   start(lastForm);
 });
+// Spielendeの欄の「次の対局」: 選んだPlatz・強さ・初心者モードで、新しい山札から始める（窓の設定にも同じ値を入れる）
+function nextToForm() { $("fSeat").value = $("nSeat").value; $("fLevel").value = $("nLevel").value; $("fCoach").checked = $("nCoach").checked; }
+$("nextBox").addEventListener("submit", e => {
+  e.preventDefault(); nextToForm();
+  $("fSeed").value = Math.floor(Math.random()*1e6);
+  $("newForm").requestSubmit();
+});
+$("btnNextMore").onclick = () => { nextToForm(); $("btnNew").click(); };
 $("btnRematch").onclick = () => start({...lastForm, human_seat: 1 - lastForm.human_seat});
-// ---------- 棋譜の再生（公開ページのみ。web/play_local.js の ReplayGame） ----------
-// 終局した自分の対局はこのブラウザに最近の20局まで残す（名前は入れない。棋譜の形は play_local.js の gameRecord）
+// ---------- Wiederholung（公開ページのみ。web/play_local.js の ReplayGame） ----------
+// Spielendeした自分の対局はこのブラウザに最近の20局まで残す（名前は入れない。Zügeの形は play_local.js の gameRecord）
 const RECENT_KEY = "cc_recent_games", RECENT_MAX = 20;
 function recentGames() { try { const a = JSON.parse(store.get(RECENT_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
 function rememberGame(rec) {
@@ -1634,7 +1771,7 @@ function rememberGame(rec) {
   list.unshift({t: Date.now(), rec});
   store.set(RECENT_KEY, JSON.stringify(list.slice(0, RECENT_MAX)));
 }
-// 再生リンク: play.html#rec=<棋譜の JSON を base64url>。サーバーに送らず、リンクを開いたMenschのブラウザで再生する
+// 再生リンク: play.html#rec=<Zügeの JSON を base64url>。サーバーに送らず、リンクを開いたMenschのブラウザで再生する
 function recordToHash(rec) {
   const bytes = new TextEncoder().encode(JSON.stringify(rec));
   let bin = ""; for (const b of bytes) bin += String.fromCharCode(b);
@@ -1651,11 +1788,11 @@ async function copyReplayLink(rec, btn) {
   catch (e) { prompt("Diesen Link kopieren", url); return; }
   setTimeout(() => { btn.textContent = old; }, 1500);
 }
-// 送ってもらった棋譜（scripts/human_games.py report が docs/human_games/ に100局ずつ書く。英語版 docs/en/ からは一つ上）
+// 送ってもらったZüge（scripts/human_games.py report が docs/human_games/ に100局ずつ書く。英語版 docs/en/ からは一つ上）
 const PUBLIC_GAMES = document.documentElement.lang !== "ja" ? "../human_games/" : "human_games/";
 const PUBLIC_CHUNK = 100;  // src/carcassonne/human_games.py の CHUNK と同じ
-let liveKept = false;  // 棋譜の再生中、裏に途中の対局が残っているか（Wiedergabe beendenと戻る）
-let replayRec = null;  // 再生中の棋譜（再生リンク用）。play_local.js は検査済みの棋譜しか開かない
+let liveKept = false;  // Wiederholung中、裏に途中の対局が残っているか（Wiedergabe beendenと戻る）
+let replayRec = null;  // 再生中のZüge（再生リンク用）。play_local.js は検査済みのZügeしか開かない
 async function replayOpen(record, ply) {
   const keep = G;
   busy = true; G = null; anims = []; pending = null; draw();
@@ -1804,7 +1941,7 @@ async function start(form) {
 async function init() {
   const lib = await api("/api/tiles"); LIB = lib.tiles; LEVELS = lib.levels;
   const off = lib.unavailable || {};  // この端末では選べない強さ（理由を選択肢に添える）
-  for (const [k, v] of Object.entries(LEVELS)) { const o = document.createElement("option"); o.value = k; o.textContent = v + (off[k] || ""); o.disabled = !!off[k]; $("fLevel").appendChild(o); }
+  for (const [k, v] of Object.entries(LEVELS)) { const o = document.createElement("option"); o.value = k; o.textContent = v + (off[k] || ""); o.disabled = !!off[k]; $("fLevel").appendChild(o); $("nLevel").appendChild(o.cloneNode(true)); }
   // 初めてのMensch向けに「やさしい」と初心者モードを既定にする（前回の選択があればそれ）
   const lv = store.get("cc_level");
   $("fLevel").value = lv && LEVELS[lv] && !off[lv] ? lv : (LEVELS.greedy ? "greedy" : Object.keys(LEVELS)[0]);
