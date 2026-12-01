@@ -1,0 +1,104 @@
+name: kaggle
+run-name: kaggle ${{ inputs.name }}
+
+# Kaggle Notebooks の無料 GPU（T4×2・週約30時間）でコマンドを動かす（2026-12-01 satou「Kaggle を使ってみる」）。
+# 使い方は research-run.yml と同じ: コマンドは $RESEARCH_OUT に書き、結果はブランチ research-results の runs/<name>/ に残る。
+# 流れ: scripts/kaggle_job.py が kaggle/runner.py に頼みごとを埋めて非公開ノートとして push（すぐ実行が始まる）
+#       → 終わるまで待つ → 出力（out/・log.txt・status.txt）を取り出して research-results へ。
+# Kaggle の規約: 個人・非商用の機械学習だけ。アカウントは1つ。ノートは非公開のまま。
+# 秘密: KAGGLE_API_TOKEN（Kaggle の Settings → API Tokens で satou が作って登録）。
+# ノートは1本（satouaaaaa/carc-runner）なので同時に1回だけ（concurrency）。
+
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "実行の名前（英数字・-・_・.。例 k001-20261201）"
+        required: true
+      command:
+        description: "リポジトリの一番上で動かすコマンド（結果は $RESEARCH_OUT に書く。Kaggle では KAGGLE_RUN=1）"
+        required: true
+      minutes:
+        description: "止めるまでの分数（最大 330。週の GPU 枠は約30時間）"
+        default: "240"
+      ref:
+        description: "動かすブランチ"
+        default: main
+      accelerator:
+        description: "NvidiaTeslaT4（GPU T4×2）か、空で CPU だけ（GPU 枠を使わない）"
+        default: NvidiaTeslaT4
+      harvest_only:
+        description: "true なら新しく動かさず、いまのノートの出力だけ取り出す（待ち時間切れのあと用）"
+        default: "false"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kaggle
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      NAME: ${{ inputs.name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: check inputs
+        run: |
+          [[ "$NAME" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "name の形がおかしい"; exit 1; }
+          [ -n "$KAGGLE_API_TOKEN" ] || { echo "秘密 KAGGLE_API_TOKEN が無い"; exit 1; }
+          pip install --quiet "kaggle>=1.8"
+      - name: push to Kaggle
+        if: inputs.harvest_only != 'true'
+        env:
+          COMMAND: ${{ inputs.command }}
+          MINUTES: ${{ inputs.minutes }}
+          REF: ${{ inputs.ref }}
+          ACCEL: ${{ inputs.accelerator }}
+        run: |
+          python scripts/kaggle_job.py build --command "$COMMAND" --minutes "$MINUTES" --ref "$REF" --accelerator "$ACCEL" --dir build/kaggle
+          for i in 1 2 3; do kaggle kernels push -p build/kaggle && break; sleep $((i * 30)); done
+      - name: wait
+        if: inputs.harvest_only != 'true'
+        run: python scripts/kaggle_job.py wait --minutes 345
+      - name: fetch output
+        if: always()
+        run: |
+          mkdir -p got
+          kaggle kernels output satouaaaaa/carc-runner -p got -o || true
+          find got -maxdepth 2 | head -50
+      - name: save to research-results
+        if: always()
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -n "$(ls -A got 2>/dev/null)" ] || { echo "出力が無い"; exit 1; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --depth 1 origin research-results
+          git worktree add rr FETCH_HEAD
+          d="rr/runs/$NAME"
+          mkdir -p "$d"
+          if [ -d got/out ]; then cp -r got/out/. "$d/"; fi
+          for f in log.txt status.txt; do [ -f "got/$f" ] && cp "got/$f" "$d/$f"; done
+          echo "run: $RUN_URL" >> "$d/status.txt"
+          cd rr
+          git add "runs/$NAME"
+          git commit -m "kaggle $NAME" || exit 0
+          for i in 1 2 3 4 5; do
+            git push origin HEAD:research-results && exit 0
+            sleep $((i * 10)); git pull --rebase origin research-results
+          done
+          exit 1
+      - name: summary
+        if: always()
+        run: |
+          { echo "### kaggle $NAME"; echo '```'; cat got/status.txt 2>/dev/null; tail -n 30 got/log.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          grep -q '^exit_code: 0$' got/status.txt
