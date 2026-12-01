@@ -7,7 +7,8 @@ run-name: kaggle ${{ inputs.name }}
 #       → 終わるまで待つ → 出力（out/・log.txt・status.txt）を取り出して research-results へ。
 # Kaggle の規約: 個人・非商用の機械学習だけ。アカウントは1つ。ノートは非公開のまま。
 # 秘密: KAGGLE_API_TOKEN（Kaggle の Settings → API Tokens で satou が作って登録）。
-# ノートは1本（satouaaaaa/carc-runner）なので同時に1回だけ（concurrency）。
+# ノートは1本（satouaaaaa/carc-runner）なので同時に1回だけ（concurrency）。Kaggle の GPU の一括実行は1アカウント2本まで。
+# GPU の種類は kernel-metadata の enable_gpu だけで選ぶ（--accelerator で T4 を名指しすると Queued のまま始まらない）。
 
 on:
   workflow_dispatch:
@@ -68,7 +69,7 @@ jobs:
           python scripts/kaggle_job.py build --command "$COMMAND" --minutes "$MINUTES" --ref "$REF" --accelerator "$ACCEL" --dir build/kaggle
           ok=""
           for i in 1 2 3; do
-            if kaggle kernels push -p build/kaggle ${ACCEL:+--accelerator "$ACCEL"}; then ok=1; break; fi
+            if kaggle kernels push -p build/kaggle; then ok=1; break; fi
             sleep $((i * 30))
           done
           [ -n "$ok" ] || { echo "push に3回失敗した"; exit 1; }

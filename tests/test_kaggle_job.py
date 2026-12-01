@@ -25,6 +25,7 @@ def test_build_embeds_job_and_metadata(tmp_path):
     assert meta["is_private"] is True  # 非公開のまま（規約・GPL のため）
     assert meta["enable_internet"] is True
     assert meta["enable_gpu"] is True
+    assert meta["machine_shape"] == ""  # T4 を名指しすると Queued のまま始まらない
 
 
 def test_cpu_only_turns_gpu_off(tmp_path):
@@ -63,3 +64,13 @@ def test_workflow_pins_cli_and_fails_on_push_error():
     assert '"kaggle==' in wf
     assert "kaggle --version" in wf
     assert 'push に3回失敗した"; exit 1' in wf
+
+
+def test_workflow_does_not_name_the_accelerator_on_push():
+    """push で --accelerator を付けると GPU の一括実行が始まらない（2026-12-01 k002 が3時間 Queued）。"""
+    wf = (Path(__file__).resolve().parents[1] / ".github" / "workflows" / "kaggle.yml").read_text(
+        encoding="utf-8"
+    )
+    push_lines = [line for line in wf.splitlines() if "kaggle kernels push" in line]
+    assert push_lines
+    assert all("--accelerator" not in line for line in push_lines)

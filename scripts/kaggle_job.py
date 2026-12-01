@@ -49,7 +49,9 @@ def build(command: str, minutes: int, ref: str, out_dir: Path, accelerator: str)
         "is_private": True,
         "enable_gpu": bool(accelerator),
         "enable_internet": True,
-        "machine_shape": accelerator,
+        # GPU T4×2 は enable_gpu だけで選ぶ。machine_shape / --accelerator で T4 を名指しすると
+        # 何時間も Queued のまま始まらない（2026-12-01 k002 で3時間、AutoTuneNet #60 も同じ）。T4 以外を頼むときだけ書く。
+        "machine_shape": "" if accelerator == "NvidiaTeslaT4" else accelerator,
         "dataset_sources": [],
         "competition_sources": [],
         "kernel_sources": [],
