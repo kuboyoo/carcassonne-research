@@ -255,5 +255,10 @@
  "あなたの番": "Tu turno",
  "AIの番": "Turno de la IA",
  "<b aria-hidden=\"true\">🀫</b><span>残り <span id=\"navDeck\">-</span></span>": "<b aria-hidden=\"true\">🀫</b><span>Quedan <span id=\"navDeck\">-</span></span>",
- "残りタイル <span id=\"tabDeck\"></span>": "Losetas restantes <span id=\"tabDeck\"></span>"
+ "残りタイル <span id=\"tabDeck\"></span>": "Losetas restantes <span id=\"tabDeck\"></span>",
+ "結果と次の対局": "Resultado y siguiente partida",
+ "閉じて盤を見る": "Cerrar y ver el tablero",
+ "振り返る": "Repasar",
+ "1手ずつ再生して見直す": "Repasar la partida jugada a jugada",
+ "盤面を見る": "Ver el tablero"
 }

@@ -255,5 +255,10 @@
  "あなたの番": "Twój ruch",
  "AIの番": "Ruch SI",
  "<b aria-hidden=\"true\">🀫</b><span>残り <span id=\"navDeck\">-</span></span>": "<b aria-hidden=\"true\">🀫</b><span>Zostało <span id=\"navDeck\">-</span></span>",
- "残りタイル <span id=\"tabDeck\"></span>": "Pozostałe płytki <span id=\"tabDeck\"></span>"
+ "残りタイル <span id=\"tabDeck\"></span>": "Pozostałe płytki <span id=\"tabDeck\"></span>",
+ "結果と次の対局": "Wynik i następna partia",
+ "閉じて盤を見る": "Zamknij i zobacz planszę",
+ "振り返る": "Przejrzyj",
+ "1手ずつ再生して見直す": "Przejrzyj partię ruch po ruchu",
+ "盤面を見る": "Zobacz planszę"
 }

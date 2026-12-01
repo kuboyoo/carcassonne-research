@@ -255,5 +255,10 @@
  "あなたの番": "Du bist dran",
  "AIの番": "KI ist dran",
  "<b aria-hidden=\"true\">🀫</b><span>残り <span id=\"navDeck\">-</span></span>": "<b aria-hidden=\"true\">🀫</b><span><span id=\"navDeck\">-</span> übrig</span>",
- "残りタイル <span id=\"tabDeck\"></span>": "Restliche Karten <span id=\"tabDeck\"></span>"
+ "残りタイル <span id=\"tabDeck\"></span>": "Restliche Karten <span id=\"tabDeck\"></span>",
+ "結果と次の対局": "Ergebnis & nächste Partie",
+ "閉じて盤を見る": "Schließen und Spielfeld ansehen",
+ "振り返る": "Nachbetrachten",
+ "1手ずつ再生して見直す": "Die Partie Zug für Zug noch einmal ansehen",
+ "盤面を見る": "Spielfeld ansehen"
 }

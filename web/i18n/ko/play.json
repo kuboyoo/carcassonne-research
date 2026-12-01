@@ -255,5 +255,10 @@
  "あなたの番": "내 차례",
  "AIの番": "AI 차례",
  "<b aria-hidden=\"true\">🀫</b><span>残り <span id=\"navDeck\">-</span></span>": "<b aria-hidden=\"true\">🀫</b><span>남은 <span id=\"navDeck\">-</span></span>",
- "残りタイル <span id=\"tabDeck\"></span>": "남은 타일 <span id=\"tabDeck\"></span>"
+ "残りタイル <span id=\"tabDeck\"></span>": "남은 타일 <span id=\"tabDeck\"></span>",
+ "結果と次の対局": "결과와 다음 대국",
+ "閉じて盤を見る": "닫고 판 보기",
+ "振り返る": "복기",
+ "1手ずつ再生して見直す": "한 수씩 재생하며 복기",
+ "盤面を見る": "판 보기"
 }

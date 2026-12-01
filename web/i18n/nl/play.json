@@ -255,5 +255,10 @@
  "あなたの番": "Jij bent aan zet",
  "AIの番": "AI is aan zet",
  "<b aria-hidden=\"true\">🀫</b><span>残り <span id=\"navDeck\">-</span></span>": "<b aria-hidden=\"true\">🀫</b><span>Nog <span id=\"navDeck\">-</span></span>",
- "残りタイル <span id=\"tabDeck\"></span>": "Resterende tegels <span id=\"tabDeck\"></span>"
+ "残りタイル <span id=\"tabDeck\"></span>": "Resterende tegels <span id=\"tabDeck\"></span>",
+ "結果と次の対局": "Uitslag & volgende partij",
+ "閉じて盤を見る": "Sluiten en het speelveld bekijken",
+ "振り返る": "Terugkijken",
+ "1手ずつ再生して見直す": "De partij zet voor zet terugkijken",
+ "盤面を見る": "Speelveld bekijken"
 }

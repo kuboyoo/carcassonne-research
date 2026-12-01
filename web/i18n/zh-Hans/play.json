@@ -255,5 +255,10 @@
  "あなたの番": "轮到你",
  "AIの番": "轮到AI",
  "<b aria-hidden=\"true\">🀫</b><span>残り <span id=\"navDeck\">-</span></span>": "<b aria-hidden=\"true\">🀫</b><span>剩余 <span id=\"navDeck\">-</span></span>",
- "残りタイル <span id=\"tabDeck\"></span>": "剩余板块 <span id=\"tabDeck\"></span>"
+ "残りタイル <span id=\"tabDeck\"></span>": "剩余板块 <span id=\"tabDeck\"></span>",
+ "結果と次の対局": "结果与下一局",
+ "閉じて盤を見る": "关闭并查看棋盘",
+ "振り返る": "复盘",
+ "1手ずつ再生して見直す": "逐步回放并复盘",
+ "盤面を見る": "查看棋盘"
 }

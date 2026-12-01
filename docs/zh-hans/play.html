@@ -195,15 +195,28 @@
   #nextBox .nrow label { flex:1; margin:0; min-width:0; }
   #nextBox label.chk { margin-top:0; color:var(--ink); }
   #result .again { margin-top:8px; }
+  #endDlg { width:760px; max-width:calc(100vw - 24px); max-height:calc(100dvh - 24px); padding:18px; overflow:auto; }
+  #endDlg[open] { display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:start; }
+  #endDlg #nextBox { order:0; }
+  #endDlg .ecol { display:flex; flex-direction:column; gap:10px; min-width:0; }
+  #endClose { position:absolute; top:6px; right:6px; min-width:40px; min-height:40px; padding:0; background:transparent; border-color:transparent; font-size:18px; color:var(--muted); }
+  #endHead { grid-column:1 / -1; padding-right:40px; }
+  #endHead .verdict { display:block; font-size:24px; font-weight:700; }
+  #endHead .sc { font-size:30px; font-weight:700; margin-right:8px; }
+  #endHead .sub { color:var(--muted); font-size:13px; }
+  #endActs { flex-wrap:nowrap; }
+  #endActs button { flex:1 1 0; min-width:0; }
+  #endKofi .kofi { display:flex; align-items:center; gap:8px; padding:6px 6px 6px 10px; background:var(--bg); border-radius:8px; font-size:13px; }
+  #endKofi .kofi .txt { flex:1 1 0; min-width:0; color:var(--muted); }
+  #endKofi .kofi .btnlike { display:inline-flex; align-items:center; min-height:36px; padding:0 12px; border-radius:6px; background:#ff5e5b; color:#fff; font-weight:600; text-decoration:none; white-space:nowrap; }
+  #endKofi .kofi button { min-width:36px; min-height:36px; padding:0; background:transparent; border-color:transparent; color:var(--muted); }
+  #btnEndOpen { flex:none; min-height:40px; padding:6px 14px; }
+  #btnEndOpen[hidden] { display:none; }
   #recPop { border:2px solid var(--accent); border-radius:10px; padding:10px 12px; background:color-mix(in srgb, var(--accent) 7%, var(--panel)); }
   #recPop[hidden] { display:none; }
   #recPop.fresh { animation:popIn .6s ease-out .2s both; }
   #recPop .share { margin:0; padding:0; border:0; }
   #recPop .share > b:first-child { font-size:15px; }
-  #result .kofi { margin-top:8px; padding:6px 6px 6px 10px; display:flex; align-items:center; gap:8px; background:var(--bg); border-radius:8px; font-size:13px; }
-  #result .kofi .txt { flex:1 1 0; min-width:0; color:var(--muted); }
-  #result .kofi .btnlike { display:inline-flex; align-items:center; min-height:36px; padding:0 12px; border-radius:6px; background:#ff5e5b; color:#fff; font-weight:600; text-decoration:none; white-space:nowrap; }
-  #result .kofi button { min-width:36px; min-height:36px; padding:0; background:transparent; border-color:transparent; color:var(--muted); }
   @keyframes popIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:none; } }
   @media (prefers-reduced-motion: reduce) { #recPop.fresh { animation:none; } }
   #result details.fine, #recPop details.fine { margin-top:4px; font-size:12.5px; }
@@ -236,10 +249,14 @@
     summary { padding-block:13px; } /* display を変えると開閉の三角が消えるので、余白で高さを取る */
     label.chk { min-height:44px; }
     label.chk input { width:20px; height:20px; }
-    #home a, #result .brag .btnlike, #result .kofi .btnlike, #result .kofi button, .share button { min-height:44px; }
-    #result .kofi button { min-width:44px; }
+    #home a, #result .brag .btnlike, #endKofi .kofi .btnlike, #endKofi .kofi button, .share button, #endActs button, #btnEndOpen { min-height:44px; }
+    #endKofi .kofi button, #endClose { min-width:44px; }
+
   }
   @media (max-width: 760px) {
+    #endDlg[open] { grid-template-columns:1fr; width:calc(100vw - 16px); max-width:none; padding:14px 12px; gap:12px; }
+    #endHead .verdict { font-size:20px; } #endHead .sc { font-size:26px; }
+    #btnEndOpen { padding:4px 10px; font-size:13px; }
     body { flex-direction:column; height:auto; }
     /* 盤と操作欄（得分・抽到的板块）で1画面に収める。高さは操作欄に合わせて画面側で決める */
     #stage { height:calc(100vh - var(--barh, 220px)); height:calc(100dvh - var(--barh, 220px)); min-height:240px; flex:none; display:flex; flex-direction:column; }
@@ -317,7 +334,7 @@ details.langs .langmenu a[aria-current] { font-weight: 700; box-shadow: inset 3p
   <div id="turnBar"><span id="turnTag" hidden></span><div id="hint">加载中…</div><span id="turnActs">
     <button id="btnHint" disabled title="预览AI会放在哪里">提示</button>
     <button id="btnBack" disabled title="撤回自己上一步和AI的应对">悔棋</button>
-  </span></div>
+  </span><button type="button" id="btnEndOpen" class="primary" hidden>结果与下一局</button></div>
   <canvas id="board"></canvas>
   <div id="viewBtns">
     <button id="btnZoomIn" title="放大" aria-label="放大">+</button>
@@ -334,7 +351,6 @@ details.langs .langmenu a[aria-current] { font-weight: 700; box-shadow: inset 3p
   </div>
 </div>
 <aside>
-  <div id="recPop" hidden></div>
   <div class="row" id="newRow">
     <button class="primary" id="btnNew">新对局</button>
     <button id="btnRematch" hidden>同一牌堆交换座位再战</button>
@@ -355,15 +371,6 @@ details.langs .langmenu a[aria-current] { font-weight: 700; box-shadow: inset 3p
     <div id="rpNote" aria-live="polite"></div>
     <div class="row"><button type="button" id="rpLink" title="复制任何人都能回放此对局的链接">复制回放链接</button><button type="button" id="rpClose">结束回放</button></div>
   </div>
-  <form id="nextBox" hidden>
-    <b>下一局</b>
-    <div class="nrow">
-      <label>座位<select id="nSeat"><option value="0">先手（红）</option><option value="1">后手（蓝）</option></select></label>
-      <label>AI强度<select id="nLevel"></select></label>
-    </div>
-    <label class="chk"><input type="checkbox" id="nCoach"> 新手模式（AI为每一步打分）</label>
-    <div class="row"><button class="primary" id="btnNext">按此设置开始</button><button type="button" id="btnNextMore" title="打开全部设置（牌堆种子等）">更多设置</button></div>
-  </form>
   <div id="result" hidden></div>
   <div id="scoreSec">
     <h2>得分</h2>
@@ -440,6 +447,27 @@ details.langs .langmenu a[aria-current] { font-weight: 700; box-shadow: inset 3p
   <button type="button" id="navMenu" title="新对局、回放棋谱和站内页面"><b aria-hidden="true">☰</b>菜单</button>
 </nav>
 
+<!-- 终局の窓（chess.com・BGA の终局画面と同じ役割）: 結果・次の対局・振り返り・着法の提供を盤の正面に出す。✕ で閉じて盤を見られ、上の帯の「结果与下一局」で開き直せる -->
+<dialog id="endDlg" aria-labelledby="endHead">
+  <button type="button" id="endClose" aria-label="关闭并查看棋盘" title="关闭并查看棋盘">✕</button>
+  <div id="endHead"></div>
+  <div class="ecol">
+    <form id="nextBox" hidden>
+      <b>下一局</b>
+      <div class="nrow">
+      <label>座位<select id="nSeat"><option value="0">先手（红）</option><option value="1">后手（蓝）</option></select></label>
+      <label>AI强度<select id="nLevel"></select></label>
+      </div>
+      <label class="chk"><input type="checkbox" id="nCoach"> 新手模式（AI为每一步打分）</label>
+      <div class="row"><button class="primary" id="btnNext">按此设置开始</button><button type="button" id="btnNextMore" title="打开全部设置（牌堆种子等）">更多设置</button></div>
+    </form>
+    <div class="row" id="endActs"><button type="button" id="endReplay" title="逐步回放并复盘">复盘</button><button type="button" id="endBoard">查看棋盘</button></div>
+  </div>
+  <div class="ecol">
+    <div id="recPop" hidden></div>
+    <div id="endKofi"></div>
+  </div>
+</dialog>
 <dialog id="recDlg">
   <form method="dialog">
     <h3 style="margin-top:0">回放棋谱</h3>
@@ -1303,14 +1331,32 @@ function setState(next) {
   if (prev && G && prev.seed === G.seed && prev.human_seat === G.human_seat && G.board.length >= prev.board.length) animateDiff(prev, G, sent);
   refresh();
   if (G && G.over && G.record && !G.replay) rememberGame(G.record);
-  if (G && G.over && !G.replay && (!prev || !prev.over)) showEnd();
+  if (G && G.over && !G.replay && (!prev || (!prev.over && !prev.replay))) showEnd();
 }
-// 终局したら応援・得分・次の対局が見える所へ（スマホは盤の下の欄の頭、PC は右の欄の一番上）
-function showEnd(smooth = true) {
-  const side = document.querySelector("aside");
-  if (matchMedia("(max-width: 760px)").matches) side.scrollIntoView({behavior: smooth ? "smooth" : "auto", block: "start"});
-  else { side.scrollTop = 0; window.scrollTo(0, 0); }
+// 终局したら、盤の正面に终局の窓（#endDlg）を出す。最後のタイルが置かれる動きを見せてから開く
+const endDlg = $("endDlg");
+function showEnd(delay = 700) {
+  setTimeout(() => {
+    if (!G || !G.over || G.replay || endDlg.open || document.querySelector("dialog[open]")) return;
+    syncEnd(); endDlg.showModal(); $("btnEndOpen").hidden = true;
+    document.body.dataset.endShown = recordId(G.record);
+    $("btnNext").focus();
+  }, delay);
 }
+function syncEnd() {
+  if (!G || !G.over || !G.record) return;
+  const h = G.human_seat, a = 1 - h, d = G.scores[h] - G.scores[a];
+  const verdict = d > 0 ? "你赢了" : d < 0 ? "AI赢了" : "平局";
+  $("endHead").innerHTML = `<span class="verdict" style="color:${d > 0 ? PCOL[h] : d < 0 ? PCOL[a] : "inherit"}">${verdict}</span>` +
+    `<span class="sc">${G.scores[h]} − ${G.scores[a]}</span><span class="sub">AI: ${levelShort(G.record.level)}</span>`;
+  $("endKofi").innerHTML = kofiHtml();
+}
+// 閉じたら上の帯に「结果与下一局」を出す（Esc で閉じたときの close は少し遅れて届くので、ボタンではその場で出す）
+function endClosed() { if (G && G.over && !G.replay) $("btnEndOpen").hidden = false; }
+endDlg.addEventListener("close", endClosed);
+$("endClose").onclick = $("endBoard").onclick = () => { endDlg.close(); endClosed(); };
+$("btnEndOpen").onclick = () => { syncEnd(); endDlg.showModal(); $("btnEndOpen").hidden = true; };
+$("endReplay").onclick = () => { endDlg.close(); replayOpen(G.record, 0); window.scrollTo({ top: 0, behavior: "smooth" }); };
 function animateDiff(prev, next, sent) {
   const had = new Set(prev.board.map(b => keyOf(b.x, b.y)));
   const fresh = next.board.filter(b => !had.has(keyOf(b.x, b.y)));
@@ -1489,6 +1535,8 @@ function refresh() {
     $("nSeat").value = String(1 - G.human_seat); $("nLevel").value = $("fLevel").value; $("nCoach").checked = $("fCoach").checked;
   }
   nb.hidden = !showNext;
+  if (!showNext) { $("btnEndOpen").hidden = true; if (endDlg.open) endDlg.close(); }
+  else if (!endDlg.open && $("btnEndOpen").hidden && G.record && document.body.dataset.endShown === recordId(G.record)) $("btnEndOpen").hidden = false;
   document.body.classList.toggle("playing", playing());
   $("btnNew").classList.toggle("primary", !playing());
   refreshInfo();
@@ -1513,7 +1561,6 @@ function resultHtml() {
     rows.map(([l, f]) => tr(l, f)).join("") + tr("合计", p => G.scores[p], "sum") + "</table>" +
     (G.saved === false ? "" : `<div style="font-size:12px;color:var(--muted);margin-top:4px">记录已保存。</div>`) +
     // 学び（振り返り・再生）を先に、シェアと着法の提供はその下に
-    (G.record && !G.replay ? kofiHtml() : "") +
     (G.record ? reviewHtml() + againHtml() : "") +
     (G.record && !G.replay ? bragHtml() : "") +
     (G.record && G.replay ? shareHtml() : "");
@@ -1652,7 +1699,7 @@ function syncRecPop() {
   box.className = recSeen !== id ? "fresh" : ""; recSeen = id;
   box.innerHTML = shareHtml(); box.hidden = false;
 }
-// 応援（Ko-fi）は得分表の下に控えめな1行。公開ページ（#home が出る版）だけ。✕ でその対局のあいだは关闭
+// 応援（Ko-fi）は终局の窓の下に控えめな1行。公開ページ（#home が出る版）だけ。✕ でその対局のあいだは关闭
 const KOFI_URL = "https://ko-fi.com/satouaaaaa";
 let kofiClosed = null;
 function kofiHtml() {
@@ -1707,7 +1754,7 @@ function onResultClick(e) {
   const toBoard = () => window.scrollTo({ top: 0, behavior: "smooth" });
   if (e.target.id === "btnBragShare") bragShare();
   if (e.target.id === "btnBragSave") bragSave();
-  if (e.target.id === "btnKofiHide") { kofiClosed = recordId(G.record); $("kofiBox").remove(); }
+  if (e.target.id === "btnKofiHide") { kofiClosed = recordId(G.record); $("endKofi").innerHTML = ""; }
   if (e.target.id === "btnReplayThis") { replayOpen(G.record, 0); toBoard(); }
   if (e.target.classList.contains("rvGo")) { replayOpen(G.record, +e.target.dataset.ply); toBoard(); }
   if (e.target.id === "btnLinkThis") copyReplayLink(G.record, e.target);
@@ -1720,7 +1767,7 @@ function onResultClick(e) {
   }
 }
 $("result").addEventListener("click", onResultClick);
-$("recPop").addEventListener("click", onResultClick);  // 着法を送る欄（终局時は一番上）
+endDlg.addEventListener("click", onResultClick);  // 终局の窓の中の着法を送る欄・応援の1行
 // スマホ: 盤の高さを「画面 − 操作欄（得分・抽到的板块）」にする
 function layoutMobile() {
   const mob = matchMedia("(max-width: 760px)").matches;
@@ -1791,11 +1838,11 @@ $("newForm").addEventListener("submit", () => {
 // 终局の欄の「次の対局」: 選んだ座位・強さ・初心者モードで、新しい山札から始める（窓の設定にも同じ値を入れる）
 function nextToForm() { $("fSeat").value = $("nSeat").value; $("fLevel").value = $("nLevel").value; $("fCoach").checked = $("nCoach").checked; }
 $("nextBox").addEventListener("submit", e => {
-  e.preventDefault(); nextToForm();
+  e.preventDefault(); nextToForm(); endDlg.close();
   $("fSeed").value = Math.floor(Math.random()*1e6);
   $("newForm").requestSubmit();
 });
-$("btnNextMore").onclick = () => { nextToForm(); $("btnNew").click(); };
+$("btnNextMore").onclick = () => { nextToForm(); endDlg.close(); $("btnNew").click(); };
 $("btnRematch").onclick = () => start({...lastForm, human_seat: 1 - lastForm.human_seat});
 // ---------- 回放（公開ページのみ。web/play_local.js の ReplayGame） ----------
 // 终局した自分の対局はこのブラウザに最近の20局まで残す（名前は入れない。着法の形は play_local.js の gameRecord）

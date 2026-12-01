@@ -398,37 +398,53 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
   await page.waitForTimeout(500);
   if ((await page.locator("#remainSec").isVisible()) || (await page.locator("#tabRemain").isVisible())) problems.push("終局後も「山札に残るタイル」（全部 ×0）が出たまま");
   if (await page.locator("#btnHint").isVisible()) problems.push("終局後も空の「引いたタイル」と押せないヒント・待ったが場所を取る");
-  // 終局したら「棋譜を研究に送る」欄（Google フォーム）の送るボタンが、どの画面幅でもスクロールせずに見える
-  // （2026-12 satou「棋譜を送る仕組みを一番見やすく。下だと端末によって見えず、気づかれていない」）
-  await page.waitForTimeout(700);  // 終局時のスクロール（smooth）が終わるのを待つ
-  const recAt = () => page.evaluate(() => {
+  // 終局したら盤の正面に終局の窓（#endDlg）が開き、次の対局の「始める」と棋譜を送るボタン（規約の案内つき）が
+  // スクロールせずに見える（2026-12 satou「終局後に右端にいろいろ出すぎ。正面のポップアップで次の対局・見直しを選びたい」
+  // 「棋譜を送る仕組みを一番見やすく」）。小さいスマホ（320px）は窓の中のスクロールを許す
+  await page.waitForFunction(() => $("endDlg").open, null, { timeout: 5000 }).catch(() => {});
+  const endAt = () => page.evaluate(() => {
+    const d = $("endDlg");
+    if (!d.open) return "closed";
+    const inView = (el) => { if (!el || !el.offsetParent) return false; const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth; };
+    if (!inView($("btnNext"))) return "next";
     const k = document.querySelector("#recPop #btnFormRec") || document.querySelector("#recPop #btnSendRec");
-    if (!k || !k.offsetParent) return "none";
-    if (!document.querySelector('#recPop .pubnote a[href*="terms"]')) return "terms";  // 公開されること・規約は送る前に同じ欄で示す
-    const r = k.getBoundingClientRect(), nav = document.getElementById("botNav");
-    const bottom = nav && nav.offsetParent ? nav.getBoundingClientRect().top : innerHeight;
-    return r.top >= 0 && r.bottom <= bottom ? "ok" : `out:${Math.round(r.top)}`;
+    if (!k || !k.offsetParent) return "rec";
+    if (!document.querySelector('#recPop .pubnote a[href*="terms"]')) return "terms";
+    if (innerHeight >= 700 && !inView(k)) return "recout";
+    if (d.scrollWidth > d.clientWidth + 1) return "wide";
+    return "ok";
   });
-  let recPos = await recAt();
-  // 小さいスマホ・PC の幅でも、終局時と同じ動き（showEnd）のあとに見えるか
-  for (const [w, hh] of recPos === "ok" ? [[320, 568], [1280, 720], [390, 844]] : []) {
+  let endPos = await endAt();
+  for (const [w, hh] of endPos === "ok" ? [[320, 568], [1280, 720], [390, 844]] : []) {
     await page.setViewportSize({ width: w, height: hh });
-    await page.evaluate(() => { layoutMobile(); window.scrollTo(0, 0); showEnd(false); });
+    await page.evaluate(() => layoutMobile());
     await page.waitForTimeout(200);
-    if (shotDir) await page.screenshot({ path: path.join(shotDir, `${file.replace(/\W+/g, "_")}_rec_${w}.png`) });
-    const k = await recAt();
-    if (k !== "ok") { recPos = `${k} @${w}px`; break; }
+    if (shotDir) await page.screenshot({ path: path.join(shotDir, `${file.replace(/\W+/g, "_")}_end_${w}.png`) });
+    const k = await endAt();
+    if (k !== "ok") { endPos = `${k} @${w}px`; break; }
   }
-  if (recPos === "none") problems.push("終局後に棋譜を送る欄（一番上）が出ない");
-  else if (recPos === "terms") problems.push("棋譜を送る欄に、公開されること・規約の案内が無い");
-  else if (recPos !== "ok") problems.push(`終局直後に棋譜を送るボタンが画面の外にある（${recPos}）。スクロールせずに見える位置に出す`);
-  // 応援（Ko-fi）は得点表の下の控えめな1行（公開版だけ）。行き先と ✕ を確かめる
+  const endMsg = { closed: "終局しても終局の窓が開かない", next: "終局の窓で「この設定で始める」が画面の外", rec: "終局の窓に棋譜を送るボタンが無い",
+    terms: "棋譜を送る欄に、公開されること・規約の案内が無い", recout: "終局の窓で棋譜を送るボタンが画面の外（スクロールしないと見えない）", wide: "終局の窓が横にはみ出す" };
+  if (endPos !== "ok") problems.push(`${endMsg[endPos.split(" ")[0]] || endPos}（${endPos}）`);
+  // 応援（Ko-fi）は終局の窓の下の控えめな1行（公開版だけ）。行き先と ✕ を確かめる
   const kofi = await page.evaluate(() => { const k = document.getElementById("btnKofi"); return !k || !k.offsetParent ? "none" : /^https:\/\/ko-fi\.com\//.test(k.href) ? "ok" : "href"; });
-  if (kofi === "none") problems.push("終局後に応援（Ko-fi）の1行が結果の欄に出ない");
+  if (kofi === "none") problems.push("終局の窓に応援（Ko-fi）の1行が出ない");
   else if (kofi === "href") problems.push("応援ボタンの行き先が Ko-fi でない");
   else {
     await page.locator("#btnKofiHide").click();
     if (await page.locator("#kofiBox").count()) problems.push("応援の1行の ✕ で閉じられない");
+  }
+  // ✕ で閉じると盤が見え、上の帯の「結果と次の対局」で開き直せる。「盤面を見る」でも閉じる
+  if (await page.evaluate(() => $("endDlg").open)) {
+    await page.locator("#endClose").click();
+    if (await page.evaluate(() => $("endDlg").open)) problems.push("終局の窓の ✕ で閉じられない");
+    else if (!(await page.locator("#btnEndOpen").isVisible())) problems.push("終局の窓を閉じたあと、開き直す「結果と次の対局」が出ない");
+    else {
+      await page.locator("#btnEndOpen").click();
+      if (!(await page.evaluate(() => $("endDlg").open))) problems.push("「結果と次の対局」で終局の窓が開かない");
+      await page.locator("#endBoard").click();
+      if (await page.evaluate(() => $("endDlg").open)) problems.push("「盤面を見る」で終局の窓が閉じない");
+    }
   }
   // 結果のシェア: X の投稿画面（Web Intent）を開くリンク。点数とページのURLとハッシュタグだけを入れる（名前・棋譜は入れない）
   const bx = page.locator("#btnBragX");
@@ -500,12 +516,15 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
   }
   // 棋譜を送る画面を開いたら「送信済み」になり、開き直してもそのまま（同じ対局を何度も送れてしまった、2026-11-19）
   await page.evaluate(() => { window.open = () => null; });
+  if (await page.locator("#btnEndOpen").isVisible()) await page.locator("#btnEndOpen").click();
+  else problems.push("再生を終えて戻ったあと、「結果と次の対局」が出ない");
   const sendBtn = (await page.locator("#btnFormRec").count()) ? "#btnFormRec" : "#btnSendRec";
   await page.locator(sendBtn).click();
   if (!(await page.locator("#sentNote").isVisible())) problems.push("棋譜を送る画面を開いても「送信済み」と出ない");
   if (await page.locator("#recPop .share .primary, #result .share .primary").count()) problems.push("送信済みの対局に、目立つ「送る」ボタンが残る");
   await page.reload({ waitUntil: "load" });
   await page.waitForFunction(() => G && G.over, null, { timeout: 30000 }).catch(() => {});
+  await page.waitForFunction(() => $("endDlg").open, null, { timeout: 5000 }).catch(() => {});
   if ((await page.evaluate(() => !!(G && G.over && G.record))) && !(await page.locator("#sentNote").isVisible()))
     problems.push("ページを開き直すと、送った対局がまた「送る」に戻る");
   await page.evaluate(() => { window.open = () => null; });

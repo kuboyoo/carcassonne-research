@@ -255,5 +255,10 @@
  "あなたの番": "Your turn",
  "AIの番": "AI's turn",
  "<b aria-hidden=\"true\">🀫</b><span>残り <span id=\"navDeck\">-</span></span>": "<b aria-hidden=\"true\">🀫</b><span><span id=\"navDeck\">-</span> left</span>",
- "残りタイル <span id=\"tabDeck\"></span>": "Tiles left <span id=\"tabDeck\"></span>"
+ "残りタイル <span id=\"tabDeck\"></span>": "Tiles left <span id=\"tabDeck\"></span>",
+ "結果と次の対局": "Result & next game",
+ "閉じて盤を見る": "Close and view the board",
+ "振り返る": "Review",
+ "1手ずつ再生して見直す": "Step through the moves again",
+ "盤面を見る": "View the board"
 }
