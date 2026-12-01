@@ -102,7 +102,7 @@ LEARN = """<header class="hero">
   <li><a href="strategy.html"><b>2章 戦略ガイド</b><small>ルールを覚えたら次はここ。点差で考える土台、タイルの内訳、埋まりにくい穴、序盤・中盤・終盤の方針、よくある失敗、用語集。</small></a></li>
   <li><a href="ai_tips.html"><b>3章 強いAIに学ぶコツ</b><small>強いAI同士の対局を集計して分かった、初心者がまねしやすい打ち方。</small></a></li>
   <li><a href="quiz.html"><b>4章 次の一手クイズ</b><small>入門編から実戦編まで。AIならどこに置くかを当てて、解説を読みます。</small></a></li>
-  <li class="finish"><a href="play.html"><b>仕上げ AIと対戦</b><small>初心者モードで対戦すると、自分の手のあとにAIならどこに置いたかと何点損したかが出ます。</small></a></li>
+  <li class="finish"><a href="play.html"><b>仕上げ AIと対戦</b><small>初心者モードで対戦すると、自分の手のあとにAIならどこに置いたかと何点損したかが出ます。「読み」ボタンでは、深層学習のAIが見た勝率と形勢も確かめられます。</small></a></li>
 </ol>
 <p class="more">急ぐ人は、1章のあと2章の「まず覚える5つ」だけ読んで、4章の入門編に進んでもかまいません。慣れてきたら3章と4章の実戦編へ。</p>
 """

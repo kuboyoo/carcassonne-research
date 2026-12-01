@@ -14,6 +14,7 @@ export class DeepPlayer {
     this.bridge = new ResearchBridge(cc, api, engine);
     this.session = new cc.SearchSession({ slots: 1, ...search });
     this.rows = search.leafBatch || 8;  // 網へ一度に渡す局面の数の上限
+    this.tokenMultiple = search.tokenMultiple || 32;
   }
 
   // 束を網で評価する。根の全合法手の評価では束が数百局面になるので、rows 局面ずつに分けて渡す
@@ -48,6 +49,53 @@ export class DeepPlayer {
       draw();
     }
     return g;
+  }
+
+  // 局面の読み（探索なしで網を1回だけ通す）。対戦ページの「AIの読み」に出す（docs/PLAY_DEEP.md「AIの読み」）。
+  // 網の出力の value（勝敗）に加え、網が補助の出力を持っていれば、その分も返す（無ければ null）:
+  //   owner [1,t,13,4] の logit（観測と同じトークン順。13 は 辺4→半辺8→修道院1、4 は 誰もいない／自分／相手／両方）
+  //   score [1,2]（最終得点の予測。自分・相手）か [1]（自分から見た点差）
+  // 返り値は手番に依らない「先手・後手」の向き:
+  //   { player: 手番, win: 先手の勝率 [0,1], diff: 予測点差（先手 − 後手）| null, score: [先手, 後手] | null,
+  //     owner: [[x, y, 断片, [誰もいない, 先手, 後手, 両方] の確率], ...] | null }。終局した局面は null。
+  async read({ deck, history }) {
+    const { cc, engine } = this, g = this.position(deck, history), ob = new cc.Observer();
+    try {
+      const info = g.info();
+      if (info.phase === 2) return null;  // 終局（OVER）
+      const v = ob.encode(g, 0, this.tokenMultiple), t = v.t;
+      const out = await this.infer({ n: 1, t, tokens: v.tokens, coords: v.coords, nTokens: v.nTokens, globals: v.globals });
+      const nTokens = v.nTokens[0];
+      const me = info.player, seat = (a, b) => (me === 0 ? [a, b] : [b, a]);  // 自分・相手 → 先手・後手
+      const value = ob.postprocess(out.policy, out.value).values[0];  // 手番側から見た [-1, 1]
+      const r = { player: me, win: me === 0 ? (1 + value) / 2 : (1 - value) / 2, diff: null, score: null, owner: null };
+      const extra = out.extra || {};
+      const score = extra.score || extra.final_scores || extra.score_diff || null;
+      if (score && score.length === 2) {
+        r.score = seat(score[0], score[1]);
+        r.diff = r.score[0] - r.score[1];
+      } else if (score && score.length === 1) r.diff = me === 0 ? score[0] : -score[0];
+      const owner = extra.owner || extra.ownership || extra.aux_owner || null;
+      if (owner && owner.length === t * 13 * 4) {
+        const tiles = g.tiles(), nTiles = tiles.length / 4, first = nTokens - nTiles;  // タイルのトークンは frontier の後に置いた順
+        r.owner = [];
+        for (let i = 0; i < nTiles; i++) {
+          const [x, y, type, rot] = tiles.subarray(i * 4, i * 4 + 4), gi = engine.vbase[type] + rot;
+          for (let pi = 0; pi < engine.npc[gi]; pi++) {
+            const slot = cc.slotOfPiece(type, rot, pi);  // 1〜13（0 は無し）
+            if (slot < 1) continue;
+            const at = ((first + i) * 13 + slot - 1) * 4, l = owner.subarray(at, at + 4), mx = Math.max(...l);
+            const e = Array.from(l, (z) => Math.exp(z - mx)), sum = e[0] + e[1] + e[2] + e[3];
+            const [none, mine, theirs, both] = e.map((z) => z / sum), [p0, p1] = seat(mine, theirs);
+            r.owner.push([x, y, pi, [none, p0, p1, both]]);
+          }
+        }
+      }
+      return r;
+    } finally {
+      ob.free();
+      g.free();
+    }
   }
 
   // 1手を選ぶ。探索は maxSims 回か maxMs ミリ秒の早いほうで打ち切り、訪問数が最大の手を返す。

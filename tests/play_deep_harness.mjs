@@ -64,6 +64,29 @@ if (args.cmd === "replay") {
       increasing: progress.every((s, i) => i === 0 || s >= progress[i - 1]),
     });
   }
+} else if (args.cmd === "read") {
+  // 局面の読み（read）。網の代わりに、補助の出力の中身が分かる値を返す:
+  // owner はトークン k の欄 j で「(k + j) % 4」の類が確率最大、score は [自分 10, 相手 3]、value は 0.5（手番の勝率 0.75）
+  out.reads = [];
+  for (const plies of args.plies) {
+    const { deck, history, S } = randomGame(args.seed, plies);
+    let first = -1;
+    const mock = (b) => {
+      const owner = new Float32Array(b.t * 52);
+      first = b.nTokens[0] - S.sc[api.SC_N];
+      for (let k = 0; k < b.t; k++) for (let j = 0; j < 13; j++) owner[(k * 13 + j) * 4 + ((k + j) % 4)] = 5;
+      return { policy: new Float32Array(b.t * 56), value: Float32Array.of(Math.atanh(0.5)), extra: args.aux ? { owner, score: Float32Array.of(10, 3) } : {} };
+    };
+    const p = new DeepPlayer({ cc, api, engine, search: {}, infer: mock });
+    const r = await p.read({ deck, history });
+    // 期待する owner: 置いたタイル（置いた順）の断片ごとに、こちらの断片 → WASM の slot
+    const board = [];
+    for (let t = 0; t < S.sc[api.SC_N]; t++) {
+      const [x, y] = api.xyOf(S.tcell[t]), gi = S.tg[t];
+      for (let pi = 0; pi < engine.npc[gi]; pi++) board.push([x, y, pi, first + t, engine.gTi[gi], engine.gVi[gi]]);
+    }
+    out.reads.push({ plies, player: S.sc[api.SC_PL], r, board, slots: board.map(([, , pi, , ti, vi]) => cc.slotOfPiece(ti, vi, pi)) });
+  }
 }
 if (out.maxRows) out.maxRows = maxRows;
 console.log(JSON.stringify(out));

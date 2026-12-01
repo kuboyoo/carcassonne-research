@@ -135,7 +135,7 @@
   // job.history はその時点の写しを渡す（計算が始まる前に対局が進んでも混ざらないように）
   function compute(job) {
     job = { ...job, history: job.history.slice() };
-    if (job.kind === "move" && DATA.levels[job.level].deep) return deepCompute(job);
+    if (job.kind === "move" && DATA.levels[job.level].deep) return deepCompute(job).then(r => r.move);
     if (!useWorkers) return computeHere(job);
     return new Promise((resolve, reject) => {
       queue.push({ id: ++jobId, job, resolve, reject });
@@ -163,12 +163,13 @@
     else if (p.stage === "model") root.onLocalStatus(`シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）`);
     else root.onLocalStatus("シャラクソンヌを準備しています…");
   }
+  // job.kind は "move"（AIの手）か "read"（局面の読み。下の「AIの読み」）。結果は deep_worker.js の result
   function deepCompute(job, retried = false) {
     return new Promise((resolve, reject) => {
-      if (!deepWorker) deepWorker = startDeepWorker(DATA.levels[job.level].deep.base);
+      if (!deepWorker) deepWorker = startDeepWorker(DATA.levels.deep.deep.base);
       const id = ++deepId;
       deepJobs.set(id, { job, retried, resolve, reject });
-      deepWorker.postMessage({ id, kind: "move", deck: job.deck, history: job.history, seed: job.seed });
+      deepWorker.postMessage({ id, kind: job.kind, deck: job.deck, history: job.history, seed: job.seed });
     });
   }
   function startDeepWorker(base) {
@@ -192,7 +193,7 @@
       if (e.data.error) return fail(e.data.error);
       if (e.data.progress) return deepStatus(e.data.progress);
       deepJobs.delete(e.data.id);
-      j.resolve(e.data.result.move);
+      j.resolve(e.data.result);
     };
     w.onerror = e => fail(e.message || "worker");
     return w;
@@ -499,6 +500,54 @@
       return null;
     }
   }
+
+  // ---- AIの読み（シャラクソンヌの網が見た局面: 勝率・予測点差・地物の帰属。docs/PLAY_DEEP.md「AIの読み」） ----
+  // 画面（web/play.html）は「AIの読み」を押したときだけ使う。網の計算はシャラクソンヌの Worker（探索なしで1回）。
+  // 読みは対局ごとに手数で覚え（g.reads）、推移のグラフにも使う。ローカルサーバー版（play_human.py）には無い
+  // 着手列の印（待ったで別の手を指したら、その先の読みは使わない）
+  const histOf = (g, ply) => (g instanceof ReplayGame ? g.plays : g.history).slice(0, ply);
+  const sigOf = hist => hist.map(m => m.join(",")).join(";");
+  function readAt(g, ply) {
+    if (!g.reads) g.reads = new Map();
+    const hist = histOf(g, ply), sig = sigOf(hist);
+    if (!g.reads.has(sig)) {
+      const p = deepCompute({ kind: "read", deck: Array.from(g.deck), history: hist, seed: 0 }), e = { ply, p, r: undefined };
+      g.reads.set(sig, e);
+      p.then(r => { e.r = r; }, () => g.reads.delete(sig));
+    }
+    return g.reads.get(sig).p;
+  }
+  const plyOf = g => g instanceof ReplayGame ? g.ply : g.history.length;
+  root.DEEP_READ = {
+    // この端末で読めるか（網があり、WebGPU が使える）
+    available: async () => !!DATA.levels.deep && await deepSupport(),
+    // 今の盤面の読み。{ ply, read: deep_player.mjs の read の結果（終局は null） }。対局が無ければ null
+    async now() {
+      const g = game;
+      if (!g) return null;
+      const ply = plyOf(g);
+      return { ply, read: await readAt(g, ply) };
+    },
+    // 読み終えた手数ごとの { ply, win, diff }（推移のグラフ用）。再生中に onEach を渡すと、全手を順に読み、1手読むごとに onEach を呼ぶ
+    async curve(onEach) {
+      const g = game;
+      if (!g) return [];
+      if (g instanceof ReplayGame && onEach) {
+        for (let k = 0; k <= g.plays.length && g === game; k++) { await readAt(g, k); onEach(); }
+      }
+      return readsOf(g);
+    },
+  };
+  // 計算中の読みは待たずに、読み終えたものだけを返す（待つと、再生中に次々と足される読みを追いかけて終わらない）
+  function readsOf(g) {
+    const out = [], cur = sigOf(histOf(g, g instanceof ReplayGame ? g.plays.length : plyOf(g)));
+    for (const [sig, { ply, r }] of g.reads || []) {
+      if (sig && cur !== sig && !cur.startsWith(sig + ";")) continue;  // 待ったで戻して別の手を指した先の読み
+      if (r) out.push({ ply, win: r.win, diff: r.diff });
+    }
+    return out.sort((a, b) => a.ply - b.ply);
+  }
+  root.DEEP_READ.done = () => game ? readsOf(game) : [];
 
   // ---- web/play.html からの問い合わせ（scripts/play_human.py の API と同じ形） ----
   let game = null, live = null;  // live: 再生を開く前の対局（再生を終えたら戻す）

@@ -124,6 +124,19 @@
   #rpGraphWrap { position:relative; }
   #rpGraphWrap .lead { position:absolute; left:4px; font-size:12px; font-weight:600; line-height:1; pointer-events:none; opacity:.85; }
   #rpGraphWrap .up { top:3px; } #rpGraphWrap .dn { bottom:3px; }
+  /* AIの読み（シャラクソンヌの網の予測。「読み」ボタンで出す） */
+  #readSec { font-size:13px; padding:6px 8px; border-left:4px solid var(--coach); background:var(--bg); border-radius:0 8px 8px 0; display:flex; flex-direction:column; gap:4px; }
+  #readSec[hidden] { display:none; }
+  #readLine b { font-size:14px; }
+  #readGraph { width:100%; height:40px; display:block; background:var(--panel); border-radius:4px; }
+  #readGraph:empty { display:none; }
+  #readGraph .zero { stroke:var(--line); stroke-width:1; vector-effect:non-scaling-stroke; }
+  #readGraph .line { fill:none; stroke:var(--ink); stroke-width:1.5; vector-effect:non-scaling-stroke; opacity:.75; }
+  #readGraph .cur { stroke:var(--coach); stroke-width:2; vector-effect:non-scaling-stroke; }
+  #readKey { display:flex; flex-wrap:wrap; gap:4px 10px; font-size:12px; color:var(--muted); }
+  #readKey:empty { display:none; }
+  #readKey i { display:inline-block; width:11px; height:11px; border-radius:2px; margin-right:3px; vertical-align:-1px; }
+  #readHelp p { margin:4px 0; line-height:1.5; }
   #result .review { margin-top:8px; padding-top:8px; border-top:1px solid var(--line); font-size:13.5px; line-height:1.55; }
   #result .review .sub { margin-top:6px; font-size:12.5px; color:var(--muted); }
   #result .review ol { margin:4px 0 0; padding-left:0; list-style:none; }
@@ -203,6 +216,8 @@
     /* 細い画面でも「ヒント」「待った」を1行に並べ、操作欄を低くする */
     #tileCtl .row:not(#pieceBtns) { gap:6px; flex-wrap:nowrap; } #tileCtl .row:not(#pieceBtns) button { padding:6px 9px; white-space:nowrap; }
     #featInfo { height:54px; min-height:0; overflow-y:auto; font-size:12px; line-height:1.45; }
+    /* 読みの欄は低く（盤を狭くしない） */
+    #readSec { padding:4px 8px; gap:2px; } #readGraph { height:28px; }
   }
 </style>
 <meta property="og:type" content="website"><meta property="og:site_name" content="カルカソンヌ入門"><meta property="og:title" content="AIと対戦 | カルカソンヌ入門"><meta property="og:description" content="ブラウザで強いAIとカルカソンヌ（2人・基本セット）を対戦。無料・登録なし。初心者モードではAIが1手ずつ採点し、終局後に損の大きかった手を振り返れます。"><meta property="og:url" content="https://satou-aaaaa.github.io/carcassonne-research/play.html"><meta property="og:image" content="https://satou-aaaaa.github.io/carcassonne-research/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary_large_image">
@@ -217,6 +232,7 @@
     <button id="btnZoomIn" title="拡大" aria-label="拡大">＋</button>
     <button id="btnZoomOut" title="縮小" aria-label="縮小">－</button>
     <button id="btnAreas" aria-pressed="false" title="ミープルが乗っている都市・道・草原などを持ち主の色で塗る">陣地</button>
+    <button id="btnRead" aria-pressed="false" hidden title="シャラクソンヌ（深層学習のAI）の読み: 勝率・予測点差と、都市・道・草原・修道院を最後に誰が取りそうか">読み</button>
     <button id="btnFit">全体を表示</button>
   </div>
   <div id="pieceDock"></div>
@@ -254,6 +270,17 @@
       <div class="me" id="boxMe"><span class="corner"></span><small id="nameMe">あなた</small><b id="scMe">0</b><span class="pr" id="prMe"></span><span class="mp" id="spMe"></span></div>
       <div class="ai" id="boxAi"><span class="corner"><span class="think" id="thinkAi" role="status">考え中</span></span><small>AI</small><b id="scAi">0</b><span class="pr" id="prAi"></span><span class="mp" id="spAi"></span></div>
     </div>
+  </div>
+  <div id="readSec" hidden>
+    <div id="readLine" aria-live="polite"></div>
+    <svg id="readGraph" viewBox="0 0 300 40" preserveAspectRatio="none" role="img" aria-label="シャラクソンヌの読みの推移"></svg>
+    <div id="readKey"></div>
+    <details id="readHelp"><summary>読み方</summary>
+      <p>シャラクソンヌ（深層学習のAI）が、今の盤面を一目見て出した予測です（先読みはしないので、AIが実際に選ぶ手の評価とは少しずれることがあります）。</p>
+      <p><b>勝率</b>は、このあと両者が強く打ったときにあなたが勝つ見込み。<b>予測点差</b>は終局したときの点差の見込みで、囲碁の「目数差」にあたります。グラフはその手数ごとの推移です。</p>
+      <p><b>盤の色</b>は、それぞれの都市・道・草原・修道院の点を最後に誰が取りそうか（囲碁の「地」の見込み）。あなたの色・AIの色はその人、黄色は両方で分ける、塗りなしは誰も取らない見込み。濃いほど自信が高い予測です。まだミープルが乗っていない所に色が付くのは「これから取りに行ける」という読みです。</p>
+      <p>自分の見立てと比べてみましょう。1手で色や点差が大きく動いた所が、その手の勝負所です。</p>
+    </details>
   </div>
   <div id="tileSec">
     <h2>引いたタイル（残り山札 <span id="deckLeft">-</span> 枚）</h2>
@@ -520,7 +547,8 @@ function draw() {
   // 調べている特徴（置いたミープルにカーソル／タップ）
   if (inspect && !pending) drawFeature(inspect.feature, inspect.color, .45);
   if (cellInfo && !pending) { ctx.strokeStyle = "#ff9800"; ctx.lineWidth = 3; ctx.setLineDash([5, 4]); ctx.strokeRect(cellLeft(cellInfo.x)+2, cellTop(cellInfo.y)+2, s-4, s-4); ctx.setLineDash([]); }
-  if (showAreas && !pending) drawAreas();
+  if (showRead && readOwner() && !pending) drawLayered(readAreas());
+  else if (showAreas && !pending) drawAreas();
   for (const m of G.meeples) drawMeeple(cellLeft(m.x), cellTop(m.y), m.piece, m.player, G.board.find(b => b.x === m.x && b.y === m.y));
   // AIが直前に置いたミープルを輪で示す（どこに置いたか見落とさない）
   if (lm) for (const m of G.meeples) if (m.x === lm.x && m.y === lm.y && m.player === lm.p) {
@@ -660,23 +688,122 @@ function ownedAreas() {
 }
 // 別の層に不透明で塗ってから半透明で重ねる（隣り合う断片の重なりが濃い線にならない）。草原は広いので薄く
 let areaLayer = null;
-function drawAreas() {
+function drawAreas() { drawLayered(ownedAreas().map(a => ({...a, alpha: 1}))); }
+// list: [{feature, color, alpha（1 が既定の濃さ）}]。同じ濃さの特徴をまとめて1つの層に塗る
+function drawLayered(list) {
   if (!areaLayer) areaLayer = document.createElement("canvas");
   if (areaLayer.width !== cv.width || areaLayer.height !== cv.height) { areaLayer.width = cv.width; areaLayer.height = cv.height; }
-  const main = ctx, lc = areaLayer.getContext("2d");
-  for (const fields of [true, false]) {
+  const main = ctx, lc = areaLayer.getContext("2d"), groups = new Map();
+  for (const a of list) {
+    const k = (a.feature.kind === "F") + ":" + a.alpha;
+    if (!groups.has(k)) groups.set(k, {fields: a.feature.kind === "F", alpha: a.alpha, items: []});
+    groups.get(k).items.push(a);
+  }
+  // 草原を先に（下に）塗る
+  for (const g of [...groups.values()].sort((a, b) => b.fields - a.fields)) {
     lc.setTransform(1, 0, 0, 1, 0, 0); lc.clearRect(0, 0, areaLayer.width, areaLayer.height);
     lc.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
     ctx = lc;
-    for (const a of ownedAreas()) if ((a.feature.kind === "F") === fields) drawFeature(a.feature, a.color, 1);
+    for (const a of g.items) drawFeature(a.feature, a.color, 1);
     ctx = main;
-    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = fields ? .2 : .4; ctx.drawImage(areaLayer, 0, 0); ctx.restore();
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = (g.fields ? .2 : .4) * g.alpha; ctx.drawImage(areaLayer, 0, 0); ctx.restore();
   }
 }
 function setAreas(on) {
   showAreas = on; $("btnAreas").setAttribute("aria-pressed", on ? "true" : "false");
   store.set("cc_areas", on ? "1" : "0"); requestDraw();
 }
+// ---------- AIの読み（シャラクソンヌの網が見た局面。web/play_local.js の DEEP_READ、docs/PLAY_DEEP.md「AIの読み」） ----------
+// 勝率・予測点差（囲碁の目数差にあたる）と、地物ごとに最後に誰が点を取りそうか（囲碁の地にあたる）を見せる。
+// 網が予測点差・帰属を出さないときは勝率だけを出す。公開ページだけの機能（ローカルサーバー版には DEEP_READ が無い）
+let showRead = false, readNow = null, readKeyNow = null, readCurve = [], readFeat = null;
+const readKeyOf = () => G ? (G.replay ? "r" + G.replay.ply : "p" + G.seed + ":" + G.human_seat + ":" + G.board.length + ":" + G.player) : null;
+// 今の盤面の帰属の読み（x,y,断片 → [誰もいない, 先手, 後手, 両方]）。読みが今の盤面のものでなければ null
+function readOwner() {
+  if (!readNow || readNow.key !== readKeyOf() || !readNow.read || !readNow.read.owner) return null;
+  if (!readNow.map) readNow.map = new Map(readNow.read.owner.map(([x, y, pi, p]) => [x + "," + y + "," + pi, p]));
+  return readNow.map;
+}
+// 特徴ごとに断片の予測を平均し、いちばん見込みの高い取り手の色で塗る（誰も取らない見込みなら塗らない）。濃さは自信の高さ
+function readAreas() {
+  if (readFeat && readFeat.of === readNow) return readFeat.list;
+  const own = readOwner(), B = CarcFeatures.build(LIB, G.board), list = [], seen = new Set();
+  for (const b of G.board) for (let pi = 0; pi < LIB[b.t].variants[b.v].pieces.length; pi++) {
+    const f = B.feature(b.x, b.y, pi);
+    if (!f || seen.has(f)) continue;
+    seen.add(f);
+    const sum = [0, 0, 0, 0];
+    let n = 0;
+    for (const q of f.parts) { const p = own.get(q.x + "," + q.y + "," + q.piece); if (p) { p.forEach((v, i) => sum[i] += v); n++; } }
+    if (!n) continue;
+    const p = sum.map(v => v / n), best = p.indexOf(Math.max(...p));
+    if (best === 0) continue;
+    list.push({feature: f, color: best === 3 ? "#ffd600" : PCOL[best - 1], alpha: p[best] >= .8 ? 1.25 : p[best] >= .6 ? .85 : .5});
+  }
+  readFeat = {of: readNow, list};
+  return list;
+}
+function setRead(on) {
+  showRead = on; $("btnRead").setAttribute("aria-pressed", on ? "true" : "false");
+  store.set("cc_read", on ? "1" : "0");
+  readKeyNow = null; refreshRead(); requestDraw();
+}
+// 盤面が変わったら読み直す（同じ盤面の読みは play_local.js が覚えている）
+function refreshRead() {
+  const sec = $("readSec");
+  if (!showRead || !G || !window.DEEP_READ) { sec.hidden = true; return; }
+  sec.hidden = false;
+  const key = readKeyOf();
+  if (key === readKeyNow) return renderRead();
+  readKeyNow = key;
+  if (!readNow || readNow.key !== key) $("readLine").textContent = "シャラクソンヌが盤面を読んでいます…";
+  window.DEEP_READ.now().then(r => {
+    if (readKeyNow !== key) return;
+    readNow = {key, read: r ? r.read : null};
+    renderRead(); requestDraw();
+    // 再生中は全手を順に読み、1手ごとにグラフを伸ばす（対局中は、これまでに読んだ手数だけ）
+    return window.DEEP_READ.curve(G && G.replay ? () => { if (readKeyNow === key) { readCurve = window.DEEP_READ.done(); renderRead(); } } : null);
+  }).then(c => { if (c && readKeyNow === key) { readCurve = c; renderRead(); } })
+    .catch(err => { if (readKeyNow === key) $("readLine").textContent = "読みを出せませんでした: " + err.message; });
+}
+function signed(d) { const r = Math.round(d); return (r > 0 ? "+" : r < 0 ? "−" : "±") + Math.abs(r); }
+function renderRead() {
+  const h = G.human_seat, me = G.replay ? "人" : "あなた", r = readNow && readNow.key === readKeyOf() ? readNow.read : null;
+  if (G.over) $("readLine").textContent = "終局しました。グラフで読みの推移を振り返れます。";
+  else if (r) {
+    const win = h === 0 ? r.win : 1 - r.win;
+    let t = `シャラクソンヌの読み: ${me}の勝率 <b>${Math.round(win * 100)}%</b>`;
+    if (r.diff !== null) t += `・予測点差 <b>${signed(h === 0 ? r.diff : -r.diff)}</b>`;
+    if (r.score) t += `（${me} ${Math.round(r.score[h])} − AI ${Math.round(r.score[1 - h])}）`;
+    $("readLine").innerHTML = t;
+  }
+  $("readKey").innerHTML = readOwner() ? `<span><i style="background:${PCOL[h]}"></i>${me}が取りそう</span><span><i style="background:${PCOL[1 - h]}"></i>AIが取りそう</span><span><i style="background:#ffd600"></i>両方</span><span>濃いほど自信あり</span>` : "";
+  drawReadGraph();
+}
+// 推移のグラフ: 予測点差（無ければ勝率 − 50%）を、上が人のリードになる向きで描く。再生中は押すとその手へ
+function drawReadGraph() {
+  const h = G.human_seat, useDiff = readCurve.some(c => c.diff !== null);
+  const pts = readCurve.map(c => ({ply: c.ply, v: useDiff ? (h === 0 ? c.diff : -c.diff) : ((h === 0 ? c.win : 1 - c.win) - .5) * 100}));
+  if (pts.length < 2) { $("readGraph").innerHTML = ""; return; }
+  const total = G.replay ? G.replay.total : Math.max(...pts.map(p => p.ply), 1), m = Math.max(useDiff ? 10 : 25, ...pts.map(p => Math.abs(p.v)));
+  const X = k => (k / Math.max(1, total)) * 300, Y = v => 20 - (v / m) * 18;
+  const line = pts.map(p => `${X(p.ply).toFixed(1)},${Y(p.v).toFixed(1)}`).join(" ");
+  const area = `${X(pts[0].ply).toFixed(1)},20 ${line} ${X(pts[pts.length - 1].ply).toFixed(1)},20`;
+  const cur = G.replay ? G.replay.ply : pts[pts.length - 1].ply, cx = X(cur).toFixed(1);
+  $("readGraph").innerHTML =
+    `<defs><clipPath id="rdUp"><rect x="0" y="0" width="300" height="20"/></clipPath><clipPath id="rdDn"><rect x="0" y="20" width="300" height="20"/></clipPath></defs>` +
+    `<polygon points="${area}" fill="${PCOL[h]}" fill-opacity=".28" clip-path="url(#rdUp)"/>` +
+    `<polygon points="${area}" fill="${PCOL[1 - h]}" fill-opacity=".28" clip-path="url(#rdDn)"/>` +
+    `<line class="zero" x1="0" y1="20" x2="300" y2="20"/><polyline class="line" points="${line}"/>` +
+    `<line class="cur" x1="${cx}" y1="0" x2="${cx}" y2="40"/>`;
+  $("readGraph").setAttribute("aria-label", useDiff ? "予測点差の推移（上が人のリード）" : "勝率の推移（上が人の有利）");
+}
+$("readGraph").addEventListener("click", e => {
+  if (!G || !G.replay) return;
+  rpStop();
+  const b = e.currentTarget.getBoundingClientRect();
+  replayGoto(Math.round((e.clientX - b.left) / b.width * G.replay.total));
+});
 function pendingBoard() { return CarcFeatures.build(LIB, boardWith({x: pending.x, y: pending.y, t: G.current, v: pending.v})); }
 function pendingFeature(pi) { return pendingBoard().feature(pending.x, pending.y, pi); }
 function featureText(f, B, meeples, placing) {
@@ -921,6 +1048,7 @@ $("btnZoomIn").onclick = () => zoomCenter(1.25);
 $("btnZoomOut").onclick = () => zoomCenter(1/1.25);
 $("btnFit").onclick = () => fitAll(true, null, true);
 $("btnAreas").onclick = () => setAreas(!showAreas);
+$("btnRead").onclick = () => setRead(!showRead);
 window.addEventListener("keydown", e => {
   if (document.querySelector("dialog[open]")) return;
   // 入力欄・チェックボックス・スライダー・リンクでは、そのキー本来の働き（スペースでチェック、R の入力など）を優先する
@@ -1042,7 +1170,11 @@ function stopThinking() {
 }
 // 公開ページの「シャラクソンヌ」の読み込み中の案内（web/play_local.js が知らせる。null で元の案内に戻す）
 let localStatus = null;
-window.onLocalStatus = t => { localStatus = t; if (busy) setHint(t || thinkingText()); };
+window.onLocalStatus = t => {
+  localStatus = t; if (busy) setHint(t || thinkingText());
+  // 「読み」を押して網を読み込んでいる間は、読みの欄にも進み具合を出す
+  if (t && showRead && !$("readSec").hidden && !(readNow && readNow.key === readKeyOf())) $("readLine").textContent = t;
+};
 function thinkingText() {
   if (localStatus) return localStatus;
   const sec = thinkT0 ? Math.floor((Date.now() - thinkT0) / 1000) : 0;
@@ -1123,7 +1255,8 @@ function refreshInfo() {
   $("featInfo").textContent = t;
 }
 function refresh() {
-  if (!G) { draw(); return; }
+  if (!G) { $("readSec").hidden = true; draw(); return; }
+  refreshRead();
   const h = G.human_seat, a = 1 - h;
   $("scMe").textContent = G.scores[h]; $("scAi").textContent = G.scores[a];
   $("prMe").textContent = G.over ? "" : `予測 ${G.projected[h]}`; $("prAi").textContent = G.over ? "" : `予測 ${G.projected[a]}`;
@@ -1647,6 +1780,9 @@ async function init() {
   const lv = store.get("cc_level");
   $("fLevel").value = lv && LEVELS[lv] && !off[lv] ? lv : (LEVELS.greedy ? "greedy" : Object.keys(LEVELS)[0]);
   setAreas(store.get("cc_areas") === "1");
+  // 「読み」はシャラクソンヌを動かせる端末だけ（押したときに網を読み込む）
+  $("btnRead").hidden = !(window.DEEP_READ && LEVELS.deep && !off.deep);
+  if (!$("btnRead").hidden && store.get("cc_read") === "1") setRead(true);
   if (store.get("cc_coach") !== null) $("fCoach").checked = store.get("cc_coach") === "1";
   $("fName").value = store.get("cc_name") || "";
   $("btnOpenRec").hidden = !window.LOCAL_API;

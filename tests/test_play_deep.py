@@ -98,3 +98,34 @@ def test_deep_games_are_accepted_as_records():
     from carcassonne.human_games import LEVELS
 
     assert "deep" in LEVELS
+
+
+def test_read_maps_aux_outputs_to_the_board():
+    """局面の読み（AIの読み）: 網の補助の出力（地物の帰属・最終得点）を、盤のタイルの断片と先手・後手の向きへ正しく移す。
+
+    網の代わりの評価は、トークン k の欄 j で類 (k + j) % 4 が最大の帰属と、[自分 10, 相手 3] の得点を返す。
+    タイルのトークンは frontier の後に置いた順に並び、欄は WASM の slot − 1（辺4→半辺8→修道院1）。"""
+    res = run_js({"cmd": "read", "seed": 5, "plies": [0, 7, 8, 30], "aux": True})
+    for x in res["reads"]:
+        r, me = x["r"], x["player"]
+        assert r["player"] == me
+        assert len(r["owner"]) == len(x["board"]) > 0
+        for (ox, oy, opi, probs), (bx, by, bpi, tok, _, _), slot in zip(
+            r["owner"], x["board"], x["slots"]
+        ):
+            assert (ox, oy, opi) == (bx, by, bpi) and 1 <= slot <= 13
+            assert abs(sum(probs) - 1) < 1e-5
+            cls = (tok + slot - 1) % 4  # 0 誰もいない / 1 自分 / 2 相手 / 3 両方
+            seat_cls = cls if cls in (0, 3) or me == 0 else 3 - cls  # 先手・後手の向きへ
+            assert max(range(4), key=lambda i: probs[i]) == seat_cls
+        assert r["score"] == ([10, 3] if me == 0 else [3, 10])
+        assert r["diff"] == (7 if me == 0 else -7)
+        assert (r["win"] > 0.5) == (me == 0)  # 手番の勝ちの見込み（value > 0）を先手の勝率へ
+
+
+def test_read_without_aux_outputs():
+    """補助の出力が無い網（今の model.onnx）でも、勝率だけは読める。"""
+    res = run_js({"cmd": "read", "seed": 5, "plies": [3], "aux": False})
+    r = res["reads"][0]["r"]
+    assert r["owner"] is None and r["score"] is None and r["diff"] is None
+    assert 0 < r["win"] < 1
