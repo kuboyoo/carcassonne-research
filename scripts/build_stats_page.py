@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from board_svg import tile_svg
-from i18n import to_english_page, write_pair
+from i18n import EXTRA, Translator, to_english_page, to_lang_page, write_pair
 from site_nav import NAV_CSS, nav_html, support_html
 
 from carcassonne.tiles import load_tileset
@@ -898,7 +898,16 @@ def main() -> None:
         base, "stats.html", "stats", nav_html("stats.html"), nav_html("stats.html", "en")
     )
     en = fill(en, texts(st, "en"))
-    write_pair("stats.html", ja, en)
+    # ほかの言語: テンプレートを対訳表で訳し、日本語の値（文・図・表）も同じ対訳表で訳して入れる。
+    # 値の文の鍵は web/i18n/gen/stats.json（数は {0} {1} …）
+    others = {}
+    vals_ja = texts(st, "ja")
+    for lg in EXTRA:
+        tr = Translator(lg, "stats")
+        page_l = to_lang_page(base, "stats.html", "stats", lg, tr)
+        others[lg] = fill(page_l, {k: tr.page(v) for k, v in vals_ja.items()})
+        tr.finish()
+    write_pair("stats.html", ja, en, others)
     print(f"docs/stats.html と docs/en/stats.html を書き出しました（{len(ja) // 1024} KB）")
 
 

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이용 약관·데이터 처리</title>
+<meta name="description" content="카르카손 AI 연구 사이트의 이용 약관. 보내 주신 기보의 공개와 이용, 데이터 라이선스(CC BY 4.0), 개인정보, 면책, 상표에 대해.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root {
+  --bg: #f1f3ee; --paper: #ffffff; --ink: #1d2620; --muted: #5c6a60; --line: #d5dccf;
+  --field: #2f6b3a; --city: #9a6436; --red: #d64541; --blue: #2f6fd6; --board-bg: #e6e2d6;
+  --bar: #2f6b3a; --bar2: #a8c9ae; --draw: #b9c0b5;
+  --font-display: "Dela Gothic One", "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+  --font-num: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141a16; --paper: #1c241f; --ink: #e6ece6; --muted: #9aa89d; --line: #2e3a32;
+    --field: #7cc48a; --city: #d9a571; --red: #f06a62; --blue: #6c9cf0; --board-bg: #2a312c;
+    --bar: #6fbf7e; --bar2: #35583d; --draw: #56635a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141a16; --paper: #1c241f; --ink: #e6ece6; --muted: #9aa89d; --line: #2e3a32;
+  --field: #7cc48a; --city: #d9a571; --red: #f06a62; --blue: #6c9cf0; --board-bg: #2a312c;
+  --bar: #6fbf7e; --bar2: #35583d; --draw: #56635a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.85; padding-inline: 16px; padding-block: 0 64px; }
+.wrap { max-width: 760px; margin: 0 auto; }
+header.hero { padding-block: 40px 20px; display: grid; gap: 12px; }
+.eyebrow { font-size: 13px; letter-spacing: .12em; color: var(--muted); font-weight: 700; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 6vw, 44px); line-height: 1.25; margin: 0; }
+h1 .accent { color: var(--field); }
+.lede { margin: 0; max-width: 38em; }
+section { padding-block: 28px 4px; border-top: 1px solid var(--line); margin-top: 20px; display: grid; gap: 14px; }
+h2 { font-family: var(--font-display); font-weight: 400; font-size: 21px; margin: 0; }
+p, li { max-width: 40em; }
+p { margin: 0; }
+ol, ul { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; }
+.note { font-size: 14px; color: var(--muted); }
+.sum { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--field); border-radius: 6px; padding: 14px 16px; display: grid; gap: 6px; }
+.sum b { color: var(--field); }
+a { color: var(--field); }
+code { font-family: var(--font-num); font-size: 14px; }
+
+nav.site { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+nav.site .home { font-weight: 700; margin-right: 6px; color: var(--ink); text-decoration: none; }
+nav.site .groups { display: contents; }
+nav.site a.p { color: var(--muted); text-decoration: none; padding: 3px 10px; border-radius: 999px; }
+nav.site a.p:hover, nav.site a.p:focus-visible { color: var(--ink); background: var(--paper); outline: none; }
+nav.site a.p[aria-current] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--field); border-radius: 0; }
+nav.site a.play { margin-left: auto; color: var(--paper); background: var(--field); font-weight: 700; text-decoration: none; padding: 3px 14px; border-radius: 999px; }
+nav.site a.play:hover, nav.site a.play:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
+nav.site a.play[aria-current] { outline: 2px solid var(--ink); outline-offset: 2px; }
+nav.site a.lang { border: 1px solid var(--line); border-radius: 999px; }
+nav.site .sub { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px 6px; padding-top: 6px; margin-top: 4px; border-top: 1px dashed var(--line); font-size: 13.5px; }
+nav.site .sub a { color: var(--muted); text-decoration: none; padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
+nav.site .sub a:hover, nav.site .sub a:focus-visible { color: var(--ink); border-color: var(--field); outline: none; }
+nav.site .sub a[aria-current="page"] { color: var(--paper); background: var(--field); border-color: var(--field); }
+@media (pointer: coarse) { nav.site a { min-height: 44px; display: inline-flex; align-items: center; } }
+@media (max-width: 480px) { nav.site { gap: 4px; } nav.site .home { margin-right: 2px; } nav.site a.p { padding-inline: 6px; } nav.site a.play { padding-inline: 10px; } nav.site a.lang { padding-inline: 8px; font-size: 12.5px; } nav.site .sub { gap: 4px; } nav.site .sub a { padding-inline: 9px; } }
+/* 共通: 見出しを語の切れ目で折り返す・開閉の見出しを押しやすく */
+h1, h2, h3 { word-break: auto-phrase; overflow-wrap: anywhere; hyphens: auto; }
+code { overflow-wrap: anywhere; }
+summary { padding-block: 6px; }
+/* 共通: ページ下の支援リンク（Ko-fi）。目立ちすぎないよう枠線だけのボタンにする */
+.support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
+.support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
+.support a.terms { margin-left: auto; color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+
+</style>
+<style id="page-aids">
+nav.pagetoc { margin: 18px 0 8px; padding: 12px 0; border-block: 1px solid var(--line); }
+nav.pagetoc .h { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: var(--muted); margin: 0 0 8px; }
+nav.pagetoc ol { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+nav.pagetoc a { display: inline-flex; align-items: center; min-height: 32px; padding: 2px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; }
+nav.pagetoc a:hover, nav.pagetoc a:focus-visible { border-color: var(--field); outline: none; }
+@media (pointer: coarse) { nav.pagetoc a { min-height: 44px; } }
+section[id], [id="page-toc"] { scroll-margin-top: 12px; }
+a.totop { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 50; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; box-shadow: 0 2px 10px rgba(0,0,0,.15); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s, transform .2s, visibility .2s; }
+a.totop.on { opacity: 1; visibility: visible; transform: none; }
+a.totop:hover, a.totop:focus-visible { border-color: var(--field); outline: none; }
+@media print { a.totop { display: none; } }
+@media (prefers-reduced-motion: reduce) { a.totop { transition: none; } html { scroll-behavior: auto; } }
+nav.nextread { margin-top: 40px; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+nav.nextread a { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); text-decoration: none; }
+nav.nextread a:hover, nav.nextread a:focus-visible { border-color: var(--field); outline: none; }
+nav.nextread .k { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; color: var(--muted); }
+nav.nextread .t { display: block; font-size: 17px; font-weight: 700; margin: 2px 0 4px; }
+nav.nextread .d { display: block; font-size: 14px; color: var(--muted); }
+nav.nextread a.next { border-color: var(--field); }
+</style><meta property="og:type" content="website"><meta property="og:site_name" content="카르카손 입문"><meta property="og:title" content="이용 약관·데이터 처리"><meta property="og:description" content="카르카손 AI 연구 사이트의 이용 약관. 보내 주신 기보의 공개와 이용, 데이터 라이선스(CC BY 4.0), 개인정보, 면책, 상표에 대해."><meta property="og:url" content="https://satou-aaaaa.github.io/carcassonne-research/ko/terms.html"><meta property="og:image" content="https://satou-aaaaa.github.io/carcassonne-research/en/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ko_KR"><meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ja" href="https://satou-aaaaa.github.io/carcassonne-research/terms.html"><link rel="alternate" hreflang="en" href="https://satou-aaaaa.github.io/carcassonne-research/en/terms.html"><link rel="alternate" hreflang="de" href="https://satou-aaaaa.github.io/carcassonne-research/de/terms.html"><link rel="alternate" hreflang="fr" href="https://satou-aaaaa.github.io/carcassonne-research/fr/terms.html"><link rel="alternate" hreflang="es" href="https://satou-aaaaa.github.io/carcassonne-research/es/terms.html"><link rel="alternate" hreflang="it" href="https://satou-aaaaa.github.io/carcassonne-research/it/terms.html"><link rel="alternate" hreflang="pt" href="https://satou-aaaaa.github.io/carcassonne-research/pt/terms.html"><link rel="alternate" hreflang="nl" href="https://satou-aaaaa.github.io/carcassonne-research/nl/terms.html"><link rel="alternate" hreflang="pl" href="https://satou-aaaaa.github.io/carcassonne-research/pl/terms.html"><link rel="alternate" hreflang="ru" href="https://satou-aaaaa.github.io/carcassonne-research/ru/terms.html"><link rel="alternate" hreflang="zh-Hans" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hans/terms.html"><link rel="alternate" hreflang="zh-Hant" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hant/terms.html"><link rel="alternate" hreflang="ko" href="https://satou-aaaaa.github.io/carcassonne-research/ko/terms.html"><link rel="alternate" hreflang="x-default" href="https://satou-aaaaa.github.io/carcassonne-research/en/terms.html">
+<script>(function(){var K="site-lang",cur="ko",H={"ja": "../terms.html", "en": "../en/terms.html", "de": "../de/terms.html", "fr": "../fr/terms.html", "es": "../es/terms.html", "it": "../it/terms.html", "pt": "../pt/terms.html", "nl": "../nl/terms.html", "pl": "../pl/terms.html", "ru": "../ru/terms.html", "zh-Hans": "../zh-hans/terms.html", "zh-Hant": "../zh-hant/terms.html"},s=null;function pick(l){l=(l||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))l='zh-hant';else if(/^zh/.test(l))l='zh-hans';else l=l.split('-')[0];var c=[cur].concat(Object.keys(H));for(var i=0;i<c.length;i++)if(c[i].toLowerCase()===l)return c[i];return null}try{s=localStorage.getItem(K)}catch(e){}if(!/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)){var want=s&&(s===cur||H[s])?s:null;if(!want){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];for(var j=0;j<ls.length&&!want;j++)want=pick(ls[j]);want=want||'en'}if(want!==cur&&H[want]){location.replace(H[want]+location.search+location.hash);return}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(a)try{localStorage.setItem(K,a.getAttribute('data-lang'))}catch(e){}var d=document.querySelectorAll('details.langs[open]');for(var k=0;k<d.length;k++)if(!d[k].contains(e.target))d[k].open=false})})();</script>
+<style id="lang-menu">
+details.langs { position: relative; display: inline-block; }
+details.langs > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 3px 10px; border: 1px solid var(--line, #ccc); border-radius: 999px; color: var(--muted, #555); white-space: nowrap; }
+details.langs > summary::-webkit-details-marker { display: none; }
+details.langs > summary::after { content: "▾"; font-size: .8em; }
+details.langs > summary:hover, details.langs > summary:focus-visible { color: var(--ink, #222); border-color: var(--field, #6a8f3a); outline: none; }
+details.langs .langmenu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 100; display: grid; grid-template-columns: repeat(2, minmax(max-content, 1fr)); gap: 2px; padding: 6px; background: var(--paper, #fff); border: 1px solid var(--line, #ccc); border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.18); max-width: calc(100vw - 32px); }
+details.langs .langmenu a { display: flex; align-items: center; min-height: 36px; padding: 2px 12px; border-radius: 8px; color: var(--ink, #222); text-decoration: none; white-space: nowrap; font-size: 14px; }
+details.langs .langmenu a:hover, details.langs .langmenu a:focus-visible { background: var(--line, #eee); outline: none; }
+details.langs .langmenu a[aria-current] { font-weight: 700; box-shadow: inset 3px 0 0 var(--field, #6a8f3a); }
+@media (pointer: coarse), (max-width: 480px) { details.langs > summary, details.langs .langmenu a { min-height: 44px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="site" aria-label="사이트의 페이지"><a class="home" href="./">카르카손 입문</a><a class="p" href="learn/">강좌</a><a class="p" href="research/">연구</a><a class="play" href="play.html">AI와 대전</a><details class="langs p lang"><summary aria-label="언어: 한국어"><span aria-hidden="true">🌐</span>한국어</summary><div class="langmenu" role="group" aria-label="언어"><a href="../terms.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../en/terms.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../de/terms.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../fr/terms.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../es/terms.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../it/terms.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../pt/terms.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../nl/terms.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../pl/terms.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../ru/terms.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../zh-hans/terms.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../zh-hant/terms.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="terms.html" hreflang="ko" lang="ko" data-lang="ko" aria-current="true">한국어</a></div></details></nav>
+<header class="hero">
+  <div class="eyebrow">TERMS</div>
+  <h1>이용 약관·<span class="accent">데이터 처리</span></h1>
+  <p class="lede">이 사이트(카르카손 AI 연구)와 대전 페이지에서 보내 주시는 기보의 처리를 정한 것입니다. 기보를 보내기 전에 읽어 주세요.</p>
+  <p class="note">제정·시행: 2026년 11월 12일</p>
+</header>
+<nav class="pagetoc" id="page-toc" aria-labelledby="page-toc-h"><p class="h" id="page-toc-h">이 페이지의 목차</p><ol><li><a href="#summary">요점</a></li><li><a href="#scope">1. 이 약관에 대해</a></li><li><a href="#send">2. 기보를 보낼 때</a></li><li><a href="#consent">3. 공개와 이용에 대한 동의</a></li><li><a href="#nodelete">4. 보낸 뒤의 삭제·정정</a></li><li><a href="#license">5. 데이터 라이선스</a></li><li><a href="#privacy">6. 개인정보</a></li><li><a href="#disclaimer">7. 면책</a></li><li><a href="#trademark">8. 상표와 비공식 사이트임</a></li><li><a href="#change">9. 약관의 변경</a></li><li><a href="#contact">10. 문의</a></li><li><a href="#sources">참고한 설명</a></li></ol></nav>
+
+<section id="summary">
+  <h2>요점</h2>
+  <div class="sum">
+    <p><b>보낼지는 자유입니다.</b> 보내지 않아도 대전·재생·학습 페이지는 모두 쓸 수 있습니다.</p>
+    <p><b>보낸 기보는 공개됩니다.</b> “모두의 대국” 페이지에 실려 누구나 볼 수 있고, CC BY 4.0으로 누구나 쓸 수 있는 데이터가 됩니다.</p>
+    <p><b>보낸 뒤에는 지울 수 없습니다.</b> 이름 등이 들어 있지 않아 누구의 대국인지 구별할 수 없기 때문입니다.</p>
+    <p><b>이름이나 연락처는 수집하지 않습니다.</b> 보내는 내용에도 적지 마세요.</p>
+  </div>
+</section>
+
+<section id="scope">
+  <h2>1. 이 약관에 대해</h2>
+  <p>이 약관은 개인 연구 프로젝트 <a href="https://github.com/satou-aaaaa/carcassonne-research">carcassonne-research</a>(이하 "운영자")가 공개하는 이 사이트와, 대전 페이지에서 보내 주시는 기보에 적용됩니다. 사이트를 이용하거나 기보를 보낸 경우 이 약관에 동의한 것으로 봅니다.</p>
+</section>
+
+<section id="send">
+  <h2>2. 기보를 보낼 때</h2>
+  <ol>
+    <li>기보를 보낼지는 자유입니다. 보내지 않아도 불이익은 없습니다.</li>
+    <li>보내는 내용은 타일 더미의 순서·둔 수·점수·AI의 강도와 버전·초보자 모드 여부·힌트와 “무르기” 횟수뿐입니다. 이름·이메일 주소 등은 들어가지 않습니다.</li>
+    <li>보내는 방법은 두 가지이며, 모두 외부 서비스를 사용합니다. 각 서비스의 약관과 개인정보 처리방침도 적용됩니다.
+      <ul>
+        <li>"약관에 동의하고 보내기(계정 불필요)"는 Google 설문지입니다. 운영자가 받는 것은 전송 시각과 기보뿐이며, 이메일 주소는 수집하지 않습니다. 응답 표는 가져오기를 위해 웹에 공개하고 있습니다.</li>
+        <li>"약관에 동의하고 GitHub로 보내기"는 GitHub의 Issue입니다. 기보와 함께 여러분의 GitHub 계정 이름이 공개됩니다.</li>
+      </ul>
+    </li>
+    <li>보내는 화면에 이름·연락처 등 본인이나 다른 사람을 알아볼 수 있는 내용을 적지 마세요. 기보 형식이 아닌 것은 가져오지 않습니다.</li>
+    <li>보내 주신 기보는 규칙대로인지 확인한 뒤 가져옵니다. 확인할 수 없는 것은 가져오지 않습니다.</li>
+  </ol>
+</section>
+
+<section id="consent">
+  <h2>3. 공개와 이용에 대한 동의</h2>
+  <p>기보를 보내면 여러분은 다음에 동의하게 됩니다.</p>
+  <ol>
+    <li>기보가 “모두의 대국” 페이지 등에 공개되어 누구나 볼 수 있다는 것.</li>
+    <li>기보가 AI의 학습·약점 분석·연구와 그 결과의 공개에 쓰인다는 것.</li>
+    <li>기보가 아래 "5. 데이터 라이선스"의 조건으로 누구나 쓸 수 있는 데이터로 배포된다는 것.</li>
+    <li>기보에 권리가 생기는 경우, 여러분은 운영자에게 그 기보를 무상으로, 기간의 정함 없이, 철회할 수 없는 형태로 이용(공개·가공·재배포와 CC BY 4.0으로의 제공 포함)하는 것을 허락하며, 운영자와 데이터 이용자에 대해 저작인격권을 행사하지 않는다는 것.</li>
+  </ol>
+</section>
+
+<section id="nodelete">
+  <h2>4. 보낸 뒤의 삭제·정정</h2>
+  <p>보낸 기보의 삭제·정정 요청은 받지 않습니다. 기보에는 이름 등이 들어 있지 않아 누가 보낸 대국인지 구별할 수 없기 때문입니다. 또한 모은 데이터를 연구 기록으로서 잃지 않도록 지우지 않고 보관합니다. 보내기 전에 공개되어도 괜찮은지 확인해 주세요.</p>
+</section>
+
+<section id="license">
+  <h2>5. 데이터 라이선스</h2>
+  <p>모은 사람과의 대국 기보(<a href="../human_games.json">human_games.json</a>, <a href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/data/human_games.jsonl">data/human_games.jsonl</a>)는 <a href="https://creativecommons.org/licenses/by/4.0/deed.ko">크리에이티브 커먼즈 저작자표시 4.0 국제(CC BY 4.0)</a>로 공개합니다. 출처를 표시하면 영리·비영리를 가리지 않고 누구나 복제·재배포·가공하여 쓸 수 있습니다.</p>
+  <p>표시 예: "carcassonne-research 사람과의 대국 데이터(CC BY 4.0)"와 이 사이트로의 링크. 가공한 경우에는 가공했다는 사실도 적어 주세요.</p>
+  <p class="note">이 데이터 이외의 글·프로그램·이미지에 대해서는 이 페이지에서 라이선스를 정하지 않습니다.</p>
+</section>
+
+<section id="privacy">
+  <h2>6. 개인정보</h2>
+  <ol>
+    <li>운영자는 이름·이메일 주소 등 특정 개인을 식별할 수 있는 정보(일본 개인정보보호법의 "개인정보")를 수집하지 않도록 사이트를 만들었습니다.</li>
+    <li>대전 페이지는 최근 대국(20국까지)·언어·설정을 여러분의 브라우저 안(localStorage)에 저장합니다. 이는 운영자에게 전송되지 않으며, 브라우저 데이터를 지우면 사라집니다.</li>
+    <li>페이지 표시에 Google Fonts(글꼴)를 불러올 수 있습니다. 그때 여러분의 브라우저가 Google에 접속합니다.</li>
+  </ol>
+</section>
+
+<section id="disclaimer">
+  <h2>7. 면책</h2>
+  <ol>
+    <li>이 사이트·AI·데이터는 연구를 위해 있는 그대로 제공합니다. 내용의 정확성, AI 판단의 옳음, 사이트와 데이터 제공의 지속을 보장하지 않습니다.</li>
+    <li>이 사이트나 데이터를 이용해 생긴 손해에 대해 운영자는 법령이 허용하는 범위에서 책임을 지지 않습니다.</li>
+    <li>운영자는 모은 데이터를 잃지 않도록 백업을 두는 등 보관에 힘씁니다.</li>
+  </ol>
+</section>
+
+<section id="trademark">
+  <h2>8. 상표와 비공식 사이트임</h2>
+  <p>"카르카손(Carcassonne)"은 Hans im Glück Verlags-GmbH의 상표입니다. 이 사이트는 보드게임의 연구와 학습을 위해 개인이 만든 비공식 팬 사이트로, 권리자·판매사와는 관계가 없습니다. 보드와 타일 그림은 이 사이트에서 그린 것입니다.</p>
+  <p>이 사이트에서는 말을 가리키는 일반적인 이름으로 "미플(meeple)"이라는 말을 씁니다. 게임과 말의 이름·상표는 각 권리자의 것입니다.</p>
+</section>
+
+<section id="change">
+  <h2>9. 약관의 변경</h2>
+  <ol>
+    <li>운영자는 이 약관을 변경할 수 있습니다. 변경할 때는 이 페이지에서 알리고 변경일을 적습니다.</li>
+    <li>변경 후에 보내 주신 기보에는 변경 후의 약관을 적용합니다.</li>
+    <li>이미 CC BY 4.0으로 공개한 데이터의 이용 조건은 나중에 좁히지 않습니다(CC 라이선스는 철회할 수 없기 때문입니다).</li>
+  </ol>
+</section>
+
+<section id="contact">
+  <h2>10. 문의</h2>
+  <p>이 약관이나 사이트에 대한 문의는 <a href="https://github.com/satou-aaaaa/carcassonne-research/issues">GitHub의 Issue</a>로 부탁드립니다(GitHub 계정이 필요하며, 내용은 공개됩니다).</p>
+</section>
+
+<section id="sources">
+  <h2>참고한 설명</h2>
+  <ul class="note">
+    <li><a href="https://creativecommons.org/licenses/by/4.0/deed.ko">CC BY 4.0 개요</a>·<a href="https://creativecommons.org/licenses/by/4.0/legalcode.en">이용 허락 본문</a>(Creative Commons)</li>
+    <li><a href="https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/">개인정보 보호에 관한 법률 가이드라인(통칙편)</a>(일본 개인정보보호위원회, 일본어)</li>
+    <li><a href="https://www.hans-im-glueck.de/en/about-us/">Hans im Glück 소개</a>(판매사)</li>
+  </ul>
+</section>
+<nav class="nextread" aria-label="이전·다음 페이지"><a class="next" href="research/games.html"><span class="k">다음</span><span class="t">모두의 대국</span><span class="d">사람과 AI의 대국을 재생해 실수의 경향을 봅니다.</span></a></nav>
+<div class="support">이 사이트가 도움이 되었다면 제작자를 응원할 수 있습니다.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Ko-fi로 응원하기</a><a class="terms" href="terms.html">이용 약관·데이터 처리</a></div>
+</div>
+<a class="totop" href="#page-toc"><span aria-hidden="true">↑</span>목차로</a><script>(function(){var b=document.querySelector('a.totop');if(!b)return;function f(){b.classList.toggle('on',window.scrollY>window.innerHeight)}addEventListener('scroll',f,{passive:true});f()})()</script></body>
+</html>

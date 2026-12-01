@@ -1,0 +1,7 @@
+{
+ "強い（自己対戦で学んだ線形評価のAI {name}{adopted}。1手数秒）": "Fort (IA entraînée par auto-jeu avec une évaluation linéaire {name}{adopted} ; quelques secondes par coup)",
+ "、{date} 採用": ", adoptée le {date}",
+ "標準（NNUE 風の評価つきの軽い探索。1手1秒ほど）": "Standard (recherche plus légère avec une évaluation de type NNUE ; environ 1 s par coup)",
+ "やさしい（目先の点だけを見る練習相手）": "Facile (adversaire d’entraînement qui ne voit que les points immédiats)",
+ "最強: シャラクソンヌ（深層強化学習AI。WebGPU が必要、1手10秒以内）": "Le plus fort : Sharakusonne (IA d’apprentissage par renforcement profond ; WebGPU requis, moins de 10 s par coup)"
+}

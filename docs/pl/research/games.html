@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partie graczy</title>
+<meta name="description" content="Zapisy partii ludzi z SI przesłane przez graczy do badań. Dotknij jednej, aby odtworzyć ją ruch po ruchu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root {
+  --bg: #f1f3ee; --paper: #ffffff; --ink: #1d2620; --muted: #5c6a60; --line: #d5dccf;
+  --field: #2f6b3a; --city: #9a6436; --red: #d64541; --blue: #2f6fd6; --board-bg: #e6e2d6;
+  --bar: #2f6b3a; --bar2: #a8c9ae; --draw: #b9c0b5;
+  --font-display: "Dela Gothic One", "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+  --font-num: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141a16; --paper: #1c241f; --ink: #e6ece6; --muted: #9aa89d; --line: #2e3a32;
+    --field: #7cc48a; --city: #d9a571; --red: #f06a62; --blue: #6c9cf0; --board-bg: #2a312c;
+    --bar: #6fbf7e; --bar2: #35583d; --draw: #56635a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141a16; --paper: #1c241f; --ink: #e6ece6; --muted: #9aa89d; --line: #2e3a32;
+  --field: #7cc48a; --city: #d9a571; --red: #f06a62; --blue: #6c9cf0; --board-bg: #2a312c;
+  --bar: #6fbf7e; --bar2: #35583d; --draw: #56635a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.85; padding-inline: 16px; padding-block: 0 64px; }
+.wrap { max-width: 760px; margin: 0 auto; }
+header.hero { padding-block: 40px 20px; display: grid; gap: 12px; }
+.eyebrow { font-size: 13px; letter-spacing: .12em; color: var(--muted); font-weight: 700; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 6vw, 44px); line-height: 1.25; margin: 0; }
+h1 .accent { color: var(--field); }
+.lede { margin: 0; max-width: 38em; }
+section { padding-block: 28px 4px; border-top: 1px solid var(--line); margin-top: 20px; display: grid; gap: 14px; }
+h2 { font-family: var(--font-display); font-weight: 400; font-size: 22px; margin: 0; }
+p { margin: 0; max-width: 38em; }
+.num { font-family: var(--font-num); font-weight: 500; }
+.tiles-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.stat { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; display: grid; gap: 2px; }
+.stat b { font-family: var(--font-num); font-weight: 500; font-size: 26px; line-height: 1.2; }
+.stat span { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.note { font-size: 14px; color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.tools label { font-size: 14px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+.tools select { font: inherit; font-size: 15px; min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); }
+ol.games { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+ol.games a { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 14px; align-items: center; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; color: var(--ink); text-decoration: none; min-height: 44px; }
+ol.games a:hover, ol.games a:focus-visible { border-color: var(--field); outline: none; }
+ol.games .no { font-family: var(--font-num); color: var(--muted); font-size: 14px; min-width: 5ch; }
+ol.games .sc { font-family: var(--font-num); font-weight: 500; font-size: 18px; }
+ol.games .sc .h { color: var(--red); }
+ol.games .sc .a { color: var(--blue); }
+ol.games .meta { font-size: 13.5px; color: var(--muted); grid-column: 2; }
+ol.games .res { font-size: 14px; font-weight: 700; grid-row: 1 / span 2; grid-column: 3; }
+ol.games .res.win { color: var(--field); }
+ol.games .go { color: var(--field); white-space: nowrap; }
+p a { color: var(--field); }
+.thanks { font-weight: 700; color: var(--field); }
+h3 { font-size: 17px; margin: 8px 0 0; }
+.tools input { font: inherit; font-size: 15px; width: 6em; min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); }
+.tools button { font: inherit; font-size: 15px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); cursor: pointer; }
+.pager { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.pager button { font: inherit; font-size: 15px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); cursor: pointer; }
+.pager button:disabled { opacity: .4; cursor: default; }
+.pager .num { font-size: 14px; color: var(--muted); white-space: nowrap; }
+.empty { background: var(--paper); border: 1px dashed var(--line); border-radius: 6px; padding: 16px; }
+.next { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.next a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--field); color: var(--paper); text-decoration: none; font-weight: 700; }
+.next a.sub { background: var(--paper); color: var(--ink); border: 1px solid var(--line); }
+.bars { display: grid; gap: 6px; }
+.bar { display: grid; grid-template-columns: minmax(0, 15em) 1fr auto; gap: 10px; align-items: center; font-size: 14.5px; }
+.bar .track { display: block; height: 12px; background: var(--line); border-radius: 999px; overflow: hidden; }
+.bar .fill { display: block; height: 100%; background: var(--bar); border-radius: 999px; }
+.bar .v { font-family: var(--font-num); font-size: 14px; min-width: 4.5em; text-align: right; }
+.lead { font-weight: 700; }
+@media (max-width: 520px) { .bar { grid-template-columns: 1fr auto; } .bar .track { grid-column: 1 / -1; grid-row: 2; } }
+
+nav.site { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+nav.site .home { font-weight: 700; margin-right: 6px; color: var(--ink); text-decoration: none; }
+nav.site .groups { display: contents; }
+nav.site a.p { color: var(--muted); text-decoration: none; padding: 3px 10px; border-radius: 999px; }
+nav.site a.p:hover, nav.site a.p:focus-visible { color: var(--ink); background: var(--paper); outline: none; }
+nav.site a.p[aria-current] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--field); border-radius: 0; }
+nav.site a.play { margin-left: auto; color: var(--paper); background: var(--field); font-weight: 700; text-decoration: none; padding: 3px 14px; border-radius: 999px; }
+nav.site a.play:hover, nav.site a.play:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
+nav.site a.play[aria-current] { outline: 2px solid var(--ink); outline-offset: 2px; }
+nav.site a.lang { border: 1px solid var(--line); border-radius: 999px; }
+nav.site .sub { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px 6px; padding-top: 6px; margin-top: 4px; border-top: 1px dashed var(--line); font-size: 13.5px; }
+nav.site .sub a { color: var(--muted); text-decoration: none; padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
+nav.site .sub a:hover, nav.site .sub a:focus-visible { color: var(--ink); border-color: var(--field); outline: none; }
+nav.site .sub a[aria-current="page"] { color: var(--paper); background: var(--field); border-color: var(--field); }
+@media (pointer: coarse) { nav.site a { min-height: 44px; display: inline-flex; align-items: center; } }
+@media (max-width: 480px) { nav.site { gap: 4px; } nav.site .home { margin-right: 2px; } nav.site a.p { padding-inline: 6px; } nav.site a.play { padding-inline: 10px; } nav.site a.lang { padding-inline: 8px; font-size: 12.5px; } nav.site .sub { gap: 4px; } nav.site .sub a { padding-inline: 9px; } }
+/* 共通: 見出しを語の切れ目で折り返す・開閉の見出しを押しやすく */
+h1, h2, h3 { word-break: auto-phrase; overflow-wrap: anywhere; hyphens: auto; }
+code { overflow-wrap: anywhere; }
+summary { padding-block: 6px; }
+/* 共通: ページ下の支援リンク（Ko-fi）。目立ちすぎないよう枠線だけのボタンにする */
+.support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
+.support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
+.support a.terms { margin-left: auto; color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+
+</style>
+<style id="page-aids">
+nav.pagetoc { margin: 18px 0 8px; padding: 12px 0; border-block: 1px solid var(--line); }
+nav.pagetoc .h { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: var(--muted); margin: 0 0 8px; }
+nav.pagetoc ol { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+nav.pagetoc a { display: inline-flex; align-items: center; min-height: 32px; padding: 2px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; }
+nav.pagetoc a:hover, nav.pagetoc a:focus-visible { border-color: var(--field); outline: none; }
+@media (pointer: coarse) { nav.pagetoc a { min-height: 44px; } }
+section[id], [id="page-toc"] { scroll-margin-top: 12px; }
+a.totop { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 50; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; box-shadow: 0 2px 10px rgba(0,0,0,.15); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s, transform .2s, visibility .2s; }
+a.totop.on { opacity: 1; visibility: visible; transform: none; }
+a.totop:hover, a.totop:focus-visible { border-color: var(--field); outline: none; }
+@media print { a.totop { display: none; } }
+@media (prefers-reduced-motion: reduce) { a.totop { transition: none; } html { scroll-behavior: auto; } }
+nav.nextread { margin-top: 40px; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+nav.nextread a { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); text-decoration: none; }
+nav.nextread a:hover, nav.nextread a:focus-visible { border-color: var(--field); outline: none; }
+nav.nextread .k { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; color: var(--muted); }
+nav.nextread .t { display: block; font-size: 17px; font-weight: 700; margin: 2px 0 4px; }
+nav.nextread .d { display: block; font-size: 14px; color: var(--muted); }
+nav.nextread a.next { border-color: var(--field); }
+</style><meta property="og:type" content="website"><meta property="og:site_name" content="Carcassonne od podstaw"><meta property="og:title" content="Partie graczy"><meta property="og:description" content="Zapisy partii ludzi z SI przesłane przez graczy do badań. Dotknij jednej, aby odtworzyć ją ruch po ruchu."><meta property="og:url" content="https://satou-aaaaa.github.io/carcassonne-research/pl/research/games.html"><meta property="og:image" content="https://satou-aaaaa.github.io/carcassonne-research/en/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="pl_PL"><meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ja" href="https://satou-aaaaa.github.io/carcassonne-research/research/games.html"><link rel="alternate" hreflang="en" href="https://satou-aaaaa.github.io/carcassonne-research/en/research/games.html"><link rel="alternate" hreflang="de" href="https://satou-aaaaa.github.io/carcassonne-research/de/research/games.html"><link rel="alternate" hreflang="fr" href="https://satou-aaaaa.github.io/carcassonne-research/fr/research/games.html"><link rel="alternate" hreflang="es" href="https://satou-aaaaa.github.io/carcassonne-research/es/research/games.html"><link rel="alternate" hreflang="it" href="https://satou-aaaaa.github.io/carcassonne-research/it/research/games.html"><link rel="alternate" hreflang="pt" href="https://satou-aaaaa.github.io/carcassonne-research/pt/research/games.html"><link rel="alternate" hreflang="nl" href="https://satou-aaaaa.github.io/carcassonne-research/nl/research/games.html"><link rel="alternate" hreflang="pl" href="https://satou-aaaaa.github.io/carcassonne-research/pl/research/games.html"><link rel="alternate" hreflang="ru" href="https://satou-aaaaa.github.io/carcassonne-research/ru/research/games.html"><link rel="alternate" hreflang="zh-Hans" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hans/research/games.html"><link rel="alternate" hreflang="zh-Hant" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hant/research/games.html"><link rel="alternate" hreflang="ko" href="https://satou-aaaaa.github.io/carcassonne-research/ko/research/games.html"><link rel="alternate" hreflang="x-default" href="https://satou-aaaaa.github.io/carcassonne-research/en/research/games.html">
+<script>(function(){var K="site-lang",cur="pl",H={"ja": "../../research/games.html", "en": "../../en/research/games.html", "de": "../../de/research/games.html", "fr": "../../fr/research/games.html", "es": "../../es/research/games.html", "it": "../../it/research/games.html", "pt": "../../pt/research/games.html", "nl": "../../nl/research/games.html", "ru": "../../ru/research/games.html", "zh-Hans": "../../zh-hans/research/games.html", "zh-Hant": "../../zh-hant/research/games.html", "ko": "../../ko/research/games.html"},s=null;function pick(l){l=(l||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))l='zh-hant';else if(/^zh/.test(l))l='zh-hans';else l=l.split('-')[0];var c=[cur].concat(Object.keys(H));for(var i=0;i<c.length;i++)if(c[i].toLowerCase()===l)return c[i];return null}try{s=localStorage.getItem(K)}catch(e){}if(!/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)){var want=s&&(s===cur||H[s])?s:null;if(!want){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];for(var j=0;j<ls.length&&!want;j++)want=pick(ls[j]);want=want||'en'}if(want!==cur&&H[want]){location.replace(H[want]+location.search+location.hash);return}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(a)try{localStorage.setItem(K,a.getAttribute('data-lang'))}catch(e){}var d=document.querySelectorAll('details.langs[open]');for(var k=0;k<d.length;k++)if(!d[k].contains(e.target))d[k].open=false})})();</script>
+<style id="lang-menu">
+details.langs { position: relative; display: inline-block; }
+details.langs > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 3px 10px; border: 1px solid var(--line, #ccc); border-radius: 999px; color: var(--muted, #555); white-space: nowrap; }
+details.langs > summary::-webkit-details-marker { display: none; }
+details.langs > summary::after { content: "▾"; font-size: .8em; }
+details.langs > summary:hover, details.langs > summary:focus-visible { color: var(--ink, #222); border-color: var(--field, #6a8f3a); outline: none; }
+details.langs .langmenu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 100; display: grid; grid-template-columns: repeat(2, minmax(max-content, 1fr)); gap: 2px; padding: 6px; background: var(--paper, #fff); border: 1px solid var(--line, #ccc); border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.18); max-width: calc(100vw - 32px); }
+details.langs .langmenu a { display: flex; align-items: center; min-height: 36px; padding: 2px 12px; border-radius: 8px; color: var(--ink, #222); text-decoration: none; white-space: nowrap; font-size: 14px; }
+details.langs .langmenu a:hover, details.langs .langmenu a:focus-visible { background: var(--line, #eee); outline: none; }
+details.langs .langmenu a[aria-current] { font-weight: 700; box-shadow: inset 3px 0 0 var(--field, #6a8f3a); }
+@media (pointer: coarse), (max-width: 480px) { details.langs > summary, details.langs .langmenu a { min-height: 44px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="site" aria-label="Strony serwisu"><a class="home" href="../">Carcassonne od podstaw</a><a class="p" href="../learn/">Kurs</a><a class="p" href="./" aria-current="true">Badania</a><a class="play" href="../play.html">Zagraj z SI</a><details class="langs p lang"><summary aria-label="Język: Polski"><span aria-hidden="true">🌐</span>Polski</summary><div class="langmenu" role="group" aria-label="Język"><a href="../../research/games.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../en/research/games.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../../de/research/games.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../fr/research/games.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../es/research/games.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../it/research/games.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../../pt/research/games.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../../nl/research/games.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="games.html" hreflang="pl" lang="pl" data-lang="pl" aria-current="true">Polski</a><a href="../../ru/research/games.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../../zh-hans/research/games.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../../zh-hant/research/games.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="../../ko/research/games.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a></div></details><div class="sub" role="group" aria-label="Strony tej części"><a href="./">Spis treści</a><a href="stats.html">W liczbach</a><a href="games.html" aria-current="page">Partie graczy</a></div></nav>
+<header class="hero">
+  <div class="eyebrow">COMMUNITY GAMES</div>
+  <h1>Partie <span class="accent">graczy</span></h1>
+  <p class="lede">Partie z SI przesłane przez graczy do badań. Dotknij jednej, aby otworzyć ją na stronie gry i przechodzić po planszy przyciskami ◀ ▶, albo naciśnij „⏵ Auto”, aby odtworzyć ją w całości. Nie zawierają imion ani innych danych osobowych.</p>
+  <p class="thanks">Wszystkim, którzy przesłali swoje partie: dziękujemy za pomoc w badaniach.</p>
+</header>
+<nav class="pagetoc" id="page-toc" aria-labelledby="page-toc-h"><p class="h" id="page-toc-h">Na tej stronie</p><ol><li><a href="#summary">Podsumowanie</a></li><li><a href="#findings">Notatki badawcze: czego dotąd nauczyły nas partie</a></li><li><a href="#list">Wszystkie partie</a></li><li><a href="#use">Jak wykorzystujemy twoje partie</a></li><li><a href="#data">Pobierz i wykorzystaj dane</a></li><li><a href="#how">Przesyłanie partii i odtwarzanie własnych</a></li></ol></nav>
+
+<section id="summary">
+  <h2>Podsumowanie</h2>
+  <div class="tiles-row" id="stats"></div>
+</section>
+
+<section id="findings">
+  <h2>Notatki badawcze: czego dotąd nauczyły nas partie</h2>
+  <p>Każdy ruch człowieka w otrzymanych partiach jest oceniany przez SI "Silna" ze strony gry, tak samo jak w podpowiedziach. Ruch, który według SI traci <span class="num">3</span> lub więcej punktów, liczymy jako błąd, a poniższe notatki pokazują, gdzie punkty najczęściej uciekają. Są przeliczane automatycznie po nadejściu każdej nowej partii. Oceny SI też nie są dokładne, więc punkty za pojedynczy ruch traktuj orientacyjnie.</p>
+  <p class="note" id="fNote"></p>
+  <p class="lead" id="fLead"></p>
+  <div class="tiles-row" id="fStats"></div>
+  <div id="fBody">
+  <h3>Rodzaje błędów (czym ruch różnił się od najlepszego ruchu SI)</h3>
+  <div class="bars" id="fCats"></div>
+  <h3>Odsetek błędów według fazy gry</h3>
+  <div class="bars" id="fPhases"></div>
+  <h3>Najkosztowniejsze ruchy (dotknij, aby odtworzyć od chwili przed ruchem)</h3>
+  <ol class="games" id="fWorst"></ol>
+  <h3>Szukanie słabości SI</h3>
+  <p id="fAi"></p>
+  <ol class="games" id="fMis"></ol>
+  </div>
+  <p class="note" id="fMeta"></p>
+</section>
+
+<section id="list">
+  <h2>Wszystkie partie</h2>
+  <div class="tools">
+    <label>Poziom SI <select id="fLevel"><option value="">Wszystkie</option></select></label>
+    <label>Wynik <select id="fRes"><option value="">Wszystkie</option><option value="win">Wygrywa człowiek</option><option value="loss">Wygrywa SI</option><option value="draw">Remis</option></select></label>
+    <label>Sortuj <select id="fSort"><option value="new">Najnowsze</option><option value="old">Najstarsze</option><option value="diff">Najlepsze dla człowieka</option></select></label>
+  </div>
+  <form class="tools" id="jump"><label>Otwórz partię nr <input id="jumpNo" type="number" min="1" inputmode="numeric"></label><button type="submit">Odtwórz</button></form>
+  <p class="note" id="count" aria-live="polite"></p>
+  <ol class="games" id="games"></ol>
+  <nav class="pager" id="pager" aria-label="Strony listy partii" hidden>
+    <button type="button" id="pgPrev">← Poprzednie 30</button>
+    <span class="num" id="pgNow"></span>
+    <button type="button" id="pgNext">Następne 30 →</button>
+  </nav>
+  <p class="empty" id="empty" hidden>Nie dotarły jeszcze żadne partie. Zagraj partię na stronie gry i po jej zakończeniu prześlij ją przyciskiem "Prześlij zapis partii".</p>
+  <p class="note" id="loadErr" hidden>Nie udało się wczytać listy partii. Spróbuj ponownie później.</p>
+</section>
+
+<section id="use">
+  <h2>Jak wykorzystujemy twoje partie</h2>
+  <div class="tiles-row" id="useStats"></div>
+  <p>Ludzie grają inaczej niż SI, więc ich partie pokazują jej sytuacje, których jeszcze się nie nauczyła. Sytuacje z każdej otrzymanej partii są dołączane do każdej rundy treningu przez grę ze sobą. Ruchy, po których własna ocena SI gwałtownie spadła (ruchy, których się nie spodziewała), zbieramy w <a href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/docs/results/human_games.md">raporcie o słabościach</a> (GitHub, po japońsku) i wykorzystujemy jako wskazówki do jej ulepszania.</p>
+</section>
+
+<section id="data">
+  <h2>Pobierz i wykorzystaj dane</h2>
+  <p>Każdy może pobrać zebrane zapisy partii i wykorzystać je do badań lub nauki. Licencja to <a href="https://creativecommons.org/licenses/by/4.0/deed.en">CC BY 4.0</a> (możesz je wykorzystywać komercyjnie i przetwarzać, pod warunkiem podania źródła, np. "carcassonne-research – dane partii ludzi z SI (CC BY 4.0)" wraz z odnośnikiem do tego serwisu).</p>
+  <div class="next">
+    <a href="../../human_games.json" download>Pobierz wszystkie partie (JSON)</a>
+    <a class="sub" href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/data/human_games.jsonl">Plik źródłowy (GitHub, jedna partia na wiersz)</a>
+  </div>
+  <p class="note">Format jednej partii: <code>v</code> wersja (1), <code>deck</code> kolejność stosu (71 płytek gry podstawowej bez płytki startowej, jako numery rodzajów płytek), <code>moves</code> ruchy [x, y, obrót, miejsce podwładnego (−1 gdy brak)], <code>human_seat</code> miejsce człowieka (0 pierwszy, 1 drugi), <code>level</code> poziom SI, <code>ai</code> wersja SI, <code>coach</code> tryb dla początkujących, <code>hints</code> liczba podpowiedzi, <code>undos</code> liczba cofnięć, <code>scores</code> wyniki końcowe [pierwszy, drugi]. Numery rodzajów płytek odpowiadają kolejności w <a href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/data/tiles.json">data/tiles.json</a> (od 0). Zapisy nigdy nie są usuwane, a co tydzień kopia zapasowa trafia też w inne miejsce (GitHub Release).</p>
+  <p class="note">Przed przesłaniem przeczytaj <a href="../terms.html">Regulamin i dane</a>. Przesłane partie są publikowane i nie można ich później usunąć.</p>
+</section>
+
+<section id="how">
+  <h2>Przesyłanie partii i odtwarzanie własnych</h2>
+  <p>Po zakończeniu partii na stronie gry w panelu wyniku pojawi się przycisk do przesłania zapisu (bez konta). Zapisy są sprawdzane pod kątem zasad i co rano dodawane do tej listy. Przesyłany jest tylko stos, ruchy, wyniki i poziom SI; żadnych imion.</p>
+  <p>Przesyłanie zależy wyłącznie od ciebie. Bez przesyłania nadal możesz grać i odtwarzać własne partie tak jak dotąd.</p>
+  <p>Własne partie możesz odtwarzać bez przesyłania – przyciskiem "Odtwórz partię" na stronie gry (ta przeglądarka przechowuje 20 ostatnich partii). Użyj "Kopiuj link do odtworzenia", aby pokazać partię znajomemu.</p>
+  <div class="next">
+    <a href="../play.html">Zagraj z SI</a>
+    <a class="sub" href="../learn/ai_tips.html">Lekcje od SI</a>
+  </div>
+</section>
+<nav class="nextread" aria-label="Poprzednia i następna strona"><a class="next" href="../play.html"><span class="k">Dalej</span><span class="t">Zagraj z SI</span><span class="d">Zagraj z silną SI prosto w przeglądarce.</span></a></nav>
+<div class="support">Jeśli ta strona ci pomogła, możesz wesprzeć autora.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Wesprzyj na Ko-fi</a><a class="terms" href="../terms.html">Regulamin i dane</a></div>
+</div>
+<script>
+// 送ってもらった棋譜の一覧（scripts/human_games.py report が docs/human_games/index.json に書く軽い表。1局1行で
+// [強さ, 人の席, 人の得点, AIの得点, 手数, ヒント等あり]）。何千局になっても重くならないよう、30局ずつ並べる。
+// 英語版（docs/en/）からは一つ上を読む。Odtwórzは対戦ページ（play.html#replay=番号、1始まり）が、その局の入ったファイルだけ読む
+(() => {
+  const EN = document.documentElement.lang !== "ja";  // 日本語以外のページは docs/<言語>/ にあるので ../ から読む
+  const SRC = EN ? "../../human_games/index.json" : "../human_games/index.json";
+  const LEVELS = {strong: "Silna", standard: "Standardowa", greedy: "Łatwa", deep: "Sharakusonne"};
+  const PAGE = 30;
+  const $ = id => document.getElementById(id);
+  const stat = (big, label) => `<div class="stat"><b>${big}</b><span>${label}</span></div>`;
+  const fmt = n => n.toLocaleString(document.documentElement.lang === "en" ? "en-US" : document.documentElement.lang);
+  let games = [], page = 0;
+  const diff = r => r[2] - r[3];
+  const resOf = r => diff(r) > 0 ? "win" : diff(r) < 0 ? "loss" : "draw";
+  function draw(keepPage) {
+    const lv = $("fLevel").value, rs = $("fRes").value, sort = $("fSort").value;
+    let list = [];
+    for (let i = 0; i < games.length; i++) {
+      const r = games[i];
+      if ((!lv || r[0] === lv) && (!rs || resOf(r) === rs)) list.push(i);
+    }
+    if (sort === "new") list.reverse();
+    else if (sort === "diff") list.sort((a, b) => diff(games[b]) - diff(games[a]) || b - a);
+    const pages = Math.max(1, Math.ceil(list.length / PAGE));
+    if (!keepPage) page = 0;
+    page = Math.min(Math.max(page, 0), pages - 1);
+    const from = page * PAGE, shown = list.slice(from, from + PAGE);
+    const html = [];
+    for (const i of shown) {
+      const r = games[i], d = diff(r);
+      const res = d > 0 ? "Wygrywa człowiek" : d < 0 ? "Wygrywa SI" : "Remis";
+      const seat = r[1] === 0 ? "człowiek pierwszy" : "człowiek drugi";
+      html.push(`<li><a href="../play.html#replay=${i + 1}"><span class="no">#${i + 1}</span>` +
+        `<span class="sc"><span class="h">Człowiek ${r[2]}</span> − <span class="a">AI ${r[3]}</span></span>` +
+        `<span class="res${d > 0 ? " win" : ""}">${res}</span>` +
+        `<span class="meta">SI: ${LEVELS[r[0]] || r[0]} · ${seat} · ruchy: ${r[4]} <span class="go">▶ Odtwórz</span></span></a></li>`);
+    }
+    $("games").innerHTML = html.join("");
+    $("count").textContent = !games.length ? "" : !list.length ? "Żadna partia nie pasuje do tych filtrów." :
+      `Partie ${fmt(from + 1)}–${fmt(from + shown.length)} z ${fmt(list.length)}`;
+    $("pager").hidden = pages <= 1;
+    $("pgNow").textContent = `${page + 1} / ${pages}`;
+    $("pgPrev").disabled = page === 0; $("pgNext").disabled = page >= pages - 1;
+    $("empty").hidden = games.length > 0;
+    $("jump").hidden = games.length === 0;
+  }
+  function go(step) {
+    page += step; draw(true);
+    $("list").scrollIntoView({block: "start"});
+  }
+  $("pgPrev").onclick = () => go(-1); $("pgNext").onclick = () => go(1);
+  $("jump").onsubmit = e => {
+    e.preventDefault();
+    const n = parseInt($("jumpNo").value, 10);
+    if (!(n >= 1 && n <= games.length)) { $("jumpNo").setCustomValidity(`Wpisz numer od 1 do ${games.length}`); $("jumpNo").reportValidity(); return; }
+    location.href = `../play.html#replay=${n}`;
+  };
+  $("jumpNo").oninput = e => e.target.setCustomValidity("");
+  function summary() {
+    const n = games.length;
+    const win = games.filter(r => diff(r) > 0).length;
+    const avg = n ? games.reduce((s, r) => s + diff(r), 0) / n : 0;
+    $("stats").innerHTML = stat(fmt(n), "Otrzymane partie") + stat(n ? Math.round(100 * win / n) + "%" : "−", "Odsetek wygranych ludzi") +
+      stat(n ? (avg > 0 ? "+" : "") + avg.toFixed(1) : "−", "Średnia różnica dla człowieka");
+    const pos = games.reduce((s, r) => s + r[4], 0);
+    $("useStats").innerHTML = stat(fmt(pos), "Sytuacje użyte w treningu") + stat(fmt(n), "Partie użyte do szukania słabości");
+    $("jumpNo").max = n;
+    for (const k of Object.keys(LEVELS)) if (games.some(r => r[0] === k)) {
+      const o = document.createElement("option"); o.value = k; o.textContent = LEVELS[k]; $("fLevel").appendChild(o);
+    }
+  }
+  $("fLevel").onchange = $("fRes").onchange = $("fSort").onchange = () => draw();
+  // 研究ノート: scripts/human_games.py report が docs/human_findings.json に書く集計（src/carcassonne/human_findings.py）
+  const KIND = {C: "miasto", R: "trakt", F: "pole", M: "klasztor"};
+  const CAT = {
+    no_meeple: "Nie postawiono podwładnego (SI by postawiła)",
+    extra_meeple: "Postawiono podwładnego (SI by go zatrzymała)",
+    other_feature: "Podwładny na innym rodzaju obiektu",
+    placement: "Płytka położona gdzie indziej lub inaczej obrócona",
+    unexplored: "Ruch, którego SI prawie nie rozważała",
+  };
+  const PHASE = {early: "Otwarcie (ruchy 1–24)", middle: "Środek gry (ruchy 25–48)", late: "Końcówka (od ruchu 49)"};
+  const meeple = k => k ? KIND[k] + " – podwładny" : "bez podwładnego";
+  const bar = (label, v, max, text) => `<div class="bar"><span>${label}</span><span class="track"><span class="fill" style="width:${max ? Math.round(100 * v / max) : 0}%"></span></span><span class="v">${text}</span></div>`;
+  const item = (href, no, main, meta) => `<li><a href="${href}"><span class="no">${no}</span><span class="sc">${main}</span><span class="meta">${meta} <span class="go">▶ Odtwórz</span></span></a></li>`;
+  function findings(s) {
+    const n = s.games;
+    if (!n) { $("fNote").textContent = s.pending ? "SI wciąż ocenia otrzymane partie. Wnioski pojawią się tutaj po zakończeniu oceny." : "Nie dotarły jeszcze żadne partie, więc na razie nie ma wniosków."; $("fBody").hidden = true; return; }
+    $("fNote").textContent = s.trend ? `Na podstawie partii: ${n}.` :
+      `Jak dotąd partii: ${n}, więc traktuj to jako przykład tego, co wydarzyło się w tych partiach, a nie jako tendencję. Tendencje podsumujemy, gdy dotrze 10 partii.`;
+    $("fLead").textContent = s.loss_small_per_game > s.loss_bad_per_game ?
+      "Większość straconych punktów nie wzięła się z oczywistych błędów, lecz z małych strat sumujących się ruch po ruchu." :
+      "Większość straconych punktów wzięła się z kilku dużych błędów.";
+    $("fStats").innerHTML = stat(s.bad_per_game, "Błędy na partię") + stat(s.mean_loss, "Średnia strata na ruch (punkty)") +
+      stat(s.loss_bad_per_game, "Punkty stracone przez błędy (na partię)") + stat(s.loss_small_per_game, "Suma małych strat (na partię)");
+    const cmax = Math.max(...Object.values(s.by_cat));
+    $("fCats").innerHTML = Object.entries(s.by_cat).map(([k, v]) => bar(CAT[k], v, cmax, `${v}`)).join("");
+    const rate = p => p.moves ? p.bad / p.moves : 0;
+    const pmax = Math.max(...Object.values(s.by_phase).map(rate));
+    $("fPhases").innerHTML = Object.entries(s.by_phase).map(([k, p]) =>
+      bar(PHASE[k], rate(p), pmax, `${p.bad}/${p.moves} ruchów`)).join("");
+    $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
+      `ok. ${w.loss} pkt straty`, `ruch ${w.ply} · ${CAT[w.cat]} (człowiek: ${meeple(w.mine)} / SI: ${meeple(w.best)})`)).join("");
+    $("fAi").textContent = `Wygrane człowieka: ${s.human_wins} z ${n} partii. Sytuacje, w których ocena SI gwałtownie spadła po ruchu człowieka, to kandydaci na ruchy, które SI nie doceniła. Właśnie tam szukamy słabości SI.`;
+    $("fMis").innerHTML = s.ai_misreads.map(m => item(`../play.html#replay=${m.game}&ply=${m.ply - 1}`, `#${m.game}`,
+      `ocena spadła o ${m.drop} pkt`, `po ruchu ${m.ply} człowieka`)).join("");
+    $("fMeta").textContent = `Oceniała SI: ${s.ai.join(", ")} · aktualizacja ${s.updated}` +
+      (s.pending ? ` · czeka na ocenę: ${fmt(s.pending)} partii (oceniane po kilka, od najstarszych)` : "");
+  }
+  fetch(EN ? "../../human_findings.json" : "../human_findings.json").then(r => r.json()).then(findings)
+    .catch(() => { $("fNote").textContent = "Nie udało się wczytać notatek badawczych. Spróbuj ponownie później."; $("fBody").hidden = true; });
+  fetch(SRC).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(g => { games = Array.isArray(g) ? g : []; summary(); draw(); })
+    .catch(() => { $("loadErr").hidden = false; summary(); });
+})();
+</script>
+<a class="totop" href="#page-toc"><span aria-hidden="true">↑</span>Spis treści</a><script>(function(){var b=document.querySelector('a.totop');if(!b)return;function f(){b.classList.toggle('on',window.scrollY>window.innerHeight)}addEventListener('scroll',f,{passive:true});f()})()</script></body>
+</html>

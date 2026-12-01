@@ -27,7 +27,7 @@ def main() -> None:
         .replace("__SUPPORT__", support_html())
     )
     en = to_english_page(ja, PAGE, "games", nav_html(PAGE), nav_html(PAGE, "en"))
-    write_pair(PAGE, ja, en)
+    write_pair(PAGE, ja, en, name="games")
     print("docs/games.html と docs/en/games.html を書き出しました")
 
 

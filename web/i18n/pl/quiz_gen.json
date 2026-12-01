@@ -1,0 +1,9 @@
+{
+ "都市": "miasto",
+ "道": "trakt",
+ "草原": "pole",
+ "修道院": "klasztor",
+ "、{date} 採用": ", przyjęta {date}",
+ "答えは、対戦ページの「最強」と同じシャラクソンヌ（{name}{when}）で確かめ直したものです。シャラクソンヌは点差ではなく勝つ見込みで考えるAIなので、選択肢ごとにその値も載せています。予想点差は、その前の探索のAIが見積もった値です。シャラクソンヌが別の手を選んだ問題は、見直すまで外しています。": "Odpowiedzi sprawdziliśmy ponownie najsilniejszą SI ze strony gry, Sharakusonne ({name}{when}) – SI opartą na uczeniu głębokim, która myśli szansą na wygraną, a nie punktami; jej ocenę podajemy przy każdej opcji. Przewidywane różnice punktów pochodzą z naszej wcześniejszej SI przeszukującej. Zadania, w których Sharakusonne wybiera inną odpowiedź, są usunięte do czasu przeglądu.",
+ "答えと点差は、対戦ページと同じ最新のAI（{name}{when}）で確かめ直したものです。AIが強くなるたびに確かめ直し、答えが変わった問題は見直すまで外しています。": "Odpowiedzi i różnice punktów sprawdziliśmy ponownie tą samą najnowszą SI co na stronie gry ({name}{when}). Sprawdzamy je za każdym razem, gdy SI staje się silniejsza, a zadania, których odpowiedź się zmieniła, są usunięte do czasu przeglądu."
+}

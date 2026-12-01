@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introducción a Carcassonne</title>
+<meta name="description" content="Aprende el juego de mesa Carcassonne: un curso (reglas, estrategia, lecciones de una IA fuerte, quiz de siguiente jugada), investigación con partidas reales y partidas contra una IA fuerte.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root {
+  --bg: #f1f3ee; --paper: #ffffff; --ink: #1d2620; --muted: #5c6a60; --line: #d5dccf; --field: #2f6b3a;
+  --font-display: "Dela Gothic One", "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #141a16; --paper: #1c241f; --ink: #e6ece6; --muted: #9aa89d; --line: #2e3a32; --field: #7cc48a; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #141a16; --paper: #1c241f; --ink: #e6ece6; --muted: #9aa89d; --line: #2e3a32; --field: #7cc48a; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.8; padding-inline: 16px; padding-block: 0 64px; }
+.wrap { max-width: 760px; margin: 0 auto; }
+header.hero { padding-block: 40px 20px; display: grid; gap: 12px; }
+.eyebrow { font-size: 13px; letter-spacing: .12em; color: var(--muted); font-weight: 700; margin: 0; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(32px, 7vw, 48px); line-height: 1.2; margin: 0; }
+h1 span { color: var(--field); }
+h2 { font-family: var(--font-display); font-weight: 400; font-size: 21px; margin: 32px 0 12px; }
+.lede { margin: 0; max-width: 34em; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.cta a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 1px solid var(--field); }
+.cta a.main { background: var(--field); color: var(--paper); }
+.cta a.sub { background: var(--paper); color: var(--ink); border-color: var(--line); }
+.cta a:hover, .cta a:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
+ul.parts { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+ul.parts a { display: grid; gap: 6px; align-content: start; height: 100%; padding: 18px; background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--field); border-radius: 8px; color: var(--ink); text-decoration: none; }
+ul.parts a:hover, ul.parts a:focus-visible { border-color: var(--field); outline: none; }
+ul.parts b { font-size: 19px; }
+ul.parts small { color: var(--muted); font-size: 14px; line-height: 1.7; }
+ul.parts .go { color: var(--field); font-weight: 700; font-size: 14px; }
+ol.cards, ul.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: step; }
+ol.cards li { counter-increment: step; }
+ol.cards a, ul.cards a { display: grid; grid-template-columns: 44px 1fr; gap: 4px 14px; padding: 16px 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); text-decoration: none; }
+ul.cards a { grid-template-columns: 1fr; }
+ol.cards a:hover, ol.cards a:focus-visible, ul.cards a:hover, ul.cards a:focus-visible { border-color: var(--field); outline: none; }
+ol.cards a::before { content: counter(step); grid-row: span 2; width: 36px; height: 36px; border-radius: 50%; background: var(--field); color: var(--paper); display: grid; place-items: center; font-weight: 700; }
+ol.cards li.finish a::before { content: "★"; }
+ol.cards b, ul.cards b { font-size: 18px; }
+ol.cards small, ul.cards small { color: var(--muted); font-size: 14px; }
+.more { margin-top: 24px; font-size: 14.5px; color: var(--muted); }
+.more a { color: var(--field); }
+
+nav.site { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+nav.site .home { font-weight: 700; margin-right: 6px; color: var(--ink); text-decoration: none; }
+nav.site .groups { display: contents; }
+nav.site a.p { color: var(--muted); text-decoration: none; padding: 3px 10px; border-radius: 999px; }
+nav.site a.p:hover, nav.site a.p:focus-visible { color: var(--ink); background: var(--paper); outline: none; }
+nav.site a.p[aria-current] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--field); border-radius: 0; }
+nav.site a.play { margin-left: auto; color: var(--paper); background: var(--field); font-weight: 700; text-decoration: none; padding: 3px 14px; border-radius: 999px; }
+nav.site a.play:hover, nav.site a.play:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
+nav.site a.play[aria-current] { outline: 2px solid var(--ink); outline-offset: 2px; }
+nav.site a.lang { border: 1px solid var(--line); border-radius: 999px; }
+nav.site .sub { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px 6px; padding-top: 6px; margin-top: 4px; border-top: 1px dashed var(--line); font-size: 13.5px; }
+nav.site .sub a { color: var(--muted); text-decoration: none; padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
+nav.site .sub a:hover, nav.site .sub a:focus-visible { color: var(--ink); border-color: var(--field); outline: none; }
+nav.site .sub a[aria-current="page"] { color: var(--paper); background: var(--field); border-color: var(--field); }
+@media (pointer: coarse) { nav.site a { min-height: 44px; display: inline-flex; align-items: center; } }
+@media (max-width: 480px) { nav.site { gap: 4px; } nav.site .home { margin-right: 2px; } nav.site a.p { padding-inline: 6px; } nav.site a.play { padding-inline: 10px; } nav.site a.lang { padding-inline: 8px; font-size: 12.5px; } nav.site .sub { gap: 4px; } nav.site .sub a { padding-inline: 9px; } }
+/* 共通: 見出しを語の切れ目で折り返す・開閉の見出しを押しやすく */
+h1, h2, h3 { word-break: auto-phrase; overflow-wrap: anywhere; hyphens: auto; }
+code { overflow-wrap: anywhere; }
+summary { padding-block: 6px; }
+/* 共通: ページ下の支援リンク（Ko-fi）。目立ちすぎないよう枠線だけのボタンにする */
+.support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
+.support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
+.support a.terms { margin-left: auto; color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+</style>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Introducción a Carcassonne"><meta property="og:title" content="Introducción a Carcassonne"><meta property="og:description" content="Aprende el juego de mesa Carcassonne: un curso (reglas, estrategia, lecciones de una IA fuerte, quiz de siguiente jugada), investigación con partidas reales y partidas contra una IA fuerte."><meta property="og:url" content="https://satou-aaaaa.github.io/carcassonne-research/es/"><meta property="og:image" content="https://satou-aaaaa.github.io/carcassonne-research/en/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="es_ES"><meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ja" href="https://satou-aaaaa.github.io/carcassonne-research/"><link rel="alternate" hreflang="en" href="https://satou-aaaaa.github.io/carcassonne-research/en/"><link rel="alternate" hreflang="de" href="https://satou-aaaaa.github.io/carcassonne-research/de/"><link rel="alternate" hreflang="fr" href="https://satou-aaaaa.github.io/carcassonne-research/fr/"><link rel="alternate" hreflang="es" href="https://satou-aaaaa.github.io/carcassonne-research/es/"><link rel="alternate" hreflang="it" href="https://satou-aaaaa.github.io/carcassonne-research/it/"><link rel="alternate" hreflang="pt" href="https://satou-aaaaa.github.io/carcassonne-research/pt/"><link rel="alternate" hreflang="nl" href="https://satou-aaaaa.github.io/carcassonne-research/nl/"><link rel="alternate" hreflang="pl" href="https://satou-aaaaa.github.io/carcassonne-research/pl/"><link rel="alternate" hreflang="ru" href="https://satou-aaaaa.github.io/carcassonne-research/ru/"><link rel="alternate" hreflang="zh-Hans" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hans/"><link rel="alternate" hreflang="zh-Hant" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hant/"><link rel="alternate" hreflang="ko" href="https://satou-aaaaa.github.io/carcassonne-research/ko/"><link rel="alternate" hreflang="x-default" href="https://satou-aaaaa.github.io/carcassonne-research/en/">
+<script>(function(){var K="site-lang",cur="es",H={"ja": "../", "en": "../en/", "de": "../de/", "fr": "../fr/", "it": "../it/", "pt": "../pt/", "nl": "../nl/", "pl": "../pl/", "ru": "../ru/", "zh-Hans": "../zh-hans/", "zh-Hant": "../zh-hant/", "ko": "../ko/"},s=null;function pick(l){l=(l||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))l='zh-hant';else if(/^zh/.test(l))l='zh-hans';else l=l.split('-')[0];var c=[cur].concat(Object.keys(H));for(var i=0;i<c.length;i++)if(c[i].toLowerCase()===l)return c[i];return null}try{s=localStorage.getItem(K)}catch(e){}if(!/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)){var want=s&&(s===cur||H[s])?s:null;if(!want){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];for(var j=0;j<ls.length&&!want;j++)want=pick(ls[j]);want=want||'en'}if(want!==cur&&H[want]){location.replace(H[want]+location.search+location.hash);return}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(a)try{localStorage.setItem(K,a.getAttribute('data-lang'))}catch(e){}var d=document.querySelectorAll('details.langs[open]');for(var k=0;k<d.length;k++)if(!d[k].contains(e.target))d[k].open=false})})();</script>
+<style id="lang-menu">
+details.langs { position: relative; display: inline-block; }
+details.langs > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 3px 10px; border: 1px solid var(--line, #ccc); border-radius: 999px; color: var(--muted, #555); white-space: nowrap; }
+details.langs > summary::-webkit-details-marker { display: none; }
+details.langs > summary::after { content: "▾"; font-size: .8em; }
+details.langs > summary:hover, details.langs > summary:focus-visible { color: var(--ink, #222); border-color: var(--field, #6a8f3a); outline: none; }
+details.langs .langmenu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 100; display: grid; grid-template-columns: repeat(2, minmax(max-content, 1fr)); gap: 2px; padding: 6px; background: var(--paper, #fff); border: 1px solid var(--line, #ccc); border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.18); max-width: calc(100vw - 32px); }
+details.langs .langmenu a { display: flex; align-items: center; min-height: 36px; padding: 2px 12px; border-radius: 8px; color: var(--ink, #222); text-decoration: none; white-space: nowrap; font-size: 14px; }
+details.langs .langmenu a:hover, details.langs .langmenu a:focus-visible { background: var(--line, #eee); outline: none; }
+details.langs .langmenu a[aria-current] { font-weight: 700; box-shadow: inset 3px 0 0 var(--field, #6a8f3a); }
+@media (pointer: coarse), (max-width: 480px) { details.langs > summary, details.langs .langmenu a { min-height: 44px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="site" aria-label="Páginas del sitio"><a class="home" href="./">Introducción a Carcassonne</a><a class="p" href="learn/">Curso</a><a class="p" href="research/">Investigación</a><a class="play" href="play.html">Jugar contra la IA</a><details class="langs p lang"><summary aria-label="Idioma: Español"><span aria-hidden="true">🌐</span>Español</summary><div class="langmenu" role="group" aria-label="Idioma"><a href="../" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../en/" hreflang="en" lang="en" data-lang="en">English</a><a href="../de/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="./" hreflang="es" lang="es" data-lang="es" aria-current="true">Español</a><a href="../it/" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../pt/" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../nl/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../pl/" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../zh-hans/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../zh-hant/" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="../ko/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></div></details></nav>
+<header class="hero">
+  <h1>Tu primer <span>Carcassonne</span></h1>
+  <p class="lede">Aprende desde cero y paso a paso Carcassonne, el juego de mesa en el que construyes un mapa con losetas. Puedes jugar contra IA fuertes, como la IA de aprendizaje profundo "Sharakusonne", y aprender con consejos y problemas de práctica basados en partidas de IA fuertes.</p>
+  <div class="cta"><a class="main" href="play.html">Jugar contra la IA</a><a class="sub" href="learn/">Empezar el curso por el capítulo 1</a></div>
+</header>
+<h2>Tres partes</h2>
+<ul class="parts">
+  <li><a href="learn/"><b>Curso</b><small>Cuatro capítulos: reglas, estrategia, lecciones de la IA y un quiz de siguiente jugada. Para principiantes absolutos y para quien quiera mejorar.</small><span class="go">Índice del curso</span></a></li>
+  <li><a href="research/"><b>Investigación</b><small>Lo que aprendimos de partidas IA contra IA y humano contra IA: la ventaja del primer jugador, de dónde salen los puntos y posiciones en las que la gente suele fallar.</small><span class="go">Índice de la investigación</span></a></li>
+  <li><a href="play.html"><b>Jugar contra la IA</b><small>Juega uno contra uno y elige la fuerza, desde la IA de aprendizaje profundo más fuerte, "Sharakusonne", hasta un rival de práctica. No hay que instalar nada. El modo principiante muestra cuántos puntos perdió cada una de tus jugadas.</small><span class="go">Empezar una partida</span></a></li>
+</ul>
+<p class="more">Ruta sugerida: aprende a jugar en el capítulo 1 (Reglas), lee "Cinco cosas que aprender primero" del capítulo 2 (Estrategia), resuelve la serie para principiantes del quiz del capítulo 4 y luego juega contra la IA en modo principiante y repasa las jugadas que te costaron puntos.</p>
+<p class="more">La IA piensa dentro de tu navegador (la más fuerte, Sharakusonne, necesita un navegador con WebGPU, descarga unos 29 MB la primera vez y piensa hasta unos 10 segundos por jugada). Las reglas son las actuales del juego básico (72 losetas). "Carcassonne" es una marca de Hans im Glück; este es un sitio de aficionados no oficial.</p>
+<div class="support">Si este sitio te ha sido útil, puedes apoyar al autor.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Apoyar en Ko-fi</a><a class="terms" href="terms.html">Términos y uso de datos</a></div>
+</div>
+</body>
+</html>

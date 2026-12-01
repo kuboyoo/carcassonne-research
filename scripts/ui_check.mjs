@@ -16,8 +16,10 @@
 //   - 本文の文字が 12px 未満でない、viewport の指定がある（12px 未満は ✗）
 //   - 対戦ページは「新しい対局」から1手置くところまで動かす
 //   - みんなの対局は、棋譜が5000局あっても一覧を分けて並べ、番号で開いた局を再生できる（スマホでも ◀ ▶ が1画面に見える）
-//   - 英語ページ（docs/en/）も点検する。日本語ページは ja-JP、英語ページは en-US のブラウザで開く
-//   - 言語の自動切り替え: en-US のブラウザでトップを開くと英語版へ、ja-JP で英語版を開くと日本語版へ移る
+//   - ほかの言語のページ（docs/en/・docs/de/ …、play.html のあるフォルダ）も点検する。その言語のブラウザ（en-US・de-DE …）で開く。
+//     対局の途中・終局・棋譜5000局の重い点検は日本語・英語だけ（言語によらない作りなので）
+//   - 言語の自動切り替え: en-US のブラウザでトップを開くと英語版へ、ja-JP で英語版を開くと日本語版へ、
+//     de-DE ならドイツ語版へ、対応していない言語（sv-SE）なら英語版へ移る。言語メニューで選んだ言語を覚える
 
 import http from "node:http";
 import fs from "node:fs";
@@ -61,6 +63,21 @@ const TYPES = {
   ".css": "text/css",
 };
 
+// 言語のフォルダ（docs/en/・docs/de/ …）。対戦ページのあるフォルダを言語のフォルダとみなす
+const LANG_DIRS = fs
+  .readdirSync(DOCS, { withFileTypes: true })
+  .filter((e) => e.isDirectory() && fs.existsSync(path.join(DOCS, e.name, "play.html")))
+  .map((e) => e.name)
+  .sort();
+const LOCALES = { en: "en-US", pt: "pt-BR", "zh-hans": "zh-CN", "zh-hant": "zh-TW", ko: "ko-KR" };
+const langDir = (file) => LANG_DIRS.find((d) => file.startsWith(d + "/")) || "";
+// そのページの言語のブラウザ設定
+const localeOf = (file) => {
+  const d = langDir(file);
+  return !d ? "ja-JP" : LOCALES[d] || `${d}-${d.toUpperCase()}`;
+};
+const isHeavy = (file) => ["", "en"].includes(langDir(file));
+
 // 点検するページ（下のフォルダも見る）。古い URL の転送ページ（meta refresh）は除く
 function listPages(prefix) {
   const out = [];
@@ -68,7 +85,7 @@ function listPages(prefix) {
     for (const e of fs.readdirSync(path.join(DOCS, prefix, rel), { withFileTypes: true })) {
       const r = rel + e.name;
       if (e.isDirectory()) {
-        if (r !== "en" && r !== "human_games" && r !== "results") walk(r + "/");
+        if (!LANG_DIRS.includes(r) && r !== "human_games" && r !== "results") walk(r + "/");
       } else if (e.name.endsWith(".html")) {
         const text = fs.readFileSync(path.join(DOCS, prefix, r), "utf8");
         if (!text.includes('http-equiv="refresh"')) out.push(prefix + r);
@@ -289,7 +306,7 @@ async function exerciseMidGame(browser, base, file) {
   const problems = [];
   const ctx = await browser.newContext({
     viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1,
-    locale: file.startsWith("en/") ? "en-US" : "ja-JP",
+    locale: localeOf(file),
   });
   const page = await ctx.newPage();
   page.on("pageerror", (e) => problems.push(`スクリプトエラー: ${String(e).slice(0, 160)}`));
@@ -360,7 +377,7 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
   const problems = [];
   const ctx = await browser.newContext({
     viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1,
-    locale: file.startsWith("en/") ? "en-US" : "ja-JP",
+    locale: localeOf(file),
   });
   const page = await ctx.newPage();
   page.on("pageerror", (e) => problems.push(`スクリプトエラー: ${String(e).slice(0, 160)}`));
@@ -569,11 +586,13 @@ async function main() {
   const shotDir = args.includes("--shots") ? args[args.indexOf("--shots") + 1] : null;
   if (shotDir) fs.mkdirSync(shotDir, { recursive: true });
   const only = args.filter((a) => a.endsWith(".html"));
+  // --langs ja,en: 点検する言語を絞る（tests/test_ui.py は日英だけ。CI の ui ジョブは全言語）
+  const langs = args.includes("--langs") ? args[args.indexOf("--langs") + 1].split(",") : null;
   const pages = only.length
     ? only
     : [
-        ...listPages(""),
-        ...listPages("en/"),
+        ...(!langs || langs.includes("ja") ? listPages("") : []),
+        ...LANG_DIRS.filter((d) => !langs || langs.includes(d)).flatMap((d) => listPages(d + "/")),
       ];
 
   const { chromium } = loadPlaywright();
@@ -595,7 +614,9 @@ async function main() {
     ["ja-JP", "en/learn/quiz.html", "learn/quiz.html"],
     ["ja-JP", "index.html", "index.html"],
     ["ja-JP", "learn/", "learn/"],
-    ["fr-FR", "learn/strategy.html", "en/learn/strategy.html"],
+    ["sv-SE", "learn/strategy.html", "en/learn/strategy.html"],
+    ...LANG_DIRS.filter((d) => d !== "en").map((d) => [localeOf(d + "/"), "learn/strategy.html", `${d}/learn/strategy.html`]),
+    ...LANG_DIRS.filter((d) => d !== "en").map((d) => [localeOf(d + "/"), "en/play.html", `${d}/play.html`]),
     // 古い URL（2026-11-24 に講座 learn/・研究 research/ へ移した）は転送ページで新しい置き場所へ
     ["ja-JP", "rules.html", "learn/rules.html"],
     ["ja-JP", "games.html#findings", "research/games.html#findings"],
@@ -612,6 +633,7 @@ async function main() {
     if (!ok) failed++;
     if (ok && locale === "en-US" && from === "") {
       // 「日本語」を押すと日本語版に移り、以後は英語版に移されない
+      await page.click("nav.site details.langs summary");
       await page.click('nav.site a[data-lang="ja"]');
       await page.waitForLoadState("load");
       await page.goto(base + "learn/rules.html", { waitUntil: "load" });
@@ -633,7 +655,7 @@ async function main() {
         locale,
       }));
     for (const file of pages) {
-      const ctx = await ctxFor(file.startsWith("en/") ? "en-US" : "ja-JP");
+      const ctx = await ctxFor(localeOf(file));
       const page = await ctx.newPage();
       const problems = [];
       page.on("console", (m) => {
@@ -681,7 +703,7 @@ async function main() {
           })());
         for (const b of englishJoins(text)) problems.push(`英文の空白が抜けている: 「${b}」`);
       }
-      if (file.endsWith("play.html") && vp.isMobile) {
+      if (file.endsWith("play.html") && vp.isMobile && isHeavy(file)) {
         const mid = await exerciseMidGame(browser, base, file);
         console.log(`${mid.length ? "✗" : "✓"} ${file} 対局の途中 ${MID_TURNS}手 [iPhone SE 320px]`);
         for (const e of mid) console.log(`    ✗ ${e}`);
@@ -706,8 +728,8 @@ async function main() {
       failed += errs.length ? 1 : 0;
       await page.close();
     }
-    for (const file of pages.filter((f) => f.endsWith("games.html"))) {
-      const errs = await exerciseManyGames(await ctxFor(file.startsWith("en/") ? "en-US" : "ja-JP"), base, file, vp.isMobile);
+    for (const file of pages.filter((f) => f.endsWith("games.html") && isHeavy(f))) {
+      const errs = await exerciseManyGames(await ctxFor(localeOf(file)), base, file, vp.isMobile);
       console.log(`${errs.length ? "✗" : "✓"} ${file} 棋譜${MANY}局 [${vp.name} ${vp.width}px]`);
       for (const e of errs) console.log(`    ✗ ${e}`);
       failed += errs.length ? 1 : 0;

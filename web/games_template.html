@@ -171,13 +171,13 @@ __SUPPORT__
 // [強さ, 人の席, 人の得点, AIの得点, 手数, ヒント等あり]）。何千局になっても重くならないよう、30局ずつ並べる。
 // 英語版（docs/en/）からは一つ上を読む。再生は対戦ページ（play.html#replay=番号、1始まり）が、その局の入ったファイルだけ読む
 (() => {
-  const EN = document.documentElement.lang === "en";
+  const EN = document.documentElement.lang !== "ja";  // 日本語以外のページは docs/<言語>/ にあるので ../ から読む
   const SRC = EN ? "../human_games/index.json" : "human_games/index.json";
   const LEVELS = {strong: "強い", standard: "標準", greedy: "やさしい", deep: "シャラクソンヌ"};
   const PAGE = 30;
   const $ = id => document.getElementById(id);
   const stat = (big, label) => `<div class="stat"><b>${big}</b><span>${label}</span></div>`;
-  const fmt = n => n.toLocaleString(EN ? "en-US" : "ja-JP");
+  const fmt = n => n.toLocaleString(document.documentElement.lang === "en" ? "en-US" : document.documentElement.lang);
   let games = [], page = 0;
   const diff = r => r[2] - r[3];
   const resOf = r => diff(r) > 0 ? "win" : diff(r) < 0 ? "loss" : "draw";

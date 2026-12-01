@@ -1,0 +1,7 @@
+{
+ "強い（自己対戦で学んだ線形評価のAI {name}{adopted}。1手数秒）": "Fuerte (IA de autojuego con evaluación lineal {name}{adopted}; unos segundos por jugada)",
+ "、{date} 採用": ", adoptada el {date}",
+ "標準（NNUE 風の評価つきの軽い探索。1手1秒ほど）": "Normal (búsqueda más ligera con evaluación tipo NNUE; 1 s por jugada aprox.)",
+ "やさしい（目先の点だけを見る練習相手）": "Fácil (rival de práctica que solo mira los puntos inmediatos)",
+ "最強: シャラクソンヌ（深層強化学習AI。WebGPU が必要、1手10秒以内）": "La más fuerte: Sharakusonne (IA de aprendizaje por refuerzo profundo; requiere WebGPU, menos de 10 s por jugada)"
+}

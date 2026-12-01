@@ -34,7 +34,8 @@ pytestmark = pytest.mark.skipif(not _has_playwright(), reason="node と Playwrig
 
 def test_pages_pass_ui_check():
     r = subprocess.run(
-        [NODE, str(ROOT / "scripts" / "ui_check.mjs")],
+        # 全13言語は数分かかるので、ここでは日英だけ（全言語は CI の ui ジョブ）
+        [NODE, str(ROOT / "scripts" / "ui_check.mjs"), "--langs", "ja,en"],
         cwd=ROOT,
         capture_output=True,
         text=True,

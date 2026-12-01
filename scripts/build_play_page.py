@@ -34,7 +34,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from i18n import lang_link, leftover, translate, write_pair
+from i18n import EXTRA, Translator, lang_link, ldir, leftover, translate, write_pair
+from i18n import T as lang_t
 
 from carcassonne.fast import build_tables
 from carcassonne.fast_eval import NF, load_eval
@@ -109,6 +110,7 @@ LEVELS = {
     },
     "greedy": {"label": "やさしい（目先の点だけを見る練習相手）"},
 }
+STRONG_LABEL = "強い（自己対戦で学んだ線形評価のAI {name}{adopted}。1手数秒）"
 LABELS_EN = {
     "strong": "Strong (self-play AI with a linear evaluation {name}{adopted}; a few seconds per move)",
     "standard": "Standard (lighter search with an NNUE-style evaluation; about 1 s per move)",
@@ -130,20 +132,24 @@ def play_data(lang: str = "ja") -> dict:
     info = json.loads((ROOT / CHAMPION).read_text(encoding="utf-8"))
     levels = json.loads(json.dumps(LEVELS))
     adopted = f"、{info['date']} 採用" if info.get("date") else ""
-    levels["strong"]["label"] = (
-        f"強い（自己対戦で学んだ線形評価のAI {info['name']}{adopted}。1手数秒）"
-    )
+    levels["strong"]["label"] = STRONG_LABEL.format(name=info["name"], adopted=adopted)
     if lang == "en":
         adopted = f", adopted {info['date']}" if info.get("date") else ""
         for k, v in LABELS_EN.items():
             levels[k]["label"] = v.format(name=info["name"], adopted=adopted)
+    elif lang != "ja":  # ほかの言語: 日本語の文を対訳表 web/i18n/<言語>/play_gen.json で
+        t = lang_t(lang, "play_gen")
+        adopted = t("、{date} 採用").format(date=info["date"]) if info.get("date") else ""
+        levels["strong"]["label"] = t(STRONG_LABEL).format(name=info["name"], adopted=adopted)
+        for k in ("standard", "greedy"):
+            levels[k]["label"] = t(LEVELS[k]["label"])
     if DEEP_MODEL.exists():
         model = json.loads(DEEP_MODEL.read_text(encoding="utf-8"))
         # 一番強いので選択肢の先頭に置く（R-033: 線形評価の「強い」に 210局 0.938）。既定の選択は「やさしい」のまま
         deep = {
-            "label": DEEP_LABEL[lang],
-            # base: ページから見た docs/deep/ の場所（英語版は日本語版と同じものを読む）
-            "deep": {**DEEP, "base": "../deep/" if lang == "en" else "deep/", "model": model},
+            "label": DEEP_LABEL.get(lang) or lang_t(lang, "play_gen")(DEEP_LABEL["ja"]),
+            # base: ページから見た docs/deep/ の場所（ほかの言語の版も日本語版と同じものを読む）
+            "deep": {**DEEP, "base": "deep/" if lang == "ja" else "../deep/", "model": model},
         }
         levels = {"deep": deep, **levels}
     tables = {name: arr.reshape(-1).tolist() for name, arr in zip(TABLE_NAMES, T)}
@@ -218,9 +224,14 @@ def write_scripts(out: Path, lang: str) -> None:
     )
     for name in COPIES:
         js = (WEB / name).read_text(encoding="utf-8")
-        if lang == "en":
+        if lang != "ja":
             if name == "play_local.js":
-                js = translate(js, "play_local", "js")
+                if lang == "en":
+                    js = translate(js, "play_local", "js")
+                else:
+                    tr = Translator(lang, "play_local")
+                    js = tr.page(js, "js")
+                    tr.finish()
             elif leftover(js, "js"):
                 raise SystemExit(
                     f"web/{name} に日本語の文があります（英語版の対訳表を用意してください）"
@@ -245,6 +256,11 @@ def page(lang: str) -> str:
     if lang == "en":
         html = html.replace('<html lang="ja">', '<html lang="en">', 1)
         html = translate(html, "play")
+    elif lang != "ja":
+        html = html.replace('<html lang="ja">', f'<html lang="{lang}">', 1)
+        tr = Translator(lang, "play")
+        html = tr.page(html)
+        tr.finish()
     return html.replace("__LANG__", lang_link("play.html", lang, "lang"))
 
 
@@ -258,8 +274,9 @@ def write_deep() -> None:
 def build() -> None:
     write_deep()
     write_scripts(DOCS, "ja")
-    write_scripts(DOCS / "en", "en")
-    write_pair("play.html", page("ja"), page("en"))
+    for lang in ("en", *EXTRA):
+        write_scripts(DOCS / ldir(lang), lang)
+    write_pair("play.html", page("ja"), page("en"), {lg: page(lg) for lg in EXTRA})
     print("wrote docs/play.html, docs/en/play.html and their scripts")
 
 

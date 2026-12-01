@@ -1,0 +1,316 @@
+{
+ "s0t48": {
+  "src": "a2ad5aefb9f1",
+  "title": "Chiudere la città o la strada?",
+  "prompt": "Sei Blu. Hai pescato una tessera con un lato di città e un incrocio. Questa tessera può completare la tua città oppure la tua strada.",
+  "explain": [
+   "La risposta è chiudere la città in cui hai due meeple. Contando la tessera che piazzi, diventa una città di 8 tessere con 2 scudi, che vale (8 + 2) × 2 = 20 punti nel momento in cui viene completata. Tornano anche entrambi i meeple.",
+   "Le altre tre mosse piazzano la tessera sulla stessa casella con rotazioni diverse. Ognuna chiude la strada di 3 tessere a 4 tessere, per 4 punti.",
+   "Completare la città dà anche 3 punti a fine partita al contadino nel campo che la tocca (qui, Rosso). Anche togliendo quelli, chiudere la città è di gran lunga meglio."
+  ],
+  "lesson": "Quando puoi completare più di una cosa, confronta prima i punti. Una città completata vale 2 per tessera (e 2 per scudo); una strada 1 per tessera.",
+  "notes": [
+   "La città di 8 tessere è completata per 20 punti. Tornano entrambi i meeple.",
+   "La strada è completata per 4 punti. La grande città resta incompiuta.",
+   "La strada è completata per 4 punti. La grande città resta incompiuta.",
+   "La strada è completata per 4 punti. La grande città resta incompiuta."
+  ]
+ },
+ "s18t15": {
+  "src": "383f41c411b2",
+  "title": "Una città di nessuno",
+  "prompt": "Sei Rosso. Sul tabellone c’è un piccolo pezzo di città che nessuno ha ancora occupato.",
+  "explain": [
+   "Chiudendo quella città con la tessera pescata completi una città di 2 tessere. Metti un meeple sulla parte di città della tua tessera e segni subito 4 punti.",
+   "Un meeple in una città completata torna subito, quindi usarlo non costa nulla. Potresti piazzare la tessera allo stesso modo e mettere invece un contadino nel campo, ma un contadino non torna fino alla fine della partita.",
+   "Quando a una città non occupata manca una tessera per essere completata, la mossa di base è metterci il tuo meeple e prendere i punti."
+  ],
+  "lesson": "Metti un meeple su una città o una strada mentre la completi: fai punti e il meeple torna subito. Sono punti praticamente gratis.",
+  "notes": [
+   "La piccola città è completata per 4 punti. Il meeple torna subito.",
+   "Un contadino nel campo. Per ora vale 3 punti, e il meeple non torna più.",
+   "Inizia una nuova città. Servono ancora altre tessere per completarla.",
+   "Piazza solo la tessera. Nessun punto."
+  ]
+ },
+ "s0t58": {
+  "src": "52c8e2fa0ce8",
+  "title": "Dove costruire il monastero?",
+  "prompt": "Sei Blu, in fase avanzata della partita. Hai pescato un monastero con strada. Hai 2 meeple in mano.",
+  "explain": [
+   "Un monastero è completato quando tutte le 8 caselle attorno sono occupate, e vale 9 punti. Se è incompiuto a fine partita, vale 1 + il numero di tessere attorno.",
+   "Nella casella giusta, 7 caselle attorno sono già occupate, quindi il monaco vale 8 punti appena piazzato e basta un’altra tessera per completarlo. L’altra candidata ha solo 4 vicine occupate, e a questo punto della partita probabilmente non si riempirà.",
+   "Piazzarlo qui collega anche il campo con il tuo contadino al campo con il contadino di Rosso, portando i contadini a 1 contro 1. In parità entrambi segnano i punti pieni, quindi ottieni anche il campo da 6 punti."
+  ],
+  "lesson": "Costruisci i monasteri dove le caselle attorno sono già occupate. Così il monaco è quasi sicuro di fare punti.",
+  "notes": [
+   "Con un monaco. Vale 8 punti ora, e un’altra tessera lo completa (9).",
+   "Stessa casella, ma senza monaco. Guadagni solo il campo in parità.",
+   "Una casella con solo 4 vicine occupate. Per ora vale 5 punti."
+  ]
+ },
+ "s9t30": {
+  "src": "fc97248c6013",
+  "title": "Un solo meeple rimasto",
+  "prompt": "Sei Blu e hai un solo meeple in mano. Hai pescato una tessera con una città su un solo lato.",
+  "explain": [
+   "Iniziare una nuova città è allettante, ma la risposta è non piazzare il meeple e chiudere la tua città di 3 tessere.",
+   "Contando la tessera che piazzi, diventa una città di 4 tessere con 2 scudi: (4 + 2) × 2 = 12 punti. Torna anche il meeple nella città, quindi ne avrai 2 in mano.",
+   "Le altre mosse usano il tuo ultimo meeple per iniziare una nuova città. Per ora vale solo 1 punto, e il meeple resta bloccato finché la città non è completata."
+  ],
+  "lesson": "Quando hai pochi meeple, recuperali completando qualcosa. Punti e meeple tornano insieme.",
+  "notes": [
+   "La città è completata per 12 punti e il meeple torna. Il contadino di Rosso ne prende 3, ma ne vale comunque la pena.",
+   "Inizia una nuova città con il tuo ultimo meeple. Per ora vale 1 punto.",
+   "Inizia una nuova città con il tuo ultimo meeple. Per ora vale 1 punto.",
+   "Inizia una nuova città con il tuo ultimo meeple. Per ora vale 1 punto."
+  ]
+ },
+ "s23t43": {
+  "src": "c1da2a605fdd",
+  "title": "Sfruttare un monastero con strada",
+  "prompt": "Sei Rosso. Hai pescato un monastero con strada. La tua strada è arrivata a 7 tessere. Hai 1 meeple in mano.",
+  "explain": [
+   "Nella casella giusta, la strada del monastero chiude l’estremità della tua strada di 7 tessere, completando una strada di 8 tessere per 8 punti.",
+   "Nello stesso momento puoi mettere un monaco sul monastero. Attorno a questa casella 7 caselle sono occupate, quindi vale 8 punti. Anche se usi il tuo ultimo meeple, il meeple della strada torna, quindi al turno successivo avrai ancora un meeple.",
+   "Potresti piazzare sulla casella vicina e prendere solo il monastero, ma la strada resterebbe incompiuta. Cerca caselle in cui una tessera ti fa guadagnare due cose."
+  ],
+  "lesson": "Una casella in cui una sola tessera completa qualcosa e ti permette di piazzare un nuovo meeple è particolarmente forte.",
+  "notes": [
+   "La strada è completata per 8 punti, e il monaco ne vale altri 8.",
+   "La strada è completata per 8 punti. Il monastero resta vuoto.",
+   "Il monastero vale 8 punti, ma la strada resta incompiuta."
+  ]
+ },
+ "s29t30": {
+  "src": "18a0e2dd6406",
+  "title": "Una città da completare subito",
+  "prompt": "Sei Blu. Hai pescato una tessera con una città su un solo lato. A sinistra c’è una città con uno scudo e il tuo meeple, a una tessera dalla chiusura.",
+  "explain": [
+   "La risposta è chiudere la città a sinistra. Contando la tessera che piazzi, si completa una città di 4 tessere con 1 scudo, che vale subito (4 + 1) × 2 = 10 punti.",
+   "Non avevi meeple in mano, ma il meeple nella città completata torna, quindi dal turno successivo puoi piazzare di nuovo.",
+   "Le altre mosse fanno solo crescere una città di una tessera e non fanno punti in questo turno."
+  ],
+  "lesson": "Prima di tutto, cerca qualcosa che puoi completare subito. Fai punti e il tuo meeple torna anche.",
+  "notes": [
+   "La città di 4 tessere con 1 scudo è completata per 10 punti. Il meeple torna.",
+   "Fa crescere una città solo di una tessera. 0 punti in questo turno.",
+   "Fa crescere una città solo di una tessera. 0 punti in questo turno.",
+   "Fa crescere una città solo di una tessera. 0 punti in questo turno."
+  ]
+ },
+ "s33t32": {
+  "src": "1e2cea964761",
+  "title": "Quando non hai meeple",
+  "prompt": "Sei Blu. Hai pescato una tessera con un lato di città e un incrocio a tre. Né tu né l’avversario avete meeple in mano.",
+  "explain": [
+   "La risposta è chiudere la città con lo scudo dove c’è il tuo meeple. La città di 3 tessere con 1 scudo è completata per (3 + 1) × 2 = 8 punti, e un meeple torna.",
+   "Senza meeple non puoi iniziare nuove città o strade. Completare qualcosa per riaverne uno è la soluzione più rapida.",
+   "Piazzare alla fine della strada avversaria completa la strada di Rosso e gli dà 3 punti."
+  ],
+  "lesson": "Quando non hai meeple in mano, completa un elemento con sopra un tuo meeple per riaverne uno.",
+  "notes": [
+   "La città di 3 tessere con 1 scudo è completata per 8 punti. Un meeple torna.",
+   "Completa solo una strada corta di nessuno. 0 punti.",
+   "Completa la strada dell’avversario, dandogli 3 punti.",
+   "Non completa nulla. 0 punti in questo turno."
+  ]
+ },
+ "s44t24": {
+  "src": "9025928713f2",
+  "title": "Completare il monastero o la città?",
+  "prompt": "Sei Blu. Hai pescato una tessera con un lato di città e una strada curva. 7 delle 8 caselle attorno al tuo monastero sono occupate, e anche la tua piccola città si può chiudere con un’altra tessera.",
+  "explain": [
+   "La risposta è riempire l’ultima casella attorno al monastero. Il monastero è completato per 9 punti, e il meeple torna.",
+   "Anche chiudere la piccola città fa punti, ma è una città di 2 tessere senza scudo, quindi 2 × 2 = 4 punti. I 9 punti del monastero sono di più.",
+   "Questa mossa lascia anche una sola casella vuota attorno all’altro tuo monastero, subito sotto."
+  ],
+  "lesson": "Quando puoi completare due cose, confronta i punti. Un monastero completato vale 9.",
+  "notes": [
+   "Il monastero è completato per 9 punti. Il meeple torna.",
+   "La città di 2 tessere è completata per 4 punti.",
+   "Fa solo crescere una città. 0 punti in questo turno.",
+   "Fa solo crescere una strada. 0 punti in questo turno."
+  ]
+ },
+ "s60t17": {
+  "src": "fa7495778ae6",
+  "title": "Rendi impossibile finire la città avversaria",
+  "prompt": "Sei Rosso, senza meeple in mano. Vicino alla parte alta del tabellone, Blu ha meeple in due città. Quella a destra (2 tessere, 1 scudo) ha bisogno di una sola tessera per essere completata.",
+  "explain": [
+   "La risposta è piazzare la tessera subito sotto la città di Blu in alto a sinistra, estendendo quella città nella casella vuota alla sua destra. Quella casella richiede allora una tessera con strada in alto, città a destra, campo in basso e città a sinistra, e nel mazzo non è rimasta nessuna tessera di quella forma.",
+   "Quella casella era l’ultima apertura della città di Blu a destra. Prima della tua mossa, 2 tessere nel mazzo potevano riempirla, e pescarne una avrebbe permesso a Blu di completare la città e riavere punti e meeple. Dopo questa mossa, né la città a destra né quella estesa in alto a sinistra potranno mai essere completate. I 2 meeple di Blu restano sul tabellone fino alla fine.",
+   "La città in alto a sinistra cresce di una tessera, ma una città incompiuta vale 1 punto per tessera a fine partita, quindi la previsione di Blu sale solo di 1. Le altre scelte estendono solo di una tessera una delle piccole città di Rosso. Quando non hai meeple e hai pochi modi per fare punti, un piazzamento che blocca le città e i meeple avversari funziona bene."
+  ],
+  "lesson": "Trasforma l’apertura di una città avversaria in una casella che nessuna tessera rimasta può riempire, e quella città non sarà mai completata. Nemmeno i suoi meeple torneranno più.",
+  "notes": [
+   "Nessuna delle due città di Blu può più essere completata. I 2 meeple di Blu non torneranno più.",
+   "Estende di una tessera una città di Rosso (2 lati aperti). Alla città di Blu manca ancora una tessera per essere completata.",
+   "Estende di una tessera una città di Rosso (2 lati aperti). Alla città di Blu manca ancora una tessera per essere completata.",
+   "Estende di una tessera una città di Rosso (2 lati aperti). Alla città di Blu manca ancora una tessera per essere completata."
+  ]
+ },
+ "s93t44": {
+  "src": "25cdb722620d",
+  "title": "Far crescere una città chiudendo le aperture",
+  "prompt": "Sei Blu, senza meeple in mano. Hai pescato una tessera città diagonale con uno scudo. Blu ha meeple in due città: una in alto a sinistra (2 tessere, 1 scudo) e una in basso (3 tessere, 1 scudo).",
+  "explain": [
+   "La risposta è piazzare la tessera subito a sinistra della città in alto a sinistra. Quella casella aveva lati di città su due lati, e solo 5 tessere del mazzo potevano entrarci. La tessera che hai pescato è una di queste.",
+   "La città in alto a sinistra diventa di 4 tessere con 2 scudi. Ingloba anche un pezzetto di città non occupato sotto, e i suoi lati aperti scendono da 2 a 1. Nel mazzo ci sono 13 tessere che entrano nell’ultima apertura, quindi il completamento si avvicina.",
+   "Piazzare la tessera sulla città in basso la porta anch’essa a 4 tessere con 2 scudi, ma restano 4 lati aperti ed è ancora lontana dal completamento. Senza meeple in mano, conviene far crescere la città che puoi finire presto e riavere il meeple."
+  ],
+  "lesson": "Quando la stessa tessera può estendere una città in più punti, scegli quello che riduce i lati aperti (riempiendo il buco scomodo in cui entrano poche tessere). La città si avvicina al completamento e punti e meeple tornano prima.",
+  "notes": [
+   "La città in alto a sinistra arriva a 4 tessere e 2 scudi, con 1 solo lato aperto (ci entrano 13 tessere).",
+   "La città in basso arriva a 4 tessere e 2 scudi, ma ha ancora 4 lati aperti.",
+   "La città in basso arriva a 4 tessere e 2 scudi, ma ha ancora 4 lati aperti.",
+   "La città in basso arriva a 4 tessere e 2 scudi, ma ha ancora 4 lati aperti."
+  ]
+ },
+ "s81t29": {
+  "src": "ca6b2d02f747",
+  "title": "Stessa casella, come ruotarla?",
+  "prompt": "Sei Rosso, con un solo meeple in mano. Hai pescato una tessera con una città in un angolo e una strada curva. In alto a destra c’è un pezzetto di città di una tessera che nessuno ha occupato.",
+  "explain": [
+   "La risposta è attaccare la tessera al pezzetto di città in alto a destra, formando una città di 2 tessere, e mettere il tuo meeple in quella città. Ruota la tessera in modo che l’apertura della città sia rivolta verso la casella vuota sopra, dove non ci sono altre tessere attorno.",
+   "La casella sopra ha una sola condizione, un lato di città, quindi ci entrano 23 tessere del mazzo. Ruotando la stessa tessera con l’apertura verso il basso, la casella sotto ha condizioni su tre lati (sopra, sotto e sinistra), quindi ci entrano solo 3 tessere. Un meeple in una città difficile da finire resta fuori dalla tua mano a lungo.",
+   "Potresti piazzare la tessera allo stesso modo senza meeple, o estendere di una tessera la città di Rosso in alto a sinistra, ma in entrambi i casi perdi l’occasione di occupare una nuova città con il tuo ultimo meeple."
+  ],
+  "lesson": "Sulla stessa casella, la rotazione cambia quanto è facile finire una città. Orienta l’apertura della città verso uno spazio libero con poche tessere attorno: ci entreranno più tessere, quindi si chiuderà più facilmente.",
+  "notes": [
+   "Meeple in una città di 2 tessere, apertura verso la casella libera sopra (ci entrano 23 tessere).",
+   "Stesso piazzamento senza meeple. La città resta libera.",
+   "Estende a 2 tessere la città di Rosso in alto a sinistra. Nessun meeple.",
+   "Meeple in una città di 2 tessere, apertura verso la casella sotto (ci entrano solo 3 tessere)."
+  ]
+ },
+ "s97t53": {
+  "src": "0f471a36e006",
+  "title": "Prendersi la grande città condivisa",
+  "prompt": "Sei Rosso, senza meeple in mano. La grande città in basso (9 tessere, 4 scudi) ha un meeple rosso e uno blu. Subito sotto c’è una piccola città (2 tessere, 1 scudo) con un meeple rosso.",
+  "explain": [
+   "La risposta è piazzare la tessera tra la grande città e la piccola città di Rosso, unendole. Si unisce anche la città libera di una tessera lì accanto, formando una città di 13 tessere con 5 scudi.",
+   "La città unita ha 2 meeple rossi e 1 blu. Una città la segna solo chi ha più meeple, quindi ora appartiene solo a Rosso. Anche se la partita finisse ora, una città incompiuta vale 1 per tessera e 1 per scudo, quindi Rosso da solo prende 18 punti e Blu niente. Prima della mossa, Rosso e Blu avrebbero preso entrambi 13 punti dalla città di 9 tessere e 4 scudi.",
+   "Le altre scelte estendono solo di una tessera una piccola città libera sulla destra."
+  ],
+  "lesson": "In una città condivisa, collega un’altra città con un tuo meeple per prendere la maggioranza. Da una parità (entrambi i punti pieni) puoi azzerare la parte dell’avversario.",
+  "notes": [
+   "Forma una città di 13 tessere con 5 scudi, 2 rossi contro 1 blu, quindi la segna solo Rosso. La previsione di Blu cala di 13.",
+   "Estende solo una città libera a 2 tessere.",
+   "Estende solo una città libera a 2 tessere.",
+   "Estende solo una città libera a 2 tessere."
+  ]
+ },
+ "eg_1004_g2_p68": {
+  "src": "36b8f43f66b6",
+  "title": "Blocca la casella della rimonta",
+  "prompt": "Sei Rosso, e nessuno dei due ha più meeple. Il punteggio è 52–39, e se la partita finisse ora sarebbe 89–88, quindi sei avanti di un solo punto. Restano due tessere (un monastero e una città con strada). L’avversario ne pesca una, e l’altra arriva a te come ultima tessera.",
+  "explain": [
+   "La risposta è mettere la strada curva sul bordo destro. Nessun punto cambia, ma la tessera città con strada non entra più nella casella subito sopra.",
+   "Con le altre mosse, se l’avversario pesca la città con strada, la piazza in quella casella e finisce una piccola città. Quella città confina con un campo con il contadino di Blu (3 città finite), quindi Blu guadagna 3 e vince 91–89. Se pesca il monastero vinci comunque, quindi la tua probabilità è del 50%.",
+   "Dopo la risposta non resta nessuna rimonta, qualunque tessera peschi l’avversario, e la partita finisce 90–89 per te. La tua probabilità di vittoria è del 100%."
+  ],
+  "lesson": "Quando sei in vantaggio nel finale, preoccupati meno dei tuoi punti e chiudi prima le caselle in cui le tessere rimaste all’avversario potrebbero ribaltare la partita.",
+  "notes": [
+   "La tessera città con strada non può più andare lì sopra, quindi la casella della rimonta sparisce. 100% di vittoria.",
+   "Nessun punto cambia. Se pesca la città con strada, il campo di Blu guadagna 3 e perdi. 50% di vittoria.",
+   "Nessun punto cambia. Se pesca la città con strada, il campo di Blu guadagna 3 e perdi. 50% di vittoria."
+  ]
+ },
+ "eg_1002_g17_p68": {
+  "src": "5d40d46c00e4",
+  "title": "La città piccola batte quella grande",
+  "prompt": "Sei Rosso, senza meeple in mano. Il punteggio è 28–50, e se la partita finisse ora sarebbe 68–82, quindi sei indietro. Nel mazzo restano due tessere (vedi l’elenco sotto). L’avversario ne pesca una, e l’altra arriva a te come ultima tessera.",
+  "explain": [
+   "La risposta è finire la piccola città di Rosso vicino alla parte alta (3 tessere, 2 scudi). Diventa una città di 4 tessere e 2 scudi da 12 punti, e il meeple di Rosso che c’era torna in mano. Anche la strada sulla nuova tessera si allunga verso destra.",
+   "Se l’avversario pesca la città diagonale con scudo, la tua ultima tessera è la strada curva. Mettila alla fine di quella strada (subito a destra della risposta) e piazza sulla strada il meeple tornato: una strada di 5 tessere per 5 punti. Anche il piccolo campo del tuo contadino si unisce a un campo vicino a due città finite, aggiungendo 3 punti, quindi la partita finisce 83–82 e vinci. Se invece l’avversario pesca la strada curva, l’ultima città diagonale non ti dà nulla e perdi 75–83. La tua probabilità di vittoria è del 50%.",
+   "Finire la grande città di Rosso sul bordo sinistro (8 tessere, 3 scudi) dà subito 22 punti. Ma quella città confina anche con campi con contadini di Blu, quindi la previsione di Blu sale di 6. La tua ultima tessera non può preparare una rimonta, e perdi 83–88 qualunque tessera arrivi."
+  ],
+  "lesson": "Il completamento più grande non è sempre quello giusto. Nel finale, considera la via che ti restituisce un meeple per l’ultima tessera, e i punti che un completamento dà ai contadini avversari.",
+  "notes": [
+   "Finisce una città di 4 tessere e 2 scudi per 12. Il meeple torna per la tua ultima tessera. 50% di vittoria.",
+   "Fa 22 punti subito, ma ne dà 6 ai contadini di Blu. Perdi qualunque tessera arrivi.",
+   "Aggiunge solo 1 punto alla tua previsione. Nessun modo di preparare una rimonta."
+  ]
+ },
+ "eg_1001_g35_p68": {
+  "src": "7c1c6c03e484",
+  "title": "Proteggi la casella di unione",
+  "prompt": "Sei Rosso, e nessuno dei due ha più meeple. Il punteggio è 43–57, e se la partita finisse ora sarebbe 79–83, quindi sei indietro. La tua tessera ha una città su un solo lato. Restano due tessere (una strada curva e una città con strada); l’avversario ne pesca una, e l’altra arriva a te come ultima tessera.",
+  "explain": [
+   "La risposta è la casella subito sotto l’estremità destra della piccola città di Rosso (3 tessere). Nessun punto cambia, ma la strada curva non entra più nella casella vuota subito alla sua sinistra (tra la piccola città di Rosso e la grande città di Blu).",
+   "Se l’avversario pesca la strada curva, la tua ultima tessera è la città con strada. Mettila in quella casella vuota: la città di Rosso si unisce alla città di 7 tessere di Blu in una città di 11 tessere con un meeple rosso e uno blu. Con meeple pari entrambi segnano i punti pieni, quindi Rosso passa da 4 a 15 (+11) e Blu da 10 a 15 (+5). La partita finisce 90–88 per te. Se l’avversario pesca la città con strada, l’ultima strada curva non può fare nulla e perdi 79–83. La tua probabilità di vittoria è del 50%.",
+   "Con le altre mosse, se l’avversario pesca la strada curva, la piazza sulla casella della risposta e la città con strada non entra più nella casella vuota. Perdi qualunque tessera arrivi."
+  ],
+  "lesson": "Una casella da cui puoi unirti alla grande città avversaria è il seme di una rimonta nel finale. Controlla le tessere rimaste e dalle una forma che l’avversario non possa bloccare.",
+  "notes": [
+   "La strada curva non può più riempire la casella vuota, quindi la tua ultima tessera può unire le città. 50% di vittoria.",
+   "Un’altra tessera attorno a un monastero per 1 punto. La casella di unione viene bloccata e perdi qualunque tessera arrivi.",
+   "Un’altra tessera attorno a un monastero per 1 punto. La casella di unione viene bloccata e perdi qualunque tessera arrivi."
+  ]
+ },
+ "eg_1001_g26_p68": {
+  "src": "6c6778dc1f68",
+  "title": "Prima riunisci due contadini",
+  "prompt": "Sei Rosso, e nessuno dei due ha più meeple. Il punteggio è 30–41, e se la partita finisse ora sarebbe 66–73, quindi sei indietro. La tua tessera è un monastero con strada (non hai meeple da piazzare). Restano due tessere; l’avversario ne pesca una, e l’altra arriva a te come ultima tessera.",
+  "explain": [
+   "La risposta è la casella in alto a sinistra che unisce due campi in cui Rosso ha contadini. Il campo unito ha ora due contadini rossi. Per ora nessun punto cambia.",
+   "Se l’avversario pesca la tessera tutta città, la tua ultima tessera è la strada curva. Piazzala subito a sinistra della risposta: unisce il tuo campo con due contadini al campo subito sotto, dove Blu ha un contadino (2 città finite, 6 punti). Un campo lo segna solo chi ha più contadini, quindi il campo unito (3 città finite, 9 punti) è solo di Rosso. Rosso guadagna 3, Blu perde 6, e la partita finisce 69–67 per te. Se l’avversario pesca la strada curva, l’ultima tessera città non può fare nulla e perdi 66–73. La tua probabilità di vittoria è del 50%.",
+   "Con le altre mosse, nemmeno una strada curva finale può prendere il campo di Blu, e perdi 66–73 qualunque tessera arrivi."
+  ],
+  "lesson": "I contadini sono una questione di numeri. Anche senza meeple, unisci prima i tuoi contadini in un unico campo; poi l’ultima tessera può prenderti il campo dell’avversario.",
+  "notes": [
+   "Unisce i campi dei contadini di Rosso in uno con 2 contadini. Una strada curva finale prende poi il campo di Blu. 50% di vittoria.",
+   "Nessun cambiamento nella previsione e nessun modo di preparare una rimonta.",
+   "Nessun cambiamento nella previsione e nessun modo di preparare una rimonta."
+  ]
+ },
+ "eg_1002_g11_p67": {
+  "src": "545c84dc32d0",
+  "title": "L’ultimo meeple va alla maggioranza del campo",
+  "prompt": "Sei Blu, con 1 meeple in mano (Rosso non ne ha). Sei avanti 33–31, ma se la partita finisse ora perderesti 70–78. Il grande campo (4 città finite, 12 punti) ha un contadino rosso e uno blu. Restano due tessere; l’avversario ne pesca una, e l’altra arriva a te come ultima tessera.",
+  "explain": [
+   "La risposta è piazzare la strada curva sul piccolo campo a sinistra e mettere lì il tuo ultimo meeple come contadino. Quel campo non tocca ancora una città finita, quindi per ora vale 0.",
+   "Se l’avversario pesca la tessera città stretta, la tua ultima tessera è il monastero. Piazzalo subito sopra la risposta: il tuo campo si unisce al grande campo, che ora ha 2 contadini blu e 1 rosso. I suoi 12 punti vanno solo a Blu, la previsione di Rosso cala di 12 e la partita finisce 70–66 per Blu. Se l’avversario pesca il monastero, l’ultima città stretta non può fare nulla e perdi 71–79. La tua probabilità di vittoria è del 50%.",
+   "Mettere il meeple sulla strada aggiunge 4 alla tua previsione, ma il grande campo resta in parità 1 a 1, e perdi qualunque tessera arrivi."
+  ],
+  "lesson": "Usa l’ultimo meeple per prendere la maggioranza di un grande campo in parità, non per pochi punti di strada.",
+  "notes": [
+   "Ora un contadino, così l’ultimo monastero può unirsi al grande campo. 50% di vittoria.",
+   "Meeple sulla strada, +4 di previsione. Il campo resta in parità e perdi qualunque tessera arrivi.",
+   "Un’altra tessera attorno a entrambi i monasteri, +1 ciascuno. Perdi qualunque tessera arrivi."
+  ]
+ },
+ "hg_32fb2c41_p68": {
+  "src": "70640b4291a5",
+  "title": "L’ultimo meeple: sul monastero?",
+  "prompt": "Questo problema viene da una partita contro una persona. Sei Rosso, con 1 meeple in mano (anche Blu ne ha 1). Il punteggio è 58–53, ma se la partita finisse ora perderesti 93–107. Hai pescato un monastero senza strada. Restano due tessere (una strada curva e una tessera con un lato di città); l’avversario ne pesca una, e l’altra arriva a te come ultima tessera.",
+  "explain": [
+   "La risposta è piazzare il monastero sulla casella vuota in alto a destra (4 delle sue 8 vicine sono già occupate) e mettere sopra il tuo ultimo meeple come monaco. Il monaco da solo vale 5 punti.",
+   "La chiave è la casella vuota due a sinistra. Se arriva per ultima una strada curva e la piazzi lì, il tuo campo si unisce e guadagna 15 punti (il campo di Blu ne guadagna 3). Se l’avversario pesca la tessera città, la strada curva arriva a te. Con il monaco la partita finisce 116–110 (116–113 anche se l’avversario mette il suo ultimo meeple su una città) e vinci in rimonta. Se l’avversario pesca la strada curva, l’ultima tessera città non può unire il campo e perdi 101–107. La tua probabilità di vittoria è del 50%.",
+   "Se piazzi il monastero sulla stessa casella ma tieni il meeple, unendo il campo allo stesso modo finisce 111–113 dopo che l’avversario ha messo il suo ultimo meeple su una città. Senza i 5 punti del monaco ti mancano 2 punti, e perdi qualunque tessera arrivi. Nella partita reale, il giocatore è andato avanti senza piazzare il meeple qui."
+  ],
+  "lesson": "Nel finale, un meeple rimasto in mano vale 0. Anche pochi punti sicuri possono fare la differenza in una rimonta.",
+  "notes": [
+   "Monaco, +5. Se l’avversario pesca la tessera città, l’ultima strada curva unisce il tuo campo e vinci. 50% di vittoria.",
+   "Stessa casella ma senza meeple. Unendo il campo ti mancano 2 punti e perdi qualunque tessera arrivi.",
+   "Monaco sulla casella vuota in basso. Perdi qualunque tessera arrivi (0% di vittoria)."
+  ]
+ },
+ "hg_0165c01d_p70": {
+  "src": "118c1d690aba",
+  "title": "Ultima tessera, ultimo meeple",
+  "prompt": "Questo problema viene da una partita contro una persona. Sei Rosso, con 1 meeple in mano (Blu non ne ha). Il punteggio è 59–28, e se la partita finisse ora saresti avanti 95–84, quindi la vittoria è già decisa. Hai pescato l’ultima tessera della partita, una strada curva.",
+  "explain": [
+   "La risposta è piazzare la strada curva sulla casella vuota in alto a destra e mettere il tuo ultimo meeple nel campo come contadino. Il solo piazzamento della tessera aggiunge 2 alla tua strada e 1 al tuo monastero. Il campo del contadino tocca una città finita, quindi altri 3. La partita finisce 101–84, con 17 punti di scarto.",
+   "Dopo l’ultima tessera non ci sono altri turni. Un meeple rimasto in mano vale 0, ma un meeple sul tabellone fa punti a fine partita se lì hai la maggioranza, anche su una strada, città o monastero incompiuti, o in un campo. Se c’è un posto dove metterlo, conviene piazzarlo.",
+   "Sulla stessa casella senza meeple, la partita finisce 98–84 (14 punti). Mettendo il meeple su una strada nella casella vuota in basso a sinistra finisce 99–84 (15 punti). Nella partita reale, il giocatore ha finito senza piazzare il meeple."
+  ],
+  "lesson": "Anche con l’ultima tessera, piazza il meeple che hai in mano. Un meeple non piazzato a fine partita vale 0.",
+  "notes": [
+   "Stessa casella con un contadino, +3. Finisce con 17 punti di scarto.",
+   "Stessa casella, nessun meeple. Finisce con 14 punti di scarto.",
+   "Meeple sulla strada nella casella vuota in basso a sinistra. Finisce con 15 punti di scarto."
+  ]
+ }
+}

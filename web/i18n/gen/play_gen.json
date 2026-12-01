@@ -1,0 +1,7 @@
+{
+ "強い（自己対戦で学んだ線形評価のAI {name}{adopted}。1手数秒）": "Strong (self-play AI with a linear evaluation {name}{adopted}; a few seconds per move)",
+ "、{date} 採用": ", adopted {date}",
+ "標準（NNUE 風の評価つきの軽い探索。1手1秒ほど）": "Standard (lighter search with an NNUE-style evaluation; about 1 s per move)",
+ "やさしい（目先の点だけを見る練習相手）": "Easy (practice opponent that only looks at immediate points)",
+ "最強: シャラクソンヌ（深層強化学習AI。WebGPU が必要、1手10秒以内）": "Strongest: Sharakusonne (deep reinforcement learning AI; needs WebGPU, under 10 s per move)"
+}

@@ -1,0 +1,316 @@
+{
+ "s0t48": {
+  "src": "a2ad5aefb9f1",
+  "title": "Fermer la ville ou la route ?",
+  "prompt": "Vous êtes Bleu. Vous avez pioché une tuile avec un bord de ville et un carrefour. Cette tuile peut compléter soit votre ville, soit votre route.",
+  "explain": [
+   "La réponse est de fermer la ville où vous avez deux meeples. Avec la tuile posée, elle devient une ville de 8 tuiles avec 2 blasons, qui rapporte (8 + 2) × 2 = 20 points dès qu’elle est complétée. Les deux meeples reviennent aussi.",
+   "Les trois autres coups posent la tuile sur la même case avec d’autres orientations. Chacun ferme la route de 3 tuiles à 4 tuiles, pour 4 points.",
+   "Compléter la ville donne aussi 3 points en fin de partie au paysan du pré qui la touche (ici Rouge). Même en retranchant cela, fermer la ville est bien meilleur."
+  ],
+  "lesson": "Quand vous pouvez compléter plusieurs choses, comparez d’abord les points. Une ville complétée rapporte 2 par tuile (et 2 par blason) ; une route, 1 par tuile.",
+  "notes": [
+   "La ville de 8 tuiles est complétée pour 20 points. Les deux meeples reviennent.",
+   "La route est complétée pour 4 points. La grande ville reste inachevée.",
+   "La route est complétée pour 4 points. La grande ville reste inachevée.",
+   "La route est complétée pour 4 points. La grande ville reste inachevée."
+  ]
+ },
+ "s18t15": {
+  "src": "383f41c411b2",
+  "title": "Une ville sans propriétaire",
+  "prompt": "Vous êtes Rouge. Sur le plateau se trouve un petit morceau de ville que personne n’a encore occupé.",
+  "explain": [
+   "Fermer cette ville avec la tuile piochée complète une ville de 2 tuiles. Placez un meeple sur la partie ville de votre tuile et vous marquez 4 points sur-le-champ.",
+   "Un meeple dans une ville complétée revient aussitôt : l’utiliser ne coûte donc rien. Vous pourriez poser la tuile de la même façon et mettre plutôt un paysan dans le pré, mais un paysan ne revient qu’à la fin de la partie.",
+   "Quand une ville libre est à une tuile de sa complétion, le coup de base est d’y placer votre meeple et de prendre simplement les points."
+  ],
+  "lesson": "Placez un meeple sur une ville ou une route au moment où vous la complétez : vous marquez et le meeple revient aussitôt. Ces points sont pratiquement gratuits.",
+  "notes": [
+   "La petite ville est complétée pour 4 points. Le meeple revient aussitôt.",
+   "Un paysan dans le pré. Vaut 3 points pour l’instant, et le meeple ne revient jamais.",
+   "Fonde une nouvelle ville. Il faut encore d’autres tuiles pour la compléter.",
+   "Pose seulement la tuile. Aucun point."
+  ]
+ },
+ "s0t58": {
+  "src": "52c8e2fa0ce8",
+  "title": "Où construire l’abbaye ?",
+  "prompt": "Vous êtes Bleu, en fin de partie. Vous avez pioché une abbaye avec route. Vous avez 2 meeples en réserve.",
+  "explain": [
+   "Une abbaye est complétée quand les 8 cases qui l’entourent sont remplies, et rapporte alors 9 points. Inachevée à la fin, elle rapporte 1 + le nombre de tuiles qui l’entourent.",
+   "Au bon emplacement, 7 des cases voisines sont déjà remplies : le moine vaut 8 points dès qu’il est placé, et une tuile de plus complète l’abbaye. L’autre candidat n’a que 4 voisines remplies, et si tard dans la partie, elle ne se remplira sans doute pas.",
+   "Poser ici relie aussi le pré de votre paysan à celui du paysan de Rouge : 1 paysan contre 1. En cas d’égalité, les deux joueurs marquent la totalité : vous obtenez donc aussi le pré à 6 points."
+  ],
+  "lesson": "Construisez les abbayes là où les alentours sont déjà remplis. Le moine est alors presque sûr de marquer.",
+  "notes": [
+   "Avec un moine. Vaut 8 points maintenant, et une tuile de plus la complète (9).",
+   "Même emplacement, mais sans moine. Vous ne gagnez que le pré partagé.",
+   "Un emplacement avec seulement 4 voisines remplies. Vaut 5 points pour l’instant."
+  ]
+ },
+ "s9t30": {
+  "src": "fc97248c6013",
+  "title": "Un dernier meeple",
+  "prompt": "Vous êtes Bleu, avec un seul meeple en réserve. Vous avez pioché une tuile avec de la ville sur un seul bord.",
+  "explain": [
+   "Fonder une nouvelle ville est tentant, mais la réponse est de ne placer aucun meeple et de fermer votre ville de 3 tuiles.",
+   "Avec la tuile posée, elle devient une ville de 4 tuiles avec 2 blasons : (4 + 2) × 2 = 12 points. Le meeple de la ville revient aussi : vous en aurez 2 en réserve.",
+   "Les autres coups utilisent votre dernier meeple pour fonder une nouvelle ville. Cela ne vaut que 1 point pour l’instant, et le meeple reste bloqué jusqu’à la complétion de la ville."
+  ],
+  "lesson": "Quand vous manquez de meeples, récupérez-les en complétant quelque chose. Les points et les meeples reviennent ensemble.",
+  "notes": [
+   "La ville est complétée pour 12 points, et le meeple revient. Le paysan de Rouge gagne 3 points, mais cela en vaut la peine.",
+   "Fonde une nouvelle ville avec votre dernier meeple. Vaut 1 point pour l’instant.",
+   "Fonde une nouvelle ville avec votre dernier meeple. Vaut 1 point pour l’instant.",
+   "Fonde une nouvelle ville avec votre dernier meeple. Vaut 1 point pour l’instant."
+  ]
+ },
+ "s23t43": {
+  "src": "c1da2a605fdd",
+  "title": "Tirer parti d’une abbaye avec route",
+  "prompt": "Vous êtes Rouge. Vous avez pioché une abbaye avec route. Votre route atteint 7 tuiles. Vous avez 1 meeple en réserve.",
+  "explain": [
+   "Sur la bonne case, la route de l’abbaye ferme l’extrémité de votre route de 7 tuiles, ce qui complète une route de 8 tuiles pour 8 points.",
+   "En même temps, vous pouvez placer un moine sur l’abbaye. 7 cases autour de cet emplacement sont remplies : il vaut 8 points. Même si vous utilisez votre dernier meeple, le meeple de la route revient : vous aurez encore un meeple au tour suivant.",
+   "Vous pourriez poser sur la case voisine et ne prendre que l’abbaye, mais la route resterait inachevée. Cherchez les emplacements où une tuile vous rapporte deux choses."
+  ],
+  "lesson": "Un emplacement où une même tuile complète quelque chose et vous permet de placer un nouveau meeple est particulièrement fort.",
+  "notes": [
+   "La route est complétée pour 8 points, et le moine en vaut 8 de plus.",
+   "La route est complétée pour 8 points. L’abbaye reste vide.",
+   "L’abbaye vaut 8 points, mais la route reste inachevée."
+  ]
+ },
+ "s29t30": {
+  "src": "18a0e2dd6406",
+  "title": "Une ville à compléter tout de suite",
+  "prompt": "Vous êtes Bleu. Vous avez pioché une tuile avec de la ville sur un seul bord. À gauche se trouve une ville avec un blason et votre meeple, à une tuile de sa fermeture.",
+  "explain": [
+   "La réponse est de fermer la ville de gauche. Avec la tuile posée, une ville de 4 tuiles avec 1 blason est complétée, et rapporte aussitôt (4 + 1) × 2 = 10 points.",
+   "Vous n’aviez plus de meeple en réserve, mais le meeple de la ville complétée revient : vous pourrez en placer de nouveau dès le tour suivant.",
+   "Les autres coups ne font qu’agrandir une ville d’une tuile et ne rapportent rien ce tour-ci."
+  ],
+  "lesson": "Cherchez d’abord ce que vous pouvez compléter tout de suite. Vous marquez, et votre meeple revient aussi.",
+  "notes": [
+   "La ville de 4 tuiles avec 1 blason est complétée pour 10 points. Le meeple revient.",
+   "Agrandit seulement une ville d’une tuile. 0 point ce tour-ci.",
+   "Agrandit seulement une ville d’une tuile. 0 point ce tour-ci.",
+   "Agrandit seulement une ville d’une tuile. 0 point ce tour-ci."
+  ]
+ },
+ "s33t32": {
+  "src": "1e2cea964761",
+  "title": "Quand on n’a plus de meeple",
+  "prompt": "Vous êtes Bleu. Vous avez pioché une tuile avec un bord de ville et un embranchement à trois voies. Ni vous ni l’adversaire n’avez de meeple en réserve.",
+  "explain": [
+   "La réponse est de fermer la ville avec blason où se trouve votre meeple. La ville de 3 tuiles avec 1 blason est complétée pour (3 + 1) × 2 = 8 points, et un meeple revient.",
+   "Sans meeple, vous ne pouvez fonder ni ville ni route. Compléter quelque chose pour en récupérer un est le remède le plus rapide.",
+   "Poser au bout de la route adverse complète la route de Rouge et lui donne 3 points."
+  ],
+  "lesson": "Quand vous n’avez plus de meeple en réserve, complétez une zone où se trouve votre meeple pour le récupérer.",
+  "notes": [
+   "La ville de 3 tuiles avec 1 blason est complétée pour 8 points. Un meeple revient.",
+   "Complète seulement une courte route sans propriétaire. 0 point.",
+   "Complète la route adverse et lui donne 3 points.",
+   "Ne complète rien. 0 point ce tour-ci."
+  ]
+ },
+ "s44t24": {
+  "src": "9025928713f2",
+  "title": "Compléter l’abbaye ou la ville ?",
+  "prompt": "Vous êtes Bleu. Vous avez pioché une tuile avec un bord de ville et une route courbe. 7 des 8 cases autour de votre abbaye sont remplies, et votre petite ville peut aussi être fermée avec une tuile de plus.",
+  "explain": [
+   "La réponse est de remplir la dernière case autour de l’abbaye. L’abbaye est complétée pour 9 points, et le meeple revient.",
+   "Fermer la petite ville rapporte aussi, mais c’est une ville de 2 tuiles sans blason : 2 × 2 = 4 points. Les 9 points de l’abbaye valent plus.",
+   "Ce coup ne laisse aussi qu’une case vide autour de votre autre abbaye, juste en dessous."
+  ],
+  "lesson": "Quand vous pouvez compléter deux choses, comparez les points. Une abbaye complétée vaut 9.",
+  "notes": [
+   "L’abbaye est complétée pour 9 points. Le meeple revient.",
+   "La ville de 2 tuiles est complétée pour 4 points.",
+   "Agrandit seulement une ville. 0 point ce tour-ci.",
+   "Agrandit seulement une route. 0 point ce tour-ci."
+  ]
+ },
+ "s60t17": {
+  "src": "fa7495778ae6",
+  "title": "Rendre la ville adverse impossible à finir",
+  "prompt": "Vous êtes Rouge, sans meeple en réserve. En haut du plateau, Bleu a des meeples dans deux villes. Celle de droite (2 tuiles, 1 blason) n’a plus besoin que d’une tuile pour être complétée.",
+  "explain": [
+   "La réponse est de poser la tuile juste sous la ville de Bleu en haut à gauche, en prolongeant cette ville dans la case vide à sa droite. Cette case exige alors une tuile avec une route en haut, de la ville à droite, un pré en bas et de la ville à gauche, et il ne reste aucune tuile de cette forme dans la pile.",
+   "Cette case était la dernière ouverture de la ville de Bleu à droite. Avant votre coup, 2 tuiles de la pile pouvaient la combler, et en piocher une aurait permis à Bleu de compléter la ville et de récupérer les points et le meeple. Après ce coup, ni la ville de droite ni la ville prolongée en haut à gauche ne pourront jamais être complétées. Les 2 meeples de Bleu restent sur le plateau jusqu’à la fin.",
+   "La ville en haut à gauche grandit d’une tuile, mais une ville inachevée vaut 1 point par tuile à la fin : la projection de Bleu ne monte donc que de 1. Les autres choix prolongent seulement d’une tuile une des petites villes de Rouge. Quand vous n’avez plus de meeple et peu de moyens de marquer, une pose qui bloque les villes et les meeples adverses est efficace."
+  ],
+  "lesson": "Transformez l’ouverture d’une ville adverse en une case qu’aucune tuile restante ne peut combler, et cette ville ne sera jamais complétée. Ses meeples ne reviendront jamais non plus.",
+  "notes": [
+   "Aucune des deux villes de Bleu ne peut plus être complétée. Les 2 meeples de Bleu ne reviendront jamais.",
+   "Prolonge une ville de Rouge d’une tuile (2 bords ouverts). La ville de Bleu reste à une tuile de sa complétion.",
+   "Prolonge une ville de Rouge d’une tuile (2 bords ouverts). La ville de Bleu reste à une tuile de sa complétion.",
+   "Prolonge une ville de Rouge d’une tuile (2 bords ouverts). La ville de Bleu reste à une tuile de sa complétion."
+  ]
+ },
+ "s93t44": {
+  "src": "25cdb722620d",
+  "title": "Agrandir une ville en fermant ses ouvertures",
+  "prompt": "Vous êtes Bleu, sans meeple en réserve. Vous avez pioché une tuile de ville en diagonale avec un blason. Bleu a des meeples dans deux villes : une en haut à gauche (2 tuiles, 1 blason) et une en bas (3 tuiles, 1 blason).",
+  "explain": [
+   "La réponse est de poser la tuile juste à gauche de la ville en haut à gauche. Cette case avait des bords de ville sur deux côtés, et seules 5 tuiles de la pile pouvaient y entrer. La tuile piochée en fait partie.",
+   "La ville en haut à gauche passe à 4 tuiles avec 2 blasons. Elle absorbe aussi un bout de ville libre en dessous, et ses bords ouverts passent de 2 à 1. La pile contient 13 tuiles qui conviennent à la dernière ouverture : la complétion approche.",
+   "Poser la tuile sur la ville du bas la porte aussi à 4 tuiles avec 2 blasons, mais elle garde 4 bords ouverts et reste loin de sa complétion. Sans meeple en réserve, mieux vaut agrandir la ville que vous pouvez bientôt finir et récupérer votre meeple."
+  ],
+  "lesson": "Quand une même tuile peut prolonger une ville à plusieurs endroits, choisissez celui qui réduit les bords ouverts (en comblant le trou gênant où peu de tuiles entrent). La ville se rapproche de sa complétion, et les points et le meeple reviennent plus tôt.",
+  "notes": [
+   "La ville en haut à gauche passe à 4 tuiles, 2 blasons, avec un seul bord ouvert (13 tuiles conviennent).",
+   "La ville du bas passe à 4 tuiles, 2 blasons, toujours avec 4 bords ouverts.",
+   "La ville du bas passe à 4 tuiles, 2 blasons, toujours avec 4 bords ouverts.",
+   "La ville du bas passe à 4 tuiles, 2 blasons, toujours avec 4 bords ouverts."
+  ]
+ },
+ "s81t29": {
+  "src": "ca6b2d02f747",
+  "title": "Même case, quelle orientation ?",
+  "prompt": "Vous êtes Rouge, avec un dernier meeple en réserve. Vous avez pioché une tuile avec une ville dans un coin et une route courbe. En haut à droite se trouve un bout de ville d’une tuile que personne n’a occupé.",
+  "explain": [
+   "La réponse est d’accoler la tuile au bout de ville en haut à droite pour former une ville de 2 tuiles, et d’y placer votre meeple. Tournez la tuile pour que l’ouverture de la ville donne sur la case vide du dessus, sans autres tuiles autour.",
+   "La case du dessus n’a qu’une contrainte, un bord de ville : 23 tuiles de la pile y conviennent. Tournez la même tuile pour que l’ouverture donne vers le bas, et la case du dessous a des contraintes sur trois côtés (haut, bas et gauche) : seules 3 tuiles conviennent. Un meeple dans une ville difficile à finir reste longtemps hors de votre réserve.",
+   "Vous pourriez poser la tuile de la même façon sans meeple, ou prolonger d’une tuile la ville de Rouge en haut à gauche, mais dans les deux cas vous manquez l’occasion d’occuper une nouvelle ville avec votre dernier meeple."
+  ],
+  "lesson": "Sur une même case, l’orientation change la facilité à finir une ville. Tournez l’ouverture de la ville vers un espace dégagé avec peu de tuiles autour : plus de tuiles y conviendront, et elle se fermera plus facilement.",
+  "notes": [
+   "Meeple dans une ville de 2 tuiles, ouverture vers la case dégagée du dessus (23 tuiles conviennent).",
+   "Même pose sans meeple. La ville reste libre.",
+   "Prolonge à 2 tuiles la ville de Rouge en haut à gauche. Sans meeple.",
+   "Meeple dans une ville de 2 tuiles, ouverture vers la case du dessous (seulement 3 tuiles conviennent)."
+  ]
+ },
+ "s97t53": {
+  "src": "0f471a36e006",
+  "title": "Prendre la grande ville partagée",
+  "prompt": "Vous êtes Rouge, sans meeple en réserve. La grande ville du bas (9 tuiles, 4 blasons) contient un meeple rouge et un meeple bleu. Juste en dessous se trouve une petite ville (2 tuiles, 1 blason) avec un meeple rouge.",
+  "explain": [
+   "La réponse est de poser la tuile entre la grande ville et la petite ville de Rouge pour les relier. La ville d’une tuile libre voisine les rejoint aussi : on obtient une ville de 13 tuiles avec 5 blasons.",
+   "La ville réunie contient 2 meeples rouges et 1 bleu. Seul le camp qui a le plus de meeples marque une ville : elle appartient donc désormais à Rouge seul. Même si la partie s’arrêtait maintenant, une ville inachevée rapporte 1 par tuile et 1 par blason : Rouge seul obtient 18 points et Bleu rien. Avant le coup, Rouge et Bleu devaient tous deux obtenir 13 points de la ville de 9 tuiles et 4 blasons.",
+   "Les autres choix prolongent seulement d’une tuile une petite ville libre, sur la droite."
+  ],
+  "lesson": "Dans une ville partagée, reliez une autre ville contenant votre meeple pour prendre la majorité. Depuis une égalité (les deux marquent la totalité), vous pouvez réduire la part de l’adversaire à zéro.",
+  "notes": [
+   "Forme une ville de 13 tuiles avec 5 blasons, 2 rouges contre 1 bleu : seul Rouge la marque. La projection de Bleu baisse de 13.",
+   "Prolonge seulement une ville libre à 2 tuiles.",
+   "Prolonge seulement une ville libre à 2 tuiles.",
+   "Prolonge seulement une ville libre à 2 tuiles."
+  ]
+ },
+ "eg_1004_g2_p68": {
+  "src": "36b8f43f66b6",
+  "title": "Bloquer la case de la remontée",
+  "prompt": "Vous êtes Rouge, et aucun joueur n’a plus de meeple. Le score est de 52–39, et si la partie s’arrêtait maintenant, il serait de 89–88 : vous menez d’un seul point. Il reste deux tuiles (une abbaye et une ville avec route). L’adversaire en pioche une, et l’autre vous revient comme dernière tuile.",
+  "explain": [
+   "La réponse est de poser la route courbe sur le bord droit. Aucun point ne change, mais la tuile ville avec route ne peut plus entrer dans la case juste au-dessus.",
+   "Avec les autres coups, si l’adversaire pioche la ville avec route, il la pose dans cette case et finit une petite ville. Cette ville borde un pré où se trouve le paysan de Bleu (3 villes finies) : Bleu gagne 3 points et l’emporte 91–89. S’il pioche l’abbaye, vous gagnez quand même : vos chances sont de 50 %.",
+   "Après la bonne réponse, aucune remontée n’est possible quelle que soit la tuile piochée par l’adversaire, et la partie se termine 90–89 en votre faveur. Vos chances de victoire sont de 100 %."
+  ],
+  "lesson": "Quand vous menez en fin de partie, souciez-vous moins de vos propres points et fermez d’abord les cases où les tuiles restantes de l’adversaire pourraient renverser la partie.",
+  "notes": [
+   "La tuile ville avec route ne peut plus aller au-dessus : la case de la remontée disparaît. 100 % de victoire.",
+   "Aucun point ne change. S’il pioche la ville avec route, le pré de Bleu gagne 3 points et vous perdez. 50 % de victoire.",
+   "Aucun point ne change. S’il pioche la ville avec route, le pré de Bleu gagne 3 points et vous perdez. 50 % de victoire."
+  ]
+ },
+ "eg_1002_g17_p68": {
+  "src": "5d40d46c00e4",
+  "title": "La petite ville bat la grande",
+  "prompt": "Vous êtes Rouge, sans meeple en réserve. Le score est de 28–50, et si la partie s’arrêtait maintenant, il serait de 68–82 : vous êtes mené. Il reste deux tuiles dans la pile (voir la liste ci-dessous). L’adversaire en pioche une, et l’autre vous revient comme dernière tuile.",
+  "explain": [
+   "La réponse est de finir la petite ville de Rouge près du haut (3 tuiles, 2 blasons). Elle devient une ville de 4 tuiles et 2 blasons qui rapporte 12 points, et le meeple de Rouge qui s’y trouve revient dans votre réserve. La route de la nouvelle tuile se prolonge aussi vers la droite.",
+   "Si l’adversaire pioche la ville en diagonale avec blason, votre dernière tuile est la route courbe. Posez-la au bout de cette route (juste à droite de la bonne réponse) et placez le meeple récupéré sur la route : une route de 5 tuiles pour 5 points. Le petit pré de votre paysan rejoint aussi un pré voisin de deux villes finies, ce qui ajoute 3 points : la partie se termine 83–82 et vous gagnez. Si l’adversaire pioche plutôt la route courbe, la dernière ville en diagonale ne vous rapporte rien et vous perdez 75–83. Vos chances de victoire sont de 50 %.",
+   "Finir la grande ville de Rouge sur le bord gauche (8 tuiles, 3 blasons) rapporte 22 points aussitôt. Mais cette ville borde aussi des prés où se trouvent des paysans de Bleu : la projection de Bleu augmente de 6. Votre dernière tuile ne peut plus préparer de remontée, et vous perdez 83–88 quelle que soit la tuile."
+  ],
+  "lesson": "La plus grosse complétion n’est pas toujours la bonne. En fin de partie, comptez le chemin qui vous rend un meeple pour votre dernière tuile, et les points qu’une complétion donne aux paysans adverses.",
+  "notes": [
+   "Finit une ville de 4 tuiles et 2 blasons pour 12 points. Le meeple revient pour votre dernière tuile. 50 % de victoire.",
+   "Rapporte 22 points aussitôt, mais en donne 6 aux paysans de Bleu. Vous perdez quelle que soit la tuile.",
+   "N’ajoute que 1 point à votre projection. Aucun moyen de préparer une remontée."
+  ]
+ },
+ "eg_1001_g35_p68": {
+  "src": "7c1c6c03e484",
+  "title": "Protéger la case de jonction",
+  "prompt": "Vous êtes Rouge, et aucun joueur n’a plus de meeple. Le score est de 43–57, et si la partie s’arrêtait maintenant, il serait de 79–83 : vous êtes mené. Votre tuile n’a de la ville que sur un côté. Il reste deux tuiles (une route courbe et une ville avec route) ; l’adversaire en pioche une, et l’autre vous revient comme dernière tuile.",
+  "explain": [
+   "La réponse est la case juste sous l’extrémité droite de la petite ville de Rouge (3 tuiles). Aucun point ne change, mais la route courbe ne peut plus entrer dans la case vide juste à sa gauche (entre la petite ville de Rouge et la grande ville de Bleu).",
+   "Si l’adversaire pioche la route courbe, votre dernière tuile est la ville avec route. Posez-la dans cette case vide : la ville de Rouge rejoint la ville de 7 tuiles de Bleu pour former une ville de 11 tuiles avec un meeple rouge et un meeple bleu. À égalité de meeples, les deux joueurs marquent la totalité : Rouge passe de 4 à 15 (+11) et Bleu de 10 à 15 (+5). La partie se termine 90–88 en votre faveur. Si l’adversaire pioche la ville avec route, la dernière route courbe ne sert à rien et vous perdez 79–83. Vos chances de victoire sont de 50 %.",
+   "Avec les autres coups, si l’adversaire pioche la route courbe, il la pose sur la case de la bonne réponse, et la ville avec route n’entre plus dans la case vide. Vous perdez quelle que soit la tuile."
+  ],
+  "lesson": "Une case où vous pouvez rejoindre la grande ville adverse est le germe d’une remontée en fin de partie. Vérifiez les tuiles restantes et façonnez le terrain pour que l’adversaire ne puisse pas la bloquer.",
+  "notes": [
+   "La route courbe ne peut plus combler la case vide : votre dernière tuile pourra relier les villes. 50 % de victoire.",
+   "Une tuile de plus autour d’une abbaye pour 1 point. La case de jonction est bloquée, et vous perdez quelle que soit la tuile.",
+   "Une tuile de plus autour d’une abbaye pour 1 point. La case de jonction est bloquée, et vous perdez quelle que soit la tuile."
+  ]
+ },
+ "eg_1001_g26_p68": {
+  "src": "6c6778dc1f68",
+  "title": "Réunir d’abord deux paysans",
+  "prompt": "Vous êtes Rouge, et aucun joueur n’a plus de meeple. Le score est de 30–41, et si la partie s’arrêtait maintenant, il serait de 66–73 : vous êtes mené. Votre tuile est une abbaye avec route (vous n’avez pas de meeple à placer). Il reste deux tuiles ; l’adversaire en pioche une, et l’autre vous revient comme dernière tuile.",
+  "explain": [
+   "La réponse est l’emplacement en haut à gauche qui relie deux prés où Rouge a des paysans. Le pré réuni compte maintenant deux paysans rouges. Aucun point ne change pour l’instant.",
+   "Si l’adversaire pioche la tuile toute en ville, votre dernière tuile est la route courbe. Posez-la juste à gauche de la bonne réponse : elle relie votre pré à deux paysans au pré juste en dessous, où Bleu a un paysan (2 villes finies, 6 points). Seul le camp qui a le plus de paysans marque un pré : le pré réuni (3 villes finies, 9 points) revient à Rouge seul. Rouge gagne 3 points, Bleu en perd 6, et la partie se termine 69–67 en votre faveur. Si l’adversaire pioche la route courbe, la dernière tuile de ville ne sert à rien et vous perdez 66–73. Vos chances de victoire sont de 50 %.",
+   "Avec les autres coups, même une dernière route courbe ne peut pas prendre le pré de Bleu, et vous perdez 66–73 quelle que soit la tuile."
+  ],
+  "lesson": "Les paysans, c’est une affaire de nombre. Même sans meeple en réserve, réunissez d’abord vos paysans dans un même pré ; la dernière tuile pourra alors prendre le pré adverse.",
+  "notes": [
+   "Réunit les prés des paysans de Rouge en un seul, avec 2 paysans. Une dernière route courbe prend alors le pré de Bleu. 50 % de victoire.",
+   "Aucun changement de projection, et aucun moyen de préparer une remontée.",
+   "Aucun changement de projection, et aucun moyen de préparer une remontée."
+  ]
+ },
+ "eg_1002_g11_p67": {
+  "src": "545c84dc32d0",
+  "title": "Le dernier meeple pour la majorité du pré",
+  "prompt": "Vous êtes Bleu, avec 1 meeple en réserve (Rouge n’en a plus). Vous menez 33–31, mais si la partie s’arrêtait maintenant, vous perdriez 70–78. Le grand pré (4 villes finies, 12 points) contient un paysan rouge et un paysan bleu. Il reste deux tuiles ; l’adversaire en pioche une, et l’autre vous revient comme dernière tuile.",
+  "explain": [
+   "La réponse est de poser la route courbe sur le petit pré de gauche et d’y placer votre dernier meeple comme paysan. Ce pré ne touche encore aucune ville finie : il vaut 0 pour l’instant.",
+   "Si l’adversaire pioche la tuile de ville étroite, votre dernière tuile est l’abbaye. Posez-la juste au-dessus de la bonne réponse : votre pré rejoint le grand pré, qui compte alors 2 paysans bleus et 1 rouge. Ses 12 points vont à Bleu seul, la projection de Rouge baisse de 12, et la partie se termine 70–66 pour Bleu. Si l’adversaire pioche l’abbaye, la dernière ville étroite ne sert à rien et vous perdez 71–79. Vos chances de victoire sont de 50 %.",
+   "Mettre le meeple sur la route ajoute 4 points à votre projection, mais le grand pré reste à égalité 1 contre 1, et vous perdez quelle que soit la tuile."
+  ],
+  "lesson": "Utilisez votre dernier meeple pour prendre la majorité d’un grand pré à égalité, pas pour quelques points de route.",
+  "notes": [
+   "Un paysan maintenant, pour que la dernière abbaye puisse rejoindre le grand pré. 50 % de victoire.",
+   "Meeple sur la route, +4 de projection. Le pré reste à égalité, et vous perdez quelle que soit la tuile.",
+   "Une tuile de plus autour des deux abbayes, +1 chacune. Vous perdez quelle que soit la tuile."
+  ]
+ },
+ "hg_32fb2c41_p68": {
+  "src": "70640b4291a5",
+  "title": "Le dernier meeple : sur l’abbaye ?",
+  "prompt": "Ce problème vient d’une partie contre un humain. Vous êtes Rouge, avec 1 meeple en réserve (Bleu en a aussi 1). Le score est de 58–53, mais si la partie s’arrêtait maintenant, vous perdriez 93–107. Vous avez pioché une abbaye sans route. Il reste deux tuiles (une route courbe et une tuile avec un bord de ville) ; l’adversaire en pioche une, et l’autre vous revient comme dernière tuile.",
+  "explain": [
+   "La réponse est de poser l’abbaye sur la case vide en haut à droite (4 de ses 8 voisines sont déjà remplies) et d’y placer votre dernier meeple comme moine. Le moine seul vaut 5 points.",
+   "La clé est la case vide deux cases plus à gauche. Si une route courbe arrive en dernier et que vous la posez là, votre pré se relie et gagne 15 points (le pré de Bleu en gagne 3). Si l’adversaire pioche la tuile de ville, la route courbe vous revient. Avec le moine, la partie se termine 116–110 (116–113 même si l’adversaire met son dernier meeple sur une ville) et vous gagnez par une remontée. Si l’adversaire pioche la route courbe, la dernière tuile de ville ne peut pas relier le pré et vous perdez 101–107. Vos chances de victoire sont de 50 %.",
+   "Si vous posez l’abbaye sur la même case en gardant le meeple, relier le pré de la même façon donne 111–113 une fois que l’adversaire a mis son dernier meeple sur une ville. Sans les 5 points du moine, il vous manque 2 points, et vous perdez quelle que soit la tuile. Dans la vraie partie, le joueur a continué sans placer de meeple ici."
+  ],
+  "lesson": "En fin de partie, un meeple resté en réserve rapporte 0. Même quelques points sûrs peuvent faire la différence d’une remontée.",
+  "notes": [
+   "Moine, +5. Si l’adversaire pioche la tuile de ville, la dernière route courbe relie votre pré et vous gagnez. 50 % de victoire.",
+   "Même case mais sans meeple. Relier le pré vous laisse 2 points de retard, et vous perdez quelle que soit la tuile.",
+   "Moine sur la case vide du bas. Vous perdez quelle que soit la tuile (0 % de victoire)."
+  ]
+ },
+ "hg_0165c01d_p70": {
+  "src": "118c1d690aba",
+  "title": "Dernière tuile, dernier meeple",
+  "prompt": "Ce problème vient d’une partie contre un humain. Vous êtes Rouge, avec 1 meeple en réserve (Bleu n’en a plus). Le score est de 59–28, et si la partie s’arrêtait maintenant, vous mèneriez 95–84 : la victoire est déjà acquise. Vous avez pioché la dernière tuile de la partie, une route courbe.",
+  "explain": [
+   "La réponse est de poser la route courbe sur la case vide en haut à droite et de placer votre dernier meeple dans le pré comme paysan. Poser la tuile seule ajoute 2 points à votre route et 1 à votre abbaye. Le pré du paysan touche une ville finie : cela fait 3 de plus. La partie se termine 101–84, avec 17 points d’écart.",
+   "Après la dernière tuile, il n’y a plus de tour. Un meeple resté en réserve rapporte 0, mais un meeple sur le plateau marque en fin de partie si vous y avez la majorité, même sur une route, une ville ou une abbaye inachevée, ou dans un pré. S’il y a un emplacement libre, mieux vaut le placer.",
+   "Sur la même case sans meeple, la partie se termine 98–84 (14 points). Mettre le meeple sur une route dans la case vide en bas à gauche donne 99–84 (15 points). Dans la vraie partie, le joueur a terminé sans placer le meeple."
+  ],
+  "lesson": "Même avec la dernière tuile, placez le meeple de votre réserve. Un meeple non placé à la fin rapporte 0.",
+  "notes": [
+   "Même case avec un paysan, +3. Fin avec 17 points d’écart.",
+   "Même case, sans meeple. Fin avec 14 points d’écart.",
+   "Meeple sur la route dans la case vide en bas à gauche. Fin avec 15 points d’écart."
+  ]
+ }
+}

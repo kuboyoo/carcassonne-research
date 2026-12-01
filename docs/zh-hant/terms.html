@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>使用條款與資料處理</title>
+<meta name="description" content="卡卡頌AI研究網站的使用條款：寄送棋譜的公開與使用、資料授權（CC BY 4.0）、個人資料、免責聲明與商標。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root {
+  --bg: #f1f3ee; --paper: #ffffff; --ink: #1d2620; --muted: #5c6a60; --line: #d5dccf;
+  --field: #2f6b3a; --city: #9a6436; --red: #d64541; --blue: #2f6fd6; --board-bg: #e6e2d6;
+  --bar: #2f6b3a; --bar2: #a8c9ae; --draw: #b9c0b5;
+  --font-display: "Dela Gothic One", "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+  --font-num: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141a16; --paper: #1c241f; --ink: #e6ece6; --muted: #9aa89d; --line: #2e3a32;
+    --field: #7cc48a; --city: #d9a571; --red: #f06a62; --blue: #6c9cf0; --board-bg: #2a312c;
+    --bar: #6fbf7e; --bar2: #35583d; --draw: #56635a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141a16; --paper: #1c241f; --ink: #e6ece6; --muted: #9aa89d; --line: #2e3a32;
+  --field: #7cc48a; --city: #d9a571; --red: #f06a62; --blue: #6c9cf0; --board-bg: #2a312c;
+  --bar: #6fbf7e; --bar2: #35583d; --draw: #56635a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.85; padding-inline: 16px; padding-block: 0 64px; }
+.wrap { max-width: 760px; margin: 0 auto; }
+header.hero { padding-block: 40px 20px; display: grid; gap: 12px; }
+.eyebrow { font-size: 13px; letter-spacing: .12em; color: var(--muted); font-weight: 700; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 6vw, 44px); line-height: 1.25; margin: 0; }
+h1 .accent { color: var(--field); }
+.lede { margin: 0; max-width: 38em; }
+section { padding-block: 28px 4px; border-top: 1px solid var(--line); margin-top: 20px; display: grid; gap: 14px; }
+h2 { font-family: var(--font-display); font-weight: 400; font-size: 21px; margin: 0; }
+p, li { max-width: 40em; }
+p { margin: 0; }
+ol, ul { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; }
+.note { font-size: 14px; color: var(--muted); }
+.sum { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--field); border-radius: 6px; padding: 14px 16px; display: grid; gap: 6px; }
+.sum b { color: var(--field); }
+a { color: var(--field); }
+code { font-family: var(--font-num); font-size: 14px; }
+
+nav.site { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+nav.site .home { font-weight: 700; margin-right: 6px; color: var(--ink); text-decoration: none; }
+nav.site .groups { display: contents; }
+nav.site a.p { color: var(--muted); text-decoration: none; padding: 3px 10px; border-radius: 999px; }
+nav.site a.p:hover, nav.site a.p:focus-visible { color: var(--ink); background: var(--paper); outline: none; }
+nav.site a.p[aria-current] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--field); border-radius: 0; }
+nav.site a.play { margin-left: auto; color: var(--paper); background: var(--field); font-weight: 700; text-decoration: none; padding: 3px 14px; border-radius: 999px; }
+nav.site a.play:hover, nav.site a.play:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
+nav.site a.play[aria-current] { outline: 2px solid var(--ink); outline-offset: 2px; }
+nav.site a.lang { border: 1px solid var(--line); border-radius: 999px; }
+nav.site .sub { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px 6px; padding-top: 6px; margin-top: 4px; border-top: 1px dashed var(--line); font-size: 13.5px; }
+nav.site .sub a { color: var(--muted); text-decoration: none; padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
+nav.site .sub a:hover, nav.site .sub a:focus-visible { color: var(--ink); border-color: var(--field); outline: none; }
+nav.site .sub a[aria-current="page"] { color: var(--paper); background: var(--field); border-color: var(--field); }
+@media (pointer: coarse) { nav.site a { min-height: 44px; display: inline-flex; align-items: center; } }
+@media (max-width: 480px) { nav.site { gap: 4px; } nav.site .home { margin-right: 2px; } nav.site a.p { padding-inline: 6px; } nav.site a.play { padding-inline: 10px; } nav.site a.lang { padding-inline: 8px; font-size: 12.5px; } nav.site .sub { gap: 4px; } nav.site .sub a { padding-inline: 9px; } }
+/* 共通: 見出しを語の切れ目で折り返す・開閉の見出しを押しやすく */
+h1, h2, h3 { word-break: auto-phrase; overflow-wrap: anywhere; hyphens: auto; }
+code { overflow-wrap: anywhere; }
+summary { padding-block: 6px; }
+/* 共通: ページ下の支援リンク（Ko-fi）。目立ちすぎないよう枠線だけのボタンにする */
+.support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
+.support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
+.support a.terms { margin-left: auto; color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+
+</style>
+<style id="page-aids">
+nav.pagetoc { margin: 18px 0 8px; padding: 12px 0; border-block: 1px solid var(--line); }
+nav.pagetoc .h { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: var(--muted); margin: 0 0 8px; }
+nav.pagetoc ol { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+nav.pagetoc a { display: inline-flex; align-items: center; min-height: 32px; padding: 2px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; }
+nav.pagetoc a:hover, nav.pagetoc a:focus-visible { border-color: var(--field); outline: none; }
+@media (pointer: coarse) { nav.pagetoc a { min-height: 44px; } }
+section[id], [id="page-toc"] { scroll-margin-top: 12px; }
+a.totop { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 50; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; box-shadow: 0 2px 10px rgba(0,0,0,.15); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s, transform .2s, visibility .2s; }
+a.totop.on { opacity: 1; visibility: visible; transform: none; }
+a.totop:hover, a.totop:focus-visible { border-color: var(--field); outline: none; }
+@media print { a.totop { display: none; } }
+@media (prefers-reduced-motion: reduce) { a.totop { transition: none; } html { scroll-behavior: auto; } }
+nav.nextread { margin-top: 40px; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+nav.nextread a { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); text-decoration: none; }
+nav.nextread a:hover, nav.nextread a:focus-visible { border-color: var(--field); outline: none; }
+nav.nextread .k { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; color: var(--muted); }
+nav.nextread .t { display: block; font-size: 17px; font-weight: 700; margin: 2px 0 4px; }
+nav.nextread .d { display: block; font-size: 14px; color: var(--muted); }
+nav.nextread a.next { border-color: var(--field); }
+</style><meta property="og:type" content="website"><meta property="og:site_name" content="卡卡頌入門"><meta property="og:title" content="使用條款與資料處理"><meta property="og:description" content="卡卡頌AI研究網站的使用條款：寄送棋譜的公開與使用、資料授權（CC BY 4.0）、個人資料、免責聲明與商標。"><meta property="og:url" content="https://satou-aaaaa.github.io/carcassonne-research/zh-hant/terms.html"><meta property="og:image" content="https://satou-aaaaa.github.io/carcassonne-research/en/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ja" href="https://satou-aaaaa.github.io/carcassonne-research/terms.html"><link rel="alternate" hreflang="en" href="https://satou-aaaaa.github.io/carcassonne-research/en/terms.html"><link rel="alternate" hreflang="de" href="https://satou-aaaaa.github.io/carcassonne-research/de/terms.html"><link rel="alternate" hreflang="fr" href="https://satou-aaaaa.github.io/carcassonne-research/fr/terms.html"><link rel="alternate" hreflang="es" href="https://satou-aaaaa.github.io/carcassonne-research/es/terms.html"><link rel="alternate" hreflang="it" href="https://satou-aaaaa.github.io/carcassonne-research/it/terms.html"><link rel="alternate" hreflang="pt" href="https://satou-aaaaa.github.io/carcassonne-research/pt/terms.html"><link rel="alternate" hreflang="nl" href="https://satou-aaaaa.github.io/carcassonne-research/nl/terms.html"><link rel="alternate" hreflang="pl" href="https://satou-aaaaa.github.io/carcassonne-research/pl/terms.html"><link rel="alternate" hreflang="ru" href="https://satou-aaaaa.github.io/carcassonne-research/ru/terms.html"><link rel="alternate" hreflang="zh-Hans" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hans/terms.html"><link rel="alternate" hreflang="zh-Hant" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hant/terms.html"><link rel="alternate" hreflang="ko" href="https://satou-aaaaa.github.io/carcassonne-research/ko/terms.html"><link rel="alternate" hreflang="x-default" href="https://satou-aaaaa.github.io/carcassonne-research/en/terms.html">
+<script>(function(){var K="site-lang",cur="zh-Hant",H={"ja": "../terms.html", "en": "../en/terms.html", "de": "../de/terms.html", "fr": "../fr/terms.html", "es": "../es/terms.html", "it": "../it/terms.html", "pt": "../pt/terms.html", "nl": "../nl/terms.html", "pl": "../pl/terms.html", "ru": "../ru/terms.html", "zh-Hans": "../zh-hans/terms.html", "ko": "../ko/terms.html"},s=null;function pick(l){l=(l||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))l='zh-hant';else if(/^zh/.test(l))l='zh-hans';else l=l.split('-')[0];var c=[cur].concat(Object.keys(H));for(var i=0;i<c.length;i++)if(c[i].toLowerCase()===l)return c[i];return null}try{s=localStorage.getItem(K)}catch(e){}if(!/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)){var want=s&&(s===cur||H[s])?s:null;if(!want){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];for(var j=0;j<ls.length&&!want;j++)want=pick(ls[j]);want=want||'en'}if(want!==cur&&H[want]){location.replace(H[want]+location.search+location.hash);return}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(a)try{localStorage.setItem(K,a.getAttribute('data-lang'))}catch(e){}var d=document.querySelectorAll('details.langs[open]');for(var k=0;k<d.length;k++)if(!d[k].contains(e.target))d[k].open=false})})();</script>
+<style id="lang-menu">
+details.langs { position: relative; display: inline-block; }
+details.langs > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 3px 10px; border: 1px solid var(--line, #ccc); border-radius: 999px; color: var(--muted, #555); white-space: nowrap; }
+details.langs > summary::-webkit-details-marker { display: none; }
+details.langs > summary::after { content: "▾"; font-size: .8em; }
+details.langs > summary:hover, details.langs > summary:focus-visible { color: var(--ink, #222); border-color: var(--field, #6a8f3a); outline: none; }
+details.langs .langmenu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 100; display: grid; grid-template-columns: repeat(2, minmax(max-content, 1fr)); gap: 2px; padding: 6px; background: var(--paper, #fff); border: 1px solid var(--line, #ccc); border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.18); max-width: calc(100vw - 32px); }
+details.langs .langmenu a { display: flex; align-items: center; min-height: 36px; padding: 2px 12px; border-radius: 8px; color: var(--ink, #222); text-decoration: none; white-space: nowrap; font-size: 14px; }
+details.langs .langmenu a:hover, details.langs .langmenu a:focus-visible { background: var(--line, #eee); outline: none; }
+details.langs .langmenu a[aria-current] { font-weight: 700; box-shadow: inset 3px 0 0 var(--field, #6a8f3a); }
+@media (pointer: coarse), (max-width: 480px) { details.langs > summary, details.langs .langmenu a { min-height: 44px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="site" aria-label="網站頁面"><a class="home" href="./">卡卡頌入門</a><a class="p" href="learn/">課程</a><a class="p" href="research/">研究</a><a class="play" href="play.html">與AI對戰</a><details class="langs p lang"><summary aria-label="語言: 繁體中文"><span aria-hidden="true">🌐</span>繁體中文</summary><div class="langmenu" role="group" aria-label="語言"><a href="../terms.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../en/terms.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../de/terms.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../fr/terms.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../es/terms.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../it/terms.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../pt/terms.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../nl/terms.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../pl/terms.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../ru/terms.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../zh-hans/terms.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="terms.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant" aria-current="true">繁體中文</a><a href="../ko/terms.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a></div></details></nav>
+<header class="hero">
+  <div class="eyebrow">TERMS</div>
+  <h1>使用條款與<span class="accent">資料處理</span></h1>
+  <p class="lede">本條款規範本網站（卡卡頌AI研究）以及從對戰頁面寄送的棋譜如何處理。寄送棋譜前請先閱讀。</p>
+  <p class="note">制定與施行：2026 年 11 月 12 日</p>
+</header>
+<nav class="pagetoc" id="page-toc" aria-labelledby="page-toc-h"><p class="h" id="page-toc-h">本頁目錄</p><ol><li><a href="#summary">重點</a></li><li><a href="#scope">1. 關於本條款</a></li><li><a href="#send">2. 寄送棋譜時</a></li><li><a href="#consent">3. 同意公開與使用</a></li><li><a href="#nodelete">4. 寄送後的刪除與更正</a></li><li><a href="#license">5. 資料授權</a></li><li><a href="#privacy">6. 個人資料</a></li><li><a href="#disclaimer">7. 免責聲明</a></li><li><a href="#trademark">8. 商標與非官方性質</a></li><li><a href="#change">9. 條款的變更</a></li><li><a href="#contact">10. 聯絡方式</a></li><li><a href="#sources">參考資料</a></li></ol></nav>
+
+<section id="summary">
+  <h2>重點</h2>
+  <div class="sum">
+    <p><b>是否寄送由你決定。</b>就算不寄送，對戰、重播與所有學習頁面都能使用。</p>
+    <p><b>寄送的棋譜會公開。</b>會刊登在「大家的對局」頁面，任何人都能看到，並以 CC BY 4.0 成為任何人都能使用的資料。</p>
+    <p><b>寄送後無法刪除。</b>因為棋譜不含姓名等資訊，無法分辨是誰的對局。</p>
+    <p><b>我們不蒐集姓名或聯絡方式。</b>也請不要寫在寄送的內容中。</p>
+  </div>
+</section>
+
+<section id="scope">
+  <h2>1. 關於本條款</h2>
+  <p>本條款適用於個人研究專案 <a href="https://github.com/satou-aaaaa/carcassonne-research">carcassonne-research</a>（以下稱"營運者"）公開的本網站，以及從對戰頁面寄送的棋譜。使用本網站或寄送棋譜時，即視為同意本條款。</p>
+</section>
+
+<section id="send">
+  <h2>2. 寄送棋譜時</h2>
+  <ol>
+    <li>是否寄送棋譜由你自由決定。不寄送也不會有任何不利。</li>
+    <li>寄送的內容只有牌堆順序、每一手、得分、AI的強度與版本、是否使用新手模式，以及提示與悔棋的次數。不包含姓名、電子郵件地址等。</li>
+    <li>寄送方式有兩種，都會使用外部服務。各服務本身的條款與隱私權政策也同樣適用。
+      <ul>
+        <li>"同意條款並寄送（不需帳號）"使用 Google 表單。營運者只會收到寄送時間與棋譜，不蒐集電子郵件地址。回覆的試算表為了匯入而公開在網路上。</li>
+        <li>"同意條款並透過 GitHub 寄送"使用 GitHub 的 Issue。你的 GitHub 帳號名稱會與棋譜一起公開。</li>
+      </ul>
+    </li>
+    <li>請不要在寄送畫面中寫入姓名、聯絡方式等可辨識你或他人的資訊。不是棋譜格式的內容不會匯入。</li>
+    <li>寄來的棋譜會先確認是否符合規則再匯入。無法確認的不會匯入。</li>
+  </ol>
+</section>
+
+<section id="consent">
+  <h2>3. 同意公開與使用</h2>
+  <p>寄送棋譜即表示你同意以下事項：</p>
+  <ol>
+    <li>棋譜會在「大家的對局」等頁面公開，任何人都能看到；</li>
+    <li>棋譜會用於AI的訓練、弱點分析與研究，並公開其結果；</li>
+    <li>棋譜會依下方"5. 資料授權"的條件，作為任何人都能使用的資料發布；</li>
+    <li>若棋譜產生任何權利，你授權營運者無償、無期限且不可撤回地使用該棋譜（包括公開、改作、再散布，以及以 CC BY 4.0 提供），並且不對營運者及資料使用者行使著作人格權。</li>
+  </ol>
+</section>
+
+<section id="nodelete">
+  <h2>4. 寄送後的刪除與更正</h2>
+  <p>我們不受理已寄送棋譜的刪除或更正請求。因為棋譜不含姓名等資訊，無法分辨是誰寄送的對局。此外，為了不讓蒐集到的資料作為研究紀錄而遺失，我們會保存而不刪除。寄送前，請確認你願意公開該對局。</p>
+</section>
+
+<section id="license">
+  <h2>5. 資料授權</h2>
+  <p>蒐集到的玩家對局棋譜（<a href="../human_games.json">human_games.json</a>、<a href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/data/human_games.jsonl">data/human_games.jsonl</a>）以 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant">創用 CC 姓名標示 4.0 國際（CC BY 4.0）</a>公開。只要標示出處，無論營利與否，任何人都能重製、再散布與改作使用。</p>
+  <p>標示範例："carcassonne-research 玩家對局資料（CC BY 4.0）"，並附上本網站的連結。若有改作，也請註明。</p>
+  <p class="note">除了這份資料之外的文章、程式與圖片，本頁並未訂定授權。</p>
+</section>
+
+<section id="privacy">
+  <h2>6. 個人資料</h2>
+  <ol>
+    <li>本網站的設計使營運者不會蒐集姓名、電子郵件地址等可識別特定個人的資訊（日本《個人資訊保護法》所稱的"個人資訊"）。</li>
+    <li>對戰頁面會把最近的對局（最多 20 局）、語言與設定儲存在你的瀏覽器中（localStorage）。這些資料不會傳給營運者，清除瀏覽器資料後就會消失。</li>
+    <li>頁面顯示時可能會載入 Google Fonts（字型）。此時你的瀏覽器會連線到 Google。</li>
+  </ol>
+</section>
+
+<section id="disclaimer">
+  <h2>7. 免責聲明</h2>
+  <ol>
+    <li>本網站、AI與資料是為了研究而依現狀提供。我們不保證內容的正確性、AI判斷的正確性，也不保證網站與資料會持續提供。</li>
+    <li>在法律允許的範圍內，營運者對因使用本網站或資料而產生的任何損害不負責任。</li>
+    <li>營運者會盡力妥善保存蒐集到的資料，例如保留備份，以免遺失。</li>
+  </ol>
+</section>
+
+<section id="trademark">
+  <h2>8. 商標與非官方性質</h2>
+  <p>"Carcassonne"（卡卡頌）是 Hans im Glück Verlags-GmbH 的商標。本網站是個人為了研究與學習這款桌遊而製作的非官方粉絲網站，與權利人及發行商無關。盤面與板塊的圖案皆為本網站自行繪製。</p>
+  <p>本網站以"米寶（meeple）"一詞作為遊戲棋子的通稱。遊戲與棋子的名稱及商標屬於各自的權利人。</p>
+</section>
+
+<section id="change">
+  <h2>9. 條款的變更</h2>
+  <ol>
+    <li>營運者可能會變更本條款。變更時會在本頁公告，並註明變更日期。</li>
+    <li>變更後寄送的棋譜，適用變更後的條款。</li>
+    <li>已以 CC BY 4.0 公開的資料，其使用條件日後不會縮減（因為 CC 授權無法撤回）。</li>
+  </ol>
+</section>
+
+<section id="contact">
+  <h2>10. 聯絡方式</h2>
+  <p>關於本條款或網站的問題，請透過 <a href="https://github.com/satou-aaaaa/carcassonne-research/issues">GitHub 的 Issue</a> 提出（需要 GitHub 帳號，內容會公開）。</p>
+</section>
+
+<section id="sources">
+  <h2>參考資料</h2>
+  <ul class="note">
+    <li><a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant">CC BY 4.0 摘要</a>、<a href="https://creativecommons.org/licenses/by/4.0/legalcode.en">授權條款全文</a>（Creative Commons）</li>
+    <li><a href="https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/">關於個人資訊保護法的指引（通則篇）</a>（日本個人資訊保護委員會，日文）</li>
+    <li><a href="https://www.hans-im-glueck.de/en/about-us/">關於 Hans im Glück</a>（發行商）</li>
+  </ul>
+</section>
+<nav class="nextread" aria-label="前後頁面"><a class="next" href="research/games.html"><span class="k">下一頁</span><span class="t">大家的對局</span><span class="d">重播玩家與AI的對局，看看常見失誤的傾向。</span></a></nav>
+<div class="support">如果這個網站對你有幫助，歡迎支持作者。<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>在 Ko-fi 支持作者</a><a class="terms" href="terms.html">使用條款與資料處理</a></div>
+</div>
+<a class="totop" href="#page-toc"><span aria-hidden="true">↑</span>回到目錄</a><script>(function(){var b=document.querySelector('a.totop');if(!b)return;function f(){b.classList.toggle('on',window.scrollY>window.innerHeight)}addEventListener('scroll',f,{passive:true});f()})()</script></body>
+</html>

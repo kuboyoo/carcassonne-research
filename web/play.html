@@ -96,7 +96,7 @@
   dialog details { margin-top:10px; }
   details { font-size:12.5px; color:var(--muted); }
   #coachBox { font-size:13px; padding:6px 10px; border-left:4px solid var(--coach); background:var(--bg); color:var(--ink); border-radius:0 8px 8px 0; }
-  label.chk { display:flex; gap:6px; align-items:center; margin-top:10px; }
+  label.chk { display:flex; gap:6px; align-items:center; margin-top:10px; min-height:24px; }
   label.chk input { width:auto; flex:none; }
   #result { font-size:14px; padding:8px; border:2px solid var(--accent); border-radius:8px; }
   #result .title { font-size:15px; font-weight:600; margin-bottom:6px; }
@@ -1390,7 +1390,7 @@ function resultHtml() {
 }
 // 対戦結果をSNSに共有する（X の投稿画面を開くだけ。送信はしない。名前・棋譜は入れない）。
 // X の Web Intent（https://docs.x.com/x-for-websites/post-button/guides/web-intent）: text・url・hashtags（# なし）を URL エンコードして渡す
-const SITE_PLAY = "https://satou-aaaaa.github.io/carcassonne-research/" + (document.documentElement.lang === "en" ? "en/" : "") + "play.html";
+const SITE_PLAY = "https://satou-aaaaa.github.io/carcassonne-research/" + (document.documentElement.lang === "ja" ? "" : document.documentElement.lang.toLowerCase() + "/") + "play.html";
 function bragText() {
   const r = G.record, h = r.human_seat, me = r.scores[h], ai = r.scores[1 - h], lv = levelShort(r.level);
   if (me > ai) return `カルカソンヌのAI（${lv}）に ${me} − ${ai} で勝ちました！あなたも挑戦してみませんか？`;
@@ -1633,7 +1633,7 @@ async function copyReplayLink(rec, btn) {
   setTimeout(() => { btn.textContent = old; }, 1500);
 }
 // 送ってもらった棋譜（scripts/human_games.py report が docs/human_games/ に100局ずつ書く。英語版 docs/en/ からは一つ上）
-const PUBLIC_GAMES = document.documentElement.lang === "en" ? "../human_games/" : "human_games/";
+const PUBLIC_GAMES = document.documentElement.lang !== "ja" ? "../human_games/" : "human_games/";
 const PUBLIC_CHUNK = 100;  // src/carcassonne/human_games.py の CHUNK と同じ
 let liveKept = false;  // 棋譜の再生中、裏に途中の対局が残っているか（再生を終えると戻る）
 let replayRec = null;  // 再生中の棋譜（再生リンク用）。play_local.js は検査済みの棋譜しか開かない

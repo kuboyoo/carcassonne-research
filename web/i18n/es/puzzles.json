@@ -1,0 +1,316 @@
+{
+ "s0t48": {
+  "src": "a2ad5aefb9f1",
+  "title": "¿Cerrar la ciudad o el camino?",
+  "prompt": "Juegas con Azul. Has robado una loseta con un borde de ciudad y un cruce. Esta loseta puede completar tu ciudad o tu camino.",
+  "explain": [
+   "La respuesta es cerrar la ciudad donde tienes dos seguidores. Contando la loseta que colocas, queda una ciudad de 8 losetas con 2 escudos, que vale (8 + 2) × 2 = 20 puntos en cuanto se completa. Además vuelven los dos seguidores.",
+   "Las otras tres jugadas colocan la loseta en la misma casilla con distintos giros. Cada una cierra el camino de 3 losetas con 4 losetas, por 4 puntos.",
+   "Completar la ciudad también da 3 puntos al final al granjero del campo que la toca (aquí, Rojo). Aun restando eso, cerrar la ciudad es mucho mejor."
+  ],
+  "lesson": "Cuando puedas completar más de una cosa, compara primero los puntos. Una ciudad completada da 2 por loseta (y 2 por escudo); un camino, 1 por loseta.",
+  "notes": [
+   "Se completa la ciudad de 8 losetas por 20 puntos. Vuelven los dos seguidores.",
+   "Se completa el camino por 4 puntos. La gran ciudad queda incompleta.",
+   "Se completa el camino por 4 puntos. La gran ciudad queda incompleta.",
+   "Se completa el camino por 4 puntos. La gran ciudad queda incompleta."
+  ]
+ },
+ "s18t15": {
+  "src": "383f41c411b2",
+  "title": "Una ciudad sin dueño",
+  "prompt": "Juegas con Rojo. En el tablero hay un pequeño trozo de ciudad que nadie ha ocupado todavía.",
+  "explain": [
+   "Cerrar esa ciudad con la loseta que has robado completa una ciudad de 2 losetas. Pon un seguidor en la parte de ciudad de tu loseta y puntúas 4 puntos en el acto.",
+   "Un seguidor en una ciudad completada vuelve enseguida, así que usarlo no cuesta nada. Podrías colocar la loseta igual y poner un granjero en el campo, pero un granjero no vuelve hasta el final de la partida.",
+   "Cuando una ciudad sin ocupar está a una loseta de completarse, lo básico es poner tu seguidor en ella y llevarte los puntos."
+  ],
+  "lesson": "Pon un seguidor en una ciudad o camino al completarlo: puntúas y el seguidor vuelve enseguida. Son puntos prácticamente gratis.",
+  "notes": [
+   "Se completa la ciudad pequeña por 4 puntos. El seguidor vuelve enseguida.",
+   "Un granjero en el campo. Vale 3 puntos por ahora, y el seguidor no vuelve nunca.",
+   "Empieza una ciudad nueva. Aún necesita más losetas para completarse.",
+   "Solo coloca la loseta. Sin puntos."
+  ]
+ },
+ "s0t58": {
+  "src": "52c8e2fa0ce8",
+  "title": "¿Dónde construir el monasterio?",
+  "prompt": "Juegas con Azul, al final de la partida. Has robado un monasterio con camino. Tienes 2 seguidores en la mano.",
+  "explain": [
+   "Un monasterio se completa cuando sus 8 casillas de alrededor están ocupadas, y puntúa 9 puntos. Si queda incompleto al final, puntúa 1 + el número de losetas de alrededor.",
+   "En el sitio correcto ya hay 7 casillas de alrededor ocupadas, así que el monje vale 8 puntos nada más colocarlo, y una loseta más lo completa. La otra candidata solo tiene 4 vecinas ocupadas y, tan avanzada la partida, probablemente no se llenará.",
+   "Colocarlo aquí además conecta el campo de tu granjero con el campo del granjero de Rojo, y los granjeros quedan 1 contra 1. Con empate ambos reciben los puntos completos, así que también te llevas el campo de 6 puntos."
+  ],
+  "lesson": "Construye los monasterios donde el entorno ya está ocupado. Así el monje puntuará casi seguro.",
+  "notes": [
+   "Con monje. Vale 8 puntos ya, y una loseta más lo completa (9).",
+   "Mismo sitio, pero sin monje. Solo ganas el campo empatado.",
+   "Un sitio con solo 4 vecinas ocupadas. Vale 5 puntos por ahora."
+  ]
+ },
+ "s9t30": {
+  "src": "fc97248c6013",
+  "title": "Un seguidor en la mano",
+  "prompt": "Juegas con Azul y te queda un seguidor en la mano. Has robado una loseta con ciudad en un solo borde.",
+  "explain": [
+   "Es tentador empezar una ciudad nueva, pero la respuesta es no colocar seguidor y cerrar tu ciudad de 3 losetas.",
+   "Contando la loseta que colocas, queda una ciudad de 4 losetas con 2 escudos: (4 + 2) × 2 = 12 puntos. Además vuelve el seguidor de la ciudad, así que tendrás 2 en la mano.",
+   "Las otras jugadas usan tu último seguidor para empezar una ciudad nueva. Eso solo vale 1 punto por ahora, y el seguidor queda atascado hasta que se complete la ciudad."
+  ],
+  "lesson": "Cuando te falten seguidores, recupéralos completando algo. Los puntos y los seguidores vuelven a la vez.",
+  "notes": [
+   "Se completa la ciudad por 12 puntos y vuelve el seguidor. El granjero de Rojo gana 3, pero aun así merece la pena.",
+   "Empieza una ciudad nueva con tu último seguidor. Vale 1 punto por ahora.",
+   "Empieza una ciudad nueva con tu último seguidor. Vale 1 punto por ahora.",
+   "Empieza una ciudad nueva con tu último seguidor. Vale 1 punto por ahora."
+  ]
+ },
+ "s23t43": {
+  "src": "c1da2a605fdd",
+  "title": "Aprovechar un monasterio con camino",
+  "prompt": "Juegas con Rojo. Has robado un monasterio con camino. Tu camino ya mide 7 losetas. Tienes 1 seguidor en la mano.",
+  "explain": [
+   "En la casilla correcta, el camino del monasterio cierra el extremo de tu camino de 7 losetas y completa un camino de 8 losetas por 8 puntos.",
+   "A la vez puedes poner un monje en el monasterio. Hay 7 casillas ocupadas alrededor de este sitio, así que vale 8 puntos. Aunque usas tu último seguidor, el del camino vuelve, así que en el siguiente turno seguirás teniendo uno.",
+   "Podrías colocar en la casilla vecina y quedarte solo con el monasterio, pero el camino quedaría incompleto. Busca sitios donde una sola loseta te dé dos cosas."
+  ],
+  "lesson": "Un sitio donde una loseta completa algo y además te deja colocar un seguidor nuevo es especialmente fuerte.",
+  "notes": [
+   "Se completa el camino por 8 puntos, y el monje vale 8 más.",
+   "Se completa el camino por 8 puntos. El monasterio queda vacío.",
+   "El monasterio vale 8 puntos, pero el camino queda incompleto."
+  ]
+ },
+ "s29t30": {
+  "src": "18a0e2dd6406",
+  "title": "Una ciudad que puedes completar ya",
+  "prompt": "Juegas con Azul. Has robado una loseta con ciudad en un solo borde. A la izquierda hay una ciudad con escudo y tu seguidor, a una loseta de cerrarse.",
+  "explain": [
+   "La respuesta es cerrar la ciudad de la izquierda. Contando la loseta que colocas, se completa una ciudad de 4 losetas con 1 escudo, que puntúa (4 + 1) × 2 = 10 puntos en el acto.",
+   "No tenías seguidores en la mano, pero el de la ciudad completada vuelve, así que puedes volver a colocar desde tu siguiente turno.",
+   "Las otras jugadas solo amplían una ciudad en una loseta y no puntúan nada este turno."
+  ],
+  "lesson": "Primero, busca algo que puedas completar ahora mismo. Puntúas y además tu seguidor vuelve.",
+  "notes": [
+   "Se completa la ciudad de 4 losetas con 1 escudo por 10 puntos. El seguidor vuelve.",
+   "Solo amplía una ciudad en una loseta. 0 puntos este turno.",
+   "Solo amplía una ciudad en una loseta. 0 puntos este turno.",
+   "Solo amplía una ciudad en una loseta. 0 puntos este turno."
+  ]
+ },
+ "s33t32": {
+  "src": "1e2cea964761",
+  "title": "Cuando no tienes seguidores",
+  "prompt": "Juegas con Azul. Has robado una loseta con un borde de ciudad y un cruce de tres caminos. Ni tú ni tu rival tenéis seguidores en la mano.",
+  "explain": [
+   "La respuesta es cerrar la ciudad con escudo donde está tu seguidor. Se completa la ciudad de 3 losetas con 1 escudo por (3 + 1) × 2 = 8 puntos, y vuelve un seguidor.",
+   "Sin seguidores no puedes empezar ciudades ni caminos nuevos. Completar algo para recuperar uno es la solución más rápida.",
+   "Colocar en el extremo del camino del rival completa el camino de Rojo y le da 3 puntos."
+  ],
+  "lesson": "Cuando no tengas seguidores en la mano, completa una construcción donde tengas uno para recuperarlo.",
+  "notes": [
+   "Se completa la ciudad de 3 losetas con 1 escudo por 8 puntos. Vuelve un seguidor.",
+   "Solo completa un camino corto sin dueño. 0 puntos.",
+   "Completa el camino del rival y le da 3 puntos.",
+   "No completa nada. 0 puntos este turno."
+  ]
+ },
+ "s44t24": {
+  "src": "9025928713f2",
+  "title": "¿Completar el monasterio o la ciudad?",
+  "prompt": "Juegas con Azul. Has robado una loseta con un borde de ciudad y un camino curvo. Hay 7 de las 8 casillas ocupadas alrededor de tu monasterio, y tu ciudad pequeña también se puede cerrar con una loseta más.",
+  "explain": [
+   "La respuesta es llenar la última casilla alrededor del monasterio. El monasterio se completa por 9 puntos y el seguidor vuelve.",
+   "Cerrar la ciudad pequeña también puntúa, pero es una ciudad de 2 losetas sin escudo, así que 2 × 2 = 4 puntos. Los 9 puntos del monasterio son más.",
+   "Esta jugada además deja una sola casilla vacía alrededor de tu otro monasterio, justo debajo."
+  ],
+  "lesson": "Cuando puedas completar dos cosas, compara los puntos. Un monasterio completado vale 9.",
+  "notes": [
+   "Se completa el monasterio por 9 puntos. El seguidor vuelve.",
+   "Se completa la ciudad de 2 losetas por 4 puntos.",
+   "Solo amplía una ciudad. 0 puntos este turno.",
+   "Solo amplía un camino. 0 puntos este turno."
+  ]
+ },
+ "s60t17": {
+  "src": "fa7495778ae6",
+  "title": "Haz imposible terminar la ciudad del rival",
+  "prompt": "Juegas con Rojo, sin seguidores en la mano. Cerca de la parte superior del tablero, Azul tiene seguidores en dos ciudades. La de la derecha (2 losetas, 1 escudo) solo necesita una loseta más para completarse.",
+  "explain": [
+   "La respuesta es colocar la loseta justo debajo de la ciudad de Azul de arriba a la izquierda, ampliando esa ciudad hacia la casilla vacía de su derecha. Esa casilla necesita entonces una loseta con camino arriba, ciudad a la derecha, campo abajo y ciudad a la izquierda, y no queda ninguna loseta con esa forma en el montón.",
+   "Esa casilla era la última abertura de la ciudad de Azul de la derecha. Antes de tu jugada, 2 losetas del montón podían llenarla, y robar una permitiría a Azul completar la ciudad y recuperar puntos y seguidor. Tras esta jugada, ni la ciudad de la derecha ni la ciudad ampliada de arriba a la izquierda podrán completarse nunca. Los 2 seguidores de Azul se quedan en el tablero hasta el final.",
+   "La ciudad de arriba a la izquierda crece una loseta, pero una ciudad incompleta vale 1 punto por loseta al final, así que la previsión de Azul solo sube 1. Las otras opciones solo amplían en una loseta alguna ciudad pequeña de Rojo. Cuando no tienes seguidores y pocas formas de puntuar, una colocación que frena las ciudades y los seguidores del rival funciona bien."
+  ],
+  "lesson": "Convierte la abertura de una ciudad del rival en una casilla que ninguna loseta restante pueda llenar, y esa ciudad nunca se completará. Sus seguidores tampoco volverán.",
+  "notes": [
+   "Ya no se puede completar ninguna de las dos ciudades de Azul. Sus 2 seguidores no volverán nunca.",
+   "Amplía una ciudad de Rojo en una loseta (2 bordes abiertos). La ciudad de Azul sigue a una loseta de completarse.",
+   "Amplía una ciudad de Rojo en una loseta (2 bordes abiertos). La ciudad de Azul sigue a una loseta de completarse.",
+   "Amplía una ciudad de Rojo en una loseta (2 bordes abiertos). La ciudad de Azul sigue a una loseta de completarse."
+  ]
+ },
+ "s93t44": {
+  "src": "25cdb722620d",
+  "title": "Haz crecer una ciudad cerrando sus aberturas",
+  "prompt": "Juegas con Azul, sin seguidores en la mano. Has robado una loseta de ciudad en diagonal con escudo. Azul tiene seguidores en dos ciudades: una arriba a la izquierda (2 losetas, 1 escudo) y otra abajo (3 losetas, 1 escudo).",
+  "explain": [
+   "La respuesta es colocar la loseta justo a la izquierda de la ciudad de arriba a la izquierda. Esa casilla tenía bordes de ciudad en dos lados, y solo 5 losetas del montón encajaban en ella. La loseta que has robado es una de ellas.",
+   "La ciudad de arriba a la izquierda pasa a tener 4 losetas y 2 escudos. Además absorbe un trozo de ciudad sin ocupar de abajo, y sus bordes abiertos bajan de 2 a 1. En el montón hay 13 losetas que encajan en la última abertura, así que la ciudad está cerca de completarse.",
+   "Colocar la loseta en la ciudad de abajo también la deja en 4 losetas y 2 escudos, pero conserva 4 bordes abiertos y sigue lejos de completarse. Sin seguidores en la mano, conviene hacer crecer la ciudad que puedes terminar pronto y recuperar tu seguidor."
+  ],
+  "lesson": "Cuando la misma loseta puede ampliar una ciudad en varios sitios, elige el que reduce los bordes abiertos (llenando el hueco incómodo en el que encajan pocas losetas). La ciudad se acerca a completarse y los puntos y el seguidor vuelven antes.",
+  "notes": [
+   "La ciudad de arriba a la izquierda pasa a 4 losetas y 2 escudos, con solo 1 borde abierto (encajan 13 losetas).",
+   "La ciudad de abajo pasa a 4 losetas y 2 escudos, y sigue con 4 bordes abiertos.",
+   "La ciudad de abajo pasa a 4 losetas y 2 escudos, y sigue con 4 bordes abiertos.",
+   "La ciudad de abajo pasa a 4 losetas y 2 escudos, y sigue con 4 bordes abiertos."
+  ]
+ },
+ "s81t29": {
+  "src": "ca6b2d02f747",
+  "title": "Misma casilla, ¿hacia dónde girarla?",
+  "prompt": "Juegas con Rojo y te queda un seguidor en la mano. Has robado una loseta con ciudad en una esquina y un camino curvo. Arriba a la derecha hay un trozo de ciudad de una loseta que nadie ha ocupado.",
+  "explain": [
+   "La respuesta es unir la loseta al trozo de ciudad de arriba a la derecha, formando una ciudad de 2 losetas, y poner tu seguidor en esa ciudad. Gira la loseta para que la abertura de la ciudad mire hacia la casilla vacía de arriba, donde no hay otras losetas alrededor.",
+   "La casilla de arriba solo tiene una condición, un borde de ciudad, así que encajan 23 losetas del montón. Si giras la misma loseta para que la abertura mire hacia abajo, la casilla de abajo tiene condiciones en tres lados (arriba, abajo e izquierda) y solo encajan 3 losetas. Un seguidor en una ciudad difícil de terminar pasa mucho tiempo fuera de tu mano.",
+   "Podrías colocar la loseta igual sin seguidor, o ampliar en una loseta la ciudad de Rojo de arriba a la izquierda, pero en ambos casos desaprovechas la ocasión de ocupar una ciudad nueva con tu último seguidor."
+  ],
+  "lesson": "En la misma casilla, el giro cambia lo fácil que es terminar una ciudad. Orienta la abertura de la ciudad hacia un espacio abierto con pocas losetas alrededor: encajarán más losetas y se cerrará con más facilidad.",
+  "notes": [
+   "Seguidor en una ciudad de 2 losetas, abertura hacia la casilla libre de arriba (encajan 23 losetas).",
+   "La misma colocación sin seguidor. La ciudad queda sin ocupar.",
+   "Amplía a 2 losetas la ciudad de Rojo de arriba a la izquierda. Sin seguidor.",
+   "Seguidor en una ciudad de 2 losetas, abertura hacia la casilla de abajo (solo encajan 3 losetas)."
+  ]
+ },
+ "s97t53": {
+  "src": "0f471a36e006",
+  "title": "Quédate con la gran ciudad compartida",
+  "prompt": "Juegas con Rojo, sin seguidores en la mano. La gran ciudad de abajo (9 losetas, 4 escudos) tiene un seguidor rojo y uno azul. Justo debajo hay una ciudad pequeña (2 losetas, 1 escudo) con un seguidor rojo.",
+  "explain": [
+   "La respuesta es colocar la loseta entre la gran ciudad y la ciudad pequeña de Rojo, uniéndolas. La ciudad de una loseta sin ocupar de al lado también se une, y queda una ciudad de 13 losetas con 5 escudos.",
+   "La ciudad unida tiene 2 seguidores rojos y 1 azul. Solo puntúa una ciudad el bando con más seguidores, así que ahora es solo de Rojo. Aunque la partida terminara ahora, una ciudad incompleta puntúa 1 por loseta y 1 por escudo, así que Rojo se lleva 18 puntos y Azul nada. Antes de la jugada, Rojo y Azul iban a recibir 13 puntos cada uno por la ciudad de 9 losetas y 4 escudos.",
+   "Las otras opciones solo amplían en una loseta una pequeña ciudad sin ocupar de la derecha."
+  ],
+  "lesson": "En una ciudad compartida, conecta otra ciudad que tenga tu seguidor para conseguir la mayoría. Desde un empate (ambos con los puntos completos), puedes dejar al rival sin nada.",
+  "notes": [
+   "Forma una ciudad de 13 losetas con 5 escudos, 2 rojos contra 1 azul, así que solo puntúa Rojo. La previsión de Azul baja 13.",
+   "Solo amplía una ciudad sin ocupar a 2 losetas.",
+   "Solo amplía una ciudad sin ocupar a 2 losetas.",
+   "Solo amplía una ciudad sin ocupar a 2 losetas."
+  ]
+ },
+ "eg_1004_g2_p68": {
+  "src": "36b8f43f66b6",
+  "title": "Bloquea el sitio de la remontada",
+  "prompt": "Juegas con Rojo y a ninguno de los dos le quedan seguidores. El marcador está 52–39 y, si la partida terminara ahora, quedaría 89–88: vas por delante por un solo punto. Quedan dos losetas (un monasterio y una ciudad con camino). Tu rival roba una y la otra te llega como última loseta.",
+  "explain": [
+   "La respuesta es poner el camino curvo en el borde derecho. No cambia ningún punto, pero la loseta de ciudad con camino ya no encaja en la casilla de justo encima.",
+   "Con las otras jugadas, si tu rival roba la ciudad con camino, la coloca en esa casilla y termina una pequeña ciudad. Esa ciudad linda con un campo con el granjero de Azul (3 ciudades terminadas), así que Azul suma 3 y gana 91–89. Si roba el monasterio, sigues ganando, así que tu probabilidad es del 50%.",
+   "Tras la respuesta, no queda remontada posible robe la loseta que robe tu rival, y la partida termina 90–89 a tu favor. Tu probabilidad de ganar es del 100%."
+  ],
+  "lesson": "Cuando vas por delante en el final, preocúpate menos de tus propios puntos y cierra primero los sitios donde las losetas restantes del rival podrían darle la vuelta a la partida.",
+  "notes": [
+   "La loseta de ciudad con camino ya no puede ir encima, así que desaparece el sitio de la remontada. 100% de victoria.",
+   "No cambia ningún punto. Si roba la ciudad con camino, el campo de Azul suma 3 y pierdes. 50% de victoria.",
+   "No cambia ningún punto. Si roba la ciudad con camino, el campo de Azul suma 3 y pierdes. 50% de victoria."
+  ]
+ },
+ "eg_1002_g17_p68": {
+  "src": "5d40d46c00e4",
+  "title": "La ciudad pequeña gana a la grande",
+  "prompt": "Juegas con Rojo, sin seguidores en la mano. El marcador está 28–50 y, si la partida terminara ahora, quedaría 68–82: vas por detrás. Quedan dos losetas en la bolsa (mira la lista de abajo). Tu rival roba una y la otra te llega como última loseta.",
+  "explain": [
+   "La respuesta es terminar la ciudad pequeña de Rojo cerca de la parte superior (3 losetas, 2 escudos). Queda una ciudad de 4 losetas y 2 escudos que vale 12 puntos, y el seguidor de Rojo vuelve a tu mano. El camino de la nueva loseta además se prolonga hacia la derecha.",
+   "Si tu rival roba la ciudad en diagonal con escudo, tu última loseta es el camino curvo. Ponlo al final de ese camino (justo a la derecha de la respuesta) y coloca en el camino el seguidor recuperado: un camino de 5 losetas por 5 puntos. El pequeño campo de tu granjero además se une a un campo junto a dos ciudades terminadas y suma 3 puntos, así que la partida termina 83–82 y ganas. Si tu rival roba el camino curvo, la última ciudad en diagonal no te da nada y pierdes 75–83. Tu probabilidad de ganar es del 50%.",
+   "Terminar la gran ciudad de Rojo del borde izquierdo (8 losetas, 3 escudos) da 22 puntos en el acto. Pero esa ciudad también linda con campos con granjeros de Azul, así que la previsión de Azul sube 6. Tu última loseta no puede preparar una remontada y pierdes 83–88 salga la loseta que salga."
+  ],
+  "lesson": "La mayor construcción completada no siempre es lo correcto. En el final, cuenta la ruta que te devuelve un seguidor para tu última loseta y los puntos que una construcción completada da a los granjeros del rival.",
+  "notes": [
+   "Termina una ciudad de 4 losetas y 2 escudos por 12. El seguidor vuelve para tu última loseta. 50% de victoria.",
+   "Da 22 puntos en el acto, pero 6 a los granjeros de Azul. Pierdes salga la loseta que salga.",
+   "Solo suma 1 punto a tu previsión. No hay forma de preparar una remontada."
+  ]
+ },
+ "eg_1001_g35_p68": {
+  "src": "7c1c6c03e484",
+  "title": "Protege el sitio de la fusión",
+  "prompt": "Juegas con Rojo y a ninguno de los dos le quedan seguidores. El marcador está 43–57 y, si la partida terminara ahora, quedaría 79–83: vas por detrás. Tu loseta tiene ciudad en un solo lado. Quedan dos losetas (un camino curvo y una ciudad con camino); tu rival roba una y la otra te llega como última loseta.",
+  "explain": [
+   "La respuesta es la casilla justo debajo del extremo derecho de la ciudad pequeña de Rojo (3 losetas). No cambia ningún punto, pero el camino curvo ya no encaja en la casilla vacía de justo a su izquierda (entre la ciudad pequeña de Rojo y la gran ciudad de Azul).",
+   "Si tu rival roba el camino curvo, tu última loseta es la ciudad con camino. Ponla en esa casilla vacía: la ciudad de Rojo se une a la ciudad de 7 losetas de Azul y forma una ciudad de 11 losetas con un seguidor rojo y uno azul. Con los mismos seguidores ambos reciben los puntos completos, así que Rojo pasa de 4 a 15 (+11) y Azul de 10 a 15 (+5). La partida termina 90–88 a tu favor. Si tu rival roba la ciudad con camino, el último camino curvo no sirve de nada y pierdes 79–83. Tu probabilidad de ganar es del 50%.",
+   "Con las otras jugadas, si tu rival roba el camino curvo, lo coloca en la casilla de la respuesta y la ciudad con camino ya no encaja en la casilla vacía. Pierdes salga la loseta que salga."
+  ],
+  "lesson": "Un sitio desde el que puedes unirte a la gran ciudad del rival es la semilla de una remontada en el final. Revisa las losetas restantes y dale una forma que el rival no pueda bloquear.",
+  "notes": [
+   "El camino curvo ya no puede llenar la casilla vacía, así que tu última loseta puede unir las ciudades. 50% de victoria.",
+   "Una loseta más alrededor de un monasterio por 1 punto. El sitio de la fusión queda bloqueado y pierdes salga la loseta que salga.",
+   "Una loseta más alrededor de un monasterio por 1 punto. El sitio de la fusión queda bloqueado y pierdes salga la loseta que salga."
+  ]
+ },
+ "eg_1001_g26_p68": {
+  "src": "6c6778dc1f68",
+  "title": "Junta primero dos granjeros",
+  "prompt": "Juegas con Rojo y a ninguno de los dos le quedan seguidores. El marcador está 30–41 y, si la partida terminara ahora, quedaría 66–73: vas por detrás. Tu loseta es un monasterio con camino (no tienes seguidor que colocar). Quedan dos losetas; tu rival roba una y la otra te llega como última loseta.",
+  "explain": [
+   "La respuesta es el sitio de arriba a la izquierda que une dos campos donde Rojo tiene granjeros. El campo unido tiene ahora dos granjeros rojos. Todavía no cambia ningún punto.",
+   "Si tu rival roba la loseta toda de ciudad, tu última loseta es el camino curvo. Colócalo justo a la izquierda de la respuesta: une tu campo de dos granjeros con el campo de justo debajo, donde Azul tiene un granjero (2 ciudades terminadas, 6 puntos). Solo puntúa un campo el bando con más granjeros, así que el campo unido (3 ciudades terminadas, 9 puntos) es solo de Rojo. Rojo gana 3 y Azul pierde 6, y la partida termina 69–67 a tu favor. Si tu rival roba el camino curvo, la última loseta de ciudad no sirve de nada y pierdes 66–73. Tu probabilidad de ganar es del 50%.",
+   "Con las otras jugadas, ni siquiera un último camino curvo puede quitarle el campo a Azul, y pierdes 66–73 salga la loseta que salga."
+  ],
+  "lesson": "Los granjeros son cuestión de números. Aunque no te queden seguidores, junta primero tus granjeros en un solo campo; luego la última loseta puede quitarle el campo al rival.",
+  "notes": [
+   "Une los campos de los granjeros de Rojo en uno con 2 granjeros. Un último camino curvo le quita luego el campo a Azul. 50% de victoria.",
+   "La previsión no cambia y no hay forma de preparar una remontada.",
+   "La previsión no cambia y no hay forma de preparar una remontada."
+  ]
+ },
+ "eg_1002_g11_p67": {
+  "src": "545c84dc32d0",
+  "title": "Tu último seguidor, a la mayoría del campo",
+  "prompt": "Juegas con Azul, con 1 seguidor en la mano (Rojo no tiene ninguno). Vas ganando 33–31, pero si la partida terminara ahora perderías 70–78. El gran campo (4 ciudades terminadas, 12 puntos) tiene un granjero rojo y uno azul. Quedan dos losetas; tu rival roba una y la otra te llega como última loseta.",
+  "explain": [
+   "La respuesta es colocar el camino curvo en el pequeño campo de la izquierda y poner allí tu último seguidor como granjero. Ese campo aún no toca ninguna ciudad terminada, así que por ahora vale 0.",
+   "Si tu rival roba la loseta de ciudad estrecha, tu última loseta es el monasterio. Colócalo justo encima de la respuesta: tu campo se une al gran campo, que ahora tiene 2 granjeros azules y 1 rojo. Sus 12 puntos son solo para Azul, la previsión de Rojo baja 12 y la partida termina 70–66 para Azul. Si tu rival roba el monasterio, la última ciudad estrecha no sirve de nada y pierdes 71–79. Tu probabilidad de ganar es del 50%.",
+   "Poner el seguidor en el camino suma 4 a tu previsión, pero el gran campo sigue empatado 1 a 1 y pierdes salga la loseta que salga."
+  ],
+  "lesson": "Gasta tu último seguidor en conseguir la mayoría de un gran campo empatado, no en unos pocos puntos de camino.",
+  "notes": [
+   "Ahora hay un granjero, así que el último monasterio puede unirse al gran campo. 50% de victoria.",
+   "Seguidor en el camino, +4 de previsión. El campo sigue empatado y pierdes salga la loseta que salga.",
+   "Una loseta más alrededor de los dos monasterios, +1 cada uno. Pierdes salga la loseta que salga."
+  ]
+ },
+ "hg_32fb2c41_p68": {
+  "src": "70640b4291a5",
+  "title": "Tu último seguidor: ¿en el monasterio?",
+  "prompt": "Este problema viene de una partida contra una persona. Juegas con Rojo, con 1 seguidor en la mano (Azul también tiene 1). El marcador está 58–53, pero si la partida terminara ahora perderías 93–107. Has robado un monasterio sin camino. Quedan dos losetas (un camino curvo y una loseta con un borde de ciudad); tu rival roba una y la otra te llega como última loseta.",
+  "explain": [
+   "La respuesta es colocar el monasterio en la casilla vacía de arriba a la derecha (ya hay 4 de sus 8 vecinas ocupadas) y poner en él tu último seguidor como monje. Solo el monje vale 5 puntos.",
+   "La clave es la casilla vacía dos más a la izquierda. Si el camino curvo llega al final y lo colocas allí, tu campo se une y gana 15 puntos (el campo de Azul gana 3). Si tu rival roba la loseta de ciudad, el camino curvo te llega a ti. Con el monje, la partida termina 116–110 (116–113 aunque tu rival ponga su último seguidor en una ciudad) y remontas para ganar. Si tu rival roba el camino curvo, la última loseta de ciudad no puede unir el campo y pierdes 101–107. Tu probabilidad de ganar es del 50%.",
+   "Si colocas el monasterio en la misma casilla pero te guardas el seguidor, unir el campo igual termina 111–113 después de que tu rival ponga su último seguidor en una ciudad. Sin los 5 puntos del monje te faltan 2 y pierdes salga la loseta que salga. En la partida real, el jugador siguió sin colocar el seguidor aquí."
+  ],
+  "lesson": "En el final, un seguidor que se queda en la mano puntúa 0. Incluso unos pocos puntos seguros pueden ser el margen de una remontada.",
+  "notes": [
+   "Monje, +5. Si tu rival roba la loseta de ciudad, el último camino curvo une tu campo y ganas. 50% de victoria.",
+   "Misma casilla pero sin seguidor. Al unir el campo te faltan 2 y pierdes salga la loseta que salga.",
+   "Monje en la casilla vacía de abajo. Pierdes salga la loseta que salga (0% de victoria)."
+  ]
+ },
+ "hg_0165c01d_p70": {
+  "src": "118c1d690aba",
+  "title": "Última loseta, último seguidor",
+  "prompt": "Este problema viene de una partida contra una persona. Juegas con Rojo, con 1 seguidor en la mano (Azul no tiene ninguno). El marcador está 59–28 y, si la partida terminara ahora, irías ganando 95–84, así que la victoria ya está decidida. Has robado la última loseta de la partida, un camino curvo.",
+  "explain": [
+   "La respuesta es colocar el camino curvo en la casilla vacía de arriba a la derecha y poner tu último seguidor en el campo como granjero. Solo con colocar la loseta sumas 2 a tu camino y 1 a tu monasterio. El campo del granjero toca una ciudad terminada, así que son 3 más. La partida termina 101–84, con 17 puntos de diferencia.",
+   "Tras la última loseta ya no hay más turnos. Un seguidor que se queda en la mano puntúa 0, pero un seguidor en el tablero puntúa al final de la partida si tienes la mayoría allí, incluso en un camino, ciudad o monasterio incompletos, o en un campo. Si hay sitio para él, es mejor colocarlo.",
+   "En la misma casilla sin seguidor, la partida termina 98–84 (14 puntos). Poner el seguidor en un camino en la casilla vacía de abajo a la izquierda termina 99–84 (15 puntos). En la partida real, el jugador terminó sin colocar el seguidor."
+  ],
+  "lesson": "Incluso con la última loseta, coloca el seguidor que tengas en la mano. Un seguidor sin colocar al final puntúa 0.",
+  "notes": [
+   "Misma casilla con granjero, +3. Termina con 17 puntos de diferencia.",
+   "Misma casilla, sin seguidor. Termina con 14 puntos de diferencia.",
+   "Seguidor en el camino en la casilla vacía de abajo a la izquierda. Termina con 15 puntos de diferencia."
+  ]
+ }
+}

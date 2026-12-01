@@ -11,11 +11,13 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from i18n import to_english_page, write_pair
+from i18n import EXTRA, to_english_page, to_lang_page, write_pair
 from site_nav import NAV_CSS, nav_html, support_html
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = "terms.html"
+# Creative Commons の説明ページ（deed）の言語コード（https://creativecommons.org/licenses/by/4.0/deed.<コード>）
+CC_DEED = {"zh-Hans": "zh-hans", "zh-Hant": "zh-hant"}
 
 
 def main() -> None:
@@ -32,7 +34,17 @@ def main() -> None:
         .replace("deed.ja", "deed.en")
         .replace("legalcode.ja", "legalcode.en")
     )
-    write_pair(PAGE, ja, en)
+    others = {}
+    for lg in EXTRA:
+        h = to_lang_page(ja, PAGE, "terms", lg)
+        others[lg] = h.replace('href="human_games.json"', 'href="../human_games.json"')
+        # CC の説明（deed）はその言語の版、法的な本文は英語の版へ
+        others[lg] = (
+            others[lg]
+            .replace("deed.ja", "deed." + CC_DEED.get(lg, lg))
+            .replace("legalcode.ja", "legalcode.en")
+        )
+    write_pair(PAGE, ja, en, others)
     print("docs/terms.html と docs/en/terms.html を書き出しました")
 
 

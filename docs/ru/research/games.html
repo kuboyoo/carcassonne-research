@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Партии игроков</title>
+<meta name="description" content="Записи партий людей против ИИ, присланные игроками для исследования. Нажмите на партию, чтобы посмотреть её ход за ходом.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root {
+  --bg: #f1f3ee; --paper: #ffffff; --ink: #1d2620; --muted: #5c6a60; --line: #d5dccf;
+  --field: #2f6b3a; --city: #9a6436; --red: #d64541; --blue: #2f6fd6; --board-bg: #e6e2d6;
+  --bar: #2f6b3a; --bar2: #a8c9ae; --draw: #b9c0b5;
+  --font-display: "Dela Gothic One", "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+  --font-num: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141a16; --paper: #1c241f; --ink: #e6ece6; --muted: #9aa89d; --line: #2e3a32;
+    --field: #7cc48a; --city: #d9a571; --red: #f06a62; --blue: #6c9cf0; --board-bg: #2a312c;
+    --bar: #6fbf7e; --bar2: #35583d; --draw: #56635a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141a16; --paper: #1c241f; --ink: #e6ece6; --muted: #9aa89d; --line: #2e3a32;
+  --field: #7cc48a; --city: #d9a571; --red: #f06a62; --blue: #6c9cf0; --board-bg: #2a312c;
+  --bar: #6fbf7e; --bar2: #35583d; --draw: #56635a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.85; padding-inline: 16px; padding-block: 0 64px; }
+.wrap { max-width: 760px; margin: 0 auto; }
+header.hero { padding-block: 40px 20px; display: grid; gap: 12px; }
+.eyebrow { font-size: 13px; letter-spacing: .12em; color: var(--muted); font-weight: 700; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 6vw, 44px); line-height: 1.25; margin: 0; }
+h1 .accent { color: var(--field); }
+.lede { margin: 0; max-width: 38em; }
+section { padding-block: 28px 4px; border-top: 1px solid var(--line); margin-top: 20px; display: grid; gap: 14px; }
+h2 { font-family: var(--font-display); font-weight: 400; font-size: 22px; margin: 0; }
+p { margin: 0; max-width: 38em; }
+.num { font-family: var(--font-num); font-weight: 500; }
+.tiles-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.stat { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; display: grid; gap: 2px; }
+.stat b { font-family: var(--font-num); font-weight: 500; font-size: 26px; line-height: 1.2; }
+.stat span { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.note { font-size: 14px; color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.tools label { font-size: 14px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+.tools select { font: inherit; font-size: 15px; min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); }
+ol.games { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+ol.games a { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 14px; align-items: center; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; color: var(--ink); text-decoration: none; min-height: 44px; }
+ol.games a:hover, ol.games a:focus-visible { border-color: var(--field); outline: none; }
+ol.games .no { font-family: var(--font-num); color: var(--muted); font-size: 14px; min-width: 5ch; }
+ol.games .sc { font-family: var(--font-num); font-weight: 500; font-size: 18px; }
+ol.games .sc .h { color: var(--red); }
+ol.games .sc .a { color: var(--blue); }
+ol.games .meta { font-size: 13.5px; color: var(--muted); grid-column: 2; }
+ol.games .res { font-size: 14px; font-weight: 700; grid-row: 1 / span 2; grid-column: 3; }
+ol.games .res.win { color: var(--field); }
+ol.games .go { color: var(--field); white-space: nowrap; }
+p a { color: var(--field); }
+.thanks { font-weight: 700; color: var(--field); }
+h3 { font-size: 17px; margin: 8px 0 0; }
+.tools input { font: inherit; font-size: 15px; width: 6em; min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); }
+.tools button { font: inherit; font-size: 15px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); cursor: pointer; }
+.pager { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.pager button { font: inherit; font-size: 15px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); cursor: pointer; }
+.pager button:disabled { opacity: .4; cursor: default; }
+.pager .num { font-size: 14px; color: var(--muted); white-space: nowrap; }
+.empty { background: var(--paper); border: 1px dashed var(--line); border-radius: 6px; padding: 16px; }
+.next { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.next a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--field); color: var(--paper); text-decoration: none; font-weight: 700; }
+.next a.sub { background: var(--paper); color: var(--ink); border: 1px solid var(--line); }
+.bars { display: grid; gap: 6px; }
+.bar { display: grid; grid-template-columns: minmax(0, 15em) 1fr auto; gap: 10px; align-items: center; font-size: 14.5px; }
+.bar .track { display: block; height: 12px; background: var(--line); border-radius: 999px; overflow: hidden; }
+.bar .fill { display: block; height: 100%; background: var(--bar); border-radius: 999px; }
+.bar .v { font-family: var(--font-num); font-size: 14px; min-width: 4.5em; text-align: right; }
+.lead { font-weight: 700; }
+@media (max-width: 520px) { .bar { grid-template-columns: 1fr auto; } .bar .track { grid-column: 1 / -1; grid-row: 2; } }
+
+nav.site { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+nav.site .home { font-weight: 700; margin-right: 6px; color: var(--ink); text-decoration: none; }
+nav.site .groups { display: contents; }
+nav.site a.p { color: var(--muted); text-decoration: none; padding: 3px 10px; border-radius: 999px; }
+nav.site a.p:hover, nav.site a.p:focus-visible { color: var(--ink); background: var(--paper); outline: none; }
+nav.site a.p[aria-current] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--field); border-radius: 0; }
+nav.site a.play { margin-left: auto; color: var(--paper); background: var(--field); font-weight: 700; text-decoration: none; padding: 3px 14px; border-radius: 999px; }
+nav.site a.play:hover, nav.site a.play:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
+nav.site a.play[aria-current] { outline: 2px solid var(--ink); outline-offset: 2px; }
+nav.site a.lang { border: 1px solid var(--line); border-radius: 999px; }
+nav.site .sub { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px 6px; padding-top: 6px; margin-top: 4px; border-top: 1px dashed var(--line); font-size: 13.5px; }
+nav.site .sub a { color: var(--muted); text-decoration: none; padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
+nav.site .sub a:hover, nav.site .sub a:focus-visible { color: var(--ink); border-color: var(--field); outline: none; }
+nav.site .sub a[aria-current="page"] { color: var(--paper); background: var(--field); border-color: var(--field); }
+@media (pointer: coarse) { nav.site a { min-height: 44px; display: inline-flex; align-items: center; } }
+@media (max-width: 480px) { nav.site { gap: 4px; } nav.site .home { margin-right: 2px; } nav.site a.p { padding-inline: 6px; } nav.site a.play { padding-inline: 10px; } nav.site a.lang { padding-inline: 8px; font-size: 12.5px; } nav.site .sub { gap: 4px; } nav.site .sub a { padding-inline: 9px; } }
+/* 共通: 見出しを語の切れ目で折り返す・開閉の見出しを押しやすく */
+h1, h2, h3 { word-break: auto-phrase; overflow-wrap: anywhere; hyphens: auto; }
+code { overflow-wrap: anywhere; }
+summary { padding-block: 6px; }
+/* 共通: ページ下の支援リンク（Ko-fi）。目立ちすぎないよう枠線だけのボタンにする */
+.support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
+.support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
+.support a.terms { margin-left: auto; color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+
+</style>
+<style id="page-aids">
+nav.pagetoc { margin: 18px 0 8px; padding: 12px 0; border-block: 1px solid var(--line); }
+nav.pagetoc .h { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: var(--muted); margin: 0 0 8px; }
+nav.pagetoc ol { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+nav.pagetoc a { display: inline-flex; align-items: center; min-height: 32px; padding: 2px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; }
+nav.pagetoc a:hover, nav.pagetoc a:focus-visible { border-color: var(--field); outline: none; }
+@media (pointer: coarse) { nav.pagetoc a { min-height: 44px; } }
+section[id], [id="page-toc"] { scroll-margin-top: 12px; }
+a.totop { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 50; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; box-shadow: 0 2px 10px rgba(0,0,0,.15); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s, transform .2s, visibility .2s; }
+a.totop.on { opacity: 1; visibility: visible; transform: none; }
+a.totop:hover, a.totop:focus-visible { border-color: var(--field); outline: none; }
+@media print { a.totop { display: none; } }
+@media (prefers-reduced-motion: reduce) { a.totop { transition: none; } html { scroll-behavior: auto; } }
+nav.nextread { margin-top: 40px; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+nav.nextread a { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); text-decoration: none; }
+nav.nextread a:hover, nav.nextread a:focus-visible { border-color: var(--field); outline: none; }
+nav.nextread .k { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; color: var(--muted); }
+nav.nextread .t { display: block; font-size: 17px; font-weight: 700; margin: 2px 0 4px; }
+nav.nextread .d { display: block; font-size: 14px; color: var(--muted); }
+nav.nextread a.next { border-color: var(--field); }
+</style><meta property="og:type" content="website"><meta property="og:site_name" content="Каркассон для начинающих"><meta property="og:title" content="Партии игроков"><meta property="og:description" content="Записи партий людей против ИИ, присланные игроками для исследования. Нажмите на партию, чтобы посмотреть её ход за ходом."><meta property="og:url" content="https://satou-aaaaa.github.io/carcassonne-research/ru/research/games.html"><meta property="og:image" content="https://satou-aaaaa.github.io/carcassonne-research/en/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ru_RU"><meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ja" href="https://satou-aaaaa.github.io/carcassonne-research/research/games.html"><link rel="alternate" hreflang="en" href="https://satou-aaaaa.github.io/carcassonne-research/en/research/games.html"><link rel="alternate" hreflang="de" href="https://satou-aaaaa.github.io/carcassonne-research/de/research/games.html"><link rel="alternate" hreflang="fr" href="https://satou-aaaaa.github.io/carcassonne-research/fr/research/games.html"><link rel="alternate" hreflang="es" href="https://satou-aaaaa.github.io/carcassonne-research/es/research/games.html"><link rel="alternate" hreflang="it" href="https://satou-aaaaa.github.io/carcassonne-research/it/research/games.html"><link rel="alternate" hreflang="pt" href="https://satou-aaaaa.github.io/carcassonne-research/pt/research/games.html"><link rel="alternate" hreflang="nl" href="https://satou-aaaaa.github.io/carcassonne-research/nl/research/games.html"><link rel="alternate" hreflang="pl" href="https://satou-aaaaa.github.io/carcassonne-research/pl/research/games.html"><link rel="alternate" hreflang="ru" href="https://satou-aaaaa.github.io/carcassonne-research/ru/research/games.html"><link rel="alternate" hreflang="zh-Hans" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hans/research/games.html"><link rel="alternate" hreflang="zh-Hant" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hant/research/games.html"><link rel="alternate" hreflang="ko" href="https://satou-aaaaa.github.io/carcassonne-research/ko/research/games.html"><link rel="alternate" hreflang="x-default" href="https://satou-aaaaa.github.io/carcassonne-research/en/research/games.html">
+<script>(function(){var K="site-lang",cur="ru",H={"ja": "../../research/games.html", "en": "../../en/research/games.html", "de": "../../de/research/games.html", "fr": "../../fr/research/games.html", "es": "../../es/research/games.html", "it": "../../it/research/games.html", "pt": "../../pt/research/games.html", "nl": "../../nl/research/games.html", "pl": "../../pl/research/games.html", "zh-Hans": "../../zh-hans/research/games.html", "zh-Hant": "../../zh-hant/research/games.html", "ko": "../../ko/research/games.html"},s=null;function pick(l){l=(l||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))l='zh-hant';else if(/^zh/.test(l))l='zh-hans';else l=l.split('-')[0];var c=[cur].concat(Object.keys(H));for(var i=0;i<c.length;i++)if(c[i].toLowerCase()===l)return c[i];return null}try{s=localStorage.getItem(K)}catch(e){}if(!/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)){var want=s&&(s===cur||H[s])?s:null;if(!want){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];for(var j=0;j<ls.length&&!want;j++)want=pick(ls[j]);want=want||'en'}if(want!==cur&&H[want]){location.replace(H[want]+location.search+location.hash);return}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(a)try{localStorage.setItem(K,a.getAttribute('data-lang'))}catch(e){}var d=document.querySelectorAll('details.langs[open]');for(var k=0;k<d.length;k++)if(!d[k].contains(e.target))d[k].open=false})})();</script>
+<style id="lang-menu">
+details.langs { position: relative; display: inline-block; }
+details.langs > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 3px 10px; border: 1px solid var(--line, #ccc); border-radius: 999px; color: var(--muted, #555); white-space: nowrap; }
+details.langs > summary::-webkit-details-marker { display: none; }
+details.langs > summary::after { content: "▾"; font-size: .8em; }
+details.langs > summary:hover, details.langs > summary:focus-visible { color: var(--ink, #222); border-color: var(--field, #6a8f3a); outline: none; }
+details.langs .langmenu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 100; display: grid; grid-template-columns: repeat(2, minmax(max-content, 1fr)); gap: 2px; padding: 6px; background: var(--paper, #fff); border: 1px solid var(--line, #ccc); border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.18); max-width: calc(100vw - 32px); }
+details.langs .langmenu a { display: flex; align-items: center; min-height: 36px; padding: 2px 12px; border-radius: 8px; color: var(--ink, #222); text-decoration: none; white-space: nowrap; font-size: 14px; }
+details.langs .langmenu a:hover, details.langs .langmenu a:focus-visible { background: var(--line, #eee); outline: none; }
+details.langs .langmenu a[aria-current] { font-weight: 700; box-shadow: inset 3px 0 0 var(--field, #6a8f3a); }
+@media (pointer: coarse), (max-width: 480px) { details.langs > summary, details.langs .langmenu a { min-height: 44px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="site" aria-label="Страницы сайта"><a class="home" href="../">Каркассон для начинающих</a><a class="p" href="../learn/">Курс</a><a class="p" href="./" aria-current="true">Исследования</a><a class="play" href="../play.html">Играть с ИИ</a><details class="langs p lang"><summary aria-label="Язык: Русский"><span aria-hidden="true">🌐</span>Русский</summary><div class="langmenu" role="group" aria-label="Язык"><a href="../../research/games.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../en/research/games.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../../de/research/games.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../fr/research/games.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../es/research/games.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../it/research/games.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../../pt/research/games.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../../nl/research/games.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../../pl/research/games.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="games.html" hreflang="ru" lang="ru" data-lang="ru" aria-current="true">Русский</a><a href="../../zh-hans/research/games.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../../zh-hant/research/games.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="../../ko/research/games.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a></div></details><div class="sub" role="group" aria-label="Страницы раздела"><a href="./">Содержание</a><a href="stats.html">В цифрах</a><a href="games.html" aria-current="page">Партии игроков</a></div></nav>
+<header class="hero">
+  <div class="eyebrow">COMMUNITY GAMES</div>
+  <h1>Партии <span class="accent">игроков</span></h1>
+  <p class="lede">Партии против ИИ, присланные игроками для исследования. Нажмите на партию, чтобы открыть её на странице игры и листать ходы кнопками ◀ ▶ или нажать «⏵ Авто» для автоматического просмотра. Имён и других личных данных в записях нет.</p>
+  <p class="thanks">Всем, кто прислал свои партии: спасибо за помощь исследованию!</p>
+</header>
+<nav class="pagetoc" id="page-toc" aria-labelledby="page-toc-h"><p class="h" id="page-toc-h">На этой странице</p><ol><li><a href="#summary">Итоги</a></li><li><a href="#findings">Заметки исследования: что показали партии</a></li><li><a href="#list">Все партии</a></li><li><a href="#use">Как используются ваши партии</a></li><li><a href="#data">Скачать и использовать данные</a></li><li><a href="#how">Как отправить партию и посмотреть свои</a></li></ol></nav>
+
+<section id="summary">
+  <h2>Итоги</h2>
+  <div class="tiles-row" id="stats"></div>
+</section>
+
+<section id="findings">
+  <h2>Заметки исследования: что показали партии</h2>
+  <p>Каждый ход человека в полученных партиях оценивается ИИ уровня "Сильный" со страницы игры — так же, как в подсказках. Ход, теряющий по оценке ИИ <span class="num">3</span> очка или больше, считается ошибкой, а заметки ниже показывают, где чаще всего теряются очки. Они пересчитываются автоматически с каждой новой партией. Оценки ИИ тоже неточны, так что очки за отдельный ход — лишь ориентир.</p>
+  <p class="note" id="fNote"></p>
+  <p class="lead" id="fLead"></p>
+  <div class="tiles-row" id="fStats"></div>
+  <div id="fBody">
+  <h3>Виды ошибок (чем ход отличался от лучшего хода ИИ)</h3>
+  <div class="bars" id="fCats"></div>
+  <h3>Доля ошибок по фазам партии</h3>
+  <div class="bars" id="fPhases"></div>
+  <h3>Самые дорогие ходы (нажмите, чтобы смотреть с хода перед ошибкой)</h3>
+  <ol class="games" id="fWorst"></ol>
+  <h3>Ищем слабые места ИИ</h3>
+  <p id="fAi"></p>
+  <ol class="games" id="fMis"></ol>
+  </div>
+  <p class="note" id="fMeta"></p>
+</section>
+
+<section id="list">
+  <h2>Все партии</h2>
+  <div class="tools">
+    <label>Сила ИИ <select id="fLevel"><option value="">Все</option></select></label>
+    <label>Результат <select id="fRes"><option value="">Все</option><option value="win">Победа человека</option><option value="loss">Победа ИИ</option><option value="draw">Ничья</option></select></label>
+    <label>Сортировка <select id="fSort"><option value="new">Сначала новые</option><option value="old">Сначала старые</option><option value="diff">Сначала лучшие для человека</option></select></label>
+  </div>
+  <form class="tools" id="jump"><label>Открыть партию № <input id="jumpNo" type="number" min="1" inputmode="numeric"></label><button type="submit">Повтор</button></form>
+  <p class="note" id="count" aria-live="polite"></p>
+  <ol class="games" id="games"></ol>
+  <nav class="pager" id="pager" aria-label="Страницы списка партий" hidden>
+    <button type="button" id="pgPrev">← Предыдущие 30</button>
+    <span class="num" id="pgNow"></span>
+    <button type="button" id="pgNext">Следующие 30 →</button>
+  </nav>
+  <p class="empty" id="empty" hidden>Партий пока нет. Сыграйте партию на странице игры и после её окончания отправьте её кнопкой "Отправить запись партии".</p>
+  <p class="note" id="loadErr" hidden>Не удалось загрузить список партий. Попробуйте позже.</p>
+</section>
+
+<section id="use">
+  <h2>Как используются ваши партии</h2>
+  <div class="tiles-row" id="useStats"></div>
+  <p>Люди играют иначе, чем ИИ, поэтому их партии показывают ему ещё не изученные позиции. Позиции из всех полученных партий добавляются в каждый раунд обучения игрой с собой. Ходы, после которых собственная оценка ИИ резко падала (ходы, которых он не предвидел), собраны в <a href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/docs/results/human_games.md">отчёте о слабых местах</a> (GitHub, на японском) и служат подсказками для его улучшения.</p>
+</section>
+
+<section id="data">
+  <h2>Скачать и использовать данные</h2>
+  <p>Любой может скачать собранные записи партий и использовать их для исследований или обучения. Лицензия — <a href="https://creativecommons.org/licenses/by/4.0/deed.en">CC BY 4.0</a> (можно использовать в коммерческих целях и изменять при указании авторства; например "carcassonne-research, данные партий людей против ИИ (CC BY 4.0)" со ссылкой на этот сайт).</p>
+  <div class="next">
+    <a href="../../human_games.json" download>Скачать все партии (JSON)</a>
+    <a class="sub" href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/data/human_games.jsonl">Исходный файл (GitHub, одна партия в строке)</a>
+  </div>
+  <p class="note">Формат одной партии: <code>v</code> версия (1), <code>deck</code> порядок квадратов в стопке (71 квадрат базовой игры, кроме стартового, в виде номеров типов), <code>moves</code> ходы [x, y, поворот, место подданного (−1 — без подданного)], <code>human_seat</code> место человека (0 — первый, 1 — второй), <code>level</code> сила ИИ, <code>ai</code> версия ИИ, <code>coach</code> режим новичка, <code>hints</code> число подсказок, <code>undos</code> число отмен хода, <code>scores</code> итоговые очки [первый, второй]. Номера типов квадратов соответствуют порядку в <a href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/data/tiles.json">data/tiles.json</a> (с 0). Записи никогда не удаляются, а раз в неделю резервная копия сохраняется ещё и в другом месте (GitHub Release).</p>
+  <p class="note">Перед отправкой прочитайте <a href="../terms.html">Условия использования и данные</a>. Присланные партии публикуются, и удалить их потом нельзя.</p>
+</section>
+
+<section id="how">
+  <h2>Как отправить партию и посмотреть свои</h2>
+  <p>Когда вы закончите партию на странице игры, в панели результата появится кнопка отправки записи (аккаунт не нужен). Записи проверяются на соответствие правилам и каждое утро добавляются в этот список. Отправляются только стопка квадратов, ходы, очки и сила ИИ — без имён.</p>
+  <p>Отправлять или нет — решать только вам. И без отправки можно играть и пересматривать свои партии, как раньше.</p>
+  <p>Свои партии можно смотреть и без отправки: "Просмотр партии" на странице игры (браузер хранит последние 20 партий). Кнопкой "Скопировать ссылку на повтор" можно показать партию другу.</p>
+  <div class="next">
+    <a href="../play.html">Играть с ИИ</a>
+    <a class="sub" href="../learn/ai_tips.html">Уроки сильного ИИ</a>
+  </div>
+</section>
+<nav class="nextread" aria-label="Предыдущая и следующая страницы"><a class="next" href="../play.html"><span class="k">Далее</span><span class="t">Играть с ИИ</span><span class="d">Играйте с сильным ИИ прямо в браузере.</span></a></nav>
+<div class="support">Если сайт вам помог, вы можете поддержать автора.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Поддержать на Ko-fi</a><a class="terms" href="../terms.html">Условия и данные</a></div>
+</div>
+<script>
+// 送ってもらった棋譜の一覧（scripts/human_games.py report が docs/human_games/index.json に書く軽い表。1局1行で
+// [強さ, 人の席, 人の得点, AIの得点, 手数, ヒント等あり]）。何千局になっても重くならないよう、30局ずつ並べる。
+// 英語版（docs/en/）からは一つ上を読む。Повторは対戦ページ（play.html#replay=番号、1始まり）が、その局の入ったファイルだけ読む
+(() => {
+  const EN = document.documentElement.lang !== "ja";  // 日本語以外のページは docs/<言語>/ にあるので ../ から読む
+  const SRC = EN ? "../../human_games/index.json" : "../human_games/index.json";
+  const LEVELS = {strong: "Сильный", standard: "Стандартный", greedy: "Лёгкий", deep: "Sharakusonne"};
+  const PAGE = 30;
+  const $ = id => document.getElementById(id);
+  const stat = (big, label) => `<div class="stat"><b>${big}</b><span>${label}</span></div>`;
+  const fmt = n => n.toLocaleString(document.documentElement.lang === "en" ? "en-US" : document.documentElement.lang);
+  let games = [], page = 0;
+  const diff = r => r[2] - r[3];
+  const resOf = r => diff(r) > 0 ? "win" : diff(r) < 0 ? "loss" : "draw";
+  function draw(keepPage) {
+    const lv = $("fLevel").value, rs = $("fRes").value, sort = $("fSort").value;
+    let list = [];
+    for (let i = 0; i < games.length; i++) {
+      const r = games[i];
+      if ((!lv || r[0] === lv) && (!rs || resOf(r) === rs)) list.push(i);
+    }
+    if (sort === "new") list.reverse();
+    else if (sort === "diff") list.sort((a, b) => diff(games[b]) - diff(games[a]) || b - a);
+    const pages = Math.max(1, Math.ceil(list.length / PAGE));
+    if (!keepPage) page = 0;
+    page = Math.min(Math.max(page, 0), pages - 1);
+    const from = page * PAGE, shown = list.slice(from, from + PAGE);
+    const html = [];
+    for (const i of shown) {
+      const r = games[i], d = diff(r);
+      const res = d > 0 ? "Победа человека" : d < 0 ? "Победа ИИ" : "Ничья";
+      const seat = r[1] === 0 ? "человек ходит первым" : "человек ходит вторым";
+      html.push(`<li><a href="../play.html#replay=${i + 1}"><span class="no">#${i + 1}</span>` +
+        `<span class="sc"><span class="h">Человек ${r[2]}</span> − <span class="a">AI ${r[3]}</span></span>` +
+        `<span class="res${d > 0 ? " win" : ""}">${res}</span>` +
+        `<span class="meta">ИИ: ${LEVELS[r[0]] || r[0]} · ${seat} · ходов: ${r[4]} <span class="go">▶ Повтор</span></span></a></li>`);
+    }
+    $("games").innerHTML = html.join("");
+    $("count").textContent = !games.length ? "" : !list.length ? "Нет партий, подходящих под фильтры." :
+      `Показаны ${fmt(from + 1)}–${fmt(from + shown.length)} из ${fmt(list.length)} партий`;
+    $("pager").hidden = pages <= 1;
+    $("pgNow").textContent = `${page + 1} / ${pages}`;
+    $("pgPrev").disabled = page === 0; $("pgNext").disabled = page >= pages - 1;
+    $("empty").hidden = games.length > 0;
+    $("jump").hidden = games.length === 0;
+  }
+  function go(step) {
+    page += step; draw(true);
+    $("list").scrollIntoView({block: "start"});
+  }
+  $("pgPrev").onclick = () => go(-1); $("pgNext").onclick = () => go(1);
+  $("jump").onsubmit = e => {
+    e.preventDefault();
+    const n = parseInt($("jumpNo").value, 10);
+    if (!(n >= 1 && n <= games.length)) { $("jumpNo").setCustomValidity(`Введите число от 1 до ${games.length}`); $("jumpNo").reportValidity(); return; }
+    location.href = `../play.html#replay=${n}`;
+  };
+  $("jumpNo").oninput = e => e.target.setCustomValidity("");
+  function summary() {
+    const n = games.length;
+    const win = games.filter(r => diff(r) > 0).length;
+    const avg = n ? games.reduce((s, r) => s + diff(r), 0) / n : 0;
+    $("stats").innerHTML = stat(fmt(n), "Получено партий") + stat(n ? Math.round(100 * win / n) + "%" : "−", "Доля побед человека") +
+      stat(n ? (avg > 0 ? "+" : "") + avg.toFixed(1) : "−", "Средняя разница для человека");
+    const pos = games.reduce((s, r) => s + r[4], 0);
+    $("useStats").innerHTML = stat(fmt(pos), "Позиций в обучении") + stat(fmt(n), "Партий для поиска слабых мест");
+    $("jumpNo").max = n;
+    for (const k of Object.keys(LEVELS)) if (games.some(r => r[0] === k)) {
+      const o = document.createElement("option"); o.value = k; o.textContent = LEVELS[k]; $("fLevel").appendChild(o);
+    }
+  }
+  $("fLevel").onchange = $("fRes").onchange = $("fSort").onchange = () => draw();
+  // 研究ノート: scripts/human_games.py report が docs/human_findings.json に書く集計（src/carcassonne/human_findings.py）
+  const KIND = {C: "город", R: "дорога", F: "поле", M: "монастырь"};
+  const CAT = {
+    no_meeple: "Подданный не поставлен (ИИ бы поставил)",
+    extra_meeple: "Подданный поставлен (ИИ бы сохранил)",
+    other_feature: "Подданный на объекте другого типа",
+    placement: "Квадрат выложен в другое место или иначе повёрнут",
+    unexplored: "Ход, который ИИ почти не рассматривал",
+  };
+  const PHASE = {early: "Дебют (ходы 1–24)", middle: "Миттельшпиль (ходы 25–48)", late: "Эндшпиль (с 49-го хода)"};
+  const meeple = k => k ? KIND[k] + ": подданный" : "без подданного";
+  const bar = (label, v, max, text) => `<div class="bar"><span>${label}</span><span class="track"><span class="fill" style="width:${max ? Math.round(100 * v / max) : 0}%"></span></span><span class="v">${text}</span></div>`;
+  const item = (href, no, main, meta) => `<li><a href="${href}"><span class="no">${no}</span><span class="sc">${main}</span><span class="meta">${meta} <span class="go">▶ Повтор</span></span></a></li>`;
+  function findings(s) {
+    const n = s.games;
+    if (!n) { $("fNote").textContent = s.pending ? "ИИ ещё оценивает полученные партии. Выводы появятся здесь, когда оценка завершится." : "Партий пока нет, поэтому и выводов пока нет."; $("fBody").hidden = true; return; }
+    $("fNote").textContent = s.trend ? `По данным партий: ${n}.` :
+      `Партий пока всего ${n}, так что это примеры из полученных партий, а не тенденция. Тенденции будут подведены, когда наберётся 10 партий.`;
+    $("fLead").textContent = s.loss_small_per_game > s.loss_bad_per_game ?
+      "Большая часть потерянных очков ушла не на явные ошибки, а на мелкие потери, накопившиеся ход за ходом." :
+      "Большая часть потерянных очков ушла на несколько крупных ошибок.";
+    $("fStats").innerHTML = stat(s.bad_per_game, "Ошибок за партию") + stat(s.mean_loss, "Средняя потеря за ход (очки)") +
+      stat(s.loss_bad_per_game, "Очки, потерянные на ошибках (за партию)") + stat(s.loss_small_per_game, "Сумма мелких потерь (за партию)");
+    const cmax = Math.max(...Object.values(s.by_cat));
+    $("fCats").innerHTML = Object.entries(s.by_cat).map(([k, v]) => bar(CAT[k], v, cmax, `${v}`)).join("");
+    const rate = p => p.moves ? p.bad / p.moves : 0;
+    const pmax = Math.max(...Object.values(s.by_phase).map(rate));
+    $("fPhases").innerHTML = Object.entries(s.by_phase).map(([k, p]) =>
+      bar(PHASE[k], rate(p), pmax, `${p.bad}/${p.moves} ход.`)).join("");
+    $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
+      `потеряно около ${w.loss} очк.`, `ход ${w.ply} · ${CAT[w.cat]} (человек: ${meeple(w.mine)} / ИИ: ${meeple(w.best)})`)).join("");
+    $("fAi").textContent = `Побед человека: ${s.human_wins} из ${n}. Позиции, где оценка ИИ резко падала после хода человека, — кандидаты, где ИИ недооценил этот ход. Здесь мы и ищем слабые места ИИ.`;
+    $("fMis").innerHTML = s.ai_misreads.map(m => item(`../play.html#replay=${m.game}&ply=${m.ply - 1}`, `#${m.game}`,
+      `оценка упала на ${m.drop} очк.`, `после хода человека № ${m.ply}`)).join("");
+    $("fMeta").textContent = `Оценивал ИИ: ${s.ai.join(", ")} · обновлено ${s.updated}` +
+      (s.pending ? ` · ждут оценки: ${fmt(s.pending)} партий (оцениваются понемногу, начиная со старых)` : "");
+  }
+  fetch(EN ? "../../human_findings.json" : "../human_findings.json").then(r => r.json()).then(findings)
+    .catch(() => { $("fNote").textContent = "Не удалось загрузить заметки исследования. Попробуйте позже."; $("fBody").hidden = true; });
+  fetch(SRC).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(g => { games = Array.isArray(g) ? g : []; summary(); draw(); })
+    .catch(() => { $("loadErr").hidden = false; summary(); });
+})();
+</script>
+<a class="totop" href="#page-toc"><span aria-hidden="true">↑</span>К содержанию</a><script>(function(){var b=document.querySelector('a.totop');if(!b)return;function f(){b.classList.toggle('on',window.scrollY>window.innerHeight)}addEventListener('scroll',f,{passive:true});f()})()</script></body>
+</html>

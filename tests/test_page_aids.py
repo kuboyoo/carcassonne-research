@@ -13,12 +13,12 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from i18n import LOGICAL, out_path
+from i18n import LANGS, LOGICAL, ldir, out_path
 from site_nav import NEXT_EXTRA, NO_ENHANCE, PATH, TOC_MIN, enhance, page_sections
 
 PAGES = [
     (page, d / out_path(page))
-    for d in (ROOT / "docs", ROOT / "docs" / "en")
+    for d in (ROOT / "docs" / ldir(lg) for lg in LANGS)
     for page in sorted(LOGICAL)
     if page not in NO_ENHANCE
 ]

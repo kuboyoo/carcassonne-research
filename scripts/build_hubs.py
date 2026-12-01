@@ -142,7 +142,7 @@ PAGES = {
 }
 
 
-def build(page: str) -> tuple[str, str]:
+def build(page: str) -> tuple[str, str, str]:
     name, title, desc, body = PAGES[page]
     ja = (
         HEAD.replace("__TITLE__", title)
@@ -153,12 +153,13 @@ def build(page: str) -> tuple[str, str]:
         + FOOT.replace("__SUPPORT__", support_html())
     )
     en = to_english_page(ja, page, name, nav_html(page), nav_html(page, "en"))
-    return ja, en
+    return ja, en, name
 
 
 def main() -> None:
     for page in PAGES:
-        write_pair(page, *build(page))
+        ja, en, name = build(page)
+        write_pair(page, ja, en, name=name)
         print(f"docs/{page} と docs/en/{page} を書き出しました")
 
 

@@ -1,0 +1,316 @@
+{
+ "s0t48": {
+  "src": "a2ad5aefb9f1",
+  "title": "Zamknąć miasto czy trakt?",
+  "prompt": "Grasz Niebieskim. Dobrałeś płytkę z brzegiem miasta i skrzyżowaniem. Ta płytka może ukończyć albo twoje miasto, albo twój trakt.",
+  "explain": [
+   "Odpowiedź: zamknij miasto, w którym masz dwóch podwładnych. Razem z kładzioną płytką powstaje miasto z 8 płytek z 2 herbami, warte (8 + 2) × 2 = 20 punktów w chwili ukończenia. Obaj podwładni też wracają.",
+   "Pozostałe trzy ruchy kładą płytkę na tym samym miejscu w innych obrotach. Każdy zamyka trakt z 3 płytek na 4 płytkach, za 4 punkty.",
+   "Ukończenie miasta daje też chłopu na graniczącym z nim polu (tutaj Czerwonego) 3 punkty na koniec. Nawet po ich odjęciu zamknięcie miasta jest dużo lepsze."
+  ],
+  "lesson": "Gdy możesz ukończyć więcej niż jedną rzecz, najpierw porównaj punkty. Ukończone miasto to 2 za płytkę (i 2 za herb); trakt to 1 za płytkę.",
+  "notes": [
+   "Miasto z 8 płytek zostaje ukończone za 20 punktów. Obaj podwładni wracają.",
+   "Trakt zostaje ukończony za 4 punkty. Duże miasto zostaje nieukończone.",
+   "Trakt zostaje ukończony za 4 punkty. Duże miasto zostaje nieukończone.",
+   "Trakt zostaje ukończony za 4 punkty. Duże miasto zostaje nieukończone."
+  ]
+ },
+ "s18t15": {
+  "src": "383f41c411b2",
+  "title": "Niczyje miasto",
+  "prompt": "Grasz Czerwonym. Na planszy jest mały kawałek miasta, którego nikt jeszcze nie zajął.",
+  "explain": [
+   "Zamknięcie tego miasta dobraną płytką kończy miasto z 2 płytek. Postaw podwładnego na części miasta na swojej płytce, a od razu zdobędziesz 4 punkty.",
+   "Podwładny w ukończonym mieście od razu wraca, więc jego użycie nic nie kosztuje. Mógłbyś położyć płytkę tak samo i postawić chłopa na polu, ale chłop nie wróci aż do końca gry.",
+   "Gdy niczyje miasto dzieli od ukończenia jedna płytka, podstawowy ruch to postawić na nim podwładnego i po prostu wziąć punkty."
+  ],
+  "lesson": "Stawiaj podwładnego na mieście lub trakcie w chwili jego ukończenia: punktujesz, a podwładny od razu wraca. Te punkty są praktycznie darmowe.",
+  "notes": [
+   "Małe miasto zostaje ukończone za 4 punkty. Podwładny od razu wraca.",
+   "Chłop na polu. Na razie wart 3 punkty, a podwładny już nie wróci.",
+   "Zaczyna nowe miasto. Do ukończenia potrzeba jeszcze płytek.",
+   "Tylko kładzie płytkę. Bez punktów."
+  ]
+ },
+ "s0t58": {
+  "src": "52c8e2fa0ce8",
+  "title": "Gdzie postawić klasztor?",
+  "prompt": "Grasz Niebieskim, końcówka gry. Dobrałeś klasztor z traktem. Masz 2 podwładnych w zapasie.",
+  "explain": [
+   "Klasztor jest ukończony, gdy zajęte są wszystkie 8 otaczających miejsc – daje wtedy 9 punktów. Jeśli na koniec jest nieukończony, daje 1 + liczbę otaczających płytek.",
+   "W prawidłowym miejscu 7 otaczających miejsc jest już zajętych, więc mnich jest wart 8 punktów od chwili postawienia, a jedna płytka więcej go ukończy. Drugi kandydat ma zajęte tylko 4 sąsiednie miejsca i tak późno w grze raczej się nie zapełni.",
+   "Położenie go tutaj łączy też pole z twoim chłopem z polem z chłopem Czerwonego, co daje 1 na 1. Przy remisie obaj gracze dostają pełne punkty, więc zdobywasz też pole warte 6 punktów."
+  ],
+  "lesson": "Stawiaj klasztory tam, gdzie otoczenie jest już zapełnione. Wtedy mnich prawie na pewno zapunktuje.",
+  "notes": [
+   "Z mnichem. Teraz wart 8 punktów, a jedna płytka więcej go ukończy (9).",
+   "To samo miejsce, ale bez mnicha. Zyskujesz tylko remis na polu.",
+   "Miejsce z tylko 4 zajętymi sąsiednimi miejscami. Na razie warte 5 punktów."
+  ]
+ },
+ "s9t30": {
+  "src": "fc97248c6013",
+  "title": "Został jeden podwładny",
+  "prompt": "Grasz Niebieskim i masz w zapasie jednego podwładnego. Dobrałeś płytkę z miastem tylko na jednej krawędzi.",
+  "explain": [
+   "Kusi, by zacząć nowe miasto, ale odpowiedź to nie stawiać podwładnego i zamknąć swoje miasto z 3 płytek.",
+   "Razem z kładzioną płytką powstaje miasto z 4 płytek z 2 herbami: (4 + 2) × 2 = 12 punktów. Podwładny z miasta też wraca, więc będziesz mieć 2 w zapasie.",
+   "Pozostałe ruchy zużywają ostatniego podwładnego na nowe miasto. Na razie to tylko 1 punkt, a podwładny utknie do ukończenia miasta."
+  ],
+  "lesson": "Gdy brakuje ci podwładnych, odzyskaj ich, kończąc coś. Punkty i podwładni wracają razem.",
+  "notes": [
+   "Miasto zostaje ukończone za 12 punktów, a podwładny wraca. Chłop Czerwonego dostaje 3, ale i tak warto.",
+   "Zaczyna nowe miasto ostatnim podwładnym. Na razie warte 1 punkt.",
+   "Zaczyna nowe miasto ostatnim podwładnym. Na razie warte 1 punkt.",
+   "Zaczyna nowe miasto ostatnim podwładnym. Na razie warte 1 punkt."
+  ]
+ },
+ "s23t43": {
+  "src": "c1da2a605fdd",
+  "title": "Jak wykorzystać klasztor z traktem",
+  "prompt": "Grasz Czerwonym. Dobrałeś klasztor z traktem. Twój trakt urósł do 7 płytek. Masz 1 podwładnego w zapasie.",
+  "explain": [
+   "Na prawidłowym miejscu trakt klasztoru zamyka koniec twojego traktu z 7 płytek, kończąc trakt z 8 płytek za 8 punktów.",
+   "Jednocześnie możesz postawić mnicha w klasztorze. Wokół tego miejsca zajętych jest 7 miejsc, więc jest wart 8 punktów. Choć zużywasz ostatniego podwładnego, podwładny z traktu wraca, więc w następnej turze nadal będziesz go mieć.",
+   "Mógłbyś położyć płytkę na sąsiednim miejscu i wziąć tylko klasztor, ale trakt zostałby nieukończony. Szukaj miejsc, w których jedna płytka daje ci dwie rzeczy."
+  ],
+  "lesson": "Miejsce, w którym jedna płytka coś kończy i jednocześnie pozwala postawić nowego podwładnego, jest szczególnie mocne.",
+  "notes": [
+   "Trakt zostaje ukończony za 8 punktów, a mnich jest wart kolejne 8.",
+   "Trakt zostaje ukończony za 8 punktów. Klasztor zostaje pusty.",
+   "Klasztor jest wart 8 punktów, ale trakt zostaje nieukończony."
+  ]
+ },
+ "s29t30": {
+  "src": "18a0e2dd6406",
+  "title": "Miasto, które możesz ukończyć od razu",
+  "prompt": "Grasz Niebieskim. Dobrałeś płytkę z miastem tylko na jednej krawędzi. Po lewej jest miasto z herbem i twoim podwładnym, jedną płytkę od zamknięcia.",
+  "explain": [
+   "Odpowiedź: zamknij miasto po lewej. Razem z kładzioną płytką zostaje ukończone miasto z 4 płytek z 1 herbem, dające od razu (4 + 1) × 2 = 10 punktów.",
+   "Nie miałeś podwładnych w zapasie, ale podwładny z ukończonego miasta wraca, więc od następnej tury znów możesz stawiać.",
+   "Pozostałe ruchy tylko powiększają miasto o jedną płytkę i w tej turze nic nie dają."
+  ],
+  "lesson": "Najpierw szukaj czegoś, co możesz ukończyć od razu. Punktujesz, a podwładny też wraca.",
+  "notes": [
+   "Miasto z 4 płytek z 1 herbem zostaje ukończone za 10 punktów. Podwładny wraca.",
+   "Tylko powiększa miasto o jedną płytkę. 0 punktów w tej turze.",
+   "Tylko powiększa miasto o jedną płytkę. 0 punktów w tej turze.",
+   "Tylko powiększa miasto o jedną płytkę. 0 punktów w tej turze."
+  ]
+ },
+ "s33t32": {
+  "src": "1e2cea964761",
+  "title": "Gdy nie masz podwładnych",
+  "prompt": "Grasz Niebieskim. Dobrałeś płytkę z brzegiem miasta i rozwidleniem. Ani ty, ani przeciwnik nie macie podwładnych w zapasie.",
+  "explain": [
+   "Odpowiedź: zamknij miasto z herbem, w którym stoi twój podwładny. Miasto z 3 płytek z 1 herbem zostaje ukończone za (3 + 1) × 2 = 8 punktów, a jeden podwładny wraca.",
+   "Bez podwładnych nie zaczniesz nowych miast ani traktów. Ukończenie czegoś, by odzyskać podwładnego, to najszybsze rozwiązanie.",
+   "Położenie płytki na końcu traktu przeciwnika kończy trakt Czerwonego i daje mu 3 punkty."
+  ],
+  "lesson": "Gdy nie masz podwładnych w zapasie, ukończ obiekt ze swoim podwładnym, aby go odzyskać.",
+  "notes": [
+   "Miasto z 3 płytek z 1 herbem zostaje ukończone za 8 punktów. Jeden podwładny wraca.",
+   "Kończy tylko krótki niczyj trakt. 0 punktów.",
+   "Kończy trakt przeciwnika, dając mu 3 punkty.",
+   "Niczego nie kończy. 0 punktów w tej turze."
+  ]
+ },
+ "s44t24": {
+  "src": "9025928713f2",
+  "title": "Ukończyć klasztor czy miasto?",
+  "prompt": "Grasz Niebieskim. Dobrałeś płytkę z brzegiem miasta i zakrętem traktu. Zajętych jest 7 z 8 miejsc wokół twojego klasztoru, a twoje małe miasto też można zamknąć jedną płytką.",
+  "explain": [
+   "Odpowiedź: zapełnij ostatnie miejsce wokół klasztoru. Klasztor zostaje ukończony za 9 punktów, a podwładny wraca.",
+   "Zamknięcie małego miasta też daje punkty, ale to miasto z 2 płytek bez herbu, więc 2 × 2 = 4 punkty. 9 punktów z klasztoru to więcej.",
+   "Ten ruch zostawia też tylko jedno puste miejsce wokół twojego drugiego klasztoru tuż pod nim."
+  ],
+  "lesson": "Gdy możesz ukończyć dwie rzeczy, porównaj punkty. Ukończony klasztor jest wart 9.",
+  "notes": [
+   "Klasztor zostaje ukończony za 9 punktów. Podwładny wraca.",
+   "Miasto z 2 płytek zostaje ukończone za 4 punkty.",
+   "Tylko powiększa miasto. 0 punktów w tej turze.",
+   "Tylko przedłuża trakt. 0 punktów w tej turze."
+  ]
+ },
+ "s60t17": {
+  "src": "fa7495778ae6",
+  "title": "Uniemożliw ukończenie miasta przeciwnika",
+  "prompt": "Grasz Czerwonym i nie masz podwładnych w zapasie. U góry planszy Niebieski ma podwładnych w dwóch miastach. Temu po prawej (2 płytki, 1 herb) do ukończenia brakuje tylko jednej płytki.",
+  "explain": [
+   "Odpowiedź: połóż płytkę tuż pod miastem Niebieskiego w lewym górnym rogu, przedłużając to miasto do pustego miejsca po jego prawej. To miejsce wymaga wtedy płytki z traktem u góry, miastem po prawej, polem u dołu i miastem po lewej, a w stosie nie została żadna płytka o takim kształcie.",
+   "To miejsce było ostatnim otwarciem miasta Niebieskiego po prawej. Przed twoim ruchem mogły je zapełnić 2 płytki ze stosu, a dobranie jednej pozwoliłoby Niebieskiemu ukończyć miasto i odzyskać punkty oraz podwładnego. Po tym ruchu ani miasto po prawej, ani przedłużone miasto w lewym górnym rogu nigdy nie zostaną ukończone. 2 podwładnych Niebieskiego zostaje na planszy do końca.",
+   "Miasto w lewym górnym rogu rośnie o jedną płytkę, ale nieukończone miasto jest na koniec warte 1 punkt za płytkę, więc prognoza Niebieskiego rośnie tylko o 1. Pozostałe opcje tylko przedłużają jedno z małych miast Czerwonego o płytkę. Gdy nie masz podwładnych i masz mało sposobów na punkty, dobrze działa ułożenie, które zatrzymuje miasta i podwładnych przeciwnika."
+  ],
+  "lesson": "Zamień otwarcie miasta przeciwnika w miejsce, którego nie zapełni żadna pozostała płytka, a to miasto nigdy nie zostanie ukończone. Jego podwładni też nigdy nie wrócą.",
+  "notes": [
+   "Żadne z miast Niebieskiego nie może już zostać ukończone. 2 podwładnych Niebieskiego nigdy nie wróci.",
+   "Przedłuża miasto Czerwonego o jedną płytkę (2 otwarte krawędzie). Miastu Niebieskiego nadal brakuje jednej płytki.",
+   "Przedłuża miasto Czerwonego o jedną płytkę (2 otwarte krawędzie). Miastu Niebieskiego nadal brakuje jednej płytki.",
+   "Przedłuża miasto Czerwonego o jedną płytkę (2 otwarte krawędzie). Miastu Niebieskiego nadal brakuje jednej płytki."
+  ]
+ },
+ "s93t44": {
+  "src": "25cdb722620d",
+  "title": "Rozbudowuj miasto, zamykając otwarcia",
+  "prompt": "Grasz Niebieskim i nie masz podwładnych w zapasie. Dobrałeś płytkę z ukośnym miastem z herbem. Niebieski ma podwładnych w dwóch miastach: w lewym górnym rogu (2 płytki, 1 herb) i na dole (3 płytki, 1 herb).",
+  "explain": [
+   "Odpowiedź: połóż płytkę tuż na lewo od miasta w lewym górnym rogu. To miejsce miało krawędzie miasta z dwóch stron i pasowało do niego tylko 5 płytek ze stosu. Dobrana płytka jest jedną z nich.",
+   "Miasto w lewym górnym rogu ma teraz 4 płytki i 2 herby. Wchłania też niczyj skrawek miasta poniżej, a liczba otwartych krawędzi spada z 2 do 1. W stosie jest 13 płytek pasujących do ostatniego otwarcia, więc ukończenie jest coraz bliżej.",
+   "Położenie płytki przy dolnym mieście też daje mu 4 płytki i 2 herby, ale zostają 4 otwarte krawędzie i ukończenie jest daleko. Bez podwładnych w zapasie opłaca się rozbudować miasto, które wkrótce ukończysz, i odzyskać podwładnego."
+  ],
+  "lesson": "Gdy ta sama płytka może przedłużyć miasto w kilku miejscach, wybierz to, które zmniejsza liczbę otwartych krawędzi (zapełniając niewygodną dziurę, do której pasuje mało płytek). Miasto zbliża się do ukończenia, a punkty i podwładny wracają szybciej.",
+  "notes": [
+   "Miasto w lewym górnym rogu ma 4 płytki, 2 herby i tylko 1 otwartą krawędź (pasuje 13 płytek).",
+   "Dolne miasto ma 4 płytki, 2 herby i nadal 4 otwarte krawędzie.",
+   "Dolne miasto ma 4 płytki, 2 herby i nadal 4 otwarte krawędzie.",
+   "Dolne miasto ma 4 płytki, 2 herby i nadal 4 otwarte krawędzie."
+  ]
+ },
+ "s81t29": {
+  "src": "ca6b2d02f747",
+  "title": "To samo miejsce – jak obrócić?",
+  "prompt": "Grasz Czerwonym i masz w zapasie jednego podwładnego. Dobrałeś płytkę z miastem w jednym rogu i zakrętem traktu. W prawym górnym rogu jest jednopłytkowy skrawek miasta, którego nikt nie zajął.",
+  "explain": [
+   "Odpowiedź: dołóż płytkę do skrawka miasta w prawym górnym rogu, tworząc miasto z 2 płytek, i postaw w nim podwładnego. Obróć płytkę tak, by otwarcie miasta było skierowane w puste miejsce powyżej, wokół którego nie ma innych płytek.",
+   "Miejsce powyżej ma tylko jeden warunek – krawędź miasta – więc pasują do niego 23 płytki ze stosu. Obróć tę samą płytkę tak, by otwarcie było skierowane w dół, a miejsce poniżej będzie miało warunki z trzech stron (góra, dół i lewo), więc pasować będą tylko 3 płytki. Podwładny w mieście, które trudno ukończyć, długo nie wraca do zapasu.",
+   "Mógłbyś położyć płytkę tak samo bez podwładnego albo przedłużyć miasto Czerwonego w lewym górnym rogu o jedną płytkę, ale w obu przypadkach tracisz okazję, by ostatnim podwładnym zająć nowe miasto."
+  ],
+  "lesson": "Na tym samym miejscu obrót zmienia, jak łatwo ukończyć miasto. Kieruj otwarcie miasta w wolną przestrzeń z niewieloma płytkami wokół: będzie pasować więcej płytek, więc łatwiej je zamknąć.",
+  "notes": [
+   "Podwładny w mieście z 2 płytek, otwarcie w stronę wolnego miejsca powyżej (pasuje 23 płytek).",
+   "To samo ułożenie bez podwładnego. Miasto zostaje niczyje.",
+   "Przedłuża miasto Czerwonego w lewym górnym rogu do 2 płytek. Bez podwładnego.",
+   "Podwładny w mieście z 2 płytek, otwarcie w stronę miejsca poniżej (pasują tylko 3 płytki)."
+  ]
+ },
+ "s97t53": {
+  "src": "0f471a36e006",
+  "title": "Przejmij wspólne duże miasto",
+  "prompt": "Grasz Czerwonym i nie masz podwładnych w zapasie. W dużym mieście na dole (9 płytek, 4 herby) stoi jeden podwładny Czerwonego i jeden Niebieskiego. Tuż pod nim jest małe miasto (2 płytki, 1 herb) z podwładnym Czerwonego.",
+  "explain": [
+   "Odpowiedź: połóż płytkę między dużym miastem a małym miastem Czerwonego, łącząc je. Dołącza też sąsiednie niczyje miasto z jednej płytki, tworząc miasto z 13 płytek z 5 herbami.",
+   "W połączonym mieście stoi 2 podwładnych Czerwonego i 1 Niebieskiego. Za miasto punktuje tylko strona z większą liczbą podwładnych, więc teraz należy ono wyłącznie do Czerwonego. Nawet gdyby gra skończyła się teraz, nieukończone miasto daje 1 za płytkę i 1 za herb, więc sam Czerwony dostaje 18 punktów, a Niebieski nic. Przed ruchem zarówno Czerwony, jak i Niebieski mieli dostać po 13 punktów z miasta z 9 płytek i 4 herbów.",
+   "Pozostałe opcje tylko przedłużają o jedną płytkę małe, niczyje miasto po prawej."
+  ],
+  "lesson": "We wspólnym mieście dołącz inne miasto ze swoim podwładnym, aby zdobyć większość. Z remisu (obaj dostają pełne punkty) możesz zmniejszyć udział przeciwnika do zera.",
+  "notes": [
+   "Tworzy miasto z 13 płytek z 5 herbami, 2 Czerwonych na 1 Niebieskiego, więc punktuje tylko Czerwony. Prognoza Niebieskiego spada o 13.",
+   "Tylko przedłuża niczyje miasto do 2 płytek.",
+   "Tylko przedłuża niczyje miasto do 2 płytek.",
+   "Tylko przedłuża niczyje miasto do 2 płytek."
+  ]
+ },
+ "eg_1004_g2_p68": {
+  "src": "36b8f43f66b6",
+  "title": "Zablokuj miejsce na odwrócenie wyniku",
+  "prompt": "Grasz Czerwonym i żaden gracz nie ma już podwładnych. Wynik to 52–39, a gdyby gra skończyła się teraz, byłoby 89–88, więc prowadzisz tylko jednym punktem. Zostały dwie płytki (klasztor oraz miasto z traktem). Przeciwnik dobiera jedną, a druga trafia do ciebie jako ostatnia płytka.",
+  "explain": [
+   "Odpowiedź: połóż zakręt traktu przy prawej krawędzi. Punkty się nie zmieniają, ale płytka z miastem i traktem nie pasuje już do miejsca tuż nad nim.",
+   "Przy pozostałych ruchach, jeśli przeciwnik dobierze miasto z traktem, położy je w tym miejscu i ukończy małe miasto. To miasto graniczy z polem z chłopem Niebieskiego (3 ukończone miasta), więc Niebieski zyskuje 3 i wygrywa 91–89. Jeśli dobierze klasztor, i tak wygrywasz, więc twoja szansa to 50%.",
+   "Po prawidłowym ruchu, niezależnie od tego, którą płytkę dobierze przeciwnik, nie ma już możliwości odwrócenia wyniku, a gra kończy się 90–89 dla ciebie. Twoja szansa na wygraną to 100%."
+  ],
+  "lesson": "Gdy prowadzisz w końcówce, mniej martw się o własne punkty, a najpierw zamknij miejsca, w których pozostałe płytki przeciwnika mogłyby odwrócić wynik.",
+  "notes": [
+   "Płytka z miastem i traktem nie może już trafić nad nią, więc miejsce na odwrócenie wyniku znika. 100% szans na wygraną.",
+   "Punkty się nie zmieniają. Jeśli przeciwnik dobierze miasto z traktem, pole Niebieskiego zyskuje 3 i przegrywasz. 50% szans na wygraną.",
+   "Punkty się nie zmieniają. Jeśli przeciwnik dobierze miasto z traktem, pole Niebieskiego zyskuje 3 i przegrywasz. 50% szans na wygraną."
+  ]
+ },
+ "eg_1002_g17_p68": {
+  "src": "5d40d46c00e4",
+  "title": "Małe miasto lepsze od dużego",
+  "prompt": "Grasz Czerwonym i nie masz podwładnych w zapasie. Wynik to 28–50, a gdyby gra skończyła się teraz, byłoby 68–82, więc przegrywasz. W stosie zostały dwie płytki (patrz lista poniżej). Przeciwnik dobiera jedną z nich, a druga trafia do ciebie jako ostatnia płytka.",
+  "explain": [
+   "Odpowiedź: ukończ małe miasto Czerwonego u góry (3 płytki, 2 herby). Staje się miastem z 4 płytek z 2 herbami wartym 12 punktów, a podwładny Czerwonego wraca do twojego zapasu. Trakt na nowej płytce przedłuża się też w prawo.",
+   "Jeśli przeciwnik dobierze ukośne miasto z herbem, twoją ostatnią płytką jest zakręt traktu. Połóż go na końcu tego traktu (tuż na prawo od odpowiedzi) i postaw odzyskanego podwładnego na trakcie: trakt z 5 płytek za 5 punktów. Małe pole twojego chłopa łączy się też z polem przy dwóch ukończonych miastach, dodając 3 punkty, więc gra kończy się 83–82 i wygrywasz. Jeśli zaś przeciwnik dobierze zakręt traktu, ostatnie ukośne miasto nic ci nie da i przegrywasz 75–83. Twoja szansa na wygraną to 50%.",
+   "Ukończenie dużego miasta Czerwonego przy lewej krawędzi (8 płytek, 3 herby) daje od razu 22. Ale to miasto graniczy też z polami z chłopami Niebieskiego, więc prognoza Niebieskiego rośnie o 6. Twoja ostatnia płytka nie przygotuje odwrócenia wyniku i przegrywasz 83–88 bez względu na to, która płytka przyjdzie."
+  ],
+  "lesson": "Największe ukończenie nie zawsze jest właściwe. W końcówce policz drogę, która odzyskuje podwładnego na ostatnią płytkę, oraz punkty, jakie ukończenie daje chłopom przeciwnika.",
+  "notes": [
+   "Kończy miasto z 4 płytek z 2 herbami za 12. Podwładny wraca na ostatnią płytkę. 50% szans na wygraną.",
+   "Daje od razu 22, ale chłopi Niebieskiego dostają 6. Przegrywasz bez względu na płytkę.",
+   "Dodaje tylko 1 punkt do twojej prognozy. Brak sposobu na odwrócenie wyniku."
+  ]
+ },
+ "eg_1001_g35_p68": {
+  "src": "7c1c6c03e484",
+  "title": "Chroń miejsce połączenia",
+  "prompt": "Grasz Czerwonym i żaden gracz nie ma już podwładnych. Wynik to 43–57, a gdyby gra skończyła się teraz, byłoby 79–83, więc przegrywasz. Twoja płytka ma miasto tylko z jednej strony. Zostały dwie płytki (zakręt traktu oraz miasto z traktem); przeciwnik dobiera jedną, a druga trafia do ciebie jako ostatnia płytka.",
+  "explain": [
+   "Odpowiedź: miejsce tuż pod prawym końcem małego miasta Czerwonego (3 płytki). Punkty się nie zmieniają, ale zakręt traktu nie pasuje już do pustego miejsca tuż na lewo (między małym miastem Czerwonego a dużym miastem Niebieskiego).",
+   "Jeśli przeciwnik dobierze zakręt traktu, twoją ostatnią płytką jest miasto z traktem. Połóż je w tym pustym miejscu: miasto Czerwonego łączy się z miastem Niebieskiego z 7 płytek w miasto z 11 płytek z jednym podwładnym Czerwonego i jednym Niebieskiego. Przy równej liczbie podwładnych obaj dostają pełne punkty, więc Czerwony idzie z 4 do 15 (+11), a Niebieski z 10 do 15 (+5). Gra kończy się 90–88 dla ciebie. Jeśli przeciwnik dobierze miasto z traktem, ostatni zakręt traktu nic nie zmieni i przegrywasz 79–83. Twoja szansa na wygraną to 50%.",
+   "Przy pozostałych ruchach, jeśli przeciwnik dobierze zakręt traktu, położy go na miejscu z odpowiedzi i miasto z traktem nie będzie już pasować do pustego miejsca. Przegrywasz bez względu na płytkę."
+  ],
+  "lesson": "Miejsce, w którym możesz dołączyć do dużego miasta przeciwnika, to zalążek odwrócenia wyniku w końcówce. Sprawdź pozostałe płytki i ukształtuj je tak, by przeciwnik nie mógł go zablokować.",
+  "notes": [
+   "Zakręt traktu nie może już zapełnić pustego miejsca, więc twoja ostatnia płytka może połączyć miasta. 50% szans na wygraną.",
+   "Jeszcze jedna płytka wokół klasztoru za 1 punkt. Miejsce połączenia zostaje zablokowane i przegrywasz bez względu na płytkę.",
+   "Jeszcze jedna płytka wokół klasztoru za 1 punkt. Miejsce połączenia zostaje zablokowane i przegrywasz bez względu na płytkę."
+  ]
+ },
+ "eg_1001_g26_p68": {
+  "src": "6c6778dc1f68",
+  "title": "Najpierw połącz dwóch chłopów",
+  "prompt": "Grasz Czerwonym i żaden gracz nie ma już podwładnych. Wynik to 30–41, a gdyby gra skończyła się teraz, byłoby 66–73, więc przegrywasz. Twoja płytka to klasztor z traktem (nie masz podwładnego do postawienia). Zostały dwie płytki; przeciwnik dobiera jedną, a druga trafia do ciebie jako ostatnia płytka.",
+  "explain": [
+   "Odpowiedź: miejsce w lewym górnym rogu, które łączy dwa pola z chłopami Czerwonego. Na połączonym polu stoi teraz dwóch chłopów Czerwonego. Punkty jeszcze się nie zmieniają.",
+   "Jeśli przeciwnik dobierze płytkę z samym miastem, twoją ostatnią płytką jest zakręt traktu. Połóż go tuż na lewo od odpowiedzi: łączy twoje pole z dwoma chłopami z polem tuż poniżej, na którym Niebieski ma jednego chłopa (2 ukończone miasta, 6 punktów). Za pole punktuje tylko strona z większą liczbą chłopów, więc połączone pole (3 ukończone miasta, 9 punktów) należy tylko do Czerwonego. Czerwony zyskuje 3, Niebieski traci 6, a gra kończy się 69–67 dla ciebie. Jeśli przeciwnik dobierze zakręt traktu, ostatnia płytka z miastem nic nie zmieni i przegrywasz 66–73. Twoja szansa na wygraną to 50%.",
+   "Przy pozostałych ruchach nawet ostatni zakręt traktu nie odbierze pola Niebieskiemu i przegrywasz 66–73 bez względu na płytkę."
+  ],
+  "lesson": "Chłopi to gra na liczebność. Nawet bez podwładnych w zapasie najpierw połącz własnych chłopów na jednym polu; wtedy ostatnia płytka może odebrać pole przeciwnikowi.",
+  "notes": [
+   "Łączy pola chłopów Czerwonego w jedno z 2 chłopami. Ostatni zakręt traktu odbiera wtedy pole Niebieskiemu. 50% szans na wygraną.",
+   "Prognoza bez zmian i brak sposobu na odwrócenie wyniku.",
+   "Prognoza bez zmian i brak sposobu na odwrócenie wyniku."
+  ]
+ },
+ "eg_1002_g11_p67": {
+  "src": "545c84dc32d0",
+  "title": "Ostatni podwładny po większość na polu",
+  "prompt": "Grasz Niebieskim i masz 1 podwładnego w zapasie (Czerwony nie ma żadnego). Prowadzisz 33–31, ale gdyby gra skończyła się teraz, przegrałbyś 70–78. Na dużym polu (4 ukończone miasta, 12 punktów) stoi jeden chłop Czerwonego i jeden Niebieskiego. Zostały dwie płytki; przeciwnik dobiera jedną, a druga trafia do ciebie jako ostatnia płytka.",
+  "explain": [
+   "Odpowiedź: połóż zakręt traktu na małym polu po lewej i postaw tam ostatniego podwładnego jako chłopa. To pole nie graniczy jeszcze z ukończonym miastem, więc na razie jest warte 0.",
+   "Jeśli przeciwnik dobierze płytkę z wąskim miastem, twoją ostatnią płytką jest klasztor. Połóż go tuż nad odpowiedzią: twoje pole łączy się z dużym polem, na którym stoi teraz 2 chłopów Niebieskiego i 1 Czerwonego. Jego 12 punktów trafia tylko do Niebieskiego, prognoza Czerwonego spada o 12, a gra kończy się 70–66 dla Niebieskiego. Jeśli przeciwnik dobierze klasztor, ostatnie wąskie miasto nic nie zmieni i przegrywasz 71–79. Twoja szansa na wygraną to 50%.",
+   "Postawienie podwładnego na trakcie dodaje 4 do twojej prognozy, ale na dużym polu zostaje remis 1 na 1 i przegrywasz bez względu na płytkę."
+  ],
+  "lesson": "Wydaj ostatniego podwładnego na zdobycie większości na dużym remisowym polu, a nie na kilka punktów z traktu.",
+  "notes": [
+   "Teraz chłop, więc ostatni klasztor może połączyć się z dużym polem. 50% szans na wygraną.",
+   "Podwładny na trakcie, prognoza +4. Na polu zostaje remis i przegrywasz bez względu na płytkę.",
+   "Jeszcze jedna płytka wokół obu klasztorów, po +1. Przegrywasz bez względu na płytkę."
+  ]
+ },
+ "hg_32fb2c41_p68": {
+  "src": "70640b4291a5",
+  "title": "Ostatni podwładny – do klasztoru?",
+  "prompt": "To zadanie pochodzi z partii z człowiekiem. Grasz Czerwonym i masz 1 podwładnego w zapasie (Niebieski też ma 1). Wynik to 58–53, ale gdyby gra skończyła się teraz, przegrałbyś 93–107. Dobrałeś klasztor bez traktu. Zostały dwie płytki (zakręt traktu i płytka z jedną krawędzią miasta); przeciwnik dobiera jedną, a druga trafia do ciebie jako ostatnia płytka.",
+  "explain": [
+   "Odpowiedź: połóż klasztor na pustym miejscu w prawym górnym rogu (4 z 8 sąsiednich miejsc są już zajęte) i postaw na nim ostatniego podwładnego jako mnicha. Sam mnich jest wart 5 punktów.",
+   "Kluczowe jest puste miejsce dwa pola w lewo. Jeśli ostatni przyjdzie zakręt traktu i położysz go tam, twoje pole się połączy i zyska 15 punktów (pole Niebieskiego zyska 3). Jeśli przeciwnik dobierze płytkę z miastem, zakręt traktu trafi do ciebie. Z mnichem gra kończy się 116–110 (116–113, nawet jeśli przeciwnik postawi ostatniego podwładnego w mieście) i odwracasz wynik. Jeśli przeciwnik dobierze zakręt traktu, ostatnia płytka z miastem nie połączy pola i przegrywasz 101–107. Twoja szansa na wygraną to 50%.",
+   "Jeśli położysz klasztor na tym samym miejscu, ale zatrzymasz podwładnego, połączenie pola w ten sam sposób kończy się 111–113 po tym, jak przeciwnik postawi ostatniego podwładnego w mieście. Bez 5 punktów mnicha brakuje ci 2 i przegrywasz bez względu na płytkę. W prawdziwej partii gracz grał dalej, nie stawiając tu podwładnego."
+  ],
+  "lesson": "W końcówce podwładny zostawiony w zapasie daje 0. Nawet kilka pewnych punktów może przesądzić o odwróceniu wyniku.",
+  "notes": [
+   "Mnich, +5. Jeśli przeciwnik dobierze płytkę z miastem, ostatni zakręt traktu łączy twoje pole i wygrywasz. 50% szans na wygraną.",
+   "To samo miejsce, ale bez podwładnego. Po połączeniu pola brakuje ci 2 i przegrywasz bez względu na płytkę.",
+   "Mnich na pustym miejscu na dole. Przegrywasz bez względu na płytkę (0% szans na wygraną)."
+  ]
+ },
+ "hg_0165c01d_p70": {
+  "src": "118c1d690aba",
+  "title": "Ostatnia płytka, ostatni podwładny",
+  "prompt": "To zadanie pochodzi z partii z człowiekiem. Grasz Czerwonym i masz 1 podwładnego w zapasie (Niebieski nie ma żadnego). Wynik to 59–28, a gdyby gra skończyła się teraz, prowadziłbyś 95–84, więc wygrana jest już przesądzona. Dobrałeś ostatnią płytkę w grze – zakręt traktu.",
+  "explain": [
+   "Odpowiedź: połóż zakręt traktu na pustym miejscu w prawym górnym rogu i postaw ostatniego podwładnego na polu jako chłopa. Samo położenie płytki dodaje 2 do twojego traktu i 1 do twojego klasztoru. Pole chłopa graniczy z jednym ukończonym miastem, więc to kolejne 3. Gra kończy się 101–84, różnicą 17 punktów.",
+   "Po ostatniej płytce nie ma już tur. Podwładny w zapasie daje 0, ale podwładny na planszy punktuje na koniec gry, jeśli masz tam większość – nawet na nieukończonym trakcie, mieście lub klasztorze albo na polu. Jeśli jest dla niego miejsce, lepiej go postawić.",
+   "Na tym samym miejscu bez podwładnego gra kończy się 98–84 (14 punktów). Postawienie podwładnego na trakcie na pustym miejscu w lewym dolnym rogu kończy się 99–84 (15 punktów). W prawdziwej partii gracz zakończył grę, nie stawiając podwładnego."
+  ],
+  "lesson": "Nawet przy ostatniej płytce postaw podwładnego z zapasu. Podwładny niepostawiony na koniec daje 0.",
+  "notes": [
+   "To samo miejsce z chłopem, +3. Koniec z różnicą 17 punktów.",
+   "To samo miejsce, bez podwładnego. Koniec z różnicą 14 punktów.",
+   "Podwładny na trakcie na pustym miejscu w lewym dolnym rogu. Koniec z różnicą 15 punktów."
+  ]
+ }
+}

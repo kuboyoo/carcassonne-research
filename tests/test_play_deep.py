@@ -61,9 +61,10 @@ def test_page_data_has_the_deep_level():
         model.stat().st_size == meta["bytes"] < 50_000_000
     )  # GitHub の1ファイルの上限（100MB）と読み込みの重さ
     assert hashlib.sha256(model.read_bytes()).hexdigest() == meta["sha256"]
-    for lang, base in (("", "deep/"), ("en", "../deep/")):
+    langs = sorted(p.parent.name for p in (ROOT / "docs").glob("*/play_data.js"))
+    for lang, base in (("", "deep/"), *((lg, "../deep/") for lg in langs)):
         lv = play_data(lang)["levels"]["deep"]
-        assert "シャラクソンヌ" in lv["label"] or "Sharakusonne" in lv["label"]
+        assert lv["label"]
         assert lv["deep"]["base"] == base and lv["deep"]["model"] == meta
         assert lv["deep"]["maxMs"] < 10000 and lv["deep"]["maxSims"] == 3200
         assert not {"sims", "eg"} & lv.keys()  # JS エンジンの探索の設定は持たない

@@ -1,0 +1,10 @@
+{
+ "カルカソンヌの研究 | カルカソンヌ入門": "卡卡頌研究 | 卡卡頌入門",
+ "強いAIどうし・人とAIのカルカソンヌの対局を集計して分かったこと。データ、みんなの対局、研究ノート。": "統計強力AI之間、玩家與AI之間的卡卡頌對局後得到的發現：數據、大家的對局、研究筆記。",
+ "カルカソンヌを<span>研究する</span>": "<span>研究</span>卡卡頌",
+ "このプロジェクトで作った強いAIどうしの対局と、対戦ページで人がAIと指した対局を集計して分かったことをまとめています。": "這裡整理了本專案所做的強力AI彼此對局，以及玩家在對戰頁面與AI的對局，統計之後得到的發現。",
+ "<a href=\"stats.html\"><b>データで見る</b><small>先手はどれくらい有利？ 点はどこから来る？ 強いAI同士の対局から測ったデータと、チェス・囲碁など他のゲームとの比較。</small></a>": "<a href=\"stats.html\"><b>數據分析</b><small>先手有多大優勢？分數從哪裡來？以強力AI對局測得的數據，並與西洋棋、圍棋等其他遊戲比較。</small></a>",
+ "<a href=\"games.html\"><b>みんなの対局</b><small>ほかの人がAIと指した対局を、盤面で一手ずつ再生して見られます。</small></a>": "<a href=\"games.html\"><b>大家的對局</b><small>在棋盤上一步步重播其他人與AI的對局。</small></a>",
+ "<a href=\"games.html#findings\"><b>研究ノート</b><small>人との対局から分かった、人が外しやすい局面と悪手の傾向。</small></a>": "<a href=\"games.html#findings\"><b>研究筆記</b><small>從玩家與AI的對局中發現的、玩家容易下錯的局面與失誤傾向。</small></a>",
+ "研究の手順と、効かなかった試みも含めた記録は <a href=\"https://github.com/satou-aaaaa/carcassonne-research\">GitHub のリポジトリ</a> にあります。": "研究的方法，以及包括無效嘗試在內的紀錄，都放在 <a href=\"https://github.com/satou-aaaaa/carcassonne-research\">GitHub 儲存庫</a>。"
+}

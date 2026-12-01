@@ -6,7 +6,7 @@ CSS は各ページの色トークン（--paper, --ink, --muted, --line, --field
 
 from __future__ import annotations
 
-from i18n import lang_link
+from i18n import T, lang_link
 
 PAGES = [
     ("index.html", "トップ"),
@@ -52,7 +52,8 @@ nav.site .sub a[aria-current="page"] { color: var(--paper); background: var(--fi
 @media (pointer: coarse) { nav.site a { min-height: 44px; display: inline-flex; align-items: center; } }
 @media (max-width: 480px) { nav.site { gap: 4px; } nav.site .home { margin-right: 2px; } nav.site a.p { padding-inline: 6px; } nav.site a.play { padding-inline: 10px; } nav.site a.lang { padding-inline: 8px; font-size: 12.5px; } nav.site .sub { gap: 4px; } nav.site .sub a { padding-inline: 9px; } }
 /* 共通: 見出しを語の切れ目で折り返す・開閉の見出しを押しやすく */
-h1, h2, h3 { word-break: auto-phrase; }
+h1, h2, h3 { word-break: auto-phrase; overflow-wrap: anywhere; hyphens: auto; }
+code { overflow-wrap: anywhere; }
 summary { padding-block: 6px; }
 /* 共通: ページ下の支援リンク（Ko-fi）。目立ちすぎないよう枠線だけのボタンにする */
 .support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
@@ -86,6 +87,23 @@ PLAY = "play.html"
 _CUR = ' aria-current="page"'
 
 
+def _tx(lang: str, ja: str, en: str) -> str:
+    """日本語・英語はそのまま、ほかの言語は対訳表 web/i18n/<言語>/site.json（鍵は日本語）。"""
+    if lang == "ja":
+        return ja
+    if lang == "en":
+        return en
+    return T(lang, "site")(ja)
+
+
+def _home(lang: str) -> str:
+    return _tx(lang, HOME["ja"], HOME["en"])
+
+
+def _sub(lang: str, page: str) -> str:
+    return _tx(lang, SUB["ja"][page], SUB["en"][page])
+
+
 def group_of(page: str) -> str | None:
     for hub, pages in GROUPS:
         if page == hub or page in pages:
@@ -96,8 +114,8 @@ def group_of(page: str) -> str | None:
 def nav_html(current: str, lang: str = "ja") -> str:
     """current はそのページの論理名（例 "rules.html"）。lang は "ja" か "en"。
     リンクは論理名で書く（i18n.relocate が置き場所に合わせて直す）。最後に、もう一方の言語へのリンク。"""
-    aria = "サイト内のページ" if lang == "ja" else "Site pages"
-    sub_aria = "この部のページ" if lang == "ja" else "Pages in this section"
+    aria = _tx(lang, "サイト内のページ", "Site pages")
+    sub_aria = _tx(lang, "この部のページ", "Pages in this section")
     cur_group = group_of(current)
     links = []
     for hub, _ in GROUPS:
@@ -108,13 +126,13 @@ def nav_html(current: str, lang: str = "ja") -> str:
     sub = ""
     if cur_group:
         tabs = "".join(
-            f'<a href="{pg}"{_CUR if pg == current else ""}>{SUB[lang][pg]}</a>'
+            f'<a href="{pg}"{_CUR if pg == current else ""}>{_sub(lang, pg)}</a>'
             for pg in [cur_group, *dict(GROUPS)[cur_group]]
         )
         sub = f'<div class="sub" role="group" aria-label="{sub_aria}">{tabs}</div>'
     return (
         f'<nav class="site" aria-label="{aria}">'
-        f'<a class="home" href="index.html">{HOME[lang]}</a>'
+        f'<a class="home" href="index.html">{_home(lang)}</a>'
         + "".join(links)
         + play
         + lang_link(current, lang, "p lang")
@@ -125,12 +143,13 @@ def nav_html(current: str, lang: str = "ja") -> str:
 
 def support_html(lang: str = "ja") -> str:
     """ページ下に置く支援リンク。全ページで同じものを使う（web/play.html は手で合わせる）。"""
-    text, label = (
-        ("このサイトが役に立ったら、作者を応援できます。", "Ko-fiで応援する")
-        if lang == "ja"
-        else ("If this site helped you, you can support the author.", "Support on Ko-fi")
+    text = _tx(
+        lang,
+        "このサイトが役に立ったら、作者を応援できます。",
+        "If this site helped you, you can support the author.",
     )
-    terms = "利用規約・データの扱い" if lang == "ja" else "Terms & data policy"
+    label = _tx(lang, "Ko-fiで応援する", "Support on Ko-fi")
+    terms = _tx(lang, "利用規約・データの扱い", "Terms & data policy")
     return (
         f'<div class="support">{text}'
         f'<a class="kofi" href="{KOFI_URL}" target="_blank" rel="noopener">'
@@ -236,14 +255,22 @@ def page_sections(html: str) -> list[tuple[str, str]]:
 
 
 def _title(page: str, lang: str) -> str:
-    return dict(PAGES if lang == "ja" else PAGES_EN)[page]
+    return _tx(lang, dict(PAGES)[page], dict(PAGES_EN)[page])
+
+
+def _words(lang: str) -> dict[str, str]:
+    return {k: _tx(lang, v, WORDS["en"][k]) for k, v in WORDS["ja"].items()}
+
+
+def _blurb(lang: str, page: str) -> str:
+    return _tx(lang, BLURB["ja"][page], BLURB["en"][page])
 
 
 def _card(page: str, lang: str, key: str, cls: str) -> str:
-    w = WORDS[lang]
+    w = _words(lang)
     return (
         f'<a class="{cls}" href="{page}"><span class="k">{w[key]}</span>'
-        f'<span class="t">{_title(page, lang)}</span><span class="d">{BLURB[lang][page]}</span></a>'
+        f'<span class="t">{_title(page, lang)}</span><span class="d">{_blurb(lang, page)}</span></a>'
     )
 
 
@@ -260,7 +287,7 @@ def next_read_html(page: str, lang: str) -> str:
         cards.append(_card(NEXT_EXTRA[page], lang, "next", "next"))
     if not cards:
         return ""
-    aria = WORDS[lang]["nav"]
+    aria = _words(lang)["nav"]
     return f'<nav class="nextread" aria-label="{aria}">' + "".join(cards) + "</nav>"
 
 
@@ -268,7 +295,7 @@ def enhance(html: str, page: str, lang: str) -> str:
     """長いページに目次・「目次へ」ボタン・「次に読む」を足す。何度かけても同じ結果になる。"""
     if page in NO_ENHANCE or 'id="page-aids"' in html:
         return html
-    w = WORDS[lang]
+    w = _words(lang)
     secs = page_sections(html)
     has_toc = False
     m = _re.search(r'<(nav|ul|ol)\b([^>]*)\bclass="toc"', html)

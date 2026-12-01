@@ -494,7 +494,7 @@ def main() -> None:
         nav_html("strategy.html"),
         nav_html("strategy.html", "en"),
     )
-    write_pair("strategy.html", html, en)
+    write_pair("strategy.html", html, en, name="strategy")
     print(f"docs/strategy.html と docs/en/strategy.html を書き出しました（{len(html) // 1024} KB）")
 
 

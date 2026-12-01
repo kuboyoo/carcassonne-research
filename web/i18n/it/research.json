@@ -1,0 +1,10 @@
+{
+ "カルカソンヌの研究 | カルカソンヌ入門": "Ricerca su Carcassonne | Carcassonne per iniziare",
+ "強いAIどうし・人とAIのカルカソンヌの対局を集計して分かったこと。データ、みんなの対局、研究ノート。": "Cosa abbiamo imparato dalle partite di Carcassonne tra IA e tra persone e IA: dati, partite della community e note di ricerca.",
+ "カルカソンヌを<span>研究する</span>": "Studiare <span>Carcassonne</span>",
+ "このプロジェクトで作った強いAIどうしの対局と、対戦ページで人がAIと指した対局を集計して分かったことをまとめています。": "Risultati delle partite tra le IA forti create in questo progetto e delle partite giocate dalle persone contro l’IA nella pagina di gioco.",
+ "<a href=\"stats.html\"><b>データで見る</b><small>先手はどれくらい有利？ 点はどこから来る？ 強いAI同士の対局から測ったデータと、チェス・囲碁など他のゲームとの比較。</small></a>": "<a href=\"stats.html\"><b>In numeri</b><small>Quanto conta il vantaggio del primo giocatore? Da dove vengono i punti? Dati dalle partite tra IA forti, confrontati con scacchi, Go e altri giochi.</small></a>",
+ "<a href=\"games.html\"><b>みんなの対局</b><small>ほかの人がAIと指した対局を、盤面で一手ずつ再生して見られます。</small></a>": "<a href=\"games.html\"><b>Partite della community</b><small>Rivedi mossa per mossa sul tabellone le partite giocate da altre persone contro l’IA.</small></a>",
+ "<a href=\"games.html#findings\"><b>研究ノート</b><small>人との対局から分かった、人が外しやすい局面と悪手の傾向。</small></a>": "<a href=\"games.html#findings\"><b>Note di ricerca</b><small>Le posizioni in cui le persone sbagliano più spesso e gli errori tipici, dalle partite contro l’IA.</small></a>",
+ "研究の手順と、効かなかった試みも含めた記録は <a href=\"https://github.com/satou-aaaaa/carcassonne-research\">GitHub のリポジトリ</a> にあります。": "Il metodo di ricerca, comprese le idee che non hanno funzionato, è documentato nel <a href=\"https://github.com/satou-aaaaa/carcassonne-research\">repository su GitHub</a>."
+}

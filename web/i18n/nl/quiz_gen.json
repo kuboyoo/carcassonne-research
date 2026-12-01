@@ -1,0 +1,9 @@
+{
+ "都市": "stad",
+ "道": "weg",
+ "草原": "weiland",
+ "修道院": "klooster",
+ "、{date} 採用": ", in gebruik sinds {date}",
+ "答えは、対戦ページの「最強」と同じシャラクソンヌ（{name}{when}）で確かめ直したものです。シャラクソンヌは点差ではなく勝つ見込みで考えるAIなので、選択肢ごとにその値も載せています。予想点差は、その前の探索のAIが見積もった値です。シャラクソンヌが別の手を選んだ問題は、見直すまで外しています。": "De antwoorden zijn opnieuw gecontroleerd met de sterkste AI van de speelpagina, Sharakusonne ({name}{when}), een deep-learning-AI die in winkansen denkt in plaats van punten; zijn inschatting staat bij elke optie. De voorspelde verschillen komen van onze eerdere zoek-AI. Opgaven waarbij Sharakusonne een ander antwoord kiest, zijn weggehaald tot ze opnieuw bekeken zijn.",
+ "答えと点差は、対戦ページと同じ最新のAI（{name}{when}）で確かめ直したものです。AIが強くなるたびに確かめ直し、答えが変わった問題は見直すまで外しています。": "De antwoorden en puntverschillen zijn opnieuw gecontroleerd met dezelfde nieuwste AI als op de speelpagina ({name}{when}). We controleren opnieuw telkens als de AI sterker wordt; opgaven waarvan het antwoord veranderde, zijn weggehaald tot ze opnieuw bekeken zijn."
+}

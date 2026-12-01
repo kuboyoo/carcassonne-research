@@ -1,0 +1,12 @@
+{
+ "カルカソンヌ講座 | カルカソンヌ入門": "Kurs Carcassonne | Carcassonne od podstaw",
+ "ボードゲーム「カルカソンヌ」を4章で学ぶ講座。ルール入門、戦略ガイド、強いAIに学ぶコツ、次の一手クイズ。": "Czterorozdziałowy kurs gry planszowej Carcassonne: zasady, strategia, lekcje od silnej SI i quiz z następnym ruchem.",
+ "カルカソンヌ<span>講座</span>": "Kurs <span>Carcassonne</span>",
+ "ルールを知らないところから、強いAIのような打ち方まで、4つの章で順に進みます。各章の終わりに次の章へのリンクがあります。": "Cztery rozdziały prowadzą od nieznajomości zasad do gry na poziomie silnej SI. Każdy rozdział kończy się odnośnikiem do następnego.",
+ "<a href=\"rules.html\"><b>1章 ルール入門</b><small>手番の流れ、タイルとミープルの置き方、点の数え方を図で説明します。</small></a>": "<a href=\"rules.html\"><b>Rozdział 1: Zasady</b><small>Przebieg tury, dokładanie płytek i podwładnych oraz punktacja – z rysunkami.</small></a>",
+ "<a href=\"strategy.html\"><b>2章 戦略ガイド</b><small>ルールを覚えたら次はここ。点差で考える土台、タイルの内訳、埋まりにくい穴、序盤・中盤・終盤の方針、よくある失敗、用語集。</small></a>": "<a href=\"strategy.html\"><b>Rozdział 2: Strategia</b><small>Gdy znasz już zasady, zajrzyj tutaj: myślenie różnicą punktów, skład płytek, trudne do zapełnienia dziury, plan na każdą fazę gry, typowe błędy i słowniczek.</small></a>",
+ "<a href=\"ai_tips.html\"><b>3章 強いAIに学ぶコツ</b><small>強いAI同士の対局を集計して分かった、初心者がまねしやすい打ち方。</small></a>": "<a href=\"ai_tips.html\"><b>Rozdział 3: Lekcje od SI</b><small>Nawyki z partii silnej SI, które początkujący łatwo przejmą – poparte liczbami.</small></a>",
+ "<a href=\"quiz.html\"><b>4章 次の一手クイズ</b><small>入門編から実戦編まで。AIならどこに置くかを当てて、解説を読みます。</small></a>": "<a href=\"quiz.html\"><b>Rozdział 4: Quiz: następny ruch</b><small>Od poziomu początkującego do zaawansowanego. Zgadnij, gdzie SI położyłaby płytkę, a potem przeczytaj wyjaśnienie.</small></a>",
+ "<a href=\"play.html\"><b>仕上げ AIと対戦</b><small>初心者モードで対戦すると、自分の手のあとにAIならどこに置いたかと何点損したかが出ます。「読み」ボタンでは、深層学習のAIが見た勝率と形勢も確かめられます。</small></a>": "<a href=\"play.html\"><b>Na koniec: zagraj z SI</b><small>W trybie dla początkujących po każdym twoim ruchu zobaczysz, gdzie SI położyłaby płytkę i ile punktów straciłeś. Przycisk Analiza pokazuje, jak SI oparta na uczeniu głębokim ocenia sytuację i twoje szanse na wygraną.</small></a>",
+ "急ぐ人は、1章のあと2章の「まず覚える5つ」だけ読んで、4章の入門編に進んでもかまいません。慣れてきたら3章と4章の実戦編へ。": "Spieszysz się? Po rozdziale 1 przeczytaj tylko \"Pięć rzeczy na początek\" z rozdziału 2 i przejdź do zestawu dla początkujących w rozdziale 4. Do rozdziału 3 i zaawansowanego quizu wróć później."
+}

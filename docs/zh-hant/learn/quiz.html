@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>卡卡頌 下一手測驗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* レイアウト: 左に盤面、右に問題カード（狭い画面では縦積み）。盤面が主役、カードは操作盤。 */
+:root {
+  --bg: #e9efe7; --surface: #ffffff; --ink: #1d2820; --muted: #5a6a5e; --line: #cfd9cd;
+  --accent: #2c6a3a; --accent-ink: #ffffff; --good: #23804a; --bad: #b8452c; --gold: #d99a1e;
+  --p0: #d64541; --p1: #2f6fd6; --board: #dfe7dc;
+  --display: "Dela Gothic One", "Hiragino Kaku Gothic StdN", "Yu Gothic", sans-serif;
+  --body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121814; --surface: #1b231d; --ink: #e5ebe3; --muted: #9babA0; --line: #2d392f;
+  --accent: #79c58a; --accent-ink: #0f1a12; --good: #63c486; --bad: #ec8467; --gold: #f0b94a;
+  --p0: #ef6a62; --p1: #6c9bf0; --board: #18201a; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #121814; --surface: #1b231d; --ink: #e5ebe3; --muted: #9babA0; --line: #2d392f;
+  --accent: #79c58a; --accent-ink: #0f1a12; --good: #63c486; --bad: #ec8467; --gold: #f0b94a;
+  --p0: #ef6a62; --p1: #6c9bf0; --board: #18201a; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.7 var(--body); margin: 0; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-inline: 16px; padding-block: 20px 40px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; margin-bottom: 14px; }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(22px, 3.4vw, 30px); margin: 0; letter-spacing: .02em; text-wrap: balance; }
+.sub { color: var(--muted); font-size: 13px; }
+.progress { display: flex; gap: 6px; flex-wrap: wrap; }
+.progress button { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); color: var(--muted); font: 600 12px var(--body); cursor: pointer; font-variant-numeric: tabular-nums; padding: 0; }
+.progress button.cur { border-color: var(--ink); color: var(--ink); }
+.progress button.ok { background: var(--good); border-color: var(--good); color: var(--surface); }
+.progress button.ng { background: var(--bad); border-color: var(--bad); color: var(--surface); }
+/* スマホでは指で押すので問題番号も 44px にする（Apple HIG の目安） */
+@media (pointer: coarse), (max-width: 760px) {
+  .progress button { width: 44px; height: 44px; font-size: 14px; }
+  .btn, .zoom { min-height: 44px; }
+  details summary { padding-block: 13px; }
+}
+main { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 860px) {
+  /* スマホでは盤面を上に貼り付け、選択肢を押したときに置いた形が見えるようにする。
+     グリッドのままだと sticky が盤面の行の中でしか効かないので、縦積みはブロックで組む */
+  main { display: block; }
+  main > .card { margin-top: 14px; }
+  main > .boardbox { position: sticky; top: 0; z-index: 2; box-shadow: 0 6px 14px -10px rgba(0,0,0,.5); }
+  canvas#board { max-height: 42vh; }
+  #after { scroll-margin-top: calc(42vh + 16px); }
+}
+@media (hover: none) { .keys { display: none; } }
+.keys { display: block; }
+.boardbox { background: var(--board); border: 1px solid var(--line); border-radius: 14px; position: relative; overflow: hidden; }
+canvas#board { display: block; width: 100%; aspect-ratio: 1 / 1; max-width: 100%; touch-action: manipulation; }
+.zoom { position: absolute; right: 10px; top: 8px; font: 600 12px var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 3px 10px; cursor: pointer; }
+.legend { position: absolute; left: 10px; bottom: 8px; font-size: 12px; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 2px 8px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.eyebrow { font-size: 12px; letter-spacing: .08em; color: var(--muted); }
+h2 { font-family: var(--display); font-weight: 400; font-size: 21px; margin: 0; line-height: 1.4; text-wrap: balance; }
+.prompt { margin: 0; }
+.situ { display: grid; grid-template-columns: auto 1fr 1fr; gap: 10px; align-items: center; }
+.situ canvas { width: 76px; height: 76px; border-radius: 6px; display: block; }
+.who { border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+.who b { display: block; font-size: 22px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.who.me { border-left: 5px solid var(--me); } .who.op { border-left: 5px solid var(--op); }
+.opts { display: grid; gap: 8px; }
+.opt { display: grid; grid-template-columns: 34px 46px minmax(0, 1fr); gap: 10px; align-items: center; text-align: left; width: 100%; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 10px; padding: 8px 10px; font: inherit; cursor: pointer; }
+.opt:hover:not(:disabled), .opt.sel { border-color: var(--ink); }
+.opt:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.opt:disabled { cursor: default; }
+.opt .k { font-family: var(--display); font-size: 20px; text-align: center; }
+.opt canvas { width: 46px; height: 46px; border-radius: 4px; display: block; }
+.opt .t { font-weight: 500; line-height: 1.45; }
+.opt .t small { display: block; color: var(--muted); font-weight: 400; font-size: 12.5px; }
+.opt.best { border-color: var(--good); }
+.opt.wrong { border-color: var(--bad); }
+.bar { height: 6px; border-radius: 3px; background: var(--line); margin-top: 6px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--muted); }
+.opt.best .bar i { background: var(--good); }
+.verdict { font-family: var(--display); font-size: 22px; }
+.verdict.ok { color: var(--good); } .verdict.ng { color: var(--bad); }
+.explain { display: flex; flex-direction: column; gap: 10px; }
+.explain p { margin: 0; }
+.lesson { border-left: 4px solid var(--gold); padding: 4px 0 4px 12px; font-weight: 500; }
+.note { font-size: 12.5px; color: var(--muted); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.btn { font: 700 14px var(--body); padding: 9px 18px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn:disabled { opacity: .45; cursor: default; }
+details { font-size: 13px; color: var(--muted); }
+details summary { cursor: pointer; }
+#remain { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+#remain div { text-align: center; font-size: 12px; width: 36px; font-variant-numeric: tabular-nums; }
+#remain div.zero { opacity: .3; }
+#remain canvas { width: 32px; height: 32px; display: block; }
+.hintbox { border: 1px dashed var(--gold); border-radius: 10px; padding: 8px 12px; font-size: 13.5px; }
+.hintbox b { color: var(--gold); }
+.opt .t small.hint { color: var(--ink); }
+.score { font-size: 12.5px; color: var(--muted); align-self: center; margin-left: 4px; font-variant-numeric: tabular-nums; }
+kbd { font: 600 11px var(--body); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+.final { text-align: center; padding: 30px 10px; }
+.final .big { font-family: var(--display); font-size: 44px; }
+footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); max-width: 70ch; }
+@media (prefers-reduced-motion: no-preference) { .opt { transition: border-color .15s; } }
+.lvl { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 0 7px; border-radius: 3px; margin-right: 6px; background: var(--line); color: var(--ink); }
+.lvl.easy { background: var(--accent); color: var(--accent-ink); }
+.lvl.end { background: var(--gold); color: #1a1300; }
+.progress button.easy { border-style: dashed; }
+.daily { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 8px; padding: 8px 12px; border: 1.5px solid var(--gold); border-radius: 10px; font-size: 13.5px; }
+.daily b { color: var(--gold); }
+.daily .btn { padding: 6px 14px; font-size: 13px; }
+.daily .done { color: var(--good); font-weight: 700; }
+.daily .streak { color: var(--muted); font-variant-numeric: tabular-nums; }
+nav.site { --paper: var(--surface); --field: var(--accent); }
+
+nav.site { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+nav.site .home { font-weight: 700; margin-right: 6px; color: var(--ink); text-decoration: none; }
+nav.site .groups { display: contents; }
+nav.site a.p { color: var(--muted); text-decoration: none; padding: 3px 10px; border-radius: 999px; }
+nav.site a.p:hover, nav.site a.p:focus-visible { color: var(--ink); background: var(--paper); outline: none; }
+nav.site a.p[aria-current] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--field); border-radius: 0; }
+nav.site a.play { margin-left: auto; color: var(--paper); background: var(--field); font-weight: 700; text-decoration: none; padding: 3px 14px; border-radius: 999px; }
+nav.site a.play:hover, nav.site a.play:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
+nav.site a.play[aria-current] { outline: 2px solid var(--ink); outline-offset: 2px; }
+nav.site a.lang { border: 1px solid var(--line); border-radius: 999px; }
+nav.site .sub { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px 6px; padding-top: 6px; margin-top: 4px; border-top: 1px dashed var(--line); font-size: 13.5px; }
+nav.site .sub a { color: var(--muted); text-decoration: none; padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
+nav.site .sub a:hover, nav.site .sub a:focus-visible { color: var(--ink); border-color: var(--field); outline: none; }
+nav.site .sub a[aria-current="page"] { color: var(--paper); background: var(--field); border-color: var(--field); }
+@media (pointer: coarse) { nav.site a { min-height: 44px; display: inline-flex; align-items: center; } }
+@media (max-width: 480px) { nav.site { gap: 4px; } nav.site .home { margin-right: 2px; } nav.site a.p { padding-inline: 6px; } nav.site a.play { padding-inline: 10px; } nav.site a.lang { padding-inline: 8px; font-size: 12.5px; } nav.site .sub { gap: 4px; } nav.site .sub a { padding-inline: 9px; } }
+/* 共通: 見出しを語の切れ目で折り返す・開閉の見出しを押しやすく */
+h1, h2, h3 { word-break: auto-phrase; overflow-wrap: anywhere; hyphens: auto; }
+code { overflow-wrap: anywhere; }
+summary { padding-block: 6px; }
+/* 共通: ページ下の支援リンク（Ko-fi）。目立ちすぎないよう枠線だけのボタンにする */
+.support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
+.support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
+.support a.terms { margin-left: auto; color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+
+</style>
+<style id="page-aids">
+nav.pagetoc { margin: 18px 0 8px; padding: 12px 0; border-block: 1px solid var(--line); }
+nav.pagetoc .h { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: var(--muted); margin: 0 0 8px; }
+nav.pagetoc ol { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+nav.pagetoc a { display: inline-flex; align-items: center; min-height: 32px; padding: 2px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; }
+nav.pagetoc a:hover, nav.pagetoc a:focus-visible { border-color: var(--field); outline: none; }
+@media (pointer: coarse) { nav.pagetoc a { min-height: 44px; } }
+section[id], [id="page-toc"] { scroll-margin-top: 12px; }
+a.totop { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 50; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; box-shadow: 0 2px 10px rgba(0,0,0,.15); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s, transform .2s, visibility .2s; }
+a.totop.on { opacity: 1; visibility: visible; transform: none; }
+a.totop:hover, a.totop:focus-visible { border-color: var(--field); outline: none; }
+@media print { a.totop { display: none; } }
+@media (prefers-reduced-motion: reduce) { a.totop { transition: none; } html { scroll-behavior: auto; } }
+nav.nextread { margin-top: 40px; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+nav.nextread a { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); text-decoration: none; }
+nav.nextread a:hover, nav.nextread a:focus-visible { border-color: var(--field); outline: none; }
+nav.nextread .k { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; color: var(--muted); }
+nav.nextread .t { display: block; font-size: 17px; font-weight: 700; margin: 2px 0 4px; }
+nav.nextread .d { display: block; font-size: 14px; color: var(--muted); }
+nav.nextread a.next { border-color: var(--field); }
+</style><meta property="og:type" content="website"><meta property="og:site_name" content="卡卡頌入門"><meta property="og:title" content="卡卡頌 下一手測驗"><meta property="og:url" content="https://satou-aaaaa.github.io/carcassonne-research/zh-hant/learn/quiz.html"><meta property="og:image" content="https://satou-aaaaa.github.io/carcassonne-research/en/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ja" href="https://satou-aaaaa.github.io/carcassonne-research/learn/quiz.html"><link rel="alternate" hreflang="en" href="https://satou-aaaaa.github.io/carcassonne-research/en/learn/quiz.html"><link rel="alternate" hreflang="de" href="https://satou-aaaaa.github.io/carcassonne-research/de/learn/quiz.html"><link rel="alternate" hreflang="fr" href="https://satou-aaaaa.github.io/carcassonne-research/fr/learn/quiz.html"><link rel="alternate" hreflang="es" href="https://satou-aaaaa.github.io/carcassonne-research/es/learn/quiz.html"><link rel="alternate" hreflang="it" href="https://satou-aaaaa.github.io/carcassonne-research/it/learn/quiz.html"><link rel="alternate" hreflang="pt" href="https://satou-aaaaa.github.io/carcassonne-research/pt/learn/quiz.html"><link rel="alternate" hreflang="nl" href="https://satou-aaaaa.github.io/carcassonne-research/nl/learn/quiz.html"><link rel="alternate" hreflang="pl" href="https://satou-aaaaa.github.io/carcassonne-research/pl/learn/quiz.html"><link rel="alternate" hreflang="ru" href="https://satou-aaaaa.github.io/carcassonne-research/ru/learn/quiz.html"><link rel="alternate" hreflang="zh-Hans" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hans/learn/quiz.html"><link rel="alternate" hreflang="zh-Hant" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hant/learn/quiz.html"><link rel="alternate" hreflang="ko" href="https://satou-aaaaa.github.io/carcassonne-research/ko/learn/quiz.html"><link rel="alternate" hreflang="x-default" href="https://satou-aaaaa.github.io/carcassonne-research/en/learn/quiz.html">
+<script>(function(){var K="site-lang",cur="zh-Hant",H={"ja": "../../learn/quiz.html", "en": "../../en/learn/quiz.html", "de": "../../de/learn/quiz.html", "fr": "../../fr/learn/quiz.html", "es": "../../es/learn/quiz.html", "it": "../../it/learn/quiz.html", "pt": "../../pt/learn/quiz.html", "nl": "../../nl/learn/quiz.html", "pl": "../../pl/learn/quiz.html", "ru": "../../ru/learn/quiz.html", "zh-Hans": "../../zh-hans/learn/quiz.html", "ko": "../../ko/learn/quiz.html"},s=null;function pick(l){l=(l||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))l='zh-hant';else if(/^zh/.test(l))l='zh-hans';else l=l.split('-')[0];var c=[cur].concat(Object.keys(H));for(var i=0;i<c.length;i++)if(c[i].toLowerCase()===l)return c[i];return null}try{s=localStorage.getItem(K)}catch(e){}if(!/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)){var want=s&&(s===cur||H[s])?s:null;if(!want){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];for(var j=0;j<ls.length&&!want;j++)want=pick(ls[j]);want=want||'en'}if(want!==cur&&H[want]){location.replace(H[want]+location.search+location.hash);return}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(a)try{localStorage.setItem(K,a.getAttribute('data-lang'))}catch(e){}var d=document.querySelectorAll('details.langs[open]');for(var k=0;k<d.length;k++)if(!d[k].contains(e.target))d[k].open=false})})();</script>
+<style id="lang-menu">
+details.langs { position: relative; display: inline-block; }
+details.langs > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 3px 10px; border: 1px solid var(--line, #ccc); border-radius: 999px; color: var(--muted, #555); white-space: nowrap; }
+details.langs > summary::-webkit-details-marker { display: none; }
+details.langs > summary::after { content: "▾"; font-size: .8em; }
+details.langs > summary:hover, details.langs > summary:focus-visible { color: var(--ink, #222); border-color: var(--field, #6a8f3a); outline: none; }
+details.langs .langmenu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 100; display: grid; grid-template-columns: repeat(2, minmax(max-content, 1fr)); gap: 2px; padding: 6px; background: var(--paper, #fff); border: 1px solid var(--line, #ccc); border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.18); max-width: calc(100vw - 32px); }
+details.langs .langmenu a { display: flex; align-items: center; min-height: 36px; padding: 2px 12px; border-radius: 8px; color: var(--ink, #222); text-decoration: none; white-space: nowrap; font-size: 14px; }
+details.langs .langmenu a:hover, details.langs .langmenu a:focus-visible { background: var(--line, #eee); outline: none; }
+details.langs .langmenu a[aria-current] { font-weight: 700; box-shadow: inset 3px 0 0 var(--field, #6a8f3a); }
+@media (pointer: coarse), (max-width: 480px) { details.langs > summary, details.langs .langmenu a { min-height: 44px; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<nav class="site" aria-label="網站頁面"><a class="home" href="../">卡卡頌入門</a><a class="p" href="./" aria-current="true">課程</a><a class="p" href="../research/">研究</a><a class="play" href="../play.html">與AI對戰</a><details class="langs p lang"><summary aria-label="語言: 繁體中文"><span aria-hidden="true">🌐</span>繁體中文</summary><div class="langmenu" role="group" aria-label="語言"><a href="../../learn/quiz.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../en/learn/quiz.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../../de/learn/quiz.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../fr/learn/quiz.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../es/learn/quiz.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../it/learn/quiz.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../../pt/learn/quiz.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../../nl/learn/quiz.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../../pl/learn/quiz.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../../ru/learn/quiz.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../../zh-hans/learn/quiz.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="quiz.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant" aria-current="true">繁體中文</a><a href="../../ko/learn/quiz.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a></div></details><div class="sub" role="group" aria-label="本單元的頁面"><a href="./">目錄</a><a href="rules.html">1 規則</a><a href="strategy.html">2 策略</a><a href="ai_tips.html">3 AI訣竅</a><a href="quiz.html" aria-current="page">4 測驗</a></div></nav>
+  <header>
+    <div>
+      <h1>卡卡頌 下一手測驗</h1>
+      <div class="sub">猜猜強力AI選了哪一手的練習題。基本版、兩人對戰。<span id="levels"></span></div>
+      <div class="daily" id="daily" aria-live="polite"></div>
+    </div>
+    <nav class="progress" id="progress" aria-label="題目一覽"></nav>
+  </header>
+  <main id="main">
+    <div class="boardbox">
+      <canvas id="board" aria-label="盤面"></canvas>
+      <div class="legend" id="legend"></div>
+      <button class="zoom" id="btnZoom" type="button" hidden></button>
+    </div>
+    <section class="card" id="card"></section>
+  </main>
+  <footer>
+    AI的評估，是本專案附評估函數的蒙地卡羅樹搜尋（每個局面約 6 萬次模擬）所估計的
+    「選擇這一手時最終的分差（你 − 對手）」。計算時假設不知道牌堆的順序，
+    因此實際對局不一定會照AI的預測發展。差幾分請當作「兩手都不錯」。
+    答案已用與對戰頁面「最強」相同的 Sharakusonne（e9-h384-060000，2026-12-01 採用）重新確認。Sharakusonne 是以獲勝機率而非分差來思考的AI，因此每個選項也附上這個數值。預測分差則是先前搜尋型AI估計的數值。Sharakusonne 選了其他手的題目，在重新檢討前暫不收錄。
+    終局篇的獲勝機率（與終局分差）不是AI的預測，而是把剩餘板塊的所有抽法與雙方的所有手都讀到終局所得的數值（由於不知道牌堆順序，假設每片剩餘板塊出現的機率相同）。
+  </footer>
+  <nav class="nextread" aria-label="前後頁面"><a class="prev" href="ai_tips.html"><span class="k">上一頁</span><span class="t">強力AI的訣竅</span><span class="d">用數字驗證過的強力AI下法訣竅。</span></a><a class="next" href="../play.html"><span class="k">下一頁</span><span class="t">與AI對戰</span><span class="d">直接在瀏覽器裡與強力AI對戰。</span></a></nav>
+<div class="support">如果這個網站對你有幫助，歡迎支持作者。<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>在 Ko-fi 支持作者</a><a class="terms" href="../terms.html">使用條款與資料處理</a></div>
+</div>
+
+<script id="quiz-data" type="application/json">{"tiles":[{"id":"bent_road","count":9,"variants":[{"edges":["F","F","R","R"],"pieces":[{"kind":"R","sides":[2,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,2,3,4,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[5,6],"pennant":false,"city_adj":[]}]},{"edges":["R","F","F","R"],"pieces":[{"kind":"R","sides":[0,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[1,2,3,4,5,6],"pennant":false,"city_adj":[]}]},{"edges":["R","R","F","F"],"pieces":[{"kind":"R","sides":[0,1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,3,4,5,6,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[1,2],"pennant":false,"city_adj":[]}]},{"edges":["F","R","R","F"],"pieces":[{"kind":"R","sides":[1,2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,2,5,6,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[3,4],"pennant":false,"city_adj":[]}]}]},{"id":"chapel","count":4,"variants":[{"edges":["F","F","F","F"],"pieces":[{"kind":"F","sides":[],"halves":[0,1,2,3,4,5,6,7],"pennant":false,"city_adj":[]},{"kind":"M","sides":[],"halves":[],"pennant":false,"city_adj":[]}]}]},{"id":"chapel_with_road","count":2,"variants":[{"edges":["R","F","F","F"],"pieces":[{"kind":"R","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,2,3,4,5,6,7],"pennant":false,"city_adj":[]},{"kind":"M","sides":[],"halves":[],"pennant":false,"city_adj":[]}]},{"edges":["F","R","F","F"],"pieces":[{"kind":"R","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,2,3,4,5,6,7],"pennant":false,"city_adj":[]},{"kind":"M","sides":[],"halves":[],"pennant":false,"city_adj":[]}]},{"edges":["F","F","R","F"],"pieces":[{"kind":"R","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,2,3,4,5,6,7],"pennant":false,"city_adj":[]},{"kind":"M","sides":[],"halves":[],"pennant":false,"city_adj":[]}]},{"edges":["F","F","F","R"],"pieces":[{"kind":"R","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,2,3,4,5,6,7],"pennant":false,"city_adj":[]},{"kind":"M","sides":[],"halves":[],"pennant":false,"city_adj":[]}]}]},{"id":"city_bottom_grass","count":3,"variants":[{"edges":["C","C","C","F"],"pieces":[{"kind":"C","sides":[0,1,2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[6,7],"pennant":false,"city_adj":[0]}]},{"edges":["F","C","C","C"],"pieces":[{"kind":"C","sides":[1,2,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1],"pennant":false,"city_adj":[0]}]},{"edges":["C","F","C","C"],"pieces":[{"kind":"C","sides":[0,2,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[2,3],"pennant":false,"city_adj":[0]}]},{"edges":["C","C","F","C"],"pieces":[{"kind":"C","sides":[0,1,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[4,5],"pennant":false,"city_adj":[0]}]}]},{"id":"city_bottom_grass_shield","count":1,"variants":[{"edges":["C","C","C","F"],"pieces":[{"kind":"C","sides":[0,1,2],"halves":[],"pennant":true,"city_adj":[]},{"kind":"F","sides":[],"halves":[6,7],"pennant":false,"city_adj":[0]}]},{"edges":["F","C","C","C"],"pieces":[{"kind":"C","sides":[1,2,3],"halves":[],"pennant":true,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1],"pennant":false,"city_adj":[0]}]},{"edges":["C","F","C","C"],"pieces":[{"kind":"C","sides":[0,2,3],"halves":[],"pennant":true,"city_adj":[]},{"kind":"F","sides":[],"halves":[2,3],"pennant":false,"city_adj":[0]}]},{"edges":["C","C","F","C"],"pieces":[{"kind":"C","sides":[0,1,3],"halves":[],"pennant":true,"city_adj":[]},{"kind":"F","sides":[],"halves":[4,5],"pennant":false,"city_adj":[0]}]}]},{"id":"city_bottom_road","count":1,"variants":[{"edges":["C","C","C","R"],"pieces":[{"kind":"C","sides":[0,1,2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[6],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[7],"pennant":false,"city_adj":[0]}]},{"edges":["R","C","C","C"],"pieces":[{"kind":"C","sides":[1,2,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[1],"pennant":false,"city_adj":[0]}]},{"edges":["C","R","C","C"],"pieces":[{"kind":"C","sides":[0,2,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[2],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[3],"pennant":false,"city_adj":[0]}]},{"edges":["C","C","R","C"],"pieces":[{"kind":"C","sides":[0,1,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[4],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[5],"pennant":false,"city_adj":[0]}]}]},{"id":"city_bottom_road_shield","count":2,"variants":[{"edges":["C","C","C","R"],"pieces":[{"kind":"C","sides":[0,1,2],"halves":[],"pennant":true,"city_adj":[]},{"kind":"R","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[6],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[7],"pennant":false,"city_adj":[0]}]},{"edges":["R","C","C","C"],"pieces":[{"kind":"C","sides":[1,2,3],"halves":[],"pennant":true,"city_adj":[]},{"kind":"R","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[1],"pennant":false,"city_adj":[0]}]},{"edges":["C","R","C","C"],"pieces":[{"kind":"C","sides":[0,2,3],"halves":[],"pennant":true,"city_adj":[]},{"kind":"R","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[2],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[3],"pennant":false,"city_adj":[0]}]},{"edges":["C","C","R","C"],"pieces":[{"kind":"C","sides":[0,1,3],"halves":[],"pennant":true,"city_adj":[]},{"kind":"R","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[4],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[5],"pennant":false,"city_adj":[0]}]}]},{"id":"city_diagonal_top_left_road","count":3,"variants":[{"edges":["C","C","R","R"],"pieces":[{"kind":"C","sides":[0,1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[2,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[4,7],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[5,6],"pennant":false,"city_adj":[]}]},{"edges":["R","C","C","R"],"pieces":[{"kind":"C","sides":[1,2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[0,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[1,6],"pennant":false,"city_adj":[0]}]},{"edges":["R","R","C","C"],"pieces":[{"kind":"C","sides":[2,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[0,1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,3],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[1,2],"pennant":false,"city_adj":[]}]},{"edges":["C","R","R","C"],"pieces":[{"kind":"C","sides":[0,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[1,2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[2,5],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[3,4],"pennant":false,"city_adj":[]}]}]},{"id":"city_diagonal_top_left_shield_road","count":2,"variants":[{"edges":["C","C","R","R"],"pieces":[{"kind":"C","sides":[0,1],"halves":[],"pennant":true,"city_adj":[]},{"kind":"R","sides":[2,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[4,7],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[5,6],"pennant":false,"city_adj":[]}]},{"edges":["R","C","C","R"],"pieces":[{"kind":"C","sides":[1,2],"halves":[],"pennant":true,"city_adj":[]},{"kind":"R","sides":[0,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[1,6],"pennant":false,"city_adj":[0]}]},{"edges":["R","R","C","C"],"pieces":[{"kind":"C","sides":[2,3],"halves":[],"pennant":true,"city_adj":[]},{"kind":"R","sides":[0,1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,3],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[1,2],"pennant":false,"city_adj":[]}]},{"edges":["C","R","R","C"],"pieces":[{"kind":"C","sides":[0,3],"halves":[],"pennant":true,"city_adj":[]},{"kind":"R","sides":[1,2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[2,5],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[3,4],"pennant":false,"city_adj":[]}]}]},{"id":"city_diagonal_top_right","count":3,"variants":[{"edges":["C","C","F","F"],"pieces":[{"kind":"C","sides":[0,1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[4,5,6,7],"pennant":false,"city_adj":[0]}]},{"edges":["F","C","C","F"],"pieces":[{"kind":"C","sides":[1,2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,6,7],"pennant":false,"city_adj":[0]}]},{"edges":["F","F","C","C"],"pieces":[{"kind":"C","sides":[2,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,2,3],"pennant":false,"city_adj":[0]}]},{"edges":["C","F","F","C"],"pieces":[{"kind":"C","sides":[0,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[2,3,4,5],"pennant":false,"city_adj":[0]}]}]},{"id":"city_diagonal_top_right_shield","count":2,"variants":[{"edges":["C","C","F","F"],"pieces":[{"kind":"C","sides":[0,1],"halves":[],"pennant":true,"city_adj":[]},{"kind":"F","sides":[],"halves":[4,5,6,7],"pennant":false,"city_adj":[0]}]},{"edges":["F","C","C","F"],"pieces":[{"kind":"C","sides":[1,2],"halves":[],"pennant":true,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,6,7],"pennant":false,"city_adj":[0]}]},{"edges":["F","F","C","C"],"pieces":[{"kind":"C","sides":[2,3],"halves":[],"pennant":true,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,2,3],"pennant":false,"city_adj":[0]}]},{"edges":["C","F","F","C"],"pieces":[{"kind":"C","sides":[0,3],"halves":[],"pennant":true,"city_adj":[]},{"kind":"F","sides":[],"halves":[2,3,4,5],"pennant":false,"city_adj":[0]}]}]},{"id":"city_left_right","count":3,"variants":[{"edges":["C","F","C","F"],"pieces":[{"kind":"C","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"C","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[2,3,6,7],"pennant":false,"city_adj":[0,1]}]},{"edges":["F","C","F","C"],"pieces":[{"kind":"C","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"C","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,4,5],"pennant":false,"city_adj":[0,1]}]}]},{"id":"city_narrow","count":1,"variants":[{"edges":["C","F","C","F"],"pieces":[{"kind":"C","sides":[0,2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[2,3],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[6,7],"pennant":false,"city_adj":[0]}]},{"edges":["F","C","F","C"],"pieces":[{"kind":"C","sides":[1,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[4,5],"pennant":false,"city_adj":[0]}]}]},{"id":"city_narrow_shield","count":2,"variants":[{"edges":["C","F","C","F"],"pieces":[{"kind":"C","sides":[0,2],"halves":[],"pennant":true,"city_adj":[]},{"kind":"F","sides":[],"halves":[2,3],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[6,7],"pennant":false,"city_adj":[0]}]},{"edges":["F","C","F","C"],"pieces":[{"kind":"C","sides":[1,3],"halves":[],"pennant":true,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[4,5],"pennant":false,"city_adj":[0]}]}]},{"id":"city_top","count":5,"variants":[{"edges":["C","F","F","F"],"pieces":[{"kind":"C","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[2,3,4,5,6,7],"pennant":false,"city_adj":[0]}]},{"edges":["F","C","F","F"],"pieces":[{"kind":"C","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,4,5,6,7],"pennant":false,"city_adj":[0]}]},{"edges":["F","F","C","F"],"pieces":[{"kind":"C","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,2,3,6,7],"pennant":false,"city_adj":[0]}]},{"edges":["F","F","F","C"],"pieces":[{"kind":"C","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,2,3,4,5],"pennant":false,"city_adj":[0]}]}]},{"id":"city_top_crossroads","count":3,"variants":[{"edges":["C","R","R","R"],"pieces":[{"kind":"C","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[2,7],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[3,4],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[5,6],"pennant":false,"city_adj":[]}]},{"edges":["R","C","R","R"],"pieces":[{"kind":"C","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[1,4],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[5,6],"pennant":false,"city_adj":[]}]},{"edges":["R","R","C","R"],"pieces":[{"kind":"C","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[1,2],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[3,6],"pennant":false,"city_adj":[0]}]},{"edges":["R","R","R","C"],"pieces":[{"kind":"C","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,5],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[1,2],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[3,4],"pennant":false,"city_adj":[]}]}]},{"id":"city_top_right","count":2,"variants":[{"edges":["C","C","F","F"],"pieces":[{"kind":"C","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"C","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[4,5,6,7],"pennant":false,"city_adj":[0,1]}]},{"edges":["F","C","C","F"],"pieces":[{"kind":"C","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"C","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,6,7],"pennant":false,"city_adj":[0,1]}]},{"edges":["F","F","C","C"],"pieces":[{"kind":"C","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"C","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,2,3],"pennant":false,"city_adj":[0,1]}]},{"edges":["C","F","F","C"],"pieces":[{"kind":"C","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"C","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[2,3,4,5],"pennant":false,"city_adj":[0,1]}]}]},{"id":"city_top_road_bend_left","count":3,"variants":[{"edges":["C","F","R","R"],"pieces":[{"kind":"C","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[2,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[2,3,4,7],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[5,6],"pennant":false,"city_adj":[]}]},{"edges":["R","C","F","R"],"pieces":[{"kind":"C","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[0,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[1,4,5,6],"pennant":false,"city_adj":[0]}]},{"edges":["R","R","C","F"],"pieces":[{"kind":"C","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[0,1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,3,6,7],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[1,2],"pennant":false,"city_adj":[]}]},{"edges":["F","R","R","C"],"pieces":[{"kind":"C","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[1,2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,2,5],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[3,4],"pennant":false,"city_adj":[]}]}]},{"id":"city_top_road_bend_right","count":3,"variants":[{"edges":["C","R","R","F"],"pieces":[{"kind":"C","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[1,2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[2,5,6,7],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[3,4],"pennant":false,"city_adj":[]}]},{"edges":["F","C","R","R"],"pieces":[{"kind":"C","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[2,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,4,7],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[5,6],"pennant":false,"city_adj":[]}]},{"edges":["R","F","C","R"],"pieces":[{"kind":"C","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[0,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[1,2,3,6],"pennant":false,"city_adj":[0]}]},{"edges":["R","R","F","C"],"pieces":[{"kind":"C","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[0,1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,3,4,5],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[1,2],"pennant":false,"city_adj":[]}]}]},{"id":"city_top_straight_road","count":4,"variants":[{"edges":["C","R","F","R"],"pieces":[{"kind":"C","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[1,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[2,7],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[3,4,5,6],"pennant":false,"city_adj":[]}]},{"edges":["R","C","R","F"],"pieces":[{"kind":"C","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[0,2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,5,6,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[1,4],"pennant":false,"city_adj":[0]}]},{"edges":["F","R","C","R"],"pieces":[{"kind":"C","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[1,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,2,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[3,6],"pennant":false,"city_adj":[0]}]},{"edges":["R","F","R","C"],"pieces":[{"kind":"C","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[0,2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,5],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[1,2,3,4],"pennant":false,"city_adj":[]}]}]},{"id":"crossroads","count":1,"variants":[{"edges":["R","R","R","R"],"pieces":[{"kind":"R","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[1,2],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[3,4],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[5,6],"pennant":false,"city_adj":[]}]}]},{"id":"full_city_with_shield","count":1,"variants":[{"edges":["C","C","C","C"],"pieces":[{"kind":"C","sides":[0,1,2,3],"halves":[],"pennant":true,"city_adj":[]}]}]},{"id":"straight_road","count":8,"variants":[{"edges":["F","R","F","R"],"pieces":[{"kind":"R","sides":[1,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,2,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[3,4,5,6],"pennant":false,"city_adj":[]}]},{"edges":["R","F","R","F"],"pieces":[{"kind":"R","sides":[0,2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,5,6,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[1,2,3,4],"pennant":false,"city_adj":[]}]}]},{"id":"three_split_road","count":4,"variants":[{"edges":["F","R","R","R"],"pieces":[{"kind":"R","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,2,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[3,4],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[5,6],"pennant":false,"city_adj":[]}]},{"edges":["R","F","R","R"],"pieces":[{"kind":"R","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[1,2,3,4],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[5,6],"pennant":false,"city_adj":[]}]},{"edges":["R","R","F","R"],"pieces":[{"kind":"R","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[1,2],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[3,4,5,6],"pennant":false,"city_adj":[]}]},{"edges":["R","R","R","F"],"pieces":[{"kind":"R","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,5,6,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[1,2],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[3,4],"pennant":false,"city_adj":[]}]}]}],"puzzles":[{"id":"s0t48","turn":48,"deck_left":23,"player":1,"scores":[40,34],"supply":[2,0],"current":15,"remaining":[3,0,1,1,1,0,0,1,0,0,1,3,0,1,2,0,0,2,2,1,1,0,3,0],"board":[{"x":0,"y":0,"t":19,"v":0},{"x":0,"y":1,"t":10,"v":1},{"x":1,"y":0,"t":7,"v":1},{"x":-1,"y":0,"t":23,"v":3},{"x":2,"y":0,"t":9,"v":2},{"x":-1,"y":1,"t":23,"v":1},{"x":2,"y":1,"t":14,"v":0},{"x":3,"y":0,"t":16,"v":1},{"x":2,"y":-1,"t":8,"v":3},{"x":1,"y":1,"t":19,"v":3},{"x":0,"y":2,"t":2,"v":0},{"x":4,"y":0,"t":16,"v":2},{"x":0,"y":3,"t":0,"v":0},{"x":1,"y":2,"t":23,"v":3},{"x":-1,"y":3,"t":18,"v":0},{"x":3,"y":1,"t":1,"v":0},{"x":-1,"y":4,"t":19,"v":2},{"x":0,"y":4,"t":0,"v":1},{"x":4,"y":1,"t":1,"v":0},{"x":0,"y":-1,"t":3,"v":1},{"x":2,"y":2,"t":15,"v":2},{"x":4,"y":-1,"t":13,"v":0},{"x":-1,"y":-1,"t":17,"v":1},{"x":4,"y":-2,"t":14,"v":0},{"x":-1,"y":2,"t":22,"v":1},{"x":3,"y":-2,"t":1,"v":0},{"x":0,"y":-2,"t":7,"v":0},{"x":2,"y":-2,"t":0,"v":1},{"x":1,"y":3,"t":0,"v":3},{"x":4,"y":-3,"t":3,"v":1},{"x":2,"y":3,"t":8,"v":0},{"x":3,"y":2,"t":0,"v":1},{"x":-2,"y":-1,"t":23,"v":3},{"x":4,"y":2,"t":9,"v":0},{"x":2,"y":4,"t":14,"v":2},{"x":4,"y":3,"t":21,"v":0},{"x":3,"y":3,"t":6,"v":3},{"x":2,"y":-3,"t":9,"v":2},{"x":5,"y":0,"t":22,"v":1},{"x":-2,"y":-2,"t":15,"v":2},{"x":5,"y":2,"t":12,"v":1},{"x":0,"y":5,"t":22,"v":1},{"x":1,"y":-1,"t":6,"v":3},{"x":0,"y":6,"t":0,"v":3},{"x":-1,"y":-2,"t":22,"v":0},{"x":-2,"y":1,"t":5,"v":2},{"x":1,"y":5,"t":1,"v":0},{"x":1,"y":6,"t":22,"v":0}],"meeples":[{"x":2,"y":0,"piece":0,"player":1},{"x":4,"y":0,"piece":2,"player":0},{"x":0,"y":3,"piece":2,"player":1},{"x":1,"y":2,"piece":5,"player":0},{"x":-1,"y":4,"piece":3,"player":1},{"x":4,"y":1,"piece":1,"player":1},{"x":-1,"y":-1,"piece":0,"player":1},{"x":4,"y":-2,"piece":1,"player":0},{"x":3,"y":-2,"piece":1,"player":0},{"x":2,"y":4,"piece":0,"player":1},{"x":0,"y":5,"piece":0,"player":0},{"x":-1,"y":-2,"piece":0,"player":1}],"title":"城市與道路，要封閉哪一個？","prompt":"你是藍方。抽到的是有城市邊與十字路口的板塊。你的城市和道路都能用這片板塊完成。","explain":["正確答案是封閉有你 2 個米寶的城市。含這片板塊共 8 片、2 個盾徽，完成的瞬間得到 (8＋2)×2＝20 分。2 個米寶也回到手上。","其他 3 個選項都是在同一格換方向放置，都是把 3 片的道路延長為 4 片並封閉，得 4 分。","城市完成後，與該城市相鄰草原上的農夫（這裡是紅方）在終局時也會得 3 分。即使扣掉這部分，封閉城市還是划算得多。"],"lesson":"能完成的東西不只一個時，先比較分數。城市完成時每片 2 分（每個盾徽也 2 分），道路每片 1 分。","level":"intro","options":[{"move":[0,-3,1,null],"diff":12.47,"ai_win":0.6678,"facts":{"gain_me":4,"gain_opp":0,"proj_me":1,"proj_opp":0,"meeple":null},"note":"道路完成得 4 分。大城市仍未完成。"},{"move":[1,-2,3,null],"diff":20.19,"ai_win":0.9659,"facts":{"gain_me":20,"gain_opp":0,"proj_me":11,"proj_opp":3,"meeple":null},"note":"8 片的城市完成得 20 分。2 個米寶也回來。"},{"move":[0,-3,2,null],"diff":12.92,"ai_win":0.742,"facts":{"gain_me":4,"gain_opp":0,"proj_me":1,"proj_opp":0,"meeple":null},"note":"道路完成得 4 分。大城市仍未完成。"},{"move":[0,-3,3,null],"diff":13.0,"ai_win":0.7271,"facts":{"gain_me":4,"gain_opp":0,"proj_me":1,"proj_opp":0,"meeple":null},"note":"道路完成得 4 分。大城市仍未完成。"}],"best":1},{"id":"s18t15","turn":15,"deck_left":56,"player":0,"scores":[12,4],"supply":[5,4],"current":18,"remaining":[5,4,2,3,1,1,2,2,2,2,2,3,0,2,2,3,1,2,1,3,1,1,7,4],"board":[{"x":0,"y":0,"t":19,"v":0},{"x":0,"y":1,"t":14,"v":2},{"x":-1,"y":1,"t":12,"v":0},{"x":1,"y":0,"t":22,"v":0},{"x":2,"y":0,"t":0,"v":1},{"x":-1,"y":0,"t":18,"v":0},{"x":-1,"y":-1,"t":7,"v":2},{"x":1,"y":1,"t":0,"v":2},{"x":2,"y":1,"t":0,"v":0},{"x":-1,"y":2,"t":9,"v":2},{"x":1,"y":2,"t":17,"v":3},{"x":-2,"y":0,"t":0,"v":0},{"x":0,"y":2,"t":14,"v":1},{"x":-2,"y":2,"t":14,"v":1},{"x":-1,"y":-2,"t":16,"v":3}],"meeples":[{"x":-1,"y":1,"piece":1,"player":1},{"x":1,"y":0,"piece":1,"player":0},{"x":-1,"y":-1,"piece":1,"player":1},{"x":-2,"y":2,"piece":1,"player":0},{"x":-1,"y":-2,"piece":0,"player":1}],"title":"不屬於任何人的城市","prompt":"你是紅方。盤面上有一小塊還沒有人放米寶的城市。","explain":["用抽到的板塊替那座城市加上蓋子，2 片的城市就完成了。在這片板塊的城市部分放上米寶，當場就能得 4 分。","完成的城市上的米寶會馬上回到手上，所以用了米寶也不吃虧。同樣的放法也可以把農夫放在草原，但農夫到遊戲結束都不會回來。","沒人佔領的城市快要完成時，基本做法是放上自己的米寶，先把分數拿下。"],"lesson":"在會完成的城市或道路上放米寶，既能得分，米寶也會馬上回來。等於免費拿分。","level":"intro","options":[{"move":[-2,-2,1,2],"diff":4.18,"ai_win":0.7289,"facts":{"gain_me":0,"gain_opp":0,"proj_me":3,"proj_opp":0,"meeple":{"kind":"F","kind_ja":"草原","returned":false,"done_cities":1,"shared":false}},"note":"在草原放農夫。目前預估 3 分，米寶到最後都不會回來。"},{"move":[-2,3,3,0],"diff":5.07,"ai_win":0.7006,"facts":{"gain_me":0,"gain_opp":0,"proj_me":1,"proj_opp":0,"meeple":{"kind":"C","kind_ja":"城市","returned":false,"tiles":1,"shared":false}},"note":"開始新城市。要完成還需要更多板塊。"},{"move":[-2,3,3,null],"diff":3.64,"ai_win":0.6724,"facts":{"gain_me":0,"gain_opp":0,"proj_me":0,"proj_opp":0,"meeple":null},"note":"只放板塊。不得分。"},{"move":[-2,-2,1,0],"diff":8.1,"ai_win":0.8021,"facts":{"gain_me":4,"gain_opp":0,"proj_me":4,"proj_opp":0,"meeple":{"kind":"C","kind_ja":"城市","returned":true}},"note":"小城市完成得 4 分。米寶馬上回來。"}],"best":3},{"id":"s29t30","turn":30,"deck_left":40,"player":1,"scores":[8,4],"supply":[2,0],"current":14,"remaining":[4,4,1,1,0,1,1,1,1,2,1,3,0,1,3,2,2,2,1,3,1,0,2,3],"board":[{"x":0,"y":0,"t":19,"v":0},{"x":-1,"y":0,"t":0,"v":3},{"x":0,"y":-1,"t":0,"v":3},{"x":0,"y":1,"t":15,"v":2},{"x":0,"y":2,"t":18,"v":0},{"x":-1,"y":-1,"t":22,"v":1},{"x":0,"y":3,"t":17,"v":2},{"x":-2,"y":0,"t":9,"v":3},{"x":-1,"y":1,"t":22,"v":0},{"x":-1,"y":3,"t":0,"v":1},{"x":-2,"y":3,"t":22,"v":0},{"x":1,"y":0,"t":18,"v":1},{"x":-2,"y":2,"t":10,"v":1},{"x":1,"y":2,"t":22,"v":0},{"x":-3,"y":2,"t":14,"v":3},{"x":1,"y":3,"t":22,"v":0},{"x":2,"y":3,"t":22,"v":0},{"x":1,"y":-1,"t":0,"v":1},{"x":2,"y":-1,"t":13,"v":0},{"x":-3,"y":0,"t":12,"v":1},{"x":3,"y":3,"t":6,"v":0},{"x":-4,"y":0,"t":4,"v":3},{"x":-4,"y":2,"t":7,"v":0},{"x":2,"y":2,"t":23,"v":0},{"x":3,"y":2,"t":7,"v":0},{"x":0,"y":-2,"t":0,"v":1},{"x":3,"y":4,"t":3,"v":0},{"x":-5,"y":0,"t":3,"v":0},{"x":-4,"y":3,"t":8,"v":2},{"x":1,"y":1,"t":2,"v":3}],"meeples":[{"x":-1,"y":0,"piece":0,"player":0},{"x":-1,"y":-1,"piece":1,"player":0},{"x":0,"y":3,"piece":2,"player":1},{"x":-2,"y":0,"piece":0,"player":0},{"x":-1,"y":1,"piece":1,"player":1},{"x":1,"y":0,"piece":0,"player":0},{"x":-2,"y":2,"piece":0,"player":1},{"x":-3,"y":2,"piece":0,"player":1},{"x":2,"y":3,"piece":0,"player":1},{"x":2,"y":-1,"piece":0,"player":1},{"x":3,"y":3,"piece":0,"player":1},{"x":1,"y":1,"piece":2,"player":0}],"title":"馬上能完成的城市","prompt":"你是藍方。抽到的是只有一邊是城市的板塊。左邊有一座你放了米寶、有盾徽的城市，再 1 片就能封閉。","explain":["正確答案是封閉左邊的城市。含這片板塊共 4 片、1 個盾徽的城市完成，立即得到 (4＋1)×2＝10 分。","你手上原本有 0 個米寶，但完成的城市上的米寶會回到手上，下個回合起又能放了。","其他選項只是把城市擴大 1 片，這個回合 1 分也拿不到。"],"lesson":"先找找有沒有「現在就能完成的東西」。既能得分，米寶也會回來。","level":"intro","options":[{"move":[4,2,3,null],"diff":-1.79,"ai_win":0.2356,"facts":{"gain_me":0,"gain_opp":0,"proj_me":1,"proj_opp":0,"meeple":null},"note":"城市只擴大 1 片。本回合得 0 分。"},{"move":[-1,2,3,null],"diff":-1.32,"ai_win":0.1778,"facts":{"gain_me":0,"gain_opp":0,"proj_me":1,"proj_opp":0,"meeple":null},"note":"城市只擴大 1 片。本回合得 0 分。"},{"move":[-5,3,1,null],"diff":1.76,"ai_win":0.2834,"facts":{"gain_me":10,"gain_opp":0,"proj_me":9,"proj_opp":0,"meeple":null},"note":"4 片、1 個盾徽的城市完成得 10 分。米寶也回來。"},{"move":[3,5,2,null],"diff":-1.6,"ai_win":0.2359,"facts":{"gain_me":0,"gain_opp":0,"proj_me":1,"proj_opp":0,"meeple":null},"note":"城市只擴大 1 片。本回合得 0 分。"}],"best":2},{"id":"s33t32","turn":32,"deck_left":39,"player":1,"scores":[19,14],"supply":[0,0],"current":15,"remaining":[3,0,1,2,1,1,2,1,1,3,1,1,1,0,5,2,1,1,1,1,1,0,7,2],"board":[{"x":0,"y":0,"t":19,"v":0},{"x":0,"y":1,"t":8,"v":2},{"x":-1,"y":0,"t":0,"v":2},{"x":-2,"y":0,"t":11,"v":0},{"x":-2,"y":1,"t":16,"v":2},{"x":-2,"y":-1,"t":17,"v":0},{"x":-3,"y":1,"t":7,"v":0},{"x":-1,"y":-1,"t":2,"v":1},{"x":-3,"y":2,"t":13,"v":0},{"x":0,"y":-1,"t":0,"v":0},{"x":-2,"y":2,"t":10,"v":0},{"x":0,"y":-2,"t":23,"v":3},{"x":-3,"y":3,"t":19,"v":2},{"x":-3,"y":4,"t":13,"v":1},{"x":-2,"y":3,"t":19,"v":2},{"x":-2,"y":4,"t":11,"v":1},{"x":-4,"y":3,"t":0,"v":2},{"x":-4,"y":4,"t":18,"v":1},{"x":0,"y":-3,"t":7,"v":1},{"x":-5,"y":4,"t":22,"v":0},{"x":-1,"y":3,"t":0,"v":0},{"x":1,"y":-3,"t":21,"v":0},{"x":-6,"y":4,"t":0,"v":2},{"x":-6,"y":5,"t":17,"v":0},{"x":-5,"y":5,"t":1,"v":0},{"x":-1,"y":4,"t":18,"v":3},{"x":-4,"y":5,"t":1,"v":0},{"x":-3,"y":0,"t":23,"v":1},{"x":-5,"y":6,"t":3,"v":3},{"x":-1,"y":-2,"t":1,"v":0},{"x":-4,"y":2,"t":0,"v":0},{"x":-7,"y":4,"t":1,"v":0}],"meeples":[{"x":0,"y":1,"piece":0,"player":0},{"x":-2,"y":-1,"piece":2,"player":0},{"x":-1,"y":-1,"piece":2,"player":0},{"x":-3,"y":2,"piece":1,"player":1},{"x":-2,"y":2,"piece":0,"player":1},{"x":-3,"y":3,"piece":3,"player":1},{"x":-4,"y":4,"piece":1,"player":0},{"x":0,"y":-3,"piece":0,"player":1},{"x":-5,"y":4,"piece":1,"player":0},{"x":-6,"y":5,"piece":0,"player":0},{"x":-5,"y":5,"piece":1,"player":1},{"x":-4,"y":5,"piece":1,"player":1},{"x":-3,"y":0,"piece":0,"player":0},{"x":-5,"y":6,"piece":0,"player":1}],"title":"米寶 0 個的時候","prompt":"你是藍方。抽到的是有城市邊與三岔路口的板塊。你和對手手上的米寶都是 0 個。","explain":["正確答案是封閉有你米寶、有盾徽的城市。3 片、1 個盾徽的城市完成，(3＋1)×2＝8 分。米寶回來 1 個。","米寶一直是 0 個的話，就無法開始新的城市或道路。完成區域把米寶拿回來是最快的方法。","放在對手道路末端的手，會幫對手（紅方）完成道路，讓對手得 3 分。"],"lesson":"手上沒有米寶時，就完成自己米寶所在的區域把它拿回來。","level":"intro","options":[{"move":[-4,1,2,null],"diff":-6.57,"ai_win":0.1461,"facts":{"gain_me":0,"gain_opp":3,"proj_me":6,"proj_opp":1,"meeple":null},"note":"對手的道路完成，對手得 3 分。"},{"move":[1,-2,2,null],"diff":-3.54,"ai_win":0.303,"facts":{"gain_me":0,"gain_opp":0,"proj_me":1,"proj_opp":0,"meeple":null},"note":"只完成一條沒有米寶的短道路。得 0 分。"},{"move":[2,-3,3,null],"diff":-5.12,"ai_win":0.2662,"facts":{"gain_me":0,"gain_opp":0,"proj_me":1,"proj_opp":0,"meeple":null},"note":"沒有任何區域完成。本回合得 0 分。"},{"move":[-1,2,3,null],"diff":-0.09,"ai_win":0.4369,"facts":{"gain_me":8,"gain_opp":0,"proj_me":11,"proj_opp":1,"meeple":null},"note":"3 片、1 個盾徽的城市完成得 8 分。米寶回來 1 個。"}],"best":3},{"id":"s44t24","turn":24,"deck_left":47,"player":1,"scores":[18,6],"supply":[3,0],"current":17,"remaining":[6,3,1,2,1,1,2,2,2,1,0,1,1,2,4,3,0,2,1,3,1,1,4,3],"board":[{"x":0,"y":0,"t":19,"v":0},{"x":0,"y":1,"t":7,"v":2},{"x":-1,"y":0,"t":22,"v":0},{"x":-1,"y":1,"t":16,"v":0},{"x":-1,"y":2,"t":9,"v":2},{"x":-2,"y":1,"t":22,"v":1},{"x":-1,"y":3,"t":9,"v":0},{"x":0,"y":3,"t":3,"v":1},{"x":1,"y":0,"t":0,"v":1},{"x":-1,"y":-1,"t":16,"v":2},{"x":0,"y":-1,"t":1,"v":0},{"x":2,"y":0,"t":22,"v":1},{"x":-2,"y":0,"t":23,"v":2},{"x":-1,"y":-2,"t":11,"v":0},{"x":-1,"y":4,"t":11,"v":0},{"x":-2,"y":-2,"t":0,"v":0},{"x":-2,"y":2,"t":18,"v":1},{"x":-1,"y":-3,"t":10,"v":0},{"x":0,"y":-2,"t":2,"v":1},{"x":2,"y":1,"t":18,"v":0},{"x":1,"y":-1,"t":10,"v":1},{"x":0,"y":-3,"t":14,"v":3},{"x":1,"y":1,"t":0,"v":0},{"x":3,"y":1,"t":22,"v":0}],"meeples":[{"x":-1,"y":0,"piece":0,"player":1},{"x":-1,"y":1,"piece":2,"player":0},{"x":-1,"y":3,"piece":0,"player":1},{"x":0,"y":-1,"piece":1,"player":1},{"x":-1,"y":-2,"piece":2,"player":0},{"x":-1,"y":4,"piece":0,"player":1},{"x":-2,"y":2,"piece":1,"player":1},{"x":0,"y":-2,"piece":2,"player":1},{"x":2,"y":1,"piece":0,"player":0},{"x":1,"y":-1,"piece":0,"player":1},{"x":3,"y":1,"piece":0,"player":0}],"title":"修道院與城市，要完成哪一個？","prompt":"你是藍方。抽到的是有城市邊與彎道的板塊。你的修道院周圍 8 格已填了 7 格，你的小城市也再 1 片就能封閉。","explain":["正確答案是填上修道院周圍最後 1 格。修道院完成得 9 分，米寶也回來。","封閉小城市也能得分，但那是 2 片、沒有盾徽的城市，只有 2×2＝4 分。修道院的 9 分比較多。","而且這一手還讓正下方你的另一座修道院，周圍的空格也只剩 1 格。"],"lesson":"能完成的東西有兩個時，比較分數。修道院完成是 9 分。","level":"intro","options":[{"move":[1,3,3,null],"diff":1.42,"ai_win":0.3237,"facts":{"gain_me":0,"gain_opp":0,"proj_me":1,"proj_opp":0,"meeple":null},"note":"城市只是擴大。本回合得 0 分。"},{"move":[1,-2,0,null],"diff":5.65,"ai_win":0.5101,"facts":{"gain_me":9,"gain_opp":0,"proj_me":3,"proj_opp":0,"meeple":null},"note":"修道院完成得 9 分。米寶也回來。"},{"move":[-3,2,2,null],"diff":0.19,"ai_win":0.3175,"facts":{"gain_me":0,"gain_opp":0,"proj_me":1,"proj_opp":0,"meeple":null},"note":"道路只是延長。本回合得 0 分。"},{"move":[-1,5,2,null],"diff":1.58,"ai_win":0.3719,"facts":{"gain_me":4,"gain_opp":0,"proj_me":3,"proj_opp":0,"meeple":null},"note":"2 片的城市完成得 4 分。"}],"best":1},{"id":"s0t58","turn":58,"deck_left":13,"player":1,"scores":[48,63],"supply":[0,2],"current":2,"remaining":[1,0,0,0,0,0,0,1,0,0,1,1,0,1,1,0,0,1,2,0,1,0,3,0],"board":[{"x":0,"y":0,"t":19,"v":0},{"x":0,"y":1,"t":10,"v":1},{"x":1,"y":0,"t":7,"v":1},{"x":-1,"y":0,"t":23,"v":3},{"x":2,"y":0,"t":9,"v":2},{"x":-1,"y":1,"t":23,"v":1},{"x":2,"y":1,"t":14,"v":0},{"x":3,"y":0,"t":16,"v":1},{"x":2,"y":-1,"t":8,"v":3},{"x":1,"y":1,"t":19,"v":3},{"x":0,"y":2,"t":2,"v":0},{"x":4,"y":0,"t":16,"v":2},{"x":0,"y":3,"t":0,"v":0},{"x":1,"y":2,"t":23,"v":3},{"x":-1,"y":3,"t":18,"v":0},{"x":3,"y":1,"t":1,"v":0},{"x":-1,"y":4,"t":19,"v":2},{"x":0,"y":4,"t":0,"v":1},{"x":4,"y":1,"t":1,"v":0},{"x":0,"y":-1,"t":3,"v":1},{"x":2,"y":2,"t":15,"v":2},{"x":4,"y":-1,"t":13,"v":0},{"x":-1,"y":-1,"t":17,"v":1},{"x":4,"y":-2,"t":14,"v":0},{"x":-1,"y":2,"t":22,"v":1},{"x":3,"y":-2,"t":1,"v":0},{"x":0,"y":-2,"t":7,"v":0},{"x":2,"y":-2,"t":0,"v":1},{"x":1,"y":3,"t":0,"v":3},{"x":4,"y":-3,"t":3,"v":1},{"x":2,"y":3,"t":8,"v":0},{"x":3,"y":2,"t":0,"v":1},{"x":-2,"y":-1,"t":23,"v":3},{"x":4,"y":2,"t":9,"v":0},{"x":2,"y":4,"t":14,"v":2},{"x":4,"y":3,"t":21,"v":0},{"x":3,"y":3,"t":6,"v":3},{"x":2,"y":-3,"t":9,"v":2},{"x":5,"y":0,"t":22,"v":1},{"x":-2,"y":-2,"t":15,"v":2},{"x":5,"y":2,"t":12,"v":1},{"x":0,"y":5,"t":22,"v":1},{"x":1,"y":-1,"t":6,"v":3},{"x":0,"y":6,"t":0,"v":3},{"x":-1,"y":-2,"t":22,"v":0},{"x":-2,"y":1,"t":5,"v":2},{"x":1,"y":5,"t":1,"v":0},{"x":1,"y":6,"t":22,"v":0},{"x":1,"y":-2,"t":15,"v":3},{"x":-2,"y":-3,"t":11,"v":0},{"x":5,"y":3,"t":3,"v":3},{"x":-2,"y":-4,"t":14,"v":0},{"x":5,"y":1,"t":0,"v":3},{"x":-3,"y":-3,"t":17,"v":0},{"x":0,"y":-3,"t":19,"v":1},{"x":-2,"y":2,"t":4,"v":2},{"x":0,"y":-4,"t":0,"v":1},{"x":-3,"y":2,"t":11,"v":1}],"meeples":[{"x":4,"y":0,"piece":2,"player":0},{"x":0,"y":3,"piece":2,"player":1},{"x":1,"y":2,"piece":5,"player":0},{"x":-1,"y":4,"piece":3,"player":1},{"x":4,"y":-2,"piece":1,"player":0},{"x":3,"y":-2,"piece":1,"player":0},{"x":2,"y":4,"piece":0,"player":1},{"x":0,"y":5,"piece":0,"player":0},{"x":-1,"y":-2,"piece":0,"player":1},{"x":-3,"y":-3,"piece":2,"player":0},{"x":0,"y":-3,"piece":2,"player":1},{"x":-2,"y":2,"piece":0,"player":0}],"title":"修道院要蓋在哪裡？","prompt":"你是藍方。現在是終局階段。抽到的是有道路的修道院。你手上有 2 個米寶。","explain":["修道院在周圍 8 格都填滿時完成，得 9 分。終局時即使未完成，也能得「1＋周圍板塊數」分。","正確的位置周圍已經填了 7 格，放下修道士時就預估有 8 分，再 1 片就完成。另一個候選位置周圍只填了 4 格，又是終局階段，很可能填不滿。","而且放在這裡，有你農夫的草原和有紅方農夫的草原會連起來，農夫變成 1 比 1 同數。同數時雙方都拿全額，所以你也能拿到這片 6 分的草原。"],"lesson":"修道院要蓋在周圍已經填滿的地方。修道士幾乎一定能得分。","level":"real","options":[{"move":[5,-1,0,2],"diff":12.39,"ai_win":0.9956,"facts":{"gain_me":0,"gain_opp":0,"proj_me":5,"proj_opp":0,"meeple":{"kind":"M","kind_ja":"修道院","returned":false}},"note":"周圍只填了 4 格的位置。目前預估 5 分。"},{"move":[-1,-3,2,null],"diff":12.71,"ai_win":0.9894,"facts":{"gain_me":0,"gain_opp":0,"proj_me":3,"proj_opp":0,"meeple":null},"note":"同樣位置但不放修道士。只賺到草原同分的部分。"},{"move":[-1,-3,2,2],"diff":16.82,"ai_win":0.9983,"facts":{"gain_me":0,"gain_opp":0,"proj_me":11,"proj_opp":0,"meeple":{"kind":"M","kind_ja":"修道院","returned":false}},"note":"放修道士。預估 8 分，再 1 片就完成（9 分）。"}],"best":2},{"id":"s9t30","turn":30,"deck_left":41,"player":1,"scores":[17,17],"supply":[1,4],"current":14,"remaining":[8,1,2,2,1,0,1,2,1,3,0,2,1,1,2,3,2,0,2,1,1,0,2,3],"board":[{"x":0,"y":0,"t":19,"v":0},{"x":0,"y":1,"t":14,"v":2},{"x":1,"y":1,"t":3,"v":0},{"x":-1,"y":0,"t":22,"v":0},{"x":1,"y":2,"t":11,"v":0},{"x":1,"y":3,"t":19,"v":2},{"x":1,"y":0,"t":17,"v":0},{"x":0,"y":3,"t":6,"v":2},{"x":2,"y":3,"t":23,"v":2},{"x":-1,"y":3,"t":13,"v":1},{"x":2,"y":1,"t":10,"v":2},{"x":2,"y":2,"t":1,"v":0},{"x":2,"y":4,"t":5,"v":3},{"x":-1,"y":1,"t":1,"v":0},{"x":1,"y":-1,"t":22,"v":1},{"x":-2,"y":3,"t":19,"v":1},{"x":1,"y":-2,"t":22,"v":1},{"x":3,"y":3,"t":22,"v":0},{"x":2,"y":0,"t":18,"v":0},{"x":0,"y":4,"t":17,"v":2},{"x":1,"y":-3,"t":22,"v":1},{"x":2,"y":5,"t":21,"v":0},{"x":1,"y":-4,"t":22,"v":1},{"x":1,"y":5,"t":7,"v":0},{"x":2,"y":-2,"t":10,"v":1},{"x":3,"y":1,"t":0,"v":3},{"x":3,"y":-2,"t":8,"v":2},{"x":3,"y":0,"t":17,"v":1},{"x":2,"y":-3,"t":14,"v":0},{"x":3,"y":2,"t":1,"v":0}],"meeples":[{"x":1,"y":1,"piece":1,"player":1},{"x":-1,"y":0,"piece":1,"player":0},{"x":1,"y":0,"piece":1,"player":1},{"x":0,"y":3,"piece":3,"player":0},{"x":-1,"y":3,"piece":0,"player":0},{"x":-1,"y":1,"piece":1,"player":0},{"x":2,"y":5,"piece":0,"player":0},{"x":2,"y":-2,"piece":0,"player":1},{"x":3,"y":0,"piece":0,"player":0}],"title":"米寶只剩 1 個","prompt":"你是藍方。手上的米寶只剩 1 個。抽到的是只有一邊是城市的板塊。","explain":["會想開一座新城市，但正確答案是不放米寶，封閉你那座 3 片的城市。","含這片板塊共 4 片、2 個盾徽，(4＋2)×2＝12 分。城市上的米寶也會回來，手上增加到 2 個。","其他選項都是用最後的米寶開新城市。目前只預估 1 分，而且完成前那個米寶都動不了。"],"lesson":"米寶不夠時，就靠完成區域把它拿回來。分數和米寶會同時回來。","level":"real","options":[{"move":[3,-3,0,null],"diff":2.43,"ai_win":0.6216,"facts":{"gain_me":12,"gain_opp":0,"proj_me":7,"proj_opp":3,"meeple":null},"note":"城市完成得 12 分，米寶也回來。紅方農夫也得 3 分，但還是划算。"},{"move":[4,2,1,0],"diff":-0.45,"ai_win":0.5616,"facts":{"gain_me":0,"gain_opp":0,"proj_me":1,"proj_opp":0,"meeple":{"kind":"C","kind_ja":"城市","returned":false,"tiles":1,"shared":false}},"note":"用最後的米寶開新城市。目前預估 1 分。"},{"move":[2,-4,1,0],"diff":-1.2,"ai_win":0.4816,"facts":{"gain_me":0,"gain_opp":0,"proj_me":1,"proj_opp":0,"meeple":{"kind":"C","kind_ja":"城市","returned":false,"tiles":1,"shared":false}},"note":"用最後的米寶開新城市。目前預估 1 分。"},{"move":[2,-4,2,0],"diff":-1.14,"ai_win":0.4936,"facts":{"gain_me":0,"gain_opp":0,"proj_me":1,"proj_opp":0,"meeple":{"kind":"C","kind_ja":"城市","returned":false,"tiles":1,"shared":false}},"note":"用最後的米寶開新城市。目前預估 1 分。"}],"best":0},{"id":"s23t43","turn":43,"deck_left":28,"player":0,"scores":[31,37],"supply":[1,3],"current":2,"remaining":[6,2,1,2,0,0,0,1,1,3,1,1,0,1,2,1,1,1,0,1,0,0,2,1],"board":[{"x":0,"y":0,"t":19,"v":0},{"x":1,"y":0,"t":22,"v":0},{"x":1,"y":1,"t":22,"v":0},{"x":2,"y":0,"t":22,"v":0},{"x":1,"y":2,"t":0,"v":1},{"x":3,"y":0,"t":0,"v":1},{"x":4,"y":0,"t":14,"v":2},{"x":2,"y":-1,"t":14,"v":2},{"x":4,"y":-1,"t":12,"v":0},{"x":2,"y":-2,"t":18,"v":0},{"x":4,"y":1,"t":0,"v":2},{"x":3,"y":-1,"t":1,"v":0},{"x":4,"y":-2,"t":21,"v":0},{"x":-1,"y":0,"t":5,"v":2},{"x":0,"y":1,"t":17,"v":2},{"x":3,"y":1,"t":22,"v":1},{"x":4,"y":-3,"t":15,"v":0},{"x":3,"y":-2,"t":18,"v":1},{"x":3,"y":2,"t":22,"v":1},{"x":3,"y":3,"t":23,"v":0},{"x":2,"y":-3,"t":22,"v":1},{"x":0,"y":2,"t":7,"v":3},{"x":5,"y":-2,"t":19,"v":3},{"x":3,"y":-3,"t":17,"v":2},{"x":3,"y":-4,"t":11,"v":0},{"x":4,"y":3,"t":6,"v":0},{"x":5,"y":-3,"t":20,"v":0},{"x":1,"y":3,"t":8,"v":3},{"x":3,"y":-5,"t":11,"v":0},{"x":0,"y":3,"t":3,"v":0},{"x":3,"y":-6,"t":15,"v":0},{"x":4,"y":-5,"t":16,"v":1},{"x":5,"y":-5,"t":10,"v":2},{"x":2,"y":-4,"t":18,"v":2},{"x":4,"y":-6,"t":6,"v":0},{"x":1,"y":4,"t":4,"v":0},{"x":4,"y":-7,"t":13,"v":0},{"x":2,"y":3,"t":19,"v":0},{"x":4,"y":-8,"t":14,"v":0},{"x":5,"y":-7,"t":1,"v":0},{"x":1,"y":-4,"t":7,"v":2},{"x":1,"y":-3,"t":23,"v":1},{"x":5,"y":-1,"t":23,"v":3}],"meeples":[{"x":2,"y":-2,"piece":2,"player":0},{"x":4,"y":1,"piece":1,"player":1},{"x":3,"y":1,"piece":1,"player":0},{"x":0,"y":2,"piece":1,"player":0},{"x":5,"y":-2,"piece":2,"player":1},{"x":1,"y":3,"piece":0,"player":0},{"x":4,"y":-5,"piece":2,"player":0},{"x":5,"y":-5,"piece":0,"player":1},{"x":2,"y":-4,"piece":3,"player":0},{"x":4,"y":-7,"piece":0,"player":1}],"title":"有道路的修道院怎麼用","prompt":"你是紅方。抽到的是有道路的修道院。你的道路已延伸到 7 片。手上有 1 個米寶。","explain":["放在正確的格子，從修道院延伸出的道路會堵住你 7 片道路的一端，8 片的道路完成，得 8 分。","同時還能在修道院放修道士。這個位置周圍已填了 7 格，預估 8 分。即使用掉最後 1 個米寶，道路上的米寶也會回來，下個回合還有米寶可用。","也可以放在旁邊的格子只拿修道院，但道路會維持未完成。找找一片板塊能得到兩種好處的位置吧。"],"lesson":"一片板塊就能同時「完成」和「放新米寶」的位置特別強。","level":"real","options":[{"move":[2,1,3,null],"diff":-0.09,"ai_win":0.3376,"facts":{"gain_me":8,"gain_opp":0,"proj_me":1,"proj_opp":0,"meeple":null},"note":"道路完成得 8 分。修道院沒人佔。"},{"move":[2,1,3,2],"diff":5.97,"ai_win":0.5382,"facts":{"gain_me":8,"gain_opp":0,"proj_me":9,"proj_opp":0,"meeple":{"kind":"M","kind_ja":"修道院","returned":false}},"note":"道路完成得 8 分，再加修道士預估 8 分。"},{"move":[2,2,2,2],"diff":2.12,"ai_win":0.5042,"facts":{"gain_me":0,"gain_opp":0,"proj_me":8,"proj_opp":0,"meeple":{"kind":"M","kind_ja":"修道院","returned":false}},"note":"修道院預估 8 分，但道路仍未完成。"}],"best":1},{"id":"s60t17","turn":17,"deck_left":54,"player":0,"scores":[0,18],"supply":[0,3],"current":3,"remaining":[9,3,1,2,1,1,1,2,2,2,0,2,1,2,5,2,1,2,1,2,1,1,6,4],"board":[{"x":0,"y":0,"t":19,"v":0},{"x":-1,"y":0,"t":22,"v":0},{"x":0,"y":1,"t":10,"v":2},{"x":0,"y":2,"t":9,"v":3},{"x":0,"y":-1,"t":10,"v":1},{"x":-1,"y":2,"t":18,"v":1},{"x":0,"y":-2,"t":7,"v":0},{"x":1,"y":0,"t":2,"v":3},{"x":1,"y":-2,"t":16,"v":2},{"x":-2,"y":0,"t":17,"v":3},{"x":-2,"y":2,"t":6,"v":2},{"x":-2,"y":-1,"t":22,"v":1},{"x":1,"y":-1,"t":11,"v":1},{"x":-2,"y":-2,"t":19,"v":3},{"x":2,"y":-1,"t":18,"v":3},{"x":-1,"y":-1,"t":1,"v":0},{"x":1,"y":-3,"t":15,"v":0}],"meeples":[{"x":-1,"y":0,"piece":0,"player":0},{"x":0,"y":1,"piece":0,"player":1},{"x":0,"y":2,"piece":0,"player":0},{"x":0,"y":-2,"piece":1,"player":1},{"x":1,"y":0,"piece":2,"player":0},{"x":-2,"y":0,"piece":0,"player":0},{"x":-2,"y":2,"piece":0,"player":1},{"x":-2,"y":-1,"piece":1,"player":0},{"x":-2,"y":-2,"piece":0,"player":0},{"x":2,"y":-1,"piece":2,"player":1},{"x":-1,"y":-1,"piece":1,"player":0}],"title":"讓對手的城市「無法完成」","prompt":"你是紅方，手上的米寶是 0 個。盤面上方有 2 座藍方放了米寶的城市。右邊的城市（2 片、1 個盾徽）再 1 片就會完成。","explain":["正確答案是放在左上藍方城市的正下方，把城市延伸到右邊的空格。那個空格會變成「上是道路、右是城市、下是草原、左是城市」的形狀，牌堆中已經沒有任何符合這個形狀的板塊。","那個空格原本是右邊藍方城市的最後一個開口。放之前牌堆裡有 2 片合適的板塊，若被抽到，藍方就能完成城市，拿回分數與米寶。這一手讓右邊的城市和延伸後的左上城市都再也無法完成。藍方的 2 個米寶會一直留在盤面上到最後。","左上的城市會大 1 片，但未完成的城市在終局時每片 1 分，藍方的預估只增加 1 分。其他選項只是把紅方的小城市延伸 1 片。米寶 0 個、難以增加自己分數時，阻止對手城市與米寶的放法很有效。"],"lesson":"把對手城市的開口變成沒有合適板塊剩下的空格，那座城市就無法完成。對手的米寶也到最後都回不來。","level":"real","options":[{"move":[-3,0,3,null],"diff":3.93,"ai_win":0.529,"facts":{"gain_me":0,"gain_opp":0,"proj_me":1,"proj_opp":0,"meeple":null},"note":"把紅方的城市延伸 1 片（開口 2 個）。藍方城市仍是再 1 片就完成。"},{"move":[-3,0,1,null],"diff":3.72,"ai_win":0.5074,"facts":{"gain_me":0,"gain_opp":0,"proj_me":1,"proj_opp":0,"meeple":null},"note":"把紅方的城市延伸 1 片（開口 2 個）。藍方城市仍是再 1 片就完成。"},{"move":[-2,1,3,null],"diff":8.47,"ai_win":0.6176,"facts":{"gain_me":0,"gain_opp":0,"proj_me":0,"proj_opp":1,"meeple":null},"note":"藍方的 2 座城市都無法完成。藍方的 2 個米寶回不來。"},{"move":[-3,-2,1,null],"diff":4.04,"ai_win":0.5361,"facts":{"gain_me":0,"gain_opp":0,"proj_me":1,"proj_opp":0,"meeple":null},"note":"把紅方的城市延伸 1 片（開口 2 個）。藍方城市仍是再 1 片就完成。"}],"best":2},{"id":"s93t44","turn":44,"deck_left":27,"player":1,"scores":[29,33],"supply":[1,0],"current":10,"remaining":[3,2,2,0,1,0,0,2,1,0,0,0,1,1,2,2,1,2,0,1,1,0,2,3],"board":[{"x":0,"y":0,"t":19,"v":0},{"x":0,"y":1,"t":18,"v":2},{"x":0,"y":-1,"t":3,"v":1},{"x":1,"y":1,"t":9,"v":0},{"x":1,"y":-1,"t":3,"v":1},{"x":-1,"y":1,"t":22,"v":0},{"x":1,"y":2,"t":3,"v":1},{"x":-2,"y":1,"t":0,"v":2},{"x":-1,"y":2,"t":0,"v":1},{"x":-2,"y":2,"t":18,"v":0},{"x":-1,"y":3,"t":19,"v":3},{"x":-1,"y":4,"t":22,"v":1},{"x":0,"y":3,"t":0,"v":2},{"x":-1,"y":5,"t":23,"v":3},{"x":-1,"y":-1,"t":13,"v":1},{"x":-1,"y":6,"t":22,"v":1},{"x":-2,"y":6,"t":10,"v":3},{"x":-2,"y":0,"t":11,"v":1},{"x":-2,"y":5,"t":1,"v":0},{"x":-1,"y":7,"t":6,"v":3},{"x":-3,"y":6,"t":15,"v":1},{"x":-3,"y":0,"t":18,"v":1},{"x":-3,"y":5,"t":0,"v":1},{"x":-3,"y":-1,"t":0,"v":2},{"x":-2,"y":4,"t":1,"v":0},{"x":-2,"y":3,"t":9,"v":1},{"x":-4,"y":5,"t":8,"v":3},{"x":-2,"y":7,"t":21,"v":0},{"x":-5,"y":5,"t":11,"v":1},{"x":-6,"y":5,"t":7,"v":1},{"x":-3,"y":4,"t":9,"v":2},{"x":-4,"y":6,"t":5,"v":2},{"x":-5,"y":6,"t":14,"v":1},{"x":-3,"y":1,"t":0,"v":1},{"x":-4,"y":7,"t":11,"v":0},{"x":-6,"y":4,"t":17,"v":0},{"x":-4,"y":4,"t":19,"v":1},{"x":-5,"y":7,"t":16,"v":3},{"x":-4,"y":8,"t":6,"v":1},{"x":-6,"y":7,"t":14,"v":1},{"x":-3,"y":3,"t":14,"v":0},{"x":-4,"y":9,"t":22,"v":1},{"x":-4,"y":3,"t":22,"v":1},{"x":-4,"y":2,"t":22,"v":1}],"meeples":[{"x":0,"y":-1,"piece":0,"player":1},{"x":1,"y":1,"piece":0,"player":0},{"x":-1,"y":1,"piece":0,"player":0},{"x":-1,"y":2,"piece":0,"player":1},{"x":-1,"y":4,"piece":1,"player":0},{"x":-2,"y":6,"piece":0,"player":1},{"x":-1,"y":7,"piece":0,"player":0},{"x":-3,"y":6,"piece":1,"player":1},{"x":-3,"y":5,"piece":0,"player":1},{"x":-4,"y":7,"piece":0,"player":1},{"x":-5,"y":7,"piece":2,"player":0},{"x":-4,"y":9,"piece":0,"player":0},{"x":-4,"y":3,"piece":1,"player":1}],"title":"延伸城市時，要減少開口","prompt":"你是藍方，手上的米寶是 0 個。抽到的是有盾徽的斜角城市板塊。有藍方米寶的城市有 2 座：左上（2 片、1 個盾徽）與下方（3 片、1 個盾徽）。","explain":["正確答案是放在左上城市的左邊。這個空格有兩邊必須是城市，牌堆中合適的板塊只有 5 片，現在抽到的就是其中之一。","放下後左上城市變成 4 片、2 個盾徽，還併入了下方一小塊沒人佔領的城市，開口從 2 個減為 1 個。剩下的開口在牌堆中有 13 片合適的板塊，離完成更近了。","放在下方城市也會變成 4 片、2 個盾徽，但開口仍是 4 個，離完成還很遠。米寶 0 個的現在，培養能早點完成、拿回米寶的城市比較划算。"],"lesson":"同一片板塊能延伸城市的位置有好幾處時，選擇開口會減少的那邊（填上合適板塊較少的缺口）。離完成更近，分數和米寶都能早點回來。","level":"real","options":[{"move":[2,-1,2,null],"diff":1.29,"ai_win":0.3252,"facts":{"gain_me":0,"gain_opp":0,"proj_me":2,"proj_opp":0,"meeple":null},"note":"下方城市變成 4 片、2 個盾徽。開口仍是 4 個。"},{"move":[2,-1,3,null],"diff":1.25,"ai_win":0.3237,"facts":{"gain_me":0,"gain_opp":0,"proj_me":2,"proj_opp":0,"meeple":null},"note":"下方城市變成 4 片、2 個盾徽。開口仍是 4 個。"},{"move":[-5,8,1,null],"diff":5.36,"ai_win":0.4759,"facts":{"gain_me":0,"gain_opp":0,"proj_me":3,"proj_opp":0,"meeple":null},"note":"左上城市變成 4 片、2 個盾徽。開口只剩 1 個（合適板塊 13 片）。"},{"move":[1,-2,0,null],"diff":1.15,"ai_win":0.3211,"facts":{"gain_me":0,"gain_opp":0,"proj_me":2,"proj_opp":0,"meeple":null},"note":"下方城市變成 4 片、2 個盾徽。開口仍是 4 個。"}],"best":2},{"id":"s81t29","turn":29,"deck_left":42,"player":0,"scores":[12,15],"supply":[1,3],"current":7,"remaining":[5,2,2,1,1,1,2,2,0,2,0,1,1,2,3,1,1,2,3,0,0,1,6,3],"board":[{"x":0,"y":0,"t":19,"v":0},{"x":0,"y":-1,"t":1,"v":0},{"x":0,"y":1,"t":3,"v":2},{"x":-1,"y":0,"t":8,"v":3},{"x":1,"y":0,"t":22,"v":0},{"x":-2,"y":0,"t":3,"v":3},{"x":2,"y":0,"t":20,"v":0},{"x":-3,"y":0,"t":17,"v":1},{"x":3,"y":0,"t":0,"v":1},{"x":-2,"y":1,"t":16,"v":1},{"x":3,"y":1,"t":22,"v":1},{"x":-4,"y":0,"t":15,"v":3},{"x":1,"y":1,"t":1,"v":0},{"x":-5,"y":0,"t":10,"v":1},{"x":3,"y":2,"t":19,"v":1},{"x":-5,"y":-1,"t":14,"v":0},{"x":3,"y":3,"t":0,"v":3},{"x":2,"y":2,"t":14,"v":2},{"x":0,"y":2,"t":8,"v":2},{"x":-2,"y":2,"t":10,"v":3},{"x":-1,"y":2,"t":19,"v":1},{"x":-2,"y":3,"t":11,"v":0},{"x":4,"y":3,"t":0,"v":1},{"x":-3,"y":1,"t":0,"v":0},{"x":4,"y":2,"t":11,"v":1},{"x":-3,"y":2,"t":9,"v":0},{"x":5,"y":2,"t":19,"v":3},{"x":-4,"y":1,"t":23,"v":0},{"x":4,"y":4,"t":15,"v":1}],"meeples":[{"x":0,"y":-1,"piece":1,"player":0},{"x":0,"y":1,"piece":0,"player":1},{"x":-1,"y":0,"piece":0,"player":0},{"x":1,"y":0,"piece":0,"player":1},{"x":-2,"y":1,"piece":0,"player":0},{"x":1,"y":1,"piece":1,"player":1},{"x":-2,"y":2,"piece":0,"player":0},{"x":-2,"y":3,"piece":0,"player":0},{"x":-3,"y":1,"piece":1,"player":0},{"x":4,"y":4,"piece":5,"player":1}],"title":"同一格，要朝哪個方向放？","prompt":"你是紅方，手上的米寶只剩 1 個。抽到的是角落有城市、道路轉彎的板塊。右上有一塊不屬於任何人、1 片大的城市。","explain":["正確答案是接上右上的城市碎片，做成 2 片的城市，並在城市上放米寶。方向要讓城市開口朝向上方周圍沒有板塊的空格。","上方空格的條件只有一個城市邊，牌堆中有 23 片合適的板塊。同一格若把開口轉向下方，下方空格的上、下、左三邊都有條件，合適的板塊只有 3 片。在難以完成的城市放米寶，米寶會很久回不來。","也可以用同樣放法但不放米寶，或把左上紅方的城市延伸 1 片，但這樣就錯過了用最後一個米寶佔領新城市的機會。"],"lesson":"即使是同一格，方向不同完成的難易度也不同。把城市開口朝向周圍板塊少的開闊一側，合適的板塊多，比較容易封閉。","level":"real","options":[{"move":[5,4,2,0],"diff":2.7,"ai_win":0.8121,"facts":{"gain_me":0,"gain_opp":0,"proj_me":2,"proj_opp":0,"meeple":{"kind":"C","kind_ja":"城市","returned":false,"tiles":2,"shared":false}},"note":"在 2 片的城市放米寶。開口朝下方的空格（合適板塊只有 3 片）。"},{"move":[5,4,3,null],"diff":1.72,"ai_win":0.8311,"facts":{"gain_me":0,"gain_opp":0,"proj_me":0,"proj_opp":0,"meeple":null},"note":"同樣放法但不放米寶。城市仍不屬於任何人。"},{"move":[-2,4,2,null],"diff":2.13,"ai_win":0.8466,"facts":{"gain_me":0,"gain_opp":0,"proj_me":1,"proj_opp":0,"meeple":null},"note":"把左上紅方的城市延伸為 2 片。不放米寶。"},{"move":[5,4,3,0],"diff":5.27,"ai_win":0.8586,"facts":{"gain_me":0,"gain_opp":0,"proj_me":2,"proj_opp":0,"meeple":{"kind":"C","kind_ja":"城市","returned":false,"tiles":2,"shared":false}},"note":"在 2 片的城市放米寶。開口朝上方開闊的空格（合適板塊 23 片）。"}],"best":3},{"id":"s97t53","turn":53,"deck_left":18,"player":0,"scores":[44,18],"supply":[0,0],"current":3,"remaining":[6,0,0,0,0,0,1,2,0,1,1,1,0,0,1,1,1,0,1,1,0,0,1,0],"board":[{"x":0,"y":0,"t":19,"v":0},{"x":0,"y":1,"t":14,"v":2},{"x":1,"y":0,"t":22,"v":0},{"x":2,"y":0,"t":15,"v":1},{"x":1,"y":-1,"t":10,"v":2},{"x":3,"y":0,"t":6,"v":3},{"x":-1,"y":0,"t":23,"v":0},{"x":-1,"y":1,"t":1,"v":0},{"x":2,"y":1,"t":20,"v":0},{"x":4,"y":0,"t":13,"v":1},{"x":4,"y":1,"t":1,"v":0},{"x":3,"y":-1,"t":2,"v":0},{"x":0,"y":-1,"t":11,"v":1},{"x":3,"y":1,"t":18,"v":2},{"x":-1,"y":-1,"t":7,"v":1},{"x":5,"y":0,"t":18,"v":3},{"x":5,"y":1,"t":22,"v":1},{"x":1,"y":-2,"t":21,"v":0},{"x":2,"y":-2,"t":9,"v":2},{"x":3,"y":2,"t":23,"v":1},{"x":0,"y":-2,"t":9,"v":1},{"x":3,"y":3,"t":15,"v":1},{"x":-1,"y":-2,"t":14,"v":0},{"x":4,"y":3,"t":17,"v":3},{"x":5,"y":-1,"t":12,"v":1},{"x":-1,"y":-3,"t":4,"v":1},{"x":5,"y":2,"t":0,"v":3},{"x":-2,"y":-3,"t":11,"v":1},{"x":1,"y":-3,"t":19,"v":0},{"x":0,"y":-3,"t":8,"v":3},{"x":6,"y":2,"t":22,"v":0},{"x":2,"y":-1,"t":2,"v":0},{"x":-2,"y":-1,"t":0,"v":2},{"x":-2,"y":1,"t":22,"v":1},{"x":-3,"y":-1,"t":3,"v":2},{"x":5,"y":3,"t":22,"v":0},{"x":-3,"y":1,"t":14,"v":2},{"x":-3,"y":-3,"t":19,"v":1},{"x":-2,"y":-2,"t":14,"v":3},{"x":6,"y":3,"t":22,"v":0},{"x":7,"y":2,"t":0,"v":0},{"x":3,"y":-2,"t":16,"v":1},{"x":-2,"y":-4,"t":13,"v":1},{"x":3,"y":4,"t":23,"v":0},{"x":-2,"y":0,"t":23,"v":3},{"x":-3,"y":-4,"t":17,"v":1},{"x":6,"y":1,"t":1,"v":0},{"x":-2,"y":2,"t":22,"v":1},{"x":3,"y":-3,"t":8,"v":0},{"x":-2,"y":3,"t":17,"v":0},{"x":-1,"y":3,"t":3,"v":0},{"x":-3,"y":2,"t":1,"v":0},{"x":0,"y":-4,"t":5,"v":1}],"meeples":[{"x":1,"y":-1,"piece":0,"player":1},{"x":-1,"y":1,"piece":1,"player":0},{"x":4,"y":1,"piece":1,"player":1},{"x":3,"y":-1,"piece":2,"player":0},{"x":5,"y":1,"piece":0,"player":1},{"x":-1,"y":-2,"piece":1,"player":1},{"x":5,"y":-1,"piece":1,"player":1},{"x":-1,"y":-3,"piece":0,"player":0},{"x":-3,"y":-4,"piece":0,"player":0},{"x":6,"y":1,"piece":1,"player":1},{"x":-2,"y":2,"piece":0,"player":0},{"x":3,"y":-3,"piece":0,"player":1},{"x":-2,"y":3,"piece":2,"player":0},{"x":-3,"y":2,"piece":1,"player":0}],"title":"把共享的大城市變成自己的","prompt":"你是紅方，手上的米寶是 0 個。下方的大城市（9 片、4 個盾徽）裡紅藍雙方各有 1 個米寶。它正下方有一座紅方米寶所在的小城市（2 片、1 個盾徽）。","explain":["正確答案是放在大城市與紅方小城市之間，把兩者連起來。右邊一片不屬於任何人的城市也一起連上，成為 13 片、5 個盾徽的城市。","連起來的城市裡米寶是紅方 2 個、藍方 1 個。城市的分數只有人數多的一方能拿，所以這座城市只屬於紅方。就算維持現狀直接終局，未完成的城市每片 1 分、每個盾徽 1 分，18 分只歸紅方，藍方從這座城市一分都拿不到。放之前，9 片、4 個盾徽的 13 分預估是紅藍雙方都能拿。","其他選項只是在右邊把一座不屬於任何人的小城市延伸 1 片。"],"lesson":"共享的城市，只要接上另一座有自己米寶的城市就能成為多數。從同數（雙方全額）變成讓對手一分都拿不到。","level":"real","options":[{"move":[4,-2,3,null],"diff":23.81,"ai_win":0.986,"facts":{"gain_me":0,"gain_opp":0,"proj_me":1,"proj_opp":0,"meeple":null},"note":"只是把不屬於任何人的城市延伸為 2 片。"},{"move":[4,-2,2,null],"diff":24.16,"ai_win":0.9796,"facts":{"gain_me":0,"gain_opp":0,"proj_me":1,"proj_opp":0,"meeple":null},"note":"只是把不屬於任何人的城市延伸為 2 片。"},{"move":[-1,-4,3,null],"diff":36.03,"ai_win":0.9959,"facts":{"gain_me":0,"gain_opp":0,"proj_me":2,"proj_opp":-13,"meeple":null},"note":"成為 13 片、5 個盾徽的城市，紅 2 藍 1，只屬於紅方。藍方預估減少 13 分。"},{"move":[4,-2,1,null],"diff":23.43,"ai_win":0.9759,"facts":{"gain_me":0,"gain_opp":0,"proj_me":1,"proj_opp":0,"meeple":null},"note":"只是把不屬於任何人的城市延伸為 2 片。"}],"best":2},{"id":"eg_1004_g2_p68","turn":69,"deck_left":2,"player":0,"scores":[52,39],"supply":[0,0],"current":0,"remaining":[0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0],"board":[{"x":0,"y":0,"t":19,"v":0},{"x":-1,"y":0,"t":22,"v":0},{"x":0,"y":1,"t":6,"v":0},{"x":1,"y":0,"t":8,"v":0},{"x":-1,"y":1,"t":23,"v":2},{"x":2,"y":0,"t":13,"v":1},{"x":2,"y":1,"t":14,"v":0},{"x":1,"y":-1,"t":6,"v":1},{"x":-2,"y":1,"t":22,"v":0},{"x":0,"y":-1,"t":11,"v":1},{"x":-2,"y":2,"t":1,"v":0},{"x":3,"y":1,"t":14,"v":1},{"x":1,"y":1,"t":3,"v":2},{"x":4,"y":1,"t":7,"v":2},{"x":-2,"y":3,"t":9,"v":0},{"x":1,"y":-2,"t":15,"v":0},{"x":2,"y":2,"t":11,"v":0},{"x":-2,"y":0,"t":2,"v":1},{"x":-3,"y":1,"t":22,"v":0},{"x":1,"y":-3,"t":22,"v":1},{"x":-4,"y":1,"t":0,"v":2},{"x":1,"y":-4,"t":23,"v":1},{"x":3,"y":2,"t":1,"v":0},{"x":-2,"y":-1,"t":0,"v":3},{"x":2,"y":3,"t":19,"v":2},{"x":4,"y":0,"t":7,"v":0},{"x":-5,"y":1,"t":10,"v":2},{"x":1,"y":-5,"t":5,"v":1},{"x":-1,"y":3,"t":18,"v":3},{"x":2,"y":-1,"t":16,"v":2},{"x":-2,"y":4,"t":15,"v":2},{"x":-6,"y":1,"t":4,"v":0},{"x":-4,"y":2,"t":17,"v":0},{"x":5,"y":0,"t":12,"v":1},{"x":0,"y":3,"t":0,"v":0},{"x":-3,"y":-1,"t":23,"v":1},{"x":-4,"y":0,"t":3,"v":1},{"x":6,"y":0,"t":14,"v":3},{"x":-5,"y":2,"t":2,"v":1},{"x":-6,"y":2,"t":11,"v":0},{"x":-4,"y":3,"t":16,"v":1},{"x":0,"y":-3,"t":0,"v":0},{"x":-4,"y":4,"t":13,"v":1},{"x":-6,"y":3,"t":7,"v":2},{"x":2,"y":4,"t":9,"v":0},{"x":-7,"y":3,"t":10,"v":0},{"x":3,"y":3,"t":23,"v":2},{"x":-3,"y":-2,"t":22,"v":1},{"x":0,"y":-5,"t":21,"v":0},{"x":-7,"y":4,"t":8,"v":2},{"x":6,"y":1,"t":0,"v":1},{"x":-7,"y":1,"t":22,"v":1},{"x":-1,"y":4,"t":17,"v":0},{"x":-8,"y":4,"t":14,"v":1},{"x":-1,"y":2,"t":0,"v":3},{"x":-1,"y":5,"t":14,"v":2},{"x":4,"y":3,"t":20,"v":0},{"x":2,"y":-2,"t":15,"v":0},{"x":4,"y":2,"t":22,"v":1},{"x":-6,"y":0,"t":9,"v":3},{"x":-3,"y":3,"t":19,"v":3},{"x":3,"y":-2,"t":19,"v":0},{"x":5,"y":1,"t":22,"v":0},{"x":-5,"y":3,"t":0,"v":1},{"x":6,"y":2,"t":18,"v":1},{"x":-1,"y":-1,"t":18,"v":1},{"x":-4,"y":5,"t":3,"v":3},{"x":1,"y":3,"t":0,"v":3},{"x":-1,"y":6,"t":1,"v":0}],"meeples":[{"x":0,"y":1,"piece":0,"player":1},{"x":1,"y":0,"piece":0,"player":0},{"x":-2,"y":2,"piece":1,"player":1},{"x":1,"y":1,"piece":1,"player":1},{"x":-2,"y":0,"piece":2,"player":0},{"x":-2,"y":-1,"piece":1,"player":0},{"x":2,"y":-1,"piece":2,"player":0},{"x":-2,"y":4,"piece":6,"player":1},{"x":-6,"y":1,"piece":0,"player":0},{"x":-4,"y":2,"piece":2,"player":1},{"x":-4,"y":4,"piece":2,"player":1},{"x":2,"y":-2,"piece":4,"player":0},{"x":5,"y":1,"piece":0,"player":1},{"x":1,"y":3,"piece":0,"player":0}],"title":"堵住逆轉的位置","prompt":"你是紅方，雙方的米寶都是 0 個。比分 52 比 39，若現在結束的預估為 89 比 88，只領先 1 分。牌堆剩 2 片（修道院，以及有道路的城市）。對手會抽到其中一片，剩下的那片最後輪到你。","explain":["正確答案是在最右邊放彎道。分數不變，但正上方那一格就放不進有道路的城市板塊了。","若下其他手，對手抽到有道路的城市時，會放進那一格完成一座小城市。那座城市與有藍方農夫的草原（已完成城市 3 座）相鄰，藍方多 3 分，以 89 比 91 被逆轉。對手抽到修道院時你能贏，所以獲勝機率是 50%。","下正確的手，不論對手抽到哪一片都不會留下被逆轉的形狀，終局以 90 比 89 獲勝。獲勝機率 100%。"],"lesson":"領先的終局，與其拿自己的分數，不如先堵住對手能用剩餘板塊逆轉的位置。","level":"real","exact":true,"options":[{"move":[2,-3,2,null],"win":0.5,"facts":{"gain_me":0,"gain_opp":0,"proj_me":0,"proj_opp":0,"meeple":null},"note":"分數不變。被抽到有道路的城市時，藍方草原多 3 分而被逆轉。獲勝機率 50%。"},{"move":[4,-1,1,null],"win":0.5,"facts":{"gain_me":0,"gain_opp":0,"proj_me":0,"proj_opp":0,"meeple":null},"note":"分數不變。被抽到有道路的城市時，藍方草原多 3 分而被逆轉。獲勝機率 50%。"},{"move":[7,1,3,null],"win":1.0,"facts":{"gain_me":0,"gain_opp":0,"proj_me":0,"proj_opp":0,"meeple":null},"note":"上方那格放不進有道路的城市，逆轉的位置消失。獲勝機率 100%。"}],"best":2},{"id":"eg_1002_g17_p68","turn":69,"deck_left":2,"player":0,"scores":[28,50],"supply":[0,0],"current":18,"remaining":[0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0],"board":[{"x":0,"y":0,"t":19,"v":0},{"x":0,"y":1,"t":11,"v":0},{"x":-1,"y":0,"t":2,"v":1},{"x":1,"y":0,"t":0,"v":0},{"x":0,"y":2,"t":5,"v":0},{"x":1,"y":-1,"t":23,"v":3},{"x":1,"y":-2,"t":23,"v":1},{"x":-1,"y":-1,"t":3,"v":1},{"x":1,"y":-3,"t":0,"v":2},{"x":2,"y":-1,"t":22,"v":0},{"x":0,"y":3,"t":6,"v":1},{"x":-1,"y":-2,"t":9,"v":3},{"x":2,"y":-3,"t":0,"v":1},{"x":3,"y":-1,"t":18,"v":1},{"x":-1,"y":3,"t":16,"v":1},{"x":4,"y":-1,"t":14,"v":3},{"x":-1,"y":2,"t":19,"v":0},{"x":5,"y":-1,"t":9,"v":1},{"x":-2,"y":2,"t":7,"v":3},{"x":6,"y":-1,"t":7,"v":2},{"x":-2,"y":-1,"t":12,"v":1},{"x":-1,"y":4,"t":0,"v":2},{"x":1,"y":3,"t":11,"v":1},{"x":1,"y":1,"t":0,"v":2},{"x":2,"y":3,"t":19,"v":3},{"x":4,"y":-2,"t":1,"v":0},{"x":-2,"y":1,"t":15,"v":3},{"x":5,"y":-2,"t":18,"v":0},{"x":-2,"y":0,"t":0,"v":1},{"x":6,"y":-2,"t":19,"v":0},{"x":-3,"y":0,"t":0,"v":2},{"x":0,"y":-1,"t":14,"v":3},{"x":-2,"y":4,"t":16,"v":3},{"x":2,"y":2,"t":15,"v":3},{"x":-3,"y":4,"t":11,"v":1},{"x":0,"y":4,"t":8,"v":0},{"x":-2,"y":3,"t":14,"v":2},{"x":3,"y":-2,"t":23,"v":1},{"x":-3,"y":5,"t":1,"v":0},{"x":-1,"y":5,"t":23,"v":0},{"x":-3,"y":6,"t":13,"v":1},{"x":0,"y":5,"t":8,"v":1},{"x":-3,"y":1,"t":6,"v":3},{"x":-4,"y":1,"t":14,"v":1},{"x":5,"y":-3,"t":22,"v":1},{"x":0,"y":6,"t":22,"v":1},{"x":5,"y":-4,"t":20,"v":0},{"x":-4,"y":5,"t":1,"v":0},{"x":7,"y":-2,"t":22,"v":0},{"x":1,"y":5,"t":17,"v":3},{"x":1,"y":6,"t":9,"v":0},{"x":0,"y":7,"t":22,"v":1},{"x":-3,"y":7,"t":14,"v":1},{"x":-3,"y":2,"t":4,"v":1},{"x":-2,"y":7,"t":21,"v":0},{"x":0,"y":8,"t":0,"v":3},{"x":-1,"y":7,"t":10,"v":3},{"x":7,"y":-3,"t":3,"v":1},{"x":8,"y":-2,"t":15,"v":1},{"x":1,"y":8,"t":22,"v":0},{"x":-2,"y":5,"t":17,"v":2},{"x":-2,"y":-2,"t":3,"v":1},{"x":-1,"y":1,"t":2,"v":3},{"x":2,"y":8,"t":7,"v":0},{"x":6,"y":0,"t":22,"v":1},{"x":2,"y":7,"t":0,"v":2},{"x":-1,"y":6,"t":1,"v":0},{"x":-4,"y":2,"t":13,"v":1},{"x":6,"y":1,"t":22,"v":1}],"meeples":[{"x":0,"y":2,"piece":0,"player":1},{"x":1,"y":-1,"piece":4,"player":0},{"x":-1,"y":-2,"piece":0,"player":0},{"x":2,"y":-3,"piece":0,"player":1},{"x":-1,"y":2,"piece":2,"player":1},{"x":-2,"y":-1,"piece":2,"player":1},{"x":5,"y":-2,"piece":2,"player":0},{"x":2,"y":2,"piece":4,"player":0},{"x":0,"y":4,"piece":0,"player":0},{"x":-2,"y":3,"piece":1,"player":1},{"x":0,"y":5,"piece":1,"player":0},{"x":-4,"y":1,"piece":0,"player":0},{"x":6,"y":0,"piece":0,"player":1},{"x":-1,"y":6,"piece":1,"player":1}],"title":"與其大城市，不如小城市","prompt":"你是紅方，手上的米寶是 0 個。比分 28 比 50，若現在結束的預估為 68 比 82，處於落後。牌堆剩 2 片（見下方一覽）。對手會抽到其中一片，剩下的那片最後輪到你。","explain":["正確答案是完成上方紅方的小城市（3 片、2 個盾徽）。變成 4 片、2 個盾徽的城市得 12 分，城市上的紅方米寶回到手上。放下的板塊上的道路也往右延伸。","對手若抽到有盾徽的斜角城市，最後輪到你的就是彎道板塊。放在延伸的道路末端（正確位置的右邊），把拿回來的米寶放在道路上，5 片道路得 5 分。有農夫的小草原也與相鄰 2 座已完成城市的草原連起來，多 3 分，終局以 83 比 82 逆轉獲勝。對手抽到彎道時，最後的斜角城市無法增加分數，以 75 比 83 落敗。獲勝機率 50%。","在最左邊完成紅方的大城市（8 片、3 個盾徽），當場得 22 分。但這座城市也與有藍方農夫的草原相鄰，藍方的預估也增加 6 分。最後一片做不出逆轉的形狀，不論來哪一片都以 83 比 88 落敗。"],"lesson":"完成大的區域不一定總是正確。終局時要算到：靠完成拿回米寶、用在最後一片的路線，以及對手農夫會得到的分數。","level":"real","exact":true,"options":[{"move":[1,4,3,null],"win":0.5,"facts":{"gain_me":12,"gain_opp":0,"proj_me":7,"proj_opp":0,"meeple":null},"note":"完成 4 片、2 個盾徽的城市得 12 分。米寶回來，最後一片可放在道路上。獲勝機率 50%。"},{"move":[-3,-1,1,null],"win":0.0,"facts":{"gain_me":0,"gain_opp":0,"proj_me":1,"proj_opp":0,"meeple":null},"note":"預估只增加 1 分。最後一片做不出逆轉的形狀。"},{"move":[-5,2,1,null],"win":0.0,"facts":{"gain_me":22,"gain_opp":0,"proj_me":15,"proj_opp":6,"meeple":null},"note":"當場得 22 分，但藍方農夫也多 6 分。對手抽到哪片都輸。"}],"best":0},{"id":"eg_1001_g35_p68","turn":69,"deck_left":2,"player":0,"scores":[43,57],"supply":[0,0],"current":3,"remaining":[1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"board":[{"x":0,"y":0,"t":19,"v":0},{"x":0,"y":1,"t":13,"v":0},{"x":1,"y":0,"t":8,"v":1},{"x":0,"y":2,"t":10,"v":1},{"x":1,"y":-1,"t":11,"v":0},{"x":1,"y":2,"t":19,"v":3},{"x":-1,"y":0,"t":0,"v":3},{"x":1,"y":3,"t":7,"v":0},{"x":2,"y":0,"t":14,"v":3},{"x":0,"y":3,"t":22,"v":0},{"x":1,"y":-2,"t":10,"v":0},{"x":1,"y":4,"t":15,"v":2},{"x":2,"y":-2,"t":14,"v":3},{"x":2,"y":3,"t":14,"v":3},{"x":-1,"y":2,"t":4,"v":2},{"x":1,"y":1,"t":23,"v":3},{"x":-1,"y":-1,"t":22,"v":1},{"x":3,"y":-2,"t":3,"v":0},{"x":-1,"y":1,"t":9,"v":3},{"x":2,"y":-1,"t":1,"v":0},{"x":3,"y":-3,"t":21,"v":0},{"x":2,"y":1,"t":22,"v":0},{"x":2,"y":-3,"t":14,"v":1},{"x":-2,"y":-1,"t":12,"v":0},{"x":3,"y":-4,"t":13,"v":0},{"x":2,"y":-4,"t":14,"v":3},{"x":-1,"y":-2,"t":20,"v":0},{"x":3,"y":1,"t":18,"v":1},{"x":2,"y":2,"t":1,"v":0},{"x":3,"y":0,"t":0,"v":2},{"x":4,"y":1,"t":9,"v":2},{"x":-1,"y":-3,"t":23,"v":1},{"x":3,"y":2,"t":0,"v":2},{"x":-1,"y":-4,"t":18,"v":3},{"x":3,"y":3,"t":22,"v":1},{"x":3,"y":-1,"t":16,"v":1},{"x":4,"y":0,"t":17,"v":0},{"x":4,"y":-1,"t":6,"v":1},{"x":-2,"y":-4,"t":17,"v":1},{"x":4,"y":3,"t":22,"v":1},{"x":-1,"y":-5,"t":3,"v":1},{"x":4,"y":2,"t":0,"v":1},{"x":0,"y":-4,"t":22,"v":0},{"x":0,"y":-3,"t":1,"v":0},{"x":4,"y":-3,"t":8,"v":2},{"x":5,"y":-1,"t":11,"v":1},{"x":2,"y":4,"t":23,"v":2},{"x":3,"y":4,"t":23,"v":0},{"x":2,"y":5,"t":15,"v":3},{"x":4,"y":4,"t":15,"v":1},{"x":6,"y":-1,"t":16,"v":2},{"x":4,"y":5,"t":22,"v":1},{"x":1,"y":-4,"t":7,"v":0},{"x":5,"y":4,"t":17,"v":3},{"x":-2,"y":1,"t":7,"v":1},{"x":4,"y":6,"t":0,"v":0},{"x":5,"y":1,"t":0,"v":3},{"x":5,"y":0,"t":0,"v":2},{"x":1,"y":5,"t":18,"v":1},{"x":0,"y":-5,"t":9,"v":2},{"x":1,"y":-5,"t":19,"v":1},{"x":3,"y":6,"t":2,"v":1},{"x":1,"y":-6,"t":6,"v":1},{"x":6,"y":1,"t":0,"v":0},{"x":0,"y":5,"t":22,"v":0},{"x":2,"y":6,"t":2,"v":2},{"x":4,"y":-4,"t":11,"v":0},{"x":5,"y":2,"t":1,"v":0},{"x":-2,"y":2,"t":19,"v":1}],"meeples":[{"x":0,"y":2,"piece":1,"player":0},{"x":2,"y":0,"piece":1,"player":1},{"x":0,"y":3,"piece":0,"player":0},{"x":2,"y":3,"piece":1,"player":0},{"x":-1,"y":2,"piece":0,"player":1},{"x":1,"y":1,"piece":4,"player":0},{"x":3,"y":-2,"piece":1,"player":0},{"x":3,"y":-3,"piece":0,"player":1},{"x":4,"y":-1,"piece":0,"player":0},{"x":5,"y":1,"piece":2,"player":1},{"x":1,"y":-5,"piece":2,"player":1},{"x":1,"y":-6,"piece":0,"player":1},{"x":0,"y":5,"piece":1,"player":1},{"x":2,"y":6,"piece":2,"player":0}],"title":"守住合流的位置","prompt":"你是紅方，雙方的米寶都是 0 個。比分 43 比 57，若現在結束的預估為 79 比 83，處於落後。這回合的板塊是只有一邊是城市的板塊。牌堆剩 2 片（彎道，以及有道路的城市），對手會抽到其中一片，剩下的那片最後輪到你。","explain":["正確答案是放在紅方小城市（3 片）右端的正下方。分數不變，但它左邊的空格（紅方小城市與藍方大城市之間）就放不進彎道了。","對手若抽到彎道，最後輪到你的就是有道路的城市。放進那個空格，紅方城市與藍方城市（7 片）連成 11 片的城市，紅藍各 1 個米寶。人數相同時雙方都拿全額，所以紅方從 4 分變 15 分（+11），藍方從 10 分變 15 分（+5）。終局以 90 比 88 逆轉獲勝。對手抽到有道路的城市時，最後的彎道什麼都做不了，以 79 比 83 落敗。獲勝機率 50%。","若下其他手，對手抽到彎道時會放在正確答案的位置，那個空格就放不進有道路的城市了。對手抽到哪片你都輸。"],"lesson":"能加入對手大城市的位置，是終局逆轉的種子。看清牌堆剩下的板塊，讓它保持不會被對手堵住的形狀。","level":"real","exact":true,"options":[{"move":[2,7,3,null],"win":0.0,"facts":{"gain_me":0,"gain_opp":0,"proj_me":1,"proj_opp":0,"meeple":null},"note":"修道院周圍多 1 片，得 1 分。連接的位置被彎道堵住，對手抽到哪片都輸。"},{"move":[3,7,3,null],"win":0.0,"facts":{"gain_me":0,"gain_opp":0,"proj_me":1,"proj_opp":0,"meeple":null},"note":"修道院周圍多 1 片，得 1 分。連接的位置被彎道堵住，對手抽到哪片都輸。"},{"move":[5,-2,1,null],"win":0.5,"facts":{"gain_me":0,"gain_opp":0,"proj_me":0,"proj_opp":0,"meeple":null},"note":"空格放不進彎道，最後能把城市連起來。獲勝機率 50%。"}],"best":2},{"id":"eg_1001_g26_p68","turn":69,"deck_left":2,"player":0,"scores":[30,41],"supply":[0,0],"current":2,"remaining":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0],"board":[{"x":0,"y":0,"t":19,"v":0},{"x":-1,"y":0,"t":23,"v":2},{"x":0,"y":1,"t":14,"v":2},{"x":1,"y":1,"t":3,"v":0},{"x":0,"y":-1,"t":14,"v":1},{"x":1,"y":2,"t":13,"v":0},{"x":1,"y":-1,"t":16,"v":2},{"x":0,"y":-2,"t":22,"v":0},{"x":0,"y":-3,"t":9,"v":1},{"x":1,"y":3,"t":10,"v":1},{"x":0,"y":-4,"t":16,"v":3},{"x":-2,"y":0,"t":22,"v":0},{"x":1,"y":-3,"t":14,"v":3},{"x":-1,"y":-1,"t":1,"v":0},{"x":-1,"y":-4,"t":18,"v":1},{"x":2,"y":-1,"t":14,"v":1},{"x":3,"y":-1,"t":7,"v":3},{"x":-3,"y":0,"t":19,"v":0},{"x":0,"y":-5,"t":3,"v":1},{"x":1,"y":-4,"t":0,"v":3},{"x":-1,"y":1,"t":22,"v":1},{"x":-2,"y":-4,"t":0,"v":2},{"x":-1,"y":2,"t":0,"v":0},{"x":-3,"y":1,"t":11,"v":0},{"x":-2,"y":2,"t":22,"v":0},{"x":-2,"y":3,"t":0,"v":1},{"x":-3,"y":2,"t":6,"v":2},{"x":2,"y":1,"t":19,"v":3},{"x":-1,"y":-3,"t":0,"v":1},{"x":2,"y":3,"t":11,"v":1},{"x":2,"y":0,"t":0,"v":2},{"x":-4,"y":0,"t":7,"v":3},{"x":-4,"y":2,"t":17,"v":1},{"x":3,"y":1,"t":13,"v":0},{"x":3,"y":2,"t":11,"v":0},{"x":-4,"y":-1,"t":22,"v":1},{"x":-3,"y":-4,"t":22,"v":1},{"x":-2,"y":-1,"t":14,"v":2},{"x":2,"y":2,"t":2,"v":2},{"x":-4,"y":-2,"t":15,"v":2},{"x":2,"y":-3,"t":10,"v":1},{"x":3,"y":3,"t":8,"v":2},{"x":-3,"y":-5,"t":7,"v":2},{"x":3,"y":-3,"t":3,"v":3},{"x":-2,"y":-3,"t":23,"v":0},{"x":2,"y":4,"t":1,"v":0},{"x":-3,"y":3,"t":8,"v":2},{"x":2,"y":5,"t":0,"v":2},{"x":-4,"y":3,"t":19,"v":1},{"x":3,"y":-2,"t":15,"v":2},{"x":4,"y":-2,"t":23,"v":1},{"x":-1,"y":-2,"t":0,"v":3},{"x":-4,"y":1,"t":9,"v":2},{"x":4,"y":-3,"t":18,"v":3},{"x":2,"y":6,"t":15,"v":3},{"x":-3,"y":-6,"t":4,"v":2},{"x":3,"y":6,"t":20,"v":0},{"x":2,"y":7,"t":18,"v":1},{"x":2,"y":8,"t":12,"v":1},{"x":0,"y":3,"t":1,"v":0},{"x":1,"y":5,"t":22,"v":1},{"x":1,"y":7,"t":23,"v":2},{"x":3,"y":0,"t":5,"v":0},{"x":2,"y":-4,"t":17,"v":0},{"x":4,"y":-1,"t":17,"v":0},{"x":-5,"y":-1,"t":22,"v":1},{"x":4,"y":0,"t":6,"v":2},{"x":-6,"y":-1,"t":9,"v":2},{"x":3,"y":-4,"t":1,"v":0}],"meeples":[{"x":1,"y":1,"piece":1,"player":0},{"x":1,"y":2,"piece":0,"player":0},{"x":1,"y":-1,"piece":0,"player":1},{"x":0,"y":-2,"piece":1,"player":0},{"x":1,"y":-3,"piece":1,"player":1},{"x":-1,"y":-1,"piece":1,"player":0},{"x":-1,"y":-4,"piece":2,"player":1},{"x":2,"y":-1,"piece":1,"player":0},{"x":3,"y":-1,"piece":0,"player":1},{"x":0,"y":-5,"piece":1,"player":1},{"x":-2,"y":3,"piece":1,"player":0},{"x":-4,"y":1,"piece":1,"player":1},{"x":-5,"y":-1,"piece":2,"player":0},{"x":4,"y":0,"piece":1,"player":1}],"title":"先讓農夫變成 2 個","prompt":"你是紅方，雙方手上的米寶都是 0 個。比分 30 比 41，若現在結束的預估為 66 比 73，處於落後。這回合的板塊是有道路的修道院（不能放米寶）。牌堆剩 2 片，對手會抽到其中一片，剩下的那片最後輪到你。","explain":["正確答案是在左上把有紅方農夫的 2 片草原連起來。連起來的草原有 2 個紅方農夫。此時分數不變。","對手若抽到只有城市的板塊，最後輪到你的就是彎道。放在正確位置的左邊，有 2 個紅方農夫的草原，會與正下方有 1 個藍方農夫的草原（已完成城市 2 座，6 分）連起來。農夫的分數只有人數多的一方能拿，所以相鄰 3 座已完成城市、9 分的草原只屬於紅方。紅方多 3 分、藍方少 6 分，終局以 69 比 67 逆轉獲勝。對手抽到彎道時，最後的城市板塊什麼都做不了，以 66 比 73 落敗。獲勝機率 50%。","若下其他手，最後即使來的是彎道，也無法形成搶下藍方草原的形狀，對手抽到哪片都以 66 比 73 落敗。"],"lesson":"農夫比的是人數。即使在米寶用盡的終局，先把自己的農夫連在一起變成 2 個，最後一片就能搶下對手的草原。","level":"real","exact":true,"options":[{"move":[-3,4,2,null],"win":0.5,"facts":{"gain_me":0,"gain_opp":0,"proj_me":0,"proj_opp":0,"meeple":null},"note":"把紅方農夫的草原連起來變成 2 個。最後若來彎道就能搶下藍方草原而逆轉。獲勝機率 50%。"},{"move":[1,4,0,null],"win":0.0,"facts":{"gain_me":0,"gain_opp":0,"proj_me":0,"proj_opp":0,"meeple":null},"note":"預估不變，最後一片也做不出逆轉的形狀。"},{"move":[-3,-1,2,null],"win":0.0,"facts":{"gain_me":0,"gain_opp":0,"proj_me":0,"proj_opp":0,"meeple":null},"note":"預估不變，最後一片也做不出逆轉的形狀。"}],"best":0},{"id":"eg_1002_g11_p67","turn":68,"deck_left":2,"player":1,"scores":[31,33],"supply":[0,1],"current":0,"remaining":[0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0],"board":[{"x":0,"y":0,"t":19,"v":0},{"x":-1,"y":0,"t":5,"v":2},{"x":0,"y":1,"t":17,"v":2},{"x":0,"y":-1,"t":0,"v":3},{"x":-1,"y":-1,"t":11,"v":0},{"x":1,"y":-1,"t":18,"v":2},{"x":-1,"y":-2,"t":7,"v":0},{"x":1,"y":-2,"t":16,"v":0},{"x":-1,"y":1,"t":3,"v":2},{"x":2,"y":-2,"t":9,"v":2},{"x":0,"y":2,"t":18,"v":0},{"x":2,"y":-3,"t":11,"v":0},{"x":3,"y":-3,"t":9,"v":0},{"x":0,"y":3,"t":13,"v":0},{"x":1,"y":2,"t":15,"v":1},{"x":0,"y":4,"t":14,"v":2},{"x":1,"y":-3,"t":9,"v":2},{"x":2,"y":-4,"t":6,"v":2},{"x":1,"y":1,"t":8,"v":1},{"x":1,"y":3,"t":0,"v":3},{"x":2,"y":-1,"t":2,"v":1},{"x":3,"y":-1,"t":22,"v":0},{"x":-2,"y":-2,"t":20,"v":0},{"x":1,"y":4,"t":1,"v":0},{"x":2,"y":0,"t":0,"v":2},{"x":2,"y":3,"t":22,"v":0},{"x":1,"y":-4,"t":4,"v":0},{"x":3,"y":3,"t":22,"v":0},{"x":2,"y":2,"t":16,"v":2},{"x":4,"y":3,"t":7,"v":1},{"x":3,"y":0,"t":23,"v":2},{"x":4,"y":2,"t":15,"v":0},{"x":3,"y":4,"t":1,"v":0},{"x":0,"y":5,"t":14,"v":0},{"x":-1,"y":2,"t":10,"v":2},{"x":4,"y":4,"t":18,"v":0},{"x":3,"y":5,"t":23,"v":2},{"x":5,"y":4,"t":22,"v":0},{"x":0,"y":-2,"t":19,"v":3},{"x":6,"y":4,"t":15,"v":2},{"x":5,"y":3,"t":14,"v":3},{"x":4,"y":-1,"t":0,"v":1},{"x":-1,"y":-3,"t":0,"v":2},{"x":4,"y":0,"t":8,"v":0},{"x":4,"y":-3,"t":7,"v":3},{"x":0,"y":6,"t":3,"v":0},{"x":5,"y":-3,"t":23,"v":0},{"x":3,"y":6,"t":0,"v":3},{"x":5,"y":-1,"t":0,"v":3},{"x":-2,"y":-1,"t":22,"v":1},{"x":-2,"y":2,"t":17,"v":1},{"x":7,"y":4,"t":22,"v":0},{"x":-2,"y":1,"t":10,"v":1},{"x":0,"y":7,"t":6,"v":2},{"x":1,"y":-5,"t":21,"v":0},{"x":4,"y":6,"t":22,"v":0},{"x":0,"y":-4,"t":19,"v":3},{"x":-1,"y":-4,"t":13,"v":1},{"x":3,"y":-2,"t":14,"v":2},{"x":1,"y":6,"t":19,"v":3},{"x":8,"y":4,"t":0,"v":1},{"x":0,"y":8,"t":3,"v":2},{"x":-3,"y":-1,"t":14,"v":2},{"x":7,"y":3,"t":23,"v":0},{"x":-1,"y":4,"t":11,"v":0},{"x":3,"y":-4,"t":2,"v":3},{"x":3,"y":-5,"t":22,"v":0},{"x":1,"y":0,"t":17,"v":0}],"meeples":[{"x":0,"y":-1,"piece":0,"player":0},{"x":-1,"y":-1,"piece":0,"player":1},{"x":-1,"y":1,"piece":1,"player":1},{"x":2,"y":-3,"piece":1,"player":0},{"x":3,"y":-3,"piece":1,"player":1},{"x":0,"y":4,"piece":1,"player":0},{"x":1,"y":-3,"piece":0,"player":1},{"x":2,"y":-4,"piece":3,"player":0},{"x":3,"y":-1,"piece":2,"player":0},{"x":1,"y":4,"piece":1,"player":0},{"x":3,"y":4,"piece":1,"player":1},{"x":-1,"y":-3,"piece":0,"player":1},{"x":0,"y":6,"piece":0,"player":0}],"title":"最後一個米寶用來爭草原多數","prompt":"你是藍方，手上的米寶有 1 個（紅方 0 個）。比分 33 比 31 領先，但若現在結束的預估為 70 比 78，處於落後。大草原（已完成城市 4 座，12 分）上紅藍農夫各 1 個。牌堆剩 2 片，對手會抽到其中一片，剩下的那片最後輪到你。","explain":["正確答案是在左邊的小草原放彎道，把最後一個米寶放成農夫。這片草原還沒有與已完成的城市相鄰，目前是 0 分。","對手若抽到細長的城市板塊，最後輪到你的就是修道院。放在正確位置的正上方，這片草原就會與大草原連起來，農夫變成藍 2 紅 1。12 分只歸藍方，紅方預估少 12 分，終局以藍 70 比紅 66 逆轉獲勝。對手抽到修道院時，最後的細長城市什麼都做不了，以 71 比 79 落敗。獲勝機率 50%。","把米寶放在道路上預估會多 4 分，但大草原仍是各 1 個打平，對手抽到哪片都輸。"],"lesson":"最後一個米寶，與其換道路的幾分，不如用來準備搶下與對手打平的大草原的多數。","level":"real","exact":true,"options":[{"move":[-2,3,0,1],"win":0.5,"facts":{"gain_me":0,"gain_opp":0,"proj_me":0,"proj_opp":0,"meeple":{"kind":"F","kind_ja":"草原","returned":false,"done_cities":0,"shared":false}},"note":"放農夫，準備用最後的修道院連上大草原。獲勝機率 50%。"},{"move":[5,6,0,0],"win":0.0,"facts":{"gain_me":0,"gain_opp":0,"proj_me":4,"proj_opp":0,"meeple":{"kind":"R","kind_ja":"道路","returned":false,"tiles":4,"shared":false}},"note":"放在道路上預估 +4 分。草原仍打平，對手抽到哪片都輸。"},{"move":[2,5,2,null],"win":0.0,"facts":{"gain_me":0,"gain_opp":0,"proj_me":1,"proj_opp":1,"meeple":null},"note":"雙方修道院周圍各多 1 片，預估各 +1 分。對手抽到哪片都輸。"}],"best":0},{"id":"hg_32fb2c41_p68","turn":69,"deck_left":2,"player":0,"scores":[58,53],"supply":[1,1],"current":1,"remaining":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0],"board":[{"x":0,"y":0,"t":19,"v":0},{"x":0,"y":1,"t":3,"v":0},{"x":1,"y":0,"t":23,"v":1},{"x":1,"y":-1,"t":22,"v":1},{"x":-1,"y":0,"t":0,"v":3},{"x":0,"y":2,"t":14,"v":2},{"x":1,"y":2,"t":0,"v":2},{"x":1,"y":1,"t":17,"v":3},{"x":2,"y":1,"t":22,"v":0},{"x":-2,"y":0,"t":13,"v":0},{"x":-1,"y":-1,"t":18,"v":2},{"x":1,"y":-2,"t":22,"v":1},{"x":-1,"y":-2,"t":9,"v":3},{"x":0,"y":-1,"t":1,"v":0},{"x":3,"y":1,"t":22,"v":0},{"x":1,"y":-3,"t":5,"v":1},{"x":4,"y":1,"t":7,"v":0},{"x":0,"y":-2,"t":1,"v":0},{"x":4,"y":0,"t":2,"v":0},{"x":-2,"y":1,"t":6,"v":2},{"x":-2,"y":-2,"t":17,"v":1},{"x":0,"y":-3,"t":11,"v":1},{"x":-2,"y":-3,"t":22,"v":0},{"x":2,"y":-3,"t":10,"v":2},{"x":4,"y":-1,"t":4,"v":1},{"x":1,"y":-4,"t":16,"v":0},{"x":5,"y":-1,"t":7,"v":2},{"x":6,"y":-1,"t":23,"v":0},{"x":5,"y":1,"t":10,"v":3},{"x":6,"y":0,"t":18,"v":3},{"x":0,"y":-4,"t":0,"v":0},{"x":-1,"y":-4,"t":0,"v":2},{"x":3,"y":-1,"t":13,"v":1},{"x":3,"y":2,"t":19,"v":0},{"x":3,"y":0,"t":2,"v":3},{"x":6,"y":-2,"t":22,"v":1},{"x":1,"y":-5,"t":22,"v":0},{"x":6,"y":-3,"t":0,"v":2},{"x":4,"y":2,"t":15,"v":2},{"x":2,"y":-4,"t":3,"v":3},{"x":7,"y":-2,"t":0,"v":2},{"x":7,"y":-3,"t":23,"v":0},{"x":5,"y":2,"t":8,"v":1},{"x":2,"y":2,"t":22,"v":0},{"x":6,"y":2,"t":17,"v":3},{"x":3,"y":-4,"t":14,"v":3},{"x":5,"y":3,"t":7,"v":0},{"x":-3,"y":1,"t":21,"v":0},{"x":4,"y":3,"t":15,"v":0},{"x":5,"y":-3,"t":0,"v":1},{"x":4,"y":4,"t":18,"v":2},{"x":1,"y":3,"t":20,"v":0},{"x":-2,"y":-1,"t":15,"v":0},{"x":3,"y":3,"t":8,"v":2},{"x":-3,"y":-2,"t":6,"v":2},{"x":-3,"y":0,"t":9,"v":3},{"x":3,"y":4,"t":23,"v":3},{"x":5,"y":4,"t":14,"v":2},{"x":6,"y":4,"t":3,"v":0},{"x":6,"y":3,"t":16,"v":3},{"x":3,"y":-2,"t":1,"v":0},{"x":6,"y":5,"t":11,"v":0},{"x":6,"y":6,"t":19,"v":2},{"x":7,"y":4,"t":14,"v":3},{"x":2,"y":-1,"t":9,"v":0},{"x":-2,"y":2,"t":12,"v":0},{"x":4,"y":-2,"t":11,"v":0},{"x":2,"y":-5,"t":0,"v":0},{"x":4,"y":-3,"t":19,"v":0}],"meeples":[{"x":-2,"y":0,"piece":0,"player":0},{"x":3,"y":1,"piece":1,"player":1},{"x":0,"y":-2,"piece":1,"player":0},{"x":4,"y":0,"piece":2,"player":1},{"x":4,"y":-1,"piece":0,"player":1},{"x":0,"y":-4,"piece":1,"player":1},{"x":3,"y":2,"piece":0,"player":0},{"x":3,"y":0,"piece":2,"player":1},{"x":3,"y":-4,"piece":1,"player":0},{"x":6,"y":3,"piece":2,"player":0},{"x":3,"y":-2,"piece":1,"player":1},{"x":7,"y":4,"piece":1,"player":0}],"title":"最後一個米寶，要放在修道院嗎？","prompt":"這是從人機對局中做出的題目。你是紅方，手上的米寶有 1 個（藍方也是 1 個）。比分 58 比 53，若現在結束的預估為 93 比 107，處於落後。抽到的是沒有道路的修道院。牌堆剩 2 片（彎道，以及只有一邊是城市的板塊），對手會抽到其中一片，剩下的那片最後輪到你。","explain":["正確答案是把修道院放在右上的空格（周圍 8 格中已填 4 格），把最後一個米寶放成修道士。光是修道士就有 5 分的預估。","決勝的關鍵是它左邊第二格的空格。最後若來彎道並放在那裡，你的草原會連起來多 15 分（藍方草原也多 3 分）。對手若抽到城市板塊，最後的彎道就輪到你。有修道士的話，終局以 116 比 110（即使對手把最後一個米寶放在城市，也是 116 比 113）逆轉獲勝。對手抽到彎道時，最後的城市板塊無法連接草原，以 101 比 107 落敗。獲勝機率 50%。","在同一位置只放修道院、保留米寶的話，就算同樣連起草原，對手把最後一個米寶放在城市也會是 111 比 113。少了修道士的 5 分就差 2 分，對手抽到哪片都輸。實際對局中，這裡也是沒放米寶就繼續了。"],"lesson":"終局最後一個米寶，留在手上就是 0 分。就算只是確定能拿的幾分，那幾分也可能就是逆轉的差距。","level":"real","exact":true,"options":[{"move":[7,5,0,1],"diff":-1.5,"win":0.5,"facts":{"gain_me":0,"gain_opp":0,"proj_me":8,"proj_opp":0,"meeple":{"kind":"M","kind_ja":"修道院","returned":false}},"note":"修道士 +5 分。對手抽到城市板塊時，最後的彎道連起草原逆轉。獲勝機率 50%。"},{"move":[7,5,0,null],"diff":-5.5,"win":0.0,"facts":{"gain_me":0,"gain_opp":0,"proj_me":3,"proj_opp":0,"meeple":null},"note":"位置相同但不放米寶。即使連起草原也差 2 分，對手抽到哪片都輸。"},{"move":[3,-5,0,1],"diff":-8.5,"win":0.0,"facts":{"gain_me":0,"gain_opp":0,"proj_me":7,"proj_opp":0,"meeple":{"kind":"M","kind_ja":"修道院","returned":false}},"note":"在下方空格放修道士。對手抽到哪片都輸（獲勝機率 0%）。"}],"best":0},{"id":"hg_0165c01d_p70","turn":71,"deck_left":0,"player":0,"scores":[59,28],"supply":[1,0],"current":0,"remaining":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"board":[{"x":0,"y":0,"t":19,"v":0},{"x":-1,"y":0,"t":0,"v":2},{"x":0,"y":1,"t":14,"v":2},{"x":1,"y":0,"t":0,"v":1},{"x":0,"y":2,"t":3,"v":3},{"x":-1,"y":-1,"t":13,"v":1},{"x":-1,"y":-2,"t":17,"v":3},{"x":-2,"y":-1,"t":8,"v":0},{"x":0,"y":-2,"t":23,"v":2},{"x":1,"y":-1,"t":22,"v":0},{"x":1,"y":2,"t":3,"v":3},{"x":1,"y":1,"t":0,"v":3},{"x":0,"y":-3,"t":10,"v":1},{"x":-1,"y":-3,"t":19,"v":3},{"x":1,"y":-3,"t":18,"v":3},{"x":1,"y":-4,"t":22,"v":0},{"x":-2,"y":-2,"t":8,"v":1},{"x":2,"y":0,"t":1,"v":0},{"x":-1,"y":2,"t":3,"v":3},{"x":1,"y":-5,"t":12,"v":1},{"x":2,"y":-5,"t":14,"v":3},{"x":-2,"y":0,"t":16,"v":2},{"x":-3,"y":-1,"t":22,"v":0},{"x":-1,"y":-4,"t":0,"v":1},{"x":-1,"y":-5,"t":22,"v":0},{"x":-1,"y":-6,"t":1,"v":0},{"x":-2,"y":1,"t":9,"v":0},{"x":0,"y":-5,"t":6,"v":0},{"x":-3,"y":1,"t":0,"v":0},{"x":-2,"y":-3,"t":7,"v":0},{"x":1,"y":-6,"t":1,"v":0},{"x":-3,"y":2,"t":11,"v":1},{"x":-2,"y":-4,"t":18,"v":3},{"x":0,"y":-1,"t":17,"v":3},{"x":2,"y":2,"t":10,"v":3},{"x":-4,"y":2,"t":11,"v":1},{"x":2,"y":-6,"t":9,"v":1},{"x":-3,"y":-4,"t":7,"v":1},{"x":-3,"y":-3,"t":23,"v":0},{"x":-3,"y":-5,"t":16,"v":3},{"x":-4,"y":-4,"t":15,"v":0},{"x":-4,"y":3,"t":22,"v":0},{"x":-4,"y":-3,"t":19,"v":2},{"x":-5,"y":2,"t":14,"v":1},{"x":2,"y":-7,"t":9,"v":0},{"x":-4,"y":-5,"t":15,"v":1},{"x":0,"y":-6,"t":14,"v":0},{"x":-5,"y":-3,"t":20,"v":0},{"x":2,"y":3,"t":4,"v":1},{"x":-3,"y":3,"t":23,"v":2},{"x":3,"y":-6,"t":15,"v":3},{"x":4,"y":-6,"t":0,"v":0},{"x":3,"y":3,"t":13,"v":1},{"x":4,"y":-7,"t":22,"v":1},{"x":-4,"y":-1,"t":23,"v":3},{"x":1,"y":3,"t":21,"v":0},{"x":4,"y":3,"t":11,"v":1},{"x":2,"y":-1,"t":2,"v":3},{"x":-2,"y":2,"t":6,"v":1},{"x":-5,"y":-4,"t":0,"v":2},{"x":-1,"y":3,"t":17,"v":2},{"x":-2,"y":-5,"t":2,"v":1},{"x":0,"y":3,"t":7,"v":1},{"x":2,"y":1,"t":22,"v":0},{"x":1,"y":-7,"t":1,"v":0},{"x":5,"y":3,"t":14,"v":3},{"x":1,"y":4,"t":5,"v":1},{"x":-4,"y":-6,"t":19,"v":1},{"x":-3,"y":-2,"t":22,"v":0},{"x":3,"y":0,"t":0,"v":2},{"x":0,"y":4,"t":18,"v":1}],"meeples":[{"x":-1,"y":0,"piece":0,"player":0},{"x":0,"y":2,"piece":0,"player":1},{"x":0,"y":-3,"piece":0,"player":1},{"x":-2,"y":-2,"piece":1,"player":1},{"x":2,"y":0,"piece":1,"player":0},{"x":2,"y":-5,"piece":0,"player":1},{"x":-2,"y":0,"piece":1,"player":0},{"x":-2,"y":1,"piece":1,"player":1},{"x":1,"y":-6,"piece":1,"player":1},{"x":-4,"y":3,"piece":2,"player":0},{"x":2,"y":-7,"piece":0,"player":1},{"x":2,"y":-1,"piece":2,"player":0},{"x":-4,"y":-6,"piece":3,"player":0}],"title":"最後一片，也要放最後一個米寶","prompt":"這是從人機對局中做出的題目。你是紅方，手上的米寶有 1 個（藍方 0 個）。比分 59 比 28，若現在結束的預估為 95 比 84，處於領先，勝負已定。抽到的是本局最後一片：彎道。","explain":["正確答案是把彎道放在右上的空格，把最後一個米寶放成草原上的農夫。光是放下板塊，你的道路就多 2 分、修道院多 1 分。放農夫的草原與 1 座已完成的城市相鄰，再加 3 分。終局 101 比 84，差 17 分。","最後一片之後就沒有回合了。留在手上的米寶是 0 分，但放下的米寶，不論道路、城市、修道院是否完成，或是在草原上，只要取得多數，終局都會計分。有地方能放的話，放下比較划算。","在同一位置不放米寶是 98 比 84（差 14 分）。在左下空格放在道路上是 99 比 84（差 15 分）。實際對局中，是沒放米寶就結束了。"],"lesson":"即使是最後一片，手上的米寶也要放。沒放就結束的米寶是 0 分。","level":"real","exact":true,"obj":"diff","options":[{"move":[1,-2,0,0],"diff":15.0,"win":1.0,"facts":{"gain_me":4,"gain_opp":0,"proj_me":4,"proj_opp":0,"meeple":{"kind":"R","kind_ja":"道路","returned":false},"ends_game":true},"note":"在左下空格放在道路上。終局差 15 分。"},{"move":[3,1,0,null],"diff":14.0,"win":1.0,"facts":{"gain_me":3,"gain_opp":0,"proj_me":3,"proj_opp":0,"meeple":null,"ends_game":true},"note":"位置相同但不放米寶。終局差 14 分。"},{"move":[3,1,0,1],"diff":17.0,"win":1.0,"facts":{"gain_me":6,"gain_opp":0,"proj_me":6,"proj_opp":0,"meeple":{"kind":"F","kind_ja":"草原","returned":false},"ends_game":true},"note":"同一位置放農夫 +3 分。終局差 17 分。"}],"best":2}]}</script>
+<script>/* web/tile_art.js を build_puzzles.py が埋め込む */
+// タイルの絵と形（対戦ページとクイズで共通）。
+// 形（都市の輪郭・城壁の線・曲がり道・ミープルの位置）もここだけで決め、各ページはこれを使う。
+// 見た目を変えるときは scripts/board_svg.py（解説ページの図）も同じ色・形に合わせる（tests/test_tile_art.py が確かめる）。
+//
+// 見やすさの決まり（2026-11 利用者の声「2辺の都市が見づらい」から）:
+// - 1つにつながった都市は大きく（隣り合う2辺なら角をふくらませる）、別々の都市は細い弧にして間に草原を見せる。
+// - ただし同じタイルに道があるときは、隣り合う2辺の都市を角へ引っこめ、道との間の草原を太く見せる（城壁が道に触れると草原が切れて見える）。
+// - 城壁は草原との境だけに描く（タイルの継ぎ目に壁を描かない＝隣のタイルとつながった都市が1つに見える）。
+// - 小さい画面（スマホ36px）でも潰れないよう、細かい模様は描かず、道は太く濃く、修道院は大きく。
+(function (root) {
+  "use strict";
+  const COL = {
+    fieldHi: "#9fcf78", fieldLo: "#78ad5a",
+    roadEdge: "#5e4a2e", road: "#fbf0d0", hub: "#c9b07a",
+    wall: "#5a3a22", wallStone: "#c9b9a0", cityHi: "#f3cf8e", cityLo: "#e2a865", shade: "rgba(95,55,25,.16)",
+    shield: "#2f5fb5", shieldMark: "#ffd75e",
+    garden: "#b4dd8f", chapel: "#f3ead6", roof: "#b8463a", border: "rgba(30,25,10,.3)",
+  };
+
+  // ---------- 形（一辺1の座標） ----------
+  const EM = [[.5,0],[1,.5],[.5,1],[0,.5]];            // 辺の中点 N,E,S,W
+  const CORNER = [[0,0],[1,0],[1,1],[0,1]];           // 辺 s は CORNER[s] → CORNER[s+1]
+
+  // P→Q の3次ベジェを17点に（制御点は P→Q の 44.5%・55.5% の位置を n の向きに h ずらす）
+  function bend(P, Q, h, n) {
+    const d = [Q[0]-P[0], Q[1]-P[1]];
+    const c1 = [P[0] + d[0]*.445 + n[0]*h, P[1] + d[1]*.445 + n[1]*h];
+    const c2 = [P[0] + d[0]*.555 + n[0]*h, P[1] + d[1]*.555 + n[1]*h];
+    const pts = [];
+    for (let i = 0; i <= 16; i++) {
+      const t = i/16, u = 1 - t, a = u*u*u, b = 3*u*u*t, c = 3*u*t*t, e = t*t*t;
+      pts.push([a*P[0] + b*c1[0] + c*c2[0] + e*Q[0], a*P[1] + b*c1[1] + c*c2[1] + e*Q[1]]);
+    }
+    return pts;
+  }
+
+  // 都市1つの輪郭（多角形1つの配列で返す）。shape.walls = 草原との境の線（城壁を描く所）。withRoad = 同じタイルに道がある
+  function cityShapes(sides, withRoad) {
+    const S = new Set(sides), n = sides.length;
+    if (n >= 4) { const p = CORNER.map(q => q.slice()); p.walls = []; return [p]; }
+    const start = sides.find(s => !S.has((s + 3) % 4));
+    const poly = [CORNER[start]], walls = [];
+    let s = start, done = 0;
+    while (done < 4) {
+      if (S.has(s)) { poly.push(CORNER[(s + 1) % 4]); s = (s + 1) % 4; done++; continue; }
+      let e = s, gap = 0;
+      while (!S.has(e)) { e = (e + 1) % 4; gap++; }   // 草原の辺 s..e-1
+      const P = CORNER[s], Q = CORNER[e];
+      let v, h;
+      if (gap === 2) { const k = CORNER[(e + 1) % 4]; v = [k[0]-.5, k[1]-.5]; h = withRoad ? .12 : -.13; }  // 隣り合う2辺: 道がなければ草原の側へふくらませて大きく、道があれば角へ引っこめる
+      else { v = [.5 - (P[0]+Q[0])/2, .5 - (P[1]+Q[1])/2]; h = gap === 3 ? .373 : (n === 3 ? .33 : .27); }
+      const L = Math.hypot(v[0], v[1]), w = bend(P, Q, h, [v[0]/L, v[1]/L]);
+      walls.push(w);
+      for (const q of w.slice(1)) poly.push(q);
+      s = e; done += gap;
+    }
+    poly.pop();  // 最後の点は始点と同じ
+    poly.walls = walls;
+    return [poly];
+  }
+
+  // 都市のミープル・盾の位置
+  function cityAnchor(sides, withRoad) {
+    const n = sides.length;
+    if (n === 1) return [[.5,.13],[.87,.5],[.5,.87],[.13,.5]][sides[0]];
+    if (n >= 4 || (n === 2 && Math.abs(sides[0] - sides[1]) === 2)) return [.5, .5];
+    if (n === 2) { const k = [0,1,2,3].find(c => sides.includes(c) && sides.includes((c + 3) % 4)); const f = withRoad ? .55 : .5; return [.5 + (CORNER[k][0]-.5)*f, .5 + (CORNER[k][1]-.5)*f]; }
+    const miss = [0,1,2,3].find(c => !sides.includes(c)), e = EM[miss];
+    return [.5 - (e[0]-.5)*.2, .5 - (e[1]-.5)*.2];
+  }
+
+  // 道の線（点の並び）。曲がり道はなめらかな弧、まっすぐな道は中心を通る、行き止まり（3本以上）は中心の手前で止める
+  function roadLine(sides, nroads) {
+    const a = EM[sides[0]];
+    if (sides.length >= 2) {
+      const b = EM[sides[1]];
+      if ((sides[0] + sides[1]) % 2 === 0) return [a, [.5,.5], b];
+      const pts = [];
+      for (let i = 0; i <= 12; i++) { const t = i/12, u = 1 - t; pts.push([u*u*a[0] + 2*u*t*.5 + t*t*b[0], u*u*a[1] + 2*u*t*.5 + t*t*b[1]]); }
+      return pts;
+    }
+    const f = nroads >= 3 ? .78 : 1;
+    return [a, [a[0] + (.5 - a[0])*f, a[1] + (.5 - a[1])*f]];
+  }
+
+  // ---------- 絵 ----------
+  function line(g, pts, S, close) { pts.forEach((q, i) => i ? g.lineTo(q[0]*S, q[1]*S) : g.moveTo(q[0]*S, q[1]*S)); if (close) g.closePath(); }
+
+  function shield(g, ax, ay, r) {
+    g.beginPath(); g.moveTo(ax - r, ay - r*1.1); g.lineTo(ax + r, ay - r*1.1); g.lineTo(ax + r, ay + .2*r);
+    g.quadraticCurveTo(ax + r, ay + r*.9, ax, ay + r*1.35); g.quadraticCurveTo(ax - r, ay + r*.9, ax - r, ay + .2*r); g.closePath();
+    g.fillStyle = COL.shield; g.fill(); g.strokeStyle = "#fff"; g.lineWidth = r*.22; g.stroke();
+    g.strokeStyle = COL.shieldMark; g.lineWidth = r*.32; g.beginPath();
+    g.moveTo(ax, ay - r*.75); g.lineTo(ax, ay + r*.95); g.moveTo(ax - r*.65, ay - r*.15); g.lineTo(ax + r*.65, ay - r*.15); g.stroke();
+  }
+
+  // g: S×S の 2D コンテキスト。vr: タイルの向き（pieces）
+  function paint(g, S, vr) {
+    const roads = vr.pieces.filter(p => p.kind === "R"), cities = vr.pieces.filter(p => p.kind === "C");
+
+    // 草原: やわらかいグラデーション（細かい模様は小さい画面で潰れるので描かない）
+    const fg = g.createRadialGradient(S*.4, S*.35, S*.1, S*.5, S*.5, S*.8);
+    fg.addColorStop(0, COL.fieldHi); fg.addColorStop(1, COL.fieldLo);
+    g.fillStyle = fg; g.fillRect(0, 0, S, S);
+
+    // 道: 濃いふち＋明るい中身
+    g.lineCap = "butt"; g.lineJoin = "round";
+    for (const [w, col] of [[.23, COL.roadEdge], [.16, COL.road]]) {
+      g.strokeStyle = col; g.lineWidth = S*w;
+      for (const r of roads) { g.beginPath(); line(g, roadLine(r.sides, roads.length), S); g.stroke(); }
+    }
+    if (roads.length >= 3) {
+      g.fillStyle = COL.roadEdge; g.beginPath(); g.arc(S/2, S/2, S*.1, 0, 7); g.fill();
+      g.fillStyle = COL.hub; g.beginPath(); g.arc(S/2, S/2, S*.066, 0, 7); g.fill();
+    }
+
+    // 都市: 明るい色＋城壁の内側にうすい影＋草原との境だけに太い城壁
+    for (const ct of cities) {
+      for (const sh of cityShapes(ct.sides, roads.length > 0)) {
+        const cg = g.createLinearGradient(0, 0, S, S);
+        cg.addColorStop(0, COL.cityHi); cg.addColorStop(1, COL.cityLo);
+        g.save(); g.beginPath(); line(g, sh, S, true); g.fillStyle = cg; g.fill(); g.clip();
+        g.strokeStyle = COL.shade; g.lineJoin = "round";
+        for (const w of [.2, .12]) { g.lineWidth = S*w; for (const wl of sh.walls) { g.beginPath(); line(g, wl, S); g.stroke(); } }
+        g.restore();
+        g.lineJoin = "round"; g.lineCap = "butt";
+        for (const [w, col, dash] of [[.075, COL.wall], [.035, COL.wallStone], [.035, COL.wall, [S*.03, S*.03]]]) {
+          g.strokeStyle = col; g.lineWidth = S*w; g.setLineDash(dash || []);
+          for (const wl of sh.walls) { g.beginPath(); line(g, wl, S); g.stroke(); }
+        }
+        g.setLineDash([]);
+      }
+      if (ct.pennant) { const [ax, ay] = cityAnchor(ct.sides, roads.length > 0); shield(g, ax*S, ay*S, S*.085); }
+    }
+
+    // 修道院: 明るい庭＋白い礼拝堂（赤い屋根・十字・扉）。小さい画面でも分かるよう大きめ
+    if (vr.pieces.some(p => p.kind === "M")) {
+      const k = 1.3, T = (x, y) => [S*(.5 + (x - .5)*k), S*(.5 + (y - .5)*k)];
+      g.fillStyle = COL.garden; g.beginPath(); g.arc(S*.5, S*.5, S*.2*k, 0, 7); g.fill();
+      g.fillStyle = "rgba(0,0,0,.18)"; g.fillRect(...T(.39, .49), S*.27*k, S*.2*k);
+      g.fillStyle = COL.chapel; g.fillRect(...T(.37, .46), S*.26*k, S*.2*k);
+      g.fillStyle = COL.roof; g.beginPath(); g.moveTo(...T(.33, .47)); g.lineTo(...T(.5, .31)); g.lineTo(...T(.67, .47)); g.closePath(); g.fill();
+      const [dx, dy] = T(.5, .57);
+      g.fillStyle = COL.wall; g.beginPath(); g.moveTo(...T(.47, .66)); g.lineTo(...T(.47, .57)); g.arc(dx, dy, S*.03*k, Math.PI, 0); g.lineTo(...T(.53, .66)); g.fill();
+      g.strokeStyle = COL.wall; g.lineWidth = S*.012*k; g.lineCap = "round";
+      g.beginPath(); g.moveTo(...T(.5, .31)); g.lineTo(...T(.5, .23)); g.moveTo(...T(.465, .26)); g.lineTo(...T(.535, .26)); g.stroke();
+    }
+
+    // タイルの境にうすい線（盤上でタイル1枚ずつが数えられる）
+    g.strokeStyle = COL.border; g.lineWidth = S*.016; g.strokeRect(S*.008, S*.008, S*.984, S*.984);
+  }
+
+  const hasRoad = vr => vr.pieces.some(p => p.kind === "R");
+  root.TileArt = { paint, COL, EM, cityShapes, cityAnchor, roadLine, hasRoad };
+})(typeof self !== "undefined" ? self : this);
+</script>
+<script>
+"use strict";
+const DATA = JSON.parse(document.getElementById("quiz-data").textContent);
+const LIB = DATA.tiles, PUZ = DATA.puzzles;
+const $ = id => document.getElementById(id);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const KIND_JA = {C: "城市", R: "道路", F: "草原", M: "修道院"};
+const LETTERS = "ABCD";
+// sel は選んだ手、peek はマウスを乗せているだけの手（盤面の表示は peek を優先）
+let idx = 0, sel = null, peek = null;
+const narrow = () => matchMedia("(max-width: 860px)").matches;
+let zoomed = narrow();  // スマホでは選択肢のまわりに寄って表示する
+const answers = {}, hinted = {};
+try { Object.assign(answers, JSON.parse(localStorage.getItem("cc_quiz") || "{}")); } catch (e) {}
+try { Object.assign(hinted, JSON.parse(localStorage.getItem("cc_quiz_hint") || "{}")); } catch (e) {}
+const save = () => { try {
+  localStorage.setItem("cc_quiz", JSON.stringify(answers));
+  localStorage.setItem("cc_quiz_hint", JSON.stringify(hinted));
+} catch (e) {} };
+
+// ---------- タイル描画（web/play.html と同じ描き方） ----------
+const EM = [[.5,0],[1,.5],[.5,1],[0,.5]];
+const HP = [[.25,0],[.75,0],[1,.25],[1,.75],[.75,1],[.25,1],[0,.75],[0,.25]];
+// 城市の形・ミープルの位置・道路の線は tile_art.js（絵と同じ形を使う）
+const cityShapes = TileArt.cityShapes;
+function anchorOf(p, variant) {
+  if (p.kind === "M") return [.5, .5];
+  if (p.kind === "C") return TileArt.cityAnchor(p.sides, TileArt.hasRoad(variant));
+  if (p.kind === "R") {
+    if (p.sides.length >= 2) {
+      const pts = p.sides.map(s => EM[s]);
+      const m = [pts.reduce((a,q)=>a+q[0],0)/pts.length, pts.reduce((a,q)=>a+q[1],0)/pts.length];
+      return [m[0]*.5 + .25, m[1]*.5 + .25];
+    }
+    const e = EM[p.sides[0]]; return [e[0] + (.5-e[0])*.6, e[1] + (.5-e[1])*.6];
+  }
+  const pts = p.halves.map(h => HP[h]);
+  const c = [pts.reduce((a,q)=>a+q[0],0)/pts.length, pts.reduce((a,q)=>a+q[1],0)/pts.length];
+  return [c[0] + (.5-c[0])*.3, c[1] + (.5-c[1])*.3];
+}
+const anchorCache = new Map();
+function anchors(t, v) {
+  const key = t + ":" + v;
+  if (anchorCache.has(key)) return anchorCache.get(key);
+  const vr = LIB[t].variants[v], res = vr.pieces.map(p => anchorOf(p, vr));
+  const dist = (a, b) => Math.hypot(a[0]-b[0], a[1]-b[1]);
+  vr.pieces.forEach((p, i) => {
+    if (p.kind !== "F") return;
+    const others = res.filter((_, j) => j !== i);
+    if (others.every(o => dist(o, res[i]) > .2)) return;
+    let best = res[i], bs = -1;
+    for (const h of p.halves) {
+      const c = [HP[h][0] + (.5-HP[h][0])*.2, HP[h][1] + (.5-HP[h][1])*.2];
+      const sc = Math.min(...others.map(o => dist(o, c)));
+      if (sc > bs) { bs = sc; best = c; }
+    }
+    res[i] = best;
+  });
+  anchorCache.set(key, res); return res;
+}
+const tileCache = new Map();
+function tileCanvas(t, v) {
+  const key = t + ":" + v;
+  if (tileCache.has(key)) return tileCache.get(key);
+  // 256px で描く（拡大・高解像度の画面でもにじまない）。絵柄は tile_art.js
+  const S = 256, c = document.createElement("canvas"); c.width = c.height = S;
+  const vr = LIB[t].variants[v];
+  TileArt.paint(c.getContext("2d"), S, vr);
+  tileCache.set(key, c); return c;
+}
+// 草原の農民は横に寝かせて描く（ボードゲームの慣習）
+function meeple(g, x, y, r, col, ghost, lying) {
+  g.save(); if (ghost) g.globalAlpha = .85;
+  if (lying) { g.translate(x, y); g.rotate(-Math.PI / 2); g.translate(-x, -y); }
+  g.fillStyle = col; g.strokeStyle = "#fff"; g.lineWidth = Math.max(1.5, r*.22);
+  g.beginPath(); g.arc(x, y - r*.9, r*.75, 0, 7); g.fill(); g.stroke();
+  g.beginPath(); g.moveTo(x - r*1.15, y + r*1.2); g.lineTo(x, y - r*.2); g.lineTo(x + r*1.15, y + r*1.2); g.closePath(); g.fill(); g.stroke();
+  g.restore();
+}
+// 選択肢のサムネイル（タイル＋ミープル）
+function optThumb(P, o, size) {
+  const c = document.createElement("canvas"); c.width = c.height = size * 2;
+  const g = c.getContext("2d"), [, , v, piece] = o.move;
+  g.drawImage(tileCanvas(P.current, v), 0, 0, size*2, size*2);
+  if (piece !== null) { const [ax, ay] = anchors(P.current, v)[piece]; meeple(g, ax*size*2, ay*size*2, size*.2, seatColor(P.player), false, isField(P.current, v, piece)); }
+  return c;
+}
+const isField = (t, v, pi) => LIB[t].variants[v].pieces[pi].kind === "F";
+const seatColor = p => css(p === 0 ? "--p0" : "--p1");
+
+// ---------- 盤面 ----------
+const cv = $("board"), ctx = cv.getContext("2d");
+let geo = null;
+function bounds(cells) {
+  const xs = cells.map(c => c[0]), ys = cells.map(c => c[1]);
+  return {x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys)};
+}
+// 盤面全体の範囲と、選択肢のマスのまわり（上下左右2マス）に寄った範囲
+function extents(P) {
+  const opts = P.options.map(o => [o.move[0], o.move[1]]);
+  const all = bounds(P.board.map(b => [b.x, b.y]).concat(opts)), o = bounds(opts), R = 2;
+  const focus = {x0: Math.max(all.x0, o.x0 - R), x1: Math.min(all.x1, o.x1 + R), y0: Math.max(all.y0, o.y0 - R), y1: Math.min(all.y1, o.y1 + R)};
+  const area = e => (e.x1 - e.x0 + 1) * (e.y1 - e.y0 + 1);
+  return {all, focus: area(focus) < area(all) * .7 ? focus : null};
+}
+function draw() {
+  const P = PUZ[idx]; if (!P) return;
+  const ex = extents(P), e = zoomed && ex.focus ? ex.focus : ex.all, nx = e.x1 - e.x0 + 1.6, ny = e.y1 - e.y0 + 1.6;
+  cv.style.aspectRatio = `${Math.max(.8, Math.min(1.5, nx / ny))}`;
+  const r = cv.getBoundingClientRect(), dpr = devicePixelRatio || 1, W = r.width, H = r.height;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+  const s = Math.min(W / nx, H / ny, 110);
+  const zb = $("btnZoom"); zb.hidden = !ex.focus; zb.textContent = e === ex.all ? "放大選項" : "顯示整個盤面";
+  const ox = W/2 - (e.x0 + e.x1 + 1) * s / 2, oy = H/2 + (e.y0 + e.y1) * s / 2 - s/2;
+  geo = {s, ox, oy};
+  const L = x => ox + x*s, T = y => oy - y*s;
+  for (const b of P.board) ctx.drawImage(tileCanvas(b.t, b.v), L(b.x), T(b.y), s, s);
+  for (const m of P.meeples) {
+    const b = P.board.find(q => q.x === m.x && q.y === m.y), [ax, ay] = anchors(b.t, b.v)[m.piece];
+    meeple(ctx, L(m.x) + ax*s, T(m.y) + ay*s, s*.1, seatColor(m.player), false, isField(b.t, b.v, m.piece));
+  }
+  const done = answers[P.id] !== undefined;
+  const cur = peek !== null ? peek : sel, show = cur !== null ? P.options[cur] : null;
+  const ink = css("--ink"), good = css("--good");
+  for (const [k, list] of cellGroups(P)) {
+    const [x, y] = k.split(",").map(Number);
+    if (show && show.move[0] === x && show.move[1] === y) continue;
+    const isBest = done && list.includes(P.best);
+    ctx.fillStyle = "rgba(255,255,255,.6)"; ctx.fillRect(L(x)+3, T(y)+3, s-6, s-6);
+    ctx.strokeStyle = isBest ? good : "#26342a"; ctx.lineWidth = isBest ? 3 : 2; ctx.setLineDash([5, 4]);
+    ctx.strokeRect(L(x)+3, T(y)+3, s-6, s-6); ctx.setLineDash([]);
+    ctx.fillStyle = "#1d2820"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    const label = list.map(i => LETTERS[i]).join("/");
+    ctx.font = `${Math.round(s * (label.length > 1 ? .22 : .34))}px ${css("--display")}`;
+    ctx.fillText(label, L(x) + s/2, T(y) + s/2);
+  }
+  if (show) {
+    const [x, y, v, piece] = show.move;
+    ctx.drawImage(tileCanvas(P.current, v), L(x), T(y), s, s);
+    ctx.strokeStyle = css("--gold"); ctx.lineWidth = 3; ctx.strokeRect(L(x)+1.5, T(y)+1.5, s-3, s-3);
+    if (piece !== null) { const [ax, ay] = anchors(P.current, v)[piece]; meeple(ctx, L(x) + ax*s, T(y) + ay*s, s*.11, seatColor(P.player), true, isField(P.current, v, piece)); }
+  }
+  $("legend").textContent = show ? `正在顯示 ${LETTERS[cur]}` : "虛線格子是選項";
+}
+function cellGroups(P) {
+  const m = new Map();
+  P.options.forEach((o, i) => { const k = o.move[0] + "," + o.move[1]; if (!m.has(k)) m.set(k, []); m.get(k).push(i); });
+  return m;
+}
+$("btnZoom").onclick = () => { zoomed = !zoomed; draw(); };
+cv.addEventListener("click", ev => {
+  const P = PUZ[idx]; if (!P || !geo) return;
+  const r = cv.getBoundingClientRect(), px = ev.clientX - r.left, py = ev.clientY - r.top;
+  const x = Math.floor((px - geo.ox) / geo.s), y = Math.floor((geo.oy - py) / geo.s) + 1;
+  const list = cellGroups(P).get(x + "," + y); if (!list) return;
+  const at = list.indexOf(sel);
+  select(list[(at + 1) % list.length]);
+});
+
+// ---------- 問題カード ----------
+function optLabel(o) {
+  const m = o.facts.meeple;
+  return m ? `米寶放在${m.kind_ja}` : "不放米寶";
+}
+function optSub(o) {
+  const f = o.facts, parts = [];
+  // 最後の1枚（ends_game）は、その手で終局の得点がどれだけ動くか
+  if (f.ends_game) parts.push(`終局預測：你 ${f.gain_me >= 0 ? "+" : "−"}${Math.abs(f.gain_me)} 分` + (f.gain_opp ? `，對手 ${f.gain_opp >= 0 ? "+" : "−"}${Math.abs(f.gain_opp)} 分` : ""));
+  else if (f.gain_me || f.gain_opp) parts.push(`放下後立即：你 +${f.gain_me} 分` + (f.gain_opp ? `，對手 +${f.gain_opp} 分` : ""));
+  if (f.meeple && f.meeple.returned) parts.push("米寶立即回來");
+  return parts.join(" ／ ") || "沒有立即得分";
+}
+const fmt = d => (d >= 0 ? "+" : "−") + Math.abs(d).toFixed(1);
+// 読み切りの点差（最後の1枚なら整数、引きが残ると .5 などになる）
+const fmtInt = d => (d >= 0 ? "+" : "−") + String(Math.round(Math.abs(d) * 10) / 10);
+function select(i) {
+  sel = i; peek = null; draw();
+  document.querySelectorAll(".opt").forEach((b, j) => b.classList.toggle("sel", j === i));
+  const go = $("btnGo"); if (go) go.disabled = sel === null;
+}
+function render() {
+  const P = PUZ[idx], card = $("card");
+  renderProgress();
+  if (!P) return renderFinal();
+  const ans = answers[P.id], done = ans !== undefined, me = P.player, op = 1 - me;
+  document.documentElement.style.setProperty("--me", seatColor(me));
+  document.documentElement.style.setProperty("--op", seatColor(op));
+  const colorJa = p => p === 0 ? "紅方" : "藍方";
+  card.innerHTML = `
+    <div class="eyebrow">${P.level === "intro" ? '<span class="lvl easy">入門</span>' : P.exact ? '<span class="lvl end">終局</span>' : '<span class="lvl">實戰</span>'}第 ${idx + 1} / ${PUZ.length} 題 · 第 ${P.turn} 手 · 牌堆剩 ${P.deck_left} 片</div>
+    <h2>${P.title}</h2>
+    <p class="prompt">${P.prompt} <b>${P.obj === "diff" ? "哪一手能讓終局分差最大？" : P.exact ? "哪一手的獲勝機率最高？" : "AI會選哪一手呢？"}</b></p>
+    <div class="situ">
+      <canvas id="curTile" width="152" height="152" aria-label="抽到的板塊"></canvas>
+      <div class="who me">你（${colorJa(me)}）<b>${P.scores[me]} 分</b>手上米寶 ${P.supply[me]}</div>
+      <div class="who op">對手（${colorJa(op)}）<b>${P.scores[op]} 分</b>手上米寶 ${P.supply[op]}</div>
+    </div>
+    <div class="opts" id="opts"></div>
+    <div id="after"></div>
+    <div class="row" id="actions"></div>
+    <details${P.exact ? " open" : ""}><summary>牌堆中剩下的板塊（公開資訊）</summary><div id="remain"></div></details>`;
+  $("curTile").getContext("2d").drawImage(tileCanvas(P.current, 0), 0, 0, 152, 152);
+  // 終局の問題（exact）は、点差の予想ではなく終局まで読み切った勝つ確率（win）で比べる。
+  // 勝ち負けが動かない局面（obj: "diff"）は、読み切った終局の点差（diff）で比べる
+  const val = o => P.obj === "diff" ? o.diff : P.exact ? o.win * 100 : o.diff;
+  const bestDiff = val(P.options[P.best]), worst = Math.min(...P.options.map(val));
+  P.options.forEach((o, i) => {
+    const b = document.createElement("button");
+    b.className = "opt"; b.type = "button";
+    if (done) b.classList.add(i === P.best ? "best" : i === ans ? "wrong" : "x");
+    const k = document.createElement("span"); k.className = "k"; k.textContent = LETTERS[i];
+    const t = document.createElement("span"); t.className = "t";
+    let html = optLabel(o);
+    if (!done && hinted[P.id]) html += `<small class="hint">${optSub(o)}</small>`;
+    if (done) {
+      html += `<small>${optSub(o)}</small>`;
+      const gap = val(o) - bestDiff, w = worst < bestDiff ? 35 + 65 * (val(o) - worst) / (bestDiff - worst) : 100;
+      html += P.obj === "diff"
+        ? `<small>終局分差（讀到終局） <b>${fmtInt(o.diff)}</b>${i === P.best ? "（最佳）" : `（比最佳少 ${Math.round(Math.abs(gap) * 10) / 10} 分）`}${i === ans ? " ← 你的答案" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`
+        : P.exact
+        ? `<small>獲勝機率（讀到終局） <b>${Math.round(val(o))}%</b>${i === P.best ? "（最佳）" : `（比最佳低 ${Math.round(Math.abs(gap))} 個百分點）`}${i === ans ? " ← 你的答案" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`
+        : `<small>AI的預測分差 <b>${fmt(o.diff)}</b>${i === P.best ? "（最佳）" : `（比最佳少 ${Math.abs(gap).toFixed(1)} 分）`}${i === ans ? " ← 你的答案" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`;
+      // 最強のAI（シャラクソンヌ）が見積もった勝つ見込み（scripts/recheck_puzzles.py --deep。答えもこのAIで確かめている）
+      if (o.ai_win != null) html += `<small>Sharakusonne 的獲勝機率 <b>${Math.round(o.ai_win * 100)}%</b></small>`;
+      if (o.note) html += `<small>${o.note}</small>`;
+    }
+    t.innerHTML = html;
+    b.append(k, optThumb(P, o, 23), t);
+    b.onclick = () => select(i);
+    // マウスを乗せると盤面に仮表示（押すまでは選択は変わらない）
+    b.onpointerenter = ev => { if (ev.pointerType === "mouse") { peek = i; draw(); } };
+    b.onpointerleave = () => { if (peek !== null) { peek = null; draw(); } };
+    $("opts").appendChild(b);
+  });
+  const act = $("actions");
+  if (!done) {
+    act.innerHTML = `<button class="btn primary" id="btnGo" disabled>選這一手</button>`
+      + (hinted[P.id] ? "" : `<button class="btn" id="btnHint">提示</button>`)
+      + `<span class="note">點選選項或盤面上的虛線格子，就會在盤面上預覽放置的樣子。<span class="keys">按鍵操作： <kbd>A</kbd>–<kbd>D</kbd> 選擇，<kbd>Enter</kbd> 確定，<kbd>←</kbd><kbd>→</kbd> 切換題目。</span></span>`;
+    if (hinted[P.id]) $("after").innerHTML = `<div class="hintbox"><b>提示</b> 每個選項都已顯示放下後立即獲得的分數。立即得分最多的手不一定最好。也想想米寶的數量，以及對對手城市與草原的影響。</div>`;
+    $("btnGo").onclick = decide;
+    if ($("btnHint")) $("btnHint").onclick = () => { hinted[P.id] = true; save(); render(); };
+  } else {
+    const ok = ans === P.best;
+    $("after").innerHTML = `<div class="explain">
+      <div class="verdict ${ok ? "ok" : "ng"}">${ok ? "答對了！" : P.exact ? `正確答案是 ${LETTERS[P.best]}` : `AI的答案是 ${LETTERS[P.best]}`}</div>
+      ${ok ? "" : `<p class="note">你的答案是 ${LETTERS[ans]}。點選選項，可以在盤面上比較各種放法。</p>`}
+      ${hinted[P.id] ? `<p class="note">這題是看了提示後解出的。</p>` : ""}
+      ${P.explain.map(p => `<p>${p}</p>`).join("")}
+      ${P.lesson ? `<p class="lesson">${P.lesson}</p>` : ""}</div>`;
+    act.innerHTML = `<button class="btn primary" id="btnNext">${idx + 1 < PUZ.length ? "下一題" : "查看結果"}</button><button class="btn" id="btnRetry">重新作答</button>`;
+    $("btnNext").onclick = () => go(idx + 1);
+    $("btnRetry").onclick = () => { delete answers[P.id]; delete hinted[P.id]; save(); sel = null; render(); };
+  }
+  const rem = $("remain");
+  LIB.forEach((t, i) => {
+    const d = document.createElement("div"); if (!P.remaining[i]) d.className = "zero";
+    const c = document.createElement("canvas"); c.width = c.height = 64; c.getContext("2d").drawImage(tileCanvas(i, 0), 0, 0, 64, 64);
+    d.append(c, document.createTextNode("×" + P.remaining[i])); rem.appendChild(d);
+  });
+  select(sel);
+}
+function decide() {
+  const P = PUZ[idx]; if (!P || sel === null || answers[P.id] !== undefined) return;
+  answers[P.id] = sel; save(); if (idx === TI) markDaily(); sel = P.best; render();
+  // 狭い画面では判定と解説が選択肢の下に出るので、そこまで送る
+  if (narrow()) $("after").scrollIntoView({behavior: "smooth", block: "start"});
+}
+function renderFinal() {
+  const n = PUZ.filter(p => answers[p.id] === p.best).length, a = PUZ.filter(p => answers[p.id] !== undefined).length;
+  $("card").innerHTML = `<div class="final"><div class="eyebrow">結果</div><div class="big">${n} / ${PUZ.length}</div>
+    <p>${a < PUZ.length ? `還有 ${PUZ.length - a} 題尚未作答。可以從上方的編號選擇。` : n >= PUZ.length * .75 ? "你的想法和AI相當接近。" : "重讀答錯題目的解說，就能看出AI的想法。"}</p>
+    <div class="row" style="justify-content:center"><button class="btn primary" id="btnAgain">從頭重新作答</button></div></div>`;
+  $("btnAgain").onclick = () => { for (const k in answers) delete answers[k]; for (const k in hinted) delete hinted[k]; save(); go(0); };
+  ctx.clearRect(0, 0, cv.width, cv.height); $("legend").textContent = "";
+}
+function renderProgress() {
+  renderDaily();
+  const nav = $("progress"); nav.innerHTML = "";
+  PUZ.forEach((p, i) => {
+    const b = document.createElement("button"); b.textContent = i + 1; b.type = "button";
+    b.setAttribute("aria-label", `第 ${i + 1} 題`);
+    const a = answers[p.id];
+    if (a !== undefined) b.className = a === p.best ? "ok" : "ng";
+    if (p.level === "intro") b.classList.add("easy");
+    if (i === idx) b.classList.add("cur");
+    b.onclick = () => go(i); nav.appendChild(b);
+  });
+  const a = PUZ.filter(p => answers[p.id] !== undefined);
+  if (a.length) {
+    const sc = document.createElement("span"); sc.className = "score";
+    sc.textContent = `答對 ${a.filter(p => answers[p.id] === p.best).length} / ${a.length}`;
+    nav.appendChild(sc);
+  }
+}
+function go(i) {
+  idx = i; peek = null; const P = PUZ[idx];
+  sel = P && answers[P.id] !== undefined ? P.best : null;
+  render(); if (P) draw();
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+window.addEventListener("resize", draw);
+document.addEventListener("keydown", ev => {
+  if (ev.ctrlKey || ev.metaKey || ev.altKey || /INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)) return;
+  const P = PUZ[idx], k = ev.key.toUpperCase();
+  if (k === "ARROWLEFT" && idx > 0) go(idx - 1);
+  else if (k === "ARROWRIGHT" && idx < PUZ.length) go(idx + 1);
+  else if (!P) return;
+  else if (LETTERS.includes(k) && LETTERS.indexOf(k) < P.options.length) select(LETTERS.indexOf(k));
+  else if ("1234".includes(k) && +k <= P.options.length) select(+k - 1);
+  else if (k === "ENTER" && ev.target.tagName !== "BUTTON") {
+    if (answers[P.id] === undefined) decide(); else go(idx + 1);
+  } else return;
+  ev.preventDefault();
+});
+// ---------- 每日一題（日付ごとに1問。URL の #today で直接開く） ----------
+// 見る人の地域の日付で、毎日1問を選ぶ。並びは問題の id から決まる固定の順（全問を一巡してから同じ問題に戻る）
+const dayKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const NOW = new Date(), TODAY = dayKey(NOW);
+const YDAY = dayKey(new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate() - 1));
+const idHash = s => { let h = 2166136261; for (const ch of s) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0; return h; };
+const TI = (() => {
+  const order = PUZ.map((p, i) => i).sort((a, b) => idHash(PUZ[a].id) - idHash(PUZ[b].id));
+  const days = Math.floor(Date.UTC(NOW.getFullYear(), NOW.getMonth(), NOW.getDate()) / 864e5);
+  return order[days % order.length];
+})();
+const daily = {last: "", streak: 0, best: 0};
+try { Object.assign(daily, JSON.parse(localStorage.getItem("cc_quiz_daily") || "{}")); } catch (e) {}
+function markDaily() {
+  if (daily.last === TODAY) return;
+  daily.streak = daily.last === YDAY ? daily.streak + 1 : 1;
+  daily.best = Math.max(daily.best || 0, daily.streak);
+  daily.last = TODAY;
+  try { localStorage.setItem("cc_quiz_daily", JSON.stringify(daily)); } catch (e) {}
+}
+function renderDaily() {
+  const box = $("daily"), P = PUZ[TI]; if (!P) { box.hidden = true; return; }
+  const doneToday = daily.last === TODAY, a = answers[P.id];
+  const streak = doneToday || daily.last === YDAY ? daily.streak : 0;
+  let h = `<b>每日一題</b><span>第 ${TI + 1} 題「${P.title}」</span>`;
+  if (doneToday && a !== undefined) h += `<span class="done">${a === P.best ? "答對了" : "已作答"}</span>`;
+  else if (idx !== TI) h += `<button class="btn" id="btnToday" type="button">${a !== undefined ? "重新作答" : "作答"}</button>`;
+  else if (a !== undefined) h += `<span class="streak">這題你之前解過。按下方的「重新作答」就會算進今天。</span>`;
+  const longest = daily.best !== streak ? `（最長 ${daily.best} 天）` : "";
+  if (streak) h += `<span class="streak">已連續作答 ${streak} 天${longest}</span>`;
+  else h += `<span class="streak">每天一題，依日期更換</span>`;
+  box.innerHTML = h;
+  const b = $("btnToday");
+  if (b) b.onclick = () => {
+    if (answers[P.id] !== undefined && !doneToday) { delete answers[P.id]; delete hinted[P.id]; save(); }
+    go(TI);
+  };
+}
+{ const ne = PUZ.filter(p => p.level === "intro").length, nx = PUZ.filter(p => p.exact).length;
+  let t = ne ? ` 第 1–${ne} 題是入門篇（虛線編號），之後是實戰篇。` : "";
+  if (nx) t += ` 最後 ${nx} 題是終局篇：在牌堆只剩少量板塊的局面中讀到終局，以獲勝機率最高的手為答案。`;
+  if (PUZ.some(p => p.obj === "diff")) t += ` 勝負已無法改變的局面，則以終局分差最大的手為答案。`;
+  $("levels").textContent = t; }
+go(location.hash === "#today" ? TI : Math.max(0, PUZ.findIndex(p => answers[p.id] === undefined)));
+</script>
+</body>
+</html>

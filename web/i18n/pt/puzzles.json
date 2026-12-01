@@ -1,0 +1,316 @@
+{
+ "s0t48": {
+  "src": "a2ad5aefb9f1",
+  "title": "Fechar a cidade ou a estrada?",
+  "prompt": "Você é o Azul. Comprou uma peça com borda de cidade e um cruzamento. Esta peça pode completar tanto a sua cidade quanto a sua estrada.",
+  "explain": [
+   "A resposta é fechar a cidade onde você tem dois meeples. Contando a peça que você coloca, ela vira uma cidade de 8 peças com 2 brasões, que vale (8 + 2) × 2 = 20 pontos no momento em que é completada. Os dois meeples também voltam.",
+   "As outras três jogadas colocam a peça no mesmo espaço em rotações diferentes. Cada uma fecha a estrada de 3 peças com 4 peças, valendo 4 pontos.",
+   "Completar a cidade também dá 3 pontos no fim ao camponês do campo que a toca (aqui, o Vermelho). Mesmo descontando isso, fechar a cidade é muito melhor."
+  ],
+  "lesson": "Quando dá para completar mais de uma coisa, compare primeiro os pontos. Uma cidade completada vale 2 por peça (e 2 por brasão); uma estrada, 1 por peça.",
+  "notes": [
+   "A cidade de 8 peças é completada e vale 20 pontos. Os dois meeples voltam.",
+   "A estrada é completada e vale 4 pontos. A cidade grande fica incompleta.",
+   "A estrada é completada e vale 4 pontos. A cidade grande fica incompleta.",
+   "A estrada é completada e vale 4 pontos. A cidade grande fica incompleta."
+  ]
+ },
+ "s18t15": {
+  "src": "383f41c411b2",
+  "title": "Uma cidade sem dono",
+  "prompt": "Você é o Vermelho. No tabuleiro há um pedacinho de cidade que ninguém ocupou ainda.",
+  "explain": [
+   "Fechar essa cidade com a peça que você comprou completa uma cidade de 2 peças. Ponha um meeple na parte de cidade da sua peça e você marca 4 pontos na hora.",
+   "Um meeple numa cidade completada volta na hora, então usá-lo não custa nada. Você poderia colocar a peça do mesmo jeito e pôr um camponês no campo, mas um camponês só volta quando a partida acaba.",
+   "Quando uma cidade desocupada está a uma peça de ser completada, a jogada básica é pôr seu meeple nela e simplesmente levar os pontos."
+  ],
+  "lesson": "Ponha um meeple numa cidade ou estrada no momento em que a completa: você pontua e o meeple volta na hora. Os pontos saem praticamente de graça.",
+  "notes": [
+   "A cidade pequena é completada e vale 4 pontos. O meeple volta na hora.",
+   "Um camponês no campo. Vale 3 pontos por enquanto, e o meeple nunca volta.",
+   "Começa uma cidade nova. Ainda faltam peças para completá-la.",
+   "Só coloca a peça. Nenhum ponto."
+  ]
+ },
+ "s0t58": {
+  "src": "52c8e2fa0ce8",
+  "title": "Onde construir o mosteiro?",
+  "prompt": "Você é o Azul, no fim da partida. Comprou um mosteiro com estrada. Você tem 2 meeples na mão.",
+  "explain": [
+   "Um mosteiro é completado quando os 8 espaços em volta estão preenchidos, valendo 9 pontos. Se ficar incompleto no fim, marca 1 + o número de peças em volta.",
+   "No lugar certo, 7 dos espaços em volta já estão preenchidos, então o monge vale 8 pontos assim que é colocado, e mais uma peça o completa. O outro candidato tem só 4 vizinhos preenchidos e, tão perto do fim, provavelmente não vai se completar.",
+   "Colocá-lo aqui também liga o campo do seu camponês ao campo do camponês do Vermelho, deixando os camponeses 1 contra 1. Com empate os dois pontuam integralmente, então você também ganha o campo de 6 pontos."
+  ],
+  "lesson": "Construa mosteiros onde os arredores já estão preenchidos. Assim o monge pontua quase com certeza.",
+  "notes": [
+   "Com monge. Vale 8 pontos agora, e mais uma peça o completa (9).",
+   "Mesmo lugar, mas sem monge. Você só ganha o campo empatado.",
+   "Um lugar com só 4 vizinhos preenchidos. Vale 5 pontos por enquanto."
+  ]
+ },
+ "s9t30": {
+  "src": "fc97248c6013",
+  "title": "Um meeple sobrando",
+  "prompt": "Você é o Azul, com um meeple na mão. Comprou uma peça com cidade em uma borda só.",
+  "explain": [
+   "Começar uma cidade nova é tentador, mas a resposta é não colocar meeple e fechar sua cidade de 3 peças.",
+   "Contando a peça que você coloca, ela vira uma cidade de 4 peças com 2 brasões: (4 + 2) × 2 = 12 pontos. O meeple da cidade também volta, então você fica com 2 na mão.",
+   "As outras jogadas usam seu último meeple para começar uma cidade nova. Isso vale só 1 ponto por enquanto, e o meeple fica preso até a cidade ser completada."
+  ],
+  "lesson": "Quando estiver com poucos meeples, recupere-os completando alguma coisa. Pontos e meeples voltam juntos.",
+  "notes": [
+   "A cidade é completada e vale 12 pontos, e o meeple volta. O camponês do Vermelho ganha 3, mas ainda compensa.",
+   "Começa uma cidade nova com seu último meeple. Vale 1 ponto por enquanto.",
+   "Começa uma cidade nova com seu último meeple. Vale 1 ponto por enquanto.",
+   "Começa uma cidade nova com seu último meeple. Vale 1 ponto por enquanto."
+  ]
+ },
+ "s23t43": {
+  "src": "c1da2a605fdd",
+  "title": "Usando um mosteiro com estrada",
+  "prompt": "Você é o Vermelho. Comprou um mosteiro com estrada. Sua estrada chegou a 7 peças. Você tem 1 meeple na mão.",
+  "explain": [
+   "No espaço certo, a estrada do mosteiro fecha a ponta da sua estrada de 7 peças, completando uma estrada de 8 peças que vale 8 pontos.",
+   "Ao mesmo tempo, você pode pôr um monge no mosteiro. 7 espaços em volta deste lugar estão preenchidos, então ele vale 8 pontos. Mesmo usando seu último meeple, o meeple da estrada volta, então você ainda terá um meeple no próximo turno.",
+   "Você poderia colocar no espaço vizinho e ficar só com o mosteiro, mas a estrada continuaria incompleta. Procure lugares em que uma peça lhe dá duas coisas."
+  ],
+  "lesson": "Um lugar em que uma única peça completa algo e ainda permite colocar um meeple novo é especialmente forte.",
+  "notes": [
+   "A estrada é completada e vale 8 pontos, e o monge vale mais 8.",
+   "A estrada é completada e vale 8 pontos. O mosteiro fica vazio.",
+   "O mosteiro vale 8 pontos, mas a estrada continua incompleta."
+  ]
+ },
+ "s29t30": {
+  "src": "18a0e2dd6406",
+  "title": "Uma cidade que dá para completar agora",
+  "prompt": "Você é o Azul. Comprou uma peça com cidade em uma borda só. À esquerda há uma cidade com brasão e com seu meeple, a uma peça de fechar.",
+  "explain": [
+   "A resposta é fechar a cidade da esquerda. Contando a peça que você coloca, uma cidade de 4 peças com 1 brasão é completada e marca (4 + 1) × 2 = 10 pontos na hora.",
+   "Você não tinha meeples na mão, mas o meeple da cidade completada volta, então você pode colocar de novo a partir do próximo turno.",
+   "As outras jogadas só aumentam uma cidade em uma peça e não marcam nada neste turno."
+  ],
+  "lesson": "Primeiro, procure algo que dá para completar agora. Você pontua, e seu meeple também volta.",
+  "notes": [
+   "A cidade de 4 peças com 1 brasão é completada e vale 10 pontos. O meeple volta.",
+   "Só aumenta uma cidade em uma peça. 0 pontos neste turno.",
+   "Só aumenta uma cidade em uma peça. 0 pontos neste turno.",
+   "Só aumenta uma cidade em uma peça. 0 pontos neste turno."
+  ]
+ },
+ "s33t32": {
+  "src": "1e2cea964761",
+  "title": "Quando você está sem meeples",
+  "prompt": "Você é o Azul. Comprou uma peça com borda de cidade e um entroncamento de três vias. Nem você nem o adversário têm meeples na mão.",
+  "explain": [
+   "A resposta é fechar a cidade com brasão onde está seu meeple. A cidade de 3 peças com 1 brasão é completada e vale (3 + 1) × 2 = 8 pontos, e um meeple volta.",
+   "Sem meeples você não consegue começar cidades nem estradas novas. Completar algo para recuperar um é a solução mais rápida.",
+   "Colocar na ponta da estrada do adversário completa a estrada do Vermelho e lhe dá 3 pontos."
+  ],
+  "lesson": "Quando não tiver meeples na mão, complete uma construção com seu meeple para recuperar um.",
+  "notes": [
+   "A cidade de 3 peças com 1 brasão é completada e vale 8 pontos. Um meeple volta.",
+   "Só completa uma estrada curta sem dono. 0 pontos.",
+   "Completa a estrada do adversário, dando-lhe 3 pontos.",
+   "Não completa nada. 0 pontos neste turno."
+  ]
+ },
+ "s44t24": {
+  "src": "9025928713f2",
+  "title": "Completar o mosteiro ou a cidade?",
+  "prompt": "Você é o Azul. Comprou uma peça com borda de cidade e uma estrada em curva. 7 dos 8 espaços em volta do seu mosteiro estão preenchidos, e sua cidade pequena também pode ser fechada com mais uma peça.",
+  "explain": [
+   "A resposta é preencher o último espaço em volta do mosteiro. O mosteiro é completado e vale 9 pontos, e o meeple volta.",
+   "Fechar a cidade pequena também pontua, mas é uma cidade de 2 peças sem brasão, então 2 × 2 = 4 pontos. Os 9 pontos do mosteiro são mais.",
+   "Esta jogada também deixa só um espaço vazio em volta do seu outro mosteiro, logo abaixo."
+  ],
+  "lesson": "Quando dá para completar duas coisas, compare os pontos. Um mosteiro completado vale 9.",
+  "notes": [
+   "O mosteiro é completado e vale 9 pontos. O meeple volta.",
+   "A cidade de 2 peças é completada e vale 4 pontos.",
+   "Só aumenta uma cidade. 0 pontos neste turno.",
+   "Só aumenta uma estrada. 0 pontos neste turno."
+  ]
+ },
+ "s60t17": {
+  "src": "fa7495778ae6",
+  "title": "Torne impossível completar a cidade do adversário",
+  "prompt": "Você é o Vermelho, sem meeples na mão. Perto do topo do tabuleiro, o Azul tem meeples em duas cidades. A da direita (2 peças, 1 brasão) precisa de só mais uma peça para ser completada.",
+  "explain": [
+   "A resposta é colocar a peça logo abaixo da cidade do Azul no canto superior esquerdo, prolongando essa cidade até o espaço vazio à direita dela. Esse espaço passa a precisar de uma peça com estrada em cima, cidade à direita, campo embaixo e cidade à esquerda, e não resta nenhuma peça com esse formato no monte.",
+   "Aquele espaço era a última abertura da cidade da direita do Azul. Antes da sua jogada, 2 peças do monte podiam preenchê-lo, e comprar uma delas deixaria o Azul completar a cidade e recuperar os pontos e o meeple. Depois desta jogada, nem a cidade da direita nem a cidade prolongada no canto superior esquerdo poderão ser completadas. Os 2 meeples do Azul ficam no tabuleiro até o fim.",
+   "A cidade do canto superior esquerdo cresce uma peça, mas uma cidade incompleta vale 1 ponto por peça no fim, então a projeção do Azul sobe só 1. As outras opções só prolongam uma das cidades pequenas do Vermelho em uma peça. Quando você está sem meeples e com poucas formas de pontuar, uma colocação que trava as cidades e os meeples do adversário funciona bem."
+  ],
+  "lesson": "Transforme a abertura de uma cidade do adversário num espaço que nenhuma peça restante consegue preencher, e essa cidade nunca será completada. Os meeples dela também nunca voltam.",
+  "notes": [
+   "Agora nenhuma das cidades do Azul pode ser completada. Os 2 meeples do Azul nunca voltam.",
+   "Prolonga uma cidade do Vermelho em uma peça (2 bordas abertas). A cidade do Azul continua a uma peça de ser completada.",
+   "Prolonga uma cidade do Vermelho em uma peça (2 bordas abertas). A cidade do Azul continua a uma peça de ser completada.",
+   "Prolonga uma cidade do Vermelho em uma peça (2 bordas abertas). A cidade do Azul continua a uma peça de ser completada."
+  ]
+ },
+ "s93t44": {
+  "src": "25cdb722620d",
+  "title": "Faça a cidade crescer fechando aberturas",
+  "prompt": "Você é o Azul, sem meeples na mão. Comprou uma peça de cidade diagonal com brasão. O Azul tem meeples em duas cidades: uma no canto superior esquerdo (2 peças, 1 brasão) e uma embaixo (3 peças, 1 brasão).",
+  "explain": [
+   "A resposta é colocar a peça logo à esquerda da cidade do canto superior esquerdo. Esse espaço tinha bordas de cidade em dois lados, e só 5 peças do monte cabiam nele. A peça que você comprou é uma delas.",
+   "A cidade do canto superior esquerdo passa a ter 4 peças e 2 brasões. Ela também incorpora um pedacinho de cidade sem dono logo abaixo, e suas bordas abertas caem de 2 para 1. O monte tem 13 peças que cabem na última abertura, então a conclusão está ficando próxima.",
+   "Colocar a peça na cidade de baixo também a deixa com 4 peças e 2 brasões, mas ela fica com 4 bordas abertas e longe de ser completada. Sem meeples na mão, vale a pena fazer crescer a cidade que você consegue terminar logo e recuperar seu meeple."
+  ],
+  "lesson": "Quando a mesma peça pode prolongar uma cidade em vários lugares, escolha o que reduz as bordas abertas (preenchendo o buraco complicado em que poucas peças cabem). A cidade fica mais perto de ser completada, e os pontos e o meeple voltam mais cedo.",
+  "notes": [
+   "A cidade do canto superior esquerdo fica com 4 peças, 2 brasões e só 1 borda aberta (13 peças cabem).",
+   "A cidade de baixo fica com 4 peças, 2 brasões e ainda 4 bordas abertas.",
+   "A cidade de baixo fica com 4 peças, 2 brasões e ainda 4 bordas abertas.",
+   "A cidade de baixo fica com 4 peças, 2 brasões e ainda 4 bordas abertas."
+  ]
+ },
+ "s81t29": {
+  "src": "ca6b2d02f747",
+  "title": "Mesmo espaço, para que lado girar?",
+  "prompt": "Você é o Vermelho, com um meeple na mão. Comprou uma peça com cidade num canto e uma estrada em curva. No canto superior direito há um pedacinho de cidade de uma peça que ninguém ocupou.",
+  "explain": [
+   "A resposta é encostar a peça no pedacinho de cidade do canto superior direito, formando uma cidade de 2 peças, e pôr seu meeple nessa cidade. Gire a peça de modo que a abertura da cidade fique voltada para o espaço vazio de cima, onde não há outras peças em volta.",
+   "O espaço de cima tem só uma condição, uma borda de cidade, então 23 peças do monte cabem nele. Gire a mesma peça para que a abertura fique voltada para baixo, e o espaço de baixo terá condições em três lados (cima, baixo e esquerda), então só 3 peças cabem. Um meeple numa cidade difícil de terminar fica muito tempo fora da sua mão.",
+   "Você poderia colocar a peça do mesmo jeito sem meeple, ou prolongar em uma peça a cidade do Vermelho no canto superior esquerdo, mas de qualquer forma perderia a chance de ocupar uma cidade nova com seu último meeple."
+  ],
+  "lesson": "No mesmo espaço, a rotação muda a facilidade de terminar uma cidade. Aponte a abertura da cidade para um espaço livre com poucas peças em volta: mais peças vão caber, então ela fecha com mais facilidade.",
+  "notes": [
+   "Meeple numa cidade de 2 peças, com a abertura voltada para o espaço livre de cima (23 peças cabem).",
+   "A mesma colocação sem meeple. A cidade fica sem dono.",
+   "Prolonga a cidade do Vermelho no canto superior esquerdo para 2 peças. Sem meeple.",
+   "Meeple numa cidade de 2 peças, com a abertura voltada para o espaço de baixo (só 3 peças cabem)."
+  ]
+ },
+ "s97t53": {
+  "src": "0f471a36e006",
+  "title": "Tome a cidade grande dividida",
+  "prompt": "Você é o Vermelho, sem meeples na mão. A cidade grande de baixo (9 peças, 4 brasões) tem um meeple vermelho e um azul. Logo abaixo dela há uma cidade pequena (2 peças, 1 brasão) com um meeple vermelho.",
+  "explain": [
+   "A resposta é colocar a peça entre a cidade grande e a cidade pequena do Vermelho, juntando as duas. A cidade sem dono de uma peça ao lado também se junta, formando uma cidade de 13 peças com 5 brasões.",
+   "A cidade unida tem 2 meeples vermelhos e 1 azul. Só o lado com mais meeples pontua uma cidade, então agora ela é só do Vermelho. Mesmo se a partida acabasse agora, uma cidade incompleta marca 1 por peça e 1 por brasão, então só o Vermelho ganha 18 pontos e o Azul não ganha nada com ela. Antes da jogada, Vermelho e Azul iam ganhar 13 pontos cada com a cidade de 9 peças e 4 brasões.",
+   "As outras opções só prolongam em uma peça uma cidade pequena e sem dono mais à direita."
+  ],
+  "lesson": "Numa cidade dividida, ligue outra cidade que tenha seu meeple para ficar com a maioria. A partir de um empate (os dois pontuam integralmente), você pode reduzir a parte do adversário a zero.",
+  "notes": [
+   "Forma uma cidade de 13 peças com 5 brasões, 2 vermelhos contra 1 azul, então só o Vermelho pontua. A projeção do Azul cai 13.",
+   "Só prolonga uma cidade sem dono para 2 peças.",
+   "Só prolonga uma cidade sem dono para 2 peças.",
+   "Só prolonga uma cidade sem dono para 2 peças."
+  ]
+ },
+ "eg_1004_g2_p68": {
+  "src": "36b8f43f66b6",
+  "title": "Bloqueie o lugar da virada",
+  "prompt": "Você é o Vermelho, e nenhum dos jogadores tem meeples. O placar está 52–39 e, se a partida acabasse agora, ficaria 89–88, então você lidera por só um ponto. Restam duas peças (um mosteiro e uma cidade com estrada). O adversário compra uma, e a outra vem para você como última peça.",
+  "explain": [
+   "A resposta é pôr a estrada em curva na borda direita. Nenhum ponto muda, mas a peça de cidade com estrada não cabe mais no espaço logo acima.",
+   "Com as outras jogadas, se o adversário comprar a cidade com estrada, ele a coloca nesse espaço e termina uma cidade pequena. Essa cidade faz divisa com um campo com camponês do Azul (3 cidades terminadas), então o Azul ganha 3 e vence por 91–89. Se ele comprar o mosteiro, você ainda vence, então sua chance é de 50%.",
+   "Depois da resposta, não resta nenhuma virada, seja qual for a peça que o adversário comprar, e a partida termina 90–89 para você. Sua chance de vitória é de 100%."
+  ],
+  "lesson": "Quando você lidera no final, preocupe-se menos com os seus pontos e feche primeiro os lugares onde as peças restantes do adversário poderiam virar a partida.",
+  "notes": [
+   "A peça de cidade com estrada não pode mais ir acima, então o lugar da virada sumiu. 100% de vitória.",
+   "Nenhum ponto muda. Se ele comprar a cidade com estrada, o campo do Azul ganha 3 e você perde. 50% de vitória.",
+   "Nenhum ponto muda. Se ele comprar a cidade com estrada, o campo do Azul ganha 3 e você perde. 50% de vitória."
+  ]
+ },
+ "eg_1002_g17_p68": {
+  "src": "5d40d46c00e4",
+  "title": "A cidade pequena vence a grande",
+  "prompt": "Você é o Vermelho, sem meeples na mão. O placar está 28–50 e, se a partida acabasse agora, ficaria 68–82, então você está atrás. Restam duas peças no monte (veja a lista abaixo). O adversário compra uma delas, e a outra vem para você como última peça.",
+  "explain": [
+   "A resposta é terminar a cidade pequena do Vermelho perto do topo (3 peças, 2 brasões). Ela vira uma cidade de 4 peças e 2 brasões que vale 12 pontos, e o meeple do Vermelho nela volta para a sua mão. A estrada da peça nova também se prolonga para a direita.",
+   "Se o adversário comprar a cidade diagonal com brasão, sua última peça é a estrada em curva. Coloque-a na ponta dessa estrada (logo à direita da resposta) e ponha na estrada o meeple que voltou: uma estrada de 5 peças, 5 pontos. O pequeno campo do seu camponês também se junta a um campo ao lado de duas cidades terminadas, somando 3 pontos, então a partida termina 83–82 e você vence. Se o adversário comprar a estrada em curva, a última cidade diagonal não lhe dá nada e você perde por 75–83. Sua chance de vitória é de 50%.",
+   "Terminar a cidade grande do Vermelho na borda esquerda (8 peças, 3 brasões) marca 22 na hora. Mas essa cidade também faz divisa com campos com camponeses do Azul, então a projeção do Azul sobe 6. Sua última peça não consegue preparar uma virada, e você perde por 83–88 seja qual for a peça."
+  ],
+  "lesson": "A maior conclusão nem sempre é a certa. No final, conte o caminho que recupera um meeple para sua última peça e os pontos que uma conclusão dá aos camponeses do adversário.",
+  "notes": [
+   "Termina uma cidade de 4 peças e 2 brasões por 12. O meeple volta para sua última peça. 50% de vitória.",
+   "Marca 22 na hora, mas dá 6 aos camponeses do Azul. Você perde seja qual for a peça.",
+   "Só soma 1 ponto à sua projeção. Nenhum jeito de preparar uma virada."
+  ]
+ },
+ "eg_1001_g35_p68": {
+  "src": "7c1c6c03e484",
+  "title": "Proteja o lugar da junção",
+  "prompt": "Você é o Vermelho, e nenhum dos jogadores tem meeples. O placar está 43–57 e, se a partida acabasse agora, ficaria 79–83, então você está atrás. Sua peça tem cidade em um lado só. Restam duas peças (uma estrada em curva e uma cidade com estrada); o adversário compra uma, e a outra vem para você como última peça.",
+  "explain": [
+   "A resposta é o espaço logo abaixo da ponta direita da cidade pequena do Vermelho (3 peças). Nenhum ponto muda, mas a estrada em curva não cabe mais no espaço vazio logo à esquerda dele (entre a cidade pequena do Vermelho e a cidade grande do Azul).",
+   "Se o adversário comprar a estrada em curva, sua última peça é a cidade com estrada. Coloque-a nesse espaço vazio: a cidade do Vermelho se junta à cidade de 7 peças do Azul, formando uma cidade de 11 peças com um meeple vermelho e um azul. Com meeples iguais os dois pontuam integralmente, então o Vermelho vai de 4 a 15 (+11) e o Azul de 10 a 15 (+5). A partida termina 90–88 para você. Se o adversário comprar a cidade com estrada, a última estrada em curva não faz nada e você perde por 79–83. Sua chance de vitória é de 50%.",
+   "Com as outras jogadas, se o adversário comprar a estrada em curva, ele a coloca no espaço da resposta e a cidade com estrada não cabe mais no espaço vazio. Você perde seja qual for a peça."
+  ],
+  "lesson": "Um lugar onde você pode se juntar à cidade grande do adversário é a semente de uma virada no final. Confira as peças restantes e dê forma a ele de modo que o adversário não consiga bloqueá-lo.",
+  "notes": [
+   "A estrada em curva não consegue mais preencher o espaço vazio, então sua última peça pode juntar as cidades. 50% de vitória.",
+   "Mais uma peça em volta de um mosteiro, 1 ponto. O lugar da junção é bloqueado, e você perde seja qual for a peça.",
+   "Mais uma peça em volta de um mosteiro, 1 ponto. O lugar da junção é bloqueado, e você perde seja qual for a peça."
+  ]
+ },
+ "eg_1001_g26_p68": {
+  "src": "6c6778dc1f68",
+  "title": "Junte primeiro dois camponeses",
+  "prompt": "Você é o Vermelho, e nenhum dos jogadores tem meeples. O placar está 30–41 e, se a partida acabasse agora, ficaria 66–73, então você está atrás. Sua peça é um mosteiro com estrada (você não tem meeple para colocar). Restam duas peças; o adversário compra uma, e a outra vem para você como última peça.",
+  "explain": [
+   "A resposta é o lugar no canto superior esquerdo que junta dois campos onde o Vermelho tem camponeses. O campo unido agora tem dois camponeses vermelhos. Nenhum ponto muda ainda.",
+   "Se o adversário comprar a peça toda de cidade, sua última peça é a estrada em curva. Coloque-a logo à esquerda da resposta: ela junta seu campo de dois camponeses com o campo logo abaixo, onde o Azul tem um camponês (2 cidades terminadas, 6 pontos). Só o lado com mais camponeses pontua um campo, então o campo unido (3 cidades terminadas, 9 pontos) é só do Vermelho. O Vermelho ganha 3 e o Azul perde 6, e a partida termina 69–67 para você. Se o adversário comprar a estrada em curva, a última peça de cidade não faz nada e você perde por 66–73. Sua chance de vitória é de 50%.",
+   "Com as outras jogadas, nem uma estrada em curva no fim consegue tomar o campo do Azul, e você perde por 66–73 seja qual for a peça."
+  ],
+  "lesson": "Camponeses são questão de número. Mesmo sem meeples, junte primeiro seus camponeses num só campo; assim a última peça pode tomar o campo do adversário.",
+  "notes": [
+   "Junta os campos dos camponeses do Vermelho num só, com 2 camponeses. Uma estrada em curva no fim então toma o campo do Azul. 50% de vitória.",
+   "Nenhuma mudança na projeção, e nenhum jeito de preparar uma virada.",
+   "Nenhuma mudança na projeção, e nenhum jeito de preparar uma virada."
+  ]
+ },
+ "eg_1002_g11_p67": {
+  "src": "545c84dc32d0",
+  "title": "Seu último meeple vai para a maioria do campo",
+  "prompt": "Você é o Azul, com 1 meeple na mão (o Vermelho não tem nenhum). Você lidera por 33–31, mas, se a partida acabasse agora, perderia por 70–78. O campo grande (4 cidades terminadas, 12 pontos) tem um camponês vermelho e um azul. Restam duas peças; o adversário compra uma, e a outra vem para você como última peça.",
+  "explain": [
+   "A resposta é colocar a estrada em curva no pequeno campo da esquerda e pôr ali seu último meeple como camponês. Esse campo ainda não toca nenhuma cidade terminada, então vale 0 por enquanto.",
+   "Se o adversário comprar a peça de cidade estreita, sua última peça é o mosteiro. Coloque-o logo acima da resposta: seu campo se junta ao campo grande, que agora tem 2 camponeses azuis e 1 vermelho. Os 12 pontos dele vão só para o Azul, a projeção do Vermelho cai 12 e a partida termina 70–66 para o Azul. Se o adversário comprar o mosteiro, a última cidade estreita não faz nada e você perde por 71–79. Sua chance de vitória é de 50%.",
+   "Pôr o meeple na estrada soma 4 à sua projeção, mas o campo grande continua empatado em 1 a 1, e você perde seja qual for a peça."
+  ],
+  "lesson": "Gaste seu último meeple para ficar com a maioria de um campo grande empatado, não em alguns pontos de estrada.",
+  "notes": [
+   "Um camponês agora, para que o último mosteiro possa se juntar ao campo grande. 50% de vitória.",
+   "Meeple na estrada, +4 na projeção. O campo continua empatado, e você perde seja qual for a peça.",
+   "Mais uma peça em volta dos dois mosteiros, +1 cada. Você perde seja qual for a peça."
+  ]
+ },
+ "hg_32fb2c41_p68": {
+  "src": "70640b4291a5",
+  "title": "Seu último meeple: no mosteiro?",
+  "prompt": "Este problema vem de uma partida contra uma pessoa. Você é o Vermelho, com 1 meeple na mão (o Azul também tem 1). O placar está 58–53, mas, se a partida acabasse agora, você perderia por 93–107. Você comprou um mosteiro sem estrada. Restam duas peças (uma estrada em curva e uma peça com uma borda de cidade); o adversário compra uma, e a outra vem para você como última peça.",
+  "explain": [
+   "A resposta é colocar o mosteiro no espaço vazio do canto superior direito (4 dos seus 8 vizinhos já estão preenchidos) e pôr nele seu último meeple como monge. Só o monge já vale 5 pontos.",
+   "O segredo é o espaço vazio duas casas à esquerda. Se uma estrada em curva vier por último e você a colocar ali, seu campo se une e ganha 15 pontos (o campo do Azul ganha 3). Se o adversário comprar a peça de cidade, a estrada em curva vem para você. Com o monge, a partida termina 116–110 (116–113 mesmo que o adversário ponha o último meeple numa cidade) e você vira e vence. Se o adversário comprar a estrada em curva, a última peça de cidade não consegue unir o campo e você perde por 101–107. Sua chance de vitória é de 50%.",
+   "Se você colocar o mosteiro no mesmo espaço mas guardar o meeple, unir o campo do mesmo jeito termina em 111–113 depois que o adversário põe o último meeple numa cidade. Sem os 5 pontos do monge faltam 2, e você perde seja qual for a peça. Na partida real, o jogador seguiu sem colocar o meeple aqui."
+  ],
+  "lesson": "No final, um meeple deixado na mão marca 0. Mesmo alguns pontos garantidos podem ser a margem de uma virada.",
+  "notes": [
+   "Monge, +5. Se o adversário comprar a peça de cidade, a última estrada em curva une seu campo e você vence. 50% de vitória.",
+   "Mesmo espaço, mas sem meeple. Unir o campo deixa você 2 pontos atrás, e você perde seja qual for a peça.",
+   "Monge no espaço vazio de baixo. Você perde seja qual for a peça (0% de vitória)."
+  ]
+ },
+ "hg_0165c01d_p70": {
+  "src": "118c1d690aba",
+  "title": "Última peça, último meeple",
+  "prompt": "Este problema vem de uma partida contra uma pessoa. Você é o Vermelho, com 1 meeple na mão (o Azul não tem nenhum). O placar está 59–28 e, se a partida acabasse agora, você lideraria por 95–84, então a vitória já está decidida. Você comprou a última peça da partida, uma estrada em curva.",
+  "explain": [
+   "A resposta é colocar a estrada em curva no espaço vazio do canto superior direito e pôr seu último meeple no campo como camponês. Só colocar a peça soma 2 à sua estrada e 1 ao seu mosteiro. O campo do camponês toca uma cidade terminada, então são mais 3. A partida termina 101–84, uma diferença de 17 pontos.",
+   "Depois da última peça não há mais turnos. Um meeple deixado na mão marca 0, mas um meeple no tabuleiro pontua no fim da partida se você tiver a maioria ali, mesmo numa estrada, cidade ou mosteiro incompletos, ou num campo. Se houver lugar para ele, colocá-lo é melhor.",
+   "No mesmo espaço sem meeple, a partida termina 98–84 (14 pontos). Pôr o meeple numa estrada no espaço vazio de baixo à esquerda termina 99–84 (15 pontos). Na partida real, o jogador terminou sem colocar o meeple."
+  ],
+  "lesson": "Mesmo com a última peça, coloque o meeple que está na sua mão. Um meeple não colocado no fim marca 0.",
+  "notes": [
+   "Mesmo espaço com camponês, +3. Termina com 17 pontos de diferença.",
+   "Mesmo espaço, sem meeple. Termina com 14 pontos de diferença.",
+   "Meeple na estrada no espaço vazio de baixo à esquerda. Termina com 15 pontos de diferença."
+  ]
+ }
+}

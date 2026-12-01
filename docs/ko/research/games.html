@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모두의 대국</title>
+<meta name="description" content="대전 페이지에서 연구용으로 보내 주신 사람과 AI의 대국 기보. 누르면 보드를 한 수씩 재생할 수 있습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root {
+  --bg: #f1f3ee; --paper: #ffffff; --ink: #1d2620; --muted: #5c6a60; --line: #d5dccf;
+  --field: #2f6b3a; --city: #9a6436; --red: #d64541; --blue: #2f6fd6; --board-bg: #e6e2d6;
+  --bar: #2f6b3a; --bar2: #a8c9ae; --draw: #b9c0b5;
+  --font-display: "Dela Gothic One", "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+  --font-num: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141a16; --paper: #1c241f; --ink: #e6ece6; --muted: #9aa89d; --line: #2e3a32;
+    --field: #7cc48a; --city: #d9a571; --red: #f06a62; --blue: #6c9cf0; --board-bg: #2a312c;
+    --bar: #6fbf7e; --bar2: #35583d; --draw: #56635a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141a16; --paper: #1c241f; --ink: #e6ece6; --muted: #9aa89d; --line: #2e3a32;
+  --field: #7cc48a; --city: #d9a571; --red: #f06a62; --blue: #6c9cf0; --board-bg: #2a312c;
+  --bar: #6fbf7e; --bar2: #35583d; --draw: #56635a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.85; padding-inline: 16px; padding-block: 0 64px; }
+.wrap { max-width: 760px; margin: 0 auto; }
+header.hero { padding-block: 40px 20px; display: grid; gap: 12px; }
+.eyebrow { font-size: 13px; letter-spacing: .12em; color: var(--muted); font-weight: 700; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 6vw, 44px); line-height: 1.25; margin: 0; }
+h1 .accent { color: var(--field); }
+.lede { margin: 0; max-width: 38em; }
+section { padding-block: 28px 4px; border-top: 1px solid var(--line); margin-top: 20px; display: grid; gap: 14px; }
+h2 { font-family: var(--font-display); font-weight: 400; font-size: 22px; margin: 0; }
+p { margin: 0; max-width: 38em; }
+.num { font-family: var(--font-num); font-weight: 500; }
+.tiles-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.stat { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; display: grid; gap: 2px; }
+.stat b { font-family: var(--font-num); font-weight: 500; font-size: 26px; line-height: 1.2; }
+.stat span { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.note { font-size: 14px; color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.tools label { font-size: 14px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+.tools select { font: inherit; font-size: 15px; min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); }
+ol.games { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+ol.games a { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 14px; align-items: center; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; color: var(--ink); text-decoration: none; min-height: 44px; }
+ol.games a:hover, ol.games a:focus-visible { border-color: var(--field); outline: none; }
+ol.games .no { font-family: var(--font-num); color: var(--muted); font-size: 14px; min-width: 5ch; }
+ol.games .sc { font-family: var(--font-num); font-weight: 500; font-size: 18px; }
+ol.games .sc .h { color: var(--red); }
+ol.games .sc .a { color: var(--blue); }
+ol.games .meta { font-size: 13.5px; color: var(--muted); grid-column: 2; }
+ol.games .res { font-size: 14px; font-weight: 700; grid-row: 1 / span 2; grid-column: 3; }
+ol.games .res.win { color: var(--field); }
+ol.games .go { color: var(--field); white-space: nowrap; }
+p a { color: var(--field); }
+.thanks { font-weight: 700; color: var(--field); }
+h3 { font-size: 17px; margin: 8px 0 0; }
+.tools input { font: inherit; font-size: 15px; width: 6em; min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); }
+.tools button { font: inherit; font-size: 15px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); cursor: pointer; }
+.pager { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.pager button { font: inherit; font-size: 15px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); cursor: pointer; }
+.pager button:disabled { opacity: .4; cursor: default; }
+.pager .num { font-size: 14px; color: var(--muted); white-space: nowrap; }
+.empty { background: var(--paper); border: 1px dashed var(--line); border-radius: 6px; padding: 16px; }
+.next { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.next a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--field); color: var(--paper); text-decoration: none; font-weight: 700; }
+.next a.sub { background: var(--paper); color: var(--ink); border: 1px solid var(--line); }
+.bars { display: grid; gap: 6px; }
+.bar { display: grid; grid-template-columns: minmax(0, 15em) 1fr auto; gap: 10px; align-items: center; font-size: 14.5px; }
+.bar .track { display: block; height: 12px; background: var(--line); border-radius: 999px; overflow: hidden; }
+.bar .fill { display: block; height: 100%; background: var(--bar); border-radius: 999px; }
+.bar .v { font-family: var(--font-num); font-size: 14px; min-width: 4.5em; text-align: right; }
+.lead { font-weight: 700; }
+@media (max-width: 520px) { .bar { grid-template-columns: 1fr auto; } .bar .track { grid-column: 1 / -1; grid-row: 2; } }
+
+nav.site { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+nav.site .home { font-weight: 700; margin-right: 6px; color: var(--ink); text-decoration: none; }
+nav.site .groups { display: contents; }
+nav.site a.p { color: var(--muted); text-decoration: none; padding: 3px 10px; border-radius: 999px; }
+nav.site a.p:hover, nav.site a.p:focus-visible { color: var(--ink); background: var(--paper); outline: none; }
+nav.site a.p[aria-current] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--field); border-radius: 0; }
+nav.site a.play { margin-left: auto; color: var(--paper); background: var(--field); font-weight: 700; text-decoration: none; padding: 3px 14px; border-radius: 999px; }
+nav.site a.play:hover, nav.site a.play:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
+nav.site a.play[aria-current] { outline: 2px solid var(--ink); outline-offset: 2px; }
+nav.site a.lang { border: 1px solid var(--line); border-radius: 999px; }
+nav.site .sub { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px 6px; padding-top: 6px; margin-top: 4px; border-top: 1px dashed var(--line); font-size: 13.5px; }
+nav.site .sub a { color: var(--muted); text-decoration: none; padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
+nav.site .sub a:hover, nav.site .sub a:focus-visible { color: var(--ink); border-color: var(--field); outline: none; }
+nav.site .sub a[aria-current="page"] { color: var(--paper); background: var(--field); border-color: var(--field); }
+@media (pointer: coarse) { nav.site a { min-height: 44px; display: inline-flex; align-items: center; } }
+@media (max-width: 480px) { nav.site { gap: 4px; } nav.site .home { margin-right: 2px; } nav.site a.p { padding-inline: 6px; } nav.site a.play { padding-inline: 10px; } nav.site a.lang { padding-inline: 8px; font-size: 12.5px; } nav.site .sub { gap: 4px; } nav.site .sub a { padding-inline: 9px; } }
+/* 共通: 見出しを語の切れ目で折り返す・開閉の見出しを押しやすく */
+h1, h2, h3 { word-break: auto-phrase; overflow-wrap: anywhere; hyphens: auto; }
+code { overflow-wrap: anywhere; }
+summary { padding-block: 6px; }
+/* 共通: ページ下の支援リンク（Ko-fi）。目立ちすぎないよう枠線だけのボタンにする */
+.support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
+.support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
+.support a.terms { margin-left: auto; color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+
+</style>
+<style id="page-aids">
+nav.pagetoc { margin: 18px 0 8px; padding: 12px 0; border-block: 1px solid var(--line); }
+nav.pagetoc .h { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: var(--muted); margin: 0 0 8px; }
+nav.pagetoc ol { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+nav.pagetoc a { display: inline-flex; align-items: center; min-height: 32px; padding: 2px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; }
+nav.pagetoc a:hover, nav.pagetoc a:focus-visible { border-color: var(--field); outline: none; }
+@media (pointer: coarse) { nav.pagetoc a { min-height: 44px; } }
+section[id], [id="page-toc"] { scroll-margin-top: 12px; }
+a.totop { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 50; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; box-shadow: 0 2px 10px rgba(0,0,0,.15); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s, transform .2s, visibility .2s; }
+a.totop.on { opacity: 1; visibility: visible; transform: none; }
+a.totop:hover, a.totop:focus-visible { border-color: var(--field); outline: none; }
+@media print { a.totop { display: none; } }
+@media (prefers-reduced-motion: reduce) { a.totop { transition: none; } html { scroll-behavior: auto; } }
+nav.nextread { margin-top: 40px; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+nav.nextread a { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); text-decoration: none; }
+nav.nextread a:hover, nav.nextread a:focus-visible { border-color: var(--field); outline: none; }
+nav.nextread .k { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; color: var(--muted); }
+nav.nextread .t { display: block; font-size: 17px; font-weight: 700; margin: 2px 0 4px; }
+nav.nextread .d { display: block; font-size: 14px; color: var(--muted); }
+nav.nextread a.next { border-color: var(--field); }
+</style><meta property="og:type" content="website"><meta property="og:site_name" content="카르카손 입문"><meta property="og:title" content="모두의 대국"><meta property="og:description" content="대전 페이지에서 연구용으로 보내 주신 사람과 AI의 대국 기보. 누르면 보드를 한 수씩 재생할 수 있습니다."><meta property="og:url" content="https://satou-aaaaa.github.io/carcassonne-research/ko/research/games.html"><meta property="og:image" content="https://satou-aaaaa.github.io/carcassonne-research/en/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ko_KR"><meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ja" href="https://satou-aaaaa.github.io/carcassonne-research/research/games.html"><link rel="alternate" hreflang="en" href="https://satou-aaaaa.github.io/carcassonne-research/en/research/games.html"><link rel="alternate" hreflang="de" href="https://satou-aaaaa.github.io/carcassonne-research/de/research/games.html"><link rel="alternate" hreflang="fr" href="https://satou-aaaaa.github.io/carcassonne-research/fr/research/games.html"><link rel="alternate" hreflang="es" href="https://satou-aaaaa.github.io/carcassonne-research/es/research/games.html"><link rel="alternate" hreflang="it" href="https://satou-aaaaa.github.io/carcassonne-research/it/research/games.html"><link rel="alternate" hreflang="pt" href="https://satou-aaaaa.github.io/carcassonne-research/pt/research/games.html"><link rel="alternate" hreflang="nl" href="https://satou-aaaaa.github.io/carcassonne-research/nl/research/games.html"><link rel="alternate" hreflang="pl" href="https://satou-aaaaa.github.io/carcassonne-research/pl/research/games.html"><link rel="alternate" hreflang="ru" href="https://satou-aaaaa.github.io/carcassonne-research/ru/research/games.html"><link rel="alternate" hreflang="zh-Hans" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hans/research/games.html"><link rel="alternate" hreflang="zh-Hant" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hant/research/games.html"><link rel="alternate" hreflang="ko" href="https://satou-aaaaa.github.io/carcassonne-research/ko/research/games.html"><link rel="alternate" hreflang="x-default" href="https://satou-aaaaa.github.io/carcassonne-research/en/research/games.html">
+<script>(function(){var K="site-lang",cur="ko",H={"ja": "../../research/games.html", "en": "../../en/research/games.html", "de": "../../de/research/games.html", "fr": "../../fr/research/games.html", "es": "../../es/research/games.html", "it": "../../it/research/games.html", "pt": "../../pt/research/games.html", "nl": "../../nl/research/games.html", "pl": "../../pl/research/games.html", "ru": "../../ru/research/games.html", "zh-Hans": "../../zh-hans/research/games.html", "zh-Hant": "../../zh-hant/research/games.html"},s=null;function pick(l){l=(l||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))l='zh-hant';else if(/^zh/.test(l))l='zh-hans';else l=l.split('-')[0];var c=[cur].concat(Object.keys(H));for(var i=0;i<c.length;i++)if(c[i].toLowerCase()===l)return c[i];return null}try{s=localStorage.getItem(K)}catch(e){}if(!/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)){var want=s&&(s===cur||H[s])?s:null;if(!want){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];for(var j=0;j<ls.length&&!want;j++)want=pick(ls[j]);want=want||'en'}if(want!==cur&&H[want]){location.replace(H[want]+location.search+location.hash);return}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(a)try{localStorage.setItem(K,a.getAttribute('data-lang'))}catch(e){}var d=document.querySelectorAll('details.langs[open]');for(var k=0;k<d.length;k++)if(!d[k].contains(e.target))d[k].open=false})})();</script>
+<style id="lang-menu">
+details.langs { position: relative; display: inline-block; }
+details.langs > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 3px 10px; border: 1px solid var(--line, #ccc); border-radius: 999px; color: var(--muted, #555); white-space: nowrap; }
+details.langs > summary::-webkit-details-marker { display: none; }
+details.langs > summary::after { content: "▾"; font-size: .8em; }
+details.langs > summary:hover, details.langs > summary:focus-visible { color: var(--ink, #222); border-color: var(--field, #6a8f3a); outline: none; }
+details.langs .langmenu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 100; display: grid; grid-template-columns: repeat(2, minmax(max-content, 1fr)); gap: 2px; padding: 6px; background: var(--paper, #fff); border: 1px solid var(--line, #ccc); border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.18); max-width: calc(100vw - 32px); }
+details.langs .langmenu a { display: flex; align-items: center; min-height: 36px; padding: 2px 12px; border-radius: 8px; color: var(--ink, #222); text-decoration: none; white-space: nowrap; font-size: 14px; }
+details.langs .langmenu a:hover, details.langs .langmenu a:focus-visible { background: var(--line, #eee); outline: none; }
+details.langs .langmenu a[aria-current] { font-weight: 700; box-shadow: inset 3px 0 0 var(--field, #6a8f3a); }
+@media (pointer: coarse), (max-width: 480px) { details.langs > summary, details.langs .langmenu a { min-height: 44px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="site" aria-label="사이트의 페이지"><a class="home" href="../">카르카손 입문</a><a class="p" href="../learn/">강좌</a><a class="p" href="./" aria-current="true">연구</a><a class="play" href="../play.html">AI와 대전</a><details class="langs p lang"><summary aria-label="언어: 한국어"><span aria-hidden="true">🌐</span>한국어</summary><div class="langmenu" role="group" aria-label="언어"><a href="../../research/games.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../en/research/games.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../../de/research/games.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../fr/research/games.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../es/research/games.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../it/research/games.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../../pt/research/games.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../../nl/research/games.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../../pl/research/games.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../../ru/research/games.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../../zh-hans/research/games.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../../zh-hant/research/games.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="games.html" hreflang="ko" lang="ko" data-lang="ko" aria-current="true">한국어</a></div></details><div class="sub" role="group" aria-label="이 부의 페이지"><a href="./">목차</a><a href="stats.html">데이터로 보기</a><a href="games.html" aria-current="page">모두의 대국</a></div></nav>
+<header class="hero">
+  <div class="eyebrow">COMMUNITY GAMES</div>
+  <h1>모두의 <span class="accent">대국</span></h1>
+  <p class="lede">대전 페이지에서 플레이한 분들이 연구용으로 보내 주신 AI와의 대국입니다. 누르면 대전 페이지가 열리고, 보드를 ◀ ▶로 한 수씩, 또는 “⏵ 자동”으로 이어서 재생할 수 있습니다. 이름 등 개인 정보는 들어 있지 않습니다.</p>
+  <p class="thanks">기보를 보내 주신 모든 분께, 연구에 협력해 주셔서 감사합니다.</p>
+</header>
+<nav class="pagetoc" id="page-toc" aria-labelledby="page-toc-h"><p class="h" id="page-toc-h">이 페이지의 목차</p><ol><li><a href="#summary">요약</a></li><li><a href="#findings">연구 노트: 사람과의 대국에서 알게 된 것</a></li><li><a href="#list">대국 목록</a></li><li><a href="#use">보내 주신 기보의 쓰임</a></li><li><a href="#data">데이터를 내려받아 쓰기</a></li><li><a href="#how">대국을 보내려면·내 대국을 보려면</a></li></ol></nav>
+
+<section id="summary">
+  <h2>요약</h2>
+  <div class="tiles-row" id="stats"></div>
+</section>
+
+<section id="findings">
+  <h2>연구 노트: 사람과의 대국에서 알게 된 것</h2>
+  <p>도착한 대국의 사람의 수를 한 수씩 대전 페이지의 “강함” AI로 채점하고 있습니다(“힌트”와 같은 채점). AI의 추정으로 <span class="num">3</span>점 이상 손해 본 수를 "실수"로 세어, 어떤 장면에서 손해 보기 쉬운지 정리합니다. 새 대국이 도착할 때마다 자동으로 다시 셉니다. AI의 추정에도 오차가 있으므로, 한 수마다의 점수는 참고치입니다.</p>
+  <p class="note" id="fNote"></p>
+  <p class="lead" id="fLead"></p>
+  <div class="tiles-row" id="fStats"></div>
+  <div id="fBody">
+  <h3>실수의 종류(AI의 최선수와의 차이)</h3>
+  <div class="bars" id="fCats"></div>
+  <h3>시기별 실수 비율</h3>
+  <div class="bars" id="fPhases"></div>
+  <h3>크게 손해 본 수(누르면 그 수 직전부터 재생)</h3>
+  <ol class="games" id="fWorst"></ol>
+  <h3>AI의 약점 찾기</h3>
+  <p id="fAi"></p>
+  <ol class="games" id="fMis"></ol>
+  </div>
+  <p class="note" id="fMeta"></p>
+</section>
+
+<section id="list">
+  <h2>대국 목록</h2>
+  <div class="tools">
+    <label>AI의 강도 <select id="fLevel"><option value="">전체</option></select></label>
+    <label>결과 <select id="fRes"><option value="">전체</option><option value="win">사람 승리</option><option value="loss">AI 승리</option><option value="draw">무승부</option></select></label>
+    <label>정렬 <select id="fSort"><option value="new">최신순</option><option value="old">오래된 순</option><option value="diff">사람의 점수 차가 큰 순</option></select></label>
+  </div>
+  <form class="tools" id="jump"><label>번호로 열기 # <input id="jumpNo" type="number" min="1" inputmode="numeric"></label><button type="submit">재생</button></form>
+  <p class="note" id="count" aria-live="polite"></p>
+  <ol class="games" id="games"></ol>
+  <nav class="pager" id="pager" aria-label="대국 목록 페이지" hidden>
+    <button type="button" id="pgPrev">← 이전 30국</button>
+    <span class="num" id="pgNow"></span>
+    <button type="button" id="pgNext">다음 30국 →</button>
+  </nav>
+  <p class="empty" id="empty" hidden>아직 도착한 대국이 없습니다. 대전 페이지에서 한 판 둔 뒤, 게임이 끝나고 "기보 보내기"로 보내 주세요.</p>
+  <p class="note" id="loadErr" hidden>대국 목록을 불러오지 못했습니다. 잠시 후 다시 열어 주세요.</p>
+</section>
+
+<section id="use">
+  <h2>보내 주신 기보의 쓰임</h2>
+  <div class="tiles-row" id="useStats"></div>
+  <p>사람의 수는 AI의 수와 두는 방식이 달라서, AI가 아직 모르는 상황을 알려 줍니다. 도착한 기보의 상황은 매번 자기 대국 학습에 섞고 있습니다. 사람의 수 다음에 AI의 추정이 크게 떨어진 장면(AI가 읽지 못한 수)은 <a href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/docs/results/human_games.md">약점 보고서</a>(GitHub, 일본어)에 정리해 AI를 고치는 단서로 삼고 있습니다.</p>
+</section>
+
+<section id="data">
+  <h2>데이터를 내려받아 쓰기</h2>
+  <p>모은 기보는 누구나 내려받아 연구나 학습에 쓸 수 있습니다. 라이선스는 <a href="https://creativecommons.org/licenses/by/4.0/deed.en">CC BY 4.0</a>입니다(출처를 밝히면 영리 목적이나 가공해서도 쓸 수 있습니다. 표시 예: "carcassonne-research 사람과의 대국 데이터(CC BY 4.0)"와 이 사이트로의 링크).</p>
+  <div class="next">
+    <a href="../../human_games.json" download>전체 대국 내려받기(JSON)</a>
+    <a class="sub" href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/data/human_games.jsonl">원본 파일(GitHub, 한 줄에 한 판)</a>
+  </div>
+  <p class="note">한 판의 형식: <code>v</code> 버전(1), <code>deck</code> 타일 더미의 순서(기본판에서 시작 타일을 뺀 71장, 타일 종류 번호), <code>moves</code> 둔 수 [x, y, 방향, 미플을 놓은 곳(−1은 놓지 않음)], <code>human_seat</code> 사람의 자리(0 선, 1 후), <code>level</code> AI의 강도, <code>ai</code> AI의 버전, <code>coach</code> 초보자 모드, <code>hints</code> 힌트 횟수, <code>undos</code> 무르기 횟수, <code>scores</code> 최종 점수 [선, 후]. 타일 종류 번호는 <a href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/data/tiles.json">data/tiles.json</a>의 순서(0부터)입니다. 기보는 지우지 않고 남기며, 일주일에 한 번 다른 곳(GitHub의 Release)에도 백업합니다.</p>
+  <p class="note">보내기 전에 <a href="../terms.html">이용 약관·데이터 처리</a>를 읽어 주세요. 보낸 기보는 공개되며, 나중에 지울 수 없습니다.</p>
+</section>
+
+<section id="how">
+  <h2>대국을 보내려면·내 대국을 보려면</h2>
+  <p>대전 페이지에서 한 판을 마치면 결과 칸에 “약관에 동의하고 보내기(계정 불필요)”가 나옵니다. 도착한 기보는 규칙대로인지 확인한 뒤 매일 아침 이 목록에 추가합니다. 보내는 것은 타일 더미·둔 수·점수·AI의 강도뿐이며, 이름은 들어가지 않습니다.</p>
+  <p>보낼지는 자유입니다. 보내지 않아도 대전과 내 대국 재생은 지금처럼 쓸 수 있습니다.</p>
+  <p>내 대국은 보내지 않아도 대전 페이지의 "기보 재생"에서 볼 수 있습니다(이 브라우저에 최근 20국이 남습니다). "재생 링크 복사"로 친구에게 보여 줄 수도 있습니다.</p>
+  <div class="next">
+    <a href="../play.html">AI와 대전하기</a>
+    <a class="sub" href="../learn/ai_tips.html">강한 AI에게 배우는 요령</a>
+  </div>
+</section>
+<nav class="nextread" aria-label="이전·다음 페이지"><a class="next" href="../play.html"><span class="k">다음</span><span class="t">AI와 대전</span><span class="d">브라우저에서 바로 강한 AI와 대전합니다.</span></a></nav>
+<div class="support">이 사이트가 도움이 되었다면 제작자를 응원할 수 있습니다.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Ko-fi로 응원하기</a><a class="terms" href="../terms.html">이용 약관·데이터 처리</a></div>
+</div>
+<script>
+// 送ってもらった棋譜の一覧（scripts/human_games.py report が docs/human_games/index.json に書く軽い表。1局1行で
+// [強さ, 人の席, 人の得点, AIの得点, 手数, ヒント等あり]）。何千局になっても重くならないよう、30局ずつ並べる。
+// 英語版（docs/en/）からは一つ上を読む。재생は対戦ページ（play.html#replay=番号、1始まり）が、その局の入ったファイルだけ読む
+(() => {
+  const EN = document.documentElement.lang !== "ja";  // 日本語以外のページは docs/<言語>/ にあるので ../ から読む
+  const SRC = EN ? "../../human_games/index.json" : "../human_games/index.json";
+  const LEVELS = {strong: "강함", standard: "표준", greedy: "쉬움", deep: "Sharakusonne"};
+  const PAGE = 30;
+  const $ = id => document.getElementById(id);
+  const stat = (big, label) => `<div class="stat"><b>${big}</b><span>${label}</span></div>`;
+  const fmt = n => n.toLocaleString(document.documentElement.lang === "en" ? "en-US" : document.documentElement.lang);
+  let games = [], page = 0;
+  const diff = r => r[2] - r[3];
+  const resOf = r => diff(r) > 0 ? "win" : diff(r) < 0 ? "loss" : "draw";
+  function draw(keepPage) {
+    const lv = $("fLevel").value, rs = $("fRes").value, sort = $("fSort").value;
+    let list = [];
+    for (let i = 0; i < games.length; i++) {
+      const r = games[i];
+      if ((!lv || r[0] === lv) && (!rs || resOf(r) === rs)) list.push(i);
+    }
+    if (sort === "new") list.reverse();
+    else if (sort === "diff") list.sort((a, b) => diff(games[b]) - diff(games[a]) || b - a);
+    const pages = Math.max(1, Math.ceil(list.length / PAGE));
+    if (!keepPage) page = 0;
+    page = Math.min(Math.max(page, 0), pages - 1);
+    const from = page * PAGE, shown = list.slice(from, from + PAGE);
+    const html = [];
+    for (const i of shown) {
+      const r = games[i], d = diff(r);
+      const res = d > 0 ? "사람 승리" : d < 0 ? "AI 승리" : "무승부";
+      const seat = r[1] === 0 ? "사람이 선" : "사람이 후";
+      html.push(`<li><a href="../play.html#replay=${i + 1}"><span class="no">#${i + 1}</span>` +
+        `<span class="sc"><span class="h">사람 ${r[2]}</span> − <span class="a">AI ${r[3]}</span></span>` +
+        `<span class="res${d > 0 ? " win" : ""}">${res}</span>` +
+        `<span class="meta">AI: ${LEVELS[r[0]] || r[0]} · ${seat} · ${r[4]}수 <span class="go">▶ 재생</span></span></a></li>`);
+    }
+    $("games").innerHTML = html.join("");
+    $("count").textContent = !games.length ? "" : !list.length ? "조건에 맞는 대국이 없습니다." :
+      `${fmt(list.length)}국 중 ${fmt(from + 1)}~${fmt(from + shown.length)}번째 표시`;
+    $("pager").hidden = pages <= 1;
+    $("pgNow").textContent = `${page + 1} / ${pages}`;
+    $("pgPrev").disabled = page === 0; $("pgNext").disabled = page >= pages - 1;
+    $("empty").hidden = games.length > 0;
+    $("jump").hidden = games.length === 0;
+  }
+  function go(step) {
+    page += step; draw(true);
+    $("list").scrollIntoView({block: "start"});
+  }
+  $("pgPrev").onclick = () => go(-1); $("pgNext").onclick = () => go(1);
+  $("jump").onsubmit = e => {
+    e.preventDefault();
+    const n = parseInt($("jumpNo").value, 10);
+    if (!(n >= 1 && n <= games.length)) { $("jumpNo").setCustomValidity(`1~${games.length} 사이의 번호를 넣어 주세요`); $("jumpNo").reportValidity(); return; }
+    location.href = `../play.html#replay=${n}`;
+  };
+  $("jumpNo").oninput = e => e.target.setCustomValidity("");
+  function summary() {
+    const n = games.length;
+    const win = games.filter(r => diff(r) > 0).length;
+    const avg = n ? games.reduce((s, r) => s + diff(r), 0) / n : 0;
+    $("stats").innerHTML = stat(fmt(n), "도착한 대국") + stat(n ? Math.round(100 * win / n) + "%" : "−", "사람의 승률") +
+      stat(n ? (avg > 0 ? "+" : "") + avg.toFixed(1) : "−", "사람 기준 평균 점수 차");
+    const pos = games.reduce((s, r) => s + r[4], 0);
+    $("useStats").innerHTML = stat(fmt(pos), "학습에 섞은 상황") + stat(fmt(n), "약점 찾기에 쓴 대국");
+    $("jumpNo").max = n;
+    for (const k of Object.keys(LEVELS)) if (games.some(r => r[0] === k)) {
+      const o = document.createElement("option"); o.value = k; o.textContent = LEVELS[k]; $("fLevel").appendChild(o);
+    }
+  }
+  $("fLevel").onchange = $("fRes").onchange = $("fSort").onchange = () => draw();
+  // 研究ノート: scripts/human_games.py report が docs/human_findings.json に書く集計（src/carcassonne/human_findings.py）
+  const KIND = {C: "도시", R: "길", F: "들판", M: "수도원"};
+  const CAT = {
+    no_meeple: "미플을 놓지 않음(AI는 놓음)",
+    extra_meeple: "미플을 놓음(AI는 놓지 않고 아낌)",
+    other_feature: "미플을 놓은 곳의 종류가 다름",
+    placement: "타일 위치·방향이 다름",
+    unexplored: "AI가 거의 고려하지 않은 수",
+  };
+  const PHASE = {early: "초반(1~24수째)", middle: "중반(25~48수째)", late: "종반(49수째~)"};
+  const meeple = k => k ? KIND[k] + "에 미플" : "미플 없음";
+  const bar = (label, v, max, text) => `<div class="bar"><span>${label}</span><span class="track"><span class="fill" style="width:${max ? Math.round(100 * v / max) : 0}%"></span></span><span class="v">${text}</span></div>`;
+  const item = (href, no, main, meta) => `<li><a href="${href}"><span class="no">${no}</span><span class="sc">${main}</span><span class="meta">${meta} <span class="go">▶ 재생</span></span></a></li>`;
+  function findings(s) {
+    const n = s.games;
+    if (!n) { $("fNote").textContent = s.pending ? "도착한 대국을 AI가 채점하는 중입니다. 채점이 끝나면 여기에 정리합니다." : "아직 도착한 대국이 없어, 알게 된 것은 아직 없습니다."; $("fBody").hidden = true; return; }
+    $("fNote").textContent = s.trend ? `${n}국의 집계입니다.` :
+      `아직 ${n}국뿐이므로, 경향이 아니라 “도착한 대국에서는 이랬다”는 예로 봐 주세요. 10국이 모이면 경향으로 정리합니다.`;
+    $("fLead").textContent = s.loss_small_per_game > s.loss_bad_per_game ?
+      "잃은 점수의 대부분은 눈에 띄는 실수보다, 한 수마다의 작은 손해가 쌓인 것이었습니다." :
+      "잃은 점수의 대부분은 소수의 큰 실수에서 나왔습니다.";
+    $("fStats").innerHTML = stat(s.bad_per_game, "한 판당 실수") + stat(s.mean_loss, "한 수당 평균 손해(점)") +
+      stat(s.loss_bad_per_game, "실수로 잃은 점수(한 판당)") + stat(s.loss_small_per_game, "작은 손해의 합계(한 판당)");
+    const cmax = Math.max(...Object.values(s.by_cat));
+    $("fCats").innerHTML = Object.entries(s.by_cat).map(([k, v]) => bar(CAT[k], v, cmax, `${v}수`)).join("");
+    const rate = p => p.moves ? p.bad / p.moves : 0;
+    const pmax = Math.max(...Object.values(s.by_phase).map(rate));
+    $("fPhases").innerHTML = Object.entries(s.by_phase).map(([k, p]) =>
+      bar(PHASE[k], rate(p), pmax, `${p.bad}/${p.moves}수`)).join("");
+    $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
+      `약 ${w.loss}점 손해`, `${w.ply}수째 · ${CAT[w.cat]}(사람: ${meeple(w.mine)} / AI: ${meeple(w.best)})`)).join("");
+    $("fAi").textContent = `사람 승리: ${s.human_wins}국(${n}국 중). 사람의 수 다음에 AI의 추정이 크게 떨어진 장면은 AI가 사람의 수의 가치를 낮게 본 후보입니다. 여기서 AI의 약점을 찾습니다.`;
+    $("fMis").innerHTML = s.ai_misreads.map(m => item(`../play.html#replay=${m.game}&ply=${m.ply - 1}`, `#${m.game}`,
+      `추정이 ${m.drop}점 떨어짐`, `${m.ply}수째 사람의 수 다음`)).join("");
+    $("fMeta").textContent = `채점한 AI: ${s.ai.join(", ")} · 갱신: ${s.updated}` +
+      (s.pending ? ` · 채점 대기: ${fmt(s.pending)}국(도착한 순서대로 조금씩 채점합니다)` : "");
+  }
+  fetch(EN ? "../../human_findings.json" : "../human_findings.json").then(r => r.json()).then(findings)
+    .catch(() => { $("fNote").textContent = "연구 노트를 불러오지 못했습니다. 잠시 후 다시 열어 주세요."; $("fBody").hidden = true; });
+  fetch(SRC).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(g => { games = Array.isArray(g) ? g : []; summary(); draw(); })
+    .catch(() => { $("loadErr").hidden = false; summary(); });
+})();
+</script>
+<a class="totop" href="#page-toc"><span aria-hidden="true">↑</span>목차로</a><script>(function(){var b=document.querySelector('a.totop');if(!b)return;function f(){b.classList.toggle('on',window.scrollY>window.innerHeight)}addEventListener('scroll',f,{passive:true});f()})()</script></body>
+</html>

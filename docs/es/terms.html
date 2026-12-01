@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Términos de uso y datos</title>
+<meta name="description" content="Términos de uso del sitio de investigación de IA para Carcassonne: publicación y uso de las partidas que envías, licencia de los datos (CC BY 4.0), información personal, exención de responsabilidad y marcas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root {
+  --bg: #f1f3ee; --paper: #ffffff; --ink: #1d2620; --muted: #5c6a60; --line: #d5dccf;
+  --field: #2f6b3a; --city: #9a6436; --red: #d64541; --blue: #2f6fd6; --board-bg: #e6e2d6;
+  --bar: #2f6b3a; --bar2: #a8c9ae; --draw: #b9c0b5;
+  --font-display: "Dela Gothic One", "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+  --font-num: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141a16; --paper: #1c241f; --ink: #e6ece6; --muted: #9aa89d; --line: #2e3a32;
+    --field: #7cc48a; --city: #d9a571; --red: #f06a62; --blue: #6c9cf0; --board-bg: #2a312c;
+    --bar: #6fbf7e; --bar2: #35583d; --draw: #56635a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141a16; --paper: #1c241f; --ink: #e6ece6; --muted: #9aa89d; --line: #2e3a32;
+  --field: #7cc48a; --city: #d9a571; --red: #f06a62; --blue: #6c9cf0; --board-bg: #2a312c;
+  --bar: #6fbf7e; --bar2: #35583d; --draw: #56635a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.85; padding-inline: 16px; padding-block: 0 64px; }
+.wrap { max-width: 760px; margin: 0 auto; }
+header.hero { padding-block: 40px 20px; display: grid; gap: 12px; }
+.eyebrow { font-size: 13px; letter-spacing: .12em; color: var(--muted); font-weight: 700; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 6vw, 44px); line-height: 1.25; margin: 0; }
+h1 .accent { color: var(--field); }
+.lede { margin: 0; max-width: 38em; }
+section { padding-block: 28px 4px; border-top: 1px solid var(--line); margin-top: 20px; display: grid; gap: 14px; }
+h2 { font-family: var(--font-display); font-weight: 400; font-size: 21px; margin: 0; }
+p, li { max-width: 40em; }
+p { margin: 0; }
+ol, ul { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; }
+.note { font-size: 14px; color: var(--muted); }
+.sum { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--field); border-radius: 6px; padding: 14px 16px; display: grid; gap: 6px; }
+.sum b { color: var(--field); }
+a { color: var(--field); }
+code { font-family: var(--font-num); font-size: 14px; }
+
+nav.site { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+nav.site .home { font-weight: 700; margin-right: 6px; color: var(--ink); text-decoration: none; }
+nav.site .groups { display: contents; }
+nav.site a.p { color: var(--muted); text-decoration: none; padding: 3px 10px; border-radius: 999px; }
+nav.site a.p:hover, nav.site a.p:focus-visible { color: var(--ink); background: var(--paper); outline: none; }
+nav.site a.p[aria-current] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--field); border-radius: 0; }
+nav.site a.play { margin-left: auto; color: var(--paper); background: var(--field); font-weight: 700; text-decoration: none; padding: 3px 14px; border-radius: 999px; }
+nav.site a.play:hover, nav.site a.play:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
+nav.site a.play[aria-current] { outline: 2px solid var(--ink); outline-offset: 2px; }
+nav.site a.lang { border: 1px solid var(--line); border-radius: 999px; }
+nav.site .sub { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px 6px; padding-top: 6px; margin-top: 4px; border-top: 1px dashed var(--line); font-size: 13.5px; }
+nav.site .sub a { color: var(--muted); text-decoration: none; padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
+nav.site .sub a:hover, nav.site .sub a:focus-visible { color: var(--ink); border-color: var(--field); outline: none; }
+nav.site .sub a[aria-current="page"] { color: var(--paper); background: var(--field); border-color: var(--field); }
+@media (pointer: coarse) { nav.site a { min-height: 44px; display: inline-flex; align-items: center; } }
+@media (max-width: 480px) { nav.site { gap: 4px; } nav.site .home { margin-right: 2px; } nav.site a.p { padding-inline: 6px; } nav.site a.play { padding-inline: 10px; } nav.site a.lang { padding-inline: 8px; font-size: 12.5px; } nav.site .sub { gap: 4px; } nav.site .sub a { padding-inline: 9px; } }
+/* 共通: 見出しを語の切れ目で折り返す・開閉の見出しを押しやすく */
+h1, h2, h3 { word-break: auto-phrase; overflow-wrap: anywhere; hyphens: auto; }
+code { overflow-wrap: anywhere; }
+summary { padding-block: 6px; }
+/* 共通: ページ下の支援リンク（Ko-fi）。目立ちすぎないよう枠線だけのボタンにする */
+.support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
+.support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
+.support a.terms { margin-left: auto; color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+
+</style>
+<style id="page-aids">
+nav.pagetoc { margin: 18px 0 8px; padding: 12px 0; border-block: 1px solid var(--line); }
+nav.pagetoc .h { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: var(--muted); margin: 0 0 8px; }
+nav.pagetoc ol { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+nav.pagetoc a { display: inline-flex; align-items: center; min-height: 32px; padding: 2px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; }
+nav.pagetoc a:hover, nav.pagetoc a:focus-visible { border-color: var(--field); outline: none; }
+@media (pointer: coarse) { nav.pagetoc a { min-height: 44px; } }
+section[id], [id="page-toc"] { scroll-margin-top: 12px; }
+a.totop { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 50; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; box-shadow: 0 2px 10px rgba(0,0,0,.15); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s, transform .2s, visibility .2s; }
+a.totop.on { opacity: 1; visibility: visible; transform: none; }
+a.totop:hover, a.totop:focus-visible { border-color: var(--field); outline: none; }
+@media print { a.totop { display: none; } }
+@media (prefers-reduced-motion: reduce) { a.totop { transition: none; } html { scroll-behavior: auto; } }
+nav.nextread { margin-top: 40px; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+nav.nextread a { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); text-decoration: none; }
+nav.nextread a:hover, nav.nextread a:focus-visible { border-color: var(--field); outline: none; }
+nav.nextread .k { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; color: var(--muted); }
+nav.nextread .t { display: block; font-size: 17px; font-weight: 700; margin: 2px 0 4px; }
+nav.nextread .d { display: block; font-size: 14px; color: var(--muted); }
+nav.nextread a.next { border-color: var(--field); }
+</style><meta property="og:type" content="website"><meta property="og:site_name" content="Introducción a Carcassonne"><meta property="og:title" content="Términos de uso y datos"><meta property="og:description" content="Términos de uso del sitio de investigación de IA para Carcassonne: publicación y uso de las partidas que envías, licencia de los datos (CC BY 4.0), información personal, exención de responsabilidad y marcas."><meta property="og:url" content="https://satou-aaaaa.github.io/carcassonne-research/es/terms.html"><meta property="og:image" content="https://satou-aaaaa.github.io/carcassonne-research/en/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="es_ES"><meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ja" href="https://satou-aaaaa.github.io/carcassonne-research/terms.html"><link rel="alternate" hreflang="en" href="https://satou-aaaaa.github.io/carcassonne-research/en/terms.html"><link rel="alternate" hreflang="de" href="https://satou-aaaaa.github.io/carcassonne-research/de/terms.html"><link rel="alternate" hreflang="fr" href="https://satou-aaaaa.github.io/carcassonne-research/fr/terms.html"><link rel="alternate" hreflang="es" href="https://satou-aaaaa.github.io/carcassonne-research/es/terms.html"><link rel="alternate" hreflang="it" href="https://satou-aaaaa.github.io/carcassonne-research/it/terms.html"><link rel="alternate" hreflang="pt" href="https://satou-aaaaa.github.io/carcassonne-research/pt/terms.html"><link rel="alternate" hreflang="nl" href="https://satou-aaaaa.github.io/carcassonne-research/nl/terms.html"><link rel="alternate" hreflang="pl" href="https://satou-aaaaa.github.io/carcassonne-research/pl/terms.html"><link rel="alternate" hreflang="ru" href="https://satou-aaaaa.github.io/carcassonne-research/ru/terms.html"><link rel="alternate" hreflang="zh-Hans" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hans/terms.html"><link rel="alternate" hreflang="zh-Hant" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hant/terms.html"><link rel="alternate" hreflang="ko" href="https://satou-aaaaa.github.io/carcassonne-research/ko/terms.html"><link rel="alternate" hreflang="x-default" href="https://satou-aaaaa.github.io/carcassonne-research/en/terms.html">
+<script>(function(){var K="site-lang",cur="es",H={"ja": "../terms.html", "en": "../en/terms.html", "de": "../de/terms.html", "fr": "../fr/terms.html", "it": "../it/terms.html", "pt": "../pt/terms.html", "nl": "../nl/terms.html", "pl": "../pl/terms.html", "ru": "../ru/terms.html", "zh-Hans": "../zh-hans/terms.html", "zh-Hant": "../zh-hant/terms.html", "ko": "../ko/terms.html"},s=null;function pick(l){l=(l||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))l='zh-hant';else if(/^zh/.test(l))l='zh-hans';else l=l.split('-')[0];var c=[cur].concat(Object.keys(H));for(var i=0;i<c.length;i++)if(c[i].toLowerCase()===l)return c[i];return null}try{s=localStorage.getItem(K)}catch(e){}if(!/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)){var want=s&&(s===cur||H[s])?s:null;if(!want){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];for(var j=0;j<ls.length&&!want;j++)want=pick(ls[j]);want=want||'en'}if(want!==cur&&H[want]){location.replace(H[want]+location.search+location.hash);return}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(a)try{localStorage.setItem(K,a.getAttribute('data-lang'))}catch(e){}var d=document.querySelectorAll('details.langs[open]');for(var k=0;k<d.length;k++)if(!d[k].contains(e.target))d[k].open=false})})();</script>
+<style id="lang-menu">
+details.langs { position: relative; display: inline-block; }
+details.langs > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 3px 10px; border: 1px solid var(--line, #ccc); border-radius: 999px; color: var(--muted, #555); white-space: nowrap; }
+details.langs > summary::-webkit-details-marker { display: none; }
+details.langs > summary::after { content: "▾"; font-size: .8em; }
+details.langs > summary:hover, details.langs > summary:focus-visible { color: var(--ink, #222); border-color: var(--field, #6a8f3a); outline: none; }
+details.langs .langmenu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 100; display: grid; grid-template-columns: repeat(2, minmax(max-content, 1fr)); gap: 2px; padding: 6px; background: var(--paper, #fff); border: 1px solid var(--line, #ccc); border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.18); max-width: calc(100vw - 32px); }
+details.langs .langmenu a { display: flex; align-items: center; min-height: 36px; padding: 2px 12px; border-radius: 8px; color: var(--ink, #222); text-decoration: none; white-space: nowrap; font-size: 14px; }
+details.langs .langmenu a:hover, details.langs .langmenu a:focus-visible { background: var(--line, #eee); outline: none; }
+details.langs .langmenu a[aria-current] { font-weight: 700; box-shadow: inset 3px 0 0 var(--field, #6a8f3a); }
+@media (pointer: coarse), (max-width: 480px) { details.langs > summary, details.langs .langmenu a { min-height: 44px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="site" aria-label="Páginas del sitio"><a class="home" href="./">Introducción a Carcassonne</a><a class="p" href="learn/">Curso</a><a class="p" href="research/">Investigación</a><a class="play" href="play.html">Jugar contra la IA</a><details class="langs p lang"><summary aria-label="Idioma: Español"><span aria-hidden="true">🌐</span>Español</summary><div class="langmenu" role="group" aria-label="Idioma"><a href="../terms.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../en/terms.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../de/terms.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../fr/terms.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="terms.html" hreflang="es" lang="es" data-lang="es" aria-current="true">Español</a><a href="../it/terms.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../pt/terms.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../nl/terms.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../pl/terms.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../ru/terms.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../zh-hans/terms.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../zh-hant/terms.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="../ko/terms.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a></div></details></nav>
+<header class="hero">
+  <div class="eyebrow">TERMS</div>
+  <h1>Términos de uso <span class="accent">y datos</span></h1>
+  <p class="lede">Estos términos cubren este sitio (investigación de IA para Carcassonne) y las partidas enviadas desde la página de juego. Léelos antes de enviar una partida.</p>
+  <p class="note">Establecidos y vigentes desde: 12 de noviembre de 2026</p>
+</header>
+<nav class="pagetoc" id="page-toc" aria-labelledby="page-toc-h"><p class="h" id="page-toc-h">En esta página</p><ol><li><a href="#summary">Puntos clave</a></li><li><a href="#scope">1. Sobre estos términos</a></li><li><a href="#send">2. Enviar una partida</a></li><li><a href="#consent">3. Consentimiento para publicar y usar</a></li><li><a href="#nodelete">4. Retirada o corrección tras el envío</a></li><li><a href="#license">5. Licencia de los datos</a></li><li><a href="#privacy">6. Información personal</a></li><li><a href="#disclaimer">7. Exención de responsabilidad</a></li><li><a href="#trademark">8. Marcas y carácter no oficial</a></li><li><a href="#change">9. Cambios en estos términos</a></li><li><a href="#contact">10. Contacto</a></li><li><a href="#sources">Fuentes consultadas</a></li></ol></nav>
+
+<section id="summary">
+  <h2>Puntos clave</h2>
+  <div class="sum">
+    <p><b>Enviar es opcional.</b> Sin enviar nada puedes seguir usando la página de juego, las repeticiones y todas las páginas del curso.</p>
+    <p><b>Las partidas que envías se publican.</b> Aparecen en la página Partidas de la comunidad, cualquiera puede verlas y pasan a ser datos que cualquiera puede usar bajo CC BY 4.0.</p>
+    <p><b>Las partidas no se pueden retirar una vez enviadas.</b> No contienen nombres, así que no podemos saber de quién es cada partida.</p>
+    <p><b>No recogemos nombres ni datos de contacto.</b> No los escribas en lo que envíes.</p>
+  </div>
+</section>
+
+<section id="scope">
+  <h2>1. Sobre estos términos</h2>
+  <p>Estos términos se aplican a este sitio, publicado por el proyecto personal de investigación <a href="https://github.com/satou-aaaaa/carcassonne-research">carcassonne-research</a> (el "operador"), y a las partidas enviadas desde la página de juego. Al usar el sitio o enviar una partida, aceptas estos términos.</p>
+</section>
+
+<section id="send">
+  <h2>2. Enviar una partida</h2>
+  <ol>
+    <li>Enviar una partida es decisión tuya. No enviarla no te perjudica en nada.</li>
+    <li>Una partida contiene solo el orden del mazo, las jugadas, las puntuaciones, el nivel y la versión de la IA, si el modo principiante estaba activo y el número de pistas y deshacer. No contiene nombres ni direcciones de correo.</li>
+    <li>Hay dos formas de enviar, y ambas usan servicios externos. También se aplican sus propios términos y políticas de privacidad.
+      <ul>
+        <li>"Aceptar los términos y enviar (sin cuenta)" usa un formulario de Google. El operador recibe solo la hora de envío y la partida, y no recoge direcciones de correo. La hoja de respuestas se publica en la web para poder importar las partidas.</li>
+        <li>"Aceptar los términos y enviar por GitHub" usa una Issue de GitHub. El nombre de tu cuenta de GitHub se publica junto con la partida.</li>
+      </ul>
+    </li>
+    <li>No escribas en la pantalla de envío nada que pueda identificarte a ti o a otra persona, como nombres o datos de contacto. Lo que no sea una partida no se importa.</li>
+    <li>Las partidas se comprueban con las reglas antes de importarse. Las que no se pueden comprobar no se importan.</li>
+  </ol>
+</section>
+
+<section id="consent">
+  <h2>3. Consentimiento para publicar y usar</h2>
+  <p>Al enviar una partida, aceptas que:</p>
+  <ol>
+    <li>la partida se publique, por ejemplo en la página Partidas de la comunidad, y que cualquiera pueda verla;</li>
+    <li>la partida se use para entrenar la IA, analizar sus puntos débiles, investigar y publicar los resultados;</li>
+    <li>la partida se distribuya como datos que cualquiera puede usar, en las condiciones de "5. Licencia de los datos" más abajo;</li>
+    <li>en la medida en que existan derechos sobre la partida, concedes al operador un permiso gratuito, perpetuo e irrevocable para usarla (incluido publicarla, modificarla, redistribuirla y ofrecerla bajo CC BY 4.0), y no ejercerás derechos morales frente al operador ni a los usuarios de los datos.</li>
+  </ol>
+</section>
+
+<section id="nodelete">
+  <h2>4. Retirada o corrección tras el envío</h2>
+  <p>No aceptamos solicitudes para retirar o corregir partidas ya enviadas. Las partidas no contienen nombres, así que no podemos saber quién envió cada una. Además, conservamos los datos recogidos, sin borrarlos, como registro de investigación. Asegúrate de que te parece bien que se publique una partida antes de enviarla.</p>
+</section>
+
+<section id="license">
+  <h2>5. Licencia de los datos</h2>
+  <p>Las partidas humano contra IA recogidas (<a href="../human_games.json">human_games.json</a>, <a href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/data/human_games.jsonl">data/human_games.jsonl</a>) se publican bajo la <a href="https://creativecommons.org/licenses/by/4.0/deed.es">licencia Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>. Cualquiera puede copiarlas, redistribuirlas y adaptarlas, con fines comerciales o no, siempre que cite la fuente.</p>
+  <p>Ejemplo de atribución: "Datos de partidas humano contra IA de carcassonne-research (CC BY 4.0)" con un enlace a este sitio. Si modificaste los datos, indícalo también.</p>
+  <p class="note">Estos términos no fijan ninguna licencia para los textos, programas o imágenes distintos de estos datos.</p>
+</section>
+
+<section id="privacy">
+  <h2>6. Información personal</h2>
+  <ol>
+    <li>El sitio está hecho para que el operador no recoja información que identifique a una persona concreta, como nombres o direcciones de correo ("información personal" según la Ley de Protección de la Información Personal de Japón).</li>
+    <li>La página de juego guarda tus partidas recientes (hasta 20), el idioma y los ajustes dentro de tu navegador (localStorage). Esto no se envía al operador y desaparece al borrar los datos del navegador.</li>
+    <li>Las páginas pueden cargar Google Fonts (tipografías). En ese caso, tu navegador se conecta a Google.</li>
+  </ol>
+</section>
+
+<section id="disclaimer">
+  <h2>7. Exención de responsabilidad</h2>
+  <ol>
+    <li>El sitio, la IA y los datos se ofrecen tal cual, con fines de investigación. No garantizamos la exactitud del contenido, que los juicios de la IA sean correctos ni que el sitio y los datos sigan disponibles.</li>
+    <li>En la medida permitida por la ley, el operador no se hace responsable de ningún daño derivado del uso del sitio o de los datos.</li>
+    <li>El operador se esfuerza por mantener a salvo los datos recogidos, por ejemplo con copias de seguridad.</li>
+  </ol>
+</section>
+
+<section id="trademark">
+  <h2>8. Marcas y carácter no oficial</h2>
+  <p>"Carcassonne" es una marca de Hans im Glück Verlags-GmbH. Este sitio es un sitio de aficionados no oficial, hecho por un particular para investigar y aprender el juego de mesa, y no está vinculado al titular de los derechos ni a las editoriales. Las imágenes del tablero y las losetas se dibujaron para este sitio.</p>
+  <p>Este sitio usa la palabra "seguidor" (meeple) como nombre común de las piezas. Los nombres y marcas de juegos y piezas pertenecen a sus respectivos dueños.</p>
+</section>
+
+<section id="change">
+  <h2>9. Cambios en estos términos</h2>
+  <ol>
+    <li>El operador puede cambiar estos términos. Los cambios se anunciarán en esta página con la fecha del cambio.</li>
+    <li>Las partidas enviadas después de un cambio quedan cubiertas por los términos modificados.</li>
+    <li>Las condiciones de los datos ya publicados bajo CC BY 4.0 no se restringirán más adelante (las licencias CC no se pueden revocar).</li>
+  </ol>
+</section>
+
+<section id="contact">
+  <h2>10. Contacto</h2>
+  <p>Envía las preguntas sobre estos términos o el sitio como una <a href="https://github.com/satou-aaaaa/carcassonne-research/issues">Issue de GitHub</a> (se necesita una cuenta de GitHub y el contenido es público).</p>
+</section>
+
+<section id="sources">
+  <h2>Fuentes consultadas</h2>
+  <ul class="note">
+    <li><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Resumen de CC BY 4.0</a> y <a href="https://creativecommons.org/licenses/by/4.0/legalcode.en">texto legal</a> (Creative Commons)</li>
+    <li><a href="https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/">Directrices de la Ley de Protección de la Información Personal (Normas generales)</a> (Comisión de Protección de la Información Personal de Japón; en japonés)</li>
+    <li><a href="https://www.hans-im-glueck.de/en/about-us/">Sobre Hans im Glück</a> (editorial)</li>
+  </ul>
+</section>
+<nav class="nextread" aria-label="Páginas anterior y siguiente"><a class="next" href="research/games.html"><span class="k">Siguiente</span><span class="t">Partidas de la comunidad</span><span class="d">Revive partidas humano contra IA y descubre los errores frecuentes.</span></a></nav>
+<div class="support">Si este sitio te ha sido útil, puedes apoyar al autor.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Apoyar en Ko-fi</a><a class="terms" href="terms.html">Términos y uso de datos</a></div>
+</div>
+<a class="totop" href="#page-toc"><span aria-hidden="true">↑</span>Índice</a><script>(function(){var b=document.querySelector('a.totop');if(!b)return;function f(){b.classList.toggle('on',window.scrollY>window.innerHeight)}addEventListener('scroll',f,{passive:true});f()})()</script></body>
+</html>

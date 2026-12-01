@@ -273,7 +273,7 @@ def main() -> None:
     en = to_english_page(
         html, "rules.html", "rules", nav_html("rules.html"), nav_html("rules.html", "en")
     )
-    write_pair("rules.html", html, en)
+    write_pair("rules.html", html, en, name="rules")
     print(f"docs/rules.html と docs/en/rules.html を書き出しました（{len(html) // 1024} KB）")
 
 

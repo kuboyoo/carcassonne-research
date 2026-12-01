@@ -1,0 +1,9 @@
+{
+ "都市": "ciudad",
+ "道": "camino",
+ "草原": "campo",
+ "修道院": "monasterio",
+ "、{date} 採用": ", adoptada el {date}",
+ "答えは、対戦ページの「最強」と同じシャラクソンヌ（{name}{when}）で確かめ直したものです。シャラクソンヌは点差ではなく勝つ見込みで考えるAIなので、選択肢ごとにその値も載せています。予想点差は、その前の探索のAIが見積もった値です。シャラクソンヌが別の手を選んだ問題は、見直すまで外しています。": "Las respuestas se volvieron a comprobar con la IA más fuerte de la página de juego, Sharakusonne ({name}{when}), una IA de aprendizaje profundo que piensa en probabilidad de ganar en vez de en puntos; su estimación se muestra en cada opción. Los márgenes previstos son de nuestra IA de búsqueda anterior. Los problemas en los que Sharakusonne elige otra respuesta se retiran hasta revisarlos.",
+ "答えと点差は、対戦ページと同じ最新のAI（{name}{when}）で確かめ直したものです。AIが強くなるたびに確かめ直し、答えが変わった問題は見直すまで外しています。": "Las respuestas y diferencias de puntos se volvieron a comprobar con la misma IA más reciente de la página de juego ({name}{when}). Volvemos a comprobarlas cada vez que la IA mejora, y los problemas cuya respuesta cambió se retiran hasta revisarlos."
+}

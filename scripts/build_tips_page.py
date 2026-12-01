@@ -17,7 +17,7 @@ import json
 import re
 from pathlib import Path
 
-from i18n import to_english_page, translate, write_pair
+from i18n import EXTRA, T, Translator, to_english_page, to_lang_page, translate, write_pair
 from site_nav import NAV_CSS, nav_html, support_html
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,7 +36,7 @@ def line_chart(strong: dict, greedy: dict, lang: str = "ja") -> str:
         return T + (1 - v / 7) * (H - T - B)
 
     out = [
-        f'<svg viewBox="0 0 {W} {H}" class="chart" role="img" aria-label="{TXT[lang]["supply_aria"]}">'
+        f'<svg viewBox="0 0 {W} {H}" class="chart" role="img" aria-label="{_txt(lang)["supply_aria"]}">'
     ]
     for v in range(8):
         y = py(v)
@@ -48,7 +48,7 @@ def line_chart(strong: dict, greedy: dict, lang: str = "ja") -> str:
             f'<text x="{x:.1f}" y="{H - B + 26}" text-anchor="middle" class="tick">{v}</text>'
         )
     out.append(
-        f'<text x="{(L + W - R) / 2}" y="{H - 6}" text-anchor="middle" class="axis">{TXT[lang]["supply_axis"]}</text>'
+        f'<text x="{(L + W - R) / 2}" y="{H - 6}" text-anchor="middle" class="axis">{_txt(lang)["supply_axis"]}</text>'
     )
     for data, cls in ((greedy, "s-greedy"), (strong, "s-strong")):
         pts = " ".join(
@@ -60,8 +60,8 @@ def line_chart(strong: dict, greedy: dict, lang: str = "ja") -> str:
     lx = W - R - 250
     for k, (nm, cls, tcls) in enumerate(
         (
-            (TXT[lang]["strong"], "s-strong", "lbl-strong"),
-            (TXT[lang]["greedy"], "s-greedy", "lbl-greedy"),
+            (_txt(lang)["strong"], "s-strong", "lbl-strong"),
+            (_txt(lang)["greedy"], "s-greedy", "lbl-greedy"),
         )
     ):
         y = T + 14 + k * 32
@@ -137,6 +137,19 @@ TXT = {
         "kinds": {"C": "City", "R": "Road", "M": "Monastery", "F": "Field"},
     },
 }
+
+
+def txt_for(lang: str) -> dict:
+    """図の文字（英語以外のほかの言語）。日本語の TXT を対訳表で訳す。"""
+    t = T(lang, "ai_tips_gen")
+    out = {k: t(v) for k, v in TXT["ja"].items() if k != "kinds"}
+    # 図の見出しなので頭を大文字に（文中の語と同じ訳を使う）
+    out["kinds"] = {k: t(v)[:1].upper() + t(v)[1:] for k, v in TXT["ja"]["kinds"].items()}
+    return out
+
+
+def _txt(lang: str) -> dict:
+    return TXT.get(lang) or txt_for(lang)
 
 
 def phase(left: int) -> str:
@@ -220,59 +233,71 @@ def captions_en(ex: dict) -> dict:
     return out
 
 
-def captions(ex: dict) -> dict:
-    """図版の説明文（見出し＋本文）を、pick_examples.py が残した局面の記録から作る。"""
+# 図版の説明文の型（日本語）。英語以外のほかの言語は、この文を鍵に対訳表 web/i18n/<言語>/ai_tips_gen.json で訳す
+CAP = {
+    "head": '<span class="k">実戦の例（{phase}・残り{left}枚）</span>',
+    "skip": "{me}はタイルを置きましたが、手元に{n}個あるミープルは置きませんでした。"
+    "目先の点だけのAIなら同じ置き方で{kind}にミープルを乗せる場面です。"
+    "行き先の決まっていない特徴に乗せると、しばらく戻ってきません。",
+    "farm_more": "未完成の都市も{o}つ接しているので、完成すればさらに3点ずつ増えます。",
+    "farm": "{me}は草原にミープルを置きました（農民）。この草原は完成済みの都市{d}つに"
+    "接していて、置いた時点で{pts}点が見込めます。",
+    "merge_even": "赤と青のミープルは{n}個ずつなので、完成すればどちらも満点です。{op}に独り占めさせない一手です。",
+    "merge_more": "ミープルは赤{r}個・青{b}個なので、完成すれば多い{lead}だけが点をもらいます。",
+    "merge": "{me}は自分の都市と{op}の都市をつなぎ、{tiles}タイルの都市にしました。",
+    "block_cost": "{me}自身の{own}も完成しなくなりますが、相手の都市を止めるほうが得と判断しています。",
+    "block": "{me}が置いたタイルで、×のマスは残りの山札のどのタイルでも埋まらなくなりました。"
+    "隣の{op}の都市はもう完成しません。",
+    "monastery": "{me}は、自分の修道院の周りの最後の1マスを埋めて完成させ、"
+    "この手で{pts}点を取りました。ミープルは手元に戻り、次の手番でまた使えます。",
+}
+
+
+def captions(ex: dict, t=lambda s: s) -> dict:
+    """図版の説明文（見出し＋本文）を、pick_examples.py が残した局面の記録から作る。
+    t は日本語の文を訳す関数（日本語のページでは何もしない。i18n.T）。"""
     out = {}
+    player = [f'<span class="red">{t("赤")}</span>', f'<span class="blue">{t("青")}</span>']
+
+    def kind(k):
+        return t(KIND[k])
 
     def head(e):
-        return f'<span class="k">実戦の例（{phase(e["left"])}・残り{e["left"]}枚）</span>'
+        return t(CAP["head"]).format(phase=t(phase(e["left"])), left=e["left"])
 
     if "skip" in ex:
         e = ex["skip"]
-        me = PLAYER[e["mover"]]
-        out["cap_skip"] = head(e) + (
-            f"{me}はタイルを置きましたが、手元に{e['supply'][0]}個あるミープルは置きませんでした。"
-            f"目先の点だけのAIなら同じ置き方で{KIND[e['greedy_kind']]}にミープルを乗せる場面です。"
-            "行き先の決まっていない特徴に乗せると、しばらく戻ってきません。"
+        out["cap_skip"] = head(e) + t(CAP["skip"]).format(
+            me=player[e["mover"]], n=e["supply"][0], kind=kind(e["greedy_kind"])
         )
     if "farm" in ex:
         e = ex["farm"]
         d, o = e["cities_done"], e["cities_open"]
-        more = f"未完成の都市も{o}つ接しているので、完成すればさらに3点ずつ増えます。" if o else ""
-        out["cap_farm"] = head(e) + (
-            f"{PLAYER[e['mover']]}は草原にミープルを置きました（農民）。この草原は完成済みの都市{d}つに"
-            f"接していて、置いた時点で{3 * d}点が見込めます。{more}"
+        more = t(CAP["farm_more"]).format(o=o) if o else ""
+        out["cap_farm"] = (
+            head(e) + t(CAP["farm"]).format(me=player[e["mover"]], d=d, pts=3 * d) + more
         )
     if "merge" in ex:
         e = ex["merge"]
-        me, op = PLAYER[e["mover"]], PLAYER[1 - e["mover"]]
+        me, op = player[e["mover"]], player[1 - e["mover"]]
         m = e["meeples"]
         if m[0] == m[1]:
-            tail = f"赤と青のミープルは{m[0]}個ずつなので、完成すればどちらも満点です。{op}に独り占めさせない一手です。"
+            tail = t(CAP["merge_even"]).format(n=m[0], op=op)
         else:
-            lead = PLAYER[0 if m[0] > m[1] else 1]
-            tail = f"ミープルは赤{m[0]}個・青{m[1]}個なので、完成すれば多い{lead}だけが点をもらいます。"
-        out["cap_merge"] = head(e) + (
-            f"{me}は自分の都市と{op}の都市をつなぎ、{e['city_tiles']}タイルの都市にしました。{tail}"
+            tail = t(CAP["merge_more"]).format(r=m[0], b=m[1], lead=player[0 if m[0] > m[1] else 1])
+        out["cap_merge"] = (
+            head(e) + t(CAP["merge"]).format(me=me, op=op, tiles=e["city_tiles"]) + tail
         )
     if "block" in ex:
         e = ex["block"]
-        me, op = PLAYER[e["mover"]], PLAYER[1 - e["mover"]]
-        own = "・".join(KIND[k] for k in e.get("self_blocked", []))
-        cost = (
-            f"{me}自身の{own}も完成しなくなりますが、相手の都市を止めるほうが得と判断しています。"
-            if own
-            else ""
-        )
-        out["cap_block"] = head(e) + (
-            f"{me}が置いたタイルで、×のマスは残りの山札のどのタイルでも埋まらなくなりました。"
-            f"隣の{op}の都市はもう完成しません。{cost}"
-        )
+        me, op = player[e["mover"]], player[1 - e["mover"]]
+        own = t("・").join(kind(k) for k in e.get("self_blocked", []))
+        cost = t(CAP["block_cost"]).format(me=me, own=own) if own else ""
+        out["cap_block"] = head(e) + t(CAP["block"]).format(me=me, op=op) + cost
     if "monastery" in ex:
         e = ex["monastery"]
-        out["cap_monastery"] = head(e) + (
-            f"{PLAYER[e['mover']]}は、自分の修道院の周りの最後の1マスを埋めて完成させ、"
-            f"この手で{e['scored'][0]}点を取りました。ミープルは手元に戻り、次の手番でまた使えます。"
+        out["cap_monastery"] = head(e) + t(CAP["monastery"]).format(
+            me=player[e["mover"]], pts=e["scored"][0]
         )
     return out
 
@@ -392,8 +417,11 @@ AI_METHOD = {
 }
 
 
-def ai_name(ai: dict, lang: str) -> str:
-    """コツ集に書くAIの名前（シャラクソンヌなら「シャラクソンヌ（網の名前）」）。"""
+def ai_name(ai: dict, lang: str, t=None) -> str:
+    """コツ集に書くAIの名前（シャラクソンヌなら「シャラクソンヌ（網の名前）」）。t はほかの言語の訳（i18n.T）。"""
+    if t is not None:
+        name = ai.get("name") or t("最強設定のAI")
+        return f"{t('シャラクソンヌ')} {name}" if ai.get("kind") == "deep" else name
     name = ai.get("name") or ("最強設定のAI" if lang == "ja" else "the strongest AI setting")
     if ai.get("kind") == "deep":
         return f"{'シャラクソンヌ' if lang == 'ja' else 'Sharakusonne'} {name}"
@@ -414,7 +442,7 @@ def main() -> None:
     kinds = [("C", "都市"), ("R", "道"), ("M", "修道院"), ("F", "草原")]
 
     def charts(lang: str) -> dict:
-        tx = TXT[lang]
+        tx = _txt(lang)
         return {
             "chart_supply": line_chart(s["supply_curve"], g["supply_curve"], lang),
             "chart_winner": bar_pairs(
@@ -555,7 +583,28 @@ def main() -> None:
     tpl_en = translate(tpl.replace('<html lang="ja">', '<html lang="en">', 1), "ai_tips")
     nav = nav_html("ai_tips.html", "en")
     html_en = to_english_page(fill(tpl_en, nums_en).replace("__NAV__", nav), "ai_tips.html", "none")
-    write_pair("ai_tips.html", html, html_en)
+    # ほかの言語: 英語と同じくテンプレートを訳し、日本語の値のうち文のものを対訳表（ai_tips_gen）で訳して入れる
+    others = {}
+    for lg in EXTRA:
+        t = T(lg, "ai_tips_gen")
+        tr = Translator(lg, "ai_tips")
+        tpl_l = tr.page(tpl.replace('<html lang="ja">', f'<html lang="{lg}">', 1))
+        tr.finish()
+        nums_l = {
+            **nums,
+            **captions(ex, t),
+            **charts(lg),
+            "site_nav": "__NAV__",
+            "block_ratio": f"{blk_s / blk_g:.1f}" if blk_g else t("何"),
+            "ai_name": ai_name(ai, lg, t),
+            "ai_when": t("、{date} 採用").format(date=ai["date"]) if ai.get("date") else "",
+            "ai_method": t(AI_METHOD[ai.get("kind", "linear")]["ja"]),
+            "site_support": support_html(lg),
+        }
+        page_l = fill(tpl_l, nums_l).replace("__NAV__", nav_html("ai_tips.html", lg))
+        others[lg] = to_lang_page(page_l, "ai_tips.html", "none", lg)
+        t.finish()
+    write_pair("ai_tips.html", html, html_en, others)
     print(f"docs/ai_tips.html と docs/en/ai_tips.html を書き出しました（{len(html) // 1024} KB）")
 
 

@@ -60,7 +60,9 @@ def test_tips_page_builds_when_an_example_is_missing(missing, monkeypatch):
     )
     out = {}
     monkeypatch.setattr(
-        build_tips_page, "write_pair", lambda page, ja, en: out.update(ja=ja, en=en)
+        build_tips_page,
+        "write_pair",
+        lambda page, ja, en, others=None: out.update(ja=ja, en=en, **(others or {})),
     )
     build_tips_page.main()
     for html in out.values():

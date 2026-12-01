@@ -1,0 +1,628 @@
+// ブラウザだけで対局を進める（公開ページ docs/play.html 用）。
+//
+// web/play.html はローカルサーバー（scripts/play_human.py）に問い合わせて対局を進めるが、公開ページでは
+// この window.LOCAL_API が同じ問い合わせに答える。対局の進め方と画面に渡すデータは
+// src/carcassonne/webplay.py の HumanGame と同じ。AIの思考は Web Worker（play_worker.js）で行い、
+// Worker が使えない環境（file:// で開いた場合など）では画面側で計算する（その間は画面が止まる）。
+(function (root) {
+  "use strict";
+  const KIND_JA = { C: "城市", R: "道路", F: "草原", M: "修道院" };
+
+  // AIの1手 [マス, 向きID, 断片]。level は PLAY_DATA.levels のキー、seed で乱数を決める
+  function aiMove(eng, data, S, level, seed) {
+    eng.rng.seed(seed);
+    const moves = eng.legalMoves(S);
+    if (moves.length === 1) return moves[0];
+    const lv = data.levels[level];
+    if (lv.deep) throw new Error("deep level needs its own worker");  // シャラクソンヌは deep/deep_worker.js が計算する
+    if (!lv.sims) return eng.greedy(S);
+    const move = eng.search(S, searchOpts(data, lv));
+    // 山札の残りが少なければ、終局まで読み切った勝率最大の手で指す（FastMCTSAgent の endgame）
+    // egMs があれば読み切りにかける時間の上限（遅い端末で長く待たせない。読み切れなければ探索の手か、そこまでで確かめた良い手）
+    if (lv.eg && eng.bagLeft(S) <= lv.eg) return eng.endgameBest(S, move, lv.egMs || 0)[0];
+    return move;
+  }
+  function searchOpts(data, lv) {
+    return { sims: lv.sims, depth: lv.depth, c: 0.5, scale: 30, meepleProb: 0.3, w: Float64Array.from(data.eval.w), nn: lv.nn ? nnOf(data) : null, rsel: lv.rsel || 0, rk: lv.rk || 6, rr: +lv.rr || 0, rb: lv.rb || 3, rb2: lv.rb2 || 1, rsm: lv.rsm || 0 };
+  }
+  // 「標準」の NNUE 風の評価（build_play_page.nn_data）を、エンジンが使う形（埋め込みは全行の Float64Array）に一度だけ戻す
+  let nnCache = null;
+  function nnOf(data) {
+    if (nnCache) return nnCache;
+    const d = data.eval.nn;
+    if (!d) return null;
+    const bin = typeof atob === "function" ? atob(d.e8) : Buffer.from(d.e8, "base64").toString("binary");
+    const E = new Float64Array(d.nt * d.H);
+    d.rows.forEach((row, k) => {
+      for (let i = 0; i < d.H; i++) {
+        let b = bin.charCodeAt(k * d.H + i);
+        if (b > 127) b -= 256;
+        E[row * d.H + i] = b / d.scale;
+      }
+    });
+    nnCache = { H: d.H, H2: d.H2, E, b0: Float64Array.from(d.b0), W1: Float64Array.from(d.W1), b1: Float64Array.from(d.b1), w2: Float64Array.from(d.w2), b2: d.b2 };
+    return nnCache;
+  }
+  // 玩家間の手の採点用に、最強設定で候補手を解析する（webplay.make_coach）。公開ページでシャラクソンヌを動かせる端末では、
+  // 代わりに deep/deep_worker.js の analyze が同じ形で答える（下の compute）
+  function analyzeMoves(eng, data, S, seed) {
+    eng.rng.seed(seed);
+    return eng.analyze(S, searchOpts(data, data.levels.strong));
+  }
+  // Worker と画面側の両方で使う: 山札と着手列から局面を作り直して計算する
+  function runJob(eng, data, job) {
+    const S = eng.newGame(job.deck);
+    for (const [cell, g, piece] of job.history) eng.applyMove(S, cell, g, piece);
+    if (job.kind === "analyze") return analyzeMoves(eng, data, S, job.seed);
+    return aiMove(eng, data, S, job.level, job.seed);
+  }
+
+  // 終局した対局の棋譜（研究用に送ってもらう形。src/carcassonne/human_games.py が検査して読む）。
+  // C は Carcassonne（エンジンの定数）、g は LocalGame（deck・history・S・human_seat など）。名前は入れない
+  function gameRecord(C, eng, data, g) {
+    const sc = g.S.sc;
+    return {
+      v: 1,
+      deck: Array.from(g.deck),
+      moves: g.history.map(([cell, gi, piece]) => { const [x, y] = C.xyOf(cell); return [x, y, eng.gVi[gi], piece]; }),
+      human_seat: g.human_seat,
+      level: g.level,
+      ai: data.levels[g.level].deep ? data.levels[g.level].deep.model.name : data.eval.champion ? data.eval.champion.name : null,
+      coach: !!g.coach,
+      hints: g.hints || 0,
+      undos: g.undos || 0,
+      scores: [sc[C.SC_S0], sc[C.SC_S0 + 1]],
+    };
+  }
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { aiMove, analyzeMoves, runJob, gameRecord, nnOf };
+    return;
+  }
+  root.CarcassonneLocal = { aiMove, analyzeMoves, runJob, gameRecord };
+  if (typeof document === "undefined") return; // Worker の中では画面用の部分は不要
+
+  const C = root.Carcassonne, DATA = root.PLAY_DATA;
+  const eng = new C.Engine(DATA.tables);
+  const LIB = DATA.tiles;
+
+  // ---- 思考（Worker） ----------------------------------------------------
+  // Worker を2つまで用意し、コーチの解析とAIの手を同時に計算できるようにする（1つずつだと待ち時間が足し算になる）
+  const cores = (typeof navigator !== "undefined" && navigator.hardwareConcurrency) || 4;
+  const NWORKERS = Math.max(1, Math.min(2, cores - 1));
+  const workers = [], queue = [];
+  let jobId = 0, useWorkers = typeof Worker !== "undefined";
+  function startWorker() {
+    let w;
+    try { w = new Worker("play_worker.js"); } catch (err) { return null; }
+    const slot = { w, job: null };
+    w.onmessage = e => {
+      const j = slot.job;
+      slot.job = null;
+      if (j && j.id === e.data.id) {
+        if (e.data.error) j.reject(new Error(e.data.error));
+        else j.resolve(e.data.result);
+      }
+      pump();
+    };
+    // 読み込めなかったときは画面側の計算に切り替え、待っている計算もやり直す
+    w.onerror = () => {
+      useWorkers = false;
+      const pend = workers.filter(s => s.job).map(s => s.job).concat(queue.splice(0));
+      workers.length = 0;
+      for (const j of pend) computeHere(j.job).then(j.resolve, j.reject);
+    };
+    return slot;
+  }
+  function pump() {
+    while (queue.length && useWorkers) {
+      let slot = workers.find(s => !s.job);
+      if (!slot && workers.length < NWORKERS) {
+        slot = startWorker();
+        if (!slot) { useWorkers = false; break; }
+        workers.push(slot);
+      }
+      if (!slot) return;
+      const j = queue.shift();
+      slot.job = j;
+      slot.w.postMessage({ ...j.job, id: j.id });
+    }
+    if (!useWorkers) for (const j of queue.splice(0)) computeHere(j.job).then(j.resolve, j.reject);
+  }
+  // 画面を描き直す時間を与えてから計算する
+  function computeHere(job) {
+    return new Promise(resolve => setTimeout(() => resolve(runJob(eng, DATA, job)), 30));
+  }
+  // job.history はその時点の写しを渡す（計算が始まる前に対局が進んでも混ざらないように）
+  function compute(job) {
+    job = { ...job, history: job.history.slice() };
+    if (job.kind === "move" && DATA.levels[job.level].deep) return deepCompute(job).then(r => r.move);
+    // おすすめの手（ヒント・初心者モードの採点・再生の採点）は、いちばん強いシャラクソンヌが出す。
+    // 動かせない端末（WebGPU が無い）や計算に失敗したときは、JS エンジンの最強設定で出す
+    if (job.kind === "analyze" && DATA.levels.deep) return deepAnalyze(job);
+    return computeJs(job);
+  }
+  function computeJs(job) {
+    if (!useWorkers) return computeHere(job);
+    return new Promise((resolve, reject) => {
+      queue.push({ id: ++jobId, job, resolve, reject });
+      pump();
+    });
+  }
+  async function deepAnalyze(job) {
+    if (await deepSupport()) {
+      try { return await deepCompute(job); } catch (err) { /* 下の JS エンジンで出す */ }
+    }
+    return computeJs(job);
+  }
+
+  // ---- シャラクソンヌ（docs/PLAY_DEEP.md） ---------------------------------------
+  // AIの手だけを専用の Worker（deep/deep_worker.js。WASM の探索と WebGPU の網）で計算する。Worker は最初の手で作る
+  let deepOk = null, deepWorker = null, deepId = 0;
+  const deepJobs = new Map();
+  // この端末で動かせるか（Worker と WebGPU があるか）
+  function deepSupport() {
+    if (!deepOk) deepOk = (async () => {
+      try { return typeof Worker !== "undefined" && !!root.navigator.gpu && !!(await root.navigator.gpu.requestAdapter()); }
+      catch (err) { return false; }
+    })();
+    return deepOk;
+  }
+  // 読み込みの進み具合を画面の案内に出す（web/play.html の onLocalStatus。null で元の案内に戻す）
+  function deepStatus(p) {
+    if (!root.onLocalStatus) return;
+    const mb = n => (n / 1e6).toFixed(0);
+    if (p.stage === "ready") root.onLocalStatus(null);
+    else if (p.stage === "model") root.onLocalStatus(`正在載入 Sharakusonne…（${mb(p.loaded)} / ${mb(p.total)} MB）`);
+    else root.onLocalStatus("正在準備 Sharakusonne…");
+  }
+  // job.kind は "move"（AIの手）か "read"（局面の読み。下の「AIの読み」）。結果は deep_worker.js の result
+  function deepCompute(job, retried = false) {
+    return new Promise((resolve, reject) => {
+      if (!deepWorker) deepWorker = startDeepWorker(DATA.levels.deep.deep.base);
+      const id = ++deepId;
+      deepJobs.set(id, { job, retried, resolve, reject });
+      deepWorker.postMessage({ id, kind: job.kind, deck: job.deck, history: job.history, seed: job.seed });
+    });
+  }
+  function startDeepWorker(base) {
+    const w = new Worker(base + "deep_worker.js");
+    // 失敗したら（読み込めない・GPU のエラーなど）Worker を捨て、待っている手を新しい Worker でもう一度だけ計算する
+    const fail = detail => {
+      if (deepWorker !== w) return;
+      w.terminate();
+      deepWorker = null;
+      deepStatus({ stage: "ready" });
+      const pend = Array.from(deepJobs.values());
+      deepJobs.clear();
+      for (const j of pend) {
+        if (j.retried) j.reject(new Error("無法執行 Sharakusonne： " + detail));
+        else deepCompute(j.job, true).then(j.resolve, j.reject);
+      }
+    };
+    w.onmessage = e => {
+      const j = deepJobs.get(e.data.id);
+      if (!j) return;
+      if (e.data.error) return fail(e.data.error);
+      if (e.data.progress) return deepStatus(e.data.progress);
+      deepJobs.delete(e.data.id);
+      j.resolve(e.data.result);
+    };
+    w.onerror = e => fail(e.message || "worker");
+    return w;
+  }
+
+  function coachText(c) {
+    const b = c.best;
+    const ai = `AI會放在紫色虛線的格子，${b.kind ? "米寶放在" + b.kind + "" : "不放米寶"}`;
+    if (c.loss === null) return `提示：這是AI幾乎沒考慮的一手。${ai}。`;
+    if (c.loss < 1) return "提示：和AI的最佳手幾乎一樣，好棋。";
+    return `提示：依AI估計，比最佳手少約 ${c.loss.toFixed(0)} 分。${ai}。`;
+  }
+
+  // 解析結果の手を画面用の dict にする（webplay._best_dict と同じ）
+  function bestDict(pieceKind, o) {
+    const [x, y] = C.xyOf(o.cell);
+    return { x, y, v: eng.gVi[o.g], piece: o.piece < 0 ? null : o.piece, kind: o.piece < 0 ? null : KIND_JA[pieceKind(o.g, o.piece)] };
+  }
+
+  // ---- 対局（webplay.HumanGame と同じ） ------------------------------------
+  class LocalGame {
+    constructor(seed, humanSeat, level, name, coach) {
+      this.seed = seed;
+      this.human_seat = humanSeat;
+      this.level = level;
+      this.name = name;
+      this.coach = coach;
+      this.deck = eng.shuffledDeck(seed);
+      this.S = eng.newGame(this.deck);
+      this.history = [];
+      this.meeples = [];
+      this.events = [];
+      this.last_ai = null;
+      this.last_coach = null;
+      this.reviews = [];  // 初心者モードの採点の記録（終局の振り返り用）: { ply: その手の手数（1始まり）, loss, best }
+      this.end_meeples = [];  // 終局直前に盤上にいたミープル（終局の得点内訳用）
+      this.hint = null;  // 置く前のヒント
+      this.hints = 0;
+      this.undos = 0;
+      this.snaps = [];  // 玩家間の各手の直前の状態（待った用）
+      this.mid = 0;
+    }
+
+    pieceKind(g, piece) { return LIB[eng.gTi[g]].variants[eng.gVi[g]].pieces[piece].kind; }
+
+    async humanMove(x, y, v, piece) {
+      const S = this.S;
+      if (S.sc[C.SC_OVER] || S.sc[C.SC_PL] !== this.human_seat) throw new Error("現在不是你的回合");
+      const cell = C.cellOf(x, y), g = eng.vbase[S.sc[C.SC_CUR]] + v, p = piece === null ? -1 : piece;
+      if (!eng.legalMoves(S).some(m => m[0] === cell && m[1] === g && m[2] === p)) throw new Error("不合規則的一手");
+      this.snaps.push({ n: this.history.length, meeples: this.meeples.slice(), events: this.events.slice(), last_ai: this.last_ai, last_coach: this.last_coach, mid: this.mid });
+      this.last_ai = null;
+      this.last_coach = null;
+      this.hint = null;
+      // コーチの解析（置く前の局面）とAIの返し手を同時に計算し始める
+      const coachJob = this.coach ? compute({ kind: "analyze", deck: this.deck, history: this.history, seed: this.seed * 1000 + this.history.length }) : null;
+      this.play(cell, g, p);
+      saveLive(this);  // AIが考えている間に閉じられても、自分の手は残す
+      const aiJob = this.startAiJob();
+      if (coachJob) {
+        if (root.onInterimState) root.onInterimState(this.view()); // 解析を待たずに自分の手を見せる
+        // 手はもう置いたので、解析が失敗してもAIの手番は進める（ヒントだけ出さない）
+        const opts = await coachJob.catch(() => null);
+        const best = opts && opts[0];
+        if (best) {
+          this.last_coach = { best: bestDict((g, p) => this.pieceKind(g, p), best), loss: null };
+          const mine = opts.find(o => o.cell === cell && o.g === g && o.piece === p);
+          if (mine) this.last_coach.loss = Math.round(Math.max(0, best.diff - mine.diff) * 10) / 10;
+          this.reviews.push({ ply: this.history.length, loss: this.last_coach.loss, best: this.last_coach.best });
+          this.events.push({ player: this.human_seat, text: coachText(this.last_coach), x: this.last_coach.best.x, y: this.last_coach.best.y });
+        }
+      }
+      if (root.onInterimState) root.onInterimState(this.view());
+      await this.advanceAi(aiJob);
+    }
+
+    // AIの手番なら、その手の計算を始めて { ply, promise } を返す
+    startAiJob() {
+      const S = this.S;
+      if (S.sc[C.SC_OVER] || S.sc[C.SC_PL] === this.human_seat) return null;
+      const ply = this.history.length;
+      return { ply, promise: compute({ kind: "move", deck: this.deck, history: this.history, level: this.level, seed: (this.seed * 2 + 1 - this.human_seat) * 1000 + ply }) };
+    }
+
+    // 待った: 直前の自分の手（とそれに続くAIの手）を取り消す。局面は山札と着手列から作り直す
+    undo() {
+      if (this.S.sc[C.SC_OVER]) throw new Error("遊戲結束後無法悔棋");
+      const sn = this.snaps.pop();
+      if (!sn) throw new Error("沒有可以悔的棋");
+      this.history = this.history.slice(0, sn.n);
+      this.S = eng.newGame(this.deck);
+      for (const [cell, g, piece] of this.history) eng.applyMove(this.S, cell, g, piece);
+      this.meeples = sn.meeples; this.events = sn.events; this.last_ai = sn.last_ai; this.last_coach = sn.last_coach; this.mid = sn.mid;
+      this.reviews = this.reviews.filter(r => r.ply <= sn.n);
+      this.hint = null;
+      this.undos++;
+      this.events.push({ player: this.human_seat, text: "悔棋：退回了一手" });
+    }
+
+    // 置く前のヒント: 今の局面でのAIの最善手（シャラクソンヌ、動かせない端末では最強設定の解析）
+    async requestHint() {
+      const S = this.S;
+      if (S.sc[C.SC_OVER] || S.sc[C.SC_PL] !== this.human_seat) throw new Error("現在不是你的回合");
+      const opts = await compute({ kind: "analyze", deck: this.deck, history: this.history, seed: this.seed * 1000 + 500 + this.history.length });
+      this.hint = bestDict((g, p) => this.pieceKind(g, p), opts[0]);
+      this.hints++;
+    }
+
+    async advanceAi(started) {
+      const S = this.S;
+      while (!S.sc[C.SC_OVER] && S.sc[C.SC_PL] !== this.human_seat) {
+        const job = started && started.ply === this.history.length ? started : this.startAiJob();
+        started = null;
+        const m = await job.promise;
+        this.play(m[0], m[1], m[2]);
+        const [x, y] = C.xyOf(m[0]);
+        this.last_ai = { x, y };
+      }
+    }
+
+    play(cell, g, piece) {
+      const S = this.S, player = S.sc[C.SC_PL], before = [S.sc[C.SC_S0], S.sc[C.SC_S0 + 1]];
+      const [x, y] = C.xyOf(cell);
+      eng.applyMove(S, cell, g, piece);
+      this.history.push([cell, g, piece]);
+      if (piece >= 0) this.meeples.push({ id: ++this.mid, x, y, piece, player });
+      if (S.sc[C.SC_OVER]) this.end_meeples = this.meeples.slice();
+      // 回収されたミープル（特徴が完成/終局処理された）を除く
+      this.meeples = this.meeples.filter(m => eng.meepleAt(S, m.x, m.y, m.piece, m.player));
+      const gain = S.sc[C.SC_S0 + player] - before[player], opp = S.sc[C.SC_S0 + 1 - player] - before[1 - player];
+      const who = player !== this.human_seat ? "AI" : this.plays ? "玩家" : "你";  // plays があれば棋譜の再生
+      const put = piece >= 0 ? `米寶放在${KIND_JA[this.pieceKind(g, piece)]}` : "不放米寶";
+      let text = `${who}：放置板塊，${put}`;
+      if (gain || opp) text += ` ／ 得分 ${who} +${gain}` + (opp ? ` 對手 +${opp}` : "");
+      this.events.push({ player, text, x, y });
+    }
+
+    record() { return gameRecord(C, eng, DATA, this); }
+
+    view() {
+      const S = this.S, sc = S.sc, over = !!sc[C.SC_OVER];
+      const placements = [];
+      if (!over && sc[C.SC_PL] === this.human_seat) {
+        const grouped = new Map();
+        for (const [cell, g, piece] of eng.legalMoves(S)) {
+          const key = cell + ":" + g;
+          if (!grouped.has(key)) {
+            const [x, y] = C.xyOf(cell);
+            grouped.set(key, { x, y, v: eng.gVi[g], pieces: [] });
+          }
+          if (piece >= 0) grouped.get(key).pieces.push(piece);
+        }
+        placements.push(...grouped.values());
+      }
+      const remaining = LIB.map(() => 0);
+      for (let i = sc[C.SC_DRAW]; i < C.NT - 1; i++) remaining[S.deck[i]]++;
+      const board = [];
+      for (let t = 0; t < sc[C.SC_N]; t++) {
+        const [x, y] = C.xyOf(S.tcell[t]);
+        board.push({ x, y, t: eng.gTi[S.tg[t]], v: eng.gVi[S.tg[t]] });
+      }
+      return {
+        seed: this.seed,
+        human_seat: this.human_seat,
+        level: this.level,
+        name: this.name,
+        player: sc[C.SC_PL],
+        over,
+        saved: false,
+        record: over ? this.record() : null,
+        scores: [sc[C.SC_S0], sc[C.SC_S0 + 1]],
+        projected: eng.projected(S),
+        supply: [sc[C.SC_SUP0], sc[C.SC_SUP0 + 1]],
+        deck_left: C.NT - 1 - sc[C.SC_DRAW],
+        current: over ? null : sc[C.SC_CUR],
+        remaining,
+        board,
+        meeples: this.meeples,
+        end_meeples: over ? this.end_meeples : [],
+        last_ai: this.last_ai,
+        coach: this.coach,
+        last_coach: this.last_coach,
+        review: over && this.coach ? this.reviews : null,
+        hint: this.hint,
+        can_undo: this.snaps.length > 0 && !over,
+        events: this.events.slice(-40),
+        placements,
+        discarded: sc[C.SC_DISC],
+      };
+    }
+  }
+
+  // ---- 棋譜の再生（送ってもらった棋譜を一手ずつ見る。手は指せない） ----------------
+  class ReplayGame extends LocalGame {
+    constructor(rec) {
+      super(0, rec.human_seat === 1 ? 1 : 0, rec.level || "strong", "", false);
+      if (!rec || !Array.isArray(rec.deck) || !Array.isArray(rec.moves)) throw new Error("棋譜格式不正確");
+      // 山札は基本セットの71枚そのもの（並びだけ違う）でなければならない
+      const want = eng.shuffledDeck(0).slice().sort((a, b) => a - b).join();
+      if (rec.deck.slice().sort((a, b) => a - b).join() !== want) throw new Error("牌堆不是基本版的 71 片板塊");
+      this.rec = rec;
+      this.deck = rec.deck.map(Number);
+      // 山札と指し手を内部の手（マス・向きID・断片）にし、ルールどおりか確かめる
+      const S = eng.newGame(this.deck);
+      this.plays = rec.moves.map(([x, y, v, p], k) => {
+        if (S.sc[C.SC_OVER]) throw new Error(`第 ${k + 1} 手：遊戲已經結束`);
+        const cell = C.cellOf(x, y), g = eng.vbase[S.sc[C.SC_CUR]] + v, piece = p === null || p < 0 ? -1 : p;
+        if (!eng.legalMoves(S).some(m => m[0] === cell && m[1] === g && m[2] === piece)) throw new Error(`第 ${k + 1} 手是不合規則的一手`);
+        eng.applyMove(S, cell, g, piece);
+        return [cell, g, piece];
+      });
+      // 形勢の線: 各手数で「今終わったら」の見込みの点差（玩家 − AI）
+      const S2 = eng.newGame(this.deck), h = this.human_seat, curve = [];
+      const diff = () => { const p = eng.projected(S2); return p[h] - p[1 - h]; };
+      curve.push(diff());
+      for (const [cell, g, piece] of this.plays) { eng.applyMove(S2, cell, g, piece); curve.push(diff()); }
+      this.curve = curve;
+      this.analysis = {};  // 手数 → その手の採点（AIの最善手と何点損したか）
+      this.ply = 0;
+      this.goto(0);
+    }
+    // ply 手目（1始まり）を、その手の直前の局面で解析して採点する（初心者モードと同じ。シャラクソンヌか最強設定）
+    async analyze(ply) {
+      ply = ply | 0;
+      if (ply < 1 || ply > this.plays.length || this.analysis[ply]) return;
+      const [cell, g, piece] = this.plays[ply - 1];
+      const opts = await compute({ kind: "analyze", deck: this.deck, history: this.plays.slice(0, ply - 1), seed: 7000 + ply });
+      const best = opts[0], mine = opts.find(o => o.cell === cell && o.g === g && o.piece === piece);
+      const S = eng.newGame(this.deck);
+      for (const m of this.plays.slice(0, ply - 1)) eng.applyMove(S, m[0], m[1], m[2]);
+      this.analysis[ply] = {
+        human: S.sc[C.SC_PL] === this.human_seat,
+        best: bestDict((gg, p) => this.pieceKind(gg, p), best),
+        loss: mine ? Math.round(Math.max(0, best.diff - mine.diff) * 10) / 10 : null,
+      };
+    }
+    goto(ply) {
+      ply = Math.max(0, Math.min(this.plays.length, ply | 0));
+      this.S = eng.newGame(this.deck);
+      this.history = []; this.meeples = []; this.events = []; this.end_meeples = []; this.mid = 0; this.last_ai = null;
+      for (let k = 0; k < ply; k++) {
+        const [cell, g, piece] = this.plays[k], who = this.S.sc[C.SC_PL];
+        this.play(cell, g, piece);
+        const [x, y] = C.xyOf(cell);
+        this.last_ai = who !== this.human_seat ? { x, y } : null;
+        this.last_who = who;
+      }
+      this.ply = ply;
+    }
+    view() {
+      const v = super.view();
+      v.placements = [];
+      v.record = null;
+      v.can_undo = false;
+      const last = this.ply ? C.xyOf(this.plays[this.ply - 1][0]) : null;
+      const a = this.analysis[this.ply] || null;
+      v.replay = { ply: this.ply, total: this.plays.length, last: last && { x: last[0], y: last[1], p: this.last_who }, curve: this.curve, analysis: a };
+      v.last_coach = a && (a.loss === null || a.loss >= 1) ? { best: a.best, loss: a.loss } : null;
+      return v;
+    }
+  }
+
+  // ---- 途中の対局をこのブラウザに残す ----------------------------------------
+  // スマホでは別のアプリに切り替えただけでタブが読み込み直されることがあり、残さないと対局が最初から消える。
+  // 山札は seed で決まるので、設定と着手列だけを残し、開き直したら同じ手を順に置いて作り直す（待ったも続けて使える）。
+  const LIVE_KEY = "cc_live_game";
+  function saveLive(g) {
+    try {
+      if (!g || g instanceof ReplayGame) return;
+      root.localStorage.setItem(LIVE_KEY, JSON.stringify({
+        v: 1, seed: g.seed, human_seat: g.human_seat, level: g.level, name: g.name, coach: g.coach,
+        hints: g.hints, undos: g.undos, moves: g.history, reviews: g.reviews,
+      }));
+    } catch (err) { /* 保存できなくても対局は続ける */ }
+  }
+  // このブラウザに残した途中の対局を読み込む（AIの手番で閉じられていたら、AIの手を進める）
+  async function loadLive() {
+    let g = restoreLive();
+    if (g && DATA.levels[g.level].deep && !(await deepSupport())) g = null;  // シャラクソンヌを動かせない端末では続けられない
+    if (g && !g.S.sc[C.SC_OVER] && g.S.sc[C.SC_PL] !== g.human_seat) { await g.advanceAi(); saveLive(g); }
+    return g;
+  }
+  function restoreLive() {
+    let s;
+    try { s = JSON.parse(root.localStorage.getItem(LIVE_KEY) || "null"); } catch (err) { return null; }
+    if (!s || s.v !== 1 || !Array.isArray(s.moves) || !DATA.levels[s.level]) return null;
+    try {
+      const g = new LocalGame(Number(s.seed), s.human_seat === 1 ? 1 : 0, s.level, String(s.name || "").slice(0, 40), !!s.coach);
+      for (const m of s.moves) {
+        const [cell, gi, piece] = m.map(Number), S = g.S, who = S.sc[C.SC_PL];
+        if (S.sc[C.SC_OVER] || !eng.legalMoves(S).some(q => q[0] === cell && q[1] === gi && q[2] === piece)) throw new Error("bad move");
+        if (who === g.human_seat) g.snaps.push({ n: g.history.length, meeples: g.meeples.slice(), events: g.events.slice(), last_ai: g.last_ai, last_coach: null, mid: g.mid });
+        g.play(cell, gi, piece);
+        const [x, y] = C.xyOf(cell);
+        g.last_ai = who !== g.human_seat ? { x, y } : null;
+      }
+      g.hints = s.hints | 0; g.undos = s.undos | 0;
+      // 振り返り用の採点（古い記録には無い）。今の盤より先の手の採点は捨てる
+      if (Array.isArray(s.reviews)) g.reviews = s.reviews.filter(r => r && r.ply >= 1 && r.ply <= g.history.length && r.best && (r.loss === null || typeof r.loss === "number"));
+      return g;
+    } catch (err) {
+      // ルールや山札の作り方が変わって作り直せない記録は捨てる
+      try { root.localStorage.removeItem(LIVE_KEY); } catch (e) { /* 何もしない */ }
+      return null;
+    }
+  }
+
+  // ---- AIの読み（シャラクソンヌの網が見た局面: 勝率・予測点差・地物の帰属。docs/PLAY_DEEP.md「AIの読み」） ----
+  // 画面（web/play.html）は「AIの読み」を押したときだけ使う。網の計算はシャラクソンヌの Worker（探索なしで1回）。
+  // 読みは対局ごとに手数で覚え（g.reads）、推移のグラフにも使う。ローカルサーバー版（play_human.py）には無い
+  // 着手列の印（待ったで別の手を指したら、その先の読みは使わない）
+  const histOf = (g, ply) => (g instanceof ReplayGame ? g.plays : g.history).slice(0, ply);
+  const sigOf = hist => hist.map(m => m.join(",")).join(";");
+  function readAt(g, ply) {
+    if (!g.reads) g.reads = new Map();
+    const hist = histOf(g, ply), sig = sigOf(hist);
+    if (!g.reads.has(sig)) {
+      const p = deepCompute({ kind: "read", deck: Array.from(g.deck), history: hist, seed: 0 }), e = { ply, p, r: undefined };
+      g.reads.set(sig, e);
+      p.then(r => { e.r = r; }, () => g.reads.delete(sig));
+    }
+    return g.reads.get(sig).p;
+  }
+  const plyOf = g => g instanceof ReplayGame ? g.ply : g.history.length;
+  root.DEEP_READ = {
+    // この端末で読めるか（網があり、WebGPU が使える）
+    available: async () => !!DATA.levels.deep && await deepSupport(),
+    // 今の盤面の読み。{ ply, read: deep_player.mjs の read の結果（終局は null） }。対局が無ければ null
+    async now() {
+      const g = game;
+      if (!g) return null;
+      const ply = plyOf(g);
+      return { ply, read: await readAt(g, ply) };
+    },
+    // 読み終えた手数ごとの { ply, win, diff }（推移のグラフ用）。再生中に onEach を渡すと、全手を順に読み、1手読むごとに onEach を呼ぶ
+    async curve(onEach) {
+      const g = game;
+      if (!g) return [];
+      if (g instanceof ReplayGame && onEach) {
+        for (let k = 0; k <= g.plays.length && g === game; k++) { await readAt(g, k); onEach(); }
+      }
+      return readsOf(g);
+    },
+  };
+  // 計算中の読みは待たずに、読み終えたものだけを返す（待つと、再生中に次々と足される読みを追いかけて終わらない）
+  function readsOf(g) {
+    const out = [], cur = sigOf(histOf(g, g instanceof ReplayGame ? g.plays.length : plyOf(g)));
+    for (const [sig, { ply, r }] of g.reads || []) {
+      if (sig && cur !== sig && !cur.startsWith(sig + ";")) continue;  // 待ったで戻して別の手を指した先の読み
+      if (r) out.push({ ply, win: r.win, diff: r.diff });
+    }
+    return out.sort((a, b) => a.ply - b.ply);
+  }
+  root.DEEP_READ.done = () => game ? readsOf(game) : [];
+
+  // ---- web/play.html からの問い合わせ（scripts/play_human.py の API と同じ形） ----
+  let game = null, live = null;  // live: 再生を開く前の対局（再生を終えたら戻す）
+  root.LOCAL_API = async function (path, body) {
+    if (path === "/api/tiles") {
+      const levels = {};
+      for (const [k, v] of Object.entries(DATA.levels)) levels[k] = v.label;
+      // unavailable: この端末では選べない強さと、選択肢に添える理由
+      const unavailable = {};
+      if (DATA.levels.deep && !(await deepSupport())) unavailable.deep = "（此裝置無法使用：需要 WebGPU）";
+      return { tiles: LIB, levels, unavailable };
+    }
+    if (path === "/api/state") {
+      if (!game) game = await loadLive();
+      return game ? game.view() : null;
+    }
+    if (path === "/api/new") {
+      if (!DATA.levels[body.level]) throw new Error("未知強度");
+      if (DATA.levels[body.level].deep && !(await deepSupport())) throw new Error("此裝置無法使用 Sharakusonne（需要 WebGPU）");
+      game = new LocalGame(Number(body.seed), Number(body.human_seat), body.level, String(body.name || "").slice(0, 40), !!body.coach);
+      await game.advanceAi();
+      saveLive(game);
+      return game.view();
+    }
+    if (path === "/api/move") {
+      if (!game) throw new Error("對局尚未開始");
+      const g = game;
+      try { await g.humanMove(Number(body.x), Number(body.y), Number(body.variant), body.piece === null || body.piece === undefined ? null : Number(body.piece)); }
+      finally { saveLive(g); }
+      return g.view();
+    }
+    if (path === "/api/replay") {
+      const rg = new ReplayGame(body.record);
+      // 再生リンクを開いてページを始めたときも、このブラウザに残した途中の対局を裏に取っておく（再生を終えると戻る）
+      if (!(game instanceof ReplayGame)) live = game || await loadLive();
+      game = rg;
+      if (body.ply !== undefined) game.goto(Number(body.ply));
+      // live_kept: 裏に途中の対局がある（ページ側は「新しい対局」で消える注意を出す）
+      return Object.assign(game.view(), { live_kept: !!(live && !live.S.sc[C.SC_OVER]) });
+    }
+    if (path === "/api/replay_goto") {
+      if (!(game instanceof ReplayGame)) throw new Error("尚未開啟棋譜");
+      game.goto(Number(body.ply));
+      return game.view();
+    }
+    if (path === "/api/replay_analyze") {
+      if (!(game instanceof ReplayGame)) throw new Error("尚未開啟棋譜");
+      const g = game;
+      await g.analyze(Number(body.ply));
+      return g === game ? g.view() : null;
+    }
+    if (path === "/api/replay_close") {
+      if (game instanceof ReplayGame) game = live;
+      return game ? game.view() : null;
+    }
+    if (path === "/api/undo" || path === "/api/hint") {
+      if (!game) throw new Error("對局尚未開始");
+      if (path === "/api/undo") game.undo();
+      else await game.requestHint();
+      saveLive(game);
+      return game.view();
+    }
+    throw new Error("not found");
+  };
+})(typeof self !== "undefined" ? self : this);
