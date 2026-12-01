@@ -10,7 +10,6 @@
  "AIはこのブラウザの中で考えます。": "The AI thinks inside your browser.",
  "新しい対局": "New game",
  "同じ山札で席替え再戦": "Rematch, same tiles, seats swapped",
- "得点（「予測」は今終局した場合の点）": "Score (“proj.” = points if the game ended now)",
  "<span class=\"corner\"></span><small id=\"nameMe\">あなた</small><b id=\"scMe\">0</b><span class=\"pr\" id=\"prMe\"></span><span class=\"mp\" id=\"spMe\"></span>": "<span class=\"corner\"></span><small id=\"nameMe\">You</small><b id=\"scMe\">0</b><span class=\"pr\" id=\"prMe\"></span><span class=\"mp\" id=\"spMe\"></span>",
  "引いたタイル（残り山札 <span id=\"deckLeft\">-</span> 枚）": "Tile drawn (<span id=\"deckLeft\">-</span> left in the bag)",
  "回転<kbd class=\"kbd-only\">R</kbd>": "Rotate<kbd class=\"kbd-only\">R</kbd>",
@@ -19,8 +18,6 @@
  "AIならどこに置くかを仮置きで見せる": "Preview where the AI would place",
  "ヒント": "Hint",
  "直前の自分の手とAIの返し手を取り消す": "Undo your last move and the AI's reply",
- "待った（1手戻す）": "Undo (one move)",
- "棋譜ログ（行を押すと盤上の場所を示します）": "Move log (tap a row to show it on the board)",
  "山札に残るタイル（公開情報）": "Tiles left in the bag (public information)",
  "このエンジンのルール（版差に注意）": "Rules used by this engine (editions differ)",
  "基本セット72枚・2人対戦。ミープルは各7個。": "Base game, 72 tiles, two players. 7 meeples each.",
@@ -202,5 +199,12 @@
  "カルカソンヌ AIと対戦（AI: ${levelShort(r.level)}）": "Carcassonne vs AI (AI: ${levelShort(r.level)})",
  "ブラウザで強いAIとカルカソンヌ（2人・基本セット）を対戦。無料・登録なし。初心者モードではAIが1手ずつ採点し、終局後に損の大きかった手を振り返れます。": "Play two-player Carcassonne (base game) against a strong AI in your browser. Free, no sign-up. In beginner mode the AI grades each move, and after the game you can review your costliest moves.",
  "盤面の画像を保存": "Save board image",
- "投稿画面が開くだけで、押すまで投稿されません。入るのは点数・AIの強さ・このページのURLだけです。最終盤面も載せたいときは、保存した画像を投稿に添付してください。": "This only opens the post screen; nothing is posted until you press Post. It includes just the score, the AI strength and this page’s URL. To show your final board too, attach the saved image to your post."
+ "投稿画面が開くだけで、押すまで投稿されません。入るのは点数・AIの強さ・このページのURLだけです。最終盤面も載せたいときは、保存した画像を投稿に添付してください。": "This only opens the post screen; nothing is posted until you press Post. It includes just the score, the AI strength and this page’s URL. To show your final board too, attach the saved image to your post.",
+ "得点": "Score",
+ "「予測」は今終局した場合の点": "“proj.” = points if the game ended now",
+ "棋譜ログ": "Move log",
+ "行を押すと盤上の場所を示します": "Tap a row to show it on the board",
+ "投稿される内容": "What gets posted",
+ "送る内容と送り方": "What is sent and how",
+ "待った": "Undo"
 }
