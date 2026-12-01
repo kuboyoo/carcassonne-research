@@ -69,6 +69,10 @@ DEEP_MODEL = DOCS / "deep" / "model.json"
 DEEP = {
     "maxSims": 3200,  # 1手の探索の回数の上限（学習側のベンチマークと同じ）
     "maxMs": 9000,  # 1手の時間の上限（ミリ秒）。回数か時間の早いほうで打ち切り、10秒以内に指す
+    # おすすめの手（ヒント・初心者モードの採点・再生の採点）の探索。AIの手と同じ回数で、時間は短め
+    # （初心者モードではAIの返し手より先に計算するので、相手もシャラクソンヌなら待ち時間が足し算になる）
+    "analyzeSims": 3200,
+    "analyzeMs": 5000,
     # ONNX Runtime Web（WebGPU 版）。版を固定して CDN から読み、SHA-256 が合うときだけ動かす
     "ort": {
         "base": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/",

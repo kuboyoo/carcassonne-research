@@ -129,3 +129,18 @@ def test_read_without_aux_outputs():
     r = res["reads"][0]["r"]
     assert r["owner"] is None and r["score"] is None and r["diff"] is None
     assert 0 < r["win"] < 1
+
+
+def test_analyze_has_the_js_engine_form():
+    """おすすめの手（ヒント・採点）用の analyze は、JS エンジンの analyze と同じ形で、先頭は同じ探索の move の手。"""
+    search = json.loads((DEEP / "model.json").read_text(encoding="utf-8"))["search"]
+    res = run_js({"cmd": "analyze", "seed": 5, "plies": 12, "sims": 300, "search": search})
+    assert res["keys"] == res["jsKeys"] == ["cell", "diff", "g", "piece", "visits"]
+    assert res["allLegal"] and res["sorted"] and res["finite"] and res["sameAsMove"]
+    assert res["n"] > 1 and res["visits"] >= 300 - 1
+
+
+def test_page_data_has_the_analyze_budget():
+    """おすすめの手の探索の上限（回数・時間）が公開ページのデータにある。"""
+    lv = play_data()["levels"]["deep"]["deep"]
+    assert lv["analyzeSims"] == 3200 and 0 < lv["analyzeMs"] <= lv["maxMs"]

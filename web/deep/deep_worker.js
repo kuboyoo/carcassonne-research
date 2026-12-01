@@ -1,6 +1,6 @@
 // 「シャラクソンヌ」のAIの思考を画面とは別のスレッドで行う（docs/PLAY_DEEP.md。web/play_local.js が作る）。
 // 局面と探索は ccarcassonne の WASM（deep_player.mjs）、網の計算は ONNX Runtime Web（WebGPU）。
-// 受け取る: { id, kind: "move" | "read", deck, history, seed }（read は探索なしの局面の読み）。返す: 途中経過 { id, progress } と、結果 { id, result } か { id, error }。
+// 受け取る: { id, kind: "move" | "read" | "analyze", deck, history, seed }（read は探索なしの局面の読み、analyze は候補手ごとの評価）。返す: 途中経過 { id, progress } と、結果 { id, result } か { id, error }。
 // 画面に出す文はここに書かない（言語ごとの文は play_local.js が持つ）。
 "use strict";
 importScripts("../play_data.js", "../carcassonne_engine.js");
@@ -71,7 +71,8 @@ self.onmessage = (e) => {
       if (!player) player = load((progress) => self.postMessage({ id, progress }));
       const p = await player;
       const result = job.kind === "move" ? await p.move(job, { maxSims: CONFIG.maxSims, maxMs: CONFIG.maxMs })
-        : job.kind === "read" ? await p.read(job) : null;
+        : job.kind === "read" ? await p.read(job)
+        : job.kind === "analyze" ? await p.analyze(job, { maxSims: CONFIG.analyzeSims, maxMs: CONFIG.analyzeMs }) : null;
       self.postMessage({ id, result });
     } catch (err) {
       // 失敗したら play_local.js がこの Worker を捨てて作り直す

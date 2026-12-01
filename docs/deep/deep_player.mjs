@@ -98,6 +98,39 @@ export class DeepPlayer {
     }
   }
 
+  // 候補手ごとの評価（対戦ページのヒント・初心者モードの採点・再生の採点）。move と同じ探索で、訪問した手だけを
+  // carcassonne_engine.js の analyze と同じ形で返す: [{ cell, g, piece, visits, diff }]（訪問数の多い順）。
+  // diff は手番側から見た予想の点差で、根の手ごとの Q（手番側の [-1, 1]）を JS エンジンと同じ式 scale·atanh(Q) で点に直す
+  async analyze({ deck, history, seed = 0 }, { maxSims, maxMs, scale = 30, now = () => performance.now() }) {
+    const g = this.position(deck, history), s = this.session, t0 = now();
+    try {
+      const type = g.info().curType, legal = g.legalMoves();
+      if (legal.length === 1) return [{ ...this.moveDict(legal[0], type), visits: 1, diff: 0 }];
+      s.setRoot(0, g, maxSims, { noise: false, seed });
+      let evals = 0;
+      while (!s.allDone() && (evals === 0 || now() - t0 < maxMs)) {
+        const b = s.collect(), n = b.n, out = await this.evaluate(b);
+        s.applyLogits(out.policy, out.value);
+        evals += n;
+      }
+      const r = s.root(0), out = [];
+      for (let i = 0; i < r.moves.length; i++) {
+        if (r.visits[i] < 1) continue;
+        const q = Math.min(Math.max(r.q[i], -1 + 1e-6), 1 - 1e-6);
+        out.push({ ...this.moveDict(r.moves[i], type), visits: r.visits[i], diff: scale * Math.atanh(q) });
+      }
+      // 訪問数が同じなら Q の高い順（探索の最善手 bestMove と同じ決め方）
+      return out.sort((a, b) => b.visits - a.visits || b.diff - a.diff);
+    } finally {
+      g.free();
+    }
+  }
+
+  moveDict(move, type) {
+    const [cell, g, piece] = this.bridge.fromMove(move, type);
+    return { cell, g, piece };
+  }
+
   // 1手を選ぶ。探索は maxSims 回か maxMs ミリ秒の早いほうで打ち切り、訪問数が最大の手を返す。
   // 返り値: { move: [マス, 向きID, 断片], sims: 探索数, evals: 網で評価した局面の数, ms }
   async move({ deck, history, seed = 0 }, { maxSims, maxMs, onProgress = null, now = () => performance.now() }) {

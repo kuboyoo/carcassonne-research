@@ -43,7 +43,8 @@
     nnCache = { H: d.H, H2: d.H2, E, b0: Float64Array.from(d.b0), W1: Float64Array.from(d.W1), b1: Float64Array.from(d.b1), w2: Float64Array.from(d.w2), b2: d.b2 };
     return nnCache;
   }
-  // Human間の手の採点用に、最強設定で候補手を解析する（webplay.make_coach）
+  // Human間の手の採点用に、最強設定で候補手を解析する（webplay.make_coach）。公開ページでシャラクソンヌを動かせる端末では、
+  // 代わりに deep/deep_worker.js の analyze が同じ形で答える（下の compute）
   function analyzeMoves(eng, data, S, seed) {
     eng.rng.seed(seed);
     return eng.analyze(S, searchOpts(data, data.levels.strong));
@@ -136,11 +137,23 @@
   function compute(job) {
     job = { ...job, history: job.history.slice() };
     if (job.kind === "move" && DATA.levels[job.level].deep) return deepCompute(job).then(r => r.move);
+    // おすすめの手（ヒント・初心者モードの採点・再生の採点）は、いちばん強いシャラクソンヌが出す。
+    // 動かせない端末（WebGPU が無い）や計算に失敗したときは、JS エンジンの最強設定で出す
+    if (job.kind === "analyze" && DATA.levels.deep) return deepAnalyze(job);
+    return computeJs(job);
+  }
+  function computeJs(job) {
     if (!useWorkers) return computeHere(job);
     return new Promise((resolve, reject) => {
       queue.push({ id: ++jobId, job, resolve, reject });
       pump();
     });
+  }
+  async function deepAnalyze(job) {
+    if (await deepSupport()) {
+      try { return await deepCompute(job); } catch (err) { /* 下の JS エンジンで出す */ }
+    }
+    return computeJs(job);
   }
 
   // ---- シャラクソンヌ（docs/PLAY_DEEP.md） ---------------------------------------
@@ -293,7 +306,7 @@
       this.events.push({ player: this.human_seat, text: "Undo: took back one move" });
     }
 
-    // 置く前のヒント: 今の局面でのAIの最善手（最強設定の解析）
+    // 置く前のヒント: 今の局面でのAIの最善手（シャラクソンヌ、動かせない端末では最強設定の解析）
     async requestHint() {
       const S = this.S;
       if (S.sc[C.SC_OVER] || S.sc[C.SC_PL] !== this.human_seat) throw new Error("It is not your turn");
@@ -415,7 +428,7 @@
       this.ply = 0;
       this.goto(0);
     }
-    // ply 手目（1始まり）を、その手の直前の局面で最強設定で解析して採点する（初心者モードと同じ）
+    // ply 手目（1始まり）を、その手の直前の局面で解析して採点する（初心者モードと同じ。シャラクソンヌか最強設定）
     async analyze(ply) {
       ply = ply | 0;
       if (ply < 1 || ply > this.plays.length || this.analysis[ply]) return;

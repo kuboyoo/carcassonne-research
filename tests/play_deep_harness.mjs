@@ -64,6 +64,21 @@ if (args.cmd === "replay") {
       increasing: progress.every((s, i) => i === 0 || s >= progress[i - 1]),
     });
   }
+} else if (args.cmd === "analyze") {
+  // 候補手ごとの評価: 形は JS エンジンの analyze と同じで、最善（先頭）は同じ設定の move の手と同じ
+  const { deck, history, S } = randomGame(args.seed, args.plies);
+  const legal = engine.legalMoves(S), key = (m) => [m.cell ?? m[0], m.g ?? m[1], m.piece ?? m[2]].join();
+  const opts = await player.analyze({ deck, history, seed: 1 }, { maxSims: args.sims, maxMs: 1e9 });
+  const mv = await player.move({ deck, history, seed: 1 }, { maxSims: args.sims, maxMs: 1e9 });
+  out.n = opts.length;
+  out.allLegal = opts.every((o) => legal.some((m) => key(m) === key(o)));
+  out.keys = Object.keys(opts[0]).sort();
+  out.sorted = opts.every((o, i) => i === 0 || o.visits <= opts[i - 1].visits);
+  out.visits = opts.reduce((a, o) => a + o.visits, 0);
+  out.sameAsMove = key(opts[0]) === key(mv.move);
+  out.finite = opts.every((o) => Number.isFinite(o.diff));
+  const js = engine.analyze(S, { sims: 50, depth: 1, c: 0.5, scale: 30, meepleProb: 0.3, w: Float64Array.from(data.eval.w), rsel: 0, rk: 6, rr: 0, rb: 3, rb2: 1, rsm: 0 });
+  out.jsKeys = Object.keys(js[0]).sort();
 } else if (args.cmd === "read") {
   // 局面の読み（read）。網の代わりに、補助の出力の中身が分かる値を返す:
   // owner はトークン k の欄 j で「(k + j) % 4」の類が確率最大、score は [自分 10, 相手 3]、value は 0.5（手番の勝率 0.75）

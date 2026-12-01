@@ -1,8 +1,11 @@
 # 対戦ページのAI「シャラクソンヌ」（深層学習版）
 
 対戦ページ（`docs/play.html`）の強さの選択に足した、もう1つの相手。方策と価値を出す網（Transformer）と PUCT の探索で指す
-AlphaZero 型のAIで、別リポジトリ（dlcarcassonne・ccarcassonne）で学習したもの。ほかの強さ（最強・標準・やさしい）と
-コーチの採点・ヒントは今までどおり `web/carcassonne_engine.js` が計算し、この相手の手だけをここに書く仕組みで計算する。
+AlphaZero 型のAIで、別リポジトリ（dlcarcassonne・ccarcassonne）で学習したもの。ほかの強さ（最強・標準・やさしい）は今までどおり
+`web/carcassonne_engine.js` が計算し、この相手の手と、おすすめの手（ヒント・初心者モードの採点・再生の採点。どの強さと対戦していても）を
+ここに書く仕組みで計算する。おすすめの手は `deep_player.mjs` の `analyze`（AIの手と同じ探索で、回数 `DEEP["analyzeSims"]`・時間
+`DEEP["analyzeMs"]` の早いほうで打ち切り、根の手ごとの Q を JS エンジンと同じ式 30·atanh(Q) で点差に直す）。WebGPU が無い端末や
+計算に失敗したときは、今までどおり JS エンジンの最強設定で出す。
 
 ## 動かし方（利用者から見て）
 
