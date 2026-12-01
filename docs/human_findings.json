@@ -1,31 +1,31 @@
 {
- "games": 55,
- "human_moves": 1967,
- "human_wins": 27,
+ "games": 63,
+ "human_moves": 2251,
+ "human_wins": 28,
  "mean_loss": 1.1,
  "loss_bad_per_game": 18.5,
  "loss_small_per_game": 19.4,
- "bad_moves": 197,
- "bad_per_game": 3.6,
+ "bad_moves": 231,
+ "bad_per_game": 3.7,
  "by_cat": {
-  "no_meeple": 96,
+  "no_meeple": 120,
   "extra_meeple": 16,
-  "other_feature": 39,
-  "placement": 46,
+  "other_feature": 42,
+  "placement": 53,
   "unexplored": 0
  },
  "by_phase": {
   "early": {
-   "bad": 13,
-   "moves": 660
+   "bad": 16,
+   "moves": 756
   },
   "middle": {
-   "bad": 67,
-   "moves": 660
+   "bad": 79,
+   "moves": 756
   },
   "late": {
-   "bad": 117,
-   "moves": 647
+   "bad": 136,
+   "moves": 739
   }
  },
  "worst": [
