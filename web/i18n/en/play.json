@@ -11,7 +11,6 @@
  "新しい対局": "New game",
  "同じ山札で席替え再戦": "Rematch, same tiles, seats swapped",
  "<span class=\"corner\"></span><small id=\"nameMe\">あなた</small><b id=\"scMe\">0</b><span class=\"pr\" id=\"prMe\"></span><span class=\"mp\" id=\"spMe\"></span>": "<span class=\"corner\"></span><small id=\"nameMe\">You</small><b id=\"scMe\">0</b><span class=\"pr\" id=\"prMe\"></span><span class=\"mp\" id=\"spMe\"></span>",
- "引いたタイル（残り山札 <span id=\"deckLeft\">-</span> 枚）": "Tile drawn (<span id=\"deckLeft\">-</span> left in the bag)",
  "回転<kbd class=\"kbd-only\">R</kbd>": "Rotate<kbd class=\"kbd-only\">R</kbd>",
  "取り消し<kbd class=\"kbd-only\">Esc</kbd>": "Cancel<kbd class=\"kbd-only\">Esc</kbd>",
  "確定<kbd class=\"kbd-only\" style=\"color:inherit\">Enter</kbd>": "Confirm<kbd class=\"kbd-only\" style=\"color:inherit\">Enter</kbd>",
@@ -226,5 +225,11 @@
  "<i style=\"background:#ffd600\"></i>両方": "<i style=\"background:#ffd600\"></i>Both",
  "濃いほど自信あり": "darker = more confident",
  "予測点差の推移（上が人のリード）": "Predicted margin over the game (up = human leads)",
- "勝率の推移（上が人の有利）": "Win chance over the game (up = human ahead)"
+ "勝率の推移（上が人の有利）": "Win chance over the game (up = human ahead)",
+ "<span id=\"tileWho\">引いたタイル</span><span class=\"deck\">（残り山札 <span id=\"deckLeft\">-</span> 枚）</span>": "<span id=\"tileWho\">Tile drawn</span><span class=\"deck\"> (<span id=\"deckLeft\">-</span> left in the bag)</span>",
+ "引いたタイル": "Tile drawn",
+ "あなたのタイル": "Your tile",
+ "考え中…": "Thinking…",
+ "<span id=\"curWait\" hidden>考え中…</span>": "<span id=\"curWait\" hidden>Thinking…</span>",
+ "AIのタイル": "AI's tile"
 }
