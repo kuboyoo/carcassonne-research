@@ -768,23 +768,38 @@ async function main() {
 
   for (const vp of VIEWPORTS) {
     const ctxs = {};
-    const ctxFor = async (locale) =>
-      (ctxs[locale] ||= await browser.newContext({
+    const ctxFor = async (locale) => {
+      if (ctxs[locale]) return ctxs[locale];
+      const c = await browser.newContext({
         viewport: { width: vp.width, height: vp.height },
         isMobile: vp.isMobile,
         hasTouch: vp.hasTouch,
         deviceScaleFactor: 1,
         locale,
-      }));
+      });
+      // UI_CHECK_BREAK_FONTS=1: Google Fonts が切れたときを再現する（外のフォントの失敗で ✗ にならないことの確かめ。Issue #350）
+      if (process.env.UI_CHECK_BREAK_FONTS) await c.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, (r) => r.abort("connectionclosed"));
+      return (ctxs[locale] = c);
+    };
     for (const file of pages) {
       const ctx = await ctxFor(localeOf(file));
       const page = await ctx.newPage();
       const problems = [];
+      // Google Fonts（外のサーバー）が一時的に切れても ✗ にしない。字は代わりの字で出て、ページは壊れない。
+      // 2026-12-02 main の test が fonts.gstatic.com の ERR_CONNECTION_CLOSED だけで落ちた（Issue #350）。
+      // 自分のサイトのファイルの読み込み失敗は今までどおり ✗。外のフォントの失敗は数だけ △ で出す。
+      const fontHost = (u) => /^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(u || "");
+      let fontFails = 0;
       page.on("console", (m) => {
-        if (m.type() === "error") problems.push(`コンソールエラー: ${m.text().slice(0, 160)}`);
+        if (m.type() !== "error") return;
+        if (fontHost(m.location()?.url)) return void fontFails++;
+        problems.push(`コンソールエラー: ${m.text().slice(0, 160)}`);
       });
       page.on("pageerror", (e) => problems.push(`スクリプトエラー: ${String(e).slice(0, 160)}`));
-      page.on("requestfailed", (r) => problems.push(`読み込み失敗: ${r.url().replace(base, "")}`));
+      page.on("requestfailed", (r) => {
+        if (fontHost(r.url())) return void fontFails++;
+        problems.push(`読み込み失敗: ${r.url().replace(base, "")}`);
+      });
       page.on("response", (r) => {
         if (r.status() >= 400) problems.push(`読み込み失敗 ${r.status()}: ${r.url().replace(base, "")}`);
       });
@@ -843,6 +858,7 @@ async function main() {
       for (const w of res.warns.filter((w) => w.startsWith("12px 未満"))) problems.push(w);
       const errs = [...new Set([...problems, ...res.errors])];
       const warns = [...new Set(res.warns.filter((w) => !problems.includes(w)))];
+      if (fontFails) warns.push(`外のフォント（Google Fonts）の読み込み失敗 ${fontFails} 件（代わりの字で表示。続くなら Google 側を確かめる）`);
       const mark = errs.length ? "✗" : "✓";
       console.log(`${mark} ${file} [${vp.name} ${vp.width}px]`);
       for (const e of errs) console.log(`    ✗ ${e}`);
