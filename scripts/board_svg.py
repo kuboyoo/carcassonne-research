@@ -77,11 +77,31 @@ def city_anchor(sides, with_road=False):
         return (0.5, 0.5)
     if n == 2:
         k = next(c for c in range(4) if c in sides and (c + 3) % 4 in sides)
-        f = 0.55 if with_road else 0.5
+        f = 0.36 if with_road else 0.32
         return (0.5 + (CORNER[k][0] - 0.5) * f, 0.5 + (CORNER[k][1] - 0.5) * f)
     miss = next(c for c in range(4) if c not in sides)
     e = EM[miss]
     return (0.5 - (e[0] - 0.5) * 0.2, 0.5 - (e[1] - 0.5) * 0.2)
+
+
+def shield_anchor(sides, with_road=False):
+    """盾の位置: ミープル（city_anchor）と重ならないよう、都市の中の角に寄せる（tile_art.js の shieldAnchor と同じ）。"""
+    n = len(sides)
+
+    def corner(c):
+        return (0.13 if c[0] < 0.5 else 0.87, 0.135 if c[1] < 0.5 else 0.84)
+
+    if n >= 4:
+        return corner(CORNER[0])
+    if n == 3:
+        miss = next(c for c in range(4) if c not in sides)
+        return corner(CORNER[(miss + 2) % 4])
+    if n == 2 and abs(sides[0] - sides[1]) != 2:
+        return corner(CORNER[next(c for c in range(4) if c in sides and (c + 3) % 4 in sides)])
+    if n == 2:
+        e = EM[sides[0]]
+        return (0.5 + (e[0] - 0.5) * 0.74, 0.5 + (e[1] - 0.5) * 0.74)
+    return city_anchor(sides, with_road)
 
 
 def road_line(sides, nroads):
@@ -239,7 +259,7 @@ def _tile_unit(v):
                 f'<path d="{wd}" stroke="{COL["wall"]}" stroke-width="{S * 0.035:.1f}" stroke-dasharray="{S * 0.03:.1f} {S * 0.03:.1f}"/></g>'
             )
         if c.pennant:
-            ax, ay = city_anchor(list(c.sides), bool(roads))
+            ax, ay = shield_anchor(list(c.sides), bool(roads))
             out.append(_shield(ax * S, ay * S, S * 0.085))
     if any(p.kind == "M" for p in v.pieces):
         k = 1.3

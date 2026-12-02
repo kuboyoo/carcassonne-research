@@ -59,14 +59,24 @@
     return [poly];
   }
 
-  // 都市のミープル・盾の位置
+  // 都市のミープルの位置（盾は shieldAnchor で角に寄せる。隣り合う2辺はミープルを中心寄りにして角の盾を空ける）
   function cityAnchor(sides, withRoad) {
     const n = sides.length;
     if (n === 1) return [[.5,.13],[.87,.5],[.5,.87],[.13,.5]][sides[0]];
     if (n >= 4 || (n === 2 && Math.abs(sides[0] - sides[1]) === 2)) return [.5, .5];
-    if (n === 2) { const k = [0,1,2,3].find(c => sides.includes(c) && sides.includes((c + 3) % 4)); const f = withRoad ? .55 : .5; return [.5 + (CORNER[k][0]-.5)*f, .5 + (CORNER[k][1]-.5)*f]; }
+    if (n === 2) { const k = [0,1,2,3].find(c => sides.includes(c) && sides.includes((c + 3) % 4)); const f = withRoad ? .36 : .32; return [.5 + (CORNER[k][0]-.5)*f, .5 + (CORNER[k][1]-.5)*f]; }
     const miss = [0,1,2,3].find(c => !sides.includes(c)), e = EM[miss];
     return [.5 - (e[0]-.5)*.2, .5 - (e[1]-.5)*.2];
+  }
+
+  // 盾の位置: ミープル（cityAnchor）と重ならないよう、都市の中の角に寄せる（2026-12 satou「ミープルが乗ると盾が見えない」）
+  function shieldAnchor(sides, withRoad) {
+    const n = sides.length, corner = c => [c[0] < .5 ? .13 : .87, c[1] < .5 ? .135 : .84];
+    if (n >= 4) return corner(CORNER[0]);
+    if (n === 3) { const miss = [0,1,2,3].find(c => !sides.includes(c)); return corner(CORNER[(miss + 2) % 4]); }
+    if (n === 2 && Math.abs(sides[0] - sides[1]) !== 2) return corner(CORNER[[0,1,2,3].find(c => sides.includes(c) && sides.includes((c + 3) % 4))]);
+    if (n === 2) { const e = EM[sides[0]]; return [.5 + (e[0] - .5)*.74, .5 + (e[1] - .5)*.74]; }
+    return cityAnchor(sides, withRoad);
   }
 
   // 道の線（点の並び）。曲がり道はなめらかな弧、まっすぐな道は中心を通る、行き止まり（3本以上）は中心の手前で止める
@@ -130,7 +140,7 @@
         }
         g.setLineDash([]);
       }
-      if (ct.pennant) { const [ax, ay] = cityAnchor(ct.sides, roads.length > 0); shield(g, ax*S, ay*S, S*.085); }
+      if (ct.pennant) { const [ax, ay] = shieldAnchor(ct.sides, roads.length > 0); shield(g, ax*S, ay*S, S*.085); }
     }
 
     // 修道院: 明るい庭＋白い礼拝堂（赤い屋根・十字・扉）。小さい画面でも分かるよう大きめ
@@ -151,5 +161,5 @@
   }
 
   const hasRoad = vr => vr.pieces.some(p => p.kind === "R");
-  root.TileArt = { paint, COL, EM, cityShapes, cityAnchor, roadLine, hasRoad };
+  root.TileArt = { paint, COL, EM, cityShapes, cityAnchor, shieldAnchor, roadLine, hasRoad };
 })(typeof self !== "undefined" ? self : this);

@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import pytest
-from board_svg import COL, city_anchor, city_shape, road_line
+from board_svg import COL, city_anchor, city_shape, road_line, shield_anchor
 
 
 def test_tile_colors_match_js():
@@ -40,6 +40,7 @@ def _js_geometry():
         "console.log(JSON.stringify({"
         " city: [false, true].flatMap(r => S.map(s => { const [p] = TileArt.cityShapes(s, r); return {poly: p, walls: p.walls}; })),"
         " anchor: [false, true].flatMap(r => S.map(s => TileArt.cityAnchor(s, r))),"
+        " shield: [false, true].flatMap(r => S.map(s => TileArt.shieldAnchor(s, r))),"
         " road: [[0,2],[1,3],[0,1],[1,2],[2,3],[0,3],[0]].map(s => TileArt.roadLine(s, 1)).concat([TileArt.roadLine([1], 3)]),"
         "}));"
     )
@@ -57,13 +58,14 @@ def test_tile_shapes_match_js():
     """都市の輪郭・城壁の線・盾の位置・道の線が、対戦ページ（JS）と解説ページの図（Python）で同じ。"""
     js = _js_geometry()
     cases = [(s, r) for r in (False, True) for s in ALL_SIDES]
-    for (s, r), c, a in zip(cases, js["city"], js["anchor"], strict=True):
+    for (s, r), c, a, sh in zip(cases, js["city"], js["anchor"], js["shield"], strict=True):
         poly, walls = city_shape(s, r)
         _close(poly, c["poly"])
         assert len(walls) == len(c["walls"])
         for w, jw in zip(walls, c["walls"]):
             _close(w, jw)
         _close([city_anchor(s, r)], [a])
+        _close([shield_anchor(s, r)], [sh])
     road_sides = [[0, 2], [1, 3], [0, 1], [1, 2], [2, 3], [0, 3], [0]]
     py_roads = [road_line(s, 1) for s in road_sides] + [road_line([1], 3)]
     for r, jr in zip(py_roads, js["road"]):
@@ -112,3 +114,48 @@ def test_walls_keep_clear_of_roads():
                         for q in pts
                     )
                     assert gap > road_half + wall_half + margin, (t, c.sides, r.sides, gap)
+
+
+def _inside(poly, x, y):
+    hit = False
+    for (x1, y1), (x2, y2) in zip(poly, poly[1:] + poly[:1]):
+        if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * (x2 - x1) / (y2 - y1):
+            hit = not hit
+    return hit
+
+
+def test_shield_clear_of_meeple():
+    """盾はミープルと重ならない角寄りの位置で、都市の外（草原・城壁・タイルのふち）にはみ出さない
+    （2026-12 satou「ミープルが乗ると盾が付いているか分からない」）。全タイル・全向きで確かめる。"""
+    from carcassonne.tiles import load_tileset
+
+    r = 0.085  # tile_art.js の盾の大きさ（S*.085）
+    for t in load_tileset().types:
+        for v in t.variants:
+            wr = any(p.kind == "R" for p in v.pieces)
+            for c in (p for p in v.pieces if p.kind == "C" and p.pennant):
+                sides = list(c.sides)
+                poly, walls = city_shape(sides, wr)
+                ax, ay = shield_anchor(sides, wr)
+                mx, my = city_anchor(sides, wr)
+                box = [(ax + dx * r, ay + dy * r) for dx in (-1, 0, 1) for dy in (-1.1, 0, 1.35)]
+                for x, y in box:
+                    assert 0.02 < x < 0.98 and 0.02 < y < 0.98, (t.id, sides, x, y)
+                    assert _inside(poly, x, y), (t.id, sides, x, y)
+                    near = (
+                        min(((w[0] - x) ** 2 + (w[1] - y) ** 2) ** 0.5 for wl in walls for w in wl)
+                        if walls
+                        else 1
+                    )
+                    assert near > 0.075 / 2, (t.id, sides, x, y, near)
+                # ミープル（一辺の約0.27）と盾の中心が十分離れている
+                assert ((ax - mx) ** 2 + (ay - my) ** 2) ** 0.5 > 0.23, (t.id, sides)
+                # ミープルも都市の中で、城壁から離れている
+                assert _inside(poly, mx, my)
+                if walls:
+                    assert (
+                        min(
+                            ((w[0] - mx) ** 2 + (w[1] - my) ** 2) ** 0.5 for wl in walls for w in wl
+                        )
+                        > 0.12
+                    )
