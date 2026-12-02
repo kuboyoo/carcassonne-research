@@ -106,6 +106,7 @@
   button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
   button:disabled { opacity:.45; cursor:default; }
   button.sel { outline:2px solid var(--accent); font-weight:600; }
+  button.hinted { outline:2px solid #8e44ad; }
   /* 対局中は「Нова партія」を控えめな枠線のボタンにして、緑の「Готово」と見分けやすくし、置き場所もЖурнал ходівの下へ離す
      （押し間違えると対局が消えるため。Кінець партії後・対局前は緑に戻して上に出す） */
   body.playing #newRow { order:1; margin-top:auto; } body.playing #foot { margin-top:0; }
@@ -490,7 +491,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <li>Підданці на полі: стоячі — у містах, на дорогах і в монастирях; лежачі — селяни на полях (як у справжній грі). Кнопка «Області» зафарбовує кожен зайнятий об’єкт кольором власника (жовтим за рівності).</li>
       <li>Плитку, яку нікуди не викласти, скидають і беруть нову (хід того самого гравця).</li>
       <li>Тягнути заздалегідь (поширене домашнє правило; за офіційними правилами плитку тягнуть на початку свого ходу): щойно ви підтверджуєте хід, ви тягнете наступну плитку, вона видна на вашій картці під час ходу ШІ. ШІ її не бачить і свою наступну плитку теж тримає закритою, тож порівняно з офіційними правилами жодна сторона не отримує переваги. Перемикається у вікні «Нова партія».</li>
-      <li>Керування: натисніть на зелену клітинку, щоб викласти плитку → поверніть її кнопкою ⟳ під плиткою або повторним натисканням на плитку (перебираються лише допустимі повороти) → оберіть місце для підданця кружечком або кнопкою → ✓ Готово (повторне натискання на обраний кружечок теж підтверджує). ✕ скасовує викладання.</li>
+      <li>Керування (як на Board Game Arena): натисніть на зелену клітинку, щоб викласти плитку → поверніть її повторним натисканням на плитку або кнопкою ⟳ (лише допустимі повороти) → ✓ Готово → натисніть на кружечок, куди хочете поставити підданця (він ставиться одразу, і ваш хід закінчується; без підданця натисніть «Немає»). ✕ скасовує викладання, ↩ повертає до викладання плитки.</li>
       <li>«Підказка» показує, як виклав би ШІ. «Скасувати» повертає ваш останній хід (локальна версія записує, скільки разів, і такі партії не враховуються в статистиці сили).</li>
       <li>«Реванш: ті самі плитки, гравці міняються місцями» знову розігрує той самий порядок плиток, а ви й ШІ міняєтеся місцями першого й другого гравця. Виберіть це у вікні кінця партії або у вікні «Нова партія». Порівнюючи, як ШІ використав ті самі плитки, ви зростаєте без впливу удачі.</li>
       <li>Під час перегляду партії кнопка «Грати цією стопкою» дає змогу самому зіграти той самий порядок плиток (працює і з партіями всіх гравців). Наприкінці рахунок початкової партії показано поруч із вашим.</li>
@@ -580,7 +581,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
-// 札の「AI」と形勢グラフの見出し（言語ごとの訳のまま。AI同士のПереглядでは先手・後手に替え、戻すときに使う）
+// 札の「AI」と形勢グラフの見出し（言語ごとの訳のまま。AI同士のПереглядでは先手・後手に替え、Назадときに使う）
 const NAME_AI = $("nameAi").textContent, RP_CAP = document.querySelector("#rpGraphBox .cap").textContent;
 const RP_UP = $("rpLeadUp").textContent, RP_DN = $("rpLeadDn").textContent;
 const KIND_JA = {C:"Місто", R:"Дорога", F:"Поле", M:"Монастир"};
@@ -683,7 +684,7 @@ let anims = [], rafOn = false, viewAnim = null;
 function requestDraw() {
   if (rafOn) return;
   rafOn = true;
-  requestAnimationFrame(() => { rafOn = false; draw(); if (anims.length || viewAnim) requestDraw(); });
+  requestAnimationFrame(() => { rafOn = false; draw(); if (anims.length || viewAnim || (pending && pending.spin)) requestDraw(); });
 }
 function addAnim(a) { anims.push({t0: performance.now(), ...a}); requestDraw(); }
 
@@ -780,18 +781,30 @@ function draw() {
         const p = cellPlacements(hover[0], hover[1]).length ? preferred(hover[0], hover[1]) : null;
         if (p) { ctx.globalAlpha = .8; ctx.drawImage(tileCanvas(G.current, p.v), cellLeft(p.x), cellTop(p.y), s, s); ctx.globalAlpha = 1; }
       }
+    } else if (pending.stage === "tile") {
+      // 1段目（タイル）: BGA と同じく、仮置きのタイルを自分の色の点線で囲み、押すと回ることを矢印の印で示す。回すときは回る動きを見せる
+      const L = cellLeft(pending.x), T = cellTop(pending.y);
+      let ang = 0;
+      if (pending.spin) {
+        const k = Math.min(1, (performance.now() - pending.spin.t0) / 180);
+        ang = -pending.spin.deg * Math.PI / 180 * (1 - k) * (1 - k);
+        if (k >= 1) pending.spin = null;
+      }
+      ctx.save(); ctx.translate(L + s/2, T + s/2); ctx.rotate(ang); ctx.drawImage(tileCanvas(G.current, pending.v), -s/2, -s/2, s, s); ctx.restore();
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = 3; ctx.strokeRect(L+1.5, T+1.5, s-3, s-3);
+      ctx.strokeStyle = PCOL[G.human_seat]; ctx.setLineDash([6, 4]); ctx.strokeRect(L+1.5, T+1.5, s-3, s-3); ctx.setLineDash([]);
+      if (cellPlacements(pending.x, pending.y).length > 1 && !pending.spin) rotateMark(L + s/2, T + s/2, s * .2);
     } else {
       ctx.drawImage(tileCanvas(G.current, pending.v), cellLeft(pending.x), cellTop(pending.y), s, s);
-      ctx.strokeStyle = "#2e7d32"; ctx.lineWidth = 3; ctx.strokeRect(cellLeft(pending.x)+1.5, cellTop(pending.y)+1.5, s-3, s-3);
-      const shown = pending.piece !== null ? pending.piece : hoverPiece;
-      if (shown !== null) { const f = pendingFeature(shown); if (f) drawFeature(f, "#ffeb3b", .55); }
+      ctx.strokeStyle = PCOL[G.human_seat]; ctx.lineWidth = 3; ctx.strokeRect(cellLeft(pending.x)+1.5, cellTop(pending.y)+1.5, s-3, s-3);
+      if (hoverPiece !== null) { const f = pendingFeature(hoverPiece); if (f) drawFeature(f, "#ffeb3b", .55); }
       const an = anchors(G.current, pending.v), rr = spotRadius();
       for (const pi of pending.pieces) {
         const [ax, ay] = an[pi];
         const x = cellLeft(pending.x) + ax*s, y = cellTop(pending.y) + ay*s;
-        if (pi === pending.piece) { drawMeeple(cellLeft(pending.x), cellTop(pending.y), pi, G.human_seat, {t: G.current, v: pending.v}); continue; }
-        ctx.beginPath(); ctx.arc(x, y, rr, 0, 7); ctx.fillStyle = "rgba(255,255,255,.6)"; ctx.fill();
+        ctx.beginPath(); ctx.arc(x, y, rr, 0, 7); ctx.fillStyle = pi === hoverPiece ? "rgba(255,255,255,.9)" : "rgba(255,255,255,.6)"; ctx.fill();
         ctx.strokeStyle = PCOL[G.human_seat]; ctx.lineWidth = 2.5; ctx.setLineDash([4, 3]); ctx.stroke(); ctx.setLineDash([]);
+        if (pi === hintPiece()) { ctx.beginPath(); ctx.arc(x, y, rr + 3, 0, 7); ctx.strokeStyle = COACH; ctx.lineWidth = 3; ctx.stroke(); }
         // 円の中に置いたときの形をうすく出す（Полеは寝かせた農民）
         const kind = LIB[G.current].variants[pending.v].pieces[pi].kind;
         meepleGlyph(x, y, rr * 1.45, PCOL[G.human_seat], kind === "F", .55);
@@ -864,6 +877,22 @@ function placeTileBar() {
   if (y + bh > a.bottom - 4) y = T - bh - gap;
   x = Math.max(4, Math.min(W - bw - 4, x)); y = Math.max(a.top + 4, Math.min(a.bottom - bh - 4, y));
   bar.style.left = (cv.offsetLeft + x) + "px"; bar.style.top = (cv.offsetTop + y) + "px";
+}
+// 仮置きのタイルの上の「押すと回る」印（BGA と同じく、タイルそのものを押して回せることを示す）
+function rotateMark(x, y, r) {
+  ctx.save(); ctx.translate(x, y);
+  ctx.beginPath(); ctx.arc(0, 0, r * 1.25, 0, 7); ctx.fillStyle = "rgba(255,255,255,.35)"; ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,.95)"; ctx.lineWidth = Math.max(2.5, r * .28); ctx.lineCap = "round";
+  ctx.beginPath(); ctx.arc(0, 0, r * .8, -Math.PI * .35, Math.PI * 1.25); ctx.stroke();
+  const a = -Math.PI * .35, hx = Math.cos(a) * r * .8, hy = Math.sin(a) * r * .8, h = r * .55;
+  ctx.beginPath(); ctx.moveTo(hx + h * .9, hy - h * .1); ctx.lineTo(hx - h * .25, hy - h * .55); ctx.lineTo(hx - h * .05, hy + h * .65); ctx.closePath();
+  ctx.fillStyle = "rgba(255,255,255,.95)"; ctx.fill();
+  ctx.restore();
+}
+// Підказкаで出したミープルの場所（今の仮置きがПідказкаと同じ置き方のときだけ）
+function hintPiece() {
+  const h = G && G.hint;
+  return h && pending && h.x === pending.x && h.y === pending.y && h.v === pending.v ? h.piece : null;
 }
 // ミープル（形・立体の描き方は tile_art.js の TileArt.meeple。Полеの農民は寝かせて描く）
 // (x, y) を中心に、大きさ size（px）のミープルを描く。lying なら横に寝かせる
@@ -1223,7 +1252,7 @@ function fitAll(animate, focus, all) {
   if (animate) { viewAnim = {from: {...view}, to, t0: performance.now()}; requestDraw(); }
   else { Object.assign(view, to); draw(); }
 }
-// 指定のマスが画面外なら全体表示に戻す（スマホで全体が小さくなりすぎるときは focus のマスへ寄る）
+// 指定のマスが画面外なら全体表示にНазад（スマホで全体が小さくなりすぎるときは focus のマスへ寄る）
 // 盤が動いている途中（viewAnim）に呼ばれたら、動いた先の位置で判断する。今の途中の位置で判断して新しい動きにすると、
 // Наблизити率が途中のまま止まり、マスが画面の外に残る（2026-11-20、再生で ▶| を押したときに起きた）
 function ensureVisible(cells, focus) {
@@ -1304,7 +1333,7 @@ window.addEventListener("pointermove", e => {
   } else if (e.target === cv && e.pointerType === "mouse" && G) {
     const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
     hover = cellAt(px, py);
-    if (pending && myTurn()) {
+    if (pending && pending.stage === "meeple" && myTurn()) {
       const pi = candidateNear(px, py);
       if (pi !== hoverPiece) { hoverPiece = pi; refreshInfo(); }
     } else {
@@ -1341,13 +1370,15 @@ window.addEventListener("keydown", e => {
   if (["INPUT", "SELECT", "TEXTAREA", "A", "SUMMARY"].includes(e.target.tagName) || e.target.isContentEditable) return;
   if (e.target.tagName === "BUTTON" && (e.key === " " || e.key === "Enter")) return;
   if (e.key === "r" || e.key === "R" || e.key === " ") { e.preventDefault(); rotate(); }
-  if (e.key === "Escape") cancelPending();
+  if (e.key === "Escape") backOrCancel();
   if (G && G.replay && (e.key === "ArrowLeft" || e.key === "ArrowRight") && e.target.tagName !== "INPUT") { e.preventDefault(); rpStop(); replayGoto(G.replay.ply + (e.key === "ArrowLeft" ? -1 : 1)); }
   if (G && G.replay && e.key === " " && !["INPUT", "BUTTON", "SELECT", "TEXTAREA"].includes(e.target.tagName)) { e.preventDefault(); rpToggle(); }
   if (e.key === "Enter" && pending && myTurn()) { e.preventDefault(); confirmMove(); }
 });
-function startPending(p, piece = null) {
-  pending = {x: p.x, y: p.y, v: p.v, pieces: p.pieces, piece}; selV = p.v; hoverPiece = null; inspect = null; cellInfo = null;
+// 置き方は BGA と同じ2段階: ①タイル（場所と向き）を仮置きしてГотово → ②ミープルの円を押すと置いて手番が終わる（「Немає」でパス）。
+// ②で「Назад」を押すと①に戻れる（BGA には無い。押し間違いを手番の中で直せるように）
+function startPending(p) {
+  pending = {x: p.x, y: p.y, v: p.v, pieces: p.pieces, piece: null, stage: "tile", spin: null}; selV = p.v; hoverPiece = null; inspect = null; cellInfo = null;
   refresh();
   // スマホで盤が小さいときは、仮置きしたマスに寄ってНаблизитиする（ミープルの円を押しやすくする）。
   // スマホでは、タイルとその下のДіїバーが下のミープル選び（#pieceDock）や画面の端に隠れるときも、見える所へ寄せる
@@ -1373,16 +1404,16 @@ function onClick(e) {
       return requestDraw();
     }
   }
-  if (mine && pending) {
-    // 円はタイルの端にもあるので、マスの外側（となりのマス）を押しても近い円を選ぶ
+  if (mine && pending && pending.stage === "meeple") {
+    // 円はタイルの端にもあるので、マスの外側（となりのマス）を押しても近い円を選ぶ。押したらそこに置いて手番が終わる
     const pi = candidateNear(px, py);
-    if (pi !== null) {
-      if (pending.piece === pi) return confirmMove();  // 選んだ円をもう一度押すとГотово
-      pending.piece = pi; return refresh();
-    }
+    if (pi !== null) return placeMeeple(pi);
+    return;  // 円の外を押しても何もしない（「Назад」か「Немає」を押す）
+  }
+  if (mine && pending) {
     if (cx === pending.x && cy === pending.y) return rotate();  // タイル自体を押すと向きを変える
     if (cellPlacements(cx, cy).length) return startPending(preferred(cx, cy));
-    return cancelPending();
+    return;  // 置けないマスを押しても仮置きは消さない（盤を動かそうとして押し間違えても消えない。Скасуватиのは ✕）
   }
   if (mine && cellPlacements(cx, cy).length) return startPending(preferred(cx, cy));
   // 置いてあるミープルを押すと、その特徴の範囲と点数を出す。空きマスなら合うタイルの残り枚数
@@ -1391,25 +1422,54 @@ function onClick(e) {
   setCellInfo(m ? null : cx, cy);
 }
 function cancelPending() { if (pending) { pending = null; hoverPiece = null; refresh(); } }
+// Esc・✕: ミープルを選んでいる段なら、タイルの置き方に戻る。タイルの段なら仮置きをСкасувати
+function backOrCancel() {
+  if (!pending) return;
+  if (pending.stage === "meeple") { pending.stage = "tile"; pending.piece = null; hoverPiece = null; return refresh(); }
+  cancelPending();
+}
+// 向き a から b へ時計回りに何度回したか（辺の並び N,E,S,W を比べる。対称なタイルは一番小さい角度）
+function spinDeg(t, a, b) {
+  const ea = LIB[t].variants[a].edges, eb = LIB[t].variants[b].edges;
+  for (let r = 1; r < 4; r++) if ([0, 1, 2, 3].every(i => eb[(i + r) % 4] === ea[i])) return r * 90;
+  return 0;
+}
 function rotate() {
   if (!G || G.current === null || !myTurn()) return;
   if (pending) {
+    if (pending.stage === "meeple") { pending.stage = "tile"; pending.piece = null; hoverPiece = null; }
     const ps = cellPlacements(pending.x, pending.y);
-    if (ps.length <= 1) return;
-    const i = ps.findIndex(p => p.v === pending.v);
-    return startPending(ps[(i + 1) % ps.length]);
+    if (ps.length <= 1) return refresh();
+    const i = ps.findIndex(p => p.v === pending.v), q = ps[(i + 1) % ps.length], from = pending.v;
+    pending.v = q.v; pending.pieces = q.pieces; selV = q.v;
+    const d = spinDeg(G.current, from, q.v);
+    pending.spin = d ? {deg: d, t0: performance.now()} : null;
+    refresh(); return requestDraw();
   }
   selV = (selV + 1) % curVariants(); refresh();
 }
+// ✓Готово・Enter: タイルの段ならタイルをГотовоしてミープルの段へ（置ける場所が無い・手持ちが無いならそのまま手番を終える）。
+// ミープルの段なら「Немає」で手番を終える
 function confirmMove() {
   if (!pending || !myTurn()) return;
-  sendMove(pending.x, pending.y, pending.v, pending.piece);
+  if (pending.stage === "tile" && pending.pieces.length && G.supply[G.human_seat] > 0) {
+    pending.stage = "meeple"; pending.spin = null; pending.at = performance.now(); hoverPiece = null; return refresh();
+  }
+  if (pending.stage === "meeple" && tooSoon()) return;
+  sendMove(pending.x, pending.y, pending.v, null);
+}
+// ✓Готовоを2回続けて押した（ダブルタップ）ときに、2回目が同じ場所に出る「Немає」に当たって手番が終わらないよう、
+// ミープルの段に入ってすぐ（0.35秒）のДіїは受け付けない
+function tooSoon() { return performance.now() - (pending.at || 0) < 350; }
+function placeMeeple(pi) {
+  if (!pending || pending.stage !== "meeple" || !myTurn() || tooSoon()) return;
+  sendMove(pending.x, pending.y, pending.v, pi);
 }
 $("btnRot").onclick = rotate;
-$("btnUndo").onclick = cancelPending;
+$("btnUndo").onclick = backOrCancel;
 $("btnOk").onclick = confirmMove;
 $("tbRot").onclick = rotate;
-$("tbCancel").onclick = cancelPending;
+$("tbCancel").onclick = backOrCancel;
 $("tbOk").onclick = confirmMove;
 // 置く前のПідказка: AIの最善手を受け取り、その手を仮置きにする
 $("btnHint").onclick = async () => {
@@ -1419,7 +1479,7 @@ $("btnHint").onclick = async () => {
   catch (err) { alert(err.message); }
   busy = false;
   const h = G.hint, p = h && G.placements.find(q => q.x === h.x && q.y === h.y && q.v === h.v);
-  if (p) { ensureVisible([p]); startPending(p, h.piece); } else refresh();
+  if (p) { ensureVisible([p]); startPending(p); } else refresh();
 };
 // Скасувати хід: Скасувати свій останній хід і відповідь ШІ
 $("btnBack").onclick = async () => {
@@ -1454,7 +1514,7 @@ function stopThinking() {
   thinkT0 = 0; clearInterval(thinkTimer); thinkTimer = null;
   $("boxAi").classList.remove("thinking");
 }
-// 公開ページの「シャラクソンヌ」の読み込み中の案内（web/play_local.js が知らせる。null で元の案内に戻す）
+// 公開ページの「シャラクソンヌ」の読み込み中の案内（web/play_local.js が知らせる。null で元の案内にНазад）
 let localStatus = null;
 window.onLocalStatus = t => {
   localStatus = t; if (busy) setHint(t || thinkingText());
@@ -1575,13 +1635,16 @@ function lastCoachText() { return G && G.last_coach ? (G.events.filter(e => e.te
 function refreshInfo() {
   let t = "";
   if (pending && myTurn()) {
-    const shown = pending.piece !== null ? pending.piece : hoverPiece;
-    if (shown !== null) { const B = pendingBoard(); t = featureText(B.feature(pending.x, pending.y, shown), B, G.meeples, true); }
-    const h = G.hint;
-    if (h && h.x === pending.x && h.y === pending.y && h.v === pending.v && h.piece === pending.piece)
-      t = `Підказка: ШІ виклав би так (${h.kind ? "підданець: " + h.kind + "" : "без підданця"}). Можна підтвердити як є або змінити.` + (t ? " " + t : "");
-    else if (pending.pieces.length) t = "Щоб поставити підданця, оберіть кружечок або кнопку. Жовта область стане вашою (лежачий підданець — селянин на полі).";
-    else t = G.supply[G.human_seat] ? "На цій плитці нікуди поставити підданця." : "У вас немає підданців у запасі.";
+    const h = G.hint, hinted = h && h.x === pending.x && h.y === pending.y && h.v === pending.v;
+    if (pending.stage === "tile") {
+      if (hinted) t = `Підказка: ШІ виклав би так (${h.kind ? "підданець: " + h.kind + "" : "без підданця"}). Можна підтвердити як є або змінити.`;
+      else if (!pending.pieces.length) t = G.supply[G.human_seat] ? "На цій плитці нікуди поставити підданця." : "У вас немає підданців у запасі.";
+      else t = "Підтвердьте плитку, потім оберіть місце для підданця.";
+    } else {
+      if (hoverPiece !== null) { const B = pendingBoard(); t = featureText(B.feature(pending.x, pending.y, hoverPiece), B, G.meeples, true); }
+      else t = "Натисніть на кружечок, щоб поставити туди підданця й закінчити хід (лежачий підданець — селянин на полі).";
+      if (hinted) t = (h.piece !== null ? "Підказка: ШІ ставить підданця на кружечок із фіолетовим кільцем." : "Підказка: ШІ не ставить підданця.") + " " + t;
+    }
   } else if (inspect) t = inspect.text;
   else if (cellInfo) t = cellInfo.text;
   else if (!G.over && matchMedia("(max-width: 760px)").matches) t = lastCoachText();
@@ -1643,17 +1706,26 @@ function refresh() {
   $("btnBack").disabled = !(G.can_undo && !busy && G.player === h);
   $("tbRot").disabled = $("btnRot").disabled;
   $("navHint").disabled = $("btnHint").disabled; $("navBack").disabled = $("btnBack").disabled;
-  $("tbOk").title = pending ? (pending.piece !== null ? `Готово (підданець: ${pieceLabel(pending.piece, pending.pieces)})` : "Готово (без підданця)") : "Готово";
-  $("btnOk").firstChild.textContent = pending ? (pending.piece !== null ? `Готово (підданець: ${pieceLabel(pending.piece, pending.pieces)})` : "Готово (без підданця)") : "Готово";
+  // ДіїバーとДії欄のボタン: タイルの段は ⟳・✕・✓Готово、ミープルの段は ↩（タイルに戻る）・Немає
+  const meepleStage = !!(mine && pending && pending.stage === "meeple");
+  $("tbRot").hidden = meepleStage;
+  $("tbCancel").textContent = meepleStage ? "↩" : "✕";
+  $("tbCancel").title = meepleStage ? "Назад до викладання плитки (Esc)" : "Скасувати викладання (Esc)";
+  $("tbCancel").setAttribute("aria-label", meepleStage ? "Назад" : "Скасувати");
+  $("tbOk").textContent = meepleStage ? "Немає" : "✓ Готово";
+  $("tbOk").classList.toggle("primary", !meepleStage);  // 「Немає」は目立たせない（Готовоと同じ緑だと続けて押しやすい）
+  $("tbOk").title = meepleStage ? "Закінчити хід без підданця (Enter)" : "Підтвердити викладання (Enter)";
+  $("btnOk").firstChild.textContent = meepleStage ? "Немає" : "Готово";
+  $("btnOk").classList.toggle("primary", !meepleStage);
   // ミープルの選択ボタン。PC はДії欄（#pieceBtns）、スマホは盤の下の端に重ねた1行（#pieceDock、横に送れる）に出す
   // （スマホでДії欄の高さが変わると盤の高さも変わり、押そうとしたタイルが指の下から動いてしまうため）
   const pb = $("pieceDock"); $("pieceBtns").innerHTML = ""; $("pieceDock").innerHTML = "";
-  if (mine && pending && pending.pieces.length) {
+  if (meepleStage) {
     for (const pi of [...pending.pieces, null]) {
       const b = document.createElement("button");
       b.type = "button"; b.textContent = pi === null ? "Немає" : pieceLabel(pi, pending.pieces);
-      if (pending.piece === pi) b.className = "sel";
-      b.onclick = () => { pending.piece = pi; refresh(); };
+      if (pi !== null && pi === hintPiece()) b.className = "hinted";
+      b.onclick = () => pi === null ? confirmMove() : placeMeeple(pi);
       if (pi !== null) { b.onmouseenter = () => { hoverPiece = pi; refreshInfo(); draw(); }; b.onmouseleave = () => { hoverPiece = null; refreshInfo(); draw(); }; }
       pb.appendChild(b);
     }
@@ -1703,7 +1775,8 @@ function refresh() {
   } else { res.hidden = true;
     if (busy) setHint(thinkingText());
     else if (G.player !== h) setHint("Хід ШІ");
-    else if (pending) setHint(`Поворот — кнопкою ⟳ або натисканням на плитку. Натисніть на кружечок, щоб обрати місце для підданця, потім ✓ Готово${keys}`);
+    else if (pending && pending.stage === "meeple") setHint("Натисніть на кружечок, куди хочете поставити підданця. Без підданця: «Немає»" + (TOUCH ? "" : " (Enter: Немає, Esc: назад)"));
+    else if (pending) setHint(`Поверніть кнопкою ⟳ або натисканням на плитку, потім ✓ Готово${keys}`);
     else setHint("Натисніть на зелену клітинку, щоб викласти плитку (повернути можна потім)");
   }
   const cb = $("coachBox");
@@ -1960,7 +2033,7 @@ function onResultClick(e) {
     $("result").innerHTML = resultHtml(); syncRecPop();
     const note = $("sentNote"); if (note) note.scrollIntoView({block: "nearest"});
   }
-  // 再生は盤の上で見るので、スマホ（盤がページの上にある）では上まで戻す
+  // 再生は盤の上で見るので、スマホ（盤がページの上にある）では上までНазад
   const toBoard = () => window.scrollTo({ top: 0, behavior: "smooth" });
   if (e.target.id === "btnBragShare") bragShare();
   if (e.target.id === "btnBragSave") bragSave();

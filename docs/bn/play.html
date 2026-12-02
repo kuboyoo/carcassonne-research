@@ -106,6 +106,7 @@
   button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
   button:disabled { opacity:.45; cursor:default; }
   button.sel { outline:2px solid var(--accent); font-weight:600; }
+  button.hinted { outline:2px solid #8e44ad; }
   /* 対局中は「নতুন খেলা」を控えめな枠線のボタンにして、緑の「নিশ্চিত」と見分けやすくし、置き場所もচালের তালিকাの下へ離す
      （押し間違えると対局が消えるため。খেলা শেষ後・対局前は緑に戻して上に出す） */
   body.playing #newRow { order:1; margin-top:auto; } body.playing #foot { margin-top:0; }
@@ -490,7 +491,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <li>বোর্ডের মিপল: দাঁড়ানোগুলো শহর, রাস্তা ও মঠে; শোয়াগুলো মাঠের কৃষক (আসল খেলার মতোই)। এলাকা বোতাম দখল করা প্রতিটি অংশ মালিকের রঙে রাঙায় (সমান হলে হলুদ)।</li>
       <li>কোথাও বসে না এমন টাইল বাদ দিয়ে আবার তোলা হয় (একই খেলোয়াড়ের পালা)।</li>
       <li>আগে টানা (প্রচলিত ঘরোয়া নিয়ম; অফিসিয়াল নিয়মে নিজের পালার শুরুতে টানা হয়): চাল নিশ্চিত করার সঙ্গে সঙ্গে আপনি পরের টাইল টানেন, যা AI-এর পালার সময় আপনার কার্ডে দেখা যায়। AI এটি দেখে না এবং নিজের পরের টাইলও উল্টে রাখে, তাই অফিসিয়াল নিয়মের তুলনায় কোনো পক্ষই সুবিধা পায় না। নতুন খেলা উইন্ডোতে বদলানো যায়।</li>
-      <li>নিয়ন্ত্রণ: টাইল বসাতে সবুজ ঘরে চাপুন → টাইলের ঠিক নিচের ⟳ দিয়ে বা টাইলে আবার চেপে ঘোরান (শুধু বৈধ দিকগুলো ঘোরে) → বৃত্ত বা বোতাম দিয়ে মিপলের জায়গা বাছুন → ✓ নিশ্চিত (বাছা বৃত্তে আবার চাপলেও নিশ্চিত হয়)। ✕ বসানো বাতিল করে।</li>
+      <li>নিয়ন্ত্রণ (Board Game Arena-র মতো একই ধাপ): টাইল বসাতে সবুজ ঘরে চাপুন → টাইলে আবার চেপে বা ⟳ দিয়ে ঘোরান (শুধু বৈধ দিক) → ✓ নিশ্চিত → যে বৃত্তে মিপল চান সেটিতে চাপুন (মিপল সঙ্গে সঙ্গে বসে ও আপনার পালা শেষ হয়; না বসাতে চাইলে “কিছু না” চাপুন)। ✕ বসানো বাতিল করে, ↩ টাইল বসানোয় ফিরিয়ে নেয়।</li>
       <li>“ইঙ্গিত” দেখায় AI কীভাবে বসাত। “ফেরান” আপনার শেষ চাল ফিরিয়ে নেয় (লোকাল সংস্করণ কতবার তা রেকর্ড করে, আর সেই খেলাগুলো শক্তির পরিসংখ্যান থেকে বাদ যায়)।</li>
       <li>“আবার খেলা: একই টাইল, আসন বদল” টাইলের একই ক্রম আবার খেলে, যেখানে আপনি ও AI প্রথম ও দ্বিতীয় খেলোয়াড় বদল করেন। খেলা শেষের জানালা বা “নতুন খেলা” জানালা থেকে এটি বেছে নিন। AI একই টাইল কীভাবে ব্যবহার করেছে তা তুলনা করলে ভাগ্য ছাড়াই উন্নতি হয়।</li>
       <li>খেলা আবার দেখার সময় “এই স্তূপ দিয়ে খেলুন” দিয়ে টাইলের একই ক্রম নিজে খেলতে পারেন (সবার খেলার সঙ্গেও চলে)। শেষে মূল খেলার স্কোর আপনার স্কোরের পাশে দেখা যায়।</li>
@@ -580,7 +581,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
-// 札の「AI」と形勢グラフの見出し（言語ごとの訳のまま。AI同士のরিপ্লেでは先手・後手に替え、戻すときに使う）
+// 札の「AI」と形勢グラフの見出し（言語ごとの訳のまま。AI同士のরিপ্লেでは先手・後手に替え、ফিরুনときに使う）
 const NAME_AI = $("nameAi").textContent, RP_CAP = document.querySelector("#rpGraphBox .cap").textContent;
 const RP_UP = $("rpLeadUp").textContent, RP_DN = $("rpLeadDn").textContent;
 const KIND_JA = {C:"শহর", R:"রাস্তা", F:"মাঠ", M:"মঠ"};
@@ -683,7 +684,7 @@ let anims = [], rafOn = false, viewAnim = null;
 function requestDraw() {
   if (rafOn) return;
   rafOn = true;
-  requestAnimationFrame(() => { rafOn = false; draw(); if (anims.length || viewAnim) requestDraw(); });
+  requestAnimationFrame(() => { rafOn = false; draw(); if (anims.length || viewAnim || (pending && pending.spin)) requestDraw(); });
 }
 function addAnim(a) { anims.push({t0: performance.now(), ...a}); requestDraw(); }
 
@@ -780,18 +781,30 @@ function draw() {
         const p = cellPlacements(hover[0], hover[1]).length ? preferred(hover[0], hover[1]) : null;
         if (p) { ctx.globalAlpha = .8; ctx.drawImage(tileCanvas(G.current, p.v), cellLeft(p.x), cellTop(p.y), s, s); ctx.globalAlpha = 1; }
       }
+    } else if (pending.stage === "tile") {
+      // 1段目（タイル）: BGA と同じく、仮置きのタイルを自分の色の点線で囲み、押すと回ることを矢印の印で示す。回すときは回る動きを見せる
+      const L = cellLeft(pending.x), T = cellTop(pending.y);
+      let ang = 0;
+      if (pending.spin) {
+        const k = Math.min(1, (performance.now() - pending.spin.t0) / 180);
+        ang = -pending.spin.deg * Math.PI / 180 * (1 - k) * (1 - k);
+        if (k >= 1) pending.spin = null;
+      }
+      ctx.save(); ctx.translate(L + s/2, T + s/2); ctx.rotate(ang); ctx.drawImage(tileCanvas(G.current, pending.v), -s/2, -s/2, s, s); ctx.restore();
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = 3; ctx.strokeRect(L+1.5, T+1.5, s-3, s-3);
+      ctx.strokeStyle = PCOL[G.human_seat]; ctx.setLineDash([6, 4]); ctx.strokeRect(L+1.5, T+1.5, s-3, s-3); ctx.setLineDash([]);
+      if (cellPlacements(pending.x, pending.y).length > 1 && !pending.spin) rotateMark(L + s/2, T + s/2, s * .2);
     } else {
       ctx.drawImage(tileCanvas(G.current, pending.v), cellLeft(pending.x), cellTop(pending.y), s, s);
-      ctx.strokeStyle = "#2e7d32"; ctx.lineWidth = 3; ctx.strokeRect(cellLeft(pending.x)+1.5, cellTop(pending.y)+1.5, s-3, s-3);
-      const shown = pending.piece !== null ? pending.piece : hoverPiece;
-      if (shown !== null) { const f = pendingFeature(shown); if (f) drawFeature(f, "#ffeb3b", .55); }
+      ctx.strokeStyle = PCOL[G.human_seat]; ctx.lineWidth = 3; ctx.strokeRect(cellLeft(pending.x)+1.5, cellTop(pending.y)+1.5, s-3, s-3);
+      if (hoverPiece !== null) { const f = pendingFeature(hoverPiece); if (f) drawFeature(f, "#ffeb3b", .55); }
       const an = anchors(G.current, pending.v), rr = spotRadius();
       for (const pi of pending.pieces) {
         const [ax, ay] = an[pi];
         const x = cellLeft(pending.x) + ax*s, y = cellTop(pending.y) + ay*s;
-        if (pi === pending.piece) { drawMeeple(cellLeft(pending.x), cellTop(pending.y), pi, G.human_seat, {t: G.current, v: pending.v}); continue; }
-        ctx.beginPath(); ctx.arc(x, y, rr, 0, 7); ctx.fillStyle = "rgba(255,255,255,.6)"; ctx.fill();
+        ctx.beginPath(); ctx.arc(x, y, rr, 0, 7); ctx.fillStyle = pi === hoverPiece ? "rgba(255,255,255,.9)" : "rgba(255,255,255,.6)"; ctx.fill();
         ctx.strokeStyle = PCOL[G.human_seat]; ctx.lineWidth = 2.5; ctx.setLineDash([4, 3]); ctx.stroke(); ctx.setLineDash([]);
+        if (pi === hintPiece()) { ctx.beginPath(); ctx.arc(x, y, rr + 3, 0, 7); ctx.strokeStyle = COACH; ctx.lineWidth = 3; ctx.stroke(); }
         // 円の中に置いたときの形をうすく出す（মাঠは寝かせた農民）
         const kind = LIB[G.current].variants[pending.v].pieces[pi].kind;
         meepleGlyph(x, y, rr * 1.45, PCOL[G.human_seat], kind === "F", .55);
@@ -864,6 +877,22 @@ function placeTileBar() {
   if (y + bh > a.bottom - 4) y = T - bh - gap;
   x = Math.max(4, Math.min(W - bw - 4, x)); y = Math.max(a.top + 4, Math.min(a.bottom - bh - 4, y));
   bar.style.left = (cv.offsetLeft + x) + "px"; bar.style.top = (cv.offsetTop + y) + "px";
+}
+// 仮置きのタイルの上の「押すと回る」印（BGA と同じく、タイルそのものを押して回せることを示す）
+function rotateMark(x, y, r) {
+  ctx.save(); ctx.translate(x, y);
+  ctx.beginPath(); ctx.arc(0, 0, r * 1.25, 0, 7); ctx.fillStyle = "rgba(255,255,255,.35)"; ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,.95)"; ctx.lineWidth = Math.max(2.5, r * .28); ctx.lineCap = "round";
+  ctx.beginPath(); ctx.arc(0, 0, r * .8, -Math.PI * .35, Math.PI * 1.25); ctx.stroke();
+  const a = -Math.PI * .35, hx = Math.cos(a) * r * .8, hy = Math.sin(a) * r * .8, h = r * .55;
+  ctx.beginPath(); ctx.moveTo(hx + h * .9, hy - h * .1); ctx.lineTo(hx - h * .25, hy - h * .55); ctx.lineTo(hx - h * .05, hy + h * .65); ctx.closePath();
+  ctx.fillStyle = "rgba(255,255,255,.95)"; ctx.fill();
+  ctx.restore();
+}
+// ইঙ্গিতで出したミープルの場所（今の仮置きがইঙ্গিতと同じ置き方のときだけ）
+function hintPiece() {
+  const h = G && G.hint;
+  return h && pending && h.x === pending.x && h.y === pending.y && h.v === pending.v ? h.piece : null;
 }
 // ミープル（形・立体の描き方は tile_art.js の TileArt.meeple。মাঠの農民は寝かせて描く）
 // (x, y) を中心に、大きさ size（px）のミープルを描く。lying なら横に寝かせる
@@ -1223,7 +1252,7 @@ function fitAll(animate, focus, all) {
   if (animate) { viewAnim = {from: {...view}, to, t0: performance.now()}; requestDraw(); }
   else { Object.assign(view, to); draw(); }
 }
-// 指定のマスが画面外なら全体表示に戻す（スマホで全体が小さくなりすぎるときは focus のマスへ寄る）
+// 指定のマスが画面外なら全体表示にফিরুন（スマホで全体が小さくなりすぎるときは focus のマスへ寄る）
 // 盤が動いている途中（viewAnim）に呼ばれたら、動いた先の位置で判断する。今の途中の位置で判断して新しい動きにすると、
 // বড় করুন率が途中のまま止まり、マスが画面の外に残る（2026-11-20、再生で ▶| を押したときに起きた）
 function ensureVisible(cells, focus) {
@@ -1304,7 +1333,7 @@ window.addEventListener("pointermove", e => {
   } else if (e.target === cv && e.pointerType === "mouse" && G) {
     const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
     hover = cellAt(px, py);
-    if (pending && myTurn()) {
+    if (pending && pending.stage === "meeple" && myTurn()) {
       const pi = candidateNear(px, py);
       if (pi !== hoverPiece) { hoverPiece = pi; refreshInfo(); }
     } else {
@@ -1341,13 +1370,15 @@ window.addEventListener("keydown", e => {
   if (["INPUT", "SELECT", "TEXTAREA", "A", "SUMMARY"].includes(e.target.tagName) || e.target.isContentEditable) return;
   if (e.target.tagName === "BUTTON" && (e.key === " " || e.key === "Enter")) return;
   if (e.key === "r" || e.key === "R" || e.key === " ") { e.preventDefault(); rotate(); }
-  if (e.key === "Escape") cancelPending();
+  if (e.key === "Escape") backOrCancel();
   if (G && G.replay && (e.key === "ArrowLeft" || e.key === "ArrowRight") && e.target.tagName !== "INPUT") { e.preventDefault(); rpStop(); replayGoto(G.replay.ply + (e.key === "ArrowLeft" ? -1 : 1)); }
   if (G && G.replay && e.key === " " && !["INPUT", "BUTTON", "SELECT", "TEXTAREA"].includes(e.target.tagName)) { e.preventDefault(); rpToggle(); }
   if (e.key === "Enter" && pending && myTurn()) { e.preventDefault(); confirmMove(); }
 });
-function startPending(p, piece = null) {
-  pending = {x: p.x, y: p.y, v: p.v, pieces: p.pieces, piece}; selV = p.v; hoverPiece = null; inspect = null; cellInfo = null;
+// 置き方は BGA と同じ2段階: ①タイル（場所と向き）を仮置きしてনিশ্চিত → ②ミープルの円を押すと置いて手番が終わる（「কিছু না」でパス）。
+// ②で「ফিরুন」を押すと①に戻れる（BGA には無い。押し間違いを手番の中で直せるように）
+function startPending(p) {
+  pending = {x: p.x, y: p.y, v: p.v, pieces: p.pieces, piece: null, stage: "tile", spin: null}; selV = p.v; hoverPiece = null; inspect = null; cellInfo = null;
   refresh();
   // スマホで盤が小さいときは、仮置きしたマスに寄ってবড় করুনする（ミープルの円を押しやすくする）。
   // スマホでは、タイルとその下のকাজバーが下のミープル選び（#pieceDock）や画面の端に隠れるときも、見える所へ寄せる
@@ -1373,16 +1404,16 @@ function onClick(e) {
       return requestDraw();
     }
   }
-  if (mine && pending) {
-    // 円はタイルの端にもあるので、マスの外側（となりのマス）を押しても近い円を選ぶ
+  if (mine && pending && pending.stage === "meeple") {
+    // 円はタイルの端にもあるので、マスの外側（となりのマス）を押しても近い円を選ぶ。押したらそこに置いて手番が終わる
     const pi = candidateNear(px, py);
-    if (pi !== null) {
-      if (pending.piece === pi) return confirmMove();  // 選んだ円をもう一度押すとনিশ্চিত
-      pending.piece = pi; return refresh();
-    }
+    if (pi !== null) return placeMeeple(pi);
+    return;  // 円の外を押しても何もしない（「ফিরুন」か「কিছু না」を押す）
+  }
+  if (mine && pending) {
     if (cx === pending.x && cy === pending.y) return rotate();  // タイル自体を押すと向きを変える
     if (cellPlacements(cx, cy).length) return startPending(preferred(cx, cy));
-    return cancelPending();
+    return;  // 置けないマスを押しても仮置きは消さない（盤を動かそうとして押し間違えても消えない。বাতিলのは ✕）
   }
   if (mine && cellPlacements(cx, cy).length) return startPending(preferred(cx, cy));
   // 置いてあるミープルを押すと、その特徴の範囲と点数を出す。空きマスなら合うタイルの残り枚数
@@ -1391,25 +1422,54 @@ function onClick(e) {
   setCellInfo(m ? null : cx, cy);
 }
 function cancelPending() { if (pending) { pending = null; hoverPiece = null; refresh(); } }
+// Esc・✕: ミープルを選んでいる段なら、タイルの置き方に戻る。タイルの段なら仮置きをবাতিল
+function backOrCancel() {
+  if (!pending) return;
+  if (pending.stage === "meeple") { pending.stage = "tile"; pending.piece = null; hoverPiece = null; return refresh(); }
+  cancelPending();
+}
+// 向き a から b へ時計回りに何度回したか（辺の並び N,E,S,W を比べる。対称なタイルは一番小さい角度）
+function spinDeg(t, a, b) {
+  const ea = LIB[t].variants[a].edges, eb = LIB[t].variants[b].edges;
+  for (let r = 1; r < 4; r++) if ([0, 1, 2, 3].every(i => eb[(i + r) % 4] === ea[i])) return r * 90;
+  return 0;
+}
 function rotate() {
   if (!G || G.current === null || !myTurn()) return;
   if (pending) {
+    if (pending.stage === "meeple") { pending.stage = "tile"; pending.piece = null; hoverPiece = null; }
     const ps = cellPlacements(pending.x, pending.y);
-    if (ps.length <= 1) return;
-    const i = ps.findIndex(p => p.v === pending.v);
-    return startPending(ps[(i + 1) % ps.length]);
+    if (ps.length <= 1) return refresh();
+    const i = ps.findIndex(p => p.v === pending.v), q = ps[(i + 1) % ps.length], from = pending.v;
+    pending.v = q.v; pending.pieces = q.pieces; selV = q.v;
+    const d = spinDeg(G.current, from, q.v);
+    pending.spin = d ? {deg: d, t0: performance.now()} : null;
+    refresh(); return requestDraw();
   }
   selV = (selV + 1) % curVariants(); refresh();
 }
+// ✓নিশ্চিত・Enter: タイルの段ならタイルをনিশ্চিতしてミープルの段へ（置ける場所が無い・手持ちが無いならそのまま手番を終える）。
+// ミープルの段なら「কিছু না」で手番を終える
 function confirmMove() {
   if (!pending || !myTurn()) return;
-  sendMove(pending.x, pending.y, pending.v, pending.piece);
+  if (pending.stage === "tile" && pending.pieces.length && G.supply[G.human_seat] > 0) {
+    pending.stage = "meeple"; pending.spin = null; pending.at = performance.now(); hoverPiece = null; return refresh();
+  }
+  if (pending.stage === "meeple" && tooSoon()) return;
+  sendMove(pending.x, pending.y, pending.v, null);
+}
+// ✓নিশ্চিতを2回続けて押した（ダブルタップ）ときに、2回目が同じ場所に出る「কিছু না」に当たって手番が終わらないよう、
+// ミープルの段に入ってすぐ（0.35秒）のকাজは受け付けない
+function tooSoon() { return performance.now() - (pending.at || 0) < 350; }
+function placeMeeple(pi) {
+  if (!pending || pending.stage !== "meeple" || !myTurn() || tooSoon()) return;
+  sendMove(pending.x, pending.y, pending.v, pi);
 }
 $("btnRot").onclick = rotate;
-$("btnUndo").onclick = cancelPending;
+$("btnUndo").onclick = backOrCancel;
 $("btnOk").onclick = confirmMove;
 $("tbRot").onclick = rotate;
-$("tbCancel").onclick = cancelPending;
+$("tbCancel").onclick = backOrCancel;
 $("tbOk").onclick = confirmMove;
 // 置く前のইঙ্গিত: AIの最善手を受け取り、その手を仮置きにする
 $("btnHint").onclick = async () => {
@@ -1419,7 +1479,7 @@ $("btnHint").onclick = async () => {
   catch (err) { alert(err.message); }
   busy = false;
   const h = G.hint, p = h && G.placements.find(q => q.x === h.x && q.y === h.y && q.v === h.v);
-  if (p) { ensureVisible([p]); startPending(p, h.piece); } else refresh();
+  if (p) { ensureVisible([p]); startPending(p); } else refresh();
 };
 // ফেরান: আপনার শেষ চাল আর AI-এর জবাব ফেরান
 $("btnBack").onclick = async () => {
@@ -1454,7 +1514,7 @@ function stopThinking() {
   thinkT0 = 0; clearInterval(thinkTimer); thinkTimer = null;
   $("boxAi").classList.remove("thinking");
 }
-// 公開ページの「シャラクソンヌ」の読み込み中の案内（web/play_local.js が知らせる。null で元の案内に戻す）
+// 公開ページの「シャラクソンヌ」の読み込み中の案内（web/play_local.js が知らせる。null で元の案内にফিরুন）
 let localStatus = null;
 window.onLocalStatus = t => {
   localStatus = t; if (busy) setHint(t || thinkingText());
@@ -1575,13 +1635,16 @@ function lastCoachText() { return G && G.last_coach ? (G.events.filter(e => e.te
 function refreshInfo() {
   let t = "";
   if (pending && myTurn()) {
-    const shown = pending.piece !== null ? pending.piece : hoverPiece;
-    if (shown !== null) { const B = pendingBoard(); t = featureText(B.feature(pending.x, pending.y, shown), B, G.meeples, true); }
-    const h = G.hint;
-    if (h && h.x === pending.x && h.y === pending.y && h.v === pending.v && h.piece === pending.piece)
-      t = `ইঙ্গিত: AI এভাবে বসাত (${h.kind ? "মিপল: " + h.kind + "" : "মিপল নেই"})। চাইলে এভাবেই নিশ্চিত করুন বা বদলান।` + (t ? " " + t : "");
-    else if (pending.pieces.length) t = "মিপল বসাতে একটি বৃত্ত বা বোতাম বাছুন। তখন হলুদ অংশটি আপনার হবে (শোয়া মিপল মানে মাঠের কৃষক)।";
-    else t = G.supply[G.human_seat] ? "এই টাইলে মিপল বসানোর জায়গা নেই।" : "আপনার হাতে কোনো মিপল নেই।";
+    const h = G.hint, hinted = h && h.x === pending.x && h.y === pending.y && h.v === pending.v;
+    if (pending.stage === "tile") {
+      if (hinted) t = `ইঙ্গিত: AI এভাবে বসাত (${h.kind ? "মিপল: " + h.kind + "" : "মিপল নেই"})। চাইলে এভাবেই নিশ্চিত করুন বা বদলান।`;
+      else if (!pending.pieces.length) t = G.supply[G.human_seat] ? "এই টাইলে মিপল বসানোর জায়গা নেই।" : "আপনার হাতে কোনো মিপল নেই।";
+      else t = "টাইল নিশ্চিত করুন, তারপর মিপলের জায়গা বাছুন।";
+    } else {
+      if (hoverPiece !== null) { const B = pendingBoard(); t = featureText(B.feature(pending.x, pending.y, hoverPiece), B, G.meeples, true); }
+      else t = "বৃত্তে চাপলে সেখানে মিপল বসে ও পালা শেষ হয় (শোয়া মিপল মানে মাঠের কৃষক)।";
+      if (hinted) t = (h.piece !== null ? "ইঙ্গিত: AI বেগুনি বলয়ের বৃত্তে মিপল বসায়।" : "ইঙ্গিত: AI মিপল বসায় না।") + " " + t;
+    }
   } else if (inspect) t = inspect.text;
   else if (cellInfo) t = cellInfo.text;
   else if (!G.over && matchMedia("(max-width: 760px)").matches) t = lastCoachText();
@@ -1643,17 +1706,26 @@ function refresh() {
   $("btnBack").disabled = !(G.can_undo && !busy && G.player === h);
   $("tbRot").disabled = $("btnRot").disabled;
   $("navHint").disabled = $("btnHint").disabled; $("navBack").disabled = $("btnBack").disabled;
-  $("tbOk").title = pending ? (pending.piece !== null ? `নিশ্চিত (মিপল: ${pieceLabel(pending.piece, pending.pieces)})` : "নিশ্চিত (মিপল ছাড়া)") : "নিশ্চিত";
-  $("btnOk").firstChild.textContent = pending ? (pending.piece !== null ? `নিশ্চিত (মিপল: ${pieceLabel(pending.piece, pending.pieces)})` : "নিশ্চিত (মিপল ছাড়া)") : "নিশ্চিত";
+  // কাজバーとকাজ欄のボタン: タイルの段は ⟳・✕・✓নিশ্চিত、ミープルの段は ↩（タイルに戻る）・কিছু না
+  const meepleStage = !!(mine && pending && pending.stage === "meeple");
+  $("tbRot").hidden = meepleStage;
+  $("tbCancel").textContent = meepleStage ? "↩" : "✕";
+  $("tbCancel").title = meepleStage ? "টাইল বসানোয় ফিরুন (Esc)" : "বসানো বাতিল (Esc)";
+  $("tbCancel").setAttribute("aria-label", meepleStage ? "ফিরুন" : "বাতিল");
+  $("tbOk").textContent = meepleStage ? "কিছু না" : "✓ নিশ্চিত";
+  $("tbOk").classList.toggle("primary", !meepleStage);  // 「কিছু না」は目立たせない（নিশ্চিতと同じ緑だと続けて押しやすい）
+  $("tbOk").title = meepleStage ? "মিপল ছাড়া পালা শেষ করুন (Enter)" : "এই বসানো নিশ্চিত করুন (Enter)";
+  $("btnOk").firstChild.textContent = meepleStage ? "কিছু না" : "নিশ্চিত";
+  $("btnOk").classList.toggle("primary", !meepleStage);
   // ミープルの選択ボタン。PC はকাজ欄（#pieceBtns）、スマホは盤の下の端に重ねた1行（#pieceDock、横に送れる）に出す
   // （スマホでকাজ欄の高さが変わると盤の高さも変わり、押そうとしたタイルが指の下から動いてしまうため）
   const pb = $("pieceDock"); $("pieceBtns").innerHTML = ""; $("pieceDock").innerHTML = "";
-  if (mine && pending && pending.pieces.length) {
+  if (meepleStage) {
     for (const pi of [...pending.pieces, null]) {
       const b = document.createElement("button");
       b.type = "button"; b.textContent = pi === null ? "কিছু না" : pieceLabel(pi, pending.pieces);
-      if (pending.piece === pi) b.className = "sel";
-      b.onclick = () => { pending.piece = pi; refresh(); };
+      if (pi !== null && pi === hintPiece()) b.className = "hinted";
+      b.onclick = () => pi === null ? confirmMove() : placeMeeple(pi);
       if (pi !== null) { b.onmouseenter = () => { hoverPiece = pi; refreshInfo(); draw(); }; b.onmouseleave = () => { hoverPiece = null; refreshInfo(); draw(); }; }
       pb.appendChild(b);
     }
@@ -1703,7 +1775,8 @@ function refresh() {
   } else { res.hidden = true;
     if (busy) setHint(thinkingText());
     else if (G.player !== h) setHint("AI-এর পালা");
-    else if (pending) setHint(`⟳ দিয়ে বা টাইলে চেপে ঘোরান। মিপলের জায়গা বাছতে বৃত্তে চাপুন, তারপর ✓ নিশ্চিত${keys}`);
+    else if (pending && pending.stage === "meeple") setHint("যে বৃত্তে মিপল চান সেটিতে চাপুন। না বসাতে চাইলে “কিছু না”" + (TOUCH ? "" : " (Enter: কিছু না, Esc: ফিরুন)"));
+    else if (pending) setHint(`⟳ দিয়ে বা টাইলে চেপে ঘোরান, তারপর ✓ নিশ্চিত${keys}`);
     else setHint("টাইল বসাতে একটি সবুজ ঘরে চাপুন (পরে ঘোরাতে পারবেন)");
   }
   const cb = $("coachBox");
@@ -1960,7 +2033,7 @@ function onResultClick(e) {
     $("result").innerHTML = resultHtml(); syncRecPop();
     const note = $("sentNote"); if (note) note.scrollIntoView({block: "nearest"});
   }
-  // 再生は盤の上で見るので、スマホ（盤がページの上にある）では上まで戻す
+  // 再生は盤の上で見るので、スマホ（盤がページの上にある）では上までফিরুন
   const toBoard = () => window.scrollTo({ top: 0, behavior: "smooth" });
   if (e.target.id === "btnBragShare") bragShare();
   if (e.target.id === "btnBragSave") bragSave();

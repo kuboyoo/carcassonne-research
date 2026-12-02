@@ -248,11 +248,31 @@ async function exercisePlay(page, shotDir, vpName, moveProblems = []) {
   // 仮置きすると、タイルのすぐ下に操作バー（回転・やめる・確定）が出る
   if (!(await page.locator("#tileBar:not([hidden]) #tbOk").count())) return false;
   if (shotDir) await page.screenshot({ path: path.join(shotDir, `play_pending_${vpName}.png`) });
+  // タイルを押すと向きが変わり、仮置きは消えない（BGA と同じ「タイルを押して回す」）
+  const rot = await page.evaluate(() => {
+    const p = pending, n = cellPlacements(p.x, p.y).length, r = document.getElementById("board").getBoundingClientRect();
+    return { n, v: p.v, x: r.left + cellLeft(p.x) + view.s / 2, y: r.top + cellTop(p.y) + view.s / 2 };
+  });
+  if (rot.n > 1) {
+    await page.mouse.click(rot.x, rot.y);
+    await page.waitForTimeout(300);
+    const after = await page.evaluate(() => (pending ? pending.v : null));
+    if (after === null || after === rot.v) moveProblems.push("仮置きのタイルを押しても向きが変わらない");
+  }
+  // ✓確定はタイルだけを確定し、ミープルの段（↩・置かない、円を押すと置いて手番が終わる）に進む（BGA と同じ2段階）
   await page.click("#tbOk");
-  // 駒を置くかの選択が出たら「置かない」
-  const none = page.locator("#pieceBtns button", { hasText: /^(置かない|None)$/ });
-  if (await none.count()) await none.first().click();
-  if (await page.locator("#btnOk:not([disabled])").count()) await page.click("#btnOk");
+  await page.waitForTimeout(300);
+  const stage = await page.evaluate(() => (pending ? pending.stage : null));
+  if (stage === "meeple") {
+    const bar = await page.evaluate(() => ({ rot: getComputedStyle($("tbRot")).display, ok: $("tbOk").textContent, dock: $("pieceDock").childElementCount }));
+    if (bar.rot !== "none") moveProblems.push("ミープルの段でも回転ボタンが出ている");
+    if (!bar.dock) moveProblems.push("ミープルの段で、置く場所のボタン（都市・道…・置かない）が出ない");
+    if (shotDir) await page.screenshot({ path: path.join(shotDir, `play_meeple_${vpName}.png`) });
+    // 置かない（ミープルの段に入って 0.35 秒は二度押し対策で受け付けないので待つ）
+    await page.waitForTimeout(400);
+    await page.click("#tbOk");
+    if (await page.evaluate(() => !!(pending && pending.stage === "meeple"))) moveProblems.push("ミープルの段で「置かない」を押しても手番が終わらない");
+  }
   // AI の返し手を待つ（自分の番に戻り、置ける場所が出るまで）
   await page.waitForFunction(() => G && G.board.length >= 3 && myTurn(), null, { timeout: 30000 });
   await page.waitForTimeout(300);
