@@ -162,7 +162,6 @@
  "この手（${who}）: AIがほとんど考えなかった手です。${ai}。": "See käik (${who}): TI peaaegu ei kaalunud seda; ${ai}.",
  "この手（${who}）: AIの最善手とほぼ同じ、いい手です。": "See käik (${who}): umbes sama hea kui TI parim. Tubli.",
  "この手（${who}）: AIの見積もりでは最善より約${a.loss.toFixed(0)}点の損。${ai}。": "See käik (${who}): TI hinnangul umbes ${a.loss.toFixed(0)} punkti halvem kui TI parim; ${ai}.",
- "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">mõtleb</span></span><small>TI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
  "AIが終局まで読み切っています…": "TI arvutab lõppmängu täpselt…",
  "${head}（${sec}秒）": "${head} (${sec} s)",
  "緑のマスを押して仮置き。画面の外にもあります（緑の矢印を押すと移動）": "Puuduta rohelist ruutu, et plaat panna. Neid on ka ekraanist väljas: puuduta rohelist noolt",
@@ -290,5 +289,10 @@
  "グラフの点を押すと、その手を盤で示します": "Puuduta graafikul täppi, et näidata käiku laual",
  "▲ ${me}有利": "▲ ${me} ees",
  "▼ AI有利": "▼ TI ees",
- "${total}手目": "${total}. käik"
+ "${total}手目": "${total}. käik",
+ "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">mõtleb</span></span><small id=\"nameAi\">TI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
+ "先手の勝ち": "Alustaja võitis",
+ "後手の勝ち": "Teine võitis",
+ "見込みの点差 ${ds}（先手から見て）。": "Prognoositud punktivahe ${ds} (alustaja jaoks). ",
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Seis: alustaja prognoositud punktivahe (kui mäng lõpeks praegu). Puuduta, et selle käigu juurde minna"
 }

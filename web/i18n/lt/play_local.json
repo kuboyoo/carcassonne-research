@@ -32,5 +32,7 @@
  "シャラクソンヌを準備しています…": "Ruošiamas Sharakusonne…",
  "シャラクソンヌを動かせませんでした:": "Nepavyko paleisti Sharakusonne:",
  "（この端末では使えません: WebGPU が必要です）": " (šiame įrenginyje negalimas: reikia WebGPU)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne šiame įrenginyje negalimas (reikia WebGPU)"
+ "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne šiame įrenginyje negalimas (reikia WebGPU)",
+ "先手（赤）": "Pirmas (raudonas)",
+ "後手（青）": "Antras (mėlynas)"
 }

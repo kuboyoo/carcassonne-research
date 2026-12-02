@@ -162,7 +162,6 @@
  "この手（${who}）: AIがほとんど考えなかった手です。${ai}。": "Šis ėjimas (${who}): DI jo beveik nesvarstė; ${ai}.",
  "この手（${who}）: AIの最善手とほぼ同じ、いい手です。": "Šis ėjimas (${who}): beveik toks pat geras kaip geriausias DI ėjimas. Puiku.",
  "この手（${who}）: AIの見積もりでは最善より約${a.loss.toFixed(0)}点の損。${ai}。": "Šis ėjimas (${who}): DI vertinimu, maždaug ${a.loss.toFixed(0)} taškų blogesnis už geriausią; ${ai}.",
- "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">mąsto</span></span><small>DI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
  "AIが終局まで読み切っています…": "DI tiksliai skaičiuoja endšpilį…",
  "${head}（${sec}秒）": "${head} (${sec} s)",
  "緑のマスを押して仮置き。画面の外にもあります（緑の矢印を押すと移動）": "Bakstelėkite žalią langelį, kad padėtumėte plytelę. Daugiau jų už ekrano: bakstelėkite žalią rodyklę",
@@ -290,5 +289,10 @@
  "グラフの点を押すと、その手を盤で示します": "Palieskite grafiko tašką, kad ėjimas būtų parodytas lentoje",
  "▲ ${me}有利": "▲ ${me} pirmauja",
  "▼ AI有利": "▼ DI pirmauja",
- "${total}手目": "${total} ėjimas"
+ "${total}手目": "${total} ėjimas",
+ "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">mąsto</span></span><small id=\"nameAi\">DI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
+ "先手の勝ち": "Laimi pirmas",
+ "後手の勝ち": "Laimi antras",
+ "見込みの点差 ${ds}（先手から見て）。": "Numatomas skirtumas ${ds} (pirmojo žaidėjo požiūriu). ",
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Balansas: numatomas pirmojo žaidėjo skirtumas (jei partija baigtųsi dabar). Bakstelėkite, kad pereitumėte prie to ėjimo"
 }

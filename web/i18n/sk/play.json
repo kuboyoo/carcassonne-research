@@ -162,7 +162,6 @@
  "この手（${who}）: AIがほとんど考えなかった手です。${ai}。": "Tento ťah (${who}): AI ho takmer nezvažovala; ${ai}.",
  "この手（${who}）: AIの最善手とほぼ同じ、いい手です。": "Tento ťah (${who}): skoro taký dobrý ako najlepší ťah AI. Výborne.",
  "この手（${who}）: AIの見積もりでは最善より約${a.loss.toFixed(0)}点の損。${ai}。": "Tento ťah (${who}): podľa odhadu AI asi o ${a.loss.toFixed(0)} bodov horší než jej najlepší; ${ai}.",
- "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">premýšľa</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
  "AIが終局まで読み切っています…": "AI presne prepočítava koncovku…",
  "${head}（${sec}秒）": "${head} (${sec} s)",
  "緑のマスを押して仮置き。画面の外にもあります（緑の矢印を押すと移動）": "Ťuknutím na zelené pole priložte kartičku. Ďalšie sú mimo obrazovky: ťuknite na zelenú šípku",
@@ -290,5 +289,10 @@
  "グラフの点を押すと、その手を盤で示します": "Ťuknite na bodku v grafe a ťah sa ukáže na doske",
  "▲ ${me}有利": "▲ ${me} vedie",
  "▼ AI有利": "▼ AI vedie",
- "${total}手目": "Ťah ${total}"
+ "${total}手目": "Ťah ${total}",
+ "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">premýšľa</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
+ "先手の勝ち": "Vyhral prvý",
+ "後手の勝ち": "Vyhral druhý",
+ "見込みの点差 ${ds}（先手から見て）。": "Odhadovaný rozdiel ${ds} (pre prvého hráča). ",
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Vývoj: odhadovaný rozdiel bodov pre prvého hráča (ak by hra skončila teraz). Ťuknutím prejdete na daný ťah"
 }

@@ -162,7 +162,6 @@
  "この手（${who}）: AIがほとんど考えなかった手です。${ai}。": "Detta drag (${who}): ett som AI:n knappt övervägde; ${ai}.",
  "この手（${who}）: AIの最善手とほぼ同じ、いい手です。": "Detta drag (${who}): ungefär lika bra som AI:ns bästa. Snyggt.",
  "この手（${who}）: AIの見積もりでは最善より約${a.loss.toFixed(0)}点の損。${ai}。": "Detta drag (${who}): cirka ${a.loss.toFixed(0)} poäng sämre än AI:ns bästa enligt dess bedömning; ${ai}.",
- "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">tänker</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
  "AIが終局まで読み切っています…": "AI:n räknar ut slutspelet exakt…",
  "${head}（${sec}秒）": "${head} (${sec} s)",
  "緑のマスを押して仮置き。画面の外にもあります（緑の矢印を押すと移動）": "Tryck på en grön ruta för att lägga brickan. Fler finns utanför skärmen: tryck på en grön pil",
@@ -290,5 +289,10 @@
  "グラフの点を押すと、その手を盤で示します": "Tryck på en prick i grafen för att visa draget på brädet",
  "▲ ${me}有利": "▲ ${me} leder",
  "▼ AI有利": "▼ AI leder",
- "${total}手目": "Drag ${total}"
+ "${total}手目": "Drag ${total}",
+ "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">tänker</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
+ "先手の勝ち": "Startspelaren vann",
+ "後手の勝ち": "Tvåan vann",
+ "見込みの点差 ${ds}（先手から見て）。": "Förväntad marginal ${ds} (för startspelaren). ",
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Läge: förväntad marginal för startspelaren (om spelet slutade nu). Tryck för att hoppa till draget"
 }

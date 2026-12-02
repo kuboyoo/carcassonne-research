@@ -162,7 +162,6 @@
  "この手（${who}）: AIがほとんど考えなかった手です。${ai}。": "Esta jogada (${who}): uma que a IA quase não considerou; ${ai}.",
  "この手（${who}）: AIの最善手とほぼ同じ、いい手です。": "Esta jogada (${who}): quase tão boa quanto a melhor da IA. Muito bem.",
  "この手（${who}）: AIの見積もりでは最善より約${a.loss.toFixed(0)}点の損。${ai}。": "Esta jogada (${who}): cerca de ${a.loss.toFixed(0)} pontos pior que a melhor da IA, pela estimativa dela; ${ai}.",
- "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">pensando</span></span><small>IA</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
  "AIが終局まで読み切っています…": "A IA está calculando o final com exatidão…",
  "${head}（${sec}秒）": "${head} (${sec}s)",
  "緑のマスを押して仮置き。画面の外にもあります（緑の矢印を押すと移動）": "Toque num espaço verde para colocar a peça. Há mais fora da tela: toque numa seta verde",
@@ -290,5 +289,10 @@
  "グラフの点を押すと、その手を盤で示します": "Toque num ponto do gráfico para mostrar a jogada no tabuleiro",
  "▲ ${me}有利": "▲ ${me} à frente",
  "▼ AI有利": "▼ IA à frente",
- "${total}手目": "Jogada ${total}"
+ "${total}手目": "Jogada ${total}",
+ "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">pensando</span></span><small id=\"nameAi\">IA</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
+ "先手の勝ち": "O primeiro venceu",
+ "後手の勝ち": "O segundo venceu",
+ "見込みの点差 ${ds}（先手から見て）。": "Diferença projetada ${ds} (para o primeiro jogador). ",
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Equilíbrio: diferença projetada para o primeiro jogador (se a partida acabasse agora). Toque para ir àquela jogada"
 }

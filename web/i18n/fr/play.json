@@ -162,7 +162,6 @@
  "この手（${who}）: AIがほとんど考えなかった手です。${ai}。": "Ce coup (${who}) : un coup que l’IA a à peine envisagé ; ${ai}.",
  "この手（${who}）: AIの最善手とほぼ同じ、いい手です。": "Ce coup (${who}) : à peu près aussi bon que le meilleur coup de l’IA. Bravo.",
  "この手（${who}）: AIの見積もりでは最善より約${a.loss.toFixed(0)}点の損。${ai}。": "Ce coup (${who}) : environ ${a.loss.toFixed(0)} points de moins que le meilleur coup selon l’IA ; ${ai}.",
- "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">réfléchit</span></span><small>IA</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
  "AIが終局まで読み切っています…": "L’IA calcule la fin de partie exactement…",
  "${head}（${sec}秒）": "${head} (${sec} s)",
  "緑のマスを押して仮置き。画面の外にもあります（緑の矢印を押すと移動）": "Touchez une case verte pour poser la tuile. D’autres sont hors écran : touchez une flèche verte",
@@ -290,5 +289,10 @@
  "グラフの点を押すと、その手を盤で示します": "Touchez un point du graphique pour montrer ce coup sur le plateau",
  "▲ ${me}有利": "▲ ${me} devant",
  "▼ AI有利": "▼ IA devant",
- "${total}手目": "Coup ${total}"
+ "${total}手目": "Coup ${total}",
+ "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">réfléchit</span></span><small id=\"nameAi\">IA</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
+ "先手の勝ち": "Victoire du premier",
+ "後手の勝ち": "Victoire du second",
+ "見込みの点差 ${ds}（先手から見て）。": "Écart prévu ${ds} (pour le premier joueur). ",
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Rapport de force : écart prévu pour le premier joueur (si la partie s’arrêtait maintenant). Touchez pour aller à ce coup"
 }

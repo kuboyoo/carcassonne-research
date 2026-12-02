@@ -162,7 +162,6 @@
  "この手（${who}）: AIがほとんど考えなかった手です。${ai}。": "Този ход (${who}): ИИ почти не го е разглеждал; ${ai}.",
  "この手（${who}）: AIの最善手とほぼ同じ、いい手です。": "Този ход (${who}): почти толкова добър, колкото най-добрият на ИИ. Браво.",
  "この手（${who}）: AIの見積もりでは最善より約${a.loss.toFixed(0)}点の損。${ai}。": "Този ход (${who}): по оценка на ИИ около ${a.loss.toFixed(0)} точки по-лош от най-добрия; ${ai}.",
- "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">мисли</span></span><small>ИИ</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
  "AIが終局まで読み切っています…": "ИИ изчислява ендшпила точно…",
  "${head}（${sec}秒）": "${head} (${sec} s)",
  "緑のマスを押して仮置き。画面の外にもあります（緑の矢印を押すと移動）": "Докоснете зелено поле, за да положите плочката. Има още извън екрана: докоснете зелена стрелка",
@@ -290,5 +289,10 @@
  "グラフの点を押すと、その手を盤で示します": "Докоснете точка от графиката, за да видите хода на дъската",
  "▲ ${me}有利": "▲ ${me} води",
  "▼ AI有利": "▼ ИИ води",
- "${total}手目": "Ход ${total}"
+ "${total}手目": "Ход ${total}",
+ "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">мисли</span></span><small id=\"nameAi\">ИИ</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
+ "先手の勝ち": "Победа на първия",
+ "後手の勝ち": "Победа на втория",
+ "見込みの点差 ${ds}（先手から見て）。": "Прогнозна разлика ${ds} (за първия играч). ",
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Баланс: прогнозна разлика за първия играч (ако играта свърши сега). Докоснете, за да отидете на този ход"
 }

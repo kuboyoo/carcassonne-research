@@ -32,5 +32,7 @@
  "シャラクソンヌを準備しています…": "Sharakusonne voorbereiden…",
  "シャラクソンヌを動かせませんでした:": "Sharakusonne kon niet starten:",
  "（この端末では使えません: WebGPU が必要です）": " (niet beschikbaar op dit apparaat: WebGPU vereist)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne is niet beschikbaar op dit apparaat (WebGPU vereist)"
+ "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne is niet beschikbaar op dit apparaat (WebGPU vereist)",
+ "先手（赤）": "Eerste (rood)",
+ "後手（青）": "Tweede (blauw)"
 }

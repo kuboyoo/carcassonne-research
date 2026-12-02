@@ -162,7 +162,6 @@
  "この手（${who}）: AIがほとんど考えなかった手です。${ai}。": "این حرکت (${who}): حرکتی که هوش مصنوعی تقریباً در نظر نگرفت؛ ${ai}.",
  "この手（${who}）: AIの最善手とほぼ同じ、いい手です。": "این حرکت (${who}): تقریباً به خوبیِ بهترین حرکت هوش مصنوعی. آفرین.",
  "この手（${who}）: AIの見積もりでは最善より約${a.loss.toFixed(0)}点の損。${ai}。": "این حرکت (${who}): به برآورد هوش مصنوعی حدود ${a.loss.toFixed(0)} امتیاز بدتر از بهترین حرکتش؛ ${ai}.",
- "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">در حال فکر</span></span><small>هوش مصنوعی</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
  "AIが終局まで読み切っています…": "هوش مصنوعی در حال محاسبهٔ دقیق پایان بازی است…",
  "${head}（${sec}秒）": "${head} (${sec} ثانیه)",
  "緑のマスを押して仮置き。画面の外にもあります（緑の矢印を押すと移動）": "روی یک خانهٔ سبز بزنید تا کاشی گذاشته شود. خانه‌های بیشتری بیرون از صفحه‌اند: روی یک پیکان سبز بزنید",
@@ -290,5 +289,10 @@
  "グラフの点を押すと、その手を盤で示します": "روی یک نقطهٔ نمودار بزنید تا حرکت روی صفحه نشان داده شود",
  "▲ ${me}有利": "▲ ${me} جلوتر",
  "▼ AI有利": "▼ هوش مصنوعی جلوتر",
- "${total}手目": "حرکت ${total}"
+ "${total}手目": "حرکت ${total}",
+ "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">در حال فکر</span></span><small id=\"nameAi\">هوش مصنوعی</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
+ "先手の勝ち": "بُرد نفر اول",
+ "後手の勝ち": "بُرد نفر دوم",
+ "見込みの点差 ${ds}（先手から見て）。": "اختلاف پیش‌بینی‌شده ${ds} (به نفع نفر اول). ",
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "تراز: اختلاف پیش‌بینی‌شده به نفع نفر اول (اگر بازی همین حالا تمام شود). بزنید تا به آن حرکت بروید"
 }

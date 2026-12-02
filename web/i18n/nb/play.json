@@ -162,7 +162,6 @@
  "この手（${who}）: AIがほとんど考えなかった手です。${ai}。": "Dette trekket (${who}): et KI-en knapt vurderte; ${ai}.",
  "この手（${who}）: AIの最善手とほぼ同じ、いい手です。": "Dette trekket (${who}): omtrent like bra som KI-ens beste. Fint.",
  "この手（${who}）: AIの見積もりでは最善より約${a.loss.toFixed(0)}点の損。${ai}。": "Dette trekket (${who}): omtrent ${a.loss.toFixed(0)} poeng dårligere enn KI-ens beste etter dens anslag; ${ai}.",
- "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">tenker</span></span><small>KI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
  "AIが終局まで読み切っています…": "KI-en regner ut sluttspillet eksakt …",
  "${head}（${sec}秒）": "${head} (${sec} s)",
  "緑のマスを押して仮置き。画面の外にもあります（緑の矢印を押すと移動）": "Trykk på en grønn rute for å legge brikken. Flere er utenfor skjermen: trykk på en grønn pil",
@@ -290,5 +289,10 @@
  "グラフの点を押すと、その手を盤で示します": "Trykk på en prikk i grafen for å vise trekket på brettet",
  "▲ ${me}有利": "▲ ${me} leder",
  "▼ AI有利": "▼ KI leder",
- "${total}手目": "Trekk ${total}"
+ "${total}手目": "Trekk ${total}",
+ "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">tenker</span></span><small id=\"nameAi\">KI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
+ "先手の勝ち": "Startspilleren vant",
+ "後手の勝ち": "Andrespilleren vant",
+ "見込みの点差 ${ds}（先手から見て）。": "Forventet margin ${ds} (for startspilleren). ",
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Balanse: forventet margin for startspilleren (hvis spillet sluttet nå). Trykk for å hoppe til det trekket"
 }

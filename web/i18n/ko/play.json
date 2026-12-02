@@ -162,7 +162,6 @@
  "この手（${who}）: AIがほとんど考えなかった手です。${ai}。": "이 수(${who}): AI가 거의 고려하지 않은 수입니다. ${ai}.",
  "この手（${who}）: AIの最善手とほぼ同じ、いい手です。": "이 수(${who}): AI의 최선수와 거의 같은 좋은 수입니다.",
  "この手（${who}）: AIの見積もりでは最善より約${a.loss.toFixed(0)}点の損。${ai}。": "이 수(${who}): AI의 추정으로는 최선보다 약 ${a.loss.toFixed(0)}점 손해. ${ai}.",
- "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">생각 중</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
  "AIが終局まで読み切っています…": "AI가 끝까지 완전 탐색하는 중…",
  "${head}（${sec}秒）": "${head}(${sec}초)",
  "緑のマスを押して仮置き。画面の外にもあります（緑の矢印を押すと移動）": "초록 칸을 눌러 임시로 놓기. 화면 밖에도 있습니다(초록 화살표를 누르면 이동)",
@@ -290,5 +289,10 @@
  "グラフの点を押すと、その手を盤で示します": "그래프의 점을 누르면 그 수를 판에서 보여 줍니다",
  "▲ ${me}有利": "▲ ${me} 우세",
  "▼ AI有利": "▼ AI 우세",
- "${total}手目": "${total}수째"
+ "${total}手目": "${total}수째",
+ "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">생각 중</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
+ "先手の勝ち": "선 승리",
+ "後手の勝ち": "후 승리",
+ "見込みの点差 ${ds}（先手から見て）。": "예상 점수 차 ${ds}(선 기준). ",
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "형세: 선 기준 예상 점수 차(지금 끝난다면). 누르면 그 수로 이동"
 }

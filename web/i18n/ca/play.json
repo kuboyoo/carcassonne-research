@@ -162,7 +162,6 @@
  "この手（${who}）: AIがほとんど考えなかった手です。${ai}。": "Aquesta jugada (${who}): una que la IA gairebé no va considerar; ${ai}.",
  "この手（${who}）: AIの最善手とほぼ同じ、いい手です。": "Aquesta jugada (${who}): gairebé tan bona com la millor de la IA. Molt bé.",
  "この手（${who}）: AIの見積もりでは最善より約${a.loss.toFixed(0)}点の損。${ai}。": "Aquesta jugada (${who}): uns ${a.loss.toFixed(0)} punts pitjor que la millor de la IA segons la seva estimació; ${ai}.",
- "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">pensant</span></span><small>IA</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
  "AIが終局まで読み切っています…": "La IA està calculant el final de manera exacta…",
  "${head}（${sec}秒）": "${head} (${sec} s)",
  "緑のマスを押して仮置き。画面の外にもあります（緑の矢印を押すと移動）": "Toqueu una casella verda per col·locar la peça. N’hi ha més fora de la pantalla: toqueu una fletxa verda",
@@ -290,5 +289,10 @@
  "グラフの点を押すと、その手を盤で示します": "Toqueu un punt del gràfic per mostrar la jugada al tauler",
  "▲ ${me}有利": "▲ ${me} al davant",
  "▼ AI有利": "▼ IA al davant",
- "${total}手目": "Jugada ${total}"
+ "${total}手目": "Jugada ${total}",
+ "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">pensant</span></span><small id=\"nameAi\">IA</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
+ "先手の勝ち": "Guanya el primer",
+ "後手の勝ち": "Guanya el segon",
+ "見込みの点差 ${ds}（先手から見て）。": "Diferència prevista ${ds} (per al primer jugador). ",
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Equilibri: diferència prevista per al primer jugador (si la partida acabés ara). Toqueu per anar a aquella jugada"
 }

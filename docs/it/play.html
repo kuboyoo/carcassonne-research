@@ -418,7 +418,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <h2>Punteggio</h2>
     <div class="score" title="“prev.” = punti se la partita finisse ora">
       <div class="me" id="boxMe"><span class="corner"></span><small id="nameMe">Tu</small><b id="scMe">0</b><span class="pr" id="prMe"></span><span class="mp" id="spMe"></span></div>
-      <div class="ai" id="boxAi"><span class="corner"><span class="think" id="thinkAi" role="status">pensa</span></span><small>IA</small><b id="scAi">0</b><span class="pr" id="prAi"></span><span class="mp" id="spAi"></span></div>
+      <div class="ai" id="boxAi"><span class="corner"><span class="think" id="thinkAi" role="status">pensa</span></span><small id="nameAi">IA</small><b id="scAi">0</b><span class="pr" id="prAi"></span><span class="mp" id="spAi"></span></div>
     </div>
   </div>
   <div id="readSec" hidden>
@@ -565,6 +565,9 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
+// 札の「AI」と形勢グラフの見出し（言語ごとの訳のまま。AI同士のRivediでは先手・後手に替え、戻すときに使う）
+const NAME_AI = $("nameAi").textContent, RP_CAP = document.querySelector("#rpGraphBox .cap").textContent;
+const RP_UP = $("rpLeadUp").textContent, RP_DN = $("rpLeadDn").textContent;
 const KIND_JA = {C:"Città", R:"Strada", F:"Campo", M:"Monastero"};
 const PCOL = ["#d64541", "#2f6fd6"];
 let rpTimer = null;  // Mosseの自動再生のタイマー（下の rpToggle）
@@ -737,7 +740,7 @@ function draw() {
   const lm = lastMark();
   if (lm) {
     ctx.strokeStyle = PCOL[lm.p]; ctx.lineWidth = 4; ctx.strokeRect(cellLeft(lm.x)+2, cellTop(lm.y)+2, s-4, s-4);
-    if (s >= 40) tag(lm.x, lm.y, lm.p === G.human_seat ? "Persona" : "AI", PCOL[lm.p]);
+    if (s >= 40 && !isAva()) tag(lm.x, lm.y, lm.p === G.human_seat ? "Persona" : "AI", PCOL[lm.p]);  // AI同士の再生は色の枠だけ
   }
   // 調べている特徴（置いたミープルにカーソル／タップ）
   if (inspect && !pending) drawFeature(inspect.feature, inspect.color, .45);
@@ -985,7 +988,7 @@ let readPick = null;  // グラフの点を押して選んだ手（手数）。n
 const pct = v => Math.round(v * 100) + "%";
 const dropPct = j => Math.round(j.before * 100) - Math.round(j.after * 100);  // 表示した2つの%の差（丸めの食い違いを出さない）
 function renderRead() {
-  const h = G.human_seat, me = G.replay ? "Persona" : "Tu", r = readNow && readNow.key === readKeyOf() ? readNow.read : null;
+  const h = G.human_seat, me = sideName(h), r = readNow && readNow.key === readKeyOf() ? readNow.read : null;
   const judges = readJudges(), nowPly = G.replay ? G.replay.ply : G.board.length - 1;
   // 勝率のバー（読みが届くまでは前の値のまま）
   const bar = $("evalBar");
@@ -1577,7 +1580,8 @@ function refresh() {
   $("spMe").innerHTML = meepleIcons(G.supply[h], PCOL[h]); $("spAi").innerHTML = meepleIcons(G.supply[a], PCOL[a]);
   $("spMe").title = `meeple ${G.supply[h]}`; $("spAi").title = `meeple ${G.supply[a]}`;
   const mob = matchMedia("(max-width: 760px)").matches;
-  $("nameMe").textContent = mob ? (G.replay ? "Persona" : G.name || "Tu") : `${G.replay ? "Persona" : G.name || "Tu"} (${h === 0 ? "primo, rosso" : "secondo, blu"})`;
+  $("nameMe").textContent = isAva() ? sideName(h) : mob ? (G.replay ? "Persona" : G.name || "Tu") : `${G.replay ? "Persona" : G.name || "Tu"} (${h === 0 ? "primo, rosso" : "secondo, blu"})`;
+  $("nameAi").textContent = isAva() ? sideName(a) : NAME_AI;
   $("boxMe").style.borderLeftColor = PCOL[h]; $("boxAi").style.borderLeftColor = PCOL[a];
   $("boxMe").classList.toggle("turn", !G.over && G.player === h); $("boxAi").classList.toggle("turn", !G.over && G.player === a);
   $("deckLeft").textContent = $("navDeck").textContent = $("tabDeck").textContent = G.deck_left;
@@ -1656,9 +1660,11 @@ function refresh() {
     const r = G.replay;
     $("rpNum").textContent = `Mossa ${r.ply} / ${r.total}`;
     const lm = r.last && r.last.p !== undefined ? r.last.p : null;
-    $("rpWho").textContent = lm === null ? "" : lm === h ? "Mossa della persona" : "Mossa dell’IA";
+    $("rpWho").textContent = lm === null ? "" : isAva() ? sideName(lm) : lm === h ? "Mossa della persona" : "Mossa dell’IA";
     $("rpWho").style.color = lm === null ? "" : PCOL[lm];
     $("rpLeadUp").style.color = PCOL[h]; $("rpLeadDn").style.color = PCOL[1 - h];
+    $("rpLeadUp").textContent = isAva() ? "▲ " + sideName(h) : RP_UP; $("rpLeadDn").textContent = isAva() ? "▼ " + sideName(1 - h) : RP_DN;
+    document.querySelector("#rpGraphBox .cap").textContent = isAva() ? "Andamento: scarto previsto per il primo giocatore (se la partita finisse ora). Tocca per saltare a quella mossa" : RP_CAP;
     $("rpPlay").textContent = rpTimer ? "⏸ Pausa" : "⏵ Auto";
     $("rpPlay").setAttribute("aria-pressed", rpTimer ? "true" : "false");
     $("rpPlay").disabled = r.ply === r.total && !rpTimer;
@@ -1709,9 +1715,10 @@ function resultHtml() {
     ["Fine: campi (contadini)", p => E.kinds[p].F],
   ];
   const tr = (label, f, cls) => `<tr${cls ? ` class="${cls}"` : ""}><td>${label}</td><td>${f(h)}</td><td>${f(a)}</td></tr>`;
-  const verdict = d > 0 ? (G.replay ? "Vince la persona" : "Hai vinto") : d < 0 ? "Vince l’IA" : "Pareggio";
+  const verdict = isAva() && d !== 0 ? ((d > 0 ? h : a) === 0 ? "Vince il primo" : "Vince il secondo")
+    : d > 0 ? (G.replay ? "Vince la persona" : "Hai vinto") : d < 0 ? "Vince l’IA" : "Pareggio";
   return `<div class="title">Finale: ${G.scores[h]} − ${G.scores[a]} (${verdict})</div>` +
-    `<table><tr><th></th><th style="color:${PCOL[h]}">${G.replay ? "Persona" : "Tu"}</th><th style="color:${PCOL[a]}">AI</th></tr>` +
+    `<table><tr><th></th><th style="color:${PCOL[h]}">${sideName(h)}</th><th style="color:${PCOL[a]}">${sideName(a)}</th></tr>` +
     rows.map(([l, f]) => tr(l, f)).join("") + tr("Totale", p => G.scores[p], "sum") + "</table>" +
     (G.saved === false ? "" : `<div style="font-size:12px;color:var(--muted);margin-top:4px">Partita salvata.</div>`) +
     // 学び（振り返り・再生）を先に、シェアとMosseの提供はその下に
@@ -2076,6 +2083,12 @@ async function replayOpen(record, ply) {
   catch (err) { alert("Impossibile aprire la partita: " + err.message); if (keep) setState(keep); }
   busy = false; refresh();
 }
+// AI同士のMosse（Mosseの ai_vs_ai。シャラクソンヌ同士の解説動画など）の再生では、Persona・AIでなく先手・後手と呼ぶ
+function isAva() { return !!(G && G.replay && G.replay.ava); }
+function sideName(p) {
+  if (isAva()) return p === 0 ? "Primo (rosso)" : "Secondo (blu)";
+  return p === G.human_seat ? (G.replay ? "Persona" : "Tu") : "AI";
+}
 // 強さの名前の短い形（「最強（…）」の括弧の中を省く）
 function levelShort(k) { return String(LEVELS[k] || k).split(/[\uFF08(]/)[0].trim(); }
 function showRecent() {
@@ -2119,11 +2132,11 @@ let rpThinking = false;
 function replayNote(r) {
   const d = r.curve ? r.curve[r.ply] : 0;
   const ds = (d > 0 ? "+" : "") + d;
-  const now = r.curve ? `Scarto previsto ${ds} (per la persona). ` : "";
+  const now = !r.curve ? "" : isAva() ? `Scarto previsto ${ds} (per il primo giocatore). ` : `Scarto previsto ${ds} (per la persona). `;
   if (!r.ply || !$("rpEval").checked) return now;
   const a = r.analysis;
   if (!a) return now + (rpThinking ? "L’IA sta esaminando questa mossa…" : "");
-  const who = a.human ? "Persona" : "AI", b = a.best;
+  const who = isAva() ? ((a.human ? G.human_seat : 1 - G.human_seat) === 0 ? "primo, rosso" : "secondo, blu") : a.human ? "Persona" : "AI", b = a.best;
   const put = b.kind ? `meeple su: ${b.kind}` : "nessun meeple";
   const ai = `l’IA giocherebbe sulla casella tratteggiata viola, ${put}`;
   if (a.loss === null) return now + `Questa mossa (${who}): una che l’IA ha quasi ignorato; ${ai}.`;
@@ -2197,10 +2210,11 @@ $("recFile").onchange = async e => {
   if (!f) return;
   try { await replayOpen(JSON.parse(await f.text()), 0); } catch (err) { alert("Impossibile leggere la partita: " + err.message); }
 };
-// play.html#replay=3（送ってもらった対局の3局目）、#replay=3&ply=20 で20手目から、#rec=…（再生リンク）
+// play.html#replay=3（送ってもらった対局の3局目）、#replay=3&ply=20 で20手目から、#rec=…（再生リンク。#rec=…&ply=20 も可）
 async function openFromHash() {
   if (!window.LOCAL_API) return false;
   const m = location.hash.match(/replay=(\d+)(?:&ply=(\d+))?/), r = location.hash.match(/rec=([A-Za-z0-9_-]+)/);
+  const k = location.hash.match(/[#&]ply=(\d+)/);  // #rec=…&ply=20 も20手目から
   if (!m && !r) return false;
   try {
     let rec;
@@ -2211,7 +2225,7 @@ async function openFromHash() {
       rec = games[n % PUBLIC_CHUNK];
       if (!rec) throw new Error(`Non esiste la partita ${m[1]}`);
     }
-    await replayOpen(rec, m && m[2] ? +m[2] : 0);
+    await replayOpen(rec, m && m[2] ? +m[2] : k ? +k[1] : 0);
   } catch (err) { alert("Impossibile aprire la partita: " + err.message); return false; }
   return !!(G && G.replay);
 }

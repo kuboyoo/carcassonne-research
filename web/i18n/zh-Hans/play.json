@@ -162,7 +162,6 @@
  "この手（${who}）: AIがほとんど考えなかった手です。${ai}。": "这一步（${who}）：AI几乎没考虑的着法；${ai}。",
  "この手（${who}）: AIの最善手とほぼ同じ、いい手です。": "这一步（${who}）：几乎和AI的最佳着法一样好。下得不错。",
  "この手（${who}）: AIの見積もりでは最善より約${a.loss.toFixed(0)}点の損。${ai}。": "这一步（${who}）：按AI的估算，比最佳着法约差${a.loss.toFixed(0)}分；${ai}。",
- "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">思考中</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
  "AIが終局まで読み切っています…": "AI正在精确计算到终局…",
  "${head}（${sec}秒）": "${head}（${sec}秒）",
  "緑のマスを押して仮置き。画面の外にもあります（緑の矢印を押すと移動）": "点绿色格子放置板块。画面外还有（点绿色箭头前往）",
@@ -290,5 +289,10 @@
  "グラフの点を押すと、その手を盤で示します": "点击图表上的点，在棋盘上显示那一手",
  "▲ ${me}有利": "▲ ${me}领先",
  "▼ AI有利": "▼ AI领先",
- "${total}手目": "第${total}手"
+ "${total}手目": "第${total}手",
+ "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">思考中</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
+ "先手の勝ち": "先手胜",
+ "後手の勝ち": "后手胜",
+ "見込みの点差 ${ds}（先手から見て）。": "预期分差 ${ds}（先手视角）。",
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "形势：先手的预期分差（若现在结束）。点击跳到该步"
 }

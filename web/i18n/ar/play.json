@@ -162,7 +162,6 @@
  "この手（${who}）: AIがほとんど考えなかった手です。${ai}。": "هذه النقلة (${who}): نقلة بالكاد فكّر فيها الذكاء الاصطناعي؛ ${ai}.",
  "この手（${who}）: AIの最善手とほぼ同じ、いい手です。": "هذه النقلة (${who}): تكاد تكون بجودة أفضل نقلة للذكاء الاصطناعي. أحسنت.",
  "この手（${who}）: AIの見積もりでは最善より約${a.loss.toFixed(0)}点の損。${ai}。": "هذه النقلة (${who}): أسوأ من أفضل نقلة للذكاء الاصطناعي بنحو ${a.loss.toFixed(0)} نقطة حسب تقديره؛ ${ai}.",
- "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">يفكر</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
  "AIが終局まで読み切っています…": "الذكاء الاصطناعي يحسب نهاية اللعب بدقة…",
  "${head}（${sec}秒）": "${head} (${sec} ث)",
  "緑のマスを押して仮置き。画面の外にもあります（緑の矢印を押すと移動）": "اضغط على مربع أخضر لوضع البلاطة. توجد مربعات أخرى خارج الشاشة: اضغط على سهم أخضر",
@@ -290,5 +289,10 @@
  "グラフの点を押すと、その手を盤で示します": "المس نقطة في الرسم لعرض النقلة على اللوحة",
  "▲ ${me}有利": "▲ ${me} متقدّم",
  "▼ AI有利": "▼ الذكاء الاصطناعي متقدّم",
- "${total}手目": "النقلة ${total}"
+ "${total}手目": "النقلة ${total}",
+ "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">يفكر</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
+ "先手の勝ち": "فوز الأول",
+ "後手の勝ち": "فوز الثاني",
+ "見込みの点差 ${ds}（先手から見て）。": "الفارق المتوقع ${ds} (للاعب الأول). ",
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "الميزان: الفارق المتوقع للاعب الأول (لو انتهت المباراة الآن). اضغط للانتقال إلى تلك النقلة"
 }

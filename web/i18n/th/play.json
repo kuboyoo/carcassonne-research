@@ -162,7 +162,6 @@
  "この手（${who}）: AIがほとんど考えなかった手です。${ai}。": "ตานี้ (${who}): ตาที่ AI แทบไม่พิจารณา ${ai}",
  "この手（${who}）: AIの最善手とほぼ同じ、いい手です。": "ตานี้ (${who}): ดีพอ ๆ กับตาที่ดีที่สุดของ AI เยี่ยม",
  "この手（${who}）: AIの見積もりでは最善より約${a.loss.toFixed(0)}点の損。${ai}。": "ตานี้ (${who}): AI ประเมินว่าแย่กว่าตาที่ดีที่สุดราว ${a.loss.toFixed(0)} แต้ม ${ai}",
- "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">กำลังคิด</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
  "AIが終局まで読み切っています…": "AI กำลังคำนวณท้ายเกมอย่างแม่นยำ…",
  "${head}（${sec}秒）": "${head} (${sec} วินาที)",
  "緑のマスを押して仮置き。画面の外にもあります（緑の矢印を押すと移動）": "แตะช่องสีเขียวเพื่อวางไทล์ ยังมีช่องอื่นนอกจอ: แตะลูกศรสีเขียว",
@@ -290,5 +289,10 @@
  "グラフの点を押すと、その手を盤で示します": "แตะจุดบนกราฟเพื่อแสดงตานั้นบนกระดาน",
  "▲ ${me}有利": "▲ ${me} นำ",
  "▼ AI有利": "▼ AI นำ",
- "${total}手目": "ตาที่ ${total}"
+ "${total}手目": "ตาที่ ${total}",
+ "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">กำลังคิด</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
+ "先手の勝ち": "ฝ่ายเล่นก่อนชนะ",
+ "後手の勝ち": "ฝ่ายเล่นหลังชนะ",
+ "見込みの点差 ${ds}（先手から見て）。": "ส่วนต่างที่คาดไว้ ${ds} (ของฝ่ายเล่นก่อน) ",
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "สมดุล: ส่วนต่างที่คาดไว้ของฝ่ายเล่นก่อน (ถ้าเกมจบตอนนี้) แตะเพื่อไปยังตานั้น"
 }

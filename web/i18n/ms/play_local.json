@@ -32,5 +32,7 @@
  "シャラクソンヌを準備しています…": "Menyediakan Sharakusonne…",
  "シャラクソンヌを動かせませんでした:": "Tidak dapat menjalankan Sharakusonne:",
  "（この端末では使えません: WebGPU が必要です）": " (tidak tersedia pada peranti ini: perlukan WebGPU)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne tidak tersedia pada peranti ini (perlukan WebGPU)"
+ "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne tidak tersedia pada peranti ini (perlukan WebGPU)",
+ "先手（赤）": "Pertama (merah)",
+ "後手（青）": "Kedua (biru)"
 }

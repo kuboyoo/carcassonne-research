@@ -162,7 +162,6 @@
  "この手（${who}）: AIがほとんど考えなかった手です。${ai}。": "Langkah ini (${who}): hampir tidak dipertimbangkan AI; ${ai}.",
  "この手（${who}）: AIの最善手とほぼ同じ、いい手です。": "Langkah ini (${who}): hampir sebagus langkah terbaik AI. Bagus.",
  "この手（${who}）: AIの見積もりでは最善より約${a.loss.toFixed(0)}点の損。${ai}。": "Langkah ini (${who}): sekitar ${a.loss.toFixed(0)} poin lebih buruk dari langkah terbaik AI menurut perkiraannya; ${ai}.",
- "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">berpikir</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
  "AIが終局まで読み切っています…": "AI sedang menghitung akhir permainan secara tepat…",
  "${head}（${sec}秒）": "${head} (${sec} dtk)",
  "緑のマスを押して仮置き。画面の外にもあります（緑の矢印を押すと移動）": "Ketuk petak hijau untuk meletakkan ubin. Ada lagi di luar layar: ketuk panah hijau",
@@ -290,5 +289,10 @@
  "グラフの点を押すと、その手を盤で示します": "Ketuk titik di grafik untuk menunjukkan langkah itu di papan",
  "▲ ${me}有利": "▲ ${me} unggul",
  "▼ AI有利": "▼ AI unggul",
- "${total}手目": "Langkah ${total}"
+ "${total}手目": "Langkah ${total}",
+ "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">berpikir</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
+ "先手の勝ち": "Pemain pertama menang",
+ "後手の勝ち": "Pemain kedua menang",
+ "見込みの点差 ${ds}（先手から見て）。": "Prediksi selisih ${ds} (bagi pemain pertama). ",
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Keseimbangan: prediksi selisih bagi pemain pertama (jika permainan berakhir sekarang). Ketuk untuk melompat ke langkah itu"
 }

@@ -162,7 +162,6 @@
  "この手（${who}）: AIがほとんど考えなかった手です。${ai}。": "Ta poteza (${who}): UI je skoraj ni upoštevala; ${ai}.",
  "この手（${who}）: AIの最善手とほぼ同じ、いい手です。": "Ta poteza (${who}): približno tako dobra kot najboljša poteza UI. Lepo.",
  "この手（${who}）: AIの見積もりでは最善より約${a.loss.toFixed(0)}点の損。${ai}。": "Ta poteza (${who}): po oceni UI približno ${a.loss.toFixed(0)} točk slabša od najboljše; ${ai}.",
- "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">razmišlja</span></span><small>UI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
  "AIが終局まで読み切っています…": "UI natančno izračunava konec igre …",
  "${head}（${sec}秒）": "${head} (${sec} s)",
  "緑のマスを押して仮置き。画面の外にもあります（緑の矢印を押すと移動）": "Tapnite zeleno polje, da položite ploščico. Več jih je zunaj zaslona: tapnite zeleno puščico",
@@ -290,5 +289,10 @@
  "グラフの点を押すと、その手を盤で示します": "Tapnite piko na grafu, da se poteza pokaže na plošči",
  "▲ ${me}有利": "▲ ${me} vodi",
  "▼ AI有利": "▼ UI vodi",
- "${total}手目": "Poteza ${total}"
+ "${total}手目": "Poteza ${total}",
+ "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">razmišlja</span></span><small id=\"nameAi\">UI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
+ "先手の勝ち": "Zmaga prvi",
+ "後手の勝ち": "Zmaga drugi",
+ "見込みの点差 ${ds}（先手から見て）。": "Napovedana razlika ${ds} (za prvega igralca). ",
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Stanje: napovedana razlika za prvega igralca (če bi se igra končala zdaj). Tapnite za skok na to potezo"
 }

@@ -162,7 +162,6 @@
  "この手（${who}）: AIがほとんど考えなかった手です。${ai}。": "Bu hamle (${who}): YZ’nin neredeyse hiç düşünmediği bir hamle; ${ai}.",
  "この手（${who}）: AIの最善手とほぼ同じ、いい手です。": "Bu hamle (${who}): YZ’nin en iyisi kadar iyi. Güzel.",
  "この手（${who}）: AIの見積もりでは最善より約${a.loss.toFixed(0)}点の損。${ai}。": "Bu hamle (${who}): YZ’nin tahminine göre en iyi hamlesinden yaklaşık ${a.loss.toFixed(0)} puan kötü; ${ai}.",
- "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">düşünüyor</span></span><small>YZ</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
  "AIが終局まで読み切っています…": "YZ oyun sonunu tam olarak hesaplıyor…",
  "${head}（${sec}秒）": "${head} (${sec} sn)",
  "緑のマスを押して仮置き。画面の外にもあります（緑の矢印を押すと移動）": "Karoyu koymak için yeşil bir kareye dokunun. Ekran dışında başkaları da var: yeşil bir oka dokunun",
@@ -290,5 +289,10 @@
  "グラフの点を押すと、その手を盤で示します": "Hamleyi tahtada görmek için grafikteki bir noktaya dokunun",
  "▲ ${me}有利": "▲ ${me} önde",
  "▼ AI有利": "▼ YZ önde",
- "${total}手目": "${total}. hamle"
+ "${total}手目": "${total}. hamle",
+ "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">düşünüyor</span></span><small id=\"nameAi\">YZ</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
+ "先手の勝ち": "Başlayan kazandı",
+ "後手の勝ち": "İkinci kazandı",
+ "見込みの点差 ${ds}（先手から見て）。": "Beklenen fark ${ds} (başlayan için). ",
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Denge: başlayan için beklenen fark (oyun şimdi biterse). O hamleye gitmek için dokunun"
 }

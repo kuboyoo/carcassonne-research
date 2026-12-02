@@ -162,7 +162,6 @@
  "この手（${who}）: AIがほとんど考えなかった手です。${ai}。": "यह चाल (${who}): ऐसी चाल जिस पर AI ने लगभग विचार नहीं किया; ${ai}।",
  "この手（${who}）: AIの最善手とほぼ同じ、いい手です。": "यह चाल (${who}): लगभग AI की सबसे अच्छी चाल जितनी अच्छी। बढ़िया।",
  "この手（${who}）: AIの見積もりでは最善より約${a.loss.toFixed(0)}点の損。${ai}。": "यह चाल (${who}): AI के अपने अनुमान से उसकी सबसे अच्छी चाल से लगभग ${a.loss.toFixed(0)} अंक खराब; ${ai}।",
- "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">सोच रहा है</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
  "AIが終局まで読み切っています…": "AI अंतिम चरण की सटीक गणना कर रहा है…",
  "${head}（${sec}秒）": "${head} (${sec} से.)",
  "緑のマスを押して仮置き。画面の外にもあります（緑の矢印を押すと移動）": "टाइल रखने के लिए हरा खाना दबाएँ। कुछ स्क्रीन के बाहर हैं: हरा तीर दबाएँ",
@@ -290,5 +289,10 @@
  "グラフの点を押すと、その手を盤で示します": "चाल को बोर्ड पर देखने के लिए ग्राफ़ का कोई बिंदु दबाएँ",
  "▲ ${me}有利": "▲ ${me} आगे",
  "▼ AI有利": "▼ AI आगे",
- "${total}手目": "चाल ${total}"
+ "${total}手目": "चाल ${total}",
+ "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">सोच रहा है</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
+ "先手の勝ち": "पहला खिलाड़ी जीता",
+ "後手の勝ち": "दूसरा खिलाड़ी जीता",
+ "見込みの点差 ${ds}（先手から見て）。": "अनुमानित अंतर ${ds} (पहले खिलाड़ी के लिए)। ",
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "स्थिति: पहले खिलाड़ी के लिए अनुमानित अंतर (अगर खेल अभी खत्म हो)। उस चाल पर जाने के लिए दबाएँ"
 }

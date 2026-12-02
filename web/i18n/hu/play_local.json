@@ -32,5 +32,7 @@
  "シャラクソンヌを準備しています…": "Sharakusonne előkészítése…",
  "シャラクソンヌを動かせませんでした:": "Sharakusonne nem indítható:",
  "（この端末では使えません: WebGPU が必要です）": " (ezen az eszközön nem érhető el: WebGPU kell)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne ezen az eszközön nem érhető el (WebGPU kell)"
+ "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne ezen az eszközön nem érhető el (WebGPU kell)",
+ "先手（赤）": "Kezdő (piros)",
+ "後手（青）": "Második (kék)"
 }

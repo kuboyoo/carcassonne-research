@@ -345,7 +345,8 @@
       // 回収されたミープル（特徴が完成/終局処理された）を除く
       this.meeples = this.meeples.filter(m => eng.meepleAt(S, m.x, m.y, m.piece, m.player));
       const gain = S.sc[C.SC_S0 + player] - before[player], opp = S.sc[C.SC_S0 + 1 - player] - before[1 - player];
-      const who = player !== this.human_seat ? "AI" : this.plays ? "玩家" : "你";  // plays があれば棋譜の再生
+      const who = this.rec && this.rec.ai_vs_ai ? (player === 0 ? "先手（红）" : "后手（蓝）")  // AI同士の棋譜の再生
+        : player !== this.human_seat ? "AI" : this.plays ? "玩家" : "你";  // plays があれば棋譜の再生
       const put = piece >= 0 ? `米宝放在${KIND_JA[this.pieceKind(g, piece)]}` : "不放米宝";
       let text = `${who}：放了板块，${put}`;
       if (gain || opp) text += ` ／ 得分 ${who}+${gain}` + (opp ? ` 对手+${opp}` : "");
@@ -469,7 +470,8 @@
       v.can_undo = false;
       const last = this.ply ? C.xyOf(this.plays[this.ply - 1][0]) : null;
       const a = this.analysis[this.ply] || null;
-      v.replay = { ply: this.ply, total: this.plays.length, last: last && { x: last[0], y: last[1], p: this.last_who }, curve: this.curve, analysis: a };
+      // ava: AI同士の棋譜（ai_vs_ai。ページは玩家・AIでなく先手・後手と呼ぶ）
+      v.replay = { ply: this.ply, total: this.plays.length, last: last && { x: last[0], y: last[1], p: this.last_who }, curve: this.curve, analysis: a, ava: !!this.rec.ai_vs_ai };
       v.last_coach = a && (a.loss === null || a.loss >= 1) ? { best: a.best, loss: a.loss } : null;
       return v;
     }

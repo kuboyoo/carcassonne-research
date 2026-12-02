@@ -162,7 +162,6 @@
  "この手（${who}）: AIがほとんど考えなかった手です。${ai}。": "Αυτή η κίνηση (${who}): η ΤΝ σχεδόν δεν την εξέτασε· ${ai}.",
  "この手（${who}）: AIの最善手とほぼ同じ、いい手です。": "Αυτή η κίνηση (${who}): περίπου τόσο καλή όσο η καλύτερη της ΤΝ. Μπράβο.",
  "この手（${who}）: AIの見積もりでは最善より約${a.loss.toFixed(0)}点の損。${ai}。": "Αυτή η κίνηση (${who}): περίπου ${a.loss.toFixed(0)} πόντοι χειρότερη από την καλύτερη της ΤΝ κατά την εκτίμησή της· ${ai}.",
- "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">σκέφτεται</span></span><small>ΤΝ</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
  "AIが終局まで読み切っています…": "Η ΤΝ υπολογίζει ακριβώς το τέλος της παρτίδας…",
  "${head}（${sec}秒）": "${head} (${sec} δευτ.)",
  "緑のマスを押して仮置き。画面の外にもあります（緑の矢印を押すと移動）": "Πατήστε ένα πράσινο τετράγωνο για να βάλετε το πλακίδιο. Υπάρχουν κι άλλα εκτός οθόνης: πατήστε ένα πράσινο βέλος",
@@ -290,5 +289,10 @@
  "グラフの点を押すと、その手を盤で示します": "Πατήστε μια κουκκίδα του γραφήματος για να δείτε την κίνηση στο ταμπλό",
  "▲ ${me}有利": "▲ ${me} μπροστά",
  "▼ AI有利": "▼ ΤΝ μπροστά",
- "${total}手目": "Κίνηση ${total}"
+ "${total}手目": "Κίνηση ${total}",
+ "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">σκέφτεται</span></span><small id=\"nameAi\">ΤΝ</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
+ "先手の勝ち": "Νίκη του πρώτου",
+ "後手の勝ち": "Νίκη του δεύτερου",
+ "見込みの点差 ${ds}（先手から見て）。": "Προβλεπόμενη διαφορά ${ds} (για τον πρώτο παίκτη). ",
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Ισορροπία: προβλεπόμενη διαφορά για τον πρώτο παίκτη (αν η παρτίδα τελείωνε τώρα). Πατήστε για να πάτε σε εκείνη την κίνηση"
 }

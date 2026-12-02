@@ -162,7 +162,6 @@
  "この手（${who}）: AIがほとんど考えなかった手です。${ai}。": "Langkah ini (${who}): langkah yang hampir tidak dipertimbangkan AI; ${ai}.",
  "この手（${who}）: AIの最善手とほぼ同じ、いい手です。": "Langkah ini (${who}): hampir sebaik langkah terbaik AI. Bagus.",
  "この手（${who}）: AIの見積もりでは最善より約${a.loss.toFixed(0)}点の損。${ai}。": "Langkah ini (${who}): kira-kira ${a.loss.toFixed(0)} mata lebih teruk daripada langkah terbaik AI menurut anggarannya; ${ai}.",
- "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">berfikir</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
  "AIが終局まで読み切っています…": "AI sedang mengira penghujung permainan dengan tepat…",
  "${head}（${sec}秒）": "${head} (${sec} s)",
  "緑のマスを押して仮置き。画面の外にもあります（緑の矢印を押すと移動）": "Ketik petak hijau untuk meletakkan jubin. Ada lagi di luar skrin: ketik anak panah hijau",
@@ -290,5 +289,10 @@
  "グラフの点を押すと、その手を盤で示します": "Ketik titik pada graf untuk menunjukkan langkah itu di papan",
  "▲ ${me}有利": "▲ ${me} di depan",
  "▼ AI有利": "▼ AI di depan",
- "${total}手目": "Langkah ${total}"
+ "${total}手目": "Langkah ${total}",
+ "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">berfikir</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
+ "先手の勝ち": "Pemain pertama menang",
+ "後手の勝ち": "Pemain kedua menang",
+ "見込みの点差 ${ds}（先手から見て）。": "Beza mata unjuran ${ds} (bagi pemain pertama). ",
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Imbangan: beza mata unjuran bagi pemain pertama (jika permainan tamat sekarang). Ketik untuk melompat ke langkah itu"
 }

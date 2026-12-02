@@ -162,7 +162,6 @@
  "この手（${who}）: AIがほとんど考えなかった手です。${ai}。": "Această mutare (${who}): una pe care AI-ul aproape nu a luat-o în calcul; ${ai}.",
  "この手（${who}）: AIの最善手とほぼ同じ、いい手です。": "Această mutare (${who}): cam la fel de bună ca cea mai bună a AI-ului. Bravo.",
  "この手（${who}）: AIの見積もりでは最善より約${a.loss.toFixed(0)}点の損。${ai}。": "Această mutare (${who}): cu circa ${a.loss.toFixed(0)} puncte mai slabă decât cea mai bună a AI-ului, după estimarea lui; ${ai}.",
- "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">gândește</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
  "AIが終局まで読み切っています…": "AI-ul calculează exact finalul partidei…",
  "${head}（${sec}秒）": "${head} (${sec} s)",
  "緑のマスを押して仮置き。画面の外にもあります（緑の矢印を押すと移動）": "Atinge un pătrat verde ca să pui plăcuța. Mai sunt și în afara ecranului: atinge o săgeată verde",
@@ -290,5 +289,10 @@
  "グラフの点を押すと、その手を盤で示します": "Atinge un punct din grafic ca să vezi mutarea pe tablă",
  "▲ ${me}有利": "▲ ${me} conduce",
  "▼ AI有利": "▼ AI conduce",
- "${total}手目": "Mutarea ${total}"
+ "${total}手目": "Mutarea ${total}",
+ "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">gândește</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
+ "先手の勝ち": "Câștigă primul",
+ "後手の勝ち": "Câștigă al doilea",
+ "見込みの点差 ${ds}（先手から見て）。": "Diferență prognozată ${ds} (pentru primul jucător). ",
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Balanța: diferența prognozată pentru primul jucător (dacă jocul s-ar termina acum). Atinge ca să sari la acea mutare"
 }

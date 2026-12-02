@@ -162,7 +162,6 @@
  "この手（${who}）: AIがほとんど考えなかった手です。${ai}。": "Questa mossa (${who}): una che l’IA ha quasi ignorato; ${ai}.",
  "この手（${who}）: AIの最善手とほぼ同じ、いい手です。": "Questa mossa (${who}): buona quasi quanto la migliore dell’IA. Ottimo.",
  "この手（${who}）: AIの見積もりでは最善より約${a.loss.toFixed(0)}点の損。${ai}。": "Questa mossa (${who}): circa ${a.loss.toFixed(0)} punti peggio della migliore dell’IA secondo la sua stima; ${ai}.",
- "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">pensa</span></span><small>IA</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
  "AIが終局まで読み切っています…": "L’IA sta calcolando il finale in modo esatto…",
  "${head}（${sec}秒）": "${head} (${sec} s)",
  "緑のマスを押して仮置き。画面の外にもあります（緑の矢印を押すと移動）": "Tocca una casella verde per piazzare la tessera. Altre sono fuori schermo: tocca una freccia verde",
@@ -290,5 +289,10 @@
  "グラフの点を押すと、その手を盤で示します": "Tocca un punto del grafico per mostrare la mossa sul tabellone",
  "▲ ${me}有利": "▲ ${me} in vantaggio",
  "▼ AI有利": "▼ IA in vantaggio",
- "${total}手目": "Mossa ${total}"
+ "${total}手目": "Mossa ${total}",
+ "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">pensa</span></span><small id=\"nameAi\">IA</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
+ "先手の勝ち": "Vince il primo",
+ "後手の勝ち": "Vince il secondo",
+ "見込みの点差 ${ds}（先手から見て）。": "Scarto previsto ${ds} (per il primo giocatore). ",
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Andamento: scarto previsto per il primo giocatore (se la partita finisse ora). Tocca per saltare a quella mossa"
 }

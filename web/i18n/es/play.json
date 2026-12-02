@@ -162,7 +162,6 @@
  "この手（${who}）: AIがほとんど考えなかった手です。${ai}。": "Esta jugada (${who}): una que la IA apenas consideró; ${ai}.",
  "この手（${who}）: AIの最善手とほぼ同じ、いい手です。": "Esta jugada (${who}): casi tan buena como la mejor de la IA. Bien.",
  "この手（${who}）: AIの見積もりでは最善より約${a.loss.toFixed(0)}点の損。${ai}。": "Esta jugada (${who}): unos ${a.loss.toFixed(0)} puntos peor que la mejor de la IA según su estimación; ${ai}.",
- "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">pensando</span></span><small>IA</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
  "AIが終局まで読み切っています…": "La IA está calculando el final con exactitud…",
  "${head}（${sec}秒）": "${head} (${sec} s)",
  "緑のマスを押して仮置き。画面の外にもあります（緑の矢印を押すと移動）": "Toca una casilla verde para colocar la loseta. Hay más fuera de la pantalla: toca una flecha verde",
@@ -290,5 +289,10 @@
  "グラフの点を押すと、その手を盤で示します": "Toca un punto del gráfico para ver esa jugada en el tablero",
  "▲ ${me}有利": "▲ ${me} por delante",
  "▼ AI有利": "▼ IA por delante",
- "${total}手目": "Jugada ${total}"
+ "${total}手目": "Jugada ${total}",
+ "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">pensando</span></span><small id=\"nameAi\">IA</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
+ "先手の勝ち": "Gana el primero",
+ "後手の勝ち": "Gana el segundo",
+ "見込みの点差 ${ds}（先手から見て）。": "Margen previsto ${ds} (para el primer jugador). ",
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Balance: margen previsto para el primer jugador (si la partida terminara ahora). Toca para saltar a esa jugada"
 }

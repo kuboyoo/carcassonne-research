@@ -162,7 +162,6 @@
  "この手（${who}）: AIがほとんど考えなかった手です。${ai}。": "Tämä siirto (${who}): tekoäly tuskin harkitsi sitä; ${ai}.",
  "この手（${who}）: AIの最善手とほぼ同じ、いい手です。": "Tämä siirto (${who}): suunnilleen yhtä hyvä kuin tekoälyn paras. Hienoa.",
  "この手（${who}）: AIの見積もりでは最善より約${a.loss.toFixed(0)}点の損。${ai}。": "Tämä siirto (${who}): tekoälyn arvion mukaan noin ${a.loss.toFixed(0)} pistettä huonompi kuin sen paras; ${ai}.",
- "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">miettii</span></span><small>Tekoäly</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
  "AIが終局まで読み切っています…": "Tekoäly laskee loppupeliä tarkasti…",
  "${head}（${sec}秒）": "${head} (${sec} s)",
  "緑のマスを押して仮置き。画面の外にもあります（緑の矢印を押すと移動）": "Napauta vihreää ruutua asettaaksesi laatan. Lisää on näytön ulkopuolella: napauta vihreää nuolta",
@@ -290,5 +289,10 @@
  "グラフの点を押すと、その手を盤で示します": "Napauta kaavion pistettä nähdäksesi siirron laudalla",
  "▲ ${me}有利": "▲ ${me} johtaa",
  "▼ AI有利": "▼ Tekoäly johtaa",
- "${total}手目": "Siirto ${total}"
+ "${total}手目": "Siirto ${total}",
+ "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">miettii</span></span><small id=\"nameAi\">Tekoäly</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
+ "先手の勝ち": "Aloittaja voitti",
+ "後手の勝ち": "Toinen voitti",
+ "見込みの点差 ${ds}（先手から見て）。": "Ennustettu pisteero ${ds} (aloittajan kannalta). ",
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Tilanne: aloittajan ennustettu pisteero (jos peli päättyisi nyt). Napauta siirtyäksesi siihen siirtoon"
 }

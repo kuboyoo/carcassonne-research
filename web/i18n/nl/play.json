@@ -162,7 +162,6 @@
  "この手（${who}）: AIがほとんど考えなかった手です。${ai}。": "Deze zet (${who}): een zet die de AI nauwelijks overwoog; ${ai}.",
  "この手（${who}）: AIの最善手とほぼ同じ、いい手です。": "Deze zet (${who}): ongeveer zo goed als de beste zet van de AI. Mooi.",
  "この手（${who}）: AIの見積もりでは最善より約${a.loss.toFixed(0)}点の損。${ai}。": "Deze zet (${who}): volgens de AI ongeveer ${a.loss.toFixed(0)} punten slechter dan zijn beste zet; ${ai}.",
- "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">denkt na</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
  "AIが終局まで読み切っています…": "De AI rekent het eindspel exact door…",
  "${head}（${sec}秒）": "${head} (${sec}s)",
  "緑のマスを押して仮置き。画面の外にもあります（緑の矢印を押すと移動）": "Tik op een groen vak om de tegel te leggen. Er zijn er meer buiten beeld: tik op een groene pijl",
@@ -290,5 +289,10 @@
  "グラフの点を押すと、その手を盤で示します": "Tik op een stip in de grafiek om die zet op het bord te tonen",
  "▲ ${me}有利": "▲ ${me} voor",
  "▼ AI有利": "▼ AI voor",
- "${total}手目": "Zet ${total}"
+ "${total}手目": "Zet ${total}",
+ "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">denkt na</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
+ "先手の勝ち": "Eerste speler wint",
+ "後手の勝ち": "Tweede speler wint",
+ "見込みの点差 ${ds}（先手から見て）。": "Verwacht verschil ${ds} (voor de eerste speler). ",
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Balans: verwacht verschil voor de eerste speler (als het spel nu zou eindigen). Tik om naar die zet te gaan"
 }

@@ -32,5 +32,7 @@
  "シャラクソンヌを準備しています…": "Förbereder Sharakusonne…",
  "シャラクソンヌを動かせませんでした:": "Kunde inte köra Sharakusonne:",
  "（この端末では使えません: WebGPU が必要です）": " (inte tillgänglig på den här enheten: kräver WebGPU)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne är inte tillgänglig på den här enheten (kräver WebGPU)"
+ "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne är inte tillgänglig på den här enheten (kräver WebGPU)",
+ "先手（赤）": "Först (röd)",
+ "後手（青）": "Tvåa (blå)"
 }

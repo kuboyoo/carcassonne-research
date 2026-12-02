@@ -32,5 +32,7 @@
  "シャラクソンヌを準備しています…": "Valmistellaan Sharakusonnea…",
  "シャラクソンヌを動かせませんでした:": "Sharakusonnea ei voitu käynnistää:",
  "（この端末では使えません: WebGPU が必要です）": " (ei käytettävissä tällä laitteella: vaatii WebGPU:n)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne ei ole käytettävissä tällä laitteella (vaatii WebGPU:n)"
+ "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne ei ole käytettävissä tällä laitteella (vaatii WebGPU:n)",
+ "先手（赤）": "Aloittaja (punainen)",
+ "後手（青）": "Toinen (sininen)"
 }

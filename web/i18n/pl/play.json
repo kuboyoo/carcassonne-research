@@ -162,7 +162,6 @@
  "この手（${who}）: AIがほとんど考えなかった手です。${ai}。": "Ten ruch (${who}): SI prawie go nie rozważała; ${ai}.",
  "この手（${who}）: AIの最善手とほぼ同じ、いい手です。": "Ten ruch (${who}): prawie tak dobry jak najlepszy ruch SI. Świetnie.",
  "この手（${who}）: AIの見積もりでは最善より約${a.loss.toFixed(0)}点の損。${ai}。": "Ten ruch (${who}): według oceny SI ok. ${a.loss.toFixed(0)} pkt gorszy od najlepszego; ${ai}.",
- "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">myśli</span></span><small>SI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
  "AIが終局まで読み切っています…": "SI dokładnie liczy końcówkę…",
  "${head}（${sec}秒）": "${head} (${sec} s)",
  "緑のマスを押して仮置き。画面の外にもあります（緑の矢印を押すと移動）": "Dotknij zielonego miejsca, aby położyć płytkę. Więcej jest poza ekranem: dotknij zielonej strzałki",
@@ -290,5 +289,10 @@
  "グラフの点を押すと、その手を盤で示します": "Dotknij kropki na wykresie, by pokazać ten ruch na planszy",
  "▲ ${me}有利": "▲ ${me} prowadzi",
  "▼ AI有利": "▼ SI prowadzi",
- "${total}手目": "Ruch ${total}"
+ "${total}手目": "Ruch ${total}",
+ "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">myśli</span></span><small id=\"nameAi\">SI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
+ "先手の勝ち": "Wygrywa pierwszy",
+ "後手の勝ち": "Wygrywa drugi",
+ "見込みの点差 ${ds}（先手から見て）。": "Prognozowana różnica ${ds} (dla pierwszego gracza). ",
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Sytuacja: prognozowana różnica dla pierwszego gracza (gdyby gra skończyła się teraz). Dotknij, aby przejść do tego ruchu"
 }

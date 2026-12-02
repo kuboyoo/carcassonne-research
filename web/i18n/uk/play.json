@@ -162,7 +162,6 @@
  "この手（${who}）: AIがほとんど考えなかった手です。${ai}。": "Цей хід (${who}): ШІ його майже не розглядав; ${ai}.",
  "この手（${who}）: AIの最善手とほぼ同じ、いい手です。": "Цей хід (${who}): майже такий самий добрий, як найкращий хід ШІ. Чудово.",
  "この手（${who}）: AIの見積もりでは最善より約${a.loss.toFixed(0)}点の損。${ai}。": "Цей хід (${who}): за оцінкою ШІ приблизно на ${a.loss.toFixed(0)} оч. гірший за найкращий; ${ai}.",
- "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">думає</span></span><small>ШІ</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
  "AIが終局まで読み切っています…": "ШІ точно прораховує ендшпіль…",
  "${head}（${sec}秒）": "${head} (${sec} с)",
  "緑のマスを押して仮置き。画面の外にもあります（緑の矢印を押すと移動）": "Натисніть на зелену клітинку, щоб викласти плитку. Є ще за краєм екрана — натисніть зелену стрілку",
@@ -290,5 +289,10 @@
  "グラフの点を押すと、その手を盤で示します": "Натисніть на точку графіка, щоб показати хід на полі",
  "▲ ${me}有利": "▲ ${me} попереду",
  "▼ AI有利": "▼ ШІ попереду",
- "${total}手目": "Хід ${total}"
+ "${total}手目": "Хід ${total}",
+ "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">думає</span></span><small id=\"nameAi\">ШІ</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
+ "先手の勝ち": "Перемога першого",
+ "後手の勝ち": "Перемога другого",
+ "見込みの点差 ${ds}（先手から見て）。": "Прогноз різниці ${ds} (для першого гравця). ",
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Баланс: прогноз різниці для першого гравця (якщо гра закінчиться зараз). Натисніть, щоб перейти до ходу"
 }

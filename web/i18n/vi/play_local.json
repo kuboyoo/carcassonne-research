@@ -32,5 +32,7 @@
  "シャラクソンヌを準備しています…": "Đang chuẩn bị Sharakusonne…",
  "シャラクソンヌを動かせませんでした:": "Không chạy được Sharakusonne:",
  "（この端末では使えません: WebGPU が必要です）": " (không dùng được trên thiết bị này: cần WebGPU)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Không dùng được Sharakusonne trên thiết bị này (cần WebGPU)"
+ "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Không dùng được Sharakusonne trên thiết bị này (cần WebGPU)",
+ "先手（赤）": "Đi trước (đỏ)",
+ "後手（青）": "Đi sau (xanh)"
 }

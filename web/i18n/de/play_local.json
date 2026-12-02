@@ -32,5 +32,7 @@
  "シャラクソンヌを準備しています…": "Sharakusonne wird vorbereitet …",
  "シャラクソンヌを動かせませんでした:": "Sharakusonne konnte nicht ausgeführt werden:",
  "（この端末では使えません: WebGPU が必要です）": " (auf diesem Gerät nicht verfügbar: braucht WebGPU)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne ist auf diesem Gerät nicht verfügbar (braucht WebGPU)"
+ "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne ist auf diesem Gerät nicht verfügbar (braucht WebGPU)",
+ "先手（赤）": "Startspieler (Rot)",
+ "後手（青）": "Zweiter (Blau)"
 }

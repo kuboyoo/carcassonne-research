@@ -32,5 +32,7 @@
  "シャラクソンヌを準備しています…": "Se pregătește Sharakusonne…",
  "シャラクソンヌを動かせませんでした:": "Nu s-a putut rula Sharakusonne:",
  "（この端末では使えません: WebGPU が必要です）": " (indisponibil pe acest dispozitiv: necesită WebGPU)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne nu este disponibil pe acest dispozitiv (necesită WebGPU)"
+ "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne nu este disponibil pe acest dispozitiv (necesită WebGPU)",
+ "先手（赤）": "Primul (roșu)",
+ "後手（青）": "Al doilea (albastru)"
 }

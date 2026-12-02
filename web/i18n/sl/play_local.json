@@ -32,5 +32,7 @@
  "シャラクソンヌを準備しています…": "Pripravljam Sharakusonne …",
  "シャラクソンヌを動かせませんでした:": "Sharakusonne ni bilo mogoče zagnati:",
  "（この端末では使えません: WebGPU が必要です）": " (na tej napravi ni na voljo: potrebuje WebGPU)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne na tej napravi ni na voljo (potrebuje WebGPU)"
+ "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne na tej napravi ni na voljo (potrebuje WebGPU)",
+ "先手（赤）": "Prvi (rdeči)",
+ "後手（青）": "Drugi (modri)"
 }

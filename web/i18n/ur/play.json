@@ -162,7 +162,6 @@
  "この手（${who}）: AIがほとんど考えなかった手です。${ai}。": "یہ چال (${who}): اے آئی نے اس پر تقریباً غور نہیں کیا؛ ${ai}۔",
  "この手（${who}）: AIの最善手とほぼ同じ、いい手です。": "یہ چال (${who}): تقریباً اے آئی کی بہترین چال جتنی اچھی۔ شاباش۔",
  "この手（${who}）: AIの見積もりでは最善より約${a.loss.toFixed(0)}点の損。${ai}。": "یہ چال (${who}): اے آئی کے اندازے میں اس کی بہترین چال سے تقریباً ${a.loss.toFixed(0)} پوائنٹس کم؛ ${ai}۔",
- "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">سوچ رہی ہے</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
  "AIが終局まで読み切っています…": "اے آئی آخری حصے کا بالکل ٹھیک حساب لگا رہی ہے…",
  "${head}（${sec}秒）": "${head} (${sec} سیکنڈ)",
  "緑のマスを押して仮置き。画面の外にもあります（緑の矢印を押すと移動）": "ٹائل رکھنے کے لیے سبز خانہ دبائیں۔ کچھ اسکرین سے باہر ہیں: سبز تیر دبائیں",
@@ -290,5 +289,10 @@
  "グラフの点を押すと、その手を盤で示します": "چال کو بورڈ پر دیکھنے کے لیے گراف کے کسی نقطے کو چھوئیں",
  "▲ ${me}有利": "▲ ${me} آگے",
  "▼ AI有利": "▼ اے آئی آگے",
- "${total}手目": "چال ${total}"
+ "${total}手目": "چال ${total}",
+ "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">سوچ رہی ہے</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
+ "先手の勝ち": "پہلا کھلاڑی جیتا",
+ "後手の勝ち": "دوسرا کھلاڑی جیتا",
+ "見込みの点差 ${ds}（先手から見て）。": "متوقع فرق ${ds} (پہلے کھلاڑی کے لیے)۔ ",
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "صورتِ حال: پہلے کھلاڑی کے لیے متوقع فرق (اگر کھیل ابھی ختم ہو)۔ اس چال پر جانے کے لیے دبائیں"
 }
