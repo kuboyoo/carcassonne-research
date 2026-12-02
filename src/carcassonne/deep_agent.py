@@ -85,6 +85,18 @@ class DeepAgent:
             raise RuntimeError(res["error"])
         return res
 
+    def read(self, state: State) -> dict:
+        """探索なしで網だけの勝率（対戦ページの「読み」と同じ）。どちらも先手の勝率 [0, 1]:
+        now は state の局面（手番側がタイルを引いた後）、after は最後の手の直後（次に引くタイルの全種類で平均）。"""
+        req = {"op": "read", "deck": list(state.deck), "history": [list(h) for h in state.history]}
+        assert self.proc.stdin is not None
+        self.proc.stdin.write(json.dumps(req) + "\n")
+        self.proc.stdin.flush()
+        res = self._read()
+        if "error" in res:
+            raise RuntimeError(res["error"])
+        return res
+
     def act(self, state: State, rng=None) -> Move:
         seed = rng.randrange(1 << 30) if rng is not None else 0
         x, y, v, piece = self.ask(state, seed)["move"]

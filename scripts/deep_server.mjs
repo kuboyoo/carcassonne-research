@@ -2,6 +2,8 @@
 // 標準入力に1行1つの JSON を受け取り、1行の JSON を返す。
 //   受け取る: {"deck": [種別...], "history": [[x, y, 種別, 向き, 断片|null]...], "maxSims": 3200, "maxMs": 0, "seed": 0}
 //   返す:     {"move": [x, y, 向き, 断片|null], "sims", "value", "options": [{"move": [...], "visits", "q"}...]}（訪問数の多い順）
+//   {"op": "read", "deck", "history"} なら探索せずに網だけ（対戦ページの「読み」と同じ）:
+//     {"now": 今の局面の先手の勝率 | null, "after": 最後の手の直後の先手の勝率（次に引くタイルで平均）| null}
 // 局面は Python の State と同じ山札と着手列から作る（種別・向き・断片の番号は対戦ページの JS エンジンと同じ）。
 // 網は onnxruntime-node（CPU、外から持ち込むライブラリなので Actions でだけ入れる。
 //   npm i --no-save --ignore-scripts onnxruntime-node@1.22.0）。
@@ -44,6 +46,11 @@ const toPy = ([cell, g, piece]) => [...api.xyOf(cell), engine.gVi[g], piece < 0 
 
 async function handle(req) {
   const history = req.history.map(toJs);
+  if (req.op === "read") {
+    const now = await player.readNow({ deck: req.deck, history });
+    const after = await player.readAfter({ deck: req.deck, history });
+    return { now: now ? now.win : null, after };
+  }
   const r = await player.move(
     { deck: req.deck, history, seed: req.seed || 0 },
     { maxSims: req.maxSims || 3200, maxMs: req.maxMs || 1e12, now: () => Date.now() },
