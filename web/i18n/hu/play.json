@@ -261,5 +261,10 @@
  "振り返る": "Áttekintés",
  "1手ずつ再生して見直す": "Lépések újbóli végignézése",
  "盤面を見る": "Tábla megtekintése",
- "ご意見・不具合を送る（名前・メール不要）": "Vélemény küldése vagy hiba jelentése (név és e-mail nélkül; az űrlap japán nyelvű, de bármilyen nyelven írhatsz)"
+ "ご意見・不具合を送る（名前・メール不要）": "Vélemény küldése vagy hiba jelentése (név és e-mail nélkül; az űrlap japán nyelvű, de bármilyen nyelven írhatsz)",
+ "タイルの出る順番はそのままで、AIと先手・後手を入れ替えてもう一度": "Ugyanaz a lapkasorrend: cserélj az MI-vel kezdő és második helyet, és játssz újra",
+ "タイルの順番はそのままで先手・後手を入れ替え。運の差なしでAIと比べられます": "Ugyanaz a lapkasorrend, helycsere: hasonlítsd magad az MI-hez húzási szerencse nélkül",
+ "今の対局と同じ山札で、席を入れ替えて再戦する": "Ugyanaz a pakli, mint a mostani játszmában, visszavágó helycserével",
+ "同じ山札で席を入れ替えた2局の合計: あなた ${ph} − ${pa} AI": "A 2 játszma összege ugyanazzal a paklival, helycserével: te ${ph} − ${pa} MI",
+ "「同じ山札で席替え再戦」は、タイルの出る順番をそのままに、AIと先手・後手を入れ替えてもう一度指します。終局の窓と「新しい対局」の窓から選べます。同じタイルをAIならどう使ったかと比べると、運に左右されずに上達できます。": "A „Visszavágó, ugyanazok a lapkák, helycsere” ugyanazt a lapkasorrendet játssza újra úgy, hogy te és az MI helyet cseréltek kezdő és második játékosként. A játszma végi ablakban vagy a „Új játszma” ablakban választhatod. Ha összeveted, hogyan használta az MI ugyanazokat a lapkákat, húzási szerencse nélkül fejlődsz."
 }

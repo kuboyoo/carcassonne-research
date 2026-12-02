@@ -261,5 +261,10 @@
  "振り返る": "Rivedi",
  "1手ずつ再生して見直す": "Rivedi la partita mossa per mossa",
  "盤面を見る": "Guarda il tabellone",
- "ご意見・不具合を送る（名前・メール不要）": "Invia un parere o segnala un bug (senza nome né email; il modulo è in giapponese, ma puoi scrivere in qualsiasi lingua)"
+ "ご意見・不具合を送る（名前・メール不要）": "Invia un parere o segnala un bug (senza nome né email; il modulo è in giapponese, ma puoi scrivere in qualsiasi lingua)",
+ "タイルの出る順番はそのままで、AIと先手・後手を入れ替えてもう一度": "Stesso ordine delle tessere: scambia primo e secondo giocatore con l’IA e rigioca",
+ "タイルの順番はそのままで先手・後手を入れ替え。運の差なしでAIと比べられます": "Stesso ordine delle tessere, posti scambiati: confrontati con l’IA senza la fortuna della pesca",
+ "今の対局と同じ山札で、席を入れ替えて再戦する": "Stessa pila della partita attuale, rivincita a posti scambiati",
+ "同じ山札で席を入れ替えた2局の合計: あなた ${ph} − ${pa} AI": "Totale delle 2 partite con la stessa pila a posti scambiati: tu ${ph} − ${pa} IA",
+ "「同じ山札で席替え再戦」は、タイルの出る順番をそのままに、AIと先手・後手を入れ替えてもう一度指します。終局の窓と「新しい対局」の窓から選べます。同じタイルをAIならどう使ったかと比べると、運に左右されずに上達できます。": "«Rivincita, stesse tessere, posti scambiati» rigioca lo stesso ordine di tessere scambiando primo e secondo giocatore con l’IA. Sceglilo dalla finestra di fine partita o dalla finestra «Nuova partita». Confrontare come l’IA ha usato le stesse tessere ti fa migliorare senza la fortuna della pesca."
 }

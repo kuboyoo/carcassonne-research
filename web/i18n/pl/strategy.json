@@ -172,5 +172,6 @@
  "農民は最後まで戻りません。完成しそうな都市にたくさん接する草原を選び、数は絞りましょう。": "Rolnicy nigdy nie wracają. Wybieraj łąki, które dotykają wielu miast, które pewnie zostaną ukończone, i stawiaj ich niewielu.",
  "序盤にミープルを全部置く、長い道に乗せる、相手の都市を完成させる。よくある失敗と、その直し方です。": "Wystawianie wszystkich meepli na początku, zajmowanie długich dróg, kończenie miasta rywala: częste błędy i jak ich unikać.",
  "タイル・ミープル・口・多数決など、このサイトで使う言葉の意味です。": "Co znaczą słowa używane na tej stronie: kafelek, meeple, otwarcie, większość i inne.",
- "クイズの入門編、AIとの対戦、AIのコツ、クイズの実戦編の順に練習しましょう。": "Ćwicz w tej kolejności: quiz dla początkujących, partie z SI, lekcje od SI, a potem quiz zaawansowany."
+ "クイズの入門編、AIとの対戦、AIのコツ、クイズの実戦編の順に練習しましょう。": "Ćwicz w tej kolejności: quiz dla początkujących, partie z SI, lekcje od SI, a potem quiz zaawansowany.",
+ "<b>同じ山札で席を替えて再戦する。</b>終局の窓の「同じ山札で席替え再戦」で、タイルの順番はそのままにAIと先手・後手を入れ替えられます。同じタイルをAIがどう使ったかを比べると、運に左右されずに学べます。": "<b>Rewanż na tym samym stosie z zamianą miejsc.</b> „Rewanż: te same płytki, zamiana miejsc” w oknie końca partii zachowuje kolejność płytek i zamienia pierwszego i drugiego gracza z SI. Porównaj, jak SI wykorzystała te same płytki – tak uczysz się bez szczęścia w dobieraniu."
 }

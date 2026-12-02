@@ -261,5 +261,10 @@
  "振り返る": "Przejrzyj",
  "1手ずつ再生して見直す": "Przejrzyj partię ruch po ruchu",
  "盤面を見る": "Zobacz planszę",
- "ご意見・不具合を送る（名前・メール不要）": "Wyślij opinię lub zgłoś błąd (bez imienia i e-maila; formularz jest po japońsku, ale możesz pisać w dowolnym języku)"
+ "ご意見・不具合を送る（名前・メール不要）": "Wyślij opinię lub zgłoś błąd (bez imienia i e-maila; formularz jest po japońsku, ale możesz pisać w dowolnym języku)",
+ "タイルの出る順番はそのままで、AIと先手・後手を入れ替えてもう一度": "Ta sama kolejność płytek: zamień się z SI na pierwszego i drugiego gracza i zagraj ponownie",
+ "タイルの順番はそのままで先手・後手を入れ替え。運の差なしでAIと比べられます": "Ta sama kolejność płytek, zamiana miejsc: porównaj się z SI bez szczęścia w dobieraniu",
+ "今の対局と同じ山札で、席を入れ替えて再戦する": "Ten sam stos co w bieżącej partii, rewanż z zamianą miejsc",
+ "同じ山札で席を入れ替えた2局の合計: あなた ${ph} − ${pa} AI": "Suma 2 partii na tym samym stosie z zamianą miejsc: ty ${ph} − ${pa} SI",
+ "「同じ山札で席替え再戦」は、タイルの出る順番をそのままに、AIと先手・後手を入れ替えてもう一度指します。終局の窓と「新しい対局」の窓から選べます。同じタイルをAIならどう使ったかと比べると、運に左右されずに上達できます。": "„Rewanż: te same płytki, zamiana miejsc” rozgrywa ponownie tę samą kolejność płytek, a ty i SI zamieniacie się na pierwszego i drugiego gracza. Wybierz to w oknie końca partii lub w oknie „Nowa partia”. Porównując, jak SI wykorzystała te same płytki, robisz postępy bez szczęścia w dobieraniu."
 }

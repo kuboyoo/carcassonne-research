@@ -261,5 +261,10 @@
  "振り返る": "Nhìn lại",
  "1手ずつ再生して見直す": "Xem lại từng nước một lần nữa",
  "盤面を見る": "Xem bàn chơi",
- "ご意見・不具合を送る（名前・メール不要）": "Gửi góp ý hoặc báo lỗi (không cần tên hay email; biểu mẫu bằng tiếng Nhật, nhưng bạn có thể viết bằng bất kỳ ngôn ngữ nào)"
+ "ご意見・不具合を送る（名前・メール不要）": "Gửi góp ý hoặc báo lỗi (không cần tên hay email; biểu mẫu bằng tiếng Nhật, nhưng bạn có thể viết bằng bất kỳ ngôn ngữ nào)",
+ "タイルの出る順番はそのままで、AIと先手・後手を入れ替えてもう一度": "Cùng thứ tự mảnh: đổi người đi trước và đi sau với AI rồi chơi lại",
+ "タイルの順番はそのままで先手・後手を入れ替え。運の差なしでAIと比べられます": "Cùng thứ tự mảnh, đổi chỗ: so sánh mình với AI mà không phụ thuộc may rủi",
+ "今の対局と同じ山札で、席を入れ替えて再戦する": "Cùng chồng mảnh với ván hiện tại, đấu lại và đổi chỗ",
+ "同じ山札で席を入れ替えた2局の合計: あなた ${ph} − ${pa} AI": "Tổng 2 ván cùng chồng mảnh và đổi chỗ: bạn ${ph} − ${pa} AI",
+ "「同じ山札で席替え再戦」は、タイルの出る順番をそのままに、AIと先手・後手を入れ替えてもう一度指します。終局の窓と「新しい対局」の窓から選べます。同じタイルをAIならどう使ったかと比べると、運に左右されずに上達できます。": "“Đấu lại, cùng mảnh, đổi chỗ” chơi lại cùng thứ tự mảnh, bạn và AI đổi người đi trước và đi sau. Chọn ở cửa sổ kết thúc ván hoặc cửa sổ “Ván mới”. So sánh cách AI dùng cùng những mảnh đó giúp bạn tiến bộ mà không phụ thuộc may rủi."
 }

@@ -204,6 +204,16 @@
   #endHead .verdict { display:block; font-size:24px; font-weight:700; }
   #endHead .sc { font-size:30px; font-weight:700; margin-right:8px; }
   #endHead .sub { color:var(--muted); font-size:13px; }
+  /* المقعدを入れ替えて同じ山札で再戦するボタン（2026-12 satou の依頼で目立たせた）: انتهت المباراةの窓では「次の対局」のすぐ下に説明の1行つき */
+  #rematchBox { display:flex; flex-direction:column; gap:4px; }
+  #rematchBox[hidden] { display:none; }
+  #endRematch { font-weight:700; border:2px solid var(--accent); color:var(--accent); background:color-mix(in srgb, var(--accent) 8%, var(--panel)); }
+  #rematchBox .note { margin:0; font-size:12.5px; color:var(--muted); line-height:1.45; }
+  #pairSum { font-size:13px; font-weight:700; }
+  #pairSum:empty { display:none; }
+  #btnRematch:not([hidden]) { font-weight:700; border-color:var(--accent); color:var(--accent); }
+  #btnRematchBar { flex:none; min-height:40px; padding:6px 14px; font-weight:700; border-color:var(--accent); color:var(--accent); }
+  #btnRematchBar[hidden] { display:none; }
   #endActs { flex-wrap:nowrap; }
   #endActs button { flex:1 1 0; min-width:0; }
   #endKofi .kofi { display:flex; align-items:center; gap:8px; padding:6px 6px 6px 10px; background:var(--bg); border-radius:8px; font-size:13px; }
@@ -259,6 +269,7 @@
     #endDlg[open] { grid-template-columns:1fr; width:calc(100vw - 16px); max-width:none; padding:14px 12px; gap:12px; }
     #endHead .verdict { font-size:20px; } #endHead .sc { font-size:26px; }
     #btnEndOpen { padding:4px 10px; font-size:13px; }
+    #btnRematchBar { display:none; }  /* スマホは帯が狭いので、انتهت المباراةの窓と下のالإجراءات欄（#btnRematch）から */
     body { flex-direction:column; height:auto; }
     /* 盤とالإجراءات欄（النقاط・البلاطة المسحوبة）で1画面に収める。高さはالإجراءات欄に合わせて画面側で決める */
     #stage { height:calc(100vh - var(--barh, 220px)); height:calc(100dvh - var(--barh, 220px)); min-height:240px; flex:none; display:flex; flex-direction:column; }
@@ -337,7 +348,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div id="turnBar"><span id="turnTag" hidden></span><div id="hint">جارٍ التحميل…</div><span id="turnActs">
     <button id="btnHint" disabled title="معاينة أين سيضعها الذكاء الاصطناعي">تلميح</button>
     <button id="btnBack" disabled title="التراجع عن نقلتك الأخيرة ورد الذكاء الاصطناعي">تراجع</button>
-  </span><button type="button" id="btnEndOpen" class="primary" hidden>النتيجة والمباراة التالية</button></div>
+  </span><button type="button" id="btnRematchBar" hidden title="ترتيب البلاطات نفسه: بدّل مع الذكاء الاصطناعي اللاعب الأول والثاني والعب مرة أخرى"><span aria-hidden="true">🔁</span> مباراة ثأرية، البلاطات نفسها، بتبديل المقاعد</button><button type="button" id="btnEndOpen" class="primary" hidden>النتيجة والمباراة التالية</button></div>
   <canvas id="board" dir="ltr"></canvas>
   <div id="viewBtns">
     <button id="btnZoomIn" title="تكبير" aria-label="تكبير">+</button>
@@ -356,7 +367,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <aside>
   <div class="row" id="newRow">
     <button class="primary" id="btnNew">مباراة جديدة</button>
-    <button id="btnRematch" hidden>مباراة ثأرية، البلاطات نفسها، بتبديل المقاعد</button>
+    <button id="btnRematch" hidden title="ترتيب البلاطات نفسه: بدّل مع الذكاء الاصطناعي اللاعب الأول والثاني والعب مرة أخرى"><span aria-hidden="true">🔁</span> مباراة ثأرية، البلاطات نفسها، بتبديل المقاعد</button>
     <button id="btnOpenRec" type="button" hidden title="أعد مشاهدة مباراة منتهية أو سجل محفوظ نقلةً نقلةً">إعادة مشاهدة مباراة</button>
     <input id="recFile" type="file" accept=".json,application/json" hidden>
   </div>
@@ -433,6 +444,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <li>البلاطة التي لا تناسب أي مكان تُستبعد ويُسحب غيرها (في دور اللاعب نفسه).</li>
       <li>طريقة اللعب: اضغط على مربع أخضر لوضع البلاطة ← دوّرها بـ ⟳ أسفل البلاطة مباشرة أو بالضغط على البلاطة مجددًا (تتنقّل بين الدورانات المسموحة فقط) ← اختر موضع التابع بدائرة أو زر ← ✓ تأكيد (الضغط مجددًا على الدائرة المختارة يؤكد أيضًا). ✕ يلغي الوضع.</li>
       <li>«تلميح» يعاين كيف سيضعها الذكاء الاصطناعي. و«تراجع» يعيد نقلتك الأخيرة (تسجّل النسخة المحلية عدد المرات، وتُستبعد تلك المباريات من إحصاءات القوة).</li>
+      <li>«مباراة ثأرية، البلاطات نفسها، بتبديل المقاعد» يعيد اللعب بترتيب البلاطات نفسه مع تبديلك أنت والذكاء الاصطناعي للاعب الأول والثاني. اختره من نافذة نهاية المباراة أو من نافذة «مباراة جديدة». مقارنة كيف استخدم الذكاء الاصطناعي البلاطات نفسها تساعدك على التحسن دون حظ السحب.</li>
       <li>مرّر المؤشر فوق مربع فارغ (أو اضغط عليه في الهاتف) لترى كم بلاطة متبقية في الكيس تناسبه.</li>
       <li>اسحب لتحريك اللوح؛ وكبّر أو صغّر بعجلة الفأرة (في الهاتف، باصبعين للتقريب والتبعيد، وحرّكهما للتنقل في الوقت نفسه) أو بزرّي +/−. مرّر المؤشر فوق تابع موضوع (أو اضغط عليه في الهاتف) لترى منطقته ونقاطها.</li>
     </ul>
@@ -464,6 +476,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <label class="chk"><input type="checkbox" id="nCoach"> وضع المبتدئين (يقيّم الذكاء الاصطناعي كل نقلة)</label>
       <div class="row"><button class="primary" id="btnNext">ابدأ بهذه الإعدادات</button><button type="button" id="btnNextMore" title="افتح الإعدادات الكاملة (بذرة ترتيب البلاطات وغيرها)">إعدادات أخرى</button></div>
     </form>
+    <div id="rematchBox" hidden>
+      <div id="pairSum"></div>
+      <button type="button" id="endRematch" title="ترتيب البلاطات نفسه: بدّل مع الذكاء الاصطناعي اللاعب الأول والثاني والعب مرة أخرى"><span aria-hidden="true">🔁</span> مباراة ثأرية، البلاطات نفسها، بتبديل المقاعد</button>
+      <p class="note">ترتيب البلاطات نفسه مع تبديل المقاعد: قارن نفسك بالذكاء الاصطناعي دون حظ السحب</p>
+    </div>
     <div class="row" id="endActs"><button type="button" id="endReplay" title="تصفّح النقلات مجددًا">المراجعة</button><button type="button" id="endBoard">اعرض اللوح</button></div>
   </div>
   <div class="ecol">
@@ -486,6 +503,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <h3 style="margin-top:0">مباراة جديدة</h3>
     <p id="newWarn" role="alert" hidden>هناك مباراة جارية. بدء مباراة جديدة ينهيها، ولن تتمكن من متابعتها لاحقًا.</p>
     <label class="server-only">اسمك (للسجل)</label><input class="server-only" id="fName" placeholder="مثلًا: سامي">
+    <label class="chk" id="fSameLbl" hidden><input type="checkbox" id="fSame"> الكومة نفسها كما في المباراة الحالية، مباراة ثأرية بتبديل المقاعد</label>
     <label>المقعد</label>
     <select id="fSeat"><option value="0">الأول (الأحمر)</option><option value="1">الثاني (الأزرق)</option></select>
     <label>قوة الذكاء الاصطناعي</label><select id="fLevel"></select>
@@ -1353,6 +1371,15 @@ function syncEnd() {
   $("endHead").innerHTML = `<span class="verdict" style="color:${d > 0 ? PCOL[h] : d < 0 ? PCOL[a] : "inherit"}">${verdict}</span>` +
     `<span class="sc">${G.scores[h]} − ${G.scores[a]}</span><span class="sub">AI: ${levelShort(G.record.level)}</span>`;
   $("endKofi").innerHTML = kofiHtml() + feedbackHtml();
+  $("pairSum").textContent = pairText();
+}
+// 同じ山札でالمقعدを入れ替えたもう1局（このブラウザの最近の対局から）があれば、2局のالمجموعを出す
+function pairText() {
+  const r = G.record, deck = JSON.stringify(r.deck);
+  const o = recentGames().map(g => g.rec).find(x => x && x.human_seat !== r.human_seat && JSON.stringify(x.deck) === deck);
+  if (!o) return "";
+  const ph = r.scores[r.human_seat] + o.scores[o.human_seat], pa = r.scores[1 - r.human_seat] + o.scores[1 - o.human_seat];
+  return `مجموع المباراتين بالكومة نفسها وتبديل المقاعد: أنت ${ph} − ${pa} الذكاء الاصطناعي`;
 }
 // 閉じたら上の帯に「النتيجة والمباراة التالية」を出す（Esc で閉じたときの close は少し遅れて届くので、ボタンではその場で出す）
 function endClosed() { if (G && G.over && !G.replay) $("btnEndOpen").hidden = false; }
@@ -1532,7 +1559,7 @@ function refresh() {
   const cb = $("coachBox");
   cb.hidden = !G.last_coach || !!G.replay;
   if (G.last_coach) cb.textContent = lastCoachText();
-  $("btnRematch").hidden = !G.over || !!G.replay;
+  $("btnRematch").hidden = $("btnRematchBar").hidden = $("rematchBox").hidden = !G.over || !!G.replay || !lastForm;
   const nb = $("nextBox"), showNext = !!(G.over && !G.replay);
   if (showNext && nb.hidden) {  // 出すたびに前回の設定を入れる（المقعدは前の対局と入れ替えて先後を交互に）
     $("nSeat").value = String(1 - G.human_seat); $("nLevel").value = $("fLevel").value; $("nCoach").checked = $("fCoach").checked;
@@ -1847,6 +1874,7 @@ $("navRemain").onclick = () => showTab("remain");
 $("navMenu").onclick = () => $("newRow").scrollIntoView({behavior: "smooth", block: "center"});
 $("btnNew").onclick = () => {
   $("fSeed").value = Math.floor(Math.random()*1e6);
+  $("fSameLbl").hidden = !lastForm || !G || !!(G.replay && !liveKept); $("fSame").checked = false;
   // 対局の途中なら、消えることを知らせ、إلغاءを選んだ状態で開く（「تأكيد」のつもりの押し間違いで対局を消さない）
   // الإعادة中でも、裏に途中の対局が残っていれば同じ（إيقاف الإعادةと戻るが、新しく始めると消える）
   const mid = playing() || liveKept;
@@ -1854,7 +1882,7 @@ $("btnNew").onclick = () => {
   dlg.showModal();
   if (mid) $("btnCancel").focus();
 };
-$("btnRand").onclick = () => $("fSeed").value = Math.floor(Math.random()*1e6);
+$("btnRand").onclick = () => { $("fSeed").value = Math.floor(Math.random()*1e6); $("fSame").checked = false; };
 $("btnCancel").onclick = () => dlg.close();
 $("newForm").addEventListener("submit", () => {
   lastForm = {name: $("fName").value, seed: +$("fSeed").value, human_seat: +$("fSeat").value, level: $("fLevel").value, coach: $("fCoach").checked};
@@ -1869,7 +1897,15 @@ $("nextBox").addEventListener("submit", e => {
   $("newForm").requestSubmit();
 });
 $("btnNextMore").onclick = () => { nextToForm(); endDlg.close(); $("btnNew").click(); };
-$("btnRematch").onclick = () => start({...lastForm, human_seat: 1 - lastForm.human_seat});
+// مباراة ثأرية، البلاطات نفسها، بتبديل المقاعد: 山札（シード）・قوة الذكاء الاصطناعي・初心者モードはそのまま、المقعدだけ入れ替える
+function rematch() { if (endDlg.open) endDlg.close(); start({...lastForm, human_seat: 1 - lastForm.human_seat}); }
+$("btnRematch").onclick = $("btnRematchBar").onclick = $("endRematch").onclick = rematch;
+// 「مباراة جديدة」の窓でも選べる（チェックすると今の山札のシードと、入れ替えたالمقعدを入れる）
+$("fSame").onchange = () => {
+  if ($("fSame").checked && lastForm) { $("fSeed").value = lastForm.seed; $("fSeat").value = String(1 - lastForm.human_seat); }
+  else $("fSeed").value = Math.floor(Math.random()*1e6);
+};
+$("fSeed").addEventListener("input", () => { $("fSame").checked = !!lastForm && +$("fSeed").value === lastForm.seed; });
 // ---------- الإعادة（公開ページのみ。web/play_local.js の ReplayGame） ----------
 // انتهت المباراةした自分の対局はこのブラウザに最近の20局まで残す（名前は入れない。النقلاتの形は play_local.js の gameRecord）
 const RECENT_KEY = "cc_recent_games", RECENT_MAX = 20;

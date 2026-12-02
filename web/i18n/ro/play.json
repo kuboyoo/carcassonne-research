@@ -261,5 +261,10 @@
  "振り返る": "Analiză",
  "1手ずつ再生して見直す": "Parcurge din nou mutările",
  "盤面を見る": "Vezi tabla",
- "ご意見・不具合を送る（名前・メール不要）": "Trimite o părere sau raportează o eroare (fără nume sau e-mail; formularul este în japoneză, dar poți scrie în orice limbă)"
+ "ご意見・不具合を送る（名前・メール不要）": "Trimite o părere sau raportează o eroare (fără nume sau e-mail; formularul este în japoneză, dar poți scrie în orice limbă)",
+ "タイルの出る順番はそのままで、AIと先手・後手を入れ替えてもう一度": "Aceeași ordine a plăcuțelor: schimbă cu AI-ul primul și al doilea jucător și joacă din nou",
+ "タイルの順番はそのままで先手・後手を入れ替え。運の差なしでAIと比べられます": "Aceeași ordine a plăcuțelor, locuri inversate: compară-te cu AI-ul fără norocul tragerii",
+ "今の対局と同じ山札で、席を入れ替えて再戦する": "Același teanc ca în partida curentă, revanșă cu locuri inversate",
+ "同じ山札で席を入れ替えた2局の合計: あなた ${ph} − ${pa} AI": "Totalul celor 2 partide cu același teanc și locuri inversate: tu ${ph} − ${pa} AI",
+ "「同じ山札で席替え再戦」は、タイルの出る順番をそのままに、AIと先手・後手を入れ替えてもう一度指します。終局の窓と「新しい対局」の窓から選べます。同じタイルをAIならどう使ったかと比べると、運に左右されずに上達できます。": "„Revanșă, aceleași plăcuțe, locuri inversate” rejoacă aceeași ordine a plăcuțelor, tu și AI-ul schimbând primul și al doilea jucător. Alege-o în fereastra de final de partidă sau în fereastra „Partidă nouă”. Comparând cum a folosit AI-ul aceleași plăcuțe, progresezi fără norocul tragerii."
 }

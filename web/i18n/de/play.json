@@ -261,5 +261,10 @@
  "振り返る": "Nachbetrachten",
  "1手ずつ再生して見直す": "Die Partie Zug für Zug noch einmal ansehen",
  "盤面を見る": "Spielfeld ansehen",
- "ご意見・不具合を送る（名前・メール不要）": "Feedback oder Fehler melden (ohne Name und E-Mail; das Formular ist auf Japanisch, du kannst aber in jeder Sprache schreiben)"
+ "ご意見・不具合を送る（名前・メール不要）": "Feedback oder Fehler melden (ohne Name und E-Mail; das Formular ist auf Japanisch, du kannst aber in jeder Sprache schreiben)",
+ "タイルの出る順番はそのままで、AIと先手・後手を入れ替えてもう一度": "Gleiche Kartenreihenfolge, Startspieler und Zweiten mit der KI tauschen und noch einmal spielen",
+ "タイルの順番はそのままで先手・後手を入れ替え。運の差なしでAIと比べられます": "Gleiche Kartenreihenfolge, Plätze getauscht: Vergleiche dich mit der KI ohne Glück beim Ziehen",
+ "今の対局と同じ山札で、席を入れ替えて再戦する": "Gleicher Stapel wie in der aktuellen Partie, Revanche mit getauschten Plätzen",
+ "同じ山札で席を入れ替えた2局の合計: あなた ${ph} − ${pa} AI": "Summe der 2 Partien mit gleichem Stapel und getauschten Plätzen: Du ${ph} − ${pa} KI",
+ "「同じ山札で席替え再戦」は、タイルの出る順番をそのままに、AIと先手・後手を入れ替えてもう一度指します。終局の窓と「新しい対局」の窓から選べます。同じタイルをAIならどう使ったかと比べると、運に左右されずに上達できます。": "„Revanche: gleiche Karten, Plätze getauscht“ spielt dieselbe Kartenreihenfolge noch einmal, wobei du und die KI Startspieler und Zweiten tauschen. Wähle es im Fenster am Partieende oder im Fenster „Neue Partie“. Wer vergleicht, wie die KI dieselben Karten genutzt hat, wird ohne Glück beim Ziehen besser."
 }

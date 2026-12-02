@@ -172,5 +172,6 @@
  "農民は最後まで戻りません。完成しそうな都市にたくさん接する草原を選び、数は絞りましょう。": "Los granjeros no vuelven nunca. Elige campos que toquen muchas ciudades que probablemente se completen, y pon pocos.",
  "序盤にミープルを全部置く、長い道に乗せる、相手の都市を完成させる。よくある失敗と、その直し方です。": "Colocar todos los meeples pronto, ocupar caminos largos, completar la ciudad del rival: errores comunes y cómo corregirlos.",
  "タイル・ミープル・口・多数決など、このサイトで使う言葉の意味です。": "Qué significan las palabras de este sitio: loseta, meeple, abertura, mayoría y más.",
- "クイズの入門編、AIとの対戦、AIのコツ、クイズの実戦編の順に練習しましょう。": "Practica en este orden: el cuestionario básico, partidas contra la IA, las lecciones de la IA y el cuestionario avanzado."
+ "クイズの入門編、AIとの対戦、AIのコツ、クイズの実戦編の順に練習しましょう。": "Practica en este orden: el cuestionario básico, partidas contra la IA, las lecciones de la IA y el cuestionario avanzado.",
+ "<b>同じ山札で席を替えて再戦する。</b>終局の窓の「同じ山札で席替え再戦」で、タイルの順番はそのままにAIと先手・後手を入れ替えられます。同じタイルをAIがどう使ったかを比べると、運に左右されずに学べます。": "<b>Revancha con el mismo mazo y puestos cambiados.</b> «Revancha, mismas losetas, puestos cambiados» en la ventana de fin de partida mantiene el orden de las losetas e intercambia primero y segundo jugador con la IA. Comparar cómo usó la IA las mismas losetas te permite aprender sin la suerte del robo."
 }

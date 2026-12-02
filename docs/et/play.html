@@ -204,6 +204,16 @@
   #endHead .verdict { display:block; font-size:24px; font-weight:700; }
   #endHead .sc { font-size:30px; font-weight:700; margin-right:8px; }
   #endHead .sub { color:var(--muted); font-size:13px; }
+  /* Kohtを入れ替えて同じ山札で再戦するボタン（2026-12 satou の依頼で目立たせた）: Mäng läbiの窓では「次の対局」のすぐ下に説明の1行つき */
+  #rematchBox { display:flex; flex-direction:column; gap:4px; }
+  #rematchBox[hidden] { display:none; }
+  #endRematch { font-weight:700; border:2px solid var(--accent); color:var(--accent); background:color-mix(in srgb, var(--accent) 8%, var(--panel)); }
+  #rematchBox .note { margin:0; font-size:12.5px; color:var(--muted); line-height:1.45; }
+  #pairSum { font-size:13px; font-weight:700; }
+  #pairSum:empty { display:none; }
+  #btnRematch:not([hidden]) { font-weight:700; border-color:var(--accent); color:var(--accent); }
+  #btnRematchBar { flex:none; min-height:40px; padding:6px 14px; font-weight:700; border-color:var(--accent); color:var(--accent); }
+  #btnRematchBar[hidden] { display:none; }
   #endActs { flex-wrap:nowrap; }
   #endActs button { flex:1 1 0; min-width:0; }
   #endKofi .kofi { display:flex; align-items:center; gap:8px; padding:6px 6px 6px 10px; background:var(--bg); border-radius:8px; font-size:13px; }
@@ -259,6 +269,7 @@
     #endDlg[open] { grid-template-columns:1fr; width:calc(100vw - 16px); max-width:none; padding:14px 12px; gap:12px; }
     #endHead .verdict { font-size:20px; } #endHead .sc { font-size:26px; }
     #btnEndOpen { padding:4px 10px; font-size:13px; }
+    #btnRematchBar { display:none; }  /* スマホは帯が狭いので、Mäng läbiの窓と下のTegevused欄（#btnRematch）から */
     body { flex-direction:column; height:auto; }
     /* 盤とTegevused欄（Skoor・Tõmmatud plaat）で1画面に収める。高さはTegevused欄に合わせて画面側で決める */
     #stage { height:calc(100vh - var(--barh, 220px)); height:calc(100dvh - var(--barh, 220px)); min-height:240px; flex:none; display:flex; flex-direction:column; }
@@ -337,7 +348,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div id="turnBar"><span id="turnTag" hidden></span><div id="hint">Laadin…</div><span id="turnActs">
     <button id="btnHint" disabled title="Vaata, kuhu TI paneks">Vihje</button>
     <button id="btnBack" disabled title="Võta tagasi oma viimane käik ja TI vastus">Tagasi</button>
-  </span><button type="button" id="btnEndOpen" class="primary" hidden>Tulemus ja järgmine mäng</button></div>
+  </span><button type="button" id="btnRematchBar" hidden title="Sama plaatide järjekord: vaheta TI-ga alustaja ja teine mängija ning mängi uuesti"><span aria-hidden="true">🔁</span> Kordusmäng samade plaatidega, kohad vahetatud</button><button type="button" id="btnEndOpen" class="primary" hidden>Tulemus ja järgmine mäng</button></div>
   <canvas id="board" dir="ltr"></canvas>
   <div id="viewBtns">
     <button id="btnZoomIn" title="Suurenda" aria-label="Suurenda">+</button>
@@ -356,7 +367,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <aside>
   <div class="row" id="newRow">
     <button class="primary" id="btnNew">Uus mäng</button>
-    <button id="btnRematch" hidden>Kordusmäng samade plaatidega, kohad vahetatud</button>
+    <button id="btnRematch" hidden title="Sama plaatide järjekord: vaheta TI-ga alustaja ja teine mängija ning mängi uuesti"><span aria-hidden="true">🔁</span> Kordusmäng samade plaatidega, kohad vahetatud</button>
     <button id="btnOpenRec" type="button" hidden title="Vaata lõppenud mängu või salvestatud salvestist käik-käigult uuesti">Vaata mängu uuesti</button>
     <input id="recFile" type="file" accept=".json,application/json" hidden>
   </div>
@@ -433,6 +444,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <li>Plaat, mis kuhugi ei sobi, kõrvaldatakse ja tõmmatakse uus (sama mängija käik).</li>
       <li>Juhtimine: puuduta rohelist ruutu, et plaat panna → pööra plaadi all oleva ⟳ abil või plaati uuesti puudutades (läbib ainult lubatud pöördeid) → vali nupu koht ringi või nupuga → ✓ Kinnita (valitud ringi uuesti puudutamine kinnitab samuti). ✕ tühistab paigutuse.</li>
       <li>„Vihje“ näitab, kuidas TI paneks. „Tagasi“ võtab tagasi sinu viimase käigu (kohalik versioon salvestab, kui tihti, ja need mängud jäetakse tugevusstatistikast välja).</li>
+      <li>„Kordusmäng samade plaatidega, kohad vahetatud“ mängib sama plaatide järjekorra uuesti nii, et sina ja TI vahetate alustaja ja teise mängija koha. Vali see mängu lõpu aknast või aknast „Uus mäng“. Kui võrdled, kuidas TI samu plaate kasutas, areneb su mäng ilma tõmbeõnneta.</li>
       <li>Hõlju tühja ruudu kohal (telefonis puuduta), et näha, mitu kotis olevat plaati sinna sobib.</li>
       <li>Lohista lauda liigutamiseks; suumi rulliku (telefonis kahe sõrmega näpistades, neid samal ajal liigutades nihutad) või +/− nuppudega. Hõlju pandud nupu kohal (telefonis puuduta), et näha selle ala ja punkte.</li>
     </ul>
@@ -464,6 +476,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <label class="chk"><input type="checkbox" id="nCoach"> Algaja režiim (TI hindab iga käiku)</label>
       <div class="row"><button class="primary" id="btnNext">Alusta nende seadetega</button><button type="button" id="btnNextMore" title="Ava kõik seaded (plaatide järjekorra seeme jm)">Rohkem seadeid</button></div>
     </form>
+    <div id="rematchBox" hidden>
+      <div id="pairSum"></div>
+      <button type="button" id="endRematch" title="Sama plaatide järjekord: vaheta TI-ga alustaja ja teine mängija ning mängi uuesti"><span aria-hidden="true">🔁</span> Kordusmäng samade plaatidega, kohad vahetatud</button>
+      <p class="note">Sama plaatide järjekord, kohad vahetatud: võrdle end TI-ga ilma tõmbeõnneta</p>
+    </div>
     <div class="row" id="endActs"><button type="button" id="endReplay" title="Liigu käikudes uuesti">Ülevaade</button><button type="button" id="endBoard">Vaata lauda</button></div>
   </div>
   <div class="ecol">
@@ -486,6 +503,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <h3 style="margin-top:0">Uus mäng</h3>
     <p id="newWarn" role="alert" hidden>Mäng on pooleli. Uue alustamine lõpetab selle ja hiljem seda jätkata ei saa.</p>
     <label class="server-only">Sinu nimi (salvestise jaoks)</label><input class="server-only" id="fName" placeholder="nt Mari">
+    <label class="chk" id="fSameLbl" hidden><input type="checkbox" id="fSame"> Sama pakk mis praeguses mängus, kordusmäng vahetatud kohtadega</label>
     <label>Koht</label>
     <select id="fSeat"><option value="0">Alustaja (punane)</option><option value="1">Teine (sinine)</option></select>
     <label>TI tugevus</label><select id="fLevel"></select>
@@ -1353,6 +1371,15 @@ function syncEnd() {
   $("endHead").innerHTML = `<span class="verdict" style="color:${d > 0 ? PCOL[h] : d < 0 ? PCOL[a] : "inherit"}">${verdict}</span>` +
     `<span class="sc">${G.scores[h]} − ${G.scores[a]}</span><span class="sub">AI: ${levelShort(G.record.level)}</span>`;
   $("endKofi").innerHTML = kofiHtml() + feedbackHtml();
+  $("pairSum").textContent = pairText();
+}
+// 同じ山札でKohtを入れ替えたもう1局（このブラウザの最近の対局から）があれば、2局のKokkuを出す
+function pairText() {
+  const r = G.record, deck = JSON.stringify(r.deck);
+  const o = recentGames().map(g => g.rec).find(x => x && x.human_seat !== r.human_seat && JSON.stringify(x.deck) === deck);
+  if (!o) return "";
+  const ph = r.scores[r.human_seat] + o.scores[o.human_seat], pa = r.scores[1 - r.human_seat] + o.scores[1 - o.human_seat];
+  return `Kahe sama paki mängu kogusumma vahetatud kohtadega: sina ${ph} − ${pa} TI`;
 }
 // 閉じたら上の帯に「Tulemus ja järgmine mäng」を出す（Esc で閉じたときの close は少し遅れて届くので、ボタンではその場で出す）
 function endClosed() { if (G && G.over && !G.replay) $("btnEndOpen").hidden = false; }
@@ -1532,7 +1559,7 @@ function refresh() {
   const cb = $("coachBox");
   cb.hidden = !G.last_coach || !!G.replay;
   if (G.last_coach) cb.textContent = lastCoachText();
-  $("btnRematch").hidden = !G.over || !!G.replay;
+  $("btnRematch").hidden = $("btnRematchBar").hidden = $("rematchBox").hidden = !G.over || !!G.replay || !lastForm;
   const nb = $("nextBox"), showNext = !!(G.over && !G.replay);
   if (showNext && nb.hidden) {  // 出すたびに前回の設定を入れる（Kohtは前の対局と入れ替えて先後を交互に）
     $("nSeat").value = String(1 - G.human_seat); $("nLevel").value = $("fLevel").value; $("nCoach").checked = $("fCoach").checked;
@@ -1847,6 +1874,7 @@ $("navRemain").onclick = () => showTab("remain");
 $("navMenu").onclick = () => $("newRow").scrollIntoView({behavior: "smooth", block: "center"});
 $("btnNew").onclick = () => {
   $("fSeed").value = Math.floor(Math.random()*1e6);
+  $("fSameLbl").hidden = !lastForm || !G || !!(G.replay && !liveKept); $("fSame").checked = false;
   // 対局の途中なら、消えることを知らせ、Tühistaを選んだ状態で開く（「Kinnita」のつもりの押し間違いで対局を消さない）
   // Kordusvaade中でも、裏に途中の対局が残っていれば同じ（Lõpeta kordusvaadeと戻るが、新しく始めると消える）
   const mid = playing() || liveKept;
@@ -1854,7 +1882,7 @@ $("btnNew").onclick = () => {
   dlg.showModal();
   if (mid) $("btnCancel").focus();
 };
-$("btnRand").onclick = () => $("fSeed").value = Math.floor(Math.random()*1e6);
+$("btnRand").onclick = () => { $("fSeed").value = Math.floor(Math.random()*1e6); $("fSame").checked = false; };
 $("btnCancel").onclick = () => dlg.close();
 $("newForm").addEventListener("submit", () => {
   lastForm = {name: $("fName").value, seed: +$("fSeed").value, human_seat: +$("fSeat").value, level: $("fLevel").value, coach: $("fCoach").checked};
@@ -1869,7 +1897,15 @@ $("nextBox").addEventListener("submit", e => {
   $("newForm").requestSubmit();
 });
 $("btnNextMore").onclick = () => { nextToForm(); endDlg.close(); $("btnNew").click(); };
-$("btnRematch").onclick = () => start({...lastForm, human_seat: 1 - lastForm.human_seat});
+// Kordusmäng samade plaatidega, kohad vahetatud: 山札（シード）・TI tugevus・初心者モードはそのまま、Kohtだけ入れ替える
+function rematch() { if (endDlg.open) endDlg.close(); start({...lastForm, human_seat: 1 - lastForm.human_seat}); }
+$("btnRematch").onclick = $("btnRematchBar").onclick = $("endRematch").onclick = rematch;
+// 「Uus mäng」の窓でも選べる（チェックすると今の山札のシードと、入れ替えたKohtを入れる）
+$("fSame").onchange = () => {
+  if ($("fSame").checked && lastForm) { $("fSeed").value = lastForm.seed; $("fSeat").value = String(1 - lastForm.human_seat); }
+  else $("fSeed").value = Math.floor(Math.random()*1e6);
+};
+$("fSeed").addEventListener("input", () => { $("fSame").checked = !!lastForm && +$("fSeed").value === lastForm.seed; });
 // ---------- Kordusvaade（公開ページのみ。web/play_local.js の ReplayGame） ----------
 // Mäng läbiした自分の対局はこのブラウザに最近の20局まで残す（名前は入れない。Käigudの形は play_local.js の gameRecord）
 const RECENT_KEY = "cc_recent_games", RECENT_MAX = 20;

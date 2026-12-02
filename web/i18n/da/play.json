@@ -261,5 +261,10 @@
  "振り返る": "Gennemgang",
  "1手ずつ再生して見直す": "Gå gennem trækkene igen",
  "盤面を見る": "Se brættet",
- "ご意見・不具合を送る（名前・メール不要）": "Send feedback eller rapportér en fejl (intet navn eller e-mail nødvendigt; formularen er på japansk, men du kan skrive på et hvilket som helst sprog)"
+ "ご意見・不具合を送る（名前・メール不要）": "Send feedback eller rapportér en fejl (intet navn eller e-mail nødvendigt; formularen er på japansk, men du kan skrive på et hvilket som helst sprog)",
+ "タイルの出る順番はそのままで、AIと先手・後手を入れ替えてもう一度": "Samme brikrækkefølge: byt første og anden spiller med AI’en og spil igen",
+ "タイルの順番はそのままで先手・後手を入れ替え。運の差なしでAIと比べられます": "Samme brikrækkefølge, byttede pladser: sammenlign dig med AI’en uden trækheld",
+ "今の対局と同じ山札で、席を入れ替えて再戦する": "Samme bunke som det nuværende parti, omkamp med byttede pladser",
+ "同じ山札で席を入れ替えた2局の合計: あなた ${ph} − ${pa} AI": "Samlet for de 2 partier med samme bunke og byttede pladser: dig ${ph} − ${pa} AI",
+ "「同じ山札で席替え再戦」は、タイルの出る順番をそのままに、AIと先手・後手を入れ替えてもう一度指します。終局の窓と「新しい対局」の窓から選べます。同じタイルをAIならどう使ったかと比べると、運に左右されずに上達できます。": "“Omkamp, samme brikker, byttede pladser” spiller den samme brikrækkefølge igen, hvor du og AI’en bytter første og anden plads. Vælg det i vinduet ved partiets slutning eller i vinduet “Nyt parti”. Når du sammenligner, hvordan AI’en brugte de samme brikker, bliver du bedre uden trækheld."
 }

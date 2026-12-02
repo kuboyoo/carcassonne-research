@@ -172,5 +172,6 @@
  "農民は最後まで戻りません。完成しそうな都市にたくさん接する草原を選び、数は絞りましょう。": "Talupojad ei tule kunagi tagasi. Vali põllud, mis puutuvad paljusid tõenäoliselt valmivaid linnu, ja hoia talupoegi vähe.",
  "序盤にミープルを全部置く、長い道に乗せる、相手の都市を完成させる。よくある失敗と、その直し方です。": "Kõigi nuppude panemine kohe alguses, pikkadele teedele minek, vastase linna lõpetamine: levinud vead ja kuidas neid parandada.",
  "タイル・ミープル・口・多数決など、このサイトで使う言葉の意味です。": "Sellel saidil kasutatavate sõnade tähendused: plaat, nupp, avatud serv, enamus ja muud.",
- "クイズの入門編、AIとの対戦、AIのコツ、クイズの実戦編の順に練習しましょう。": "Harjuta selles järjekorras: algajate ülesanded, mängud TI vastu, TI õppetunnid ja seejärel edasijõudnute ülesanded."
+ "クイズの入門編、AIとの対戦、AIのコツ、クイズの実戦編の順に練習しましょう。": "Harjuta selles järjekorras: algajate ülesanded, mängud TI vastu, TI õppetunnid ja seejärel edasijõudnute ülesanded.",
+ "<b>同じ山札で席を替えて再戦する。</b>終局の窓の「同じ山札で席替え再戦」で、タイルの順番はそのままにAIと先手・後手を入れ替えられます。同じタイルをAIがどう使ったかを比べると、運に左右されずに学べます。": "<b>Kordusmäng sama pakiga ja vahetatud kohtadega.</b> „Kordusmäng samade plaatidega, kohad vahetatud“ mängu lõpu aknas hoiab plaatide järjekorra samana ja vahetab TI-ga alustaja ja teise mängija. Võrdle, kuidas TI samu plaate kasutas – nii õpid ilma tõmbeõnneta."
 }

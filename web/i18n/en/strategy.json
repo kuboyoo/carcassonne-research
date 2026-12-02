@@ -172,5 +172,6 @@
  "農民は最後まで戻りません。完成しそうな都市にたくさん接する草原を選び、数は絞りましょう。": "Farmers never come back. Pick fields that touch many cities likely to be finished, and keep their number small.",
  "序盤にミープルを全部置く、長い道に乗せる、相手の都市を完成させる。よくある失敗と、その直し方です。": "Placing every meeple early, riding long roads, finishing your opponent's city: common mistakes and how to fix them.",
  "タイル・ミープル・口・多数決など、このサイトで使う言葉の意味です。": "What the words used on this site mean: tile, meeple, opening, majority and more.",
- "クイズの入門編、AIとの対戦、AIのコツ、クイズの実戦編の順に練習しましょう。": "Practise in this order: the beginner quiz, games against the AI, the AI lessons, then the advanced quiz."
+ "クイズの入門編、AIとの対戦、AIのコツ、クイズの実戦編の順に練習しましょう。": "Practise in this order: the beginner quiz, games against the AI, the AI lessons, then the advanced quiz.",
+ "<b>同じ山札で席を替えて再戦する。</b>終局の窓の「同じ山札で席替え再戦」で、タイルの順番はそのままにAIと先手・後手を入れ替えられます。同じタイルをAIがどう使ったかを比べると、運に左右されずに学べます。": "<b>Rematch on the same pile with seats swapped.</b> “Rematch, same tiles, seats swapped” in the end-of-game window keeps the tile order and swaps first and second player with the AI. Comparing how the AI used the same tiles lets you learn without the luck of the draw."
 }

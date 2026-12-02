@@ -172,5 +172,6 @@
  "農民は最後まで戻りません。完成しそうな都市にたくさん接する草原を選び、数は絞りましょう。": "A földművesek soha nem térnek vissza. Olyan mezőt válassz, amely sok, valószínűleg lezáruló várossal érintkezik, és kevés földművest tegyél le.",
  "序盤にミープルを全部置く、長い道に乗せる、相手の都市を完成させる。よくある失敗と、その直し方です。": "Minden követő korai letétele, hosszú utakon állás, az ellenfél városának lezárása: gyakori hibák és a javításuk.",
  "タイル・ミープル・口・多数決など、このサイトで使う言葉の意味です。": "Mit jelentenek az oldalon használt szavak: lapka, követő, nyílás, többség és mások.",
- "クイズの入門編、AIとの対戦、AIのコツ、クイズの実戦編の順に練習しましょう。": "Ebben a sorrendben gyakorolj: kezdő kvíz, játszmák az MI ellen, tanulságok az MI-től, végül a haladó kvíz."
+ "クイズの入門編、AIとの対戦、AIのコツ、クイズの実戦編の順に練習しましょう。": "Ebben a sorrendben gyakorolj: kezdő kvíz, játszmák az MI ellen, tanulságok az MI-től, végül a haladó kvíz.",
+ "<b>同じ山札で席を替えて再戦する。</b>終局の窓の「同じ山札で席替え再戦」で、タイルの順番はそのままにAIと先手・後手を入れ替えられます。同じタイルをAIがどう使ったかを比べると、運に左右されずに学べます。": "<b>Visszavágó ugyanazzal a paklival, helycserével.</b> A játszma végi ablak „Visszavágó, ugyanazok a lapkák, helycsere” gombja megtartja a lapkasorrendet, és az MI-vel felcseréli a kezdő és a második játékost. Vesd össze, hogyan használta az MI ugyanazokat a lapkákat – így húzási szerencse nélkül tanulsz."
 }

@@ -204,6 +204,16 @@
   #endHead .verdict { display:block; font-size:24px; font-weight:700; }
   #endHead .sc { font-size:30px; font-weight:700; margin-right:8px; }
   #endHead .sub { color:var(--muted); font-size:13px; }
+  /* 자리を入れ替えて同じ山札で再戦するボタン（2026-12 satou の依頼で目立たせた）: 종국の窓では「次の対局」のすぐ下に説明の1行つき */
+  #rematchBox { display:flex; flex-direction:column; gap:4px; }
+  #rematchBox[hidden] { display:none; }
+  #endRematch { font-weight:700; border:2px solid var(--accent); color:var(--accent); background:color-mix(in srgb, var(--accent) 8%, var(--panel)); }
+  #rematchBox .note { margin:0; font-size:12.5px; color:var(--muted); line-height:1.45; }
+  #pairSum { font-size:13px; font-weight:700; }
+  #pairSum:empty { display:none; }
+  #btnRematch:not([hidden]) { font-weight:700; border-color:var(--accent); color:var(--accent); }
+  #btnRematchBar { flex:none; min-height:40px; padding:6px 14px; font-weight:700; border-color:var(--accent); color:var(--accent); }
+  #btnRematchBar[hidden] { display:none; }
   #endActs { flex-wrap:nowrap; }
   #endActs button { flex:1 1 0; min-width:0; }
   #endKofi .kofi { display:flex; align-items:center; gap:8px; padding:6px 6px 6px 10px; background:var(--bg); border-radius:8px; font-size:13px; }
@@ -259,6 +269,7 @@
     #endDlg[open] { grid-template-columns:1fr; width:calc(100vw - 16px); max-width:none; padding:14px 12px; gap:12px; }
     #endHead .verdict { font-size:20px; } #endHead .sc { font-size:26px; }
     #btnEndOpen { padding:4px 10px; font-size:13px; }
+    #btnRematchBar { display:none; }  /* スマホは帯が狭いので、종국の窓と下の조작欄（#btnRematch）から */
     body { flex-direction:column; height:auto; }
     /* 盤と조작欄（점수・뽑은 타일）で1画面に収める。高さは조작欄に合わせて画面側で決める */
     #stage { height:calc(100vh - var(--barh, 220px)); height:calc(100dvh - var(--barh, 220px)); min-height:240px; flex:none; display:flex; flex-direction:column; }
@@ -337,7 +348,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div id="turnBar"><span id="turnTag" hidden></span><div id="hint">불러오는 중…</div><span id="turnActs">
     <button id="btnHint" disabled title="AI라면 어디에 놓을지 임시로 놓아 보여 줌">힌트</button>
     <button id="btnBack" disabled title="직전의 내 수와 AI의 응수를 취소">무르기</button>
-  </span><button type="button" id="btnEndOpen" class="primary" hidden>결과와 다음 대국</button></div>
+  </span><button type="button" id="btnRematchBar" hidden title="타일 순서는 그대로, AI와 선·후를 바꿔 한 번 더"><span aria-hidden="true">🔁</span> 같은 타일 더미로 자리 바꿔 재대전</button><button type="button" id="btnEndOpen" class="primary" hidden>결과와 다음 대국</button></div>
   <canvas id="board" dir="ltr"></canvas>
   <div id="viewBtns">
     <button id="btnZoomIn" title="확대" aria-label="확대">+</button>
@@ -356,7 +367,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <aside>
   <div class="row" id="newRow">
     <button class="primary" id="btnNew">새 대국</button>
-    <button id="btnRematch" hidden>같은 타일 더미로 자리 바꿔 재대전</button>
+    <button id="btnRematch" hidden title="타일 순서는 그대로, AI와 선·후를 바꿔 한 번 더"><span aria-hidden="true">🔁</span> 같은 타일 더미로 자리 바꿔 재대전</button>
     <button id="btnOpenRec" type="button" hidden title="끝난 대국이나 저장한 기보를 한 수씩 재생">기보 재생</button>
     <input id="recFile" type="file" accept=".json,application/json" hidden>
   </div>
@@ -433,6 +444,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <li>놓을 수 없는 타일은 버리고 다시 뽑기(차례는 바뀌지 않음).</li>
       <li>조작: 초록 칸을 눌러 타일을 임시로 놓기 → 타일 바로 아래의 ⟳ 또는 타일을 한 번 더 눌러 방향 바꾸기(놓을 수 있는 방향만 차례로 돎) → 미플을 원이나 버튼으로 고르기 → ✓확정(고른 원을 한 번 더 눌러도 확정). ✕로 임시 놓기를 취소합니다.</li>
       <li>“힌트”로 AI라면 어떻게 놓을지 임시로 놓아 볼 수 있습니다. “무르기”로 직전의 내 수를 취소할 수 있습니다(로컬판 기록에는 횟수가 남고, 강도 집계에서는 제외됩니다).</li>
+      <li>“같은 타일 더미로 자리 바꿔 재대전”는 타일이 나오는 순서를 그대로 두고 AI와 선·후를 바꿔 한 번 더 둡니다. 종국 창과 “새 대국” 창에서 고를 수 있습니다. 같은 타일을 AI라면 어떻게 썼는지 비교하면 운에 좌우되지 않고 실력이 늡니다.</li>
       <li>보드의 빈칸에 커서를 올리면(스마트폰은 누르면) 그곳에 맞는 타일이 타일 더미에 몇 장 남았는지 나옵니다.</li>
       <li>보드 이동은 드래그, 확대·축소는 휠(스마트폰은 두 손가락으로 오므리기·벌리기. 그대로 움직이면 이동도) 또는 +/− 버튼. 놓인 미플에 커서를 올리면(스마트폰은 누르면) 그 지형의 범위와 점수가 나옵니다.</li>
     </ul>
@@ -464,6 +476,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <label class="chk"><input type="checkbox" id="nCoach"> 초보자 모드(AI가 한 수마다 채점)</label>
       <div class="row"><button class="primary" id="btnNext">이 설정으로 시작</button><button type="button" id="btnNextMore" title="전체 설정 열기(타일 더미 시드 등)">다른 설정</button></div>
     </form>
+    <div id="rematchBox" hidden>
+      <div id="pairSum"></div>
+      <button type="button" id="endRematch" title="타일 순서는 그대로, AI와 선·후를 바꿔 한 번 더"><span aria-hidden="true">🔁</span> 같은 타일 더미로 자리 바꿔 재대전</button>
+      <p class="note">타일 순서는 그대로, 선·후 교체. 운의 차이 없이 AI와 비교할 수 있습니다</p>
+    </div>
     <div class="row" id="endActs"><button type="button" id="endReplay" title="한 수씩 재생하며 복기">복기</button><button type="button" id="endBoard">판 보기</button></div>
   </div>
   <div class="ecol">
@@ -486,6 +503,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <h3 style="margin-top:0">새 대국</h3>
     <p id="newWarn" role="alert" hidden>대국이 진행 중입니다. 새로 시작하면 지금 대국은 사라지고 이어서 할 수 없습니다.</p>
     <label class="server-only">이름(기록용)</label><input class="server-only" id="fName" placeholder="예: 민준">
+    <label class="chk" id="fSameLbl" hidden><input type="checkbox" id="fSame"> 지금 대국과 같은 타일 더미로, 자리를 바꿔 재대전</label>
     <label>자리</label>
     <select id="fSeat"><option value="0">선(빨강)</option><option value="1">후(파랑)</option></select>
     <label>AI의 강도</label><select id="fLevel"></select>
@@ -1353,6 +1371,15 @@ function syncEnd() {
   $("endHead").innerHTML = `<span class="verdict" style="color:${d > 0 ? PCOL[h] : d < 0 ? PCOL[a] : "inherit"}">${verdict}</span>` +
     `<span class="sc">${G.scores[h]} − ${G.scores[a]}</span><span class="sub">AI: ${levelShort(G.record.level)}</span>`;
   $("endKofi").innerHTML = kofiHtml() + feedbackHtml();
+  $("pairSum").textContent = pairText();
+}
+// 同じ山札で자리を入れ替えたもう1局（このブラウザの最近の対局から）があれば、2局の합계を出す
+function pairText() {
+  const r = G.record, deck = JSON.stringify(r.deck);
+  const o = recentGames().map(g => g.rec).find(x => x && x.human_seat !== r.human_seat && JSON.stringify(x.deck) === deck);
+  if (!o) return "";
+  const ph = r.scores[r.human_seat] + o.scores[o.human_seat], pa = r.scores[1 - r.human_seat] + o.scores[1 - o.human_seat];
+  return `같은 타일 더미로 자리를 바꾼 2국의 합계: 나 ${ph} − ${pa} AI`;
 }
 // 閉じたら上の帯に「결과와 다음 대국」を出す（Esc で閉じたときの close は少し遅れて届くので、ボタンではその場で出す）
 function endClosed() { if (G && G.over && !G.replay) $("btnEndOpen").hidden = false; }
@@ -1532,7 +1559,7 @@ function refresh() {
   const cb = $("coachBox");
   cb.hidden = !G.last_coach || !!G.replay;
   if (G.last_coach) cb.textContent = lastCoachText();
-  $("btnRematch").hidden = !G.over || !!G.replay;
+  $("btnRematch").hidden = $("btnRematchBar").hidden = $("rematchBox").hidden = !G.over || !!G.replay || !lastForm;
   const nb = $("nextBox"), showNext = !!(G.over && !G.replay);
   if (showNext && nb.hidden) {  // 出すたびに前回の設定を入れる（자리は前の対局と入れ替えて先後を交互に）
     $("nSeat").value = String(1 - G.human_seat); $("nLevel").value = $("fLevel").value; $("nCoach").checked = $("fCoach").checked;
@@ -1847,6 +1874,7 @@ $("navRemain").onclick = () => showTab("remain");
 $("navMenu").onclick = () => $("newRow").scrollIntoView({behavior: "smooth", block: "center"});
 $("btnNew").onclick = () => {
   $("fSeed").value = Math.floor(Math.random()*1e6);
+  $("fSameLbl").hidden = !lastForm || !G || !!(G.replay && !liveKept); $("fSame").checked = false;
   // 対局の途中なら、消えることを知らせ、취소を選んだ状態で開く（「확정」のつもりの押し間違いで対局を消さない）
   // 기보 재생中でも、裏に途中の対局が残っていれば同じ（재생 끝내기と戻るが、新しく始めると消える）
   const mid = playing() || liveKept;
@@ -1854,7 +1882,7 @@ $("btnNew").onclick = () => {
   dlg.showModal();
   if (mid) $("btnCancel").focus();
 };
-$("btnRand").onclick = () => $("fSeed").value = Math.floor(Math.random()*1e6);
+$("btnRand").onclick = () => { $("fSeed").value = Math.floor(Math.random()*1e6); $("fSame").checked = false; };
 $("btnCancel").onclick = () => dlg.close();
 $("newForm").addEventListener("submit", () => {
   lastForm = {name: $("fName").value, seed: +$("fSeed").value, human_seat: +$("fSeat").value, level: $("fLevel").value, coach: $("fCoach").checked};
@@ -1869,7 +1897,15 @@ $("nextBox").addEventListener("submit", e => {
   $("newForm").requestSubmit();
 });
 $("btnNextMore").onclick = () => { nextToForm(); endDlg.close(); $("btnNew").click(); };
-$("btnRematch").onclick = () => start({...lastForm, human_seat: 1 - lastForm.human_seat});
+// 같은 타일 더미로 자리 바꿔 재대전: 山札（シード）・AI의 강도・初心者モードはそのまま、자리だけ入れ替える
+function rematch() { if (endDlg.open) endDlg.close(); start({...lastForm, human_seat: 1 - lastForm.human_seat}); }
+$("btnRematch").onclick = $("btnRematchBar").onclick = $("endRematch").onclick = rematch;
+// 「새 대국」の窓でも選べる（チェックすると今の山札のシードと、入れ替えた자리を入れる）
+$("fSame").onchange = () => {
+  if ($("fSame").checked && lastForm) { $("fSeed").value = lastForm.seed; $("fSeat").value = String(1 - lastForm.human_seat); }
+  else $("fSeed").value = Math.floor(Math.random()*1e6);
+};
+$("fSeed").addEventListener("input", () => { $("fSame").checked = !!lastForm && +$("fSeed").value === lastForm.seed; });
 // ---------- 기보 재생（公開ページのみ。web/play_local.js の ReplayGame） ----------
 // 종국した自分の対局はこのブラウザに最近の20局まで残す（名前は入れない。기보の形は play_local.js の gameRecord）
 const RECENT_KEY = "cc_recent_games", RECENT_MAX = 20;

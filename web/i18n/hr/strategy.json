@@ -172,5 +172,6 @@
  "農民は最後まで戻りません。完成しそうな都市にたくさん接する草原を選び、数は絞りましょう。": "Seljaci se ne vraćaju do kraja igre. Birajte livade koje dodiruju mnogo gradova koji će se vjerojatno završiti i postavljajte malo seljaka.",
  "序盤にミープルを全部置く、長い道に乗せる、相手の都市を完成させる。よくある失敗と、その直し方です。": "Postavljanje svih sljedbenika rano, sljedbenik na dugoj cesti, završavanje protivnikova grada: česte pogreške i kako ih ispraviti.",
  "タイル・ミープル・口・多数決など、このサイトで使う言葉の意味です。": "Značenje riječi koje se koriste na ovoj stranici: pločica, sljedbenik, otvor, većina i druge.",
- "クイズの入門編、AIとの対戦、AIのコツ、クイズの実戦編の順に練習しましょう。": "Vježbajte ovim redom: početni zadaci kviza, igra protiv AI-ja, savjeti AI-ja, zatim napredni zadaci kviza."
+ "クイズの入門編、AIとの対戦、AIのコツ、クイズの実戦編の順に練習しましょう。": "Vježbajte ovim redom: početni zadaci kviza, igra protiv AI-ja, savjeti AI-ja, zatim napredni zadaci kviza.",
+ "<b>同じ山札で席を替えて再戦する。</b>終局の窓の「同じ山札で席替え再戦」で、タイルの順番はそのままにAIと先手・後手を入れ替えられます。同じタイルをAIがどう使ったかを比べると、運に左右されずに学べます。": "<b>Revanš s istom hrpom i zamijenjenim mjestima.</b> „Revanš: iste pločice, zamijenjena mjesta“ u prozoru na kraju partije zadržava redoslijed pločica i zamjenjuje prvog i drugog igrača s AI-jem. Usporedite kako je AI iskoristio iste pločice – tako učite bez sreće u izvlačenju."
 }

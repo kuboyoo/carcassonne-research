@@ -172,5 +172,6 @@
  "農民は最後まで戻りません。完成しそうな都市にたくさん接する草原を選び、数は絞りましょう。": "Valstiečiai negrįžta iki pat pabaigos. Rinkitės laukus, kurie liečia daug greičiausiai užbaigsimų miestų, ir statykite nedaug valstiečių.",
  "序盤にミープルを全部置く、長い道に乗せる、相手の都市を完成させる。よくある失敗と、その直し方です。": "Visų žmogeliukų pastatymas anksti, žmogeliukas ant ilgo kelio, varžovo miesto užbaigimas: dažnos klaidos ir kaip jas ištaisyti.",
  "タイル・ミープル・口・多数決など、このサイトで使う言葉の意味です。": "Šioje svetainėje vartojamų žodžių reikšmės: plytelė, žmogeliukas, anga, dauguma ir kt.",
- "クイズの入門編、AIとの対戦、AIのコツ、クイズの実戦編の順に練習しましょう。": "Treniruokitės tokia tvarka: pradedančiųjų viktorinos uždaviniai, žaidimas su DI, DI pamokos, tada pažengusiųjų viktorinos uždaviniai."
+ "クイズの入門編、AIとの対戦、AIのコツ、クイズの実戦編の順に練習しましょう。": "Treniruokitės tokia tvarka: pradedančiųjų viktorinos uždaviniai, žaidimas su DI, DI pamokos, tada pažengusiųjų viktorinos uždaviniai.",
+ "<b>同じ山札で席を替えて再戦する。</b>終局の窓の「同じ山札で席替え再戦」で、タイルの順番はそのままにAIと先手・後手を入れ替えられます。同じタイルをAIがどう使ったかを比べると、運に左右されずに学べます。": "<b>Revanšas su ta pačia krūvele sukeitus vietas.</b> „Revanšas: tos pačios plytelės, vietos sukeistos“ partijos pabaigos lange išlaiko plytelių tvarką ir sukeičia pirmą ir antrą žaidėją su DI. Palyginkite, kaip DI panaudojo tas pačias plyteles, ir mokykitės be traukimo sėkmės."
 }

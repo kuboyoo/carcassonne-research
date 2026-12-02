@@ -204,6 +204,16 @@
   #endHead .verdict { display:block; font-size:24px; font-weight:700; }
   #endHead .sc { font-size:30px; font-weight:700; margin-right:8px; }
   #endHead .sub { color:var(--muted); font-size:13px; }
+  /* 席を入れ替えて同じ山札で再戦するボタン（2026-12 satou の依頼で目立たせた）: 終局の窓では「次の対局」のすぐ下に説明の1行つき */
+  #rematchBox { display:flex; flex-direction:column; gap:4px; }
+  #rematchBox[hidden] { display:none; }
+  #endRematch { font-weight:700; border:2px solid var(--accent); color:var(--accent); background:color-mix(in srgb, var(--accent) 8%, var(--panel)); }
+  #rematchBox .note { margin:0; font-size:12.5px; color:var(--muted); line-height:1.45; }
+  #pairSum { font-size:13px; font-weight:700; }
+  #pairSum:empty { display:none; }
+  #btnRematch:not([hidden]) { font-weight:700; border-color:var(--accent); color:var(--accent); }
+  #btnRematchBar { flex:none; min-height:40px; padding:6px 14px; font-weight:700; border-color:var(--accent); color:var(--accent); }
+  #btnRematchBar[hidden] { display:none; }
   #endActs { flex-wrap:nowrap; }
   #endActs button { flex:1 1 0; min-width:0; }
   #endKofi .kofi { display:flex; align-items:center; gap:8px; padding:6px 6px 6px 10px; background:var(--bg); border-radius:8px; font-size:13px; }
@@ -259,6 +269,7 @@
     #endDlg[open] { grid-template-columns:1fr; width:calc(100vw - 16px); max-width:none; padding:14px 12px; gap:12px; }
     #endHead .verdict { font-size:20px; } #endHead .sc { font-size:26px; }
     #btnEndOpen { padding:4px 10px; font-size:13px; }
+    #btnRematchBar { display:none; }  /* スマホは帯が狭いので、終局の窓と下の操作欄（#btnRematch）から */
     body { flex-direction:column; height:auto; }
     /* 盤と操作欄（得点・引いたタイル）で1画面に収める。高さは操作欄に合わせて画面側で決める */
     #stage { height:calc(100vh - var(--barh, 220px)); height:calc(100dvh - var(--barh, 220px)); min-height:240px; flex:none; display:flex; flex-direction:column; }
@@ -321,7 +332,7 @@
   <div id="turnBar"><span id="turnTag" hidden></span><div id="hint">読み込み中…</div><span id="turnActs">
     <button id="btnHint" disabled title="AIならどこに置くかを仮置きで見せる">ヒント</button>
     <button id="btnBack" disabled title="直前の自分の手とAIの返し手を取り消す">待った</button>
-  </span><button type="button" id="btnEndOpen" class="primary" hidden>結果と次の対局</button></div>
+  </span><button type="button" id="btnRematchBar" hidden title="タイルの出る順番はそのままで、AIと先手・後手を入れ替えてもう一度"><span aria-hidden="true">🔁</span> 同じ山札で席替え再戦</button><button type="button" id="btnEndOpen" class="primary" hidden>結果と次の対局</button></div>
   <canvas id="board" dir="ltr"></canvas>
   <div id="viewBtns">
     <button id="btnZoomIn" title="拡大" aria-label="拡大">＋</button>
@@ -340,7 +351,7 @@
 <aside>
   <div class="row" id="newRow">
     <button class="primary" id="btnNew">新しい対局</button>
-    <button id="btnRematch" hidden>同じ山札で席替え再戦</button>
+    <button id="btnRematch" hidden title="タイルの出る順番はそのままで、AIと先手・後手を入れ替えてもう一度"><span aria-hidden="true">🔁</span> 同じ山札で席替え再戦</button>
     <button id="btnOpenRec" type="button" hidden title="終わった対局や保存した棋譜を、一手ずつ再生する">棋譜を再生</button>
     <input id="recFile" type="file" accept=".json,application/json" hidden>
   </div>
@@ -417,6 +428,7 @@
       <li>置けないタイルは捨てて引き直し（手番は変わらない）。</li>
       <li>操作: 緑のマスを押してタイルを仮置き → タイルのすぐ下の ⟳ かタイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → ミープルを円かボタンで選ぶ → ✓確定（選んだ円をもう一度押しても確定）。✕ で仮置きをやめます。</li>
       <li>「ヒント」でAIならどう置くかを仮置きで見られます。「待った」で直前の自分の手を取り消せます（ローカル版の記録には回数が残り、強さの集計からは除かれます）。</li>
+      <li>「同じ山札で席替え再戦」は、タイルの出る順番をそのままに、AIと先手・後手を入れ替えてもう一度指します。終局の窓と「新しい対局」の窓から選べます。同じタイルをAIならどう使ったかと比べると、運に左右されずに上達できます。</li>
       <li>盤の空きマスにカーソルを合わせる（スマホは押す）と、そこに合うタイルが山札に何枚残っているかが出ます。</li>
       <li>盤の移動はドラッグ、拡大縮小はホイール（スマホは2本指でつまむ・広げる。そのまま動かせば移動も）か＋－のボタン。置いたミープルにカーソルを合わせる（スマホは押す）と、その特徴の範囲と点数が出ます。</li>
     </ul>
@@ -448,6 +460,11 @@
       <label class="chk"><input type="checkbox" id="nCoach"> 初心者モード（1手ごとにAIが採点）</label>
       <div class="row"><button class="primary" id="btnNext">この設定で始める</button><button type="button" id="btnNextMore" title="山札のシードなども選べる窓を開く">ほかの設定</button></div>
     </form>
+    <div id="rematchBox" hidden>
+      <div id="pairSum"></div>
+      <button type="button" id="endRematch" title="タイルの出る順番はそのままで、AIと先手・後手を入れ替えてもう一度"><span aria-hidden="true">🔁</span> 同じ山札で席替え再戦</button>
+      <p class="note">タイルの順番はそのままで先手・後手を入れ替え。運の差なしでAIと比べられます</p>
+    </div>
     <div class="row" id="endActs"><button type="button" id="endReplay" title="1手ずつ再生して見直す">振り返る</button><button type="button" id="endBoard">盤面を見る</button></div>
   </div>
   <div class="ecol">
@@ -470,6 +487,7 @@
     <h3 style="margin-top:0">新しい対局</h3>
     <p id="newWarn" role="alert" hidden>対局の途中です。新しく始めると今の対局は消え、続きから遊べません。</p>
     <label class="server-only">お名前（記録用）</label><input class="server-only" id="fName" placeholder="例: 山田">
+    <label class="chk" id="fSameLbl" hidden><input type="checkbox" id="fSame"> 今の対局と同じ山札で、席を入れ替えて再戦する</label>
     <label>席</label>
     <select id="fSeat"><option value="0">先手（赤）</option><option value="1">後手（青）</option></select>
     <label>AIの強さ</label><select id="fLevel"></select>
@@ -1333,6 +1351,15 @@ function syncEnd() {
   $("endHead").innerHTML = `<span class="verdict" style="color:${d > 0 ? PCOL[h] : d < 0 ? PCOL[a] : "inherit"}">${verdict}</span>` +
     `<span class="sc">${G.scores[h]} − ${G.scores[a]}</span><span class="sub">AI: ${levelShort(G.record.level)}</span>`;
   $("endKofi").innerHTML = kofiHtml() + feedbackHtml();
+  $("pairSum").textContent = pairText();
+}
+// 同じ山札で席を入れ替えたもう1局（このブラウザの最近の対局から）があれば、2局の合計を出す
+function pairText() {
+  const r = G.record, deck = JSON.stringify(r.deck);
+  const o = recentGames().map(g => g.rec).find(x => x && x.human_seat !== r.human_seat && JSON.stringify(x.deck) === deck);
+  if (!o) return "";
+  const ph = r.scores[r.human_seat] + o.scores[o.human_seat], pa = r.scores[1 - r.human_seat] + o.scores[1 - o.human_seat];
+  return `同じ山札で席を入れ替えた2局の合計: あなた ${ph} − ${pa} AI`;
 }
 // 閉じたら上の帯に「結果と次の対局」を出す（Esc で閉じたときの close は少し遅れて届くので、ボタンではその場で出す）
 function endClosed() { if (G && G.over && !G.replay) $("btnEndOpen").hidden = false; }
@@ -1512,7 +1539,7 @@ function refresh() {
   const cb = $("coachBox");
   cb.hidden = !G.last_coach || !!G.replay;
   if (G.last_coach) cb.textContent = lastCoachText();
-  $("btnRematch").hidden = !G.over || !!G.replay;
+  $("btnRematch").hidden = $("btnRematchBar").hidden = $("rematchBox").hidden = !G.over || !!G.replay || !lastForm;
   const nb = $("nextBox"), showNext = !!(G.over && !G.replay);
   if (showNext && nb.hidden) {  // 出すたびに前回の設定を入れる（席は前の対局と入れ替えて先後を交互に）
     $("nSeat").value = String(1 - G.human_seat); $("nLevel").value = $("fLevel").value; $("nCoach").checked = $("fCoach").checked;
@@ -1827,6 +1854,7 @@ $("navRemain").onclick = () => showTab("remain");
 $("navMenu").onclick = () => $("newRow").scrollIntoView({behavior: "smooth", block: "center"});
 $("btnNew").onclick = () => {
   $("fSeed").value = Math.floor(Math.random()*1e6);
+  $("fSameLbl").hidden = !lastForm || !G || !!(G.replay && !liveKept); $("fSame").checked = false;
   // 対局の途中なら、消えることを知らせ、キャンセルを選んだ状態で開く（「確定」のつもりの押し間違いで対局を消さない）
   // 棋譜の再生中でも、裏に途中の対局が残っていれば同じ（再生を終えると戻るが、新しく始めると消える）
   const mid = playing() || liveKept;
@@ -1834,7 +1862,7 @@ $("btnNew").onclick = () => {
   dlg.showModal();
   if (mid) $("btnCancel").focus();
 };
-$("btnRand").onclick = () => $("fSeed").value = Math.floor(Math.random()*1e6);
+$("btnRand").onclick = () => { $("fSeed").value = Math.floor(Math.random()*1e6); $("fSame").checked = false; };
 $("btnCancel").onclick = () => dlg.close();
 $("newForm").addEventListener("submit", () => {
   lastForm = {name: $("fName").value, seed: +$("fSeed").value, human_seat: +$("fSeat").value, level: $("fLevel").value, coach: $("fCoach").checked};
@@ -1849,7 +1877,15 @@ $("nextBox").addEventListener("submit", e => {
   $("newForm").requestSubmit();
 });
 $("btnNextMore").onclick = () => { nextToForm(); endDlg.close(); $("btnNew").click(); };
-$("btnRematch").onclick = () => start({...lastForm, human_seat: 1 - lastForm.human_seat});
+// 同じ山札で席替え再戦: 山札（シード）・AIの強さ・初心者モードはそのまま、席だけ入れ替える
+function rematch() { if (endDlg.open) endDlg.close(); start({...lastForm, human_seat: 1 - lastForm.human_seat}); }
+$("btnRematch").onclick = $("btnRematchBar").onclick = $("endRematch").onclick = rematch;
+// 「新しい対局」の窓でも選べる（チェックすると今の山札のシードと、入れ替えた席を入れる）
+$("fSame").onchange = () => {
+  if ($("fSame").checked && lastForm) { $("fSeed").value = lastForm.seed; $("fSeat").value = String(1 - lastForm.human_seat); }
+  else $("fSeed").value = Math.floor(Math.random()*1e6);
+};
+$("fSeed").addEventListener("input", () => { $("fSame").checked = !!lastForm && +$("fSeed").value === lastForm.seed; });
 // ---------- 棋譜の再生（公開ページのみ。web/play_local.js の ReplayGame） ----------
 // 終局した自分の対局はこのブラウザに最近の20局まで残す（名前は入れない。棋譜の形は play_local.js の gameRecord）
 const RECENT_KEY = "cc_recent_games", RECENT_MAX = 20;

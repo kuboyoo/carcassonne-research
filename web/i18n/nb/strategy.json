@@ -172,5 +172,6 @@
  "農民は最後まで戻りません。完成しそうな都市にたくさん接する草原を選び、数は絞りましょう。": "Bønder kommer aldri tilbake. Velg enger som grenser til mange byer som trolig blir fullført, og hold antallet lavt.",
  "序盤にミープルを全部置く、長い道に乗せる、相手の都市を完成させる。よくある失敗と、その直し方です。": "Alle følgesvenner ut tidlig, stå på lange veier, fullføre motstanderens by: vanlige feil og hvordan du retter dem.",
  "タイル・ミープル・口・多数決など、このサイトで使う言葉の意味です。": "Hva ordene på dette nettstedet betyr: brikke, følgesvenn, åpning, flertall og mer.",
- "クイズの入門編、AIとの対戦、AIのコツ、クイズの実戦編の順に練習しましょう。": "Øv i denne rekkefølgen: nybegynnerquizen, partier mot KI-en, lærdom fra KI-en og til slutt quizen for viderekomne."
+ "クイズの入門編、AIとの対戦、AIのコツ、クイズの実戦編の順に練習しましょう。": "Øv i denne rekkefølgen: nybegynnerquizen, partier mot KI-en, lærdom fra KI-en og til slutt quizen for viderekomne.",
+ "<b>同じ山札で席を替えて再戦する。</b>終局の窓の「同じ山札で席替え再戦」で、タイルの順番はそのままにAIと先手・後手を入れ替えられます。同じタイルをAIがどう使ったかを比べると、運に左右されずに学べます。": "<b>Returparti med samme bunke og byttede plasser.</b> «Returparti, samme brikker, byttede plasser» i vinduet ved slutten av partiet beholder brikkerekkefølgen og bytter startspiller og andrespiller med KI-en. Sammenlign hvordan KI-en brukte de samme brikkene, så lærer du uten trekkflaks."
 }

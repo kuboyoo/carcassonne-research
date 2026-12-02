@@ -172,5 +172,6 @@
  "農民は最後まで戻りません。完成しそうな都市にたくさん接する草原を選び、数は絞りましょう。": "Les paysans ne reviennent jamais. Choisissez des prés qui touchent beaucoup de villes susceptibles d’être terminées, et limitez leur nombre.",
  "序盤にミープルを全部置く、長い道に乗せる、相手の都市を完成させる。よくある失敗と、その直し方です。": "Poser tous ses meeples tôt, occuper de longues routes, terminer la ville adverse : les erreurs fréquentes et comment les corriger.",
  "タイル・ミープル・口・多数決など、このサイトで使う言葉の意味です。": "Le sens des mots utilisés sur ce site : tuile, meeple, ouverture, majorité, etc.",
- "クイズの入門編、AIとの対戦、AIのコツ、クイズの実戦編の順に練習しましょう。": "Entraînez-vous dans cet ordre : quiz débutant, parties contre l’IA, leçons de l’IA, puis quiz avancé."
+ "クイズの入門編、AIとの対戦、AIのコツ、クイズの実戦編の順に練習しましょう。": "Entraînez-vous dans cet ordre : quiz débutant, parties contre l’IA, leçons de l’IA, puis quiz avancé.",
+ "<b>同じ山札で席を替えて再戦する。</b>終局の窓の「同じ山札で席替え再戦」で、タイルの順番はそのままにAIと先手・後手を入れ替えられます。同じタイルをAIがどう使ったかを比べると、運に左右されずに学べます。": "<b>Rejouer la même pioche en inversant les places.</b> « Revanche, mêmes tuiles, places inversées » dans la fenêtre de fin de partie garde l’ordre des tuiles et échange premier et second joueur avec l’IA. Comparer comment l’IA a utilisé les mêmes tuiles permet d’apprendre sans l’effet du hasard."
 }

@@ -261,5 +261,10 @@
  "振り返る": "Genomgång",
  "1手ずつ再生して見直す": "Stega igenom dragen igen",
  "盤面を見る": "Visa brädet",
- "ご意見・不具合を送る（名前・メール不要）": "Skicka synpunkter eller rapportera ett fel (inget namn eller e-post behövs; formuläret är på japanska, men du kan skriva på vilket språk som helst)"
+ "ご意見・不具合を送る（名前・メール不要）": "Skicka synpunkter eller rapportera ett fel (inget namn eller e-post behövs; formuläret är på japanska, men du kan skriva på vilket språk som helst)",
+ "タイルの出る順番はそのままで、AIと先手・後手を入れ替えてもう一度": "Samma brickordning: byt första och andra spelare med AI:n och spela igen",
+ "タイルの順番はそのままで先手・後手を入れ替え。運の差なしでAIと比べられます": "Samma brickordning, bytta platser: jämför dig med AI:n utan dragtur",
+ "今の対局と同じ山札で、席を入れ替えて再戦する": "Samma hög som det pågående partiet, revansch med bytta platser",
+ "同じ山札で席を入れ替えた2局の合計: あなた ${ph} − ${pa} AI": "Summa för de 2 partierna med samma hög och bytta platser: du ${ph} − ${pa} AI",
+ "「同じ山札で席替え再戦」は、タイルの出る順番をそのままに、AIと先手・後手を入れ替えてもう一度指します。終局の窓と「新しい対局」の窓から選べます。同じタイルをAIならどう使ったかと比べると、運に左右されずに上達できます。": "”Revansch, samma brickor, bytta platser” spelar samma brickordning igen där du och AI:n byter första och andra plats. Välj det i fönstret när partiet är slut eller i fönstret ”Nytt parti”. Att jämföra hur AI:n använde samma brickor gör dig bättre utan dragtur."
 }

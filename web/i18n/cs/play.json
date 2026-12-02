@@ -261,5 +261,10 @@
  "振り返る": "Rozbor",
  "1手ずつ再生して見直す": "Projít tahy znovu",
  "盤面を見る": "Zobrazit plochu",
- "ご意見・不具合を送る（名前・メール不要）": "Poslat názor nebo nahlásit chybu (bez jména a e-mailu; formulář je v japonštině, ale psát můžete v jakémkoli jazyce)"
+ "ご意見・不具合を送る（名前・メール不要）": "Poslat názor nebo nahlásit chybu (bez jména a e-mailu; formulář je v japonštině, ale psát můžete v jakémkoli jazyce)",
+ "タイルの出る順番はそのままで、AIと先手・後手を入れ替えてもう一度": "Stejné pořadí karet: prohoďte si s AI začínajícího a druhého hráče a hrajte znovu",
+ "タイルの順番はそのままで先手・後手を入れ替え。運の差なしでAIと比べられます": "Stejné pořadí karet, prohozená místa: srovnejte se s AI bez štěstí při tahu",
+ "今の対局と同じ山札で、席を入れ替えて再戦する": "Stejný balíček jako v aktuální hře, odveta s prohozenými místy",
+ "同じ山札で席を入れ替えた2局の合計: あなた ${ph} − ${pa} AI": "Součet 2 her se stejným balíčkem a prohozenými místy: vy ${ph} − ${pa} AI",
+ "「同じ山札で席替え再戦」は、タイルの出る順番をそのままに、AIと先手・後手を入れ替えてもう一度指します。終局の窓と「新しい対局」の窓から選べます。同じタイルをAIならどう使ったかと比べると、運に左右されずに上達できます。": "„Odveta: stejné karty, prohozená místa“ odehraje stejné pořadí karet znovu, jen si vy a AI prohodíte začínajícího a druhého hráče. Vyberte ji v okně na konci hry nebo v okně „Nová hra“. Když porovnáte, jak AI použila stejné karty, zlepšíte se bez štěstí při tahu."
 }

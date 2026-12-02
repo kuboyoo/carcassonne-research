@@ -172,5 +172,6 @@
  "農民は最後まで戻りません。完成しそうな都市にたくさん接する草原を選び、数は絞りましょう。": "I contadini non tornano mai. Scegli prati che toccano molte città che probabilmente verranno completate, e mettine pochi.",
  "序盤にミープルを全部置く、長い道に乗せる、相手の都市を完成させる。よくある失敗と、その直し方です。": "Piazzare tutti i meeple presto, occupare strade lunghe, completare la città avversaria: errori comuni e come correggerli.",
  "タイル・ミープル・口・多数決など、このサイトで使う言葉の意味です。": "Il significato delle parole usate in questo sito: tessera, meeple, apertura, maggioranza e altro.",
- "クイズの入門編、AIとの対戦、AIのコツ、クイズの実戦編の順に練習しましょう。": "Esercitati in quest’ordine: quiz base, partite contro l’IA, lezioni dell’IA, poi quiz avanzato."
+ "クイズの入門編、AIとの対戦、AIのコツ、クイズの実戦編の順に練習しましょう。": "Esercitati in quest’ordine: quiz base, partite contro l’IA, lezioni dell’IA, poi quiz avanzato.",
+ "<b>同じ山札で席を替えて再戦する。</b>終局の窓の「同じ山札で席替え再戦」で、タイルの順番はそのままにAIと先手・後手を入れ替えられます。同じタイルをAIがどう使ったかを比べると、運に左右されずに学べます。": "<b>Rivincita con la stessa pila a posti scambiati.</b> «Rivincita, stesse tessere, posti scambiati» nella finestra di fine partita mantiene l’ordine delle tessere e scambia primo e secondo giocatore con l’IA. Confrontare come l’IA ha usato le stesse tessere permette di imparare senza la fortuna della pesca."
 }

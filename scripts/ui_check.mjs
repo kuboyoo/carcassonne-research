@@ -430,6 +430,8 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
   const endMsg = { closed: "終局しても終局の窓が開かない", next: "終局の窓で「この設定で始める」が画面の外", rec: "終局の窓に棋譜を送るボタンが無い",
     terms: "棋譜を送る欄に、公開されること・規約の案内が無い", recout: "終局の窓で棋譜を送るボタンが画面の外（スクロールしないと見えない）", wide: "終局の窓が横にはみ出す" };
   if (endPos !== "ok") problems.push(`${endMsg[endPos.split(" ")[0]] || endPos}（${endPos}）`);
+  // 同じ山札で席替え再戦は、終局の窓に説明つきで見える（2026-12 satou「いい機能なのに気づいていない人もいそう」）
+  if (await page.evaluate(() => $("endDlg").open) && !(await page.locator("#endRematch").isVisible())) problems.push("終局の窓に「同じ山札で席替え再戦」が出ない");
   // 応援（Ko-fi）は終局の窓の下の控えめな1行（公開版だけ）。行き先と ✕ を確かめる
   const kofi = await page.evaluate(() => { const k = document.getElementById("btnKofi"); return !k || !k.offsetParent ? "none" : /^https:\/\/ko-fi\.com\//.test(k.href) ? "ok" : "href"; });
   if (kofi === "none") problems.push("終局の窓に応援（Ko-fi）の1行が出ない");
@@ -546,6 +548,22 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
       await page.waitForFunction((s) => G && !G.over && G.human_seat === s && G.board.length, seat, { timeout: 30000 });
       if (await page.locator("#nextBox").isVisible()) problems.push("次の対局を始めても、設定の欄が出たまま");
     } catch { problems.push("終局後の「この設定で始める」で次の対局が始まらない"); }
+  }
+  // 「新しい対局」の窓でも同じ山札・入れ替えた席を選べ、再戦すると山札（シード）が同じで席だけ入れ替わる
+  {
+    const f0 = await page.evaluate(() => ({ seed: lastForm.seed, seat: lastForm.human_seat }));
+    await page.evaluate(() => $("btnNew").click());
+    if (!(await page.locator("#fSame").isVisible())) problems.push("「新しい対局」の窓に「同じ山札で席を入れ替えて再戦」が出ない");
+    else {
+      await page.locator("#fSame").check();
+      const v = await page.evaluate(() => ({ seed: +$("fSeed").value, seat: +$("fSeat").value }));
+      if (v.seed !== f0.seed || v.seat !== 1 - f0.seat) problems.push("「同じ山札で再戦」を選んでも、山札のシードか席が入らない");
+    }
+    await page.click("#btnCancel");
+    await page.evaluate(() => rematch());
+    await page.waitForFunction((s) => G && G.board && G.human_seat === s, 1 - f0.seat, { timeout: 30000 }).catch(() => {});
+    const g = await page.evaluate(() => ({ seed: G && G.seed, seat: G && G.human_seat }));
+    if (g.seed !== f0.seed || g.seat !== 1 - f0.seat) problems.push(`同じ山札で席替え再戦が、同じ山札・入れ替えた席で始まらない（${JSON.stringify(g)}）`);
   }
   await page.evaluate(() => start({ ...lastForm, seed: 3 }));
   await page.waitForFunction(() => G && G.board && myTurn(), null, { timeout: 30000 });

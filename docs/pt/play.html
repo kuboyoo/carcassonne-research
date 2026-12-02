@@ -204,6 +204,16 @@
   #endHead .verdict { display:block; font-size:24px; font-weight:700; }
   #endHead .sc { font-size:30px; font-weight:700; margin-right:8px; }
   #endHead .sub { color:var(--muted); font-size:13px; }
+  /* Lugarを入れ替えて同じ山札で再戦するボタン（2026-12 satou の依頼で目立たせた）: Fim de jogoの窓では「次の対局」のすぐ下に説明の1行つき */
+  #rematchBox { display:flex; flex-direction:column; gap:4px; }
+  #rematchBox[hidden] { display:none; }
+  #endRematch { font-weight:700; border:2px solid var(--accent); color:var(--accent); background:color-mix(in srgb, var(--accent) 8%, var(--panel)); }
+  #rematchBox .note { margin:0; font-size:12.5px; color:var(--muted); line-height:1.45; }
+  #pairSum { font-size:13px; font-weight:700; }
+  #pairSum:empty { display:none; }
+  #btnRematch:not([hidden]) { font-weight:700; border-color:var(--accent); color:var(--accent); }
+  #btnRematchBar { flex:none; min-height:40px; padding:6px 14px; font-weight:700; border-color:var(--accent); color:var(--accent); }
+  #btnRematchBar[hidden] { display:none; }
   #endActs { flex-wrap:nowrap; }
   #endActs button { flex:1 1 0; min-width:0; }
   #endKofi .kofi { display:flex; align-items:center; gap:8px; padding:6px 6px 6px 10px; background:var(--bg); border-radius:8px; font-size:13px; }
@@ -259,6 +269,7 @@
     #endDlg[open] { grid-template-columns:1fr; width:calc(100vw - 16px); max-width:none; padding:14px 12px; gap:12px; }
     #endHead .verdict { font-size:20px; } #endHead .sc { font-size:26px; }
     #btnEndOpen { padding:4px 10px; font-size:13px; }
+    #btnRematchBar { display:none; }  /* スマホは帯が狭いので、Fim de jogoの窓と下のAções欄（#btnRematch）から */
     body { flex-direction:column; height:auto; }
     /* 盤とAções欄（Placar・Peça comprada）で1画面に収める。高さはAções欄に合わせて画面側で決める */
     #stage { height:calc(100vh - var(--barh, 220px)); height:calc(100dvh - var(--barh, 220px)); min-height:240px; flex:none; display:flex; flex-direction:column; }
@@ -337,7 +348,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div id="turnBar"><span id="turnTag" hidden></span><div id="hint">Carregando…</div><span id="turnActs">
     <button id="btnHint" disabled title="Ver onde a IA colocaria">Dica</button>
     <button id="btnBack" disabled title="Desfazer sua última jogada e a resposta da IA">Desfazer</button>
-  </span><button type="button" id="btnEndOpen" class="primary" hidden>Resultado e próxima partida</button></div>
+  </span><button type="button" id="btnRematchBar" hidden title="Mesma ordem das peças: troque primeiro e segundo jogador com a IA e jogue de novo"><span aria-hidden="true">🔁</span> Revanche, mesmas peças, lugares trocados</button><button type="button" id="btnEndOpen" class="primary" hidden>Resultado e próxima partida</button></div>
   <canvas id="board" dir="ltr"></canvas>
   <div id="viewBtns">
     <button id="btnZoomIn" title="Aproximar" aria-label="Aproximar">+</button>
@@ -356,7 +367,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <aside>
   <div class="row" id="newRow">
     <button class="primary" id="btnNew">Nova partida</button>
-    <button id="btnRematch" hidden>Revanche, mesmas peças, lugares trocados</button>
+    <button id="btnRematch" hidden title="Mesma ordem das peças: troque primeiro e segundo jogador com a IA e jogue de novo"><span aria-hidden="true">🔁</span> Revanche, mesmas peças, lugares trocados</button>
     <button id="btnOpenRec" type="button" hidden title="Rever jogada a jogada uma partida terminada ou um registro salvo">Rever uma partida</button>
     <input id="recFile" type="file" accept=".json,application/json" hidden>
   </div>
@@ -433,6 +444,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <li>Uma peça que não encaixa em lugar nenhum é descartada e outra é comprada (turno do mesmo jogador).</li>
       <li>Controles: toque num espaço verde para colocar a peça → gire com ⟳ logo abaixo da peça ou tocando a peça de novo (só passa pelas rotações válidas) → escolha o lugar do meeple com um círculo ou botão → ✓ Confirmar (tocar de novo no círculo escolhido também confirma). ✕ cancela a colocação.</li>
       <li>“Dica” mostra como a IA colocaria. “Desfazer” volta sua última jogada (a versão local registra quantas vezes, e essas partidas ficam fora das estatísticas de força).</li>
+      <li>“Revanche, mesmas peças, lugares trocados” repete a mesma ordem de peças trocando primeiro e segundo jogador com a IA. Escolha na janela de fim de partida ou na janela “Nova partida”. Comparar como a IA usou as mesmas peças ajuda você a melhorar sem a sorte da compra.</li>
       <li>Passe o mouse sobre um espaço vazio (no celular, toque) para ver quantas peças restantes no monte cabem nele.</li>
       <li>Arraste para mover o tabuleiro; aproxime com a roda do mouse (no celular, faça pinça com dois dedos e mova-os para deslocar ao mesmo tempo) ou com os botões +/−. Passe o mouse sobre um meeple colocado (no celular, toque) para ver a construção e os pontos.</li>
     </ul>
@@ -464,6 +476,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <label class="chk"><input type="checkbox" id="nCoach"> Modo iniciante (a IA avalia cada jogada)</label>
       <div class="row"><button class="primary" id="btnNext">Começar com estas configurações</button><button type="button" id="btnNextMore" title="Abrir todas as configurações (semente do monte etc.)">Mais configurações</button></div>
     </form>
+    <div id="rematchBox" hidden>
+      <div id="pairSum"></div>
+      <button type="button" id="endRematch" title="Mesma ordem das peças: troque primeiro e segundo jogador com a IA e jogue de novo"><span aria-hidden="true">🔁</span> Revanche, mesmas peças, lugares trocados</button>
+      <p class="note">Mesma ordem das peças, lugares trocados: compare-se com a IA sem a sorte da compra</p>
+    </div>
     <div class="row" id="endActs"><button type="button" id="endReplay" title="Rever a partida lance a lance">Rever</button><button type="button" id="endBoard">Ver o tabuleiro</button></div>
   </div>
   <div class="ecol">
@@ -486,6 +503,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <h3 style="margin-top:0">Nova partida</h3>
     <p id="newWarn" role="alert" hidden>Há uma partida em andamento. Começar uma nova a encerra, e não dá para continuá-la depois.</p>
     <label class="server-only">Seu nome (para o registro)</label><input class="server-only" id="fName" placeholder="ex.: Ana">
+    <label class="chk" id="fSameLbl" hidden><input type="checkbox" id="fSame"> Mesma pilha da partida atual, revanche com lugares trocados</label>
     <label>Lugar</label>
     <select id="fSeat"><option value="0">Primeiro (vermelho)</option><option value="1">Segundo (azul)</option></select>
     <label>Força da IA</label><select id="fLevel"></select>
@@ -1353,6 +1371,15 @@ function syncEnd() {
   $("endHead").innerHTML = `<span class="verdict" style="color:${d > 0 ? PCOL[h] : d < 0 ? PCOL[a] : "inherit"}">${verdict}</span>` +
     `<span class="sc">${G.scores[h]} − ${G.scores[a]}</span><span class="sub">AI: ${levelShort(G.record.level)}</span>`;
   $("endKofi").innerHTML = kofiHtml() + feedbackHtml();
+  $("pairSum").textContent = pairText();
+}
+// 同じ山札でLugarを入れ替えたもう1局（このブラウザの最近の対局から）があれば、2局のTotalを出す
+function pairText() {
+  const r = G.record, deck = JSON.stringify(r.deck);
+  const o = recentGames().map(g => g.rec).find(x => x && x.human_seat !== r.human_seat && JSON.stringify(x.deck) === deck);
+  if (!o) return "";
+  const ph = r.scores[r.human_seat] + o.scores[o.human_seat], pa = r.scores[1 - r.human_seat] + o.scores[1 - o.human_seat];
+  return `Total das 2 partidas com a mesma pilha e lugares trocados: você ${ph} − ${pa} IA`;
 }
 // 閉じたら上の帯に「Resultado e próxima partida」を出す（Esc で閉じたときの close は少し遅れて届くので、ボタンではその場で出す）
 function endClosed() { if (G && G.over && !G.replay) $("btnEndOpen").hidden = false; }
@@ -1532,7 +1559,7 @@ function refresh() {
   const cb = $("coachBox");
   cb.hidden = !G.last_coach || !!G.replay;
   if (G.last_coach) cb.textContent = lastCoachText();
-  $("btnRematch").hidden = !G.over || !!G.replay;
+  $("btnRematch").hidden = $("btnRematchBar").hidden = $("rematchBox").hidden = !G.over || !!G.replay || !lastForm;
   const nb = $("nextBox"), showNext = !!(G.over && !G.replay);
   if (showNext && nb.hidden) {  // 出すたびに前回の設定を入れる（Lugarは前の対局と入れ替えて先後を交互に）
     $("nSeat").value = String(1 - G.human_seat); $("nLevel").value = $("fLevel").value; $("nCoach").checked = $("fCoach").checked;
@@ -1847,6 +1874,7 @@ $("navRemain").onclick = () => showTab("remain");
 $("navMenu").onclick = () => $("newRow").scrollIntoView({behavior: "smooth", block: "center"});
 $("btnNew").onclick = () => {
   $("fSeed").value = Math.floor(Math.random()*1e6);
+  $("fSameLbl").hidden = !lastForm || !G || !!(G.replay && !liveKept); $("fSame").checked = false;
   // 対局の途中なら、消えることを知らせ、Cancelarを選んだ状態で開く（「Confirmar」のつもりの押し間違いで対局を消さない）
   // Rever中でも、裏に途中の対局が残っていれば同じ（Parar o replayと戻るが、新しく始めると消える）
   const mid = playing() || liveKept;
@@ -1854,7 +1882,7 @@ $("btnNew").onclick = () => {
   dlg.showModal();
   if (mid) $("btnCancel").focus();
 };
-$("btnRand").onclick = () => $("fSeed").value = Math.floor(Math.random()*1e6);
+$("btnRand").onclick = () => { $("fSeed").value = Math.floor(Math.random()*1e6); $("fSame").checked = false; };
 $("btnCancel").onclick = () => dlg.close();
 $("newForm").addEventListener("submit", () => {
   lastForm = {name: $("fName").value, seed: +$("fSeed").value, human_seat: +$("fSeat").value, level: $("fLevel").value, coach: $("fCoach").checked};
@@ -1869,7 +1897,15 @@ $("nextBox").addEventListener("submit", e => {
   $("newForm").requestSubmit();
 });
 $("btnNextMore").onclick = () => { nextToForm(); endDlg.close(); $("btnNew").click(); };
-$("btnRematch").onclick = () => start({...lastForm, human_seat: 1 - lastForm.human_seat});
+// Revanche, mesmas peças, lugares trocados: 山札（シード）・Força da IA・初心者モードはそのまま、Lugarだけ入れ替える
+function rematch() { if (endDlg.open) endDlg.close(); start({...lastForm, human_seat: 1 - lastForm.human_seat}); }
+$("btnRematch").onclick = $("btnRematchBar").onclick = $("endRematch").onclick = rematch;
+// 「Nova partida」の窓でも選べる（チェックすると今の山札のシードと、入れ替えたLugarを入れる）
+$("fSame").onchange = () => {
+  if ($("fSame").checked && lastForm) { $("fSeed").value = lastForm.seed; $("fSeat").value = String(1 - lastForm.human_seat); }
+  else $("fSeed").value = Math.floor(Math.random()*1e6);
+};
+$("fSeed").addEventListener("input", () => { $("fSame").checked = !!lastForm && +$("fSeed").value === lastForm.seed; });
 // ---------- Rever（公開ページのみ。web/play_local.js の ReplayGame） ----------
 // Fim de jogoした自分の対局はこのブラウザに最近の20局まで残す（名前は入れない。Jogadasの形は play_local.js の gameRecord）
 const RECENT_KEY = "cc_recent_games", RECENT_MAX = 20;
