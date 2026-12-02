@@ -266,5 +266,11 @@
  "タイルの順番はそのままで先手・後手を入れ替え。運の差なしでAIと比べられます": "Mismo orden de losetas, puestos cambiados: compárate con la IA sin la suerte del robo",
  "今の対局と同じ山札で、席を入れ替えて再戦する": "Mismo mazo que la partida actual, revancha con puestos cambiados",
  "同じ山札で席を入れ替えた2局の合計: あなた ${ph} − ${pa} AI": "Total de las 2 partidas con el mismo mazo y puestos cambiados: tú ${ph} − ${pa} IA",
- "「同じ山札で席替え再戦」は、タイルの出る順番をそのままに、AIと先手・後手を入れ替えてもう一度指します。終局の窓と「新しい対局」の窓から選べます。同じタイルをAIならどう使ったかと比べると、運に左右されずに上達できます。": "«Revancha, mismas losetas, puestos cambiados» repite el mismo orden de losetas intercambiando primero y segundo jugador con la IA. Elígelo en la ventana de fin de partida o en la ventana «Nueva partida». Comparar cómo usó la IA las mismas losetas te ayuda a mejorar sin la suerte del robo."
+ "「同じ山札で席替え再戦」は、タイルの出る順番をそのままに、AIと先手・後手を入れ替えてもう一度指します。終局の窓と「新しい対局」の窓から選べます。同じタイルをAIならどう使ったかと比べると、運に左右されずに上達できます。": "«Revancha, mismas losetas, puestos cambiados» repite el mismo orden de losetas intercambiando primero y segundo jugador con la IA. Elígelo en la ventana de fin de partida o en la ventana «Nueva partida». Comparar cómo usó la IA las mismas losetas te ayuda a mejorar sin la suerte del robo.",
+ "この棋譜と同じタイルの順番で、自分も指してみる（席は選べます）": "Juega tú el mismo orden de losetas que esta partida (eliges tu puesto)",
+ "この山札で対局する": "Jugar con este mazo",
+ "再生中の棋譜と同じ山札で対局する": "Jugar con el mismo mazo que la partida que se revive",
+ "元の棋譜（同じ山札）: 人 ${a} − ${b} AI": "Partida original (mismo mazo): humano ${a} − ${b} IA",
+ "同じ山札・同じ席の前の対局: あなた ${a} − ${b} AI": "Partida anterior con el mismo mazo y puesto: tú ${a} − ${b} IA",
+ "棋譜の再生中は「この山札で対局する」で、その棋譜と同じタイルの順番で指せます（みんなの対局の棋譜でも使えます）。終局すると元の棋譜の点数と並べて出ます。": "Mientras revives una partida, «Jugar con este mazo» te deja jugar el mismo orden de losetas (también con partidas de la comunidad). Al terminar, el resultado de la partida original aparece junto al tuyo."
 }

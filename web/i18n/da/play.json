@@ -266,5 +266,11 @@
  "タイルの順番はそのままで先手・後手を入れ替え。運の差なしでAIと比べられます": "Samme brikrækkefølge, byttede pladser: sammenlign dig med AI’en uden trækheld",
  "今の対局と同じ山札で、席を入れ替えて再戦する": "Samme bunke som det nuværende parti, omkamp med byttede pladser",
  "同じ山札で席を入れ替えた2局の合計: あなた ${ph} − ${pa} AI": "Samlet for de 2 partier med samme bunke og byttede pladser: dig ${ph} − ${pa} AI",
- "「同じ山札で席替え再戦」は、タイルの出る順番をそのままに、AIと先手・後手を入れ替えてもう一度指します。終局の窓と「新しい対局」の窓から選べます。同じタイルをAIならどう使ったかと比べると、運に左右されずに上達できます。": "“Omkamp, samme brikker, byttede pladser” spiller den samme brikrækkefølge igen, hvor du og AI’en bytter første og anden plads. Vælg det i vinduet ved partiets slutning eller i vinduet “Nyt parti”. Når du sammenligner, hvordan AI’en brugte de samme brikker, bliver du bedre uden trækheld."
+ "「同じ山札で席替え再戦」は、タイルの出る順番をそのままに、AIと先手・後手を入れ替えてもう一度指します。終局の窓と「新しい対局」の窓から選べます。同じタイルをAIならどう使ったかと比べると、運に左右されずに上達できます。": "“Omkamp, samme brikker, byttede pladser” spiller den samme brikrækkefølge igen, hvor du og AI’en bytter første og anden plads. Vælg det i vinduet ved partiets slutning eller i vinduet “Nyt parti”. Når du sammenligner, hvordan AI’en brugte de samme brikker, bliver du bedre uden trækheld.",
+ "この棋譜と同じタイルの順番で、自分も指してみる（席は選べます）": "Spil selv samme brikrækkefølge som dette parti (du vælger plads)",
+ "この山札で対局する": "Spil med denne bunke",
+ "再生中の棋譜と同じ山札で対局する": "Spil med samme bunke som det parti, der afspilles",
+ "元の棋譜（同じ山札）: 人 ${a} − ${b} AI": "Oprindeligt parti (samme bunke): menneske ${a} − ${b} AI",
+ "同じ山札・同じ席の前の対局: あなた ${a} − ${b} AI": "Forrige parti med samme bunke og plads: dig ${a} − ${b} AI",
+ "棋譜の再生中は「この山札で対局する」で、その棋譜と同じタイルの順番で指せます（みんなの対局の棋譜でも使えます）。終局すると元の棋譜の点数と並べて出ます。": "Mens du genafspiller et parti, kan du med “Spil med denne bunke” selv spille samme brikrækkefølge (virker også med partier fra alle). Til sidst vises det oprindelige partis resultat ved siden af dit."
 }

@@ -131,6 +131,8 @@
   dialog details { margin-top:10px; }
   details { font-size:12.5px; color:var(--muted); }
   #coachBox { font-size:13px; padding:6px 10px; border-left:4px solid var(--coach); background:var(--bg); color:var(--ink); border-radius:0 8px 8px 0; }
+  /* hidden 属性の部品は必ず隠す（label.chk などに display を付けると hidden が効かなくなった、2026-12。ui_check.mjs も確かめる） */
+  [hidden] { display:none !important; }
   label.chk { display:flex; gap:6px; align-items:center; margin-top:10px; min-height:24px; }
   label.chk input { width:auto; flex:none; }
   #result { font-size:14px; padding:8px; border:2px solid var(--accent); border-radius:8px; }
@@ -211,6 +213,8 @@
   #rematchBox .note { margin:0; font-size:12.5px; color:var(--muted); line-height:1.45; }
   #pairSum { font-size:13px; font-weight:700; }
   #pairSum:empty { display:none; }
+  #rpDeck { width:100%; font-weight:700; border:2px solid var(--accent); color:var(--accent); background:color-mix(in srgb, var(--accent) 8%, var(--panel)); }
+  #rpDeck[hidden] { display:none; }
   #btnRematch:not([hidden]) { font-weight:700; border-color:var(--accent); color:var(--accent); }
   #btnRematchBar { flex:none; min-height:40px; padding:6px 14px; font-weight:700; border-color:var(--accent); color:var(--accent); }
   #btnRematchBar[hidden] { display:none; }
@@ -288,7 +292,7 @@
     #rpGraphBox .cap { display:none; }
     #rpGraph { height:40px; }
     #rpNote { height:4.5em; overflow-y:auto; }
-    #rpEvalLbl { order:2; margin-top:0; font-size:12.5px; } #replayBar > .row:last-child { order:3; }
+    #rpEvalLbl { order:2; margin-top:0; font-size:12.5px; } #rpDeck { order:3; } #replayBar > .row:last-child { order:3; }
     aside { width:auto; border-left:0; border-top:1px solid var(--line); overflow:visible; padding:8px 10px; gap:8px; }
     #scoreSec { order:-3; } #tileSec { order:-2; } #nextBox, #result { order:-1; } #recPop { order:-4; } #foot { order:10; }
     /* 再生中は ◀ ▶ をPontszámのすぐ下に出し、盤と同じ1画面に収める（Húzott lapkaの欄は畳む） */
@@ -383,6 +387,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="rpGraphBox"><div class="cap">Állás: várható különbség az ember szemszögéből (ha most érne véget). Koppints az adott lépésre ugráshoz</div><div id="rpGraphWrap"><svg id="rpGraph" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="Állásgrafikon"></svg><span class="lead up" id="rpLeadUp">▲ Ember vezet</span><span class="lead dn" id="rpLeadDn">▼ MI vezet</span></div></div>
     <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> Az MI értékelése minden lépésről (hová tette volna az MI, és hány pont veszett el)</label>
     <div id="rpNote" aria-live="polite"></div>
+    <button type="button" id="rpDeck" hidden title="Játszd le te magad ugyanazt a lapkasorrendet, mint ebben a játszmában (a helyed te választod)"><span aria-hidden="true">🔁</span> Játék ezzel a paklival</button>
     <div class="row"><button type="button" id="rpLink" title="Link másolása, amellyel bárki visszajátszhatja ezt a játszmát">Visszajátszási link másolása</button><button type="button" id="rpClose">Visszajátszás vége</button></div>
   </div>
   <div id="result" hidden></div>
@@ -445,6 +450,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <li>Kezelés: koppints egy zöld mezőre a lapka lerakásához → forgasd a lapka alatti ⟳ gombbal vagy a lapkára koppintva (csak a szabályos forgatásokat váltja) → válassz követőhelyet egy körrel vagy gombbal → ✓ Megerősítés (a kiválasztott körre újra koppintva is megerősíted). A ✕ megszakítja a lerakást.</li>
       <li>A „Tipp” megmutatja, hová tenné az MI. A „Visszavonás” visszaveszi az utolsó lépésedet (a helyi verzió rögzíti, hányszor, és ezek a játszmák kimaradnak az erősségi statisztikából).</li>
       <li>A „Visszavágó, ugyanazok a lapkák, helycsere” ugyanazt a lapkasorrendet játssza újra úgy, hogy te és az MI helyet cseréltek kezdő és második játékosként. A játszma végi ablakban vagy a „Új játszma” ablakban választhatod. Ha összeveted, hogyan használta az MI ugyanazokat a lapkákat, húzási szerencse nélkül fejlődsz.</li>
+      <li>Visszajátszás közben a „Játék ezzel a paklival” gombbal te is lejátszhatod ugyanazt a lapkasorrendet (mindenki játszmáival is működik). A végén az eredeti játszma eredménye a tiéd mellett látszik.</li>
       <li>Vidd az egeret egy üres mező fölé (telefonon koppints), hogy lásd, hány pakliban maradt lapka illik oda.</li>
       <li>A táblát húzással mozgathatod; nagyítani görgővel (telefonon két ujjal csippentve, és ugyanígy mozgatva) vagy a +/− gombokkal lehet. Vidd az egeret egy lerakott követő fölé (telefonon koppints), hogy lásd a területét és a pontjait.</li>
     </ul>
@@ -503,6 +509,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <h3 style="margin-top:0">Új játszma</h3>
     <p id="newWarn" role="alert" hidden>Egy játszma folyamatban van. Ha újat kezdesz, az véget ér, és később nem folytathatod.</p>
     <label class="server-only">Neved (a lejegyzéshez)</label><input class="server-only" id="fName" placeholder="pl. Anna">
+    <label class="chk" id="fRecLbl" hidden><input type="checkbox" id="fRec" checked> Játék ugyanazzal a paklival, mint a visszajátszott játszma</label>
     <label class="chk" id="fSameLbl" hidden><input type="checkbox" id="fSame"> Ugyanaz a pakli, mint a mostani játszmában, visszavágó helycserével</label>
     <label>Hely</label>
     <select id="fSeat"><option value="0">Kezdő (piros)</option><option value="1">Második (kék)</option></select>
@@ -1373,13 +1380,21 @@ function syncEnd() {
   $("endKofi").innerHTML = kofiHtml() + feedbackHtml();
   $("pairSum").textContent = pairText();
 }
-// 同じ山札でHelyを入れ替えたもう1局（このブラウザの最近の対局から）があれば、2局のÖsszesenを出す
+// 同じ山札のほかの対局と点数を比べる: 元にしたLépések（再生から「Játék ezzel a paklival」）があればその点、
+// なければこのブラウザの最近の対局から、Helyを入れ替えた局は2局のÖsszesen、同じHelyの局は前回の点
 function pairText() {
-  const r = G.record, deck = JSON.stringify(r.deck);
-  const o = recentGames().map(g => g.rec).find(x => x && x.human_seat !== r.human_seat && JSON.stringify(x.deck) === deck);
-  if (!o) return "";
-  const ph = r.scores[r.human_seat] + o.scores[o.human_seat], pa = r.scores[1 - r.human_seat] + o.scores[1 - o.human_seat];
-  return `A 2 játszma összege ugyanazzal a paklival, helycserével: te ${ph} − ${pa} MI`;
+  const r = G.record, deck = JSON.stringify(r.deck), same = x => x && JSON.stringify(x.deck) === deck && JSON.stringify(x.moves) !== JSON.stringify(r.moves);
+  if (same(compareRec)) { const o = compareRec, a = o.scores[o.human_seat], b = o.scores[1 - o.human_seat]; return `Eredeti játszma (ugyanaz a pakli): ember ${a} − ${b} MI`; }
+  const recent = recentGames().map(g => g.rec).filter(same);
+  const o = recent.find(x => x.human_seat !== r.human_seat);
+  if (o) {
+    const ph = r.scores[r.human_seat] + o.scores[o.human_seat], pa = r.scores[1 - r.human_seat] + o.scores[1 - o.human_seat];
+    return `A 2 játszma összege ugyanazzal a paklival, helycserével: te ${ph} − ${pa} MI`;
+  }
+  const p = recent[0];
+  if (!p) return "";
+  const a = p.scores[p.human_seat], b = p.scores[1 - p.human_seat];
+  return `Előző játszma ugyanazzal a paklival és hellyel: te ${a} − ${b} MI`;
 }
 // 閉じたら上の帯に「Eredmény és következő játszma」を出す（Esc で閉じたときの close は少し遅れて届くので、ボタンではその場で出す）
 function endClosed() { if (G && G.over && !G.replay) $("btnEndOpen").hidden = false; }
@@ -1559,6 +1574,7 @@ function refresh() {
   const cb = $("coachBox");
   cb.hidden = !G.last_coach || !!G.replay;
   if (G.last_coach) cb.textContent = lastCoachText();
+  $("rpDeck").hidden = !(window.LOCAL_API && G.replay);
   $("btnRematch").hidden = $("btnRematchBar").hidden = $("rematchBox").hidden = !G.over || !!G.replay || !lastForm;
   const nb = $("nextBox"), showNext = !!(G.over && !G.replay);
   if (showNext && nb.hidden) {  // 出すたびに前回の設定を入れる（Helyは前の対局と入れ替えて先後を交互に）
@@ -1874,7 +1890,9 @@ $("navRemain").onclick = () => showTab("remain");
 $("navMenu").onclick = () => $("newRow").scrollIntoView({behavior: "smooth", block: "center"});
 $("btnNew").onclick = () => {
   $("fSeed").value = Math.floor(Math.random()*1e6);
-  $("fSameLbl").hidden = !lastForm || !G || !!(G.replay && !liveKept); $("fSame").checked = false;
+  $("fSameLbl").hidden = !lastForm || !G || !!G.replay; $("fSame").checked = false;
+  recDeck = recDeckNext; recDeckNext = null;
+  $("fRecLbl").hidden = !recDeck; $("fRec").checked = true;
   // 対局の途中なら、消えることを知らせ、Mégseを選んだ状態で開く（「Megerősítés」のつもりの押し間違いで対局を消さない）
   // Visszajátszás中でも、裏に途中の対局が残っていれば同じ（Visszajátszás végeと戻るが、新しく始めると消える）
   const mid = playing() || liveKept;
@@ -1885,7 +1903,11 @@ $("btnNew").onclick = () => {
 $("btnRand").onclick = () => { $("fSeed").value = Math.floor(Math.random()*1e6); $("fSame").checked = false; };
 $("btnCancel").onclick = () => dlg.close();
 $("newForm").addEventListener("submit", () => {
-  lastForm = {name: $("fName").value, seed: +$("fSeed").value, human_seat: +$("fSeat").value, level: $("fLevel").value, coach: $("fCoach").checked};
+  // 同じ山札: 再生中のLépésekの山札（fRec）か、今の対局がLépésekの山札ならその山札（fSame）。どちらでもなければシードから作る
+  const deck = !$("fRecLbl").hidden && $("fRec").checked && recDeck ? recDeck.deck
+    : $("fSame").checked && lastForm && lastForm.deck ? lastForm.deck : null;
+  compareRec = deck ? (!$("fRecLbl").hidden && $("fRec").checked && recDeck ? recDeck : compareRec) : null;
+  lastForm = {name: $("fName").value, seed: +$("fSeed").value, human_seat: +$("fSeat").value, level: $("fLevel").value, coach: $("fCoach").checked, deck};
   store.set("cc_name", lastForm.name); store.set("cc_level", lastForm.level); store.set("cc_coach", lastForm.coach ? "1" : "0");
   start(lastForm);
 });
@@ -1893,7 +1915,7 @@ $("newForm").addEventListener("submit", () => {
 function nextToForm() { $("fSeat").value = $("nSeat").value; $("fLevel").value = $("nLevel").value; $("fCoach").checked = $("nCoach").checked; }
 $("nextBox").addEventListener("submit", e => {
   e.preventDefault(); nextToForm(); endDlg.close();
-  $("fSeed").value = Math.floor(Math.random()*1e6);
+  $("fSeed").value = Math.floor(Math.random()*1e6); $("fSame").checked = false; recDeck = null;  // 新しい山札で
   $("newForm").requestSubmit();
 });
 $("btnNextMore").onclick = () => { nextToForm(); endDlg.close(); $("btnNew").click(); };
@@ -2045,6 +2067,18 @@ $("rpRange").oninput = e => { rpStop(); replayGoto(+e.target.value); };
 $("btnOpenRec").onclick = showRecent;
 $("btnRecFile").onclick = () => { $("recDlg").close(); $("recFile").click(); };
 $("rpLink").onclick = e => replayRec && copyReplayLink(replayRec, e.target);
+// Játék ugyanazzal a paklival, mint a visszajátszott játszma（2026-12 satou「過去のLépésekやKözösségi játszmákから、同じ山札で対戦できるといい」）。
+// 「Új játszma」の窓を、同じ山札にチェックを入れ、LépésekのEmberと同じHely・同じ強さで開く（Helyは入れ替えてもよい）
+// recDeckNext: 次に開く窓で選ばせるLépések、recDeck: 開いている窓で選べるLépések、compareRec: 今の対局の元のLépések（Végeで点数を比べる）
+let recDeckNext = null, recDeck = null, compareRec = null;
+$("rpDeck").onclick = () => {
+  if (!replayRec) return;
+  recDeckNext = replayRec;
+  $("btnNew").click();
+  $("fSeat").value = String(replayRec.human_seat === 1 ? 1 : 0);
+  const lv = $("fLevel").querySelector(`option[value="${replayRec.level}"]`);
+  if (lv && !lv.disabled) $("fLevel").value = replayRec.level;
+};
 $("rpClose").onclick = async () => {
   rpStop(); clearHash(); replayRec = null; liveKept = false; const st = await api("/api/replay_close");
   if (st) { setState(st); fitAll(false, G.last_ai && [G.last_ai]); }
@@ -2100,7 +2134,7 @@ async function init() {
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
   if (await openFromHash()) return;
   const st = await api("/api/state");
-  if (st) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach}; setState(st); fitAll(false); }
+  if (st) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
   else { setHint("Nyomd meg az „Új játszma” gombot"); $("btnNew").click(); }
 }
 window.addEventListener("resize", resize);

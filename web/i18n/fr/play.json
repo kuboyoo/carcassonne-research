@@ -266,5 +266,11 @@
  "タイルの順番はそのままで先手・後手を入れ替え。運の差なしでAIと比べられます": "Même ordre des tuiles, places inversées : comparez-vous à l’IA sans l’effet du hasard",
  "今の対局と同じ山札で、席を入れ替えて再戦する": "Même pioche que la partie en cours, revanche avec places inversées",
  "同じ山札で席を入れ替えた2局の合計: あなた ${ph} − ${pa} AI": "Total des 2 parties avec la même pioche et places inversées : vous ${ph} − ${pa} IA",
- "「同じ山札で席替え再戦」は、タイルの出る順番をそのままに、AIと先手・後手を入れ替えてもう一度指します。終局の窓と「新しい対局」の窓から選べます。同じタイルをAIならどう使ったかと比べると、運に左右されずに上達できます。": "« Revanche, mêmes tuiles, places inversées » rejoue le même ordre de tuiles en échangeant premier et second joueur avec l’IA. Choisissez-le dans la fenêtre de fin de partie ou dans la fenêtre « Nouvelle partie ». Comparer comment l’IA a utilisé les mêmes tuiles vous fait progresser sans l’effet du hasard."
+ "「同じ山札で席替え再戦」は、タイルの出る順番をそのままに、AIと先手・後手を入れ替えてもう一度指します。終局の窓と「新しい対局」の窓から選べます。同じタイルをAIならどう使ったかと比べると、運に左右されずに上達できます。": "« Revanche, mêmes tuiles, places inversées » rejoue le même ordre de tuiles en échangeant premier et second joueur avec l’IA. Choisissez-le dans la fenêtre de fin de partie ou dans la fenêtre « Nouvelle partie ». Comparer comment l’IA a utilisé les mêmes tuiles vous fait progresser sans l’effet du hasard.",
+ "この棋譜と同じタイルの順番で、自分も指してみる（席は選べます）": "Jouez vous-même le même ordre de tuiles que cette partie (vous choisissez votre place)",
+ "この山札で対局する": "Jouer avec cette pioche",
+ "再生中の棋譜と同じ山札で対局する": "Jouer avec la même pioche que la partie rediffusée",
+ "元の棋譜（同じ山札）: 人 ${a} − ${b} AI": "Partie d’origine (même pioche) : humain ${a} − ${b} IA",
+ "同じ山札・同じ席の前の対局: あなた ${a} − ${b} AI": "Partie précédente, même pioche et même place : vous ${a} − ${b} IA",
+ "棋譜の再生中は「この山札で対局する」で、その棋譜と同じタイルの順番で指せます（みんなの対局の棋譜でも使えます）。終局すると元の棋譜の点数と並べて出ます。": "Pendant une rediffusion, « Jouer avec cette pioche » vous fait jouer le même ordre de tuiles (fonctionne aussi avec les parties de tout le monde). À la fin, le score de la partie d’origine s’affiche à côté du vôtre."
 }

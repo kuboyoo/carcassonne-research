@@ -266,5 +266,11 @@
  "タイルの順番はそのままで先手・後手を入れ替え。運の差なしでAIと比べられます": "Same tile order, seats swapped: compare with the AI without the luck of the draw",
  "今の対局と同じ山札で、席を入れ替えて再戦する": "Same draw pile as the current game, rematch with seats swapped",
  "同じ山札で席を入れ替えた2局の合計: あなた ${ph} − ${pa} AI": "Total of the 2 games on the same pile with seats swapped: you ${ph} − ${pa} AI",
- "「同じ山札で席替え再戦」は、タイルの出る順番をそのままに、AIと先手・後手を入れ替えてもう一度指します。終局の窓と「新しい対局」の窓から選べます。同じタイルをAIならどう使ったかと比べると、運に左右されずに上達できます。": "“Rematch, same tiles, seats swapped” replays the same tile order with you and the AI swapping first and second player. Choose it from the end-of-game window or the “New game” window. Comparing how the AI used the same tiles helps you improve without the luck of the draw."
+ "「同じ山札で席替え再戦」は、タイルの出る順番をそのままに、AIと先手・後手を入れ替えてもう一度指します。終局の窓と「新しい対局」の窓から選べます。同じタイルをAIならどう使ったかと比べると、運に左右されずに上達できます。": "“Rematch, same tiles, seats swapped” replays the same tile order with you and the AI swapping first and second player. Choose it from the end-of-game window or the “New game” window. Comparing how the AI used the same tiles helps you improve without the luck of the draw.",
+ "この棋譜と同じタイルの順番で、自分も指してみる（席は選べます）": "Play the same tile order as this record yourself (you choose your seat)",
+ "この山札で対局する": "Play this draw pile",
+ "再生中の棋譜と同じ山札で対局する": "Play with the same draw pile as the record being replayed",
+ "元の棋譜（同じ山札）: 人 ${a} − ${b} AI": "Original record (same pile): human ${a} − ${b} AI",
+ "同じ山札・同じ席の前の対局: あなた ${a} − ${b} AI": "Previous game on the same pile and seat: you ${a} − ${b} AI",
+ "棋譜の再生中は「この山札で対局する」で、その棋譜と同じタイルの順番で指せます（みんなの対局の棋譜でも使えます）。終局すると元の棋譜の点数と並べて出ます。": "While replaying a record, “Play this draw pile” lets you play the same tile order (also works with records from Everyone’s games). At the end, the original record’s score is shown next to yours."
 }

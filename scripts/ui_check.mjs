@@ -279,6 +279,9 @@ async function exercisePlay(page, shotDir, vpName, moveProblems = []) {
   if (!warn.warn) moveProblems.push("対局中に「新しい対局」を押しても、対局が消える注意が出ない");
   if (!warn.cancel) moveProblems.push("対局中に「新しい対局」を押したとき、キャンセルが選ばれていない");
   if (shotDir) await page.screenshot({ path: path.join(shotDir, `play_newdlg_${vpName}.png`) });
+  // hidden を付けた部品が見えていない（CSS の display で hidden が効かず、出ないはずの選択肢が出た、2026-12）
+  const shown = await page.evaluate(() => [...document.querySelectorAll("[hidden]")].filter(e => e.getClientRects().length).map(e => e.id || e.className || e.tagName));
+  if (shown.length) moveProblems.push(`hidden の部品が見えている: ${shown.slice(0, 5).join(", ")}`);
   await page.click("#btnCancel");
   if (await page.evaluate(() => !(G && !G.over && G.board.length >= 3))) moveProblems.push("「新しい対局」をキャンセルしたら対局が消えた");
   // AIの考え中の印と、得点の浮き上がり（+4 など）が重ならない（2026-11 の点検で「考え中+4」と重なって読めなかった）
@@ -582,6 +585,25 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
   await page.evaluate(() => $("btnNew").click());
   if (await page.locator("#newWarn").isHidden()) problems.push("再生から戻った途中の対局で「新しい対局」の注意が出ない");
   await page.click("#btnCancel");
+  // 再生中の棋譜と同じ山札で対局できる（2026-12 satou「過去の棋譜・みんなの対局から同じ山札で対戦できるといい」）。
+  // 「この山札で対局する」→ 窓に同じ山札のチェック → 始めると棋譜の山札・人の席で始まり、もう一度の再戦も同じ山札
+  await page.evaluate((r) => replayOpen(r, 0), rec);
+  await page.waitForFunction(() => G && G.replay, null, { timeout: 30000 });
+  if (!(await page.locator("#rpDeck").isVisible())) problems.push("棋譜の再生中に「この山札で対局する」が出ない");
+  else {
+    await page.locator("#rpDeck").click();
+    if (!(await page.locator("#fRec").isVisible()) || !(await page.locator("#fRec").isChecked())) problems.push("「この山札で対局する」の窓に、同じ山札のチェックが出ない");
+    await page.evaluate(() => $("newForm").requestSubmit());
+    const want = JSON.stringify(rec.deck);
+    try {
+      await page.waitForFunction((s) => G && !G.replay && G.human_seat === s && G.board.length && myTurn(), rec.human_seat, { timeout: 30000 });
+      const d = await page.evaluate(() => JSON.stringify(G.deck));
+      if (d !== want) problems.push("「この山札で対局する」で始めた対局の山札が棋譜と違う");
+      await page.evaluate(() => rematch());
+      await page.waitForFunction((s) => G && G.human_seat === s && G.board.length, 1 - rec.human_seat, { timeout: 30000 });
+      if ((await page.evaluate(() => JSON.stringify(G.deck))) !== want) problems.push("棋譜の山札で始めた対局から再戦すると、山札が変わる");
+    } catch { problems.push("「この山札で対局する」で対局が始まらない"); }
+  }
   await ctx.close();
   return problems;
 }

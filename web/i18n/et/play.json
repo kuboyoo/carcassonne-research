@@ -266,5 +266,11 @@
  "タイルの順番はそのままで先手・後手を入れ替え。運の差なしでAIと比べられます": "Sama plaatide järjekord, kohad vahetatud: võrdle end TI-ga ilma tõmbeõnneta",
  "今の対局と同じ山札で、席を入れ替えて再戦する": "Sama pakk mis praeguses mängus, kordusmäng vahetatud kohtadega",
  "同じ山札で席を入れ替えた2局の合計: あなた ${ph} − ${pa} AI": "Kahe sama paki mängu kogusumma vahetatud kohtadega: sina ${ph} − ${pa} TI",
- "「同じ山札で席替え再戦」は、タイルの出る順番をそのままに、AIと先手・後手を入れ替えてもう一度指します。終局の窓と「新しい対局」の窓から選べます。同じタイルをAIならどう使ったかと比べると、運に左右されずに上達できます。": "„Kordusmäng samade plaatidega, kohad vahetatud“ mängib sama plaatide järjekorra uuesti nii, et sina ja TI vahetate alustaja ja teise mängija koha. Vali see mängu lõpu aknast või aknast „Uus mäng“. Kui võrdled, kuidas TI samu plaate kasutas, areneb su mäng ilma tõmbeõnneta."
+ "「同じ山札で席替え再戦」は、タイルの出る順番をそのままに、AIと先手・後手を入れ替えてもう一度指します。終局の窓と「新しい対局」の窓から選べます。同じタイルをAIならどう使ったかと比べると、運に左右されずに上達できます。": "„Kordusmäng samade plaatidega, kohad vahetatud“ mängib sama plaatide järjekorra uuesti nii, et sina ja TI vahetate alustaja ja teise mängija koha. Vali see mängu lõpu aknast või aknast „Uus mäng“. Kui võrdled, kuidas TI samu plaate kasutas, areneb su mäng ilma tõmbeõnneta.",
+ "この棋譜と同じタイルの順番で、自分も指してみる（席は選べます）": "Mängi ise sama plaatide järjekorraga nagu selles mängus (koha valid ise)",
+ "この山札で対局する": "Mängi selle pakiga",
+ "再生中の棋譜と同じ山札で対局する": "Mängi sama pakiga nagu taasesitatav mäng",
+ "元の棋譜（同じ山札）: 人 ${a} − ${b} AI": "Algne mäng (sama pakk): inimene ${a} − ${b} TI",
+ "同じ山札・同じ席の前の対局: あなた ${a} − ${b} AI": "Eelmine mäng sama paki ja kohaga: sina ${a} − ${b} TI",
+ "棋譜の再生中は「この山札で対局する」で、その棋譜と同じタイルの順番で指せます（みんなの対局の棋譜でも使えます）。終局すると元の棋譜の点数と並べて出ます。": "Mängu taasesituse ajal saad „Mängi selle pakiga“ abil sama plaatide järjekorraga ise mängida (töötab ka kõigi mängudega). Lõpus näidatakse algse mängu tulemust sinu oma kõrval."
 }

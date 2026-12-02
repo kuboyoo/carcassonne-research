@@ -266,5 +266,11 @@
  "タイルの順番はそのままで先手・後手を入れ替え。運の差なしでAIと比べられます": "Mesma ordem das peças, lugares trocados: compare-se com a IA sem a sorte da compra",
  "今の対局と同じ山札で、席を入れ替えて再戦する": "Mesma pilha da partida atual, revanche com lugares trocados",
  "同じ山札で席を入れ替えた2局の合計: あなた ${ph} − ${pa} AI": "Total das 2 partidas com a mesma pilha e lugares trocados: você ${ph} − ${pa} IA",
- "「同じ山札で席替え再戦」は、タイルの出る順番をそのままに、AIと先手・後手を入れ替えてもう一度指します。終局の窓と「新しい対局」の窓から選べます。同じタイルをAIならどう使ったかと比べると、運に左右されずに上達できます。": "“Revanche, mesmas peças, lugares trocados” repete a mesma ordem de peças trocando primeiro e segundo jogador com a IA. Escolha na janela de fim de partida ou na janela “Nova partida”. Comparar como a IA usou as mesmas peças ajuda você a melhorar sem a sorte da compra."
+ "「同じ山札で席替え再戦」は、タイルの出る順番をそのままに、AIと先手・後手を入れ替えてもう一度指します。終局の窓と「新しい対局」の窓から選べます。同じタイルをAIならどう使ったかと比べると、運に左右されずに上達できます。": "“Revanche, mesmas peças, lugares trocados” repete a mesma ordem de peças trocando primeiro e segundo jogador com a IA. Escolha na janela de fim de partida ou na janela “Nova partida”. Comparar como a IA usou as mesmas peças ajuda você a melhorar sem a sorte da compra.",
+ "この棋譜と同じタイルの順番で、自分も指してみる（席は選べます）": "Jogue você mesmo a mesma ordem de peças desta partida (você escolhe o lugar)",
+ "この山札で対局する": "Jogar com esta pilha",
+ "再生中の棋譜と同じ山札で対局する": "Jogar com a mesma pilha da partida em revisão",
+ "元の棋譜（同じ山札）: 人 ${a} − ${b} AI": "Partida original (mesma pilha): humano ${a} − ${b} IA",
+ "同じ山札・同じ席の前の対局: あなた ${a} − ${b} AI": "Partida anterior com mesma pilha e lugar: você ${a} − ${b} IA",
+ "棋譜の再生中は「この山札で対局する」で、その棋譜と同じタイルの順番で指せます（みんなの対局の棋譜でも使えます）。終局すると元の棋譜の点数と並べて出ます。": "Ao rever uma partida, “Jogar com esta pilha” permite jogar a mesma ordem de peças (funciona também com partidas de todos). No final, o placar da partida original aparece ao lado do seu."
 }

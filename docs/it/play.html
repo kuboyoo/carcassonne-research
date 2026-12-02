@@ -131,6 +131,8 @@
   dialog details { margin-top:10px; }
   details { font-size:12.5px; color:var(--muted); }
   #coachBox { font-size:13px; padding:6px 10px; border-left:4px solid var(--coach); background:var(--bg); color:var(--ink); border-radius:0 8px 8px 0; }
+  /* hidden 属性の部品は必ず隠す（label.chk などに display を付けると hidden が効かなくなった、2026-12。ui_check.mjs も確かめる） */
+  [hidden] { display:none !important; }
   label.chk { display:flex; gap:6px; align-items:center; margin-top:10px; min-height:24px; }
   label.chk input { width:auto; flex:none; }
   #result { font-size:14px; padding:8px; border:2px solid var(--accent); border-radius:8px; }
@@ -211,6 +213,8 @@
   #rematchBox .note { margin:0; font-size:12.5px; color:var(--muted); line-height:1.45; }
   #pairSum { font-size:13px; font-weight:700; }
   #pairSum:empty { display:none; }
+  #rpDeck { width:100%; font-weight:700; border:2px solid var(--accent); color:var(--accent); background:color-mix(in srgb, var(--accent) 8%, var(--panel)); }
+  #rpDeck[hidden] { display:none; }
   #btnRematch:not([hidden]) { font-weight:700; border-color:var(--accent); color:var(--accent); }
   #btnRematchBar { flex:none; min-height:40px; padding:6px 14px; font-weight:700; border-color:var(--accent); color:var(--accent); }
   #btnRematchBar[hidden] { display:none; }
@@ -288,7 +292,7 @@
     #rpGraphBox .cap { display:none; }
     #rpGraph { height:40px; }
     #rpNote { height:4.5em; overflow-y:auto; }
-    #rpEvalLbl { order:2; margin-top:0; font-size:12.5px; } #replayBar > .row:last-child { order:3; }
+    #rpEvalLbl { order:2; margin-top:0; font-size:12.5px; } #rpDeck { order:3; } #replayBar > .row:last-child { order:3; }
     aside { width:auto; border-left:0; border-top:1px solid var(--line); overflow:visible; padding:8px 10px; gap:8px; }
     #scoreSec { order:-3; } #tileSec { order:-2; } #nextBox, #result { order:-1; } #recPop { order:-4; } #foot { order:10; }
     /* 再生中は ◀ ▶ をPunteggioのすぐ下に出し、盤と同じ1画面に収める（Tessera pescataの欄は畳む） */
@@ -383,6 +387,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="rpGraphBox"><div class="cap">Andamento: scarto previsto per la persona (se la partita finisse ora). Tocca per saltare a quella mossa</div><div id="rpGraphWrap"><svg id="rpGraph" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="Grafico dell’andamento"></svg><span class="lead up" id="rpLeadUp">▲ Persona in vantaggio</span><span class="lead dn" id="rpLeadDn">▼ IA in vantaggio</span></div></div>
     <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> Mostra la valutazione dell’IA per ogni mossa (dove avrebbe giocato l’IA e quanti punti si sono persi)</label>
     <div id="rpNote" aria-live="polite"></div>
+    <button type="button" id="rpDeck" hidden title="Gioca tu lo stesso ordine di tessere di questa partita (scegli il tuo posto)"><span aria-hidden="true">🔁</span> Gioca con questa pila</button>
     <div class="row"><button type="button" id="rpLink" title="Copia un link con cui chiunque può rivedere questa partita">Copia link del replay</button><button type="button" id="rpClose">Ferma il replay</button></div>
   </div>
   <div id="result" hidden></div>
@@ -445,6 +450,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <li>Comandi: tocca una casella verde per piazzare la tessera → ruotala con ⟳ appena sotto la tessera o toccando di nuovo la tessera (passa solo tra le rotazioni valide) → scegli dove mettere il meeple con un cerchio o un pulsante → ✓ Conferma (anche toccare di nuovo il cerchio scelto conferma). ✕ annulla il piazzamento.</li>
       <li>“Suggerimento” mostra come piazzerebbe l’IA. “Annulla” riprende la tua ultima mossa (la versione locale registra quante volte, e quelle partite sono escluse dalle statistiche sulla forza).</li>
       <li>«Rivincita, stesse tessere, posti scambiati» rigioca lo stesso ordine di tessere scambiando primo e secondo giocatore con l’IA. Sceglilo dalla finestra di fine partita o dalla finestra «Nuova partita». Confrontare come l’IA ha usato le stesse tessere ti fa migliorare senza la fortuna della pesca.</li>
+      <li>Mentre rivedi una partita, «Gioca con questa pila» ti fa giocare lo stesso ordine di tessere (funziona anche con le partite di tutti). Alla fine il punteggio della partita originale appare accanto al tuo.</li>
       <li>Passa sopra una casella vuota (tocca sul telefono) per vedere quante tessere rimaste nel mazzo ci entrano.</li>
       <li>Trascina per spostare il tabellone; zoom con la rotellina (sul telefono, pizzica con due dita e muovile per spostarti nello stesso momento) o con i pulsanti +/−. Passa sopra un meeple piazzato (tocca sul telefono) per vederne l’elemento e i punti.</li>
     </ul>
@@ -503,6 +509,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <h3 style="margin-top:0">Nuova partita</h3>
     <p id="newWarn" role="alert" hidden>C’è una partita in corso. Iniziarne una nuova la termina e non potrai riprenderla.</p>
     <label class="server-only">Il tuo nome (per la registrazione)</label><input class="server-only" id="fName" placeholder="es. Marco">
+    <label class="chk" id="fRecLbl" hidden><input type="checkbox" id="fRec" checked> Gioca con la stessa pila della partita in rivisione</label>
     <label class="chk" id="fSameLbl" hidden><input type="checkbox" id="fSame"> Stessa pila della partita attuale, rivincita a posti scambiati</label>
     <label>Posto</label>
     <select id="fSeat"><option value="0">Primo (rosso)</option><option value="1">Secondo (blu)</option></select>
@@ -1373,13 +1380,21 @@ function syncEnd() {
   $("endKofi").innerHTML = kofiHtml() + feedbackHtml();
   $("pairSum").textContent = pairText();
 }
-// 同じ山札でPostoを入れ替えたもう1局（このブラウザの最近の対局から）があれば、2局のTotaleを出す
+// 同じ山札のほかの対局と点数を比べる: 元にしたMosse（再生から「Gioca con questa pila」）があればその点、
+// なければこのブラウザの最近の対局から、Postoを入れ替えた局は2局のTotale、同じPostoの局は前回の点
 function pairText() {
-  const r = G.record, deck = JSON.stringify(r.deck);
-  const o = recentGames().map(g => g.rec).find(x => x && x.human_seat !== r.human_seat && JSON.stringify(x.deck) === deck);
-  if (!o) return "";
-  const ph = r.scores[r.human_seat] + o.scores[o.human_seat], pa = r.scores[1 - r.human_seat] + o.scores[1 - o.human_seat];
-  return `Totale delle 2 partite con la stessa pila a posti scambiati: tu ${ph} − ${pa} IA`;
+  const r = G.record, deck = JSON.stringify(r.deck), same = x => x && JSON.stringify(x.deck) === deck && JSON.stringify(x.moves) !== JSON.stringify(r.moves);
+  if (same(compareRec)) { const o = compareRec, a = o.scores[o.human_seat], b = o.scores[1 - o.human_seat]; return `Partita originale (stessa pila): umano ${a} − ${b} IA`; }
+  const recent = recentGames().map(g => g.rec).filter(same);
+  const o = recent.find(x => x.human_seat !== r.human_seat);
+  if (o) {
+    const ph = r.scores[r.human_seat] + o.scores[o.human_seat], pa = r.scores[1 - r.human_seat] + o.scores[1 - o.human_seat];
+    return `Totale delle 2 partite con la stessa pila a posti scambiati: tu ${ph} − ${pa} IA`;
+  }
+  const p = recent[0];
+  if (!p) return "";
+  const a = p.scores[p.human_seat], b = p.scores[1 - p.human_seat];
+  return `Partita precedente con stessa pila e posto: tu ${a} − ${b} IA`;
 }
 // 閉じたら上の帯に「Risultato e prossima partita」を出す（Esc で閉じたときの close は少し遅れて届くので、ボタンではその場で出す）
 function endClosed() { if (G && G.over && !G.replay) $("btnEndOpen").hidden = false; }
@@ -1559,6 +1574,7 @@ function refresh() {
   const cb = $("coachBox");
   cb.hidden = !G.last_coach || !!G.replay;
   if (G.last_coach) cb.textContent = lastCoachText();
+  $("rpDeck").hidden = !(window.LOCAL_API && G.replay);
   $("btnRematch").hidden = $("btnRematchBar").hidden = $("rematchBox").hidden = !G.over || !!G.replay || !lastForm;
   const nb = $("nextBox"), showNext = !!(G.over && !G.replay);
   if (showNext && nb.hidden) {  // 出すたびに前回の設定を入れる（Postoは前の対局と入れ替えて先後を交互に）
@@ -1874,7 +1890,9 @@ $("navRemain").onclick = () => showTab("remain");
 $("navMenu").onclick = () => $("newRow").scrollIntoView({behavior: "smooth", block: "center"});
 $("btnNew").onclick = () => {
   $("fSeed").value = Math.floor(Math.random()*1e6);
-  $("fSameLbl").hidden = !lastForm || !G || !!(G.replay && !liveKept); $("fSame").checked = false;
+  $("fSameLbl").hidden = !lastForm || !G || !!G.replay; $("fSame").checked = false;
+  recDeck = recDeckNext; recDeckNext = null;
+  $("fRecLbl").hidden = !recDeck; $("fRec").checked = true;
   // 対局の途中なら、消えることを知らせ、Annullaを選んだ状態で開く（「Conferma」のつもりの押し間違いで対局を消さない）
   // Rivedi中でも、裏に途中の対局が残っていれば同じ（Ferma il replayと戻るが、新しく始めると消える）
   const mid = playing() || liveKept;
@@ -1885,7 +1903,11 @@ $("btnNew").onclick = () => {
 $("btnRand").onclick = () => { $("fSeed").value = Math.floor(Math.random()*1e6); $("fSame").checked = false; };
 $("btnCancel").onclick = () => dlg.close();
 $("newForm").addEventListener("submit", () => {
-  lastForm = {name: $("fName").value, seed: +$("fSeed").value, human_seat: +$("fSeat").value, level: $("fLevel").value, coach: $("fCoach").checked};
+  // 同じ山札: 再生中のMosseの山札（fRec）か、今の対局がMosseの山札ならその山札（fSame）。どちらでもなければシードから作る
+  const deck = !$("fRecLbl").hidden && $("fRec").checked && recDeck ? recDeck.deck
+    : $("fSame").checked && lastForm && lastForm.deck ? lastForm.deck : null;
+  compareRec = deck ? (!$("fRecLbl").hidden && $("fRec").checked && recDeck ? recDeck : compareRec) : null;
+  lastForm = {name: $("fName").value, seed: +$("fSeed").value, human_seat: +$("fSeat").value, level: $("fLevel").value, coach: $("fCoach").checked, deck};
   store.set("cc_name", lastForm.name); store.set("cc_level", lastForm.level); store.set("cc_coach", lastForm.coach ? "1" : "0");
   start(lastForm);
 });
@@ -1893,7 +1915,7 @@ $("newForm").addEventListener("submit", () => {
 function nextToForm() { $("fSeat").value = $("nSeat").value; $("fLevel").value = $("nLevel").value; $("fCoach").checked = $("nCoach").checked; }
 $("nextBox").addEventListener("submit", e => {
   e.preventDefault(); nextToForm(); endDlg.close();
-  $("fSeed").value = Math.floor(Math.random()*1e6);
+  $("fSeed").value = Math.floor(Math.random()*1e6); $("fSame").checked = false; recDeck = null;  // 新しい山札で
   $("newForm").requestSubmit();
 });
 $("btnNextMore").onclick = () => { nextToForm(); endDlg.close(); $("btnNew").click(); };
@@ -2045,6 +2067,18 @@ $("rpRange").oninput = e => { rpStop(); replayGoto(+e.target.value); };
 $("btnOpenRec").onclick = showRecent;
 $("btnRecFile").onclick = () => { $("recDlg").close(); $("recFile").click(); };
 $("rpLink").onclick = e => replayRec && copyReplayLink(replayRec, e.target);
+// Gioca con la stessa pila della partita in rivisione（2026-12 satou「過去のMosseやPartite della communityから、同じ山札で対戦できるといい」）。
+// 「Nuova partita」の窓を、同じ山札にチェックを入れ、MosseのPersonaと同じPosto・同じ強さで開く（Postoは入れ替えてもよい）
+// recDeckNext: 次に開く窓で選ばせるMosse、recDeck: 開いている窓で選べるMosse、compareRec: 今の対局の元のMosse（Fine partitaで点数を比べる）
+let recDeckNext = null, recDeck = null, compareRec = null;
+$("rpDeck").onclick = () => {
+  if (!replayRec) return;
+  recDeckNext = replayRec;
+  $("btnNew").click();
+  $("fSeat").value = String(replayRec.human_seat === 1 ? 1 : 0);
+  const lv = $("fLevel").querySelector(`option[value="${replayRec.level}"]`);
+  if (lv && !lv.disabled) $("fLevel").value = replayRec.level;
+};
 $("rpClose").onclick = async () => {
   rpStop(); clearHash(); replayRec = null; liveKept = false; const st = await api("/api/replay_close");
   if (st) { setState(st); fitAll(false, G.last_ai && [G.last_ai]); }
@@ -2100,7 +2134,7 @@ async function init() {
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
   if (await openFromHash()) return;
   const st = await api("/api/state");
-  if (st) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach}; setState(st); fitAll(false); }
+  if (st) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
   else { setHint("Premi “Nuova partita”"); $("btnNew").click(); }
 }
 window.addEventListener("resize", resize);

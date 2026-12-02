@@ -227,14 +227,22 @@
   }
 
   // ---- 対局（webplay.HumanGame と同じ） ------------------------------------
+  // 山札は基本セットの71枚そのもの（並びだけ違う）でなければならない
+  function checkDeck(deck) {
+    const want = eng.shuffledDeck(0).slice().sort((a, b) => a - b).join();
+    if (!Array.isArray(deck) || deck.map(Number).sort((a, b) => a - b).join() !== want) throw new Error("Η στοίβα δεν είναι τα 71 πλακίδια του βασικού παιχνιδιού");
+    return deck.map(Number);
+  }
   class LocalGame {
-    constructor(seed, humanSeat, level, name, coach) {
+    // deck を渡すと、その山札の並びで始める（棋譜と同じ山札で対局する。渡さなければ seed から作る）
+    constructor(seed, humanSeat, level, name, coach, deck = null) {
       this.seed = seed;
       this.human_seat = humanSeat;
       this.level = level;
       this.name = name;
       this.coach = coach;
-      this.deck = eng.shuffledDeck(seed);
+      this.fixedDeck = !!deck;
+      this.deck = deck ? checkDeck(deck) : eng.shuffledDeck(seed);
       this.S = eng.newGame(this.deck);
       this.history = [];
       this.meeples = [];
@@ -370,6 +378,7 @@
       }
       return {
         seed: this.seed,
+        deck: this.fixedDeck ? Array.from(this.deck) : null,  // 棋譜の山札で始めた対局（同じ山札で再戦するときに使う）
         human_seat: this.human_seat,
         level: this.level,
         name: this.name,
@@ -404,11 +413,8 @@
     constructor(rec) {
       super(0, rec.human_seat === 1 ? 1 : 0, rec.level || "strong", "", false);
       if (!rec || !Array.isArray(rec.deck) || !Array.isArray(rec.moves)) throw new Error("Η καταγραφή παρτίδας δεν έχει σωστή μορφή");
-      // 山札は基本セットの71枚そのもの（並びだけ違う）でなければならない
-      const want = eng.shuffledDeck(0).slice().sort((a, b) => a - b).join();
-      if (rec.deck.slice().sort((a, b) => a - b).join() !== want) throw new Error("Η στοίβα δεν είναι τα 71 πλακίδια του βασικού παιχνιδιού");
       this.rec = rec;
-      this.deck = rec.deck.map(Number);
+      this.deck = checkDeck(rec.deck);
       // 山札と指し手を内部の手（マス・向きID・断片）にし、ルールどおりか確かめる
       const S = eng.newGame(this.deck);
       this.plays = rec.moves.map(([x, y, v, p], k) => {
@@ -477,7 +483,7 @@
     try {
       if (!g || g instanceof ReplayGame) return;
       root.localStorage.setItem(LIVE_KEY, JSON.stringify({
-        v: 1, seed: g.seed, human_seat: g.human_seat, level: g.level, name: g.name, coach: g.coach,
+        v: 1, seed: g.seed, deck: g.fixedDeck ? Array.from(g.deck) : null, human_seat: g.human_seat, level: g.level, name: g.name, coach: g.coach,
         hints: g.hints, undos: g.undos, moves: g.history, reviews: g.reviews,
       }));
     } catch (err) { /* 保存できなくても対局は続ける */ }
@@ -494,7 +500,7 @@
     try { s = JSON.parse(root.localStorage.getItem(LIVE_KEY) || "null"); } catch (err) { return null; }
     if (!s || s.v !== 1 || !Array.isArray(s.moves) || !DATA.levels[s.level]) return null;
     try {
-      const g = new LocalGame(Number(s.seed), s.human_seat === 1 ? 1 : 0, s.level, String(s.name || "").slice(0, 40), !!s.coach);
+      const g = new LocalGame(Number(s.seed), s.human_seat === 1 ? 1 : 0, s.level, String(s.name || "").slice(0, 40), !!s.coach, Array.isArray(s.deck) ? s.deck : null);
       for (const m of s.moves) {
         const [cell, gi, piece] = m.map(Number), S = g.S, who = S.sc[C.SC_PL];
         if (S.sc[C.SC_OVER] || !eng.legalMoves(S).some(q => q[0] === cell && q[1] === gi && q[2] === piece)) throw new Error("bad move");
@@ -580,7 +586,7 @@
     if (path === "/api/new") {
       if (!DATA.levels[body.level]) throw new Error("Άγνωστη δύναμη");
       if (DATA.levels[body.level].deep && !(await deepSupport())) throw new Error("Η Sharakusonne δεν είναι διαθέσιμη σε αυτή τη συσκευή (χρειάζεται WebGPU)");
-      game = new LocalGame(Number(body.seed), Number(body.human_seat), body.level, String(body.name || "").slice(0, 40), !!body.coach);
+      game = new LocalGame(Number(body.seed), Number(body.human_seat), body.level, String(body.name || "").slice(0, 40), !!body.coach, Array.isArray(body.deck) ? body.deck : null);
       await game.advanceAi();
       saveLive(game);
       return game.view();

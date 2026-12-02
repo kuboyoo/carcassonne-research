@@ -266,5 +266,11 @@
  "タイルの順番はそのままで先手・後手を入れ替え。運の差なしでAIと比べられます": "Tā pati lauciņu secība, vietas samainītas: salīdzini sevi ar MI bez vilkšanas veiksmes",
  "今の対局と同じ山札で、席を入れ替えて再戦する": "Tā pati kava kā pašreizējā spēlē, revanšs ar samainītām vietām",
  "同じ山札で席を入れ替えた2局の合計: あなた ${ph} − ${pa} AI": "Divu spēļu ar to pašu kavu un samainītām vietām kopsumma: tu ${ph} − ${pa} MI",
- "「同じ山札で席替え再戦」は、タイルの出る順番をそのままに、AIと先手・後手を入れ替えてもう一度指します。終局の窓と「新しい対局」の窓から選べます。同じタイルをAIならどう使ったかと比べると、運に左右されずに上達できます。": "“Revanšs: tie paši lauciņi, mainītas vietas” vēlreiz izspēlē to pašu lauciņu secību, tev un MI samainot pirmā un otrā spēlētāja vietas. Izvēlies to spēles beigu logā vai logā “Jauna spēle”. Salīdzinot, kā MI izmantoja tos pašus lauciņus, tu uzlabojies bez vilkšanas veiksmes."
+ "「同じ山札で席替え再戦」は、タイルの出る順番をそのままに、AIと先手・後手を入れ替えてもう一度指します。終局の窓と「新しい対局」の窓から選べます。同じタイルをAIならどう使ったかと比べると、運に左右されずに上達できます。": "“Revanšs: tie paši lauciņi, mainītas vietas” vēlreiz izspēlē to pašu lauciņu secību, tev un MI samainot pirmā un otrā spēlētāja vietas. Izvēlies to spēles beigu logā vai logā “Jauna spēle”. Salīdzinot, kā MI izmantoja tos pašus lauciņus, tu uzlabojies bez vilkšanas veiksmes.",
+ "この棋譜と同じタイルの順番で、自分も指してみる（席は選べます）": "Spēlē pats to pašu lauciņu secību kā šajā spēlē (vietu izvēlies pats)",
+ "この山札で対局する": "Spēlēt ar šo kavu",
+ "再生中の棋譜と同じ山札で対局する": "Spēlēt ar to pašu kavu kā atkārtotajā spēlē",
+ "元の棋譜（同じ山札）: 人 ${a} − ${b} AI": "Sākotnējā spēle (tā pati kava): cilvēks ${a} − ${b} MI",
+ "同じ山札・同じ席の前の対局: あなた ${a} − ${b} AI": "Iepriekšējā spēle ar to pašu kavu un vietu: tu ${a} − ${b} MI",
+ "棋譜の再生中は「この山札で対局する」で、その棋譜と同じタイルの順番で指せます（みんなの対局の棋譜でも使えます）。終局すると元の棋譜の点数と並べて出ます。": "Atkārtojot spēli, ar “Spēlēt ar šo kavu” vari pats spēlēt to pašu lauciņu secību (der arī visu spēlēm). Beigās sākotnējās spēles rezultāts redzams blakus tavējam."
 }

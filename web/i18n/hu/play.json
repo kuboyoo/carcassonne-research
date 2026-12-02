@@ -266,5 +266,11 @@
  "タイルの順番はそのままで先手・後手を入れ替え。運の差なしでAIと比べられます": "Ugyanaz a lapkasorrend, helycsere: hasonlítsd magad az MI-hez húzási szerencse nélkül",
  "今の対局と同じ山札で、席を入れ替えて再戦する": "Ugyanaz a pakli, mint a mostani játszmában, visszavágó helycserével",
  "同じ山札で席を入れ替えた2局の合計: あなた ${ph} − ${pa} AI": "A 2 játszma összege ugyanazzal a paklival, helycserével: te ${ph} − ${pa} MI",
- "「同じ山札で席替え再戦」は、タイルの出る順番をそのままに、AIと先手・後手を入れ替えてもう一度指します。終局の窓と「新しい対局」の窓から選べます。同じタイルをAIならどう使ったかと比べると、運に左右されずに上達できます。": "A „Visszavágó, ugyanazok a lapkák, helycsere” ugyanazt a lapkasorrendet játssza újra úgy, hogy te és az MI helyet cseréltek kezdő és második játékosként. A játszma végi ablakban vagy a „Új játszma” ablakban választhatod. Ha összeveted, hogyan használta az MI ugyanazokat a lapkákat, húzási szerencse nélkül fejlődsz."
+ "「同じ山札で席替え再戦」は、タイルの出る順番をそのままに、AIと先手・後手を入れ替えてもう一度指します。終局の窓と「新しい対局」の窓から選べます。同じタイルをAIならどう使ったかと比べると、運に左右されずに上達できます。": "A „Visszavágó, ugyanazok a lapkák, helycsere” ugyanazt a lapkasorrendet játssza újra úgy, hogy te és az MI helyet cseréltek kezdő és második játékosként. A játszma végi ablakban vagy a „Új játszma” ablakban választhatod. Ha összeveted, hogyan használta az MI ugyanazokat a lapkákat, húzási szerencse nélkül fejlődsz.",
+ "この棋譜と同じタイルの順番で、自分も指してみる（席は選べます）": "Játszd le te magad ugyanazt a lapkasorrendet, mint ebben a játszmában (a helyed te választod)",
+ "この山札で対局する": "Játék ezzel a paklival",
+ "再生中の棋譜と同じ山札で対局する": "Játék ugyanazzal a paklival, mint a visszajátszott játszma",
+ "元の棋譜（同じ山札）: 人 ${a} − ${b} AI": "Eredeti játszma (ugyanaz a pakli): ember ${a} − ${b} MI",
+ "同じ山札・同じ席の前の対局: あなた ${a} − ${b} AI": "Előző játszma ugyanazzal a paklival és hellyel: te ${a} − ${b} MI",
+ "棋譜の再生中は「この山札で対局する」で、その棋譜と同じタイルの順番で指せます（みんなの対局の棋譜でも使えます）。終局すると元の棋譜の点数と並べて出ます。": "Visszajátszás közben a „Játék ezzel a paklival” gombbal te is lejátszhatod ugyanazt a lapkasorrendet (mindenki játszmáival is működik). A végén az eredeti játszma eredménye a tiéd mellett látszik."
 }

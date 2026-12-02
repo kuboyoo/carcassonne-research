@@ -131,6 +131,8 @@
   dialog details { margin-top:10px; }
   details { font-size:12.5px; color:var(--muted); }
   #coachBox { font-size:13px; padding:6px 10px; border-left:4px solid var(--coach); background:var(--bg); color:var(--ink); border-radius:0 8px 8px 0; }
+  /* hidden 属性の部品は必ず隠す（label.chk などに display を付けると hidden が効かなくなった、2026-12。ui_check.mjs も確かめる） */
+  [hidden] { display:none !important; }
   label.chk { display:flex; gap:6px; align-items:center; margin-top:10px; min-height:24px; }
   label.chk input { width:auto; flex:none; }
   #result { font-size:14px; padding:8px; border:2px solid var(--accent); border-radius:8px; }
@@ -211,6 +213,8 @@
   #rematchBox .note { margin:0; font-size:12.5px; color:var(--muted); line-height:1.45; }
   #pairSum { font-size:13px; font-weight:700; }
   #pairSum:empty { display:none; }
+  #rpDeck { width:100%; font-weight:700; border:2px solid var(--accent); color:var(--accent); background:color-mix(in srgb, var(--accent) 8%, var(--panel)); }
+  #rpDeck[hidden] { display:none; }
   #btnRematch:not([hidden]) { font-weight:700; border-color:var(--accent); color:var(--accent); }
   #btnRematchBar { flex:none; min-height:40px; padding:6px 14px; font-weight:700; border-color:var(--accent); color:var(--accent); }
   #btnRematchBar[hidden] { display:none; }
@@ -288,7 +292,7 @@
     #rpGraphBox .cap { display:none; }
     #rpGraph { height:40px; }
     #rpNote { height:4.5em; overflow-y:auto; }
-    #rpEvalLbl { order:2; margin-top:0; font-size:12.5px; } #replayBar > .row:last-child { order:3; }
+    #rpEvalLbl { order:2; margin-top:0; font-size:12.5px; } #rpDeck { order:3; } #replayBar > .row:last-child { order:3; }
     aside { width:auto; border-left:0; border-top:1px solid var(--line); overflow:visible; padding:8px 10px; gap:8px; }
     #scoreSec { order:-3; } #tileSec { order:-2; } #nextBox, #result { order:-1; } #recPop { order:-4; } #foot { order:10; }
     /* 再生中は ◀ ▶ をРезултатのすぐ下に出し、盤と同じ1画面に収める（Изтеглена плочкаの欄は畳む） */
@@ -383,6 +387,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="rpGraphBox"><div class="cap">Баланс: прогнозна разлика за човека (ако играта свърши сега). Докоснете, за да отидете на този ход</div><div id="rpGraphWrap"><svg id="rpGraph" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="Графика на баланса"></svg><span class="lead up" id="rpLeadUp">▲ Човекът води</span><span class="lead dn" id="rpLeadDn">▼ ИИ води</span></div></div>
     <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> Покажи оценката на ИИ за всеки ход (къде би играл ИИ и колко точки са загубени)</label>
     <div id="rpNote" aria-live="polite"></div>
+    <button type="button" id="rpDeck" hidden title="Изиграйте сами същия ред на плочките като в тази партия (мястото избирате Вие)"><span aria-hidden="true">🔁</span> Игра с това тесте</button>
     <div class="row"><button type="button" id="rpLink" title="Копирай връзка, с която всеки може да прегледа тази партия">Копирай връзка за преглед</button><button type="button" id="rpClose">Спри прегледа</button></div>
   </div>
   <div id="result" hidden></div>
@@ -445,6 +450,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <li>Управление: докоснете зелено поле, за да положите плочката → завъртете с ⟳ точно под плочката или с ново докосване на плочката (сменят се само позволените завъртания) → изберете място за мийпъл с кръгче или бутон → ✓ Потвърди (повторно докосване на избраното кръгче също потвърждава). ✕ отменя полагането.</li>
       <li>„Подсказка“ показва как би положил ИИ. „Върни“ отменя последния ви ход (локалната версия записва колко пъти и тези партии не влизат в статистиката за сила).</li>
       <li>„Реванш, същите плочки, разменени места“ изиграва отново същия ред на плочките, като Вие и ИИ си разменяте първия и втория играч. Изберете го в прозореца в края на партията или в прозореца „Нова партия“. Като сравнявате как ИИ е използвал същите плочки, напредвате без късмет при теглене.</li>
+      <li>Докато преглеждате партия, „Игра с това тесте“ Ви позволява сами да изиграете същия ред на плочките (работи и с партиите на всички). Накрая резултатът от изходната партия се показва до Вашия.</li>
       <li>Задръжте курсора над празно поле (на телефон – докоснете), за да видите колко от оставащите плочки пасват там.</li>
       <li>Влачете, за да местите дъската; увеличавайте с колелцето (на телефон – с два пръста, като едновременно можете и да местите) или с бутоните +/−. Задръжте курсора над поставен мийпъл (на телефон – докоснете), за да видите обекта и точките му.</li>
     </ul>
@@ -503,6 +509,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <h3 style="margin-top:0">Нова партия</h3>
     <p id="newWarn" role="alert" hidden>Тече партия. Ако започнете нова, тя ще приключи и няма да можете да я продължите по-късно.</p>
     <label class="server-only">Вашето име (за записа)</label><input class="server-only" id="fName" placeholder="напр. Иван">
+    <label class="chk" id="fRecLbl" hidden><input type="checkbox" id="fRec" checked> Игра със същото тесте като преглежданата партия</label>
     <label class="chk" id="fSameLbl" hidden><input type="checkbox" id="fSame"> Същото тесте като в текущата партия, реванш с разменени места</label>
     <label>Място</label>
     <select id="fSeat"><option value="0">Първи (червен)</option><option value="1">Втори (син)</option></select>
@@ -1373,13 +1380,21 @@ function syncEnd() {
   $("endKofi").innerHTML = kofiHtml() + feedbackHtml();
   $("pairSum").textContent = pairText();
 }
-// 同じ山札でМястоを入れ替えたもう1局（このブラウザの最近の対局から）があれば、2局のОбщоを出す
+// 同じ山札のほかの対局と点数を比べる: 元にしたХодове（再生から「Игра с това тесте」）があればその点、
+// なければこのブラウザの最近の対局から、Мястоを入れ替えた局は2局のОбщо、同じМястоの局は前回の点
 function pairText() {
-  const r = G.record, deck = JSON.stringify(r.deck);
-  const o = recentGames().map(g => g.rec).find(x => x && x.human_seat !== r.human_seat && JSON.stringify(x.deck) === deck);
-  if (!o) return "";
-  const ph = r.scores[r.human_seat] + o.scores[o.human_seat], pa = r.scores[1 - r.human_seat] + o.scores[1 - o.human_seat];
-  return `Сбор от 2 партии със същото тесте и разменени места: Вие ${ph} − ${pa} ИИ`;
+  const r = G.record, deck = JSON.stringify(r.deck), same = x => x && JSON.stringify(x.deck) === deck && JSON.stringify(x.moves) !== JSON.stringify(r.moves);
+  if (same(compareRec)) { const o = compareRec, a = o.scores[o.human_seat], b = o.scores[1 - o.human_seat]; return `Изходна партия (същото тесте): човек ${a} − ${b} ИИ`; }
+  const recent = recentGames().map(g => g.rec).filter(same);
+  const o = recent.find(x => x.human_seat !== r.human_seat);
+  if (o) {
+    const ph = r.scores[r.human_seat] + o.scores[o.human_seat], pa = r.scores[1 - r.human_seat] + o.scores[1 - o.human_seat];
+    return `Сбор от 2 партии със същото тесте и разменени места: Вие ${ph} − ${pa} ИИ`;
+  }
+  const p = recent[0];
+  if (!p) return "";
+  const a = p.scores[p.human_seat], b = p.scores[1 - p.human_seat];
+  return `Предишна партия със същото тесте и място: Вие ${a} − ${b} ИИ`;
 }
 // 閉じたら上の帯に「Резултат и следваща партия」を出す（Esc で閉じたときの close は少し遅れて届くので、ボタンではその場で出す）
 function endClosed() { if (G && G.over && !G.replay) $("btnEndOpen").hidden = false; }
@@ -1559,6 +1574,7 @@ function refresh() {
   const cb = $("coachBox");
   cb.hidden = !G.last_coach || !!G.replay;
   if (G.last_coach) cb.textContent = lastCoachText();
+  $("rpDeck").hidden = !(window.LOCAL_API && G.replay);
   $("btnRematch").hidden = $("btnRematchBar").hidden = $("rematchBox").hidden = !G.over || !!G.replay || !lastForm;
   const nb = $("nextBox"), showNext = !!(G.over && !G.replay);
   if (showNext && nb.hidden) {  // 出すたびに前回の設定を入れる（Мястоは前の対局と入れ替えて先後を交互に）
@@ -1874,7 +1890,9 @@ $("navRemain").onclick = () => showTab("remain");
 $("navMenu").onclick = () => $("newRow").scrollIntoView({behavior: "smooth", block: "center"});
 $("btnNew").onclick = () => {
   $("fSeed").value = Math.floor(Math.random()*1e6);
-  $("fSameLbl").hidden = !lastForm || !G || !!(G.replay && !liveKept); $("fSame").checked = false;
+  $("fSameLbl").hidden = !lastForm || !G || !!G.replay; $("fSame").checked = false;
+  recDeck = recDeckNext; recDeckNext = null;
+  $("fRecLbl").hidden = !recDeck; $("fRec").checked = true;
   // 対局の途中なら、消えることを知らせ、Отказを選んだ状態で開く（「Потвърди」のつもりの押し間違いで対局を消さない）
   // Преглед中でも、裏に途中の対局が残っていれば同じ（Спри прегледаと戻るが、新しく始めると消える）
   const mid = playing() || liveKept;
@@ -1885,7 +1903,11 @@ $("btnNew").onclick = () => {
 $("btnRand").onclick = () => { $("fSeed").value = Math.floor(Math.random()*1e6); $("fSame").checked = false; };
 $("btnCancel").onclick = () => dlg.close();
 $("newForm").addEventListener("submit", () => {
-  lastForm = {name: $("fName").value, seed: +$("fSeed").value, human_seat: +$("fSeat").value, level: $("fLevel").value, coach: $("fCoach").checked};
+  // 同じ山札: 再生中のХодовеの山札（fRec）か、今の対局がХодовеの山札ならその山札（fSame）。どちらでもなければシードから作る
+  const deck = !$("fRecLbl").hidden && $("fRec").checked && recDeck ? recDeck.deck
+    : $("fSame").checked && lastForm && lastForm.deck ? lastForm.deck : null;
+  compareRec = deck ? (!$("fRecLbl").hidden && $("fRec").checked && recDeck ? recDeck : compareRec) : null;
+  lastForm = {name: $("fName").value, seed: +$("fSeed").value, human_seat: +$("fSeat").value, level: $("fLevel").value, coach: $("fCoach").checked, deck};
   store.set("cc_name", lastForm.name); store.set("cc_level", lastForm.level); store.set("cc_coach", lastForm.coach ? "1" : "0");
   start(lastForm);
 });
@@ -1893,7 +1915,7 @@ $("newForm").addEventListener("submit", () => {
 function nextToForm() { $("fSeat").value = $("nSeat").value; $("fLevel").value = $("nLevel").value; $("fCoach").checked = $("nCoach").checked; }
 $("nextBox").addEventListener("submit", e => {
   e.preventDefault(); nextToForm(); endDlg.close();
-  $("fSeed").value = Math.floor(Math.random()*1e6);
+  $("fSeed").value = Math.floor(Math.random()*1e6); $("fSame").checked = false; recDeck = null;  // 新しい山札で
   $("newForm").requestSubmit();
 });
 $("btnNextMore").onclick = () => { nextToForm(); endDlg.close(); $("btnNew").click(); };
@@ -2045,6 +2067,18 @@ $("rpRange").oninput = e => { rpStop(); replayGoto(+e.target.value); };
 $("btnOpenRec").onclick = showRecent;
 $("btnRecFile").onclick = () => { $("recDlg").close(); $("recFile").click(); };
 $("rpLink").onclick = e => replayRec && copyReplayLink(replayRec, e.target);
+// Игра със същото тесте като преглежданата партия（2026-12 satou「過去のХодовеやПартии на играчитеから、同じ山札で対戦できるといい」）。
+// 「Нова партия」の窓を、同じ山札にチェックを入れ、ХодовеのЧовекと同じМясто・同じ強さで開く（Мястоは入れ替えてもよい）
+// recDeckNext: 次に開く窓で選ばせるХодове、recDeck: 開いている窓で選べるХодове、compareRec: 今の対局の元のХодове（Край на игратаで点数を比べる）
+let recDeckNext = null, recDeck = null, compareRec = null;
+$("rpDeck").onclick = () => {
+  if (!replayRec) return;
+  recDeckNext = replayRec;
+  $("btnNew").click();
+  $("fSeat").value = String(replayRec.human_seat === 1 ? 1 : 0);
+  const lv = $("fLevel").querySelector(`option[value="${replayRec.level}"]`);
+  if (lv && !lv.disabled) $("fLevel").value = replayRec.level;
+};
 $("rpClose").onclick = async () => {
   rpStop(); clearHash(); replayRec = null; liveKept = false; const st = await api("/api/replay_close");
   if (st) { setState(st); fitAll(false, G.last_ai && [G.last_ai]); }
@@ -2100,7 +2134,7 @@ async function init() {
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
   if (await openFromHash()) return;
   const st = await api("/api/state");
-  if (st) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach}; setState(st); fitAll(false); }
+  if (st) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
   else { setHint("Натиснете „Нова партия“"); $("btnNew").click(); }
 }
 window.addEventListener("resize", resize);

@@ -266,5 +266,11 @@
  "タイルの順番はそのままで先手・後手を入れ替え。運の差なしでAIと比べられます": "Stejné pořadí karet, prohozená místa: srovnejte se s AI bez štěstí při tahu",
  "今の対局と同じ山札で、席を入れ替えて再戦する": "Stejný balíček jako v aktuální hře, odveta s prohozenými místy",
  "同じ山札で席を入れ替えた2局の合計: あなた ${ph} − ${pa} AI": "Součet 2 her se stejným balíčkem a prohozenými místy: vy ${ph} − ${pa} AI",
- "「同じ山札で席替え再戦」は、タイルの出る順番をそのままに、AIと先手・後手を入れ替えてもう一度指します。終局の窓と「新しい対局」の窓から選べます。同じタイルをAIならどう使ったかと比べると、運に左右されずに上達できます。": "„Odveta: stejné karty, prohozená místa“ odehraje stejné pořadí karet znovu, jen si vy a AI prohodíte začínajícího a druhého hráče. Vyberte ji v okně na konci hry nebo v okně „Nová hra“. Když porovnáte, jak AI použila stejné karty, zlepšíte se bez štěstí při tahu."
+ "「同じ山札で席替え再戦」は、タイルの出る順番をそのままに、AIと先手・後手を入れ替えてもう一度指します。終局の窓と「新しい対局」の窓から選べます。同じタイルをAIならどう使ったかと比べると、運に左右されずに上達できます。": "„Odveta: stejné karty, prohozená místa“ odehraje stejné pořadí karet znovu, jen si vy a AI prohodíte začínajícího a druhého hráče. Vyberte ji v okně na konci hry nebo v okně „Nová hra“. Když porovnáte, jak AI použila stejné karty, zlepšíte se bez štěstí při tahu.",
+ "この棋譜と同じタイルの順番で、自分も指してみる（席は選べます）": "Zahrajte si sami stejné pořadí karet jako v této hře (místo si vyberete)",
+ "この山札で対局する": "Hrát s tímto balíčkem",
+ "再生中の棋譜と同じ山札で対局する": "Hrát se stejným balíčkem jako přehrávaná hra",
+ "元の棋譜（同じ山札）: 人 ${a} − ${b} AI": "Původní hra (stejný balíček): člověk ${a} − ${b} AI",
+ "同じ山札・同じ席の前の対局: あなた ${a} − ${b} AI": "Předchozí hra se stejným balíčkem a místem: vy ${a} − ${b} AI",
+ "棋譜の再生中は「この山札で対局する」で、その棋譜と同じタイルの順番で指せます（みんなの対局の棋譜でも使えます）。終局すると元の棋譜の点数と並べて出ます。": "Při přehrávání hry vám „Hrát s tímto balíčkem“ umožní zahrát si stejné pořadí karet (funguje i s partiemi všech). Na konci se vedle vašeho výsledku ukáže výsledek původní hry."
 }
