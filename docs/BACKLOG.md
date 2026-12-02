@@ -285,8 +285,10 @@
 - 実行: research-run.yml の r034-habits-0〜11-20261201（4局ずつ）、r034-quiz-20261201
 
 ## R-036 Kaggle の無料 GPU（T4×2）で自己対戦・学習を回す
-- 状態: 次
+- 状態: 保留
+- 保留の理由: Kaggle の GPU（T4×2）の一括実行が順番待ちのまま始まらない（2026-12-01 の3回とも Queued、最長5時間45分、Kaggle 全体の混雑）。2026-12-05 に一度試し直す。それまでは PC の GTX 1070 が主力（R-035）。
 - 優先: 1
 - 完了条件: GitHub Actions（kaggle.yml）から Kaggle Notebooks の GPU でコマンドを動かし、結果を research-results に残せる。試運転でシャラクソンヌの網の計算の速さを CPU と GPU で比べて docs/EXPERIMENTS.md に書く。R-035 の学習ができたら1日1回・約4時間（週30時間の枠の中）で自動起動する。
 - 手がかり: 2026-12-01 satou「Kaggle を使ってみる」。規約は個人・非商用の機械学習のみ、アカウント1つ、ノートは非公開（動画を収益化するときは規約を確かめ直す）。T4×2・週約30時間・1回12時間・CPU 4コア・RAM 29GB。秘密 KAGGLE_API_TOKEN。
-- 実行: kaggle.yml の k001-bench-20261201
+- 実行: kaggle.yml の k001〜k003-bench-20261201（k001 は CLI の six 不足、k002・k003 は Queued のまま）
+- 結果: 仕組み（kaggle.yml・kaggle/runner.py・scripts/kaggle_job.py、PR #326・#327・#337）はできた。GPU は1秒も使えていない。PC の実測（R-035 のスレッド）では GTX 1070 だけで1日 約3,300局（1手64回で約7,800局、小さい網で約2万局）。
