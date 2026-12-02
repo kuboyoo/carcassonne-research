@@ -1,0 +1,7 @@
+{
+ "強い（自己対戦で学んだ線形評価のAI {name}{adopted}。1手数秒）": "Kuat (AI belajar mandiri dengan evaluasi linear {name}{adopted}; beberapa detik per langkah)",
+ "、{date} 採用": ", dipakai sejak {date}",
+ "標準（NNUE 風の評価つきの軽い探索。1手1秒ほど）": "Standar (pencarian lebih ringan dengan evaluasi gaya NNUE; sekitar 1 detik per langkah)",
+ "やさしい（目先の点だけを見る練習相手）": "Mudah (lawan latihan yang hanya melihat poin langsung)",
+ "最強: シャラクソンヌ（深層強化学習AI。WebGPU が必要、1手10秒以内）": "Terkuat: Sharakusonne (AI pembelajaran penguatan mendalam; perlu WebGPU, di bawah 10 detik per langkah)"
+}

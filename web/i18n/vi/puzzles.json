@@ -1,0 +1,316 @@
+{
+ "s0t48": {
+  "src": "a2ad5aefb9f1",
+  "title": "Khép thành phố hay con đường?",
+  "prompt": "Bạn là Xanh. Bạn rút được mảnh có cạnh thành phố và ngã tư. Mảnh này có thể hoàn thành thành phố hoặc con đường của bạn.",
+  "explain": [
+   "Đáp án là khép thành phố nơi bạn có hai meeple. Tính cả mảnh vừa đặt, nó thành thành phố 8 mảnh có 2 huy hiệu, được (8 + 2) × 2 = 20 điểm ngay khi hoàn thành. Cả hai meeple cũng trở về.",
+   "Ba nước còn lại đặt mảnh vào cùng ô nhưng xoay khác hướng. Mỗi nước khép con đường 3 mảnh thành 4 mảnh, được 4 điểm.",
+   "Hoàn thành thành phố cũng cho nông dân trên cánh đồng giáp nó (ở đây là của Đỏ) 3 điểm lúc cuối ván. Dù trừ đi phần đó, khép thành phố vẫn tốt hơn nhiều."
+  ],
+  "lesson": "Khi có thể hoàn thành nhiều thứ, hãy so điểm trước. Thành phố hoàn thành được 2 mỗi mảnh (và 2 mỗi huy hiệu); con đường được 1 mỗi mảnh.",
+  "notes": [
+   "Thành phố 8 mảnh hoàn thành, được 20 điểm. Cả hai meeple trở về.",
+   "Con đường hoàn thành, được 4 điểm. Thành phố lớn vẫn dang dở.",
+   "Con đường hoàn thành, được 4 điểm. Thành phố lớn vẫn dang dở.",
+   "Con đường hoàn thành, được 4 điểm. Thành phố lớn vẫn dang dở."
+  ]
+ },
+ "s18t15": {
+  "src": "383f41c411b2",
+  "title": "Thành phố chưa ai chiếm",
+  "prompt": "Bạn là Đỏ. Trên bàn có một mẩu thành phố nhỏ chưa ai chiếm.",
+  "explain": [
+   "Đậy thành phố đó bằng mảnh vừa rút sẽ hoàn thành thành phố 2 mảnh. Đặt meeple lên phần thành phố của mảnh và bạn được 4 điểm ngay.",
+   "Meeple trong thành phố đã hoàn thành trở về ngay, nên dùng nó chẳng tốn gì. Bạn có thể đặt mảnh y như vậy rồi đặt nông dân lên cánh đồng, nhưng nông dân không trở về cho đến hết ván.",
+   "Khi một thành phố chưa ai chiếm chỉ còn một mảnh là hoàn thành, nước cơ bản là đặt meeple lên đó và lấy điểm."
+  ],
+  "lesson": "Đặt meeple lên thành phố hay con đường ngay khi bạn hoàn thành nó: bạn được điểm và meeple về ngay. Điểm đó gần như miễn phí.",
+  "notes": [
+   "Thành phố nhỏ hoàn thành, được 4 điểm. Meeple về ngay.",
+   "Nông dân trên cánh đồng. Tạm thời đáng 3 điểm, và meeple không bao giờ trở về.",
+   "Mở một thành phố mới. Vẫn cần thêm mảnh mới hoàn thành.",
+   "Chỉ đặt mảnh. Không có điểm."
+  ]
+ },
+ "s0t58": {
+  "src": "52c8e2fa0ce8",
+  "title": "Đặt tu viện ở đâu?",
+  "prompt": "Bạn là Xanh, đã cuối ván. Bạn rút được tu viện có đường. Bạn còn 2 meeple trong tay.",
+  "explain": [
+   "Tu viện hoàn thành khi cả 8 ô xung quanh được lấp, được 9 điểm. Nếu chưa xong khi kết thúc, nó được 1 + số mảnh xung quanh.",
+   "Ở vị trí đúng, 7 ô xung quanh đã được lấp, nên tu sĩ đáng 8 điểm ngay khi đặt, và thêm một mảnh nữa là hoàn thành. Ứng viên còn lại chỉ có 4 ô xung quanh được lấp, và vào lúc cuối ván thế này có lẽ sẽ không lấp đầy được.",
+   "Đặt ở đây cũng nối cánh đồng có nông dân của bạn với cánh đồng có nông dân của Đỏ, thành 1 đấu 1. Bằng nhau thì cả hai được đủ điểm, nên bạn cũng được cánh đồng 6 điểm."
+  ],
+  "lesson": "Hãy xây tu viện ở nơi xung quanh đã được lấp. Khi đó tu sĩ gần như chắc chắn ghi điểm.",
+  "notes": [
+   "Có tu sĩ. Giờ đáng 8 điểm, và thêm một mảnh là hoàn thành (9).",
+   "Cùng vị trí nhưng không có tu sĩ. Bạn chỉ được phần cánh đồng hòa.",
+   "Vị trí chỉ có 4 ô xung quanh được lấp. Tạm thời đáng 5 điểm."
+  ]
+ },
+ "s9t30": {
+  "src": "fc97248c6013",
+  "title": "Còn một meeple",
+  "prompt": "Bạn là Xanh, còn một meeple trong tay. Bạn rút được mảnh có thành phố ở đúng một cạnh.",
+  "explain": [
+   "Mở thành phố mới rất hấp dẫn, nhưng đáp án là không đặt meeple và khép thành phố 3 mảnh của bạn.",
+   "Tính cả mảnh vừa đặt, nó thành thành phố 4 mảnh có 2 huy hiệu: (4 + 2) × 2 = 12 điểm. Meeple trong thành phố cũng trở về, nên bạn sẽ có 2 meeple trong tay.",
+   "Các nước còn lại dùng meeple cuối cùng để mở thành phố mới. Tạm thời chỉ đáng 1 điểm, và meeple bị kẹt đến khi thành phố hoàn thành."
+  ],
+  "lesson": "Khi thiếu meeple, hãy lấy chúng về bằng cách hoàn thành công trình. Điểm và meeple cùng trở về.",
+  "notes": [
+   "Thành phố hoàn thành, được 12 điểm, và meeple trở về. Nông dân của Đỏ được 3, nhưng vẫn đáng.",
+   "Mở thành phố mới bằng meeple cuối cùng. Tạm thời được 1 điểm.",
+   "Mở thành phố mới bằng meeple cuối cùng. Tạm thời được 1 điểm.",
+   "Mở thành phố mới bằng meeple cuối cùng. Tạm thời được 1 điểm."
+  ]
+ },
+ "s23t43": {
+  "src": "c1da2a605fdd",
+  "title": "Tận dụng tu viện có đường",
+  "prompt": "Bạn là Đỏ. Bạn rút được tu viện có đường. Con đường của bạn đã dài 7 mảnh. Bạn còn 1 meeple trong tay.",
+  "explain": [
+   "Ở ô đúng, con đường của tu viện chặn đầu con đường 7 mảnh của bạn, hoàn thành con đường 8 mảnh được 8 điểm.",
+   "Đồng thời bạn có thể đặt tu sĩ vào tu viện. Quanh vị trí này đã lấp 7 ô, nên đáng 8 điểm. Dù dùng meeple cuối cùng, meeple trên đường trở về, nên lượt sau bạn vẫn có meeple.",
+   "Bạn có thể đặt ở ô bên cạnh và chỉ lấy tu viện, nhưng con đường sẽ dang dở. Hãy tìm vị trí mà một mảnh mang lại cho bạn hai thứ."
+  ],
+  "lesson": "Vị trí mà một mảnh vừa hoàn thành công trình vừa cho phép đặt meeple mới là đặc biệt mạnh.",
+  "notes": [
+   "Con đường hoàn thành, được 8 điểm, và tu sĩ đáng thêm 8.",
+   "Con đường hoàn thành, được 8 điểm. Tu viện bỏ trống.",
+   "Tu viện đáng 8 điểm, nhưng con đường vẫn dang dở."
+  ]
+ },
+ "s29t30": {
+  "src": "18a0e2dd6406",
+  "title": "Thành phố hoàn thành được ngay",
+  "prompt": "Bạn là Xanh. Bạn rút được mảnh có thành phố ở đúng một cạnh. Bên trái là thành phố có huy hiệu và meeple của bạn, còn một mảnh là khép.",
+  "explain": [
+   "Đáp án là khép thành phố bên trái. Tính cả mảnh vừa đặt, thành phố 4 mảnh có 1 huy hiệu hoàn thành, được ngay (4 + 1) × 2 = 10 điểm.",
+   "Bạn không còn meeple trong tay, nhưng meeple trong thành phố đã hoàn thành trở về, nên từ lượt sau bạn lại đặt được.",
+   "Các nước còn lại chỉ mở rộng một thành phố thêm một mảnh và lượt này không được điểm."
+  ],
+  "lesson": "Trước hết, hãy tìm thứ có thể hoàn thành ngay. Bạn được điểm, và meeple cũng trở về.",
+  "notes": [
+   "Thành phố 4 mảnh có 1 huy hiệu hoàn thành, được 10 điểm. Meeple trở về.",
+   "Chỉ mở rộng một thành phố thêm một mảnh. Lượt này 0 điểm.",
+   "Chỉ mở rộng một thành phố thêm một mảnh. Lượt này 0 điểm.",
+   "Chỉ mở rộng một thành phố thêm một mảnh. Lượt này 0 điểm."
+  ]
+ },
+ "s33t32": {
+  "src": "1e2cea964761",
+  "title": "Khi không còn meeple",
+  "prompt": "Bạn là Xanh. Bạn rút được mảnh có cạnh thành phố và ngã ba. Cả bạn và đối thủ đều không còn meeple trong tay.",
+  "explain": [
+   "Đáp án là khép thành phố có huy hiệu nơi có meeple của bạn. Thành phố 3 mảnh có 1 huy hiệu hoàn thành, được (3 + 1) × 2 = 8 điểm, và một meeple trở về.",
+   "Không có meeple thì không thể mở thành phố hay con đường mới. Hoàn thành công trình để lấy meeple về là cách khắc phục nhanh nhất.",
+   "Đặt ở cuối con đường của đối thủ sẽ hoàn thành con đường của Đỏ và cho họ 3 điểm."
+  ],
+  "lesson": "Khi không còn meeple trong tay, hãy hoàn thành công trình có meeple của bạn để lấy một con về.",
+  "notes": [
+   "Thành phố 3 mảnh có 1 huy hiệu hoàn thành, được 8 điểm. Một meeple trở về.",
+   "Chỉ hoàn thành một con đường ngắn không ai chiếm. 0 điểm.",
+   "Hoàn thành con đường của đối thủ, cho họ 3 điểm.",
+   "Không hoàn thành gì. Lượt này 0 điểm."
+  ]
+ },
+ "s44t24": {
+  "src": "9025928713f2",
+  "title": "Hoàn thành tu viện hay thành phố?",
+  "prompt": "Bạn là Xanh. Bạn rút được mảnh có cạnh thành phố và đường cong. 7 trong 8 ô quanh tu viện của bạn đã được lấp, và thành phố nhỏ của bạn cũng có thể khép bằng thêm một mảnh.",
+  "explain": [
+   "Đáp án là lấp ô cuối cùng quanh tu viện. Tu viện hoàn thành, được 9 điểm, và meeple trở về.",
+   "Khép thành phố nhỏ cũng được điểm, nhưng đó là thành phố 2 mảnh không huy hiệu, nên chỉ được 2 × 2 = 4 điểm. 9 điểm của tu viện nhiều hơn.",
+   "Nước này còn khiến quanh tu viện kia của bạn, ngay bên dưới, chỉ còn đúng một ô trống."
+  ],
+  "lesson": "Khi có thể hoàn thành hai thứ, hãy so điểm. Tu viện hoàn thành đáng 9 điểm.",
+  "notes": [
+   "Tu viện hoàn thành, được 9 điểm. Meeple trở về.",
+   "Thành phố 2 mảnh hoàn thành, được 4 điểm.",
+   "Chỉ mở rộng một thành phố. Lượt này 0 điểm.",
+   "Chỉ kéo dài một con đường. Lượt này 0 điểm."
+  ]
+ },
+ "s60t17": {
+  "src": "fa7495778ae6",
+  "title": "Khiến thành phố đối thủ không thể hoàn thành",
+  "prompt": "Bạn là Đỏ, không còn meeple trong tay. Gần phía trên bàn, Xanh có meeple ở hai thành phố. Thành phố bên phải (2 mảnh, 1 huy hiệu) chỉ cần thêm một mảnh là hoàn thành.",
+  "explain": [
+   "Đáp án là đặt mảnh ngay dưới thành phố của Xanh ở góc trên bên trái, kéo thành phố đó vào ô trống bên phải nó. Khi đó ô này cần một mảnh có đường ở trên, thành phố bên phải, cánh đồng ở dưới và thành phố bên trái, và không còn mảnh nào hình như vậy trong túi.",
+   "Ô đó là cửa mở cuối cùng của thành phố bên phải của Xanh. Trước nước của bạn, còn 2 mảnh trong túi lấp được nó, và nếu rút được, Xanh sẽ hoàn thành thành phố, lấy điểm và meeple về. Sau nước này, cả thành phố bên phải lẫn thành phố bên trái vừa được kéo dài đều không bao giờ hoàn thành được. 2 meeple của Xanh nằm trên bàn đến hết ván.",
+   "Thành phố bên trái lớn thêm một mảnh, nhưng thành phố chưa hoàn thành chỉ được 1 điểm mỗi mảnh lúc cuối, nên dự kiến của Xanh chỉ tăng 1. Các lựa chọn khác chỉ kéo dài một thành phố nhỏ của Đỏ thêm một mảnh. Khi không còn meeple và ít cách ghi điểm, cách đặt chặn thành phố và meeple của đối thủ rất hiệu quả."
+  ],
+  "lesson": "Biến cửa mở của thành phố đối thủ thành ô mà không mảnh nào còn lại lấp được, thành phố đó sẽ không bao giờ hoàn thành. Meeple của họ cũng không bao giờ trở về.",
+  "notes": [
+   "Cả hai thành phố của Xanh giờ không thể hoàn thành. 2 meeple của Xanh không bao giờ trở về.",
+   "Mở rộng một thành phố của Đỏ thêm một mảnh (2 cạnh mở). Thành phố của Xanh vẫn chỉ còn một mảnh là hoàn thành.",
+   "Mở rộng một thành phố của Đỏ thêm một mảnh (2 cạnh mở). Thành phố của Xanh vẫn chỉ còn một mảnh là hoàn thành.",
+   "Mở rộng một thành phố của Đỏ thêm một mảnh (2 cạnh mở). Thành phố của Xanh vẫn chỉ còn một mảnh là hoàn thành."
+  ]
+ },
+ "s93t44": {
+  "src": "25cdb722620d",
+  "title": "Phát triển thành phố bằng cách khép cửa mở",
+  "prompt": "Bạn là Xanh, không còn meeple trong tay. Bạn rút được mảnh thành phố chéo có huy hiệu. Xanh có meeple ở hai thành phố: một ở góc trên bên trái (2 mảnh, 1 huy hiệu) và một ở dưới cùng (3 mảnh, 1 huy hiệu).",
+  "explain": [
+   "Đáp án là đặt mảnh ngay bên trái thành phố góc trên bên trái. Ô đó có cạnh thành phố ở hai phía, và chỉ 5 mảnh trong túi khớp được. Mảnh bạn vừa rút là một trong số đó.",
+   "Thành phố góc trên bên trái thành 4 mảnh với 2 huy hiệu. Nó còn nhập luôn một mẩu thành phố chưa ai chiếm bên dưới, và số cạnh mở giảm từ 2 xuống 1. Trong túi còn 13 mảnh khớp với cửa mở cuối cùng, nên đã gần hoàn thành.",
+   "Đặt mảnh vào thành phố dưới cùng cũng khiến nó thành 4 mảnh với 2 huy hiệu, nhưng vẫn còn 4 cạnh mở và còn xa mới hoàn thành. Khi không còn meeple trong tay, nên phát triển thành phố sắp hoàn thành được để lấy meeple về."
+  ],
+  "lesson": "Khi cùng một mảnh có thể mở rộng thành phố ở nhiều chỗ, hãy chọn chỗ làm giảm cạnh mở (lấp cái lỗ khó lấp mà ít mảnh khớp). Thành phố gần hoàn thành hơn, và điểm cùng meeple về sớm hơn.",
+  "notes": [
+   "Thành phố góc trên bên trái thành 4 mảnh, 2 huy hiệu, chỉ còn 1 cạnh mở (13 mảnh khớp).",
+   "Thành phố dưới cùng thành 4 mảnh, 2 huy hiệu, vẫn còn 4 cạnh mở.",
+   "Thành phố dưới cùng thành 4 mảnh, 2 huy hiệu, vẫn còn 4 cạnh mở.",
+   "Thành phố dưới cùng thành 4 mảnh, 2 huy hiệu, vẫn còn 4 cạnh mở."
+  ]
+ },
+ "s81t29": {
+  "src": "ca6b2d02f747",
+  "title": "Cùng một ô, xoay hướng nào?",
+  "prompt": "Bạn là Đỏ, còn một meeple trong tay. Bạn rút được mảnh có thành phố ở một góc và đường cong. Ở góc trên bên phải có một mẩu thành phố một mảnh chưa ai chiếm.",
+  "explain": [
+   "Đáp án là gắn mảnh vào mẩu thành phố ở góc trên bên phải, tạo thành thành phố 2 mảnh, và đặt meeple vào thành phố đó. Xoay mảnh sao cho cửa mở của thành phố hướng về ô trống phía trên, nơi xung quanh không có mảnh nào khác.",
+   "Ô phía trên chỉ có một điều kiện là cạnh thành phố, nên 23 mảnh trong túi khớp được. Nếu xoay cùng mảnh đó cho cửa mở hướng xuống, ô bên dưới có điều kiện ở ba phía (trên, dưới và trái), nên chỉ 3 mảnh khớp. Meeple trong thành phố khó hoàn thành sẽ vắng mặt trong tay bạn rất lâu.",
+   "Bạn có thể đặt mảnh y như vậy mà không đặt meeple, hoặc kéo dài thành phố của Đỏ ở góc trên bên trái thêm một mảnh, nhưng cả hai cách đều bỏ lỡ cơ hội chiếm thành phố mới bằng meeple cuối cùng."
+  ],
+  "lesson": "Trên cùng một ô, hướng xoay quyết định thành phố dễ hoàn thành đến đâu. Hãy hướng cửa mở của thành phố về khoảng trống ít mảnh xung quanh: nhiều mảnh sẽ khớp hơn, nên dễ khép hơn.",
+  "notes": [
+   "Meeple trong thành phố 2 mảnh, cửa mở hướng về ô trống phía trên (23 mảnh khớp).",
+   "Cùng cách đặt nhưng không có meeple. Thành phố vẫn chưa có chủ.",
+   "Kéo dài thành phố góc trên bên trái của Đỏ thành 2 mảnh. Không có meeple.",
+   "Meeple trong thành phố 2 mảnh, cửa mở hướng về ô bên dưới (chỉ 3 mảnh khớp)."
+  ]
+ },
+ "s97t53": {
+  "src": "0f471a36e006",
+  "title": "Chiếm trọn thành phố lớn đang chia chung",
+  "prompt": "Bạn là Đỏ, không còn meeple trong tay. Thành phố lớn ở dưới (9 mảnh, 4 huy hiệu) có một meeple Đỏ và một meeple Xanh. Ngay bên dưới là một thành phố nhỏ (2 mảnh, 1 huy hiệu) có meeple Đỏ.",
+  "explain": [
+   "Đáp án là đặt mảnh giữa thành phố lớn và thành phố nhỏ của Đỏ, nối hai thành phố lại. Thành phố một mảnh chưa ai chiếm bên cạnh cũng được nhập vào, tạo thành thành phố 13 mảnh với 5 huy hiệu.",
+   "Thành phố sau khi nối có 2 meeple Đỏ và 1 meeple Xanh. Chỉ bên có nhiều meeple hơn mới được điểm thành phố, nên giờ nó thuộc riêng Đỏ. Dù ván kết thúc lúc này, thành phố chưa hoàn thành được 1 mỗi mảnh và 1 mỗi huy hiệu, nên riêng Đỏ được 18 điểm còn Xanh không được gì. Trước nước này, cả Đỏ và Xanh đều sẽ được 13 điểm từ thành phố 9 mảnh, 4 huy hiệu.",
+   "Các lựa chọn khác chỉ kéo dài một thành phố nhỏ chưa ai chiếm ở phía bên phải thêm một mảnh."
+  ],
+  "lesson": "Trong thành phố chia chung, hãy nối một thành phố khác có meeple của bạn vào để chiếm đa số. Từ thế hòa (cả hai được đủ điểm), bạn có thể khiến phần của đối thủ về 0.",
+  "notes": [
+   "Tạo thành phố 13 mảnh với 5 huy hiệu, Đỏ 2 đấu Xanh 1, nên chỉ Đỏ được điểm. Dự kiến của Xanh giảm 13.",
+   "Chỉ mở rộng một thành phố chưa ai chiếm thành 2 mảnh.",
+   "Chỉ mở rộng một thành phố chưa ai chiếm thành 2 mảnh.",
+   "Chỉ mở rộng một thành phố chưa ai chiếm thành 2 mảnh."
+  ]
+ },
+ "eg_1004_g2_p68": {
+  "src": "36b8f43f66b6",
+  "title": "Chặn chỗ lội ngược dòng",
+  "prompt": "Bạn là Đỏ, và cả hai người đều hết meeple. Tỉ số là 52–39, và nếu ván kết thúc lúc này sẽ là 89–88, nên bạn chỉ dẫn một điểm. Còn hai mảnh (một tu viện và một thành phố có đường). Đối thủ rút một mảnh, mảnh còn lại đến tay bạn làm mảnh cuối.",
+  "explain": [
+   "Đáp án là đặt đường cong ở rìa bên phải. Không có điểm nào thay đổi, nhưng mảnh thành phố có đường không còn khớp với ô ngay phía trên nó nữa.",
+   "Với các nước khác, nếu đối thủ rút được thành phố có đường, họ sẽ đặt vào ô đó và hoàn thành một thành phố nhỏ. Thành phố đó giáp cánh đồng có nông dân của Xanh (3 thành phố đã hoàn thành), nên Xanh được thêm 3 và thắng 91–89. Nếu họ rút được tu viện thì bạn vẫn thắng, nên khả năng thắng là 50%.",
+   "Sau nước đáp án, dù đối thủ rút mảnh nào cũng không còn cách lội ngược dòng, và ván kết thúc 90–89 cho bạn. Khả năng thắng 100%."
+  ],
+  "lesson": "Khi dẫn trước ở tàn cuộc, đừng lo nhiều về điểm của mình; trước hết hãy đóng những chỗ mà các mảnh còn lại của đối thủ có thể lật ngược ván đấu.",
+  "notes": [
+   "Mảnh thành phố có đường không thể đặt phía trên nữa, nên chỗ lội ngược dòng đã mất. Khả năng thắng 100%.",
+   "Không thay đổi điểm. Nếu họ rút được mảnh thành phố có đường, cánh đồng của Xanh được thêm 3 và bạn thua. Khả năng thắng 50%.",
+   "Không thay đổi điểm. Nếu họ rút được mảnh thành phố có đường, cánh đồng của Xanh được thêm 3 và bạn thua. Khả năng thắng 50%."
+  ]
+ },
+ "eg_1002_g17_p68": {
+  "src": "5d40d46c00e4",
+  "title": "Thành phố nhỏ thắng thành phố lớn",
+  "prompt": "Bạn là Đỏ, không còn meeple trong tay. Tỉ số là 28–50, và nếu ván kết thúc lúc này sẽ là 68–82, nên bạn đang bị dẫn. Trong túi còn hai mảnh (xem danh sách bên dưới). Đối thủ rút một trong hai, mảnh còn lại đến tay bạn làm mảnh cuối.",
+  "explain": [
+   "Đáp án là hoàn thành thành phố nhỏ của Đỏ gần phía trên (3 mảnh, 2 huy hiệu). Nó thành thành phố 4 mảnh, 2 huy hiệu, được 12 điểm, và meeple của Đỏ trong đó trở về tay bạn. Con đường trên mảnh mới cũng kéo dài sang phải.",
+   "Nếu đối thủ rút được thành phố chéo có huy hiệu, mảnh cuối của bạn là đường cong. Đặt nó ở cuối con đường đó (ngay bên phải ô đáp án) và đặt meeple vừa về lên đường: con đường 5 mảnh được 5 điểm. Cánh đồng nhỏ có nông dân của bạn cũng nối với cánh đồng giáp hai thành phố đã hoàn thành, được thêm 3 điểm, nên ván kết thúc 83–82 và bạn thắng. Nếu đối thủ rút được đường cong, mảnh thành phố chéo cuối cùng không giúp gì và bạn thua 75–83. Khả năng thắng 50%.",
+   "Hoàn thành thành phố lớn của Đỏ ở rìa trái (8 mảnh, 3 huy hiệu) được ngay 22 điểm. Nhưng thành phố đó cũng giáp cánh đồng có nông dân của Xanh, nên dự kiến của Xanh tăng 6. Mảnh cuối của bạn không tạo được cơ hội lội ngược dòng, và bạn thua 83–88 dù mảnh nào đến."
+  ],
+  "lesson": "Hoàn thành công trình lớn nhất chưa chắc đã đúng. Ở tàn cuộc, hãy tính đường lấy lại meeple cho mảnh cuối, và số điểm mà việc hoàn thành mang lại cho nông dân của đối thủ.",
+  "notes": [
+   "Hoàn thành thành phố 4 mảnh, 2 huy hiệu, được 12. Meeple trở về cho mảnh cuối. Khả năng thắng 50%.",
+   "Được ngay 22 điểm, nhưng cho nông dân của Xanh 6. Bạn thua dù mảnh nào đến.",
+   "Chỉ thêm 1 điểm vào dự kiến của bạn. Không có cách tạo cơ hội lội ngược dòng."
+  ]
+ },
+ "eg_1001_g35_p68": {
+  "src": "7c1c6c03e484",
+  "title": "Bảo vệ chỗ hợp nhất",
+  "prompt": "Bạn là Đỏ, và cả hai người đều hết meeple. Tỉ số là 43–57, và nếu ván kết thúc lúc này sẽ là 79–83, nên bạn đang bị dẫn. Mảnh của bạn có thành phố ở đúng một cạnh. Còn hai mảnh (một đường cong và một thành phố có đường); đối thủ rút một mảnh, mảnh còn lại đến tay bạn làm mảnh cuối.",
+  "explain": [
+   "Đáp án là ô ngay dưới đầu bên phải của thành phố nhỏ của Đỏ (3 mảnh). Không có điểm nào thay đổi, nhưng đường cong không còn khớp với ô trống ngay bên trái nó (giữa thành phố nhỏ của Đỏ và thành phố lớn của Xanh).",
+   "Nếu đối thủ rút được đường cong, mảnh cuối của bạn là thành phố có đường. Đặt nó vào ô trống đó: thành phố của Đỏ nối với thành phố 7 mảnh của Xanh thành thành phố 11 mảnh có một meeple Đỏ và một meeple Xanh. Số meeple bằng nhau thì cả hai được đủ điểm, nên Đỏ từ 4 lên 15 (+11) và Xanh từ 10 lên 15 (+5). Ván kết thúc 90–88 cho bạn. Nếu đối thủ rút được thành phố có đường, đường cong cuối cùng không làm được gì và bạn thua 79–83. Khả năng thắng 50%.",
+   "Với các nước khác, nếu đối thủ rút được đường cong, họ sẽ đặt vào ô đáp án và thành phố có đường không còn khớp với ô trống. Bạn thua dù mảnh nào đến."
+  ],
+  "lesson": "Chỗ có thể chen vào thành phố lớn của đối thủ là mầm mống lội ngược dòng ở tàn cuộc. Hãy kiểm tra các mảnh còn lại và tạo hình sao cho đối thủ không chặn được.",
+  "notes": [
+   "Đường cong không còn lấp được ô trống, nên mảnh cuối của bạn có thể nối các thành phố. Khả năng thắng 50%.",
+   "Thêm một mảnh quanh tu viện, được 1 điểm. Chỗ nối bị chặn, và bạn thua dù mảnh nào đến.",
+   "Thêm một mảnh quanh tu viện, được 1 điểm. Chỗ nối bị chặn, và bạn thua dù mảnh nào đến."
+  ]
+ },
+ "eg_1001_g26_p68": {
+  "src": "6c6778dc1f68",
+  "title": "Gom hai nông dân lại trước",
+  "prompt": "Bạn là Đỏ, và cả hai người đều hết meeple. Tỉ số là 30–41, và nếu ván kết thúc lúc này sẽ là 66–73, nên bạn đang bị dẫn. Mảnh của bạn là tu viện có đường (bạn không có meeple để đặt). Còn hai mảnh; đối thủ rút một mảnh, mảnh còn lại đến tay bạn làm mảnh cuối.",
+  "explain": [
+   "Đáp án là vị trí ở góc trên bên trái nối hai cánh đồng có nông dân của Đỏ. Cánh đồng sau khi nối có hai nông dân Đỏ. Chưa có điểm nào thay đổi.",
+   "Nếu đối thủ rút được mảnh toàn thành phố, mảnh cuối của bạn là đường cong. Đặt nó ngay bên trái ô đáp án: nó nối cánh đồng hai nông dân của bạn với cánh đồng ngay bên dưới, nơi Xanh có một nông dân (2 thành phố đã hoàn thành, 6 điểm). Chỉ bên có nhiều nông dân hơn mới được điểm cánh đồng, nên cánh đồng sau khi nối (3 thành phố đã hoàn thành, 9 điểm) thuộc riêng Đỏ. Đỏ được thêm 3 và Xanh mất 6, ván kết thúc 69–67 cho bạn. Nếu đối thủ rút được đường cong, mảnh thành phố cuối không làm được gì và bạn thua 66–73. Khả năng thắng 50%.",
+   "Với các nước khác, ngay cả đường cong cuối cùng cũng không chiếm được cánh đồng của Xanh, và bạn thua 66–73 dù mảnh nào đến."
+  ],
+  "lesson": "Nông dân là cuộc chơi về số lượng. Dù hết meeple, hãy nối các nông dân của mình vào một cánh đồng trước; khi đó mảnh cuối có thể chiếm cánh đồng của đối thủ.",
+  "notes": [
+   "Nối các cánh đồng có nông dân Đỏ thành một với 2 nông dân. Đường cong cuối cùng khi đó chiếm được cánh đồng của Xanh. Khả năng thắng 50%.",
+   "Dự kiến không đổi, và không có cách tạo cơ hội lội ngược dòng.",
+   "Dự kiến không đổi, và không có cách tạo cơ hội lội ngược dòng."
+  ]
+ },
+ "eg_1002_g11_p67": {
+  "src": "545c84dc32d0",
+  "title": "Meeple cuối cùng dành cho đa số trên cánh đồng",
+  "prompt": "Bạn là Xanh, còn 1 meeple trong tay (Đỏ không còn). Bạn dẫn 33–31, nhưng nếu ván kết thúc lúc này bạn sẽ thua 70–78. Cánh đồng lớn (4 thành phố đã hoàn thành, 12 điểm) có một nông dân Đỏ và một nông dân Xanh. Còn hai mảnh; đối thủ rút một mảnh, mảnh còn lại đến tay bạn làm mảnh cuối.",
+  "explain": [
+   "Đáp án là đặt đường cong lên cánh đồng nhỏ bên trái và đặt meeple cuối cùng ở đó làm nông dân. Cánh đồng đó chưa giáp thành phố đã hoàn thành nào, nên tạm thời đáng 0 điểm.",
+   "Nếu đối thủ rút được mảnh thành phố hẹp, mảnh cuối của bạn là tu viện. Đặt nó ngay trên ô đáp án: cánh đồng của bạn nối với cánh đồng lớn, giờ có 2 nông dân Xanh và 1 nông dân Đỏ. 12 điểm của nó thuộc riêng Xanh, dự kiến của Đỏ giảm 12, và ván kết thúc 70–66 cho Xanh. Nếu đối thủ rút được tu viện, mảnh thành phố hẹp cuối cùng không làm được gì và bạn thua 71–79. Khả năng thắng 50%.",
+   "Đặt meeple lên đường thêm 4 vào dự kiến của bạn, nhưng cánh đồng lớn vẫn hòa 1 đấu 1, và bạn thua dù mảnh nào đến."
+  ],
+  "lesson": "Hãy dùng meeple cuối cùng để chiếm đa số ở một cánh đồng lớn đang hòa, đừng dùng cho vài điểm đường.",
+  "notes": [
+   "Có nông dân, nên tu viện cuối cùng có thể nối vào cánh đồng lớn. Khả năng thắng 50%.",
+   "Meeple trên đường, dự kiến +4. Cánh đồng vẫn hòa, và bạn thua dù mảnh nào đến.",
+   "Thêm một mảnh quanh cả hai tu viện, mỗi cái +1. Bạn thua dù mảnh nào đến."
+  ]
+ },
+ "hg_32fb2c41_p68": {
+  "src": "70640b4291a5",
+  "title": "Meeple cuối cùng: đặt lên tu viện?",
+  "prompt": "Bài này lấy từ một ván đấu với người. Bạn là Đỏ, còn 1 meeple trong tay (Xanh cũng còn 1). Tỉ số là 58–53, nhưng nếu ván kết thúc lúc này bạn sẽ thua 93–107. Bạn rút được tu viện không có đường. Còn hai mảnh (một đường cong và một mảnh có một cạnh thành phố); đối thủ rút một mảnh, mảnh còn lại đến tay bạn làm mảnh cuối.",
+  "explain": [
+   "Đáp án là đặt tu viện vào ô trống ở góc trên bên phải (4 trong 8 ô xung quanh đã được lấp) và đặt meeple cuối cùng lên đó làm tu sĩ. Riêng tu sĩ đã đáng 5 điểm.",
+   "Mấu chốt là ô trống cách hai ô về bên trái. Nếu đường cong đến cuối và bạn đặt vào đó, cánh đồng của bạn được nối lại và thêm 15 điểm (cánh đồng của Xanh thêm 3). Nếu đối thủ rút được mảnh thành phố, đường cong đến tay bạn. Có tu sĩ, ván kết thúc 116–110 (116–113 ngay cả khi đối thủ đặt meeple cuối cùng lên một thành phố) và bạn lội ngược dòng thành công. Nếu đối thủ rút được đường cong, mảnh thành phố cuối cùng không nối được cánh đồng và bạn thua 101–107. Khả năng thắng 50%.",
+   "Nếu đặt tu viện vào cùng ô nhưng giữ meeple, nối cánh đồng theo cách tương tự sẽ kết thúc 111–113 sau khi đối thủ đặt meeple cuối cùng lên một thành phố. Thiếu 5 điểm của tu sĩ, bạn thiếu 2 điểm, và thua dù mảnh nào đến. Trong ván thật, người chơi đã đi tiếp mà không đặt meeple ở đây."
+  ],
+  "lesson": "Ở tàn cuộc, meeple để lại trong tay được 0 điểm. Ngay cả vài điểm chắc chắn cũng có thể là khoảng cách của một trận lội ngược dòng.",
+  "notes": [
+   "Tu sĩ, +5. Nếu đối thủ rút được mảnh thành phố, đường cong cuối cùng nối cánh đồng của bạn và bạn thắng. Khả năng thắng 50%.",
+   "Cùng ô nhưng không có meeple. Nối cánh đồng vẫn thiếu 2 điểm, và bạn thua dù mảnh nào đến.",
+   "Tu sĩ ở ô trống phía dưới. Bạn thua dù mảnh nào đến (khả năng thắng 0%)."
+  ]
+ },
+ "hg_0165c01d_p70": {
+  "src": "118c1d690aba",
+  "title": "Mảnh cuối, meeple cuối",
+  "prompt": "Bài này lấy từ một ván đấu với người. Bạn là Đỏ, còn 1 meeple trong tay (Xanh không còn). Tỉ số là 59–28, và nếu ván kết thúc lúc này bạn dẫn 95–84, nên chiến thắng đã chắc chắn. Bạn rút được mảnh cuối cùng của ván, một đường cong.",
+  "explain": [
+   "Đáp án là đặt đường cong vào ô trống ở góc trên bên phải và đặt meeple cuối cùng lên cánh đồng làm nông dân. Chỉ riêng việc đặt mảnh đã thêm 2 cho con đường và 1 cho tu viện của bạn. Cánh đồng của nông dân giáp một thành phố đã hoàn thành, nên được thêm 3. Ván kết thúc 101–84, cách biệt 17 điểm.",
+   "Sau mảnh cuối không còn lượt nào. Meeple để lại trong tay được 0 điểm, còn meeple trên bàn được điểm lúc kết thúc nếu bạn chiếm đa số ở đó, kể cả trên con đường, thành phố, tu viện chưa hoàn thành hay trên cánh đồng. Nếu còn chỗ đặt, đặt vẫn hơn.",
+   "Cùng ô mà không có meeple, ván kết thúc 98–84 (14 điểm). Đặt meeple lên đường ở ô trống phía dưới bên trái thì kết thúc 99–84 (15 điểm). Trong ván thật, người chơi đã kết thúc mà không đặt meeple."
+  ],
+  "lesson": "Ngay cả với mảnh cuối, hãy đặt meeple trong tay. Meeple không được đặt lúc kết thúc được 0 điểm.",
+  "notes": [
+   "Cùng ô với nông dân, +3. Kết thúc với cách biệt 17 điểm.",
+   "Cùng ô, không có meeple. Kết thúc với cách biệt 14 điểm.",
+   "Meeple trên đường ở ô trống phía dưới bên trái. Kết thúc với cách biệt 15 điểm."
+  ]
+ }
+}

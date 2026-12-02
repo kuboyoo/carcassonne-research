@@ -1,0 +1,12 @@
+{
+ "カルカソンヌ講座 | カルカソンヌ入門": "Carcassonne kurss | Carcassonne pamati",
+ "ボードゲーム「カルカソンヌ」を4章で学ぶ講座。ルール入門、戦略ガイド、強いAIに学ぶコツ、次の一手クイズ。": "Četru nodaļu kurss par galda spēli Carcassonne: noteikumi, stratēģija, spēcīgā MI padomi un nākamā gājiena viktorīna.",
+ "カルカソンヌ<span>講座</span>": "Carcassonne <span>kurss</span>",
+ "ルールを知らないところから、強いAIのような打ち方まで、4つの章で順に進みます。各章の終わりに次の章へのリンクがあります。": "Četras nodaļas ved no noteikumu nezināšanas līdz spēlei kā spēcīgam MI. Katras nodaļas beigās ir saite uz nākamo.",
+ "<a href=\"rules.html\"><b>1章 ルール入門</b><small>手番の流れ、タイルとミープルの置き方、点の数え方を図で説明します。</small></a>": "<a href=\"rules.html\"><b>1. nodaļa: Noteikumi</b><small>Kā notiek gājiens, kā izlikt lauciņus un sekotājus un kā skaitīt punktus – ar attēliem.</small></a>",
+ "<a href=\"strategy.html\"><b>2章 戦略ガイド</b><small>ルールを覚えたら次はここ。点差で考える土台、タイルの内訳、埋まりにくい穴、序盤・中盤・終盤の方針、よくある失敗、用語集。</small></a>": "<a href=\"strategy.html\"><b>2. nodaļa: Stratēģija</b><small>Kad noteikumi zināmi, nāc šurp: domāšana punktu starpībā, lauciņu sastāvs, grūti aizpildāmi caurumi, plāni katrai fāzei, biežākās kļūdas un terminu vārdnīca.</small></a>",
+ "<a href=\"ai_tips.html\"><b>3章 強いAIに学ぶコツ</b><small>強いAI同士の対局を集計して分かった、初心者がまねしやすい打ち方。</small></a>": "<a href=\"ai_tips.html\"><b>3. nodaļa: MI padomi</b><small>Spēcīgā MI paradumi, ko iesācēji var viegli pārņemt, pamatoti ar skaitļiem.</small></a>",
+ "<a href=\"quiz.html\"><b>4章 次の一手クイズ</b><small>入門編から実戦編まで。AIならどこに置くかを当てて、解説を読みます。</small></a>": "<a href=\"quiz.html\"><b>4. nodaļa: Nākamā gājiena viktorīna</b><small>No iesācēja līdz pieredzējušam. Uzmini, kur MI liktu lauciņu, un izlasi skaidrojumu.</small></a>",
+ "<a href=\"play.html\"><b>仕上げ AIと対戦</b><small>初心者モードで対戦すると、自分の手のあとにAIならどこに置いたかと何点損したかが出ます。「読み」ボタンでは、深層学習のAIが見た勝率と形勢も確かめられます。</small></a>": "<a href=\"play.html\"><b>Noslēgumā: spēlē pret MI</b><small>Iesācēja režīmā pēc katra tava gājiena redzi, kur lauciņu būtu licis MI un cik punktu tu zaudēji. Poga „Vērtējums” parāda, kā dziļās mācīšanās MI vērtē pozīciju un tavas uzvaras izredzes.</small></a>",
+ "急ぐ人は、1章のあと2章の「まず覚える5つ」だけ読んで、4章の入門編に進んでもかまいません。慣れてきたら3章と4章の実戦編へ。": "Steidzies? Pēc 1. nodaļas izlasi tikai \"Pieci pirmie principi\" 2. nodaļā un ej uz 4. nodaļas iesācēju kopu. Pie 3. nodaļas un pieredzējušo viktorīnas atgriezies vēlāk."
+}

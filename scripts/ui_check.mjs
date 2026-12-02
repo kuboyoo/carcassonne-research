@@ -19,7 +19,7 @@
 //   - ほかの言語のページ（docs/en/・docs/de/ …、play.html のあるフォルダ）も点検する。その言語のブラウザ（en-US・de-DE …）で開く。
 //     対局の途中・終局・棋譜5000局の重い点検は日本語・英語だけ（言語によらない作りなので）
 //   - 言語の自動切り替え: en-US のブラウザでトップを開くと英語版へ、ja-JP で英語版を開くと日本語版へ、
-//     de-DE ならドイツ語版へ、対応していない言語（sv-SE）なら英語版へ移る。言語メニューで選んだ言語を覚える
+//     de-DE ならドイツ語版へ、対応していない言語（sw-KE）なら英語版へ移る。言語メニューで選んだ言語を覚える
 
 import http from "node:http";
 import fs from "node:fs";
@@ -69,7 +69,11 @@ const LANG_DIRS = fs
   .filter((e) => e.isDirectory() && fs.existsSync(path.join(DOCS, e.name, "play.html")))
   .map((e) => e.name)
   .sort();
-const LOCALES = { en: "en-US", pt: "pt-BR", "zh-hans": "zh-CN", "zh-hant": "zh-TW", ko: "ko-KR" };
+const LOCALES = {
+  en: "en-US", pt: "pt-BR", "zh-hans": "zh-CN", "zh-hant": "zh-TW", ko: "ko-KR", cs: "cs-CZ", el: "el-GR",
+  nb: "nb-NO", da: "da-DK", sv: "sv-SE", uk: "uk-UA", et: "et-EE", ca: "ca-ES", sl: "sl-SI", sr: "sr-RS",
+  hi: "hi-IN", bn: "bn-BD", fa: "fa-IR", ur: "ur-PK", vi: "vi-VN", ms: "ms-MY", ar: "ar-EG",
+};
 const langDir = (file) => LANG_DIRS.find((d) => file.startsWith(d + "/")) || "";
 // そのページの言語のブラウザ設定
 const localeOf = (file) => {
@@ -690,7 +694,9 @@ async function main() {
     ["ja-JP", "en/learn/quiz.html", "learn/quiz.html"],
     ["ja-JP", "index.html", "index.html"],
     ["ja-JP", "learn/", "learn/"],
-    ["sv-SE", "learn/strategy.html", "en/learn/strategy.html"],
+    ["sw-KE", "learn/strategy.html", "en/learn/strategy.html"],
+    // ノルウェー語は no・nn と送るブラウザもある（ブークモール版へ）
+    ...(LANG_DIRS.includes("nb") ? [["no-NO", "learn/rules.html", "nb/learn/rules.html"]] : []),
     ...LANG_DIRS.filter((d) => d !== "en").map((d) => [localeOf(d + "/"), "learn/strategy.html", `${d}/learn/strategy.html`]),
     ...LANG_DIRS.filter((d) => d !== "en").map((d) => [localeOf(d + "/"), "en/play.html", `${d}/play.html`]),
     // 古い URL（2026-11-24 に講座 learn/・研究 research/ へ移した）は転送ページで新しい置き場所へ

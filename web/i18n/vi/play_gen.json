@@ -1,0 +1,7 @@
+{
+ "強い（自己対戦で学んだ線形評価のAI {name}{adopted}。1手数秒）": "Mạnh (AI tự đấu với đánh giá tuyến tính {name}{adopted}; vài giây mỗi nước)",
+ "、{date} 採用": ", áp dụng từ {date}",
+ "標準（NNUE 風の評価つきの軽い探索。1手1秒ほど）": "Tiêu chuẩn (tìm kiếm nhẹ với đánh giá kiểu NNUE; khoảng 1 giây mỗi nước)",
+ "やさしい（目先の点だけを見る練習相手）": "Dễ (đối thủ luyện tập chỉ nhìn điểm trước mắt)",
+ "最強: シャラクソンヌ（深層強化学習AI。WebGPU が必要、1手10秒以内）": "Mạnh nhất: Sharakusonne (AI học tăng cường sâu; cần WebGPU, dưới 10 giây mỗi nước)"
+}

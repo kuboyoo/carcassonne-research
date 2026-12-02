@@ -1,0 +1,10 @@
+{
+ "カルカソンヌの研究 | カルカソンヌ入門": "Carcassonne-kutatás | Carcassonne-kalauz",
+ "強いAIどうし・人とAIのカルカソンヌの対局を集計して分かったこと。データ、みんなの対局、研究ノート。": "Amit MI–MI és ember–MI Carcassonne-játszmákból megtudtunk: adatok, közösségi játszmák és kutatási jegyzetek.",
+ "カルカソンヌを<span>研究する</span>": "A <span>Carcassonne</span> kutatása",
+ "このプロジェクトで作った強いAIどうしの対局と、対戦ページで人がAIと指した対局を集計して分かったことをまとめています。": "Eredmények a projektben készült erős MI-k egymás elleni játszmáiból és azokból a játszmákból, amelyeket a játékosok a játékoldalon az MI ellen játszottak.",
+ "<a href=\"stats.html\"><b>データで見る</b><small>先手はどれくらい有利？ 点はどこから来る？ 強いAI同士の対局から測ったデータと、チェス・囲碁など他のゲームとの比較。</small></a>": "<a href=\"stats.html\"><b>Számokban</b><small>Mekkora a kezdőjátékos előnye? Honnan jönnek a pontok? Adatok erős MI–MI játszmákból, összevetve a sakkal, a góval és más játékokkal.</small></a>",
+ "<a href=\"games.html\"><b>みんなの対局</b><small>ほかの人がAIと指した対局を、盤面で一手ずつ再生して見られます。</small></a>": "<a href=\"games.html\"><b>Közösségi játszmák</b><small>Mások MI elleni játszmáinak visszajátszása lépésről lépésre a táblán.</small></a>",
+ "<a href=\"games.html#findings\"><b>研究ノート</b><small>人との対局から分かった、人が外しやすい局面と悪手の傾向。</small></a>": "<a href=\"games.html#findings\"><b>Kutatási jegyzetek</b><small>Ember–MI játszmákból: mely állásokat rontják el gyakran a játékosok, és melyek a tipikus hibák.</small></a>",
+ "研究の手順と、効かなかった試みも含めた記録は <a href=\"https://github.com/satou-aaaaa/carcassonne-research\">GitHub のリポジトリ</a> にあります。": "A kutatás menete – a nem működő ötletekkel együtt – a <a href=\"https://github.com/satou-aaaaa/carcassonne-research\">GitHub-tárolóban</a> olvasható."
+}

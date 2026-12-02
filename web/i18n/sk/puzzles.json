@@ -1,0 +1,316 @@
+{
+ "s0t48": {
+  "src": "a2ad5aefb9f1",
+  "title": "Uzavrieť mesto, alebo cestu?",
+  "prompt": "Ste Modrý. Potiahli ste kartičku s okrajom mesta a križovatkou. Touto kartičkou môžete dokončiť buď svoje mesto, alebo svoju cestu.",
+  "explain": [
+   "Správne je uzavrieť mesto, v ktorom máte dve figúrky. Spolu s priloženou kartičkou z neho bude mesto z 8 kartičiek s 2 erbmi, ktoré v okamihu dokončenia získa (8 + 2) × 2 = 20 bodov. Vrátia sa aj obe figúrky.",
+   "Ostatné tri ťahy prikladajú kartičku na to isté pole v iných otočeniach. Každý uzavrie cestu z 3 kartičiek na 4 kartičky, za 4 body.",
+   "Dokončenie mesta dá na konci 3 body aj sedliakovi na lúke, ktorá sa ho dotýka (tu Červenému). Aj po odpočítaní je uzavretie mesta oveľa lepšie."
+  ],
+  "lesson": "Keď môžete dokončiť viac vecí, najprv porovnajte body. Dokončené mesto dá 2 za kartičku (a 2 za erb); cesta 1 za kartičku.",
+  "notes": [
+   "Mesto z 8 kartičiek sa dokončí za 20 bodov. Obe figúrky sa vrátia.",
+   "Cesta sa dokončí za 4 body. Veľké mesto zostane nedokončené.",
+   "Cesta sa dokončí za 4 body. Veľké mesto zostane nedokončené.",
+   "Cesta sa dokončí za 4 body. Veľké mesto zostane nedokončené."
+  ]
+ },
+ "s18t15": {
+  "src": "383f41c411b2",
+  "title": "Mesto, ktoré nikomu nepatrí",
+  "prompt": "Ste Červený. Na ploche je malý kúsok mesta, ktorý si zatiaľ nikto neobsadil.",
+  "explain": [
+   "Ak týmto mestom zakončíte potiahnutou kartičkou, dokončíte mesto z 2 kartičiek. Postavte figúrku na mestskú časť svojej kartičky a hneď získate 4 body.",
+   "Figúrka v dokončenom meste sa hneď vráti, takže jej použitie nič nestojí. Kartičku by ste mohli priložiť rovnako a namiesto toho dať sedliaka na lúku, no sedliak sa vráti až na konci hry.",
+   "Keď neobsadenému mestu chýba do dokončenia jedna kartička, základným ťahom je postaviť naň figúrku a jednoducho zobrať body."
+  ],
+  "lesson": "Postavte figúrku na mesto alebo cestu v ťahu, ktorým ich dokončíte: získate body a figúrka sa hneď vráti. Tie body sú v podstate zadarmo.",
+  "notes": [
+   "Malé mesto sa dokončí za 4 body. Figúrka sa hneď vráti.",
+   "Sedliak na lúke. Zatiaľ hodnota 3 body a figúrka sa už nevráti.",
+   "Začne nové mesto. Na dokončenie potrebuje ešte ďalšie kartičky.",
+   "Iba priloží kartičku. Žiadne body."
+  ]
+ },
+ "s0t58": {
+  "src": "52c8e2fa0ce8",
+  "title": "Kde postaviť kláštor?",
+  "prompt": "Ste Modrý, partia sa blíži ku koncu. Potiahli ste kláštor s cestou. V zásobe máte 2 figúrky.",
+  "explain": [
+   "Kláštor je dokončený, keď sú zaplnené všetky okolité polia (8), a získa 9 bodov. Ak zostane na konci nedokončený, získa 1 + počet okolitých kartičiek.",
+   "Na správnom mieste je už 7 okolitých polí zaplnených, takže mních má hneď po umiestnení hodnotu 8 bodov a jedna ďalšia kartička kláštor dokončí. Druhý kandidát má zaplnené len 4 susedné polia a takto neskoro v partii sa okolie pravdepodobne nezaplní.",
+   "Priložením sem navyše spojíte lúku s vaším sedliakom s lúkou so sedliakom Červeného, takže sedliaci budú 1 proti 1. Pri rovnosti dostanú obaja plný počet bodov, takže získate aj lúku za 6 bodov."
+  ],
+  "lesson": "Kláštory stavajte tam, kde je okolie už zaplnené. Mních potom takmer isto získa body.",
+  "notes": [
+   "S mníchom. Teraz hodnota 8 bodov a jedna ďalšia kartička ho dokončí (9).",
+   "To isté miesto, ale bez mnícha. Získate len vyrovnanú lúku.",
+   "Miesto len so 4 zaplnenými susednými poliami. Zatiaľ hodnota 5 bodov."
+  ]
+ },
+ "s9t30": {
+  "src": "fc97248c6013",
+  "title": "Posledná figúrka",
+  "prompt": "Ste Modrý a v zásobe vám zostala jedna figúrka. Potiahli ste kartičku s mestom iba na jednom okraji.",
+  "explain": [
+   "Láka začať nové mesto, no správne je figúrku neumiestniť a uzavrieť svoje mesto z 3 kartičiek.",
+   "Spolu s priloženou kartičkou z neho bude mesto zo 4 kartičiek s 2 erbmi: (4 + 2) × 2 = 12 bodov. Vráti sa aj figúrka z mesta, takže budete mať v zásobe 2.",
+   "Ostatné ťahy použijú vašu poslednú figúrku na založenie nového mesta. To má zatiaľ hodnotu len 1 bod a figúrka uviazne, kým sa mesto nedokončí."
+  ],
+  "lesson": "Keď vám chýbajú figúrky, získajte ich späť dokončením niečoho. Body aj figúrky sa vrátia spolu.",
+  "notes": [
+   "Mesto sa dokončí za 12 bodov a figúrka sa vráti. Sedliak Červeného získa 3, ale aj tak sa to oplatí.",
+   "Založí nové mesto s vašou poslednou figúrkou. Zatiaľ hodnota 1 bod.",
+   "Založí nové mesto s vašou poslednou figúrkou. Zatiaľ hodnota 1 bod.",
+   "Založí nové mesto s vašou poslednou figúrkou. Zatiaľ hodnota 1 bod."
+  ]
+ },
+ "s23t43": {
+  "src": "c1da2a605fdd",
+  "title": "Ako využiť kláštor s cestou",
+  "prompt": "Ste Červený. Potiahli ste kláštor s cestou. Vaša cesta sa rozrástla na 7 kartičiek. V zásobe máte 1 figúrku.",
+  "explain": [
+   "Na správnom poli cesta kláštora uzavrie koniec vašej cesty zo 7 kartičiek a dokončí cestu z 8 kartičiek za 8 bodov.",
+   "Zároveň môžete do kláštora postaviť mnícha. Okolo tohto miesta je zaplnených 7 polí, takže má hodnotu 8 bodov. Hoci použijete poslednú figúrku, figúrka z cesty sa vráti, takže v ďalšom ťahu budete figúrku stále mať.",
+   "Mohli by ste kartičku priložiť na susedné pole a vziať len kláštor, no cesta by zostala nedokončená. Hľadajte miesta, kde vám jedna kartička prinesie dve veci."
+  ],
+  "lesson": "Mimoriadne silné je miesto, kde jedna kartička niečo dokončí a zároveň vám umožní umiestniť novú figúrku.",
+  "notes": [
+   "Cesta sa dokončí za 8 bodov a mních má hodnotu ďalších 8.",
+   "Cesta sa dokončí za 8 bodov. Kláštor zostane prázdny.",
+   "Kláštor má hodnotu 8 bodov, ale cesta zostane nedokončená."
+  ]
+ },
+ "s29t30": {
+  "src": "18a0e2dd6406",
+  "title": "Mesto, ktoré môžete dokončiť hneď teraz",
+  "prompt": "Ste Modrý. Potiahli ste kartičku s mestom iba na jednom okraji. Vľavo je mesto s erbom a vašou figúrkou, ktorému do uzavretia chýba jedna kartička.",
+  "explain": [
+   "Správne je uzavrieť mesto vľavo. Spolu s priloženou kartičkou sa dokončí mesto zo 4 kartičiek s 1 erbom a hneď získa (4 + 1) × 2 = 10 bodov.",
+   "V zásobe ste nemali žiadne figúrky, ale figúrka z dokončeného mesta sa vráti, takže od ďalšieho ťahu môžete znova umiestňovať.",
+   "Ostatné ťahy iba zväčšia mesto o jednu kartičku a v tomto ťahu nezískajú nič."
+  ],
+  "lesson": "Najprv hľadajte niečo, čo môžete dokončiť hneď teraz. Získate body a vráti sa vám aj figúrka.",
+  "notes": [
+   "Mesto zo 4 kartičiek s 1 erbom sa dokončí za 10 bodov. Figúrka sa vráti.",
+   "Iba zväčší mesto o jednu kartičku. V tomto ťahu 0 bodov.",
+   "Iba zväčší mesto o jednu kartičku. V tomto ťahu 0 bodov.",
+   "Iba zväčší mesto o jednu kartičku. V tomto ťahu 0 bodov."
+  ]
+ },
+ "s33t32": {
+  "src": "1e2cea964761",
+  "title": "Keď nemáte figúrky",
+  "prompt": "Ste Modrý. Potiahli ste kartičku s okrajom mesta a rázcestím. Ani vy, ani súper nemáte v zásobe žiadne figúrky.",
+  "explain": [
+   "Správne je uzavrieť mesto s erbom, v ktorom je vaša figúrka. Mesto z 3 kartičiek s 1 erbom sa dokončí za (3 + 1) × 2 = 8 bodov a jedna figúrka sa vráti.",
+   "Bez figúrok nemôžete zakladať nové mestá ani cesty. Najrýchlejšie riešenie je niečo dokončiť a figúrku získať späť.",
+   "Priloženie na koniec cesty súpera dokončí cestu Červeného a dá mu 3 body."
+  ],
+  "lesson": "Keď nemáte v zásobe žiadne figúrky, dokončite objekt so svojou figúrkou a získajte ju späť.",
+  "notes": [
+   "Mesto z 3 kartičiek s 1 erbom sa dokončí za 8 bodov. Jedna figúrka sa vráti.",
+   "Iba dokončí krátku cestu, ktorá nikomu nepatrí. 0 bodov.",
+   "Dokončí cestu súpera a dá mu 3 body.",
+   "Nič nedokončí. V tomto ťahu 0 bodov."
+  ]
+ },
+ "s44t24": {
+  "src": "9025928713f2",
+  "title": "Dokončiť kláštor, alebo mesto?",
+  "prompt": "Ste Modrý. Potiahli ste kartičku s okrajom mesta a zakrivenou cestou. Okolo vášho kláštora je zaplnených 7 z 8 polí a aj vaše malé mesto sa dá uzavrieť jednou ďalšou kartičkou.",
+  "explain": [
+   "Správne je zaplniť posledné pole okolo kláštora. Kláštor sa dokončí za 9 bodov a figúrka sa vráti.",
+   "Aj uzavretie malého mesta prinesie body, ale je to mesto z 2 kartičiek bez erbu, takže 2 × 2 = 4 body. 9 bodov za kláštor je viac.",
+   "Tento ťah navyše nechá okolo vášho druhého kláštora hneď pod ním len jedno prázdne pole."
+  ],
+  "lesson": "Keď môžete dokončiť dve veci, porovnajte body. Dokončený kláštor má hodnotu 9.",
+  "notes": [
+   "Kláštor sa dokončí za 9 bodov. Figúrka sa vráti.",
+   "Mesto z 2 kartičiek sa dokončí za 4 body.",
+   "Iba zväčší mesto. V tomto ťahu 0 bodov.",
+   "Iba predĺži cestu. V tomto ťahu 0 bodov."
+  ]
+ },
+ "s60t17": {
+  "src": "fa7495778ae6",
+  "title": "Znemožnite dokončenie mesta súpera",
+  "prompt": "Ste Červený a v zásobe nemáte žiadne figúrky. V hornej časti plochy má Modrý figúrky v dvoch mestách. Tomu vpravo (2 kartičky, 1 erb) chýba do dokončenia len jedna kartička.",
+  "explain": [
+   "Správne je priložiť kartičku tesne pod mesto Modrého vľavo hore, čím sa toto mesto rozšíri do prázdneho poľa napravo od neho. To pole potom potrebuje kartičku s cestou hore, mestom vpravo, lúkou dole a mestom vľavo, a kartička takého tvaru už v kôpke nezostala.",
+   "Toto pole bolo posledným otvorom mesta Modrého vpravo. Pred vaším ťahom ho mohli zaplniť 2 kartičky v kôpke a potiahnutie jednej z nich by Modrému umožnilo mesto dokončiť a získať body aj figúrku späť. Po tomto ťahu sa už nikdy nedokončí ani mesto vpravo, ani rozšírené mesto vľavo hore. Obe figúrky Modrého zostanú na ploche až do konca.",
+   "Mesto vľavo hore sa zväčší o jednu kartičku, ale nedokončené mesto má na konci hodnotu 1 bod za kartičku, takže odhad Modrého stúpne len o 1. Ostatné možnosti iba predĺžia niektoré z malých miest Červeného o kartičku. Keď nemáte figúrky a máte málo možností bodovať, dobre funguje umiestnenie, ktoré zastaví mestá a figúrky súpera."
+  ],
+  "lesson": "Premeňte otvor mesta súpera na pole, ktoré nezaplní žiadna zvyšná kartička, a to mesto sa už nikdy nedokončí. Ani jeho figúrky sa už nevrátia.",
+  "notes": [
+   "Ani jedno mesto Modrého sa už nedá dokončiť. Obe figúrky Modrého sa už nevrátia.",
+   "Predĺži mesto Červeného o jednu kartičku (2 otvorené okraje). Mestu Modrého stále chýba do dokončenia jedna kartička.",
+   "Predĺži mesto Červeného o jednu kartičku (2 otvorené okraje). Mestu Modrého stále chýba do dokončenia jedna kartička.",
+   "Predĺži mesto Červeného o jednu kartičku (2 otvorené okraje). Mestu Modrého stále chýba do dokončenia jedna kartička."
+  ]
+ },
+ "s93t44": {
+  "src": "25cdb722620d",
+  "title": "Zväčšujte mesto uzatváraním otvorov",
+  "prompt": "Ste Modrý a v zásobe nemáte žiadne figúrky. Potiahli ste diagonálnu mestskú kartičku s erbom. Modrý má figúrky v dvoch mestách: v jednom vľavo hore (2 kartičky, 1 erb) a v jednom dole (3 kartičky, 1 erb).",
+  "explain": [
+   "Správne je priložiť kartičku tesne naľavo od mesta vľavo hore. To pole malo okraje mesta na dvoch stranách a pasovalo by doň len 5 kartičiek z kôpky. Vami potiahnutá kartička je jednou z nich.",
+   "Mesto vľavo hore bude mať 4 kartičky a 2 erby. Pohltí aj neobsadený kúsok mesta pod ním a jeho otvorené okraje klesnú z 2 na 1. V kôpke je 13 kartičiek, ktoré pasujú do posledného otvoru, takže dokončenie sa blíži.",
+   "Priloženie kartičky k mestu dole z neho tiež urobí mesto zo 4 kartičiek s 2 erbmi, ale zostanú mu 4 otvorené okraje a od dokončenia bude ďaleko. Keď nemáte figúrky v zásobe, oplatí sa zväčšovať mesto, ktoré čoskoro dokončíte, a získať figúrku späť."
+  ],
+  "lesson": "Keď môže tá istá kartička rozšíriť mesto na viacerých miestach, zvoľte to, ktoré zníži počet otvorených okrajov (zaplní nepríjemnú dieru, do ktorej pasuje málo kartičiek). Mesto bude bližšie k dokončeniu a body aj figúrka sa vrátia skôr.",
+  "notes": [
+   "Mesto vľavo hore bude mať 4 kartičky, 2 erby a len 1 otvorený okraj (pasuje 13 kartičiek).",
+   "Mesto dole bude mať 4 kartičky, 2 erby a stále 4 otvorené okraje.",
+   "Mesto dole bude mať 4 kartičky, 2 erby a stále 4 otvorené okraje.",
+   "Mesto dole bude mať 4 kartičky, 2 erby a stále 4 otvorené okraje."
+  ]
+ },
+ "s81t29": {
+  "src": "ca6b2d02f747",
+  "title": "To isté pole, ako otočiť?",
+  "prompt": "Ste Červený a v zásobe vám zostala jedna figúrka. Potiahli ste kartičku s mestom v jednom rohu a zakrivenou cestou. Vpravo hore je kúsok mesta z jednej kartičky, ktorý si nikto neobsadil.",
+  "explain": [
+   "Správne je priložiť kartičku ku kúsku mesta vpravo hore, čím vznikne mesto z 2 kartičiek, a postaviť do neho svoju figúrku. Kartičku otočte tak, aby otvor mesta smeroval k prázdnemu poľu hore, okolo ktorého nie sú iné kartičky.",
+   "Pole hore má len jednu podmienku, okraj mesta, takže doň pasuje 23 kartičiek z kôpky. Ak tú istú kartičku otočíte otvorom nadol, pole dole bude mať podmienky na troch stranách (hore, dole a vľavo), takže pasujú len 3 kartičky. Figúrka v meste, ktoré sa ťažko dokončuje, bude dlho chýbať vo vašej zásobe.",
+   "Kartičku by ste mohli priložiť rovnako bez figúrky alebo predĺžiť mesto Červeného vľavo hore o jednu kartičku, ale v oboch prípadoch premeškáte príležitosť obsadiť poslednou figúrkou nové mesto."
+  ],
+  "lesson": "Na tom istom poli otočenie mení, ako ľahko sa mesto dokončí. Nasmerujte otvor mesta do voľného priestoru s málo kartičkami okolo: pasovať bude viac kartičiek, takže sa ľahšie uzavrie.",
+  "notes": [
+   "Figúrka v meste z 2 kartičiek, otvor smerom k voľnému poľu hore (pasuje 23 kartičiek).",
+   "Rovnaké umiestnenie bez figúrky. Mesto zostane neobsadené.",
+   "Predĺži mesto Červeného vľavo hore na 2 kartičky. Bez figúrky.",
+   "Figúrka v meste z 2 kartičiek, otvor smerom k poľu dole (pasujú len 3 kartičky)."
+  ]
+ },
+ "s97t53": {
+  "src": "0f471a36e006",
+  "title": "Prevezmite spoločné veľké mesto",
+  "prompt": "Ste Červený a v zásobe nemáte žiadne figúrky. Vo veľkom meste dole (9 kartičiek, 4 erby) je jedna figúrka Červeného a jedna Modrého. Tesne pod ním je malé mesto (2 kartičky, 1 erb) s figúrkou Červeného.",
+  "explain": [
+   "Správne je priložiť kartičku medzi veľké mesto a malé mesto Červeného a spojiť ich. Pripojí sa aj susedné neobsadené mesto z jednej kartičky, takže vznikne mesto z 13 kartičiek s 5 erbmi.",
+   "V spojenom meste sú 2 figúrky Červeného a 1 Modrého. Body za mesto získa len strana s viac figúrkami, takže teraz patrí iba Červenému. Aj keby hra skončila teraz, nedokončené mesto získa 1 bod za kartičku a 1 za erb, takže Červený sám dostane 18 bodov a Modrý z neho nič. Pred ťahom mali Červený aj Modrý dostať každý 13 bodov za mesto z 9 kartičiek so 4 erbmi.",
+   "Ostatné možnosti iba predĺžia malé neobsadené mesto vpravo o jednu kartičku."
+  ],
+  "lesson": "V spoločnom meste pripojte ďalšie mesto s vašou figúrkou a získajte väčšinu. Z remízy (obaja naplno) môžete podiel súpera znížiť na nulu.",
+  "notes": [
+   "Vytvorí mesto z 13 kartičiek s 5 erbmi, 2 Červené proti 1 Modrej, takže body získa len Červený. Odhad Modrého klesne o 13.",
+   "Iba predĺži neobsadené mesto na 2 kartičky.",
+   "Iba predĺži neobsadené mesto na 2 kartičky.",
+   "Iba predĺži neobsadené mesto na 2 kartičky."
+  ]
+ },
+ "eg_1004_g2_p68": {
+  "src": "36b8f43f66b6",
+  "title": "Zablokujte miesto na obrat",
+  "prompt": "Ste Červený a ani jeden hráč už nemá figúrky. Stav je 52–39 a keby hra skončila teraz, bolo by to 89–88, takže vediete len o jeden bod. Zostávajú dve kartičky (kláštor a mesto s cestou). Súper jednu potiahne a druhá príde k vám ako posledná kartička.",
+  "explain": [
+   "Správne je dať zakrivenú cestu na pravý okraj. Body sa nezmenia, ale kartička s mestom a cestou už nebude pasovať na pole tesne nad ňou.",
+   "Pri ostatných ťahoch, ak súper potiahne mesto s cestou, priloží ho na to pole a dokončí malé mesto. To mesto hraničí s lúkou so sedliakom Modrého (3 dokončené mestá), takže Modrý získa 3 a vyhrá 91–89. Ak potiahne kláštor, stále vyhráte, takže vaša šanca je 50 %.",
+   "Po správnom ťahu už nezostane žiadny obrat, nech súper potiahne čokoľvek, a partia skončí 90–89 pre vás. Vaša šanca na výhru je 100 %."
+  ],
+  "lesson": "Keď v koncovke vediete, menej sa starajte o vlastné body a najprv uzavrite miesta, kde by zvyšné kartičky súpera mohli partiu otočiť.",
+  "notes": [
+   "Kartička s mestom a cestou už nepasuje nad ňu, takže miesto na obrat zmizne. 100 % na výhru.",
+   "Body sa nezmenia. Ak súper potiahne mesto s cestou, lúka Modrého získa 3 a prehráte. 50 % na výhru.",
+   "Body sa nezmenia. Ak súper potiahne mesto s cestou, lúka Modrého získa 3 a prehráte. 50 % na výhru."
+  ]
+ },
+ "eg_1002_g17_p68": {
+  "src": "5d40d46c00e4",
+  "title": "Malé mesto porazí veľké",
+  "prompt": "Ste Červený a v zásobe nemáte žiadne figúrky. Stav je 28–50 a keby hra skončila teraz, bolo by to 68–82, takže prehrávate. V kôpke zostávajú dve kartičky (pozrite zoznam nižšie). Súper jednu z nich potiahne a druhá príde k vám ako posledná kartička.",
+  "explain": [
+   "Správne je dokončiť malé mesto Červeného hore (3 kartičky, 2 erby). Bude z neho mesto zo 4 kartičiek s 2 erbmi za 12 bodov a figúrka Červeného z neho sa vráti do vašej zásoby. Cesta na novej kartičke sa navyše predĺži doprava.",
+   "Ak súper potiahne diagonálne mesto s erbom, vašou poslednou kartičkou bude zakrivená cesta. Priložte ju na koniec tej cesty (tesne vpravo od správnej odpovede) a postavte na cestu vrátenú figúrku: cesta z 5 kartičiek za 5 bodov. Malá lúka vášho sedliaka sa navyše spojí s lúkou pri dvoch dokončených mestách, čo pridá 3 body, takže partia skončí 83–82 a vyhráte. Ak súper namiesto toho potiahne zakrivenú cestu, posledné diagonálne mesto vám nič neprinesie a prehráte 75–83. Vaša šanca na výhru je 50 %.",
+   "Dokončenie veľkého mesta Červeného na ľavom okraji (8 kartičiek, 3 erby) prinesie hneď 22 bodov. No to mesto hraničí aj s lúkami so sedliakmi Modrého, takže odhad Modrého stúpne o 6. Vaša posledná kartička nedokáže pripraviť obrat a prehráte 83–88, nech príde čokoľvek."
+  ],
+  "lesson": "Najväčšie dokončenie nie je vždy správne. V koncovke počítajte s cestou, ako získať figúrku späť pre poslednú kartičku, a s bodmi, ktoré dokončenie dá sedliakom súpera.",
+  "notes": [
+   "Dokončí mesto zo 4 kartičiek s 2 erbmi za 12. Figúrka sa vráti pre poslednú kartičku. 50 % na výhru.",
+   "Hneď 22 bodov, ale sedliakom Modrého dá 6. Prehráte, nech príde čokoľvek.",
+   "Pridá k vášmu odhadu len 1 bod. Žiadna možnosť pripraviť obrat."
+  ]
+ },
+ "eg_1001_g35_p68": {
+  "src": "7c1c6c03e484",
+  "title": "Chráňte miesto na spojenie",
+  "prompt": "Ste Červený a ani jeden hráč už nemá figúrky. Stav je 43–57 a keby hra skončila teraz, bolo by to 79–83, takže prehrávate. Vaša kartička má mesto iba na jednej strane. Zostávajú dve kartičky (zakrivená cesta a mesto s cestou); súper jednu potiahne a druhá príde k vám ako posledná kartička.",
+  "explain": [
+   "Správne je pole tesne pod pravým koncom malého mesta Červeného (3 kartičky). Body sa nezmenia, ale zakrivená cesta už nebude pasovať na prázdne pole tesne vľavo od neho (medzi malým mestom Červeného a veľkým mestom Modrého).",
+   "Ak súper potiahne zakrivenú cestu, vašou poslednou kartičkou bude mesto s cestou. Priložte ho na to prázdne pole: mesto Červeného sa spojí s mestom Modrého zo 7 kartičiek do mesta z 11 kartičiek s jednou figúrkou Červeného a jednou Modrého. Pri rovnakom počte figúrok dostanú obaja plný počet bodov, takže Červený stúpne zo 4 na 15 (+11) a Modrý z 10 na 15 (+5). Partia skončí 90–88 pre vás. Ak súper potiahne mesto s cestou, posledná zakrivená cesta nič nezmení a prehráte 79–83. Vaša šanca na výhru je 50 %.",
+   "Pri ostatných ťahoch, ak súper potiahne zakrivenú cestu, priloží ju na pole zo správnej odpovede a mesto s cestou už na prázdne pole nebude pasovať. Prehráte, nech príde čokoľvek."
+  ],
+  "lesson": "Miesto, kde sa môžete pripojiť k veľkému mestu súpera, je zárodkom obratu v koncovke. Skontrolujte zvyšné kartičky a upravte ho tak, aby ho súper nemohol zablokovať.",
+  "notes": [
+   "Zakrivená cesta už nemôže zaplniť prázdne pole, takže vaša posledná kartička môže mestá spojiť. 50 % na výhru.",
+   "Ďalšia kartička okolo kláštora za 1 bod. Miesto na spojenie sa zablokuje a prehráte, nech príde čokoľvek.",
+   "Ďalšia kartička okolo kláštora za 1 bod. Miesto na spojenie sa zablokuje a prehráte, nech príde čokoľvek."
+  ]
+ },
+ "eg_1001_g26_p68": {
+  "src": "6c6778dc1f68",
+  "title": "Najprv spojte dvoch sedliakov",
+  "prompt": "Ste Červený a ani jeden hráč už nemá figúrky. Stav je 30–41 a keby hra skončila teraz, bolo by to 66–73, takže prehrávate. Vaša kartička je kláštor s cestou (nemáte figúrku, ktorú by ste umiestnili). Zostávajú dve kartičky; súper jednu potiahne a druhá príde k vám ako posledná kartička.",
+  "explain": [
+   "Správne je miesto vľavo hore, ktoré spojí dve lúky so sedliakmi Červeného. Na spojenej lúke sú teraz dvaja sedliaci Červeného. Body sa zatiaľ nezmenia.",
+   "Ak súper potiahne kartičku so samým mestom, vašou poslednou kartičkou bude zakrivená cesta. Priložte ju tesne vľavo od správnej odpovede: spojí vašu lúku s dvoma sedliakmi s lúkou tesne pod ňou, kde má Modrý jedného sedliaka (2 dokončené mestá, 6 bodov). Body za lúku získa len strana s viac sedliakmi, takže spojená lúka (3 dokončené mestá, 9 bodov) patrí len Červenému. Červený získa 3, Modrý stratí 6 a partia skončí 69–67 pre vás. Ak súper potiahne zakrivenú cestu, posledná mestská kartička nič nezmení a prehráte 66–73. Vaša šanca na výhru je 50 %.",
+   "Pri ostatných ťahoch ani posledná zakrivená cesta lúku Modrého nezíska a prehráte 66–73, nech príde čokoľvek."
+  ],
+  "lesson": "Pri sedliakoch rozhoduje počet. Aj keď už nemáte figúrky, najprv spojte vlastných sedliakov do jednej lúky; potom môže posledná kartička získať lúku súpera.",
+  "notes": [
+   "Spojí lúky sedliakov Červeného do jednej s 2 sedliakmi. Posledná zakrivená cesta potom získa lúku Modrého. 50 % na výhru.",
+   "Odhad sa nezmení a niet ako pripraviť obrat.",
+   "Odhad sa nezmení a niet ako pripraviť obrat."
+  ]
+ },
+ "eg_1002_g11_p67": {
+  "src": "545c84dc32d0",
+  "title": "Posledná figúrka patrí do väčšiny na lúke",
+  "prompt": "Ste Modrý, v zásobe máte 1 figúrku (Červený žiadnu). Vediete 33–31, ale keby hra skončila teraz, prehrali by ste 70–78. Na veľkej lúke (4 dokončené mestá, 12 bodov) je jeden sedliak Červeného a jeden Modrého. Zostávajú dve kartičky; súper jednu potiahne a druhá príde k vám ako posledná kartička.",
+  "explain": [
+   "Správne je priložiť zakrivenú cestu na malú lúku vľavo a postaviť na ňu svoju poslednú figúrku ako sedliaka. Tá lúka sa zatiaľ nedotýka žiadneho dokončeného mesta, takže má zatiaľ hodnotu 0.",
+   "Ak súper potiahne úzku mestskú kartičku, vašou poslednou kartičkou bude kláštor. Priložte ho tesne nad správnu odpoveď: vaša lúka sa spojí s veľkou lúkou, na ktorej sú teraz 2 sedliaci Modrého a 1 Červeného. Jej 12 bodov dostane len Modrý, odhad Červeného klesne o 12 a partia skončí 70–66 pre Modrého. Ak súper potiahne kláštor, posledné úzke mesto nič nezmení a prehráte 71–79. Vaša šanca na výhru je 50 %.",
+   "Postavenie figúrky na cestu pridá k vášmu odhadu 4, ale veľká lúka zostane vyrovnaná 1 na 1 a prehráte, nech príde čokoľvek."
+  ],
+  "lesson": "Poslednú figúrku použite na získanie väčšiny na veľkej vyrovnanej lúke, nie na pár bodov za cestu.",
+  "notes": [
+   "Teraz sedliak, takže posledný kláštor môže pripojiť veľkú lúku. 50 % na výhru.",
+   "Figúrka na ceste, odhad +4. Lúka zostane vyrovnaná a prehráte, nech príde čokoľvek.",
+   "Ďalšia kartička okolo oboch kláštorov, každý +1. Prehráte, nech príde čokoľvek."
+  ]
+ },
+ "hg_32fb2c41_p68": {
+  "src": "70640b4291a5",
+  "title": "Posledná figúrka: do kláštora?",
+  "prompt": "Táto úloha pochádza z partie proti človeku. Ste Červený, v zásobe máte 1 figúrku (Modrý tiež 1). Stav je 58–53, ale keby hra skončila teraz, prehrali by ste 93–107. Potiahli ste kláštor bez cesty. Zostávajú dve kartičky (zakrivená cesta a kartička s jedným okrajom mesta); súper jednu potiahne a druhá príde k vám ako posledná kartička.",
+  "explain": [
+   "Správne je priložiť kláštor na prázdne pole vpravo hore (4 z 8 susedných polí sú už zaplnené) a postaviť naň poslednú figúrku ako mnícha. Samotný mních má hodnotu 5 bodov.",
+   "Kľúčom je prázdne pole o dve doľava. Ak ako posledná príde zakrivená cesta a priložíte ju tam, vaša lúka sa spojí a získa 15 bodov (lúka Modrého získa 3). Ak súper potiahne mestskú kartičku, zakrivená cesta príde k vám. S mníchom skončí partia 116–110 (116–113, aj keď súper postaví poslednú figúrku do mesta) a otočíte ju na výhru. Ak súper potiahne zakrivenú cestu, posledná mestská kartička lúku nespojí a prehráte 101–107. Vaša šanca na výhru je 50 %.",
+   "Ak kláštor priložíte na to isté pole, ale figúrku si necháte, rovnaké spojenie lúky skončí 111–113 po tom, čo súper postaví poslednú figúrku do mesta. Bez 5 bodov za mnícha vám chýbajú 2 a prehráte, nech príde čokoľvek. V skutočnej partii hráč pokračoval bez umiestnenia figúrky."
+  ],
+  "lesson": "V koncovke figúrka, ktorá zostane v zásobe, získa 0. Aj pár istých bodov môže rozhodnúť o obrate.",
+  "notes": [
+   "Mních, +5. Ak súper potiahne mestskú kartičku, posledná zakrivená cesta spojí vašu lúku a vyhráte. 50 % na výhru.",
+   "To isté pole, ale bez figúrky. Po spojení lúky vám chýbajú 2 a prehráte, nech príde čokoľvek.",
+   "Mních na prázdnom poli dole. Prehráte, nech príde čokoľvek (0 % na výhru)."
+  ]
+ },
+ "hg_0165c01d_p70": {
+  "src": "118c1d690aba",
+  "title": "Posledná kartička, posledná figúrka",
+  "prompt": "Táto úloha pochádza z partie proti človeku. Ste Červený, v zásobe máte 1 figúrku (Modrý žiadnu). Stav je 59–28 a keby hra skončila teraz, viedli by ste 95–84, takže výhra je už rozhodnutá. Potiahli ste poslednú kartičku partie, zakrivenú cestu.",
+  "explain": [
+   "Správne je priložiť zakrivenú cestu na prázdne pole vpravo hore a postaviť poslednú figúrku na lúku ako sedliaka. Samotné priloženie kartičky pridá 2 vašej ceste a 1 vášmu kláštoru. Lúka sedliaka sa dotýka jedného dokončeného mesta, takže to sú ďalšie 3. Partia skončí 101–84, rozdiel 17 bodov.",
+   "Po poslednej kartičke už nie sú žiadne ďalšie ťahy. Figúrka v zásobe získa 0, no figúrka na ploche na konci hry boduje, ak tam máte väčšinu, aj na nedokončenej ceste, meste či kláštore, alebo na lúke. Ak pre ňu máte miesto, je lepšie ju umiestniť.",
+   "Na tom istom poli bez figúrky skončí partia 98–84 (14 bodov). Figúrka na ceste na prázdnom poli vľavo dole dá 99–84 (15 bodov). V skutočnej partii hráč skončil bez umiestnenia figúrky."
+  ],
+  "lesson": "Aj s poslednou kartičkou umiestnite figúrku zo zásoby. Figúrka, ktorá na konci zostane neumiestnená, získa 0.",
+  "notes": [
+   "To isté pole so sedliakom, +3. Koniec s rozdielom 17 bodov.",
+   "To isté pole, bez figúrky. Koniec s rozdielom 14 bodov.",
+   "Figúrka na ceste na prázdnom poli vľavo dole. Koniec s rozdielom 15 bodov."
+  ]
+ }
+}

@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Közösségi játszmák</title>
+<meta name="description" content="Játékosok által kutatási célra beküldött ember–MI játszmák lejegyzései. Koppints egyre, és lépésről lépésre visszajátszhatod.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root {
+  --bg: #f1f3ee; --paper: #ffffff; --ink: #1d2620; --muted: #5c6a60; --line: #d5dccf;
+  --field: #2f6b3a; --city: #9a6436; --red: #d64541; --blue: #2f6fd6; --board-bg: #e6e2d6;
+  --bar: #2f6b3a; --bar2: #a8c9ae; --draw: #b9c0b5;
+  --font-display: "Dela Gothic One", "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+  --font-num: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141a16; --paper: #1c241f; --ink: #e6ece6; --muted: #9aa89d; --line: #2e3a32;
+    --field: #7cc48a; --city: #d9a571; --red: #f06a62; --blue: #6c9cf0; --board-bg: #2a312c;
+    --bar: #6fbf7e; --bar2: #35583d; --draw: #56635a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141a16; --paper: #1c241f; --ink: #e6ece6; --muted: #9aa89d; --line: #2e3a32;
+  --field: #7cc48a; --city: #d9a571; --red: #f06a62; --blue: #6c9cf0; --board-bg: #2a312c;
+  --bar: #6fbf7e; --bar2: #35583d; --draw: #56635a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.85; padding-inline: 16px; padding-block: 0 64px; }
+.wrap { max-width: 760px; margin: 0 auto; }
+header.hero { padding-block: 40px 20px; display: grid; gap: 12px; }
+.eyebrow { font-size: 13px; letter-spacing: .12em; color: var(--muted); font-weight: 700; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 6vw, 44px); line-height: 1.25; margin: 0; }
+h1 .accent { color: var(--field); }
+.lede { margin: 0; max-width: 38em; }
+section { padding-block: 28px 4px; border-top: 1px solid var(--line); margin-top: 20px; display: grid; gap: 14px; }
+h2 { font-family: var(--font-display); font-weight: 400; font-size: 22px; margin: 0; }
+p { margin: 0; max-width: 38em; }
+.num { font-family: var(--font-num); font-weight: 500; }
+.tiles-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.stat { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; display: grid; gap: 2px; }
+.stat b { font-family: var(--font-num); font-weight: 500; font-size: 26px; line-height: 1.2; }
+.stat span { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.note { font-size: 14px; color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.tools label { font-size: 14px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+.tools select { font: inherit; font-size: 15px; min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); }
+ol.games { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+ol.games a { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 14px; align-items: center; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; color: var(--ink); text-decoration: none; min-height: 44px; }
+ol.games a:hover, ol.games a:focus-visible { border-color: var(--field); outline: none; }
+ol.games .no { font-family: var(--font-num); color: var(--muted); font-size: 14px; min-width: 5ch; }
+ol.games .sc { font-family: var(--font-num); font-weight: 500; font-size: 18px; }
+ol.games .sc .h { color: var(--red); }
+ol.games .sc .a { color: var(--blue); }
+ol.games .meta { font-size: 13.5px; color: var(--muted); grid-column: 2; }
+ol.games .res { font-size: 14px; font-weight: 700; grid-row: 1 / span 2; grid-column: 3; }
+ol.games .res.win { color: var(--field); }
+ol.games .go { color: var(--field); white-space: nowrap; }
+p a { color: var(--field); }
+.thanks { font-weight: 700; color: var(--field); }
+h3 { font-size: 17px; margin: 8px 0 0; }
+.tools input { font: inherit; font-size: 15px; width: 6em; min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); }
+.tools button { font: inherit; font-size: 15px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); cursor: pointer; }
+.pager { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.pager button { font: inherit; font-size: 15px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); cursor: pointer; }
+.pager button:disabled { opacity: .4; cursor: default; }
+.pager .num { font-size: 14px; color: var(--muted); white-space: nowrap; }
+.empty { background: var(--paper); border: 1px dashed var(--line); border-radius: 6px; padding: 16px; }
+.next { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.next a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--field); color: var(--paper); text-decoration: none; font-weight: 700; }
+.next a.sub { background: var(--paper); color: var(--ink); border: 1px solid var(--line); }
+.bars { display: grid; gap: 6px; }
+.bar { display: grid; grid-template-columns: minmax(0, 15em) 1fr auto; gap: 10px; align-items: center; font-size: 14.5px; }
+.bar .track { display: block; height: 12px; background: var(--line); border-radius: 999px; overflow: hidden; }
+.bar .fill { display: block; height: 100%; background: var(--bar); border-radius: 999px; }
+.bar .v { font-family: var(--font-num); font-size: 14px; min-width: 4.5em; text-align: right; }
+.lead { font-weight: 700; }
+@media (max-width: 520px) { .bar { grid-template-columns: 1fr auto; } .bar .track { grid-column: 1 / -1; grid-row: 2; } }
+
+nav.site { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+nav.site .home { font-weight: 700; margin-inline-end: 6px; color: var(--ink); text-decoration: none; }
+nav.site .groups { display: contents; }
+nav.site a.p { color: var(--muted); text-decoration: none; padding: 3px 10px; border-radius: 999px; }
+nav.site a.p:hover, nav.site a.p:focus-visible { color: var(--ink); background: var(--paper); outline: none; }
+nav.site a.p[aria-current] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--field); border-radius: 0; }
+nav.site a.play { margin-inline-start: auto; color: var(--paper); background: var(--field); font-weight: 700; text-decoration: none; padding: 3px 14px; border-radius: 999px; }
+nav.site a.play:hover, nav.site a.play:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
+nav.site a.play[aria-current] { outline: 2px solid var(--ink); outline-offset: 2px; }
+nav.site a.lang { border: 1px solid var(--line); border-radius: 999px; }
+nav.site .sub { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px 6px; padding-top: 6px; margin-top: 4px; border-top: 1px dashed var(--line); font-size: 13.5px; }
+nav.site .sub a { color: var(--muted); text-decoration: none; padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
+nav.site .sub a:hover, nav.site .sub a:focus-visible { color: var(--ink); border-color: var(--field); outline: none; }
+nav.site .sub a[aria-current="page"] { color: var(--paper); background: var(--field); border-color: var(--field); }
+@media (pointer: coarse) { nav.site a { min-height: 44px; display: inline-flex; align-items: center; } }
+@media (max-width: 480px) { nav.site { gap: 4px; } nav.site .home { margin-inline-end: 2px; } nav.site a.p { padding-inline: 6px; } nav.site a.play { padding-inline: 10px; } nav.site a.lang { padding-inline: 8px; font-size: 12.5px; } nav.site .sub { gap: 4px; } nav.site .sub a { padding-inline: 9px; } }
+/* 共通: 見出しを語の切れ目で折り返す・開閉の見出しを押しやすく */
+h1, h2, h3 { word-break: auto-phrase; overflow-wrap: anywhere; hyphens: auto; }
+code { overflow-wrap: anywhere; }
+summary { padding-block: 6px; }
+/* 共通: ページ下の支援リンク（Ko-fi）。目立ちすぎないよう枠線だけのボタンにする */
+.support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
+.support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
+.support .links { margin-inline-start: auto; display: flex; flex-wrap: wrap; gap: 0 14px; }
+.support .links a { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+
+</style>
+<style id="page-aids">
+nav.pagetoc { margin: 18px 0 8px; padding: 12px 0; border-block: 1px solid var(--line); }
+nav.pagetoc .h { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: var(--muted); margin: 0 0 8px; }
+nav.pagetoc ol { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+nav.pagetoc a { display: inline-flex; align-items: center; min-height: 32px; padding: 2px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; }
+nav.pagetoc a:hover, nav.pagetoc a:focus-visible { border-color: var(--field); outline: none; }
+@media (pointer: coarse) { nav.pagetoc a { min-height: 44px; } }
+section[id], [id="page-toc"] { scroll-margin-top: 12px; }
+a.totop { position: fixed; inset-inline-end: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 50; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; box-shadow: 0 2px 10px rgba(0,0,0,.15); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s, transform .2s, visibility .2s; }
+a.totop.on { opacity: 1; visibility: visible; transform: none; }
+a.totop:hover, a.totop:focus-visible { border-color: var(--field); outline: none; }
+@media print { a.totop { display: none; } }
+@media (prefers-reduced-motion: reduce) { a.totop { transition: none; } html { scroll-behavior: auto; } }
+nav.nextread { margin-top: 40px; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+nav.nextread a { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); text-decoration: none; }
+nav.nextread a:hover, nav.nextread a:focus-visible { border-color: var(--field); outline: none; }
+nav.nextread .k { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; color: var(--muted); }
+nav.nextread .t { display: block; font-size: 17px; font-weight: 700; margin: 2px 0 4px; }
+nav.nextread .d { display: block; font-size: 14px; color: var(--muted); }
+nav.nextread a.next { border-color: var(--field); }
+</style><meta property="og:type" content="website"><meta property="og:site_name" content="Carcassonne-kalauz"><meta property="og:title" content="Közösségi játszmák"><meta property="og:description" content="Játékosok által kutatási célra beküldött ember–MI játszmák lejegyzései. Koppints egyre, és lépésről lépésre visszajátszhatod."><meta property="og:url" content="https://satou-aaaaa.github.io/carcassonne-research/hu/research/games.html"><meta property="og:image" content="https://satou-aaaaa.github.io/carcassonne-research/en/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="hu_HU"><meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ja" href="https://satou-aaaaa.github.io/carcassonne-research/research/games.html"><link rel="alternate" hreflang="en" href="https://satou-aaaaa.github.io/carcassonne-research/en/research/games.html"><link rel="alternate" hreflang="de" href="https://satou-aaaaa.github.io/carcassonne-research/de/research/games.html"><link rel="alternate" hreflang="fr" href="https://satou-aaaaa.github.io/carcassonne-research/fr/research/games.html"><link rel="alternate" hreflang="es" href="https://satou-aaaaa.github.io/carcassonne-research/es/research/games.html"><link rel="alternate" hreflang="it" href="https://satou-aaaaa.github.io/carcassonne-research/it/research/games.html"><link rel="alternate" hreflang="pt" href="https://satou-aaaaa.github.io/carcassonne-research/pt/research/games.html"><link rel="alternate" hreflang="nl" href="https://satou-aaaaa.github.io/carcassonne-research/nl/research/games.html"><link rel="alternate" hreflang="pl" href="https://satou-aaaaa.github.io/carcassonne-research/pl/research/games.html"><link rel="alternate" hreflang="ru" href="https://satou-aaaaa.github.io/carcassonne-research/ru/research/games.html"><link rel="alternate" hreflang="zh-Hans" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hans/research/games.html"><link rel="alternate" hreflang="zh-Hant" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hant/research/games.html"><link rel="alternate" hreflang="ko" href="https://satou-aaaaa.github.io/carcassonne-research/ko/research/games.html"><link rel="alternate" hreflang="cs" href="https://satou-aaaaa.github.io/carcassonne-research/cs/research/games.html"><link rel="alternate" hreflang="sk" href="https://satou-aaaaa.github.io/carcassonne-research/sk/research/games.html"><link rel="alternate" hreflang="ro" href="https://satou-aaaaa.github.io/carcassonne-research/ro/research/games.html"><link rel="alternate" hreflang="el" href="https://satou-aaaaa.github.io/carcassonne-research/el/research/games.html"><link rel="alternate" hreflang="hu" href="https://satou-aaaaa.github.io/carcassonne-research/hu/research/games.html"><link rel="alternate" hreflang="fi" href="https://satou-aaaaa.github.io/carcassonne-research/fi/research/games.html"><link rel="alternate" hreflang="nb" href="https://satou-aaaaa.github.io/carcassonne-research/nb/research/games.html"><link rel="alternate" hreflang="et" href="https://satou-aaaaa.github.io/carcassonne-research/et/research/games.html"><link rel="alternate" hreflang="lv" href="https://satou-aaaaa.github.io/carcassonne-research/lv/research/games.html"><link rel="alternate" hreflang="ca" href="https://satou-aaaaa.github.io/carcassonne-research/ca/research/games.html"><link rel="alternate" hreflang="uk" href="https://satou-aaaaa.github.io/carcassonne-research/uk/research/games.html"><link rel="alternate" hreflang="sv" href="https://satou-aaaaa.github.io/carcassonne-research/sv/research/games.html"><link rel="alternate" hreflang="da" href="https://satou-aaaaa.github.io/carcassonne-research/da/research/games.html"><link rel="alternate" hreflang="tr" href="https://satou-aaaaa.github.io/carcassonne-research/tr/research/games.html"><link rel="alternate" hreflang="bg" href="https://satou-aaaaa.github.io/carcassonne-research/bg/research/games.html"><link rel="alternate" hreflang="hr" href="https://satou-aaaaa.github.io/carcassonne-research/hr/research/games.html"><link rel="alternate" hreflang="lt" href="https://satou-aaaaa.github.io/carcassonne-research/lt/research/games.html"><link rel="alternate" hreflang="sl" href="https://satou-aaaaa.github.io/carcassonne-research/sl/research/games.html"><link rel="alternate" hreflang="sr" href="https://satou-aaaaa.github.io/carcassonne-research/sr/research/games.html"><link rel="alternate" hreflang="ar" href="https://satou-aaaaa.github.io/carcassonne-research/ar/research/games.html"><link rel="alternate" hreflang="hi" href="https://satou-aaaaa.github.io/carcassonne-research/hi/research/games.html"><link rel="alternate" hreflang="bn" href="https://satou-aaaaa.github.io/carcassonne-research/bn/research/games.html"><link rel="alternate" hreflang="id" href="https://satou-aaaaa.github.io/carcassonne-research/id/research/games.html"><link rel="alternate" hreflang="ms" href="https://satou-aaaaa.github.io/carcassonne-research/ms/research/games.html"><link rel="alternate" hreflang="vi" href="https://satou-aaaaa.github.io/carcassonne-research/vi/research/games.html"><link rel="alternate" hreflang="th" href="https://satou-aaaaa.github.io/carcassonne-research/th/research/games.html"><link rel="alternate" hreflang="fa" href="https://satou-aaaaa.github.io/carcassonne-research/fa/research/games.html"><link rel="alternate" hreflang="ur" href="https://satou-aaaaa.github.io/carcassonne-research/ur/research/games.html"><link rel="alternate" hreflang="x-default" href="https://satou-aaaaa.github.io/carcassonne-research/en/research/games.html">
+<script>(function(){var K="site-lang",cur="hu",H={"ja": "../../research/games.html", "en": "../../en/research/games.html", "de": "../../de/research/games.html", "fr": "../../fr/research/games.html", "es": "../../es/research/games.html", "it": "../../it/research/games.html", "pt": "../../pt/research/games.html", "nl": "../../nl/research/games.html", "pl": "../../pl/research/games.html", "ru": "../../ru/research/games.html", "zh-Hans": "../../zh-hans/research/games.html", "zh-Hant": "../../zh-hant/research/games.html", "ko": "../../ko/research/games.html", "cs": "../../cs/research/games.html", "sk": "../../sk/research/games.html", "ro": "../../ro/research/games.html", "el": "../../el/research/games.html", "fi": "../../fi/research/games.html", "nb": "../../nb/research/games.html", "et": "../../et/research/games.html", "lv": "../../lv/research/games.html", "ca": "../../ca/research/games.html", "uk": "../../uk/research/games.html", "sv": "../../sv/research/games.html", "da": "../../da/research/games.html", "tr": "../../tr/research/games.html", "bg": "../../bg/research/games.html", "hr": "../../hr/research/games.html", "lt": "../../lt/research/games.html", "sl": "../../sl/research/games.html", "sr": "../../sr/research/games.html", "ar": "../../ar/research/games.html", "hi": "../../hi/research/games.html", "bn": "../../bn/research/games.html", "id": "../../id/research/games.html", "ms": "../../ms/research/games.html", "vi": "../../vi/research/games.html", "th": "../../th/research/games.html", "fa": "../../fa/research/games.html", "ur": "../../ur/research/games.html"},s=null;function pick(l){l=(l||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))l='zh-hant';else if(/^zh/.test(l))l='zh-hans';else{l=l.split('-')[0];if(l==='no'||l==='nn')l='nb'}var c=[cur].concat(Object.keys(H));for(var i=0;i<c.length;i++)if(c[i].toLowerCase()===l)return c[i];return null}try{s=localStorage.getItem(K)}catch(e){}if(!/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)){var want=s&&(s===cur||H[s])?s:null;if(!want){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];for(var j=0;j<ls.length&&!want;j++)want=pick(ls[j]);want=want||'en'}if(want!==cur&&H[want]){location.replace(H[want]+location.search+location.hash);return}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(a)try{localStorage.setItem(K,a.getAttribute('data-lang'))}catch(e){}var d=document.querySelectorAll('details.langs[open]');for(var k=0;k<d.length;k++)if(!d[k].contains(e.target))d[k].open=false})})();</script>
+<style id="lang-menu">
+details.langs { position: relative; display: inline-block; }
+details.langs > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 3px 10px; border: 1px solid var(--line, #ccc); border-radius: 999px; color: var(--muted, #555); white-space: nowrap; }
+details.langs > summary::-webkit-details-marker { display: none; }
+details.langs > summary::after { content: "▾"; font-size: .8em; }
+details.langs > summary:hover, details.langs > summary:focus-visible { color: var(--ink, #222); border-color: var(--field, #6a8f3a); outline: none; }
+details.langs .langmenu { position: fixed; inset-inline: max(16px, calc(50vw - 23em)); top: max(16px, 8vh); z-index: 1000; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5em, 1fr)); gap: 2px; max-height: calc(100vh - 2 * max(16px, 8vh)); overflow-y: auto; overscroll-behavior: contain; padding: 6px; background: var(--paper, #fff); border: 1px solid var(--line, #ccc); border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.18); text-align: start; }
+details.langs .langmenu a { display: flex; align-items: center; min-height: 36px; padding: 2px 12px; border-radius: 8px; color: var(--ink, #222); text-decoration: none; font-size: 14px; }
+details.langs .langmenu a:hover, details.langs .langmenu a:focus-visible { background: var(--line, #eee); outline: none; }
+details.langs .langmenu a[aria-current] { font-weight: 700; background: var(--line, #eee); }
+@media (pointer: coarse), (max-width: 480px) { details.langs > summary, details.langs .langmenu a { min-height: 44px; } }
+html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="site" aria-label="Az oldal lapjai"><a class="home" href="../">Carcassonne-kalauz</a><a class="p" href="../learn/">Tanfolyam</a><a class="p" href="./" aria-current="true">Kutatás</a><a class="play" href="../play.html">Játék az MI ellen</a><details class="langs p lang"><summary aria-label="Nyelv: Magyar"><span aria-hidden="true">🌐</span>Magyar</summary><div class="langmenu" role="group" aria-label="Nyelv"><a href="../../research/games.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../en/research/games.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../../ar/research/games.html" hreflang="ar" lang="ar" data-lang="ar" dir="rtl">العربية</a><a href="../../bg/research/games.html" hreflang="bg" lang="bg" data-lang="bg">Български</a><a href="../../bn/research/games.html" hreflang="bn" lang="bn" data-lang="bn">বাংলা</a><a href="../../ca/research/games.html" hreflang="ca" lang="ca" data-lang="ca">Català</a><a href="../../cs/research/games.html" hreflang="cs" lang="cs" data-lang="cs">Čeština</a><a href="../../da/research/games.html" hreflang="da" lang="da" data-lang="da">Dansk</a><a href="../../de/research/games.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../el/research/games.html" hreflang="el" lang="el" data-lang="el">Ελληνικά</a><a href="../../es/research/games.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../et/research/games.html" hreflang="et" lang="et" data-lang="et">Eesti</a><a href="../../fa/research/games.html" hreflang="fa" lang="fa" data-lang="fa" dir="rtl">فارسی</a><a href="../../fi/research/games.html" hreflang="fi" lang="fi" data-lang="fi">Suomi</a><a href="../../fr/research/games.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../hi/research/games.html" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../hr/research/games.html" hreflang="hr" lang="hr" data-lang="hr">Hrvatski</a><a href="games.html" hreflang="hu" lang="hu" data-lang="hu" aria-current="true">Magyar</a><a href="../../id/research/games.html" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a><a href="../../it/research/games.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../../ko/research/games.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="../../lt/research/games.html" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../../lv/research/games.html" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../../ms/research/games.html" hreflang="ms" lang="ms" data-lang="ms">Bahasa Melayu</a><a href="../../nb/research/games.html" hreflang="nb" lang="nb" data-lang="nb">Norsk bokmål</a><a href="../../nl/research/games.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../../pl/research/games.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../../pt/research/games.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../../ro/research/games.html" hreflang="ro" lang="ro" data-lang="ro">Română</a><a href="../../ru/research/games.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../../sk/research/games.html" hreflang="sk" lang="sk" data-lang="sk">Slovenčina</a><a href="../../sl/research/games.html" hreflang="sl" lang="sl" data-lang="sl">Slovenščina</a><a href="../../sr/research/games.html" hreflang="sr" lang="sr" data-lang="sr">Српски</a><a href="../../sv/research/games.html" hreflang="sv" lang="sv" data-lang="sv">Svenska</a><a href="../../th/research/games.html" hreflang="th" lang="th" data-lang="th">ไทย</a><a href="../../tr/research/games.html" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a><a href="../../uk/research/games.html" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../../ur/research/games.html" hreflang="ur" lang="ur" data-lang="ur" dir="rtl">اردو</a><a href="../../vi/research/games.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../zh-hans/research/games.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../../zh-hant/research/games.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a></div></details><div class="sub" role="group" aria-label="A rész oldalai"><a href="./">Tartalom</a><a href="stats.html">Számokban</a><a href="games.html" aria-current="page">Közösségi játszmák</a></div></nav>
+<header class="hero">
+  <div class="eyebrow">COMMUNITY GAMES</div>
+  <h1>Közösségi <span class="accent">játszmák</span></h1>
+  <p class="lede">Játékosok által kutatási célra beküldött MI elleni játszmák. Koppints egyre, hogy megnyisd a játékoldalon, és lépkedj végig a ◀ ▶ gombokkal, vagy nyomd meg a „⏵ Auto” gombot a folyamatos lejátszáshoz. Nevek és más személyes adatok nem szerepelnek benne.</p>
+  <p class="thanks">Mindenkinek, aki beküldte a játszmáit: köszönjük, hogy segítitek a kutatást!</p>
+</header>
+<nav class="pagetoc" id="page-toc" aria-labelledby="page-toc-h"><p class="h" id="page-toc-h">Ezen az oldalon</p><ol><li><a href="#summary">Összefoglalás</a></li><li><a href="#findings">Kutatási jegyzetek: amit a játszmák eddig megmutattak</a></li><li><a href="#list">Összes játszma</a></li><li><a href="#use">Mire használjuk a játszmáidat</a></li><li><a href="#data">Az adatok letöltése és felhasználása</a></li><li><a href="#how">Játszma beküldése és a saját játszmák visszajátszása</a></li></ol></nav>
+
+<section id="summary">
+  <h2>Összefoglalás</h2>
+  <div class="tiles-row" id="stats"></div>
+</section>
+
+<section id="findings">
+  <h2>Kutatási jegyzetek: amit a játszmák eddig megmutattak</h2>
+  <p>A beérkezett játszmák minden emberi lépését a játékoldal "Erős" MI-je értékeli, ugyanúgy, mint a tippeknél. Az a lépés, amely az MI becslése szerint legalább <span class="num">3</span> pontot veszít, hibának számít, és az alábbi jegyzetek megmutatják, hol szoktak elfolyni a pontok. Minden új játszma érkezésekor automatikusan újraszámoljuk őket. Az MI becslései sem pontosak, ezért egy-egy lépés pontjait csak tájékoztatásnak tekintsd.</p>
+  <p class="note" id="fNote"></p>
+  <p class="lead" id="fLead"></p>
+  <div class="tiles-row" id="fStats"></div>
+  <div id="fBody">
+  <h3>Hibatípusok (miben tért el a lépés az MI legjobb lépésétől)</h3>
+  <div class="bars" id="fCats"></div>
+  <h3>A hibák aránya játékszakaszonként</h3>
+  <div class="bars" id="fPhases"></div>
+  <h3>A legdrágább lépések (koppints, hogy közvetlenül előtte kezdődjön a visszajátszás)</h3>
+  <ol class="games" id="fWorst"></ol>
+  <h3>Az MI gyenge pontjainak keresése</h3>
+  <p id="fAi"></p>
+  <ol class="games" id="fMis"></ol>
+  </div>
+  <p class="note" id="fMeta"></p>
+</section>
+
+<section id="list">
+  <h2>Összes játszma</h2>
+  <div class="tools">
+    <label>MI-szint <select id="fLevel"><option value="">Mind</option></select></label>
+    <label>Eredmény <select id="fRes"><option value="">Mind</option><option value="win">Az ember nyert</option><option value="loss">Az MI nyert</option><option value="draw">Döntetlen</option></select></label>
+    <label>Rendezés <select id="fSort"><option value="new">Legújabb elöl</option><option value="old">Legrégebbi elöl</option><option value="diff">Az ember számára legjobb elöl</option></select></label>
+  </div>
+  <form class="tools" id="jump"><label>Játszma megnyitása # <input id="jumpNo" type="number" min="1" inputmode="numeric"></label><button type="submit">Visszajátszás</button></form>
+  <p class="note" id="count" aria-live="polite"></p>
+  <ol class="games" id="games"></ol>
+  <nav class="pager" id="pager" aria-label="A játszmalista oldalai" hidden>
+    <button type="button" id="pgPrev">← Előző 30</button>
+    <span class="num" id="pgNow"></span>
+    <button type="button" id="pgNext">Következő 30 →</button>
+  </nav>
+  <p class="empty" id="empty" hidden>Még nem érkezett játszma. Játssz egyet a játékoldalon, és a végén küldd be a "Játszmalejegyzés beküldése" gombbal.</p>
+  <p class="note" id="loadErr" hidden>Nem sikerült betölteni a játszmák listáját. Próbáld újra később.</p>
+</section>
+
+<section id="use">
+  <h2>Mire használjuk a játszmáidat</h2>
+  <div class="tiles-row" id="useStats"></div>
+  <p>Az emberek másképp játszanak, mint az MI, így a játszmáik olyan állásokat mutatnak, amelyeket még nem tanult meg. Minden beérkezett játszma állásai bekerülnek az önjátékos tanítás minden körébe. Azokat a lépéseket, amelyek után az MI saját becslése erősen csökkent (amelyekre nem számított), a <a href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/docs/results/human_games.md">gyengeségjelentésben</a> (GitHub, japánul) gyűjtjük, és az MI fejlesztéséhez használjuk.</p>
+</section>
+
+<section id="data">
+  <h2>Az adatok letöltése és felhasználása</h2>
+  <p>Az összegyűjtött játszmalejegyzéseket bárki letöltheti és kutatásra vagy tanulásra használhatja. A licenc <a href="https://creativecommons.org/licenses/by/4.0/deed.en">CC BY 4.0</a> (kereskedelmi célra is felhasználhatod és átdolgozhatod, ha feltünteted a forrást; például "carcassonne-research ember–MI játszmaadatok (CC BY 4.0)" és egy link erre az oldalra).</p>
+  <div class="next">
+    <a href="../../human_games.json" download>Összes játszma letöltése (JSON)</a>
+    <a class="sub" href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/data/human_games.jsonl">Forrásfájl (GitHub, soronként egy játszma)</a>
+  </div>
+  <p class="note">Egy játszma formátuma: <code>v</code> verzió (1), <code>deck</code> a pakli sorrendje (az alapjáték kezdőlapkán kívüli 71 lapkája, lapkatípus-számokként), <code>moves</code> lépések [x, y, forgatás, követő helye (−1, ha nincs)], <code>human_seat</code> az ember helye (0 kezdő, 1 második), <code>level</code> MI-szint, <code>ai</code> MI-verzió, <code>coach</code> kezdő mód, <code>hints</code> tippek száma, <code>undos</code> visszavonások száma, <code>scores</code> végeredmény [kezdő, második]. A lapkatípus-számok a <a href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/data/tiles.json">data/tiles.json</a> sorrendjét követik (0-tól). A lejegyzéseket sosem töröljük, és hetente biztonsági mentés is készül máshová (GitHub Release).</p>
+  <p class="note">Beküldés előtt olvasd el a <a href="../terms.html">Felhasználási feltételek és adatok</a> oldalt. A beküldött játszmák nyilvánosak, és később nem törölhetők.</p>
+</section>
+
+<section id="how">
+  <h2>Játszma beküldése és a saját játszmák visszajátszása</h2>
+  <p>Ha befejezel egy játszmát a játékoldalon, az eredménypanelen megjelenik egy gomb a lejegyzés beküldéséhez (fiók nem kell). A lejegyzéseket a szabályok alapján ellenőrizzük, és minden reggel hozzáadjuk ehhez a listához. Csak a pakli, a lépések, a pontok és az MI szintje kerül beküldésre; nevek nem.</p>
+  <p>A beküldés teljesen rajtad múlik. Beküldés nélkül is ugyanúgy játszhatsz és visszajátszhatod a saját játszmáidat.</p>
+  <p>A saját játszmáidat beküldés nélkül is visszajátszhatod a játékoldal "Játszma visszajátszása" pontjából (ez a böngésző az utolsó 20 játszmádat őrzi meg). A "Visszajátszási link másolása" gombbal megmutathatsz egy játszmát egy barátodnak.</p>
+  <div class="next">
+    <a href="../play.html">Játék az MI ellen</a>
+    <a class="sub" href="../learn/ai_tips.html">Tanulságok az MI-től</a>
+  </div>
+</section>
+<nav class="nextread" aria-label="Előző és következő oldal"><a class="next" href="../play.html"><span class="k">Tovább</span><span class="t">Játék az MI ellen</span><span class="d">Játssz az erős MI ellen közvetlenül a böngésződben.</span></a></nav>
+<div class="support">Ha hasznos volt az oldal, támogathatod a szerzőt.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Támogatás a Ko-fin</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20hu" target="_blank" rel="noopener">Vélemény küldése vagy hiba jelentése (név és e-mail nélkül; az űrlap japán nyelvű, de bármilyen nyelven írhatsz)</a><a class="terms" href="../terms.html">Felhasználási feltételek és adatkezelés</a></span></div>
+</div>
+<script>
+// 送ってもらった棋譜の一覧（scripts/human_games.py report が docs/human_games/index.json に書く軽い表。1局1行で
+// [強さ, 人の席, 人の得点, AIの得点, 手数, ヒント等あり]）。何千局になっても重くならないよう、30局ずつ並べる。
+// 英語版（docs/en/）からは一つ上を読む。Visszajátszásは対戦ページ（play.html#replay=番号、1始まり）が、その局の入ったファイルだけ読む
+(() => {
+  const EN = document.documentElement.lang !== "ja";  // 日本語以外のページは docs/<言語>/ にあるので ../ から読む
+  const SRC = EN ? "../../human_games/index.json" : "../human_games/index.json";
+  const LEVELS = {strong: "Erős", standard: "Normál", greedy: "Könnyű", deep: "Sharakusonne"};
+  const PAGE = 30;
+  const $ = id => document.getElementById(id);
+  const stat = (big, label) => `<div class="stat"><b>${big}</b><span>${label}</span></div>`;
+  const fmt = n => n.toLocaleString((document.documentElement.lang === "en" ? "en-US" : document.documentElement.lang) + "-u-nu-latn");
+  let games = [], page = 0;
+  const diff = r => r[2] - r[3];
+  const resOf = r => diff(r) > 0 ? "win" : diff(r) < 0 ? "loss" : "draw";
+  function draw(keepPage) {
+    const lv = $("fLevel").value, rs = $("fRes").value, sort = $("fSort").value;
+    let list = [];
+    for (let i = 0; i < games.length; i++) {
+      const r = games[i];
+      if ((!lv || r[0] === lv) && (!rs || resOf(r) === rs)) list.push(i);
+    }
+    if (sort === "new") list.reverse();
+    else if (sort === "diff") list.sort((a, b) => diff(games[b]) - diff(games[a]) || b - a);
+    const pages = Math.max(1, Math.ceil(list.length / PAGE));
+    if (!keepPage) page = 0;
+    page = Math.min(Math.max(page, 0), pages - 1);
+    const from = page * PAGE, shown = list.slice(from, from + PAGE);
+    const html = [];
+    for (const i of shown) {
+      const r = games[i], d = diff(r);
+      const res = d > 0 ? "Az ember nyert" : d < 0 ? "Az MI nyert" : "Döntetlen";
+      const seat = r[1] === 0 ? "ember kezd" : "ember második";
+      html.push(`<li><a href="../play.html#replay=${i + 1}"><span class="no">#${i + 1}</span>` +
+        `<span class="sc"><span class="h">Ember ${r[2]}</span> − <span class="a">AI ${r[3]}</span></span>` +
+        `<span class="res${d > 0 ? " win" : ""}">${res}</span>` +
+        `<span class="meta">MI: ${LEVELS[r[0]] || r[0]} · ${seat} · ${r[4]} lépés <span class="go">▶ Visszajátszás</span></span></a></li>`);
+    }
+    $("games").innerHTML = html.join("");
+    $("count").textContent = !games.length ? "" : !list.length ? "Nincs a szűrőknek megfelelő játszma." :
+      `${fmt(from + 1)}–${fmt(from + shown.length)} / ${fmt(list.length)} játszma`;
+    $("pager").hidden = pages <= 1;
+    $("pgNow").textContent = `${page + 1} / ${pages}`;
+    $("pgPrev").disabled = page === 0; $("pgNext").disabled = page >= pages - 1;
+    $("empty").hidden = games.length > 0;
+    $("jump").hidden = games.length === 0;
+  }
+  function go(step) {
+    page += step; draw(true);
+    $("list").scrollIntoView({block: "start"});
+  }
+  $("pgPrev").onclick = () => go(-1); $("pgNext").onclick = () => go(1);
+  $("jump").onsubmit = e => {
+    e.preventDefault();
+    const n = parseInt($("jumpNo").value, 10);
+    if (!(n >= 1 && n <= games.length)) { $("jumpNo").setCustomValidity(`Adj meg egy számot 1 és ${games.length} között`); $("jumpNo").reportValidity(); return; }
+    location.href = `../play.html#replay=${n}`;
+  };
+  $("jumpNo").oninput = e => e.target.setCustomValidity("");
+  function summary() {
+    const n = games.length;
+    const win = games.filter(r => diff(r) > 0).length;
+    const avg = n ? games.reduce((s, r) => s + diff(r), 0) / n : 0;
+    $("stats").innerHTML = stat(fmt(n), "Beérkezett játszmák") + stat(n ? Math.round(100 * win / n) + "%" : "−", "Az ember nyerési aránya") +
+      stat(n ? (avg > 0 ? "+" : "") + avg.toFixed(1) : "−", "Átlagos különbség az ember szemszögéből");
+    const pos = games.reduce((s, r) => s + r[4], 0);
+    $("useStats").innerHTML = stat(fmt(pos), "Tanításhoz használt állások") + stat(fmt(n), "A gyenge pontok kereséséhez használt játszmák");
+    $("jumpNo").max = n;
+    for (const k of Object.keys(LEVELS)) if (games.some(r => r[0] === k)) {
+      const o = document.createElement("option"); o.value = k; o.textContent = LEVELS[k]; $("fLevel").appendChild(o);
+    }
+  }
+  $("fLevel").onchange = $("fRes").onchange = $("fSort").onchange = () => draw();
+  // 研究ノート: scripts/human_games.py report が docs/human_findings.json に書く集計（src/carcassonne/human_findings.py）
+  const KIND = {C: "város", R: "út", F: "mező", M: "kolostor"};
+  const CAT = {
+    no_meeple: "Nem tett követőt (az MI tett volna)",
+    extra_meeple: "Követőt tett (az MI megtartotta volna)",
+    other_feature: "Követő más típusú területen",
+    placement: "Lapka máshová vagy másképp forgatva",
+    unexplored: "Az MI által alig mérlegelt lépés",
+  };
+  const PHASE = {early: "Nyitás (1–24. lépés)", middle: "Középjáték (25–48. lépés)", late: "Végjáték (49. lépéstől)"};
+  const meeple = k => k ? KIND[k] + ", követővel" : "követő nélkül";
+  const bar = (label, v, max, text) => `<div class="bar"><span>${label}</span><span class="track"><span class="fill" style="width:${max ? Math.round(100 * v / max) : 0}%"></span></span><span class="v">${text}</span></div>`;
+  const item = (href, no, main, meta) => `<li><a href="${href}"><span class="no">${no}</span><span class="sc">${main}</span><span class="meta">${meta} <span class="go">▶ Visszajátszás</span></span></a></li>`;
+  function findings(s) {
+    const n = s.games;
+    if (!n) { $("fNote").textContent = s.pending ? "Az MI még értékeli a beérkezett játszmákat. Az eredmények az értékelés után itt jelennek meg." : "Még nem érkezett játszma, így eddig nincsenek eredmények."; $("fBody").hidden = true; return; }
+    $("fNote").textContent = s.trend ? `${n} játszma alapján.` :
+      `Eddig csak ${n} játszma érkezett, ezért ezt példaként olvasd arra, mi történt ezekben a játszmákban, ne tendenciaként. A tendenciákat 10 játszma után összegezzük.`;
+    $("fLead").textContent = s.loss_small_per_game > s.loss_bad_per_game ?
+      "Az elvesztett pontok nagy része nem feltűnő hibákból, hanem lépésről lépésre összeadódó kis veszteségekből jött." :
+      "Az elvesztett pontok nagy része néhány nagy hibából jött.";
+    $("fStats").innerHTML = stat(s.bad_per_game, "Hibák játszmánként") + stat(s.mean_loss, "Átlagos veszteség lépésenként (pont)") +
+      stat(s.loss_bad_per_game, "Hibákkal elvesztett pontok (játszmánként)") + stat(s.loss_small_per_game, "Összeadódó kis veszteségek (játszmánként)");
+    const cmax = Math.max(...Object.values(s.by_cat));
+    $("fCats").innerHTML = Object.entries(s.by_cat).map(([k, v]) => bar(CAT[k], v, cmax, `${v}`)).join("");
+    const rate = p => p.moves ? p.bad / p.moves : 0;
+    const pmax = Math.max(...Object.values(s.by_phase).map(rate));
+    $("fPhases").innerHTML = Object.entries(s.by_phase).map(([k, p]) =>
+      bar(PHASE[k], rate(p), pmax, `${p.bad}/${p.moves} lépés`)).join("");
+    $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
+      `kb. ${w.loss} pont veszteség`, `${w.ply}. lépés · ${CAT[w.cat]} (ember: ${meeple(w.mine)} / MI: ${meeple(w.best)})`)).join("");
+    $("fAi").textContent = `Az ember nyert: ${s.human_wins} / ${n} játszma. Azok az állások, ahol az MI becslése egy emberi lépés után erősen csökkent, olyan jelöltek, ahol az MI alábecsülte az adott lépést. Itt keressük az MI gyenge pontjait.`;
+    $("fMis").innerHTML = s.ai_misreads.map(m => item(`../play.html#replay=${m.game}&ply=${m.ply - 1}`, `#${m.game}`,
+      `a becslés ${m.drop} ponttal csökkent`, `az ember ${m.ply}. lépése után`)).join("");
+    $("fMeta").textContent = `Értékelő MI: ${s.ai.join(", ")} · frissítve: ${s.updated}` +
+      (s.pending ? ` · értékelésre vár: ${fmt(s.pending)} játszma (néhányat egyszerre, a legrégebbitől kezdve)` : "");
+  }
+  fetch(EN ? "../../human_findings.json" : "../human_findings.json").then(r => r.json()).then(findings)
+    .catch(() => { $("fNote").textContent = "Nem sikerült betölteni a kutatási jegyzeteket. Próbáld újra később."; $("fBody").hidden = true; });
+  fetch(SRC).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(g => { games = Array.isArray(g) ? g : []; summary(); draw(); })
+    .catch(() => { $("loadErr").hidden = false; summary(); });
+})();
+</script>
+<a class="totop" href="#page-toc"><span aria-hidden="true">↑</span>Tartalom</a><script>(function(){var b=document.querySelector('a.totop');if(!b)return;function f(){b.classList.toggle('on',window.scrollY>window.innerHeight)}addEventListener('scroll',f,{passive:true});f()})()</script></body>
+</html>

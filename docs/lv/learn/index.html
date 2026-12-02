@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carcassonne kurss | Carcassonne pamati</title>
+<meta name="description" content="Četru nodaļu kurss par galda spēli Carcassonne: noteikumi, stratēģija, spēcīgā MI padomi un nākamā gājiena viktorīna.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root {
+  --bg: #f1f3ee; --paper: #ffffff; --ink: #1d2620; --muted: #5c6a60; --line: #d5dccf; --field: #2f6b3a;
+  --font-display: "Dela Gothic One", "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #141a16; --paper: #1c241f; --ink: #e6ece6; --muted: #9aa89d; --line: #2e3a32; --field: #7cc48a; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #141a16; --paper: #1c241f; --ink: #e6ece6; --muted: #9aa89d; --line: #2e3a32; --field: #7cc48a; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.8; padding-inline: 16px; padding-block: 0 64px; }
+.wrap { max-width: 760px; margin: 0 auto; }
+header.hero { padding-block: 40px 20px; display: grid; gap: 12px; }
+.eyebrow { font-size: 13px; letter-spacing: .12em; color: var(--muted); font-weight: 700; margin: 0; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(32px, 7vw, 48px); line-height: 1.2; margin: 0; }
+h1 span { color: var(--field); }
+h2 { font-family: var(--font-display); font-weight: 400; font-size: 21px; margin: 32px 0 12px; }
+.lede { margin: 0; max-width: 34em; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.cta a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 1px solid var(--field); }
+.cta a.main { background: var(--field); color: var(--paper); }
+.cta a.sub { background: var(--paper); color: var(--ink); border-color: var(--line); }
+.cta a:hover, .cta a:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
+ul.parts { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+ul.parts a { display: grid; gap: 6px; align-content: start; height: 100%; padding: 18px; background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--field); border-radius: 8px; color: var(--ink); text-decoration: none; }
+ul.parts a:hover, ul.parts a:focus-visible { border-color: var(--field); outline: none; }
+ul.parts b { font-size: 19px; }
+ul.parts small { color: var(--muted); font-size: 14px; line-height: 1.7; }
+ul.parts .go { color: var(--field); font-weight: 700; font-size: 14px; }
+ol.cards, ul.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: step; }
+ol.cards li { counter-increment: step; }
+ol.cards a, ul.cards a { display: grid; grid-template-columns: 44px 1fr; gap: 4px 14px; padding: 16px 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); text-decoration: none; }
+ul.cards a { grid-template-columns: 1fr; }
+ol.cards a:hover, ol.cards a:focus-visible, ul.cards a:hover, ul.cards a:focus-visible { border-color: var(--field); outline: none; }
+ol.cards a::before { content: counter(step); grid-row: span 2; width: 36px; height: 36px; border-radius: 50%; background: var(--field); color: var(--paper); display: grid; place-items: center; font-weight: 700; }
+ol.cards li.finish a::before { content: "★"; }
+ol.cards b, ul.cards b { font-size: 18px; }
+ol.cards small, ul.cards small { color: var(--muted); font-size: 14px; }
+.more { margin-top: 24px; font-size: 14.5px; color: var(--muted); }
+.more a { color: var(--field); }
+
+nav.site { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+nav.site .home { font-weight: 700; margin-inline-end: 6px; color: var(--ink); text-decoration: none; }
+nav.site .groups { display: contents; }
+nav.site a.p { color: var(--muted); text-decoration: none; padding: 3px 10px; border-radius: 999px; }
+nav.site a.p:hover, nav.site a.p:focus-visible { color: var(--ink); background: var(--paper); outline: none; }
+nav.site a.p[aria-current] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--field); border-radius: 0; }
+nav.site a.play { margin-inline-start: auto; color: var(--paper); background: var(--field); font-weight: 700; text-decoration: none; padding: 3px 14px; border-radius: 999px; }
+nav.site a.play:hover, nav.site a.play:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
+nav.site a.play[aria-current] { outline: 2px solid var(--ink); outline-offset: 2px; }
+nav.site a.lang { border: 1px solid var(--line); border-radius: 999px; }
+nav.site .sub { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px 6px; padding-top: 6px; margin-top: 4px; border-top: 1px dashed var(--line); font-size: 13.5px; }
+nav.site .sub a { color: var(--muted); text-decoration: none; padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
+nav.site .sub a:hover, nav.site .sub a:focus-visible { color: var(--ink); border-color: var(--field); outline: none; }
+nav.site .sub a[aria-current="page"] { color: var(--paper); background: var(--field); border-color: var(--field); }
+@media (pointer: coarse) { nav.site a { min-height: 44px; display: inline-flex; align-items: center; } }
+@media (max-width: 480px) { nav.site { gap: 4px; } nav.site .home { margin-inline-end: 2px; } nav.site a.p { padding-inline: 6px; } nav.site a.play { padding-inline: 10px; } nav.site a.lang { padding-inline: 8px; font-size: 12.5px; } nav.site .sub { gap: 4px; } nav.site .sub a { padding-inline: 9px; } }
+/* 共通: 見出しを語の切れ目で折り返す・開閉の見出しを押しやすく */
+h1, h2, h3 { word-break: auto-phrase; overflow-wrap: anywhere; hyphens: auto; }
+code { overflow-wrap: anywhere; }
+summary { padding-block: 6px; }
+/* 共通: ページ下の支援リンク（Ko-fi）。目立ちすぎないよう枠線だけのボタンにする */
+.support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
+.support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
+.support .links { margin-inline-start: auto; display: flex; flex-wrap: wrap; gap: 0 14px; }
+.support .links a { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+</style>
+<style id="page-aids">
+nav.pagetoc { margin: 18px 0 8px; padding: 12px 0; border-block: 1px solid var(--line); }
+nav.pagetoc .h { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: var(--muted); margin: 0 0 8px; }
+nav.pagetoc ol { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+nav.pagetoc a { display: inline-flex; align-items: center; min-height: 32px; padding: 2px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; }
+nav.pagetoc a:hover, nav.pagetoc a:focus-visible { border-color: var(--field); outline: none; }
+@media (pointer: coarse) { nav.pagetoc a { min-height: 44px; } }
+section[id], [id="page-toc"] { scroll-margin-top: 12px; }
+a.totop { position: fixed; inset-inline-end: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 50; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; box-shadow: 0 2px 10px rgba(0,0,0,.15); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s, transform .2s, visibility .2s; }
+a.totop.on { opacity: 1; visibility: visible; transform: none; }
+a.totop:hover, a.totop:focus-visible { border-color: var(--field); outline: none; }
+@media print { a.totop { display: none; } }
+@media (prefers-reduced-motion: reduce) { a.totop { transition: none; } html { scroll-behavior: auto; } }
+nav.nextread { margin-top: 40px; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+nav.nextread a { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); text-decoration: none; }
+nav.nextread a:hover, nav.nextread a:focus-visible { border-color: var(--field); outline: none; }
+nav.nextread .k { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; color: var(--muted); }
+nav.nextread .t { display: block; font-size: 17px; font-weight: 700; margin: 2px 0 4px; }
+nav.nextread .d { display: block; font-size: 14px; color: var(--muted); }
+nav.nextread a.next { border-color: var(--field); }
+</style><meta property="og:type" content="website"><meta property="og:site_name" content="Carcassonne pamati"><meta property="og:title" content="Carcassonne kurss | Carcassonne pamati"><meta property="og:description" content="Četru nodaļu kurss par galda spēli Carcassonne: noteikumi, stratēģija, spēcīgā MI padomi un nākamā gājiena viktorīna."><meta property="og:url" content="https://satou-aaaaa.github.io/carcassonne-research/lv/learn/"><meta property="og:image" content="https://satou-aaaaa.github.io/carcassonne-research/en/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="lv_LV"><meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ja" href="https://satou-aaaaa.github.io/carcassonne-research/learn/"><link rel="alternate" hreflang="en" href="https://satou-aaaaa.github.io/carcassonne-research/en/learn/"><link rel="alternate" hreflang="de" href="https://satou-aaaaa.github.io/carcassonne-research/de/learn/"><link rel="alternate" hreflang="fr" href="https://satou-aaaaa.github.io/carcassonne-research/fr/learn/"><link rel="alternate" hreflang="es" href="https://satou-aaaaa.github.io/carcassonne-research/es/learn/"><link rel="alternate" hreflang="it" href="https://satou-aaaaa.github.io/carcassonne-research/it/learn/"><link rel="alternate" hreflang="pt" href="https://satou-aaaaa.github.io/carcassonne-research/pt/learn/"><link rel="alternate" hreflang="nl" href="https://satou-aaaaa.github.io/carcassonne-research/nl/learn/"><link rel="alternate" hreflang="pl" href="https://satou-aaaaa.github.io/carcassonne-research/pl/learn/"><link rel="alternate" hreflang="ru" href="https://satou-aaaaa.github.io/carcassonne-research/ru/learn/"><link rel="alternate" hreflang="zh-Hans" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hans/learn/"><link rel="alternate" hreflang="zh-Hant" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hant/learn/"><link rel="alternate" hreflang="ko" href="https://satou-aaaaa.github.io/carcassonne-research/ko/learn/"><link rel="alternate" hreflang="cs" href="https://satou-aaaaa.github.io/carcassonne-research/cs/learn/"><link rel="alternate" hreflang="sk" href="https://satou-aaaaa.github.io/carcassonne-research/sk/learn/"><link rel="alternate" hreflang="ro" href="https://satou-aaaaa.github.io/carcassonne-research/ro/learn/"><link rel="alternate" hreflang="el" href="https://satou-aaaaa.github.io/carcassonne-research/el/learn/"><link rel="alternate" hreflang="hu" href="https://satou-aaaaa.github.io/carcassonne-research/hu/learn/"><link rel="alternate" hreflang="fi" href="https://satou-aaaaa.github.io/carcassonne-research/fi/learn/"><link rel="alternate" hreflang="nb" href="https://satou-aaaaa.github.io/carcassonne-research/nb/learn/"><link rel="alternate" hreflang="et" href="https://satou-aaaaa.github.io/carcassonne-research/et/learn/"><link rel="alternate" hreflang="lv" href="https://satou-aaaaa.github.io/carcassonne-research/lv/learn/"><link rel="alternate" hreflang="ca" href="https://satou-aaaaa.github.io/carcassonne-research/ca/learn/"><link rel="alternate" hreflang="uk" href="https://satou-aaaaa.github.io/carcassonne-research/uk/learn/"><link rel="alternate" hreflang="sv" href="https://satou-aaaaa.github.io/carcassonne-research/sv/learn/"><link rel="alternate" hreflang="da" href="https://satou-aaaaa.github.io/carcassonne-research/da/learn/"><link rel="alternate" hreflang="tr" href="https://satou-aaaaa.github.io/carcassonne-research/tr/learn/"><link rel="alternate" hreflang="bg" href="https://satou-aaaaa.github.io/carcassonne-research/bg/learn/"><link rel="alternate" hreflang="hr" href="https://satou-aaaaa.github.io/carcassonne-research/hr/learn/"><link rel="alternate" hreflang="lt" href="https://satou-aaaaa.github.io/carcassonne-research/lt/learn/"><link rel="alternate" hreflang="sl" href="https://satou-aaaaa.github.io/carcassonne-research/sl/learn/"><link rel="alternate" hreflang="sr" href="https://satou-aaaaa.github.io/carcassonne-research/sr/learn/"><link rel="alternate" hreflang="ar" href="https://satou-aaaaa.github.io/carcassonne-research/ar/learn/"><link rel="alternate" hreflang="hi" href="https://satou-aaaaa.github.io/carcassonne-research/hi/learn/"><link rel="alternate" hreflang="bn" href="https://satou-aaaaa.github.io/carcassonne-research/bn/learn/"><link rel="alternate" hreflang="id" href="https://satou-aaaaa.github.io/carcassonne-research/id/learn/"><link rel="alternate" hreflang="ms" href="https://satou-aaaaa.github.io/carcassonne-research/ms/learn/"><link rel="alternate" hreflang="vi" href="https://satou-aaaaa.github.io/carcassonne-research/vi/learn/"><link rel="alternate" hreflang="th" href="https://satou-aaaaa.github.io/carcassonne-research/th/learn/"><link rel="alternate" hreflang="fa" href="https://satou-aaaaa.github.io/carcassonne-research/fa/learn/"><link rel="alternate" hreflang="ur" href="https://satou-aaaaa.github.io/carcassonne-research/ur/learn/"><link rel="alternate" hreflang="x-default" href="https://satou-aaaaa.github.io/carcassonne-research/en/learn/">
+<script>(function(){var K="site-lang",cur="lv",H={"ja": "../../learn/", "en": "../../en/learn/", "de": "../../de/learn/", "fr": "../../fr/learn/", "es": "../../es/learn/", "it": "../../it/learn/", "pt": "../../pt/learn/", "nl": "../../nl/learn/", "pl": "../../pl/learn/", "ru": "../../ru/learn/", "zh-Hans": "../../zh-hans/learn/", "zh-Hant": "../../zh-hant/learn/", "ko": "../../ko/learn/", "cs": "../../cs/learn/", "sk": "../../sk/learn/", "ro": "../../ro/learn/", "el": "../../el/learn/", "hu": "../../hu/learn/", "fi": "../../fi/learn/", "nb": "../../nb/learn/", "et": "../../et/learn/", "ca": "../../ca/learn/", "uk": "../../uk/learn/", "sv": "../../sv/learn/", "da": "../../da/learn/", "tr": "../../tr/learn/", "bg": "../../bg/learn/", "hr": "../../hr/learn/", "lt": "../../lt/learn/", "sl": "../../sl/learn/", "sr": "../../sr/learn/", "ar": "../../ar/learn/", "hi": "../../hi/learn/", "bn": "../../bn/learn/", "id": "../../id/learn/", "ms": "../../ms/learn/", "vi": "../../vi/learn/", "th": "../../th/learn/", "fa": "../../fa/learn/", "ur": "../../ur/learn/"},s=null;function pick(l){l=(l||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))l='zh-hant';else if(/^zh/.test(l))l='zh-hans';else{l=l.split('-')[0];if(l==='no'||l==='nn')l='nb'}var c=[cur].concat(Object.keys(H));for(var i=0;i<c.length;i++)if(c[i].toLowerCase()===l)return c[i];return null}try{s=localStorage.getItem(K)}catch(e){}if(!/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)){var want=s&&(s===cur||H[s])?s:null;if(!want){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];for(var j=0;j<ls.length&&!want;j++)want=pick(ls[j]);want=want||'en'}if(want!==cur&&H[want]){location.replace(H[want]+location.search+location.hash);return}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(a)try{localStorage.setItem(K,a.getAttribute('data-lang'))}catch(e){}var d=document.querySelectorAll('details.langs[open]');for(var k=0;k<d.length;k++)if(!d[k].contains(e.target))d[k].open=false})})();</script>
+<style id="lang-menu">
+details.langs { position: relative; display: inline-block; }
+details.langs > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 3px 10px; border: 1px solid var(--line, #ccc); border-radius: 999px; color: var(--muted, #555); white-space: nowrap; }
+details.langs > summary::-webkit-details-marker { display: none; }
+details.langs > summary::after { content: "▾"; font-size: .8em; }
+details.langs > summary:hover, details.langs > summary:focus-visible { color: var(--ink, #222); border-color: var(--field, #6a8f3a); outline: none; }
+details.langs .langmenu { position: fixed; inset-inline: max(16px, calc(50vw - 23em)); top: max(16px, 8vh); z-index: 1000; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5em, 1fr)); gap: 2px; max-height: calc(100vh - 2 * max(16px, 8vh)); overflow-y: auto; overscroll-behavior: contain; padding: 6px; background: var(--paper, #fff); border: 1px solid var(--line, #ccc); border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.18); text-align: start; }
+details.langs .langmenu a { display: flex; align-items: center; min-height: 36px; padding: 2px 12px; border-radius: 8px; color: var(--ink, #222); text-decoration: none; font-size: 14px; }
+details.langs .langmenu a:hover, details.langs .langmenu a:focus-visible { background: var(--line, #eee); outline: none; }
+details.langs .langmenu a[aria-current] { font-weight: 700; background: var(--line, #eee); }
+@media (pointer: coarse), (max-width: 480px) { details.langs > summary, details.langs .langmenu a { min-height: 44px; } }
+html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="site" aria-label="Vietnes lapas"><a class="home" href="../">Carcassonne pamati</a><a class="p" href="./" aria-current="true">Kurss</a><a class="p" href="../research/">Pētījumi</a><a class="play" href="../play.html">Spēlēt pret MI</a><details class="langs p lang"><summary aria-label="Valoda: Latviešu"><span aria-hidden="true">🌐</span>Latviešu</summary><div class="langmenu" role="group" aria-label="Valoda"><a href="../../learn/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../en/learn/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../ar/learn/" hreflang="ar" lang="ar" data-lang="ar" dir="rtl">العربية</a><a href="../../bg/learn/" hreflang="bg" lang="bg" data-lang="bg">Български</a><a href="../../bn/learn/" hreflang="bn" lang="bn" data-lang="bn">বাংলা</a><a href="../../ca/learn/" hreflang="ca" lang="ca" data-lang="ca">Català</a><a href="../../cs/learn/" hreflang="cs" lang="cs" data-lang="cs">Čeština</a><a href="../../da/learn/" hreflang="da" lang="da" data-lang="da">Dansk</a><a href="../../de/learn/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../el/learn/" hreflang="el" lang="el" data-lang="el">Ελληνικά</a><a href="../../es/learn/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../et/learn/" hreflang="et" lang="et" data-lang="et">Eesti</a><a href="../../fa/learn/" hreflang="fa" lang="fa" data-lang="fa" dir="rtl">فارسی</a><a href="../../fi/learn/" hreflang="fi" lang="fi" data-lang="fi">Suomi</a><a href="../../fr/learn/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../hi/learn/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../hr/learn/" hreflang="hr" lang="hr" data-lang="hr">Hrvatski</a><a href="../../hu/learn/" hreflang="hu" lang="hu" data-lang="hu">Magyar</a><a href="../../id/learn/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a><a href="../../it/learn/" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../../ko/learn/" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="../../lt/learn/" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="./" hreflang="lv" lang="lv" data-lang="lv" aria-current="true">Latviešu</a><a href="../../ms/learn/" hreflang="ms" lang="ms" data-lang="ms">Bahasa Melayu</a><a href="../../nb/learn/" hreflang="nb" lang="nb" data-lang="nb">Norsk bokmål</a><a href="../../nl/learn/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../../pl/learn/" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../../pt/learn/" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../../ro/learn/" hreflang="ro" lang="ro" data-lang="ro">Română</a><a href="../../ru/learn/" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../../sk/learn/" hreflang="sk" lang="sk" data-lang="sk">Slovenčina</a><a href="../../sl/learn/" hreflang="sl" lang="sl" data-lang="sl">Slovenščina</a><a href="../../sr/learn/" hreflang="sr" lang="sr" data-lang="sr">Српски</a><a href="../../sv/learn/" hreflang="sv" lang="sv" data-lang="sv">Svenska</a><a href="../../th/learn/" hreflang="th" lang="th" data-lang="th">ไทย</a><a href="../../tr/learn/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a><a href="../../uk/learn/" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../../ur/learn/" hreflang="ur" lang="ur" data-lang="ur" dir="rtl">اردو</a><a href="../../vi/learn/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../zh-hans/learn/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../../zh-hant/learn/" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a></div></details><div class="sub" role="group" aria-label="Šīs sadaļas lapas"><a href="./" aria-current="page">Saturs</a><a href="rules.html">1 Noteikumi</a><a href="strategy.html">2 Stratēģija</a><a href="ai_tips.html">3 MI padomi</a><a href="quiz.html">4 Viktorīna</a></div></nav>
+<header class="hero">
+  <p class="eyebrow">COURSE</p>
+  <h1>Carcassonne <span>kurss</span></h1>
+  <p class="lede">Četras nodaļas ved no noteikumu nezināšanas līdz spēlei kā spēcīgam MI. Katras nodaļas beigās ir saite uz nākamo.</p>
+</header>
+<ol class="cards">
+  <li><a href="rules.html"><b>1. nodaļa: Noteikumi</b><small>Kā notiek gājiens, kā izlikt lauciņus un sekotājus un kā skaitīt punktus – ar attēliem.</small></a></li>
+  <li><a href="strategy.html"><b>2. nodaļa: Stratēģija</b><small>Kad noteikumi zināmi, nāc šurp: domāšana punktu starpībā, lauciņu sastāvs, grūti aizpildāmi caurumi, plāni katrai fāzei, biežākās kļūdas un terminu vārdnīca.</small></a></li>
+  <li><a href="ai_tips.html"><b>3. nodaļa: MI padomi</b><small>Spēcīgā MI paradumi, ko iesācēji var viegli pārņemt, pamatoti ar skaitļiem.</small></a></li>
+  <li><a href="quiz.html"><b>4. nodaļa: Nākamā gājiena viktorīna</b><small>No iesācēja līdz pieredzējušam. Uzmini, kur MI liktu lauciņu, un izlasi skaidrojumu.</small></a></li>
+  <li class="finish"><a href="../play.html"><b>Noslēgumā: spēlē pret MI</b><small>Iesācēja režīmā pēc katra tava gājiena redzi, kur lauciņu būtu licis MI un cik punktu tu zaudēji. Poga „Vērtējums” parāda, kā dziļās mācīšanās MI vērtē pozīciju un tavas uzvaras izredzes.</small></a></li>
+</ol>
+<p class="more">Steidzies? Pēc 1. nodaļas izlasi tikai "Pieci pirmie principi" 2. nodaļā un ej uz 4. nodaļas iesācēju kopu. Pie 3. nodaļas un pieredzējušo viktorīnas atgriezies vēlāk.</p>
+<nav class="nextread" aria-label="Iepriekšējā un nākamā lapa"><a class="next" href="rules.html"><span class="k">Tālāk</span><span class="t">Noteikumi</span><span class="d">Apgūsti gājiena gaitu un punktu skaitīšanu soli pa solim, ar attēliem.</span></a></nav>
+<div class="support">Ja šī vietne tev palīdzēja, vari atbalstīt autoru.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Atbalstīt Ko-fi</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20lv" target="_blank" rel="noopener">Sūtīt atsauksmi vai ziņot par kļūdu (bez vārda un e-pasta; veidlapa ir japāņu valodā, bet rakstīt vari jebkurā valodā)</a><a class="terms" href="../terms.html">Noteikumi un dati</a></span></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+ "カルカソンヌ講座 | カルカソンヌ入門": "Curs de Carcassonne | Introducció a Carcassonne",
+ "ボードゲーム「カルカソンヌ」を4章で学ぶ講座。ルール入門、戦略ガイド、強いAIに学ぶコツ、次の一手クイズ。": "Un curs en quatre capítols sobre el joc de taula Carcassonne: regles, estratègia, lliçons d’una IA forta i un quiz de jugades.",
+ "カルカソンヌ<span>講座</span>": "Curs de <span>Carcassonne</span>",
+ "ルールを知らないところから、強いAIのような打ち方まで、4つの章で順に進みます。各章の終わりに次の章へのリンクがあります。": "Quatre capítols us porten de no saber les regles a jugar com una IA forta. Cada capítol acaba amb un enllaç al següent.",
+ "<a href=\"rules.html\"><b>1章 ルール入門</b><small>手番の流れ、タイルとミープルの置き方、点の数え方を図で説明します。</small></a>": "<a href=\"rules.html\"><b>Capítol 1: Regles</b><small>Com funciona un torn, com es col·loquen peces i seguidors i com es puntua, amb diagrames.</small></a>",
+ "<a href=\"strategy.html\"><b>2章 戦略ガイド</b><small>ルールを覚えたら次はここ。点差で考える土台、タイルの内訳、埋まりにくい穴、序盤・中盤・終盤の方針、よくある失敗、用語集。</small></a>": "<a href=\"strategy.html\"><b>Capítol 2: Estratègia</b><small>Quan ja sapigueu les regles, veniu aquí: pensar en diferència de punts, la composició de les peces, els forats difícils d’omplir, plans per a cada fase, errors habituals i un glossari.</small></a>",
+ "<a href=\"ai_tips.html\"><b>3章 強いAIに学ぶコツ</b><small>強いAI同士の対局を集計して分かった、初心者がまねしやすい打ち方。</small></a>": "<a href=\"ai_tips.html\"><b>Capítol 3: Lliçons de la IA</b><small>Hàbits de les partides de la IA forta que els principiants poden copiar fàcilment, amb xifres que els avalen.</small></a>",
+ "<a href=\"quiz.html\"><b>4章 次の一手クイズ</b><small>入門編から実戦編まで。AIならどこに置くかを当てて、解説を読みます。</small></a>": "<a href=\"quiz.html\"><b>Capítol 4: Quiz de jugades</b><small>De principiant a avançat. Endevineu on col·locaria la peça la IA i llegiu-ne l’explicació.</small></a>",
+ "<a href=\"play.html\"><b>仕上げ AIと対戦</b><small>初心者モードで対戦すると、自分の手のあとにAIならどこに置いたかと何点損したかが出ます。「読み」ボタンでは、深層学習のAIが見た勝率と形勢も確かめられます。</small></a>": "<a href=\"play.html\"><b>Pas final: juga contra la IA</b><small>En mode principiant, després de cada jugada veieu on hauria col·locat la IA i quants punts heu perdut. El botó Lectura mostra com valora la posició la IA d’aprenentatge profund i les vostres possibilitats de guanyar.</small></a>",
+ "急ぐ人は、1章のあと2章の「まず覚える5つ」だけ読んで、4章の入門編に進んでもかまいません。慣れてきたら3章と4章の実戦編へ。": "Teniu pressa? Després del capítol 1, llegiu només \"Cinc coses per aprendre primer\" al capítol 2 i passeu a la sèrie de principiant del capítol 4. Torneu més tard al capítol 3 i al quiz avançat."
+}

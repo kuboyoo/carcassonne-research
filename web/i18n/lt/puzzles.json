@@ -1,0 +1,316 @@
+{
+ "s0t48": {
+  "src": "a2ad5aefb9f1",
+  "title": "Užbaigti miestą ar kelią?",
+  "prompt": "Jūs – Mėlynasis. Ištraukėte plytelę su miesto kraštu ir sankryža. Ši plytelė gali užbaigti arba jūsų miestą, arba jūsų kelią.",
+  "explain": [
+   "Atsakymas – užbaigti miestą, kuriame turite du žmogeliukus. Įskaitant padedamą plytelę, tai bus 8 plytelių miestas su 2 herbais, vertas (8 + 2) × 2 = 20 taškų tą akimirką, kai užbaigiamas. Be to, grįžta abu žmogeliukai.",
+   "Kiti trys ėjimai deda plytelę į tą patį langelį skirtingai pasuktą. Kiekvienas užbaigia 3 plytelių kelią 4 plytelėmis ir duoda 4 taškus.",
+   "Užbaigus miestą, valstietis prie jo besiliečiančiame lauke (čia – Raudonojo) pabaigoje gauna 3 taškus. Net atėmus juos, užbaigti miestą kur kas geriau."
+  ],
+  "lesson": "Kai galite užbaigti daugiau nei vieną dalyką, pirmiausia palyginkite taškus. Užbaigtas miestas – 2 už plytelę (ir 2 už herbą); kelias – 1 už plytelę.",
+  "notes": [
+   "8 plytelių miestas užbaigiamas ir duoda 20 taškų. Grįžta abu žmogeliukai.",
+   "Kelias užbaigiamas ir duoda 4 taškus. Didelis miestas lieka neužbaigtas.",
+   "Kelias užbaigiamas ir duoda 4 taškus. Didelis miestas lieka neužbaigtas.",
+   "Kelias užbaigiamas ir duoda 4 taškus. Didelis miestas lieka neužbaigtas."
+  ]
+ },
+ "s18t15": {
+  "src": "383f41c411b2",
+  "title": "Niekieno miestas",
+  "prompt": "Jūs – Raudonasis. Lentoje yra mažas miesto gabalas, kurio dar niekas neužėmė.",
+  "explain": [
+   "Uždengę tą miestą ištraukta plytele, užbaigsite 2 plytelių miestą. Pastatykite žmogeliuką ant savo plytelės miesto dalies ir iškart gausite 4 taškus.",
+   "Žmogeliukas užbaigtame mieste iškart grįžta, tad jo panaudojimas nieko nekainuoja. Galėtumėte padėti plytelę taip pat ir vietoj to pastatyti valstietį lauke, bet valstietis negrįžta iki pat žaidimo pabaigos.",
+   "Kai neužimtam miestui iki užbaigimo trūksta vienos plytelės, pagrindinis ėjimas – pastatyti ant jo žmogeliuką ir tiesiog pasiimti taškus."
+  ],
+  "lesson": "Statykite žmogeliuką ant miesto ar kelio tuo pat metu, kai jį užbaigiate: gausite taškų, o žmogeliukas iškart grįš. Tai praktiškai nemokami taškai.",
+  "notes": [
+   "Mažas miestas užbaigiamas ir duoda 4 taškus. Žmogeliukas iškart grįžta.",
+   "Valstietis lauke. Kol kas vertas 3 taškų, o žmogeliukas niekada negrįš.",
+   "Pradedamas naujas miestas. Jam užbaigti dar reikia plytelių.",
+   "Tik padedama plytelė. Taškų nėra."
+  ]
+ },
+ "s0t58": {
+  "src": "52c8e2fa0ce8",
+  "title": "Kur statyti vienuolyną?",
+  "prompt": "Jūs – Mėlynasis, partijos pabaigoje. Ištraukėte vienuolyną su keliu. Atsargoje turite 2 žmogeliukus.",
+  "explain": [
+   "Vienuolynas užbaigiamas, kai užpildyti visi 8 aplinkiniai langeliai, ir duoda 9 taškus. Jei pabaigoje neužbaigtas, duoda 1 + aplinkinių plytelių skaičių.",
+   "Teisingoje vietoje 7 aplinkiniai langeliai jau užpildyti, todėl vienuolis vertas 8 taškų vos pastatytas, o dar viena plytelė jį užbaigs. Kitoje kandidatėje užpildyti tik 4 kaimynai, o taip vėlai partijoje jie greičiausiai neužsipildys.",
+   "Padėjus čia, laukas su jūsų valstiečiu taip pat sujungiamas su lauku, kuriame stovi Raudonojo valstietis, ir valstiečių santykis tampa 1 prieš 1. Esant lygybei abu žaidėjai gauna visus taškus, tad jūs gaunate ir 6 taškų lauką."
+  ],
+  "lesson": "Statykite vienuolynus ten, kur aplinka jau užpildyta. Tada vienuolis beveik garantuotai pelnys taškų.",
+  "notes": [
+   "Su vienuoliu. Dabar vertas 8 taškų, o dar viena plytelė jį užbaigia (9).",
+   "Ta pati vieta, bet be vienuolio. Gaunate tik lygų lauką.",
+   "Vieta, kurioje užpildyti tik 4 kaimynai. Kol kas verta 5 taškų."
+  ]
+ },
+ "s9t30": {
+  "src": "fc97248c6013",
+  "title": "Liko vienas žmogeliukas",
+  "prompt": "Jūs – Mėlynasis, atsargoje liko vienas žmogeliukas. Ištraukėte plytelę su miestu tik viename krašte.",
+  "explain": [
+   "Pradėti naują miestą viliojanti mintis, bet atsakymas – nestatyti žmogeliuko ir užbaigti savo 3 plytelių miestą.",
+   "Įskaitant padedamą plytelę, tai bus 4 plytelių miestas su 2 herbais: (4 + 2) × 2 = 12 taškų. Žmogeliukas mieste taip pat grįžta, tad atsargoje turėsite 2.",
+   "Kiti ėjimai paskutiniu žmogeliuku pradeda naują miestą. Tai kol kas verta tik 1 taško, o žmogeliukas įstrigs, kol miestas bus užbaigtas."
+  ],
+  "lesson": "Kai trūksta žmogeliukų, atgaukite juos ką nors užbaigdami. Taškai ir žmogeliukai grįžta kartu.",
+  "notes": [
+   "Miestas užbaigiamas ir duoda 12 taškų, o žmogeliukas grįžta. Raudonojo valstietis gauna 3, bet vis tiek verta.",
+   "Paskutiniu žmogeliuku pradedamas naujas miestas. Kol kas vertas 1 taško.",
+   "Paskutiniu žmogeliuku pradedamas naujas miestas. Kol kas vertas 1 taško.",
+   "Paskutiniu žmogeliuku pradedamas naujas miestas. Kol kas vertas 1 taško."
+  ]
+ },
+ "s23t43": {
+  "src": "c1da2a605fdd",
+  "title": "Vienuolyno su keliu panaudojimas",
+  "prompt": "Jūs – Raudonasis. Ištraukėte vienuolyną su keliu. Jūsų kelias išaugo iki 7 plytelių. Atsargoje turite 1 žmogeliuką.",
+  "explain": [
+   "Teisingame langelyje vienuolyno kelias uždaro jūsų 7 plytelių kelio galą ir užbaigia 8 plytelių kelią – 8 taškai.",
+   "Tuo pačiu metu galite pastatyti vienuolį vienuolyne. Aplink šią vietą užpildyti 7 langeliai, todėl jis vertas 8 taškų. Nors panaudojate paskutinį žmogeliuką, žmogeliukas nuo kelio grįžta, tad kitą ėjimą vis tiek turėsite žmogeliuką.",
+   "Galėtumėte padėti gretimame langelyje ir paimti tik vienuolyną, bet kelias liktų neužbaigtas. Ieškokite vietų, kur viena plytelė duoda du dalykus."
+  ],
+  "lesson": "Vieta, kurioje viena plytelė ir ką nors užbaigia, ir leidžia pastatyti naują žmogeliuką, ypač stipri.",
+  "notes": [
+   "Kelias užbaigiamas ir duoda 8 taškus, o vienuolis vertas dar 8.",
+   "Kelias užbaigiamas ir duoda 8 taškus. Vienuolynas lieka tuščias.",
+   "Vienuolynas vertas 8 taškų, bet kelias lieka neužbaigtas."
+  ]
+ },
+ "s29t30": {
+  "src": "18a0e2dd6406",
+  "title": "Miestas, kurį galite užbaigti dabar pat",
+  "prompt": "Jūs – Mėlynasis. Ištraukėte plytelę su miestu tik viename krašte. Kairėje – miestas su herbu ir jūsų žmogeliuku, kuriam iki užbaigimo trūksta vienos plytelės.",
+  "explain": [
+   "Atsakymas – užbaigti miestą kairėje. Įskaitant padedamą plytelę, užbaigiamas 4 plytelių miestas su 1 herbu, iškart duodantis (4 + 1) × 2 = 10 taškų.",
+   "Atsargoje neturėjote žmogeliukų, bet žmogeliukas iš užbaigto miesto grįžta, tad nuo kito ėjimo vėl galėsite statyti.",
+   "Kiti ėjimai tik padidina miestą viena plytele ir šį ėjimą taškų neduoda."
+  ],
+  "lesson": "Pirmiausia ieškokite, ką galite užbaigti dabar pat. Gausite taškų, o ir žmogeliukas grįš.",
+  "notes": [
+   "Užbaigiamas 4 plytelių miestas su 1 herbu – 10 taškų. Žmogeliukas grįžta.",
+   "Tik padidina miestą viena plytele. Šį ėjimą 0 taškų.",
+   "Tik padidina miestą viena plytele. Šį ėjimą 0 taškų.",
+   "Tik padidina miestą viena plytele. Šį ėjimą 0 taškų."
+  ]
+ },
+ "s33t32": {
+  "src": "1e2cea964761",
+  "title": "Kai neturite žmogeliukų",
+  "prompt": "Jūs – Mėlynasis. Ištraukėte plytelę su miesto kraštu ir trišakiu. Nei jūs, nei varžovas neturite žmogeliukų atsargoje.",
+  "explain": [
+   "Atsakymas – užbaigti miestą su herbu, kuriame stovi jūsų žmogeliukas. Užbaigiamas 3 plytelių miestas su 1 herbu – (3 + 1) × 2 = 8 taškai, ir grįžta vienas žmogeliukas.",
+   "Neturėdami žmogeliukų negalite pradėti naujų miestų ar kelių. Užbaigti ką nors, kad atgautumėte vieną, – greičiausias sprendimas.",
+   "Padėjus plytelę varžovo kelio gale, užbaigiamas Raudonojo kelias ir jam atiduodami 3 taškai."
+  ],
+  "lesson": "Kai atsargoje neturite žmogeliukų, užbaikite objektą su savo žmogeliuku, kad jį atgautumėte.",
+  "notes": [
+   "Užbaigiamas 3 plytelių miestas su 1 herbu – 8 taškai. Grįžta vienas žmogeliukas.",
+   "Užbaigia tik trumpą niekieno kelią. 0 taškų.",
+   "Užbaigia varžovo kelią ir duoda jam 3 taškus.",
+   "Nieko neužbaigia. Šį ėjimą 0 taškų."
+  ]
+ },
+ "s44t24": {
+  "src": "9025928713f2",
+  "title": "Užbaigti vienuolyną ar miestą?",
+  "prompt": "Jūs – Mėlynasis. Ištraukėte plytelę su miesto kraštu ir lenktu keliu. Užpildyti 7 iš 8 langelių aplink jūsų vienuolyną, o jūsų mažą miestą taip pat galima užbaigti dar viena plytele.",
+  "explain": [
+   "Atsakymas – užpildyti paskutinį langelį aplink vienuolyną. Vienuolynas užbaigiamas ir duoda 9 taškus, o žmogeliukas grįžta.",
+   "Užbaigus mažą miestą taip pat gaunama taškų, bet tai 2 plytelių miestas be herbo, todėl 2 × 2 = 4 taškai. Vienuolyno 9 taškai daugiau.",
+   "Šis ėjimas taip pat palieka tik vieną tuščią langelį aplink kitą jūsų vienuolyną tiesiai žemiau."
+  ],
+  "lesson": "Kai galite užbaigti du dalykus, palyginkite taškus. Užbaigtas vienuolynas vertas 9.",
+  "notes": [
+   "Vienuolynas užbaigiamas ir duoda 9 taškus. Žmogeliukas grįžta.",
+   "2 plytelių miestas užbaigiamas ir duoda 4 taškus.",
+   "Tik padidina miestą. Šį ėjimą 0 taškų.",
+   "Tik pailgina kelią. Šį ėjimą 0 taškų."
+  ]
+ },
+ "s60t17": {
+  "src": "fa7495778ae6",
+  "title": "Padarykite varžovo miestą neužbaigiamą",
+  "prompt": "Jūs – Raudonasis, atsargoje neturite žmogeliukų. Lentos viršuje Mėlynasis turi žmogeliukus dviejuose miestuose. Dešiniajam (2 plytelės, 1 herbas) iki užbaigimo trūksta vos vienos plytelės.",
+  "explain": [
+   "Atsakymas – padėti plytelę tiesiai po Mėlynojo miestu viršuje kairėje ir pratęsti tą miestą į tuščią langelį dešinėje. Tada tam langeliui reikės plytelės su keliu viršuje, miestu dešinėje, lauku apačioje ir miestu kairėje, o tokios formos plytelių kaladėje nebeliko.",
+   "Tas langelis buvo paskutinė dešiniojo Mėlynojo miesto anga. Prieš jūsų ėjimą jį galėjo užpildyti 2 kaladės plytelės, ir ištraukęs vieną Mėlynasis būtų užbaigęs miestą bei atgavęs taškus ir žmogeliuką. Po šio ėjimo nei dešinysis miestas, nei pratęstas miestas viršuje kairėje niekada nebus užbaigti. Abu Mėlynojo žmogeliukai lieka lentoje iki pabaigos.",
+   "Miestas viršuje kairėje padidėja viena plytele, bet neužbaigtas miestas pabaigoje vertas 1 taško už plytelę, tad Mėlynojo prognozė padidėja tik 1. Kiti variantai tik pratęsia vieną iš mažų Raudonojo miestų viena plytele. Kai neturite žmogeliukų ir mažai būdų pelnyti taškų, gerai veikia padėjimas, sustabdantis varžovo miestus ir žmogeliukus."
+  ],
+  "lesson": "Paverskite varžovo miesto angą langeliu, kurio neužpildys jokia likusi plytelė, ir tas miestas niekada nebus užbaigtas. Jo žmogeliukai taip pat niekada negrįš.",
+  "notes": [
+   "Nė vieno Mėlynojo miesto nebegalima užbaigti. Abu Mėlynojo žmogeliukai niekada negrįš.",
+   "Pratęsia Raudonojo miestą viena plytele (2 atviri kraštai). Mėlynojo miestui iki užbaigimo vis dar trūksta vienos plytelės.",
+   "Pratęsia Raudonojo miestą viena plytele (2 atviri kraštai). Mėlynojo miestui iki užbaigimo vis dar trūksta vienos plytelės.",
+   "Pratęsia Raudonojo miestą viena plytele (2 atviri kraštai). Mėlynojo miestui iki užbaigimo vis dar trūksta vienos plytelės."
+  ]
+ },
+ "s93t44": {
+  "src": "25cdb722620d",
+  "title": "Didinkite miestą uždarydami jo angas",
+  "prompt": "Jūs – Mėlynasis, atsargoje neturite žmogeliukų. Ištraukėte įstrižo miesto plytelę su herbu. Mėlynasis turi žmogeliukus dviejuose miestuose: viršuje kairėje (2 plytelės, 1 herbas) ir apačioje (3 plytelės, 1 herbas).",
+  "explain": [
+   "Atsakymas – padėti plytelę tiesiai į kairę nuo miesto viršuje kairėje. Tas langelis turėjo miesto kraštus dviejose pusėse, ir jam galėjo tikti tik 5 kaladės plytelės. Jūsų ištraukta plytelė – viena iš jų.",
+   "Miestas viršuje kairėje tampa 4 plytelių su 2 herbais. Jis taip pat prisijungia neužimtą miesto gabalą žemiau, o jo atvirų kraštų sumažėja nuo 2 iki 1. Kaladėje yra 13 plytelių, tinkančių paskutinei angai, tad užbaigimas jau arti.",
+   "Padėjus plytelę prie apatinio miesto, jis irgi tampa 4 plytelių su 2 herbais, bet jam lieka 4 atviri kraštai ir jis lieka toli nuo užbaigimo. Neturint žmogeliukų atsargoje, apsimoka didinti miestą, kurį greitai galite užbaigti, ir atgauti žmogeliuką."
+  ],
+  "lesson": "Kai ta pati plytelė gali pratęsti miestą keliose vietose, rinkitės tą, kuri sumažina atvirų kraštų skaičių (užpildo nepatogią skylę, kuriai tinka mažai plytelių). Miestas priartėja prie užbaigimo, o taškai ir žmogeliukas grįžta greičiau.",
+  "notes": [
+   "Miestas viršuje kairėje tampa 4 plytelių, 2 herbų, su vos 1 atviru kraštu (tinka 13 plytelių).",
+   "Apatinis miestas tampa 4 plytelių, 2 herbų, bet su 4 atvirais kraštais.",
+   "Apatinis miestas tampa 4 plytelių, 2 herbų, bet su 4 atvirais kraštais.",
+   "Apatinis miestas tampa 4 plytelių, 2 herbų, bet su 4 atvirais kraštais."
+  ]
+ },
+ "s81t29": {
+  "src": "ca6b2d02f747",
+  "title": "Tas pats langelis – kaip pasukti?",
+  "prompt": "Jūs – Raudonasis, atsargoje liko vienas žmogeliukas. Ištraukėte plytelę su miestu viename kampe ir lenktu keliu. Viršuje dešinėje yra vienos plytelės miesto gabalas, kurio niekas neužėmė.",
+  "explain": [
+   "Atsakymas – prijungti plytelę prie miesto gabalo viršuje dešinėje, sudaryti 2 plytelių miestą ir pastatyti į jį savo žmogeliuką. Pasukite plytelę taip, kad miesto anga būtų nukreipta į tuščią langelį viršuje, aplink kurį nėra kitų plytelių.",
+   "Langelis viršuje turi tik vieną sąlygą – miesto kraštą, todėl jam tinka 23 kaladės plytelės. Pasukus tą pačią plytelę anga žemyn, apatinis langelis turi sąlygas trijose pusėse (viršuje, apačioje ir kairėje), todėl tinka tik 3 plytelės. Žmogeliukas sunkiai užbaigiamame mieste ilgai negrįš į atsargą.",
+   "Galėtumėte padėti plytelę taip pat be žmogeliuko arba pratęsti Raudonojo miestą viršuje kairėje viena plytele, bet abiem atvejais praleistumėte progą paskutiniu žmogeliuku užimti naują miestą."
+  ],
+  "lesson": "Tame pačiame langelyje pasukimas keičia, kaip lengva užbaigti miestą. Nukreipkite miesto angą į laisvą erdvę, kur aplink mažai plytelių: tiks daugiau plytelių, tad jis užsidarys lengviau.",
+  "notes": [
+   "Žmogeliukas 2 plytelių mieste, anga į laisvą langelį viršuje (tinka 23 plytelės).",
+   "Tas pats padėjimas be žmogeliuko. Miestas lieka neužimtas.",
+   "Pratęsia Raudonojo miestą viršuje kairėje iki 2 plytelių. Be žmogeliuko.",
+   "Žmogeliukas 2 plytelių mieste, anga į langelį apačioje (tinka tik 3 plytelės)."
+  ]
+ },
+ "s97t53": {
+  "src": "0f471a36e006",
+  "title": "Perimkite bendrą didelį miestą",
+  "prompt": "Jūs – Raudonasis, atsargoje neturite žmogeliukų. Dideliame mieste apačioje (9 plytelės, 4 herbai) yra vienas Raudonojo ir vienas Mėlynojo žmogeliukas. Tiesiai po juo yra mažas miestas (2 plytelės, 1 herbas) su Raudonojo žmogeliuku.",
+  "explain": [
+   "Atsakymas – padėti plytelę tarp didelio miesto ir mažo Raudonojo miesto ir juos sujungti. Prisijungia ir gretimas neužimtas vienos plytelės miestas – susidaro 13 plytelių miestas su 5 herbais.",
+   "Sujungtame mieste yra 2 Raudonojo ir 1 Mėlynojo žmogeliukas. Taškus už miestą gauna tik pusė su daugiau žmogeliukų, tad dabar jis priklauso vien Raudonajam. Net jei partija baigtųsi dabar, neužbaigtas miestas duoda 1 už plytelę ir 1 už herbą, tad vien Raudonasis gauna 18 taškų, o Mėlynasis iš jo – nieko. Prieš ėjimą ir Raudonasis, ir Mėlynasis turėjo gauti po 13 taškų už 9 plytelių, 4 herbų miestą.",
+   "Kiti variantai tik pratęsia mažą, neužimtą miestą dešinėje viena plytele."
+  ],
+  "lesson": "Bendrame mieste prijunkite kitą miestą su savo žmogeliuku ir įgykite daugumą. Iš lygybės (abu gauna visus taškus) galite sumažinti varžovo dalį iki nulio.",
+  "notes": [
+   "Sudaromas 13 plytelių miestas su 5 herbais, 2 Raudonojo prieš 1 Mėlynojo, tad taškus gauna tik Raudonasis. Mėlynojo prognozė sumažėja 13.",
+   "Tik pratęsia neužimtą miestą iki 2 plytelių.",
+   "Tik pratęsia neužimtą miestą iki 2 plytelių.",
+   "Tik pratęsia neužimtą miestą iki 2 plytelių."
+  ]
+ },
+ "eg_1004_g2_p68": {
+  "src": "36b8f43f66b6",
+  "title": "Užblokuokite atsigavimo vietą",
+  "prompt": "Jūs – Raudonasis, ir nė vienas žaidėjas nebeturi žmogeliukų. Rezultatas 52–39, o jei partija baigtųsi dabar, būtų 89–88, tad pirmaujate vos vienu tašku. Liko dvi plytelės (vienuolynas ir miestas su keliu). Varžovas ištrauks vieną, o kita atiteks jums kaip paskutinė plytelė.",
+  "explain": [
+   "Atsakymas – padėti lenktą kelią dešiniajame krašte. Taškai nesikeičia, bet plytelė su miestu ir keliu nebetinka langeliui tiesiai virš jo.",
+   "Su kitais ėjimais, jei varžovas ištrauks miestą su keliu, jis padės jį į tą langelį ir užbaigs mažą miestą. Tas miestas ribojasi su lauku, kuriame stovi Mėlynojo valstietis (3 užbaigti miestai), todėl Mėlynasis gauna 3 ir laimi 91–89. Jei jis ištrauks vienuolyną, jūs vis tiek laimite, tad jūsų tikimybė – 50%.",
+   "Po teisingo ėjimo atsigavimo galimybės nelieka, kad ir kokią plytelę ištrauktų varžovas, ir partija baigiasi 90–89 jūsų naudai. Jūsų pergalės tikimybė – 100%."
+  ],
+  "lesson": "Kai endšpilyje pirmaujate, mažiau rūpinkitės savo taškais ir pirmiausia uždarykite vietas, kuriose likusios varžovo plytelės galėtų apversti partiją.",
+  "notes": [
+   "Plytelės su miestu ir keliu nebegalima padėti virš jo, tad atsigavimo vietos nebėra. 100% pergalės tikimybė.",
+   "Taškai nesikeičia. Jei jis ištrauks miestą su keliu, Mėlynojo laukas gaus 3 ir jūs pralaimėsite. 50% pergalės tikimybė.",
+   "Taškai nesikeičia. Jei jis ištrauks miestą su keliu, Mėlynojo laukas gaus 3 ir jūs pralaimėsite. 50% pergalės tikimybė."
+  ]
+ },
+ "eg_1002_g17_p68": {
+  "src": "5d40d46c00e4",
+  "title": "Mažas miestas nugali didelį",
+  "prompt": "Jūs – Raudonasis, atsargoje neturite žmogeliukų. Rezultatas 28–50, o jei partija baigtųsi dabar, būtų 68–82, tad atsiliekate. Maišelyje liko dvi plytelės (žr. sąrašą žemiau). Varžovas ištrauks vieną iš jų, o kita atiteks jums kaip paskutinė plytelė.",
+  "explain": [
+   "Atsakymas – užbaigti mažą Raudonojo miestą viršuje (3 plytelės, 2 herbai). Jis tampa 4 plytelių, 2 herbų miestu, vertu 12 taškų, o jame stovėjęs Raudonojo žmogeliukas grįžta į jūsų atsargą. Naujos plytelės kelias taip pat pratęsiamas į dešinę.",
+   "Jei varžovas ištrauks įstrižą miestą su herbu, jūsų paskutinė plytelė bus lenktas kelias. Padėkite jį to kelio gale (tiesiai į dešinę nuo atsakymo) ir pastatykite grįžusį žmogeliuką ant kelio: 5 plytelių kelias – 5 taškai. Mažas jūsų valstiečio laukas taip pat prisijungia prie lauko šalia dviejų užbaigtų miestų ir prideda 3 taškus, tad partija baigiasi 83–82 ir jūs laimite. Jei varžovas ištrauks lenktą kelią, paskutinis įstrižas miestas jums nieko neduos ir pralaimėsite 75–83. Jūsų pergalės tikimybė – 50%.",
+   "Užbaigus didelį Raudonojo miestą kairiajame krašte (8 plytelės, 3 herbai), iškart gaunami 22 taškai. Bet tas miestas ribojasi ir su laukais, kuriuose stovi Mėlynojo valstiečiai, tad Mėlynojo prognozė padidėja 6. Jūsų paskutinė plytelė negali paruošti atsigavimo, ir pralaimite 83–88, kad ir kokia plytelė ateitų."
+  ],
+  "lesson": "Didžiausias užbaigimas ne visada teisingas. Endšpilyje apskaičiuokite kelią, kaip atgauti žmogeliuką paskutinei plytelei, ir taškus, kuriuos užbaigimas duoda varžovo valstiečiams.",
+  "notes": [
+   "Užbaigiamas 4 plytelių, 2 herbų miestas – 12. Žmogeliukas grįžta paskutinei plytelei. 50% pergalės tikimybė.",
+   "Iškart 22 taškai, bet Mėlynojo valstiečiai gauna 6. Pralaimite, kad ir kokia plytelė ateitų.",
+   "Prie jūsų prognozės prideda tik 1 tašką. Nėra kaip paruošti atsigavimo."
+  ]
+ },
+ "eg_1001_g35_p68": {
+  "src": "7c1c6c03e484",
+  "title": "Apsaugokite sujungimo vietą",
+  "prompt": "Jūs – Raudonasis, ir nė vienas žaidėjas nebeturi žmogeliukų. Rezultatas 43–57, o jei partija baigtųsi dabar, būtų 79–83, tad atsiliekate. Jūsų plytelėje miestas tik vienoje pusėje. Liko dvi plytelės (lenktas kelias ir miestas su keliu); varžovas ištrauks vieną, o kita atiteks jums kaip paskutinė plytelė.",
+  "explain": [
+   "Atsakymas – langelis tiesiai po dešiniuoju mažo Raudonojo miesto (3 plytelės) galu. Taškai nesikeičia, bet lenktas kelias nebetinka tuščiam langeliui tiesiai į kairę nuo jo (tarp mažo Raudonojo miesto ir didelio Mėlynojo miesto).",
+   "Jei varžovas ištrauks lenktą kelią, jūsų paskutinė plytelė bus miestas su keliu. Padėkite ją į tą tuščią langelį: Raudonojo miestas susijungia su 7 plytelių Mėlynojo miestu į 11 plytelių miestą su vienu Raudonojo ir vienu Mėlynojo žmogeliuku. Esant po lygiai žmogeliukų, abu žaidėjai gauna visus taškus, tad Raudonasis pakyla nuo 4 iki 15 (+11), o Mėlynasis nuo 10 iki 15 (+5). Partija baigiasi 90–88 jūsų naudai. Jei varžovas ištrauks miestą su keliu, paskutinis lenktas kelias nieko negali, ir pralaimite 79–83. Jūsų pergalės tikimybė – 50%.",
+   "Su kitais ėjimais, jei varžovas ištrauks lenktą kelią, jis padės jį atsakymo langelyje, ir miestas su keliu nebetiks tuščiam langeliui. Pralaimite, kad ir kokia plytelė ateitų."
+  ],
+  "lesson": "Vieta, kurioje galite prisijungti prie didelio varžovo miesto, – atsigavimo endšpilyje sėkla. Patikrinkite likusias plyteles ir suformuokite ją taip, kad varžovas negalėtų jos užblokuoti.",
+  "notes": [
+   "Lenktas kelias nebegali užpildyti tuščio langelio, tad jūsų paskutinė plytelė gali sujungti miestus. 50% pergalės tikimybė.",
+   "Dar viena plytelė aplink vienuolyną – 1 taškas. Sujungimo vieta užblokuojama, ir pralaimite, kad ir kokia plytelė ateitų.",
+   "Dar viena plytelė aplink vienuolyną – 1 taškas. Sujungimo vieta užblokuojama, ir pralaimite, kad ir kokia plytelė ateitų."
+  ]
+ },
+ "eg_1001_g26_p68": {
+  "src": "6c6778dc1f68",
+  "title": "Pirmiausia sujunkite du valstiečius",
+  "prompt": "Jūs – Raudonasis, ir nė vienas žaidėjas nebeturi žmogeliukų. Rezultatas 30–41, o jei partija baigtųsi dabar, būtų 66–73, tad atsiliekate. Jūsų plytelė – vienuolynas su keliu (žmogeliuko pastatyti neturite). Liko dvi plytelės; varžovas ištrauks vieną, o kita atiteks jums kaip paskutinė plytelė.",
+  "explain": [
+   "Atsakymas – vieta viršuje kairėje, sujungianti du laukus, kuriuose Raudonasis turi valstiečius. Sujungtame lauke dabar du Raudonojo valstiečiai. Taškai kol kas nesikeičia.",
+   "Jei varžovas ištrauks plytelę vien su miestu, jūsų paskutinė plytelė bus lenktas kelias. Padėkite jį tiesiai į kairę nuo atsakymo: jis sujungia jūsų dviejų valstiečių lauką su lauku tiesiai žemiau, kuriame Mėlynasis turi vieną valstietį (2 užbaigti miestai, 6 taškai). Taškus už lauką gauna tik pusė su daugiau valstiečių, tad sujungtas laukas (3 užbaigti miestai, 9 taškai) priklauso vien Raudonajam. Raudonasis gauna 3, Mėlynasis praranda 6, ir partija baigiasi 69–67 jūsų naudai. Jei varžovas ištrauks lenktą kelią, paskutinė miesto plytelė nieko negali, ir pralaimite 66–73. Jūsų pergalės tikimybė – 50%.",
+   "Su kitais ėjimais net paskutinis lenktas kelias negali atimti Mėlynojo lauko, ir pralaimite 66–73, kad ir kokia plytelė ateitų."
+  ],
+  "lesson": "Valstiečiai – skaičių žaidimas. Net neturėdami žmogeliukų, pirmiausia sujunkite savo valstiečius į vieną lauką; tada paskutinė plytelė gali atimti varžovo lauką.",
+  "notes": [
+   "Raudonojo valstiečių laukai sujungiami į vieną su 2 valstiečiais. Tada paskutinis lenktas kelias atima Mėlynojo lauką. 50% pergalės tikimybė.",
+   "Prognozė nesikeičia, ir nėra kaip paruošti atsigavimo.",
+   "Prognozė nesikeičia, ir nėra kaip paruošti atsigavimo."
+  ]
+ },
+ "eg_1002_g11_p67": {
+  "src": "545c84dc32d0",
+  "title": "Paskutinis žmogeliukas – lauko daugumai",
+  "prompt": "Jūs – Mėlynasis, atsargoje turite 1 žmogeliuką (Raudonasis neturi). Pirmaujate 33–31, bet jei partija baigtųsi dabar, pralaimėtumėte 70–78. Dideliame lauke (4 užbaigti miestai, 12 taškų) yra vienas Raudonojo ir vienas Mėlynojo valstietis. Liko dvi plytelės; varžovas ištrauks vieną, o kita atiteks jums kaip paskutinė plytelė.",
+  "explain": [
+   "Atsakymas – padėti lenktą kelią ant mažo lauko kairėje ir pastatyti ten paskutinį žmogeliuką kaip valstietį. Tas laukas dar nesiliečia su užbaigtu miestu, todėl kol kas vertas 0.",
+   "Jei varžovas ištrauks siauro miesto plytelę, jūsų paskutinė plytelė bus vienuolynas. Padėkite jį tiesiai virš atsakymo: jūsų laukas prisijungia prie didelio lauko, kuriame dabar 2 Mėlynojo ir 1 Raudonojo valstietis. Jo 12 taškų atitenka vien Mėlynajam, Raudonojo prognozė sumažėja 12, ir partija baigiasi 70–66 Mėlynojo naudai. Jei varžovas ištrauks vienuolyną, paskutinis siauras miestas nieko negali, ir pralaimite 71–79. Jūsų pergalės tikimybė – 50%.",
+   "Pastačius žmogeliuką ant kelio, jūsų prognozė padidėja 4, bet didelis laukas lieka lygus 1 prieš 1, ir pralaimite, kad ir kokia plytelė ateitų."
+  ],
+  "lesson": "Paskutinį žmogeliuką skirkite daugumai dideliame lygiame lauke, o ne keliems kelio taškams.",
+  "notes": [
+   "Dabar valstietis, tad paskutinis vienuolynas gali prisijungti prie didelio lauko. 50% pergalės tikimybė.",
+   "Žmogeliukas ant kelio, prognozė +4. Laukas lieka lygus, ir pralaimite, kad ir kokia plytelė ateitų.",
+   "Dar viena plytelė aplink abu vienuolynus, po +1. Pralaimite, kad ir kokia plytelė ateitų."
+  ]
+ },
+ "hg_32fb2c41_p68": {
+  "src": "70640b4291a5",
+  "title": "Paskutinis žmogeliukas – į vienuolyną?",
+  "prompt": "Šis uždavinys paimtas iš partijos su žmogumi. Jūs – Raudonasis, atsargoje turite 1 žmogeliuką (Mėlynasis taip pat 1). Rezultatas 58–53, bet jei partija baigtųsi dabar, pralaimėtumėte 93–107. Ištraukėte vienuolyną be kelio. Liko dvi plytelės (lenktas kelias ir plytelė su vienu miesto kraštu); varžovas ištrauks vieną, o kita atiteks jums kaip paskutinė plytelė.",
+  "explain": [
+   "Atsakymas – padėti vienuolyną į tuščią langelį viršuje dešinėje (4 iš 8 jo kaimynų jau užpildyti) ir pastatyti ant jo paskutinį žmogeliuką kaip vienuolį. Vien vienuolis vertas 5 taškų.",
+   "Svarbiausia – tuščias langelis dviem langeliais į kairę. Jei paskutinis ateis lenktas kelias ir padėsite jį ten, jūsų laukas susijungs ir gaus 15 taškų (Mėlynojo laukas – 3). Jei varžovas ištrauks miesto plytelę, lenktas kelias atiteks jums. Su vienuoliu partija baigsis 116–110 (116–113, net jei varžovas pastatys paskutinį žmogeliuką ant miesto), ir jūs atsigausite bei laimėsite. Jei varžovas ištrauks lenktą kelią, paskutinė miesto plytelė negali sujungti lauko, ir pralaimite 101–107. Jūsų pergalės tikimybė – 50%.",
+   "Jei vienuolyną padėsite į tą patį langelį, bet žmogeliuką pasiliksite, tokiu pat būdu sujungus lauką partija baigsis 111–113, varžovui pastačius paskutinį žmogeliuką ant miesto. Be vienuolio 5 taškų trūksta 2, ir pralaimite, kad ir kokia plytelė ateitų. Tikroje partijoje žaidėjas čia žmogeliuko nepastatė."
+  ],
+  "lesson": "Endšpilyje atsargoje likęs žmogeliukas duoda 0. Net keli tikri taškai gali lemti atsigavimą.",
+  "notes": [
+   "Vienuolis, +5. Jei varžovas ištrauks miesto plytelę, paskutinis lenktas kelias sujungs jūsų lauką ir laimėsite. 50% pergalės tikimybė.",
+   "Tas pats langelis, bet be žmogeliuko. Sujungus lauką trūks 2, ir pralaimite, kad ir kokia plytelė ateitų.",
+   "Vienuolis tuščiame langelyje apačioje. Pralaimite, kad ir kokia plytelė ateitų (0% pergalės tikimybė)."
+  ]
+ },
+ "hg_0165c01d_p70": {
+  "src": "118c1d690aba",
+  "title": "Paskutinė plytelė, paskutinis žmogeliukas",
+  "prompt": "Šis uždavinys paimtas iš partijos su žmogumi. Jūs – Raudonasis, atsargoje turite 1 žmogeliuką (Mėlynasis neturi). Rezultatas 59–28, o jei partija baigtųsi dabar, pirmautumėte 95–84, tad pergalė jau nulemta. Ištraukėte paskutinę partijos plytelę – lenktą kelią.",
+  "explain": [
+   "Atsakymas – padėti lenktą kelią į tuščią langelį viršuje dešinėje ir pastatyti paskutinį žmogeliuką lauke kaip valstietį. Vien padėjus plytelę, jūsų kelias gauna 2, o vienuolynas – 1. Valstiečio laukas liečiasi su vienu užbaigtu miestu, tad dar 3. Partija baigiasi 101–84, 17 taškų skirtumu.",
+   "Po paskutinės plytelės ėjimų nebėra. Atsargoje likęs žmogeliukas duoda 0, o žmogeliukas lentoje žaidimo pabaigoje duoda taškų, jei ten turite daugumą, net ant neužbaigto kelio, miesto ar vienuolyno, ar lauke. Jei yra kur jį pastatyti, geriau pastatyti.",
+   "Tame pačiame langelyje be žmogeliuko partija baigiasi 98–84 (14 taškų). Pastačius žmogeliuką ant kelio tuščiame langelyje apačioje kairėje, baigiasi 99–84 (15 taškų). Tikroje partijoje žaidėjas baigė nepastatęs žmogeliuko."
+  ],
+  "lesson": "Net su paskutine plytele pastatykite atsargoje esantį žmogeliuką. Pabaigoje nepastatytas žmogeliukas duoda 0.",
+  "notes": [
+   "Tas pats langelis su valstiečiu, +3. Baigiasi 17 taškų skirtumu.",
+   "Tas pats langelis, be žmogeliuko. Baigiasi 14 taškų skirtumu.",
+   "Žmogeliukas ant kelio tuščiame langelyje apačioje kairėje. Baigiasi 15 taškų skirtumu."
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "都市": "thành phố",
+ "道": "con đường",
+ "草原": "cánh đồng",
+ "修道院": "tu viện",
+ "、{date} 採用": ", áp dụng từ {date}",
+ "答えは、対戦ページの「最強」と同じシャラクソンヌ（{name}{when}）で確かめ直したものです。シャラクソンヌは点差ではなく勝つ見込みで考えるAIなので、選択肢ごとにその値も載せています。予想点差は、その前の探索のAIが見積もった値です。シャラクソンヌが別の手を選んだ問題は、見直すまで外しています。": "Đáp án đã được kiểm tra lại bằng AI mạnh nhất trên trang đấu, Sharakusonne ({name}{when}), một AI học sâu suy nghĩ theo khả năng thắng chứ không theo điểm; ước tính của nó được ghi cho từng phương án. Chênh lệch điểm dự đoán lấy từ AI tìm kiếm trước đây của chúng tôi. Những bài Sharakusonne chọn đáp án khác được tạm gỡ cho đến khi xem xét lại.",
+ "答えと点差は、対戦ページと同じ最新のAI（{name}{when}）で確かめ直したものです。AIが強くなるたびに確かめ直し、答えが変わった問題は見直すまで外しています。": "Đáp án và chênh lệch điểm đã được kiểm tra lại bằng AI mới nhất giống trên trang đấu ({name}{when}). Mỗi khi AI mạnh lên, chúng tôi kiểm tra lại; những bài đổi đáp án được tạm gỡ cho đến khi xem xét lại."
+}

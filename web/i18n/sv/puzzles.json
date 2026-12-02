@@ -1,0 +1,316 @@
+{
+ "s0t48": {
+  "src": "a2ad5aefb9f1",
+  "title": "Avsluta staden eller vägen?",
+  "prompt": "Du är Blå. Du drog en bricka med en stadskant och en korsning. Brickan kan avsluta antingen din stad eller din väg.",
+  "explain": [
+   "Svaret är att avsluta staden där du har två meeples. Med brickan du lägger blir det en stad på 8 brickor med 2 vapensköldar, värd (8 + 2) × 2 = 20 poäng i samma stund som den avslutas. Båda meeplesen kommer också tillbaka.",
+   "De tre andra dragen lägger brickan på samma ruta med olika vridning. Vart och ett avslutar vägen på 3 brickor vid 4 brickor, för 4 poäng.",
+   "Att avsluta staden ger också bonden på fältet intill (här Röd) 3 poäng vid slutet. Även med det avdraget är det mycket bättre att avsluta staden."
+  ],
+  "lesson": "När du kan avsluta mer än en sak, jämför först poängen. En avslutad stad ger 2 per bricka (och 2 per vapensköld); en väg 1 per bricka.",
+  "notes": [
+   "Staden på 8 brickor avslutas för 20 poäng. Båda meeplesen kommer tillbaka.",
+   "Vägen avslutas för 4 poäng. Den stora staden förblir oavslutad.",
+   "Vägen avslutas för 4 poäng. Den stora staden förblir oavslutad.",
+   "Vägen avslutas för 4 poäng. Den stora staden förblir oavslutad."
+  ]
+ },
+ "s18t15": {
+  "src": "383f41c411b2",
+  "title": "En stad som ingen äger",
+  "prompt": "Du är Röd. På brädet finns en liten stadsbit som ingen har tagit ännu.",
+  "explain": [
+   "Sluter du staden med brickan du drog avslutas en stad på 2 brickor. Sätt en meeple på stadsdelen av din bricka så får du 4 poäng direkt.",
+   "En meeple i en avslutad stad kommer genast tillbaka, så det kostar ingenting att använda den. Du kunde lägga brickan likadant och sätta en bonde på fältet i stället, men en bonde kommer inte tillbaka förrän spelet slutar.",
+   "När en otagen stad är en bricka från att avslutas är grunddraget att sätta din meeple där och helt enkelt ta poängen."
+  ],
+  "lesson": "Sätt en meeple på en stad eller väg samtidigt som du avslutar den: du får poäng och meeplen kommer genast tillbaka. Poängen är i praktiken gratis.",
+  "notes": [
+   "Den lilla staden avslutas för 4 poäng. Meeplen kommer genast tillbaka.",
+   "En bonde på fältet. Värd 3 poäng för tillfället, och meeplen kommer aldrig tillbaka.",
+   "Startar en ny stad. Den behöver fler brickor för att avslutas.",
+   "Lägger bara brickan. Inga poäng."
+  ]
+ },
+ "s0t58": {
+  "src": "52c8e2fa0ce8",
+  "title": "Var ska klostret byggas?",
+  "prompt": "Du är Blå, sent i partiet. Du drog ett kloster med väg. Du har 2 meeples i handen.",
+  "explain": [
+   "Ett kloster avslutas när alla 8 omgivande rutor är fyllda och ger då 9 poäng. Är det oavslutat vid slutet ger det 1 + antalet omgivande brickor.",
+   "På rätt plats är 7 av de omgivande rutorna redan fyllda, så munken är värd 8 poäng så fort den placeras, och en bricka till avslutar klostret. Den andra kandidaten har bara 4 grannar fyllda, och så här sent i partiet fylls den troligen inte.",
+   "Att lägga det här kopplar också ihop fältet med din bonde med fältet där Röd har en bonde, så att bönderna blir 1 mot 1. Vid lika får båda full poäng, så du får också fältet på 6 poäng."
+  ],
+  "lesson": "Bygg kloster där omgivningen redan är fylld. Då är munken nästan säker på att ge poäng.",
+  "notes": [
+   "Med munk. Värd 8 poäng nu, och en bricka till avslutar det (9).",
+   "Samma plats, men ingen munk. Du vinner bara det delade fältet.",
+   "En plats med bara 4 grannar fyllda. Värd 5 poäng för tillfället."
+  ]
+ },
+ "s9t30": {
+  "src": "fc97248c6013",
+  "title": "En meeple kvar",
+  "prompt": "Du är Blå med en meeple kvar i handen. Du drog en bricka med stad på bara en kant.",
+  "explain": [
+   "Det är frestande att starta en ny stad, men svaret är att inte placera någon meeple och avsluta din stad på 3 brickor.",
+   "Med brickan du lägger blir det en stad på 4 brickor med 2 vapensköldar: (4 + 2) × 2 = 12 poäng. Meeplen i staden kommer också tillbaka, så du får 2 i handen.",
+   "De andra dragen använder din sista meeple till att starta en ny stad. Det är bara värt 1 poäng för tillfället, och meeplen sitter fast tills staden avslutas."
+  ],
+  "lesson": "När du har ont om meeples, få tillbaka dem genom att avsluta något. Poäng och meeples kommer tillbaka samtidigt.",
+  "notes": [
+   "Staden avslutas för 12 poäng och meeplen kommer tillbaka. Röds bonde får 3, men det är ändå värt det.",
+   "Startar en ny stad med din sista meeple. Värd 1 poäng för tillfället.",
+   "Startar en ny stad med din sista meeple. Värd 1 poäng för tillfället.",
+   "Startar en ny stad med din sista meeple. Värd 1 poäng för tillfället."
+  ]
+ },
+ "s23t43": {
+  "src": "c1da2a605fdd",
+  "title": "Utnyttja ett kloster med väg",
+  "prompt": "Du är Röd. Du drog ett kloster med väg. Din väg har vuxit till 7 brickor. Du har 1 meeple i handen.",
+  "explain": [
+   "På rätt ruta sluter klostrets väg änden på din väg på 7 brickor, så att en väg på 8 brickor avslutas för 8 poäng.",
+   "Samtidigt kan du sätta en munk i klostret. 7 rutor runt platsen är fyllda, så den är värd 8 poäng. Även om du använder din sista meeple kommer vägmeeplen tillbaka, så du har fortfarande en meeple nästa tur.",
+   "Du kunde lägga på grannrutan och bara ta klostret, men då förblir vägen oavslutad. Leta efter platser där en bricka ger dig två saker."
+  ],
+  "lesson": "En plats där en bricka både avslutar något och låter dig placera en ny meeple är särskilt stark.",
+  "notes": [
+   "Vägen avslutas för 8 poäng, och munken är värd 8 till.",
+   "Vägen avslutas för 8 poäng. Klostret lämnas tomt.",
+   "Klostret är värt 8 poäng, men vägen förblir oavslutad."
+  ]
+ },
+ "s29t30": {
+  "src": "18a0e2dd6406",
+  "title": "En stad du kan avsluta direkt",
+  "prompt": "Du är Blå. Du drog en bricka med stad på bara en kant. Till vänster finns en stad med vapensköld och din meeple, en bricka från att avslutas.",
+  "explain": [
+   "Svaret är att avsluta staden till vänster. Med brickan du lägger avslutas en stad på 4 brickor med 1 vapensköld, som ger (4 + 1) × 2 = 10 poäng direkt.",
+   "Du hade inga meeples i handen, men meeplen i den avslutade staden kommer tillbaka, så du kan placera igen från nästa tur.",
+   "De andra dragen låter bara en stad växa med en bricka och ger inga poäng den här turen."
+  ],
+  "lesson": "Leta först efter något du kan avsluta direkt. Du får poäng, och din meeple kommer också tillbaka.",
+  "notes": [
+   "Staden på 4 brickor med 1 vapensköld avslutas för 10 poäng. Meeplen kommer tillbaka.",
+   "Låter bara en stad växa med en bricka. 0 poäng den här turen.",
+   "Låter bara en stad växa med en bricka. 0 poäng den här turen.",
+   "Låter bara en stad växa med en bricka. 0 poäng den här turen."
+  ]
+ },
+ "s33t32": {
+  "src": "1e2cea964761",
+  "title": "När du inte har några meeples",
+  "prompt": "Du är Blå. Du drog en bricka med en stadskant och en trevägskorsning. Varken du eller motståndaren har några meeples i handen.",
+  "explain": [
+   "Svaret är att avsluta staden med vapensköld där din meeple står. Staden på 3 brickor med 1 vapensköld avslutas för (3 + 1) × 2 = 8 poäng, och en meeple kommer tillbaka.",
+   "Utan meeples kan du inte starta nya städer eller vägar. Att avsluta något för att få tillbaka en är den snabbaste lösningen.",
+   "Att lägga vid änden av motståndarens väg avslutar Röds väg och ger dem 3 poäng."
+  ],
+  "lesson": "När du inte har några meeples i handen, avsluta ett element med din meeple för att få tillbaka en.",
+  "notes": [
+   "Staden på 3 brickor med 1 vapensköld avslutas för 8 poäng. En meeple kommer tillbaka.",
+   "Avslutar bara en kort väg som ingen äger. 0 poäng.",
+   "Avslutar motståndarens väg och ger dem 3 poäng.",
+   "Avslutar ingenting. 0 poäng den här turen."
+  ]
+ },
+ "s44t24": {
+  "src": "9025928713f2",
+  "title": "Avsluta klostret eller staden?",
+  "prompt": "Du är Blå. Du drog en bricka med en stadskant och en krökt väg. 7 av de 8 rutorna runt ditt kloster är fyllda, och din lilla stad kan också avslutas med en bricka till.",
+  "explain": [
+   "Svaret är att fylla den sista rutan runt klostret. Klostret avslutas för 9 poäng och meeplen kommer tillbaka.",
+   "Att avsluta den lilla staden ger också poäng, men det är en stad på 2 brickor utan vapensköld, så 2 × 2 = 4 poäng. Klostrets 9 poäng är mer.",
+   "Draget lämnar också bara en tom ruta runt ditt andra kloster strax nedanför."
+  ],
+  "lesson": "När du kan avsluta två saker, jämför poängen. Ett avslutat kloster är värt 9.",
+  "notes": [
+   "Klostret avslutas för 9 poäng. Meeplen kommer tillbaka.",
+   "Staden på 2 brickor avslutas för 4 poäng.",
+   "Låter bara en stad växa. 0 poäng den här turen.",
+   "Låter bara en väg växa. 0 poäng den här turen."
+  ]
+ },
+ "s60t17": {
+  "src": "fa7495778ae6",
+  "title": "Gör motståndarens stad omöjlig att avsluta",
+  "prompt": "Du är Röd, utan meeples i handen. Nära brädets överkant har Blå meeples i två städer. Den högra (2 brickor, 1 vapensköld) behöver bara en bricka till för att avslutas.",
+  "explain": [
+   "Svaret är att lägga brickan strax under Blås stad uppe till vänster, så att den staden sträcker sig in i den tomma rutan till höger. Den rutan behöver då en bricka med väg upptill, stad till höger, fält nedtill och stad till vänster, och ingen sådan bricka finns kvar i högen.",
+   "Den rutan var den sista öppningen i Blås högra stad. Före ditt drag kunde 2 brickor i högen fylla den, och drog Blå en av dem kunde Blå avsluta staden och få tillbaka poängen och meeplen. Efter draget kan varken den högra staden eller den förlängda staden uppe till vänster någonsin avslutas. Blås 2 meeples står kvar på brädet till slutet.",
+   "Staden uppe till vänster växer med en bricka, men en oavslutad stad är värd 1 poäng per bricka vid slutet, så Blås prognos ökar bara med 1. De andra valen förlänger bara en av Röds små städer med en bricka. När du saknar meeples och har få sätt att få poäng fungerar en placering som stoppar motståndarens städer och meeples bra."
+  ],
+  "lesson": "Gör öppningen i en motståndares stad till en ruta som ingen återstående bricka kan fylla, så avslutas staden aldrig. Dess meeples kommer aldrig tillbaka heller.",
+  "notes": [
+   "Ingen av Blås städer kan nu avslutas. Blås 2 meeples kommer aldrig tillbaka.",
+   "Förlänger en röd stad med en bricka (2 öppna kanter). Blås stad är fortfarande en bricka från att avslutas.",
+   "Förlänger en röd stad med en bricka (2 öppna kanter). Blås stad är fortfarande en bricka från att avslutas.",
+   "Förlänger en röd stad med en bricka (2 öppna kanter). Blås stad är fortfarande en bricka från att avslutas."
+  ]
+ },
+ "s93t44": {
+  "src": "25cdb722620d",
+  "title": "Låt staden växa genom att stänga öppningar",
+  "prompt": "Du är Blå, utan meeples i handen. Du drog en diagonal stadsbricka med vapensköld. Blå har meeples i två städer: en uppe till vänster (2 brickor, 1 vapensköld) och en nedtill (3 brickor, 1 vapensköld).",
+  "explain": [
+   "Svaret är att lägga brickan strax till vänster om staden uppe till vänster. Rutan hade stadskanter på två sidor, och bara 5 brickor i högen kunde passa där. Brickan du drog är en av dem.",
+   "Staden uppe till vänster blir 4 brickor med 2 vapensköldar. Den tar också in en otagen stadsbit nedanför, och dess öppna kanter minskar från 2 till 1. Högen innehåller 13 brickor som passar den sista öppningen, så staden närmar sig att avslutas.",
+   "Att lägga brickan vid staden nedtill gör också den till 4 brickor med 2 vapensköldar, men den behåller 4 öppna kanter och är långt från att avslutas. Utan meeples i handen lönar det sig att låta den stad växa som snart kan avslutas och få tillbaka meeplen."
+  ],
+  "lesson": "När samma bricka kan förlänga en stad på flera ställen, välj det som minskar antalet öppna kanter (fyll det besvärliga hålet som få brickor passar). Staden kommer närmare att avslutas, och poängen och meeplen kommer tillbaka snabbare.",
+  "notes": [
+   "Staden uppe till vänster blir 4 brickor, 2 vapensköldar, med bara 1 öppen kant (13 brickor passar).",
+   "Staden nedtill blir 4 brickor, 2 vapensköldar, fortfarande med 4 öppna kanter.",
+   "Staden nedtill blir 4 brickor, 2 vapensköldar, fortfarande med 4 öppna kanter.",
+   "Staden nedtill blir 4 brickor, 2 vapensköldar, fortfarande med 4 öppna kanter."
+  ]
+ },
+ "s81t29": {
+  "src": "ca6b2d02f747",
+  "title": "Samma ruta, åt vilket håll ska den vridas?",
+  "prompt": "Du är Röd, med en meeple kvar i handen. Du drog en bricka med stad i ett hörn och en krökt väg. Uppe till höger finns en stadsbit på en bricka som ingen har tagit.",
+  "explain": [
+   "Svaret är att lägga brickan mot stadsbiten uppe till höger så att det blir en stad på 2 brickor, och sätta din meeple i staden. Vrid brickan så att stadens öppning pekar mot den tomma rutan ovanför, där det inte finns några andra brickor runt omkring.",
+   "Rutan ovanför har bara ett villkor, en stadskant, så 23 brickor i högen passar. Vrider du samma bricka så att öppningen pekar nedåt i stället har rutan nedanför villkor på tre sidor (upp, ner och vänster), så bara 3 brickor passar. En meeple i en stad som är svår att avsluta är borta ur handen länge.",
+   "Du kunde lägga brickan likadant utan meeple, eller förlänga Röds stad uppe till vänster med en bricka, men i båda fallen missar du chansen att ta en ny stad med din sista meeple."
+  ],
+  "lesson": "På samma ruta avgör vridningen hur lätt en stad är att avsluta. Låt stadens öppning peka mot öppen yta med få brickor runt omkring: fler brickor passar, så den sluts lättare.",
+  "notes": [
+   "Meeple i en stad på 2 brickor, öppningen mot den öppna rutan ovanför (23 brickor passar).",
+   "Samma placering utan meeple. Staden förblir otagen.",
+   "Förlänger Röds stad uppe till vänster till 2 brickor. Ingen meeple.",
+   "Meeple i en stad på 2 brickor, öppningen mot rutan nedanför (bara 3 brickor passar)."
+  ]
+ },
+ "s97t53": {
+  "src": "0f471a36e006",
+  "title": "Ta över den delade storstaden",
+  "prompt": "Du är Röd, utan meeples i handen. Den stora staden nedtill (9 brickor, 4 vapensköldar) har en röd och en blå meeple. Strax nedanför finns en liten stad (2 brickor, 1 vapensköld) med en röd meeple.",
+  "explain": [
+   "Svaret är att lägga brickan mellan den stora staden och Röds lilla stad så att de två kopplas ihop. Den otagna enbricksstaden bredvid ansluts också, och det blir en stad på 13 brickor med 5 vapensköldar.",
+   "Den sammanslagna staden har 2 röda meeples och 1 blå. Bara sidan med flest meeples får poäng för en stad, så den tillhör nu Röd ensam. Även om spelet slutade nu ger en oavslutad stad 1 per bricka och 1 per vapensköld, så Röd ensam får 18 poäng och Blå ingenting därifrån. Före draget skulle både Röd och Blå få 13 poäng från staden på 9 brickor med 4 vapensköldar.",
+   "De andra valen förlänger bara en liten otagen stad längre åt höger med en bricka."
+  ],
+  "lesson": "I en delad stad, koppla in en annan stad med din meeple för att ta majoriteten. Från lika (båda får full poäng) kan du sänka motståndarens andel till noll.",
+  "notes": [
+   "Gör en stad på 13 brickor med 5 vapensköldar, 2 röda mot 1 blå, så bara Röd får poäng. Blås prognos sjunker med 13.",
+   "Förlänger bara en otagen stad till 2 brickor.",
+   "Förlänger bara en otagen stad till 2 brickor.",
+   "Förlänger bara en otagen stad till 2 brickor."
+  ]
+ },
+ "eg_1004_g2_p68": {
+  "src": "36b8f43f66b6",
+  "title": "Stäng platsen för upphämtning",
+  "prompt": "Du är Röd, och ingen av spelarna har meeples kvar. Ställningen är 52–39, och slutade spelet nu skulle det bli 89–88, så du leder med bara en poäng. Två brickor är kvar (ett kloster och en stad med väg). Motståndaren drar den ena, och den andra blir din sista bricka.",
+  "explain": [
+   "Svaret är att lägga den krökta vägen vid högerkanten. Inga poäng ändras, men brickan med stad och väg passar inte längre i rutan strax ovanför.",
+   "Med de andra dragen gäller: drar motståndaren staden med väg lägger de den i rutan och avslutar en liten stad. Den staden gränsar till ett fält med Blås bonde (3 avslutade städer), så Blå får 3 och vinner med 91–89. Drar de klostret vinner du ändå, så din chans är 50 %.",
+   "Efter svaret finns ingen upphämtning kvar vilken bricka motståndaren än drar, och partiet slutar 90–89 till dig. Din vinstchans är 100 %."
+  ],
+  "lesson": "När du leder i slutspelet, bry dig mindre om dina egna poäng och stäng först de platser där motståndarens återstående brickor kan vända partiet.",
+  "notes": [
+   "Brickan med stad och väg kan inte längre läggas ovanför, så platsen för upphämtning är borta. 100 % vinstchans.",
+   "Inga poäng ändras. Drar de staden med väg får Blås fält 3 och du förlorar. 50 % vinstchans.",
+   "Inga poäng ändras. Drar de staden med väg får Blås fält 3 och du förlorar. 50 % vinstchans."
+  ]
+ },
+ "eg_1002_g17_p68": {
+  "src": "5d40d46c00e4",
+  "title": "Den lilla staden slår den stora",
+  "prompt": "Du är Röd, utan meeples i handen. Ställningen är 28–50, och slutade spelet nu skulle det bli 68–82, så du ligger efter. Två brickor är kvar i påsen (se listan nedan). Motståndaren drar den ena, och den andra blir din sista bricka.",
+  "explain": [
+   "Svaret är att avsluta Röds lilla stad nära överkanten (3 brickor, 2 vapensköldar). Den blir en stad på 4 brickor med 2 vapensköldar värd 12 poäng, och Röds meeple i den kommer tillbaka till handen. Vägen på den nya brickan förlängs också åt höger.",
+   "Drar motståndaren den diagonala staden med vapensköld blir din sista bricka den krökta vägen. Lägg den vid vägens ände (strax till höger om svaret) och sätt din återvunna meeple på vägen: en väg på 5 brickor för 5 poäng. Din bondes lilla fält ansluts också till ett fält intill två avslutade städer, vilket ger 3 poäng till, så partiet slutar 83–82 och du vinner. Drar motståndaren i stället den krökta vägen ger den sista diagonala staden dig ingenting och du förlorar med 75–83. Din vinstchans är 50 %.",
+   "Att avsluta Röds stora stad vid vänsterkanten (8 brickor, 3 vapensköldar) ger 22 direkt. Men den staden gränsar också till fält med Blås bönder, så Blås prognos stiger med 6. Din sista bricka kan inte bädda för en upphämtning, och du förlorar med 83–88 vilken bricka som än kommer."
+  ],
+  "lesson": "Den största avslutningen är inte alltid rätt. Räkna i slutspelet med vägen som ger dig en meeple tillbaka till sista brickan, och med poängen en avslutning ger motståndarens bönder.",
+  "notes": [
+   "Avslutar en stad på 4 brickor med 2 vapensköldar för 12. Meeplen kommer tillbaka till sista brickan. 50 % vinstchans.",
+   "Ger 22 direkt men ger Blås bönder 6. Du förlorar vilken bricka som än kommer.",
+   "Lägger bara till 1 poäng till din prognos. Inget sätt att bädda för en upphämtning."
+  ]
+ },
+ "eg_1001_g35_p68": {
+  "src": "7c1c6c03e484",
+  "title": "Skydda sammanslagningsplatsen",
+  "prompt": "Du är Röd, och ingen av spelarna har meeples kvar. Ställningen är 43–57, och slutade spelet nu skulle det bli 79–83, så du ligger efter. Din bricka har stad på bara en sida. Två brickor är kvar (en krökt väg och en stad med väg); motståndaren drar den ena, och den andra blir din sista bricka.",
+  "explain": [
+   "Svaret är rutan strax under högra änden av Röds lilla stad (3 brickor). Inga poäng ändras, men den krökta vägen passar inte längre i den tomma rutan strax till vänster (mellan Röds lilla stad och Blås stora stad).",
+   "Drar motståndaren den krökta vägen blir din sista bricka staden med väg. Lägg den i den tomma rutan: Röds stad ansluts till Blås stad på 7 brickor och blir en stad på 11 brickor med en röd och en blå meeple. Med lika många meeples får båda full poäng, så Röd går från 4 till 15 (+11) och Blå från 10 till 15 (+5). Partiet slutar 90–88 till dig. Drar motståndaren staden med väg kan den sista krökta vägen inte göra något och du förlorar med 79–83. Din vinstchans är 50 %.",
+   "Med de andra dragen gäller: drar motståndaren den krökta vägen lägger de den på svarets ruta, och staden med väg passar inte längre i den tomma rutan. Du förlorar vilken bricka som än kommer."
+  ],
+  "lesson": "En plats där du kan ansluta till motståndarens stora stad är ett frö till en upphämtning i slutspelet. Kontrollera de återstående brickorna och forma den så att motståndaren inte kan blockera den.",
+  "notes": [
+   "Den krökta vägen kan inte längre fylla den tomma rutan, så din sista bricka kan slå ihop städerna. 50 % vinstchans.",
+   "En bricka till runt ett kloster för 1 poäng. Anslutningsplatsen blockeras och du förlorar vilken bricka som än kommer.",
+   "En bricka till runt ett kloster för 1 poäng. Anslutningsplatsen blockeras och du förlorar vilken bricka som än kommer."
+  ]
+ },
+ "eg_1001_g26_p68": {
+  "src": "6c6778dc1f68",
+  "title": "Samla två bönder först",
+  "prompt": "Du är Röd, och ingen av spelarna har meeples kvar. Ställningen är 30–41, och slutade spelet nu skulle det bli 66–73, så du ligger efter. Din bricka är ett kloster med väg (du har ingen meeple att placera). Två brickor är kvar; motståndaren drar den ena, och den andra blir din sista bricka.",
+  "explain": [
+   "Svaret är platsen uppe till vänster som kopplar ihop två fält där Röd har bönder. Det sammanslagna fältet har nu två röda bönder. Inga poäng ändras ännu.",
+   "Drar motståndaren brickan med bara stad blir din sista bricka den krökta vägen. Lägg den strax till vänster om svaret: den kopplar ihop ditt fält med två bönder och fältet strax nedanför, där Blå har en bonde (2 avslutade städer, 6 poäng). Bara sidan med flest bönder får poäng för ett fält, så det sammanslagna fältet (3 avslutade städer, 9 poäng) tillhör Röd ensam. Röd får 3 och Blå förlorar 6, och partiet slutar 69–67 till dig. Drar motståndaren den krökta vägen kan den sista stadsbrickan inte göra något och du förlorar med 66–73. Din vinstchans är 50 %.",
+   "Med de andra dragen kan inte ens en sista krökt väg ta Blås fält, och du förlorar med 66–73 vilken bricka som än kommer."
+  ],
+  "lesson": "Bönder är ett sifferspel. Även utan meeples kvar, slå först ihop dina egna bönder till ett fält; då kan sista brickan ta motståndarens fält.",
+  "notes": [
+   "Slår ihop Röds bondefält till ett med 2 bönder. En sista krökt väg tar sedan Blås fält. 50 % vinstchans.",
+   "Ingen ändring i prognosen och inget sätt att bädda för en upphämtning.",
+   "Ingen ändring i prognosen och inget sätt att bädda för en upphämtning."
+  ]
+ },
+ "eg_1002_g11_p67": {
+  "src": "545c84dc32d0",
+  "title": "Din sista meeple går till fältmajoriteten",
+  "prompt": "Du är Blå, med 1 meeple i handen (Röd har ingen). Du leder med 33–31, men slutade spelet nu skulle du förlora med 70–78. Det stora fältet (4 avslutade städer, 12 poäng) har en röd och en blå bonde. Två brickor är kvar; motståndaren drar den ena, och den andra blir din sista bricka.",
+  "explain": [
+   "Svaret är att lägga den krökta vägen på det lilla fältet till vänster och sätta din sista meeple där som bonde. Fältet gränsar ännu inte till någon avslutad stad, så det är värt 0 för tillfället.",
+   "Drar motståndaren den smala stadsbrickan blir din sista bricka klostret. Lägg det strax ovanför svaret: ditt fält ansluts till det stora fältet, som nu har 2 blå bönder och 1 röd. Dess 12 poäng går till Blå ensam, Röds prognos sjunker med 12, och partiet slutar 70–66 till Blå. Drar motståndaren klostret kan den sista smala staden inte göra något och du förlorar med 71–79. Din vinstchans är 50 %.",
+   "Att sätta meeplen på vägen höjer din prognos med 4, men det stora fältet förblir lika 1 mot 1, och du förlorar vilken bricka som än kommer."
+  ],
+  "lesson": "Använd din sista meeple till att ta majoriteten i ett stort delat fält, inte till några få vägpoäng.",
+  "notes": [
+   "En bonde nu, så sista klostret kan ansluta till det stora fältet. 50 % vinstchans.",
+   "Vägmeeple, prognos +4. Fältet förblir lika, och du förlorar vilken bricka som än kommer.",
+   "En bricka till runt båda klostren, +1 var. Du förlorar vilken bricka som än kommer."
+  ]
+ },
+ "hg_32fb2c41_p68": {
+  "src": "70640b4291a5",
+  "title": "Din sista meeple: i klostret?",
+  "prompt": "Uppgiften kommer från ett parti mot en människa. Du är Röd, med 1 meeple i handen (Blå har också 1). Ställningen är 58–53, men slutade spelet nu skulle du förlora med 93–107. Du drog ett kloster utan väg. Två brickor är kvar (en krökt väg och en bricka med en stadskant); motståndaren drar den ena, och den andra blir din sista bricka.",
+  "explain": [
+   "Svaret är att lägga klostret på den tomma rutan uppe till höger (4 av dess 8 grannar är redan fyllda) och sätta din sista meeple där som munk. Munken ensam är värd 5 poäng.",
+   "Nyckeln är den tomma rutan två steg till vänster. Kommer en krökt väg sist och du lägger den där ansluts ditt fält och får 15 poäng (Blås fält får 3). Drar motståndaren stadsbrickan kommer den krökta vägen till dig. Med munken slutar partiet 116–110 (116–113 även om motståndaren sätter sin sista meeple på en stad) och du vänder och vinner. Drar motståndaren den krökta vägen kan den sista stadsbrickan inte ansluta fältet och du förlorar med 101–107. Din vinstchans är 50 %.",
+   "Lägger du klostret på samma ruta men behåller meeplen slutar samma fältanslutning 111–113 efter att motståndaren satt sin sista meeple på en stad. Utan munkens 5 poäng saknar du 2, och du förlorar vilken bricka som än kommer. I det verkliga partiet fortsatte spelaren utan att placera meeplen här."
+  ],
+  "lesson": "I slutspelet ger en meeple kvar i handen 0 poäng. Även några säkra poäng kan bli marginalen för en upphämtning.",
+  "notes": [
+   "Munk, +5. Drar motståndaren stadsbrickan ansluter sista krökta vägen ditt fält och du vinner. 50 % vinstchans.",
+   "Samma ruta men ingen meeple. Fältanslutningen lämnar dig 2 poäng kort, och du förlorar vilken bricka som än kommer.",
+   "Munk på den tomma rutan nedtill. Du förlorar vilken bricka som än kommer (0 % vinstchans)."
+  ]
+ },
+ "hg_0165c01d_p70": {
+  "src": "118c1d690aba",
+  "title": "Sista brickan, sista meeplen",
+  "prompt": "Uppgiften kommer från ett parti mot en människa. Du är Röd, med 1 meeple i handen (Blå har ingen). Ställningen är 59–28, och slutade spelet nu skulle du leda med 95–84, så segern är redan klar. Du drog partiets sista bricka, en krökt väg.",
+  "explain": [
+   "Svaret är att lägga den krökta vägen på den tomma rutan uppe till höger och sätta din sista meeple på fältet som bonde. Bara att lägga brickan ger 2 till din väg och 1 till ditt kloster. Bondens fält gränsar till en avslutad stad, så det blir 3 till. Partiet slutar 101–84, en marginal på 17 poäng.",
+   "Efter sista brickan finns inga fler turer. En meeple kvar i handen ger 0, men en meeple på brädet ger poäng vid spelets slut om du har majoriteten där, även på en oavslutad väg, stad eller ett kloster, eller på ett fält. Finns det en plats för den är det bättre att placera den.",
+   "På samma ruta utan meeple slutar partiet 98–84 (14 poäng). Att sätta meeplen på en väg i den tomma rutan nere till vänster slutar 99–84 (15 poäng). I det verkliga partiet avslutade spelaren utan att placera meeplen."
+  ],
+  "lesson": "Placera meeplen i handen även med sista brickan. En meeple som inte placerats vid slutet ger 0.",
+  "notes": [
+   "Samma ruta med en bonde, +3. Slutar med 17 poängs marginal.",
+   "Samma ruta, ingen meeple. Slutar med 14 poängs marginal.",
+   "Vägmeeple på den tomma rutan nere till vänster. Slutar med 15 poängs marginal."
+  ]
+ }
+}

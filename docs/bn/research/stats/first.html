@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>প্রথম খেলোয়াড়ের সুবিধা কতটা? | সংখ্যায় কারকাসোন</title>
+<meta name="description" content="প্রথম খেলোয়াড়ের জয়ের হার 57.1%। প্রধান কারণ, প্রথম খেলোয়াড় একটি টাইল বেশি বসাতে পারেন।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root {
+  --bg: #f1f3ee; --paper: #ffffff; --ink: #1d2620; --muted: #5c6a60; --line: #d5dccf;
+  --field: #2f6b3a; --city: #9a6436; --red: #d64541; --blue: #2f6fd6; --board-bg: #e6e2d6;
+  --bar: #2f6b3a; --bar2: #a8c9ae; --draw: #b9c0b5;
+  --font-display: "Dela Gothic One", "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+  --font-num: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141a16; --paper: #1c241f; --ink: #e6ece6; --muted: #9aa89d; --line: #2e3a32;
+    --field: #7cc48a; --city: #d9a571; --red: #f06a62; --blue: #6c9cf0; --board-bg: #2a312c;
+    --bar: #6fbf7e; --bar2: #35583d; --draw: #56635a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141a16; --paper: #1c241f; --ink: #e6ece6; --muted: #9aa89d; --line: #2e3a32;
+  --field: #7cc48a; --city: #d9a571; --red: #f06a62; --blue: #6c9cf0; --board-bg: #2a312c;
+  --bar: #6fbf7e; --bar2: #35583d; --draw: #56635a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.85; padding-inline: 16px; padding-block: 0 64px; }
+.wrap { max-width: 760px; margin: 0 auto; }
+header.hero { padding-block: 40px 20px; display: grid; gap: 12px; }
+.eyebrow { font-size: 13px; letter-spacing: .12em; color: var(--muted); font-weight: 700; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 6vw, 44px); line-height: 1.25; margin: 0; }
+h1 .accent { color: var(--field); }
+.lede { margin: 0; max-width: 38em; }
+section { padding-block: 28px 4px; border-top: 1px solid var(--line); margin-top: 20px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+h2 { font-family: var(--font-display); font-weight: 400; font-size: 22px; margin: 0; display: flex; gap: 12px; align-items: baseline; }
+h2 .no { font-family: var(--font-body); font-weight: 700; font-size: 12px; letter-spacing: .1em; color: var(--paper); background: var(--field); padding: 2px 8px; border-radius: 3px; flex: none; }
+h3 { font-size: 17px; margin: 6px 0 0; }
+p { margin: 0; max-width: 38em; }
+.num { font-family: var(--font-num); font-weight: 500; }
+.tiles-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.stat { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; display: grid; gap: 2px; }
+.stat b { font-family: var(--font-num); font-weight: 500; font-size: 26px; line-height: 1.2; }
+.stat span { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.chartbox { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 14px 14px 8px; }
+.chartbox .cap { font-size: 13.5px; color: var(--muted); margin: 0 0 8px; }
+svg.chart { width: 100%; max-width: 620px; height: auto; display: block; }
+svg.chart .grid { stroke: var(--line); stroke-width: 1; }
+svg.chart .tick { fill: var(--muted); font-size: 13px; font-family: var(--font-num); }
+svg.chart .axis { fill: var(--muted); font-size: 13px; }
+svg.chart .leg { fill: var(--muted); font-size: 14px; }
+svg.chart .rowlbl { fill: var(--ink); font-size: 14px; font-weight: 700; }
+svg.chart .val { fill: var(--ink); font-size: 14px; font-family: var(--font-num); }
+svg.chart .ln { stroke-width: 2.5; stroke-linejoin: round; }
+svg.chart .s-first { stroke: var(--red); fill: var(--red); }
+svg.chart polyline.s-first, svg.chart polyline.s-second { fill: none; }
+svg.chart .s-second { stroke: var(--blue); fill: var(--blue); stroke-dasharray: 7 5; }
+svg.chart circle.s-second { stroke-dasharray: none; }
+svg.chart .pt { stroke: var(--paper); stroke-width: 2; }
+svg.chart .b-main { fill: var(--bar); }
+svg.chart .b-end { fill: var(--bar2); }
+svg.chart .b-first { fill: var(--red); }
+svg.chart .b-second { fill: var(--blue); }
+svg.chart .b-draw { fill: var(--draw); }
+@media (max-width: 560px) {
+  .chartbox { padding: 12px 8px 6px; }
+  svg.chart .tick, svg.chart .axis, svg.chart .leg, svg.chart .val { font-size: 16px; }
+  svg.chart .rowlbl { font-size: 17px; }
+}
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; font-size: 14.5px; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+thead th { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+tbody th { color: var(--ink); white-space: nowrap; }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+.wide table { min-width: 720px; }
+table.games tr.me { background: color-mix(in srgb, var(--field) 10%, transparent); }
+table.games td { font-size: 13.5px; line-height: 1.6; }
+a.src { font-size: 12px; text-decoration: none; white-space: nowrap; }
+table.tiles td { vertical-align: middle; padding: 5px 10px; }
+table.tiles td.tile { display: flex; align-items: center; gap: 10px; line-height: 1.35; }
+table.tiles td.tile svg { flex: none; border-radius: 3px; }
+table.tiles td.tile small { color: var(--muted); margin-left: 6px; font-family: var(--font-num); }
+table.tiles td.bar { width: 45%; position: relative; }
+table.tiles .bv { display: inline-block; height: 14px; background: var(--bar); border-radius: 3px; vertical-align: middle; max-width: calc(100% - 52px); }
+table.tiles td.bar b { font-family: var(--font-num); font-weight: 500; margin-left: 8px; font-size: 14px; }
+sup { font-size: max(12px, .75em); }
+/* スマホでは横長の表を, 1行ずつのカードにする（見出しは data-label で各セルに出す） */
+@media (max-width: 560px) {
+  .wide table { min-width: 0; }
+  table.cards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  table.cards, table.cards tbody, table.cards tr, table.cards th, table.cards td { display: block; }
+  table.cards tr { border-bottom: 1px solid var(--line); padding: 8px 4px; }
+  table.cards tr:last-child { border-bottom: 0; }
+  table.cards th, table.cards td { border: 0; padding: 2px 6px; }
+  table.cards tbody th { font-size: 15.5px; white-space: normal; }
+  table.cards td { display: grid; grid-template-columns: 8.5em 1fr; gap: 8px; }
+  table.cards td::before { content: attr(data-label); color: var(--muted); font-size: 12.5px; font-weight: 700; }
+}
+@media (max-width: 560px) { th, td { padding: 7px 6px; } table.tiles td.tile svg { width: 32px; height: 32px; } table.tiles td.bar { width: 40%; } }
+.box { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 14px 18px; }
+.box ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.learn { border-left: 4px solid var(--field); }
+.learn .k { display: block; font-size: 12px; letter-spacing: .1em; color: var(--field); font-weight: 700; margin-bottom: 4px; }
+.note { font-size: 14px; color: var(--muted); }
+.next { display: flex; flex-wrap: wrap; gap: 10px; }
+.next a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 6px; background: var(--field); color: var(--paper); text-decoration: none; font-weight: 700; }
+.next a.sub { background: var(--paper); color: var(--ink); border: 1px solid var(--line); }
+.red { color: var(--red); font-weight: 700; }
+.blue { color: var(--blue); font-weight: 700; }
+a { color: var(--field); }
+:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
+
+nav.site { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+nav.site .home { font-weight: 700; margin-inline-end: 6px; color: var(--ink); text-decoration: none; }
+nav.site .groups { display: contents; }
+nav.site a.p { color: var(--muted); text-decoration: none; padding: 3px 10px; border-radius: 999px; }
+nav.site a.p:hover, nav.site a.p:focus-visible { color: var(--ink); background: var(--paper); outline: none; }
+nav.site a.p[aria-current] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--field); border-radius: 0; }
+nav.site a.play { margin-inline-start: auto; color: var(--paper); background: var(--field); font-weight: 700; text-decoration: none; padding: 3px 14px; border-radius: 999px; }
+nav.site a.play:hover, nav.site a.play:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
+nav.site a.play[aria-current] { outline: 2px solid var(--ink); outline-offset: 2px; }
+nav.site a.lang { border: 1px solid var(--line); border-radius: 999px; }
+nav.site .sub { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px 6px; padding-top: 6px; margin-top: 4px; border-top: 1px dashed var(--line); font-size: 13.5px; }
+nav.site .sub a { color: var(--muted); text-decoration: none; padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
+nav.site .sub a:hover, nav.site .sub a:focus-visible { color: var(--ink); border-color: var(--field); outline: none; }
+nav.site .sub a[aria-current="page"] { color: var(--paper); background: var(--field); border-color: var(--field); }
+@media (pointer: coarse) { nav.site a { min-height: 44px; display: inline-flex; align-items: center; } }
+@media (max-width: 480px) { nav.site { gap: 4px; } nav.site .home { margin-inline-end: 2px; } nav.site a.p { padding-inline: 6px; } nav.site a.play { padding-inline: 10px; } nav.site a.lang { padding-inline: 8px; font-size: 12.5px; } nav.site .sub { gap: 4px; } nav.site .sub a { padding-inline: 9px; } }
+/* 共通: 見出しを語の切れ目で折り返す・開閉の見出しを押しやすく */
+h1, h2, h3 { word-break: auto-phrase; overflow-wrap: anywhere; hyphens: auto; }
+code { overflow-wrap: anywhere; }
+summary { padding-block: 6px; }
+/* 共通: ページ下の支援リンク（Ko-fi）。目立ちすぎないよう枠線だけのボタンにする */
+.support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
+.support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
+.support .links { margin-inline-start: auto; display: flex; flex-wrap: wrap; gap: 0 14px; }
+.support .links a { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+
+</style>
+<style id="page-split">
+.hubhint { margin: 22px 0 8px; font-size: 14px; font-weight: 700; letter-spacing: .06em; color: var(--muted); }
+ol.ucards { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { ol.ucards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+ol.ucards > li { display: flex; }
+a.ucard { flex: 1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 12px; align-items: start; padding: 14px 14px 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); text-decoration: none; }
+a.ucard:hover, a.ucard:focus-visible { border-color: var(--field); outline: none; box-shadow: 0 0 0 1px var(--field); }
+a.ucard .n { grid-row: span 2; min-width: 26px; text-align: center; font-weight: 700; font-size: 13px; line-height: 22px; color: var(--paper); background: var(--field); border-radius: 4px; padding: 0 6px; margin-top: 3px; }
+a.ucard .n.dot { background: none; color: var(--field); font-size: 18px; }
+a.ucard .t { font-weight: 700; font-size: 17px; line-height: 1.5; }
+a.ucard .g { grid-column: 2; font-size: 14px; line-height: 1.65; color: var(--muted); }
+a.ucard .g b { color: var(--ink); font-weight: 700; }
+a.ucard .ar { grid-row: span 2; grid-column: 3; grid-row-start: 1; align-self: center; color: var(--field); font-size: 22px; line-height: 1; }
+.crumbs { margin: 18px 0 0; font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
+.crumbs a { color: var(--muted); display: inline-flex; align-items: center; min-height: 32px; }
+.crumbs .pos { margin-inline-start: auto; font-weight: 700; color: var(--field); }
+h1.uh1 { font-size: clamp(24px, 5vw, 30px); line-height: 1.35; margin: 6px 0 14px; display: flex; gap: 12px; align-items: baseline; }
+h1.uh1 .no, h1.uh1 .tag { font-family: var(--font-body, inherit); font-size: 13px; font-weight: 700; letter-spacing: .06em; color: var(--paper); background: var(--field); padding: 2px 8px; border-radius: 4px; flex: none; position: relative; top: -3px; }
+.ugist { border-inline-start: 4px solid var(--field); background: var(--paper); border-start-end-radius: 10px; border-end-end-radius: 10px; padding: 12px 16px 14px; display: grid; gap: 8px; margin: 0 0 14px; }
+.ugist > .k { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: var(--field); }
+.ugist > p.gist { font-size: 17.5px; font-weight: 700; line-height: 1.65; margin: 0; max-width: none; }
+.ugist > p.lead { margin: 0; max-width: none; }
+.ugist .box { border: 0; padding: 0; background: none; margin: 0; }
+.ugist .box > .k { display: none; }
+details.umore { border: 1px solid var(--line); border-radius: 10px; background: var(--paper); margin: 0 0 14px; }
+details.umore > summary { cursor: pointer; list-style: none; min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 6px 16px; font-weight: 700; color: var(--field); }
+details.umore > summary::-webkit-details-marker { display: none; }
+details.umore > summary::before { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .15s; flex: none; }
+details.umore[open] > summary::before { transform: rotate(45deg); }
+/* 右から左の言語（ar・fa・ur）: 矢印の向きを左右反転 */
+html[dir="rtl"] details.umore:not([open]) > summary::before { transform: rotate(135deg); }
+html[dir="rtl"] .arw, html[dir="rtl"] a.ucard .ar, html[dir="rtl"] .crumbs > span[aria-hidden] { display: inline-block; transform: scaleX(-1); }
+details.umore > summary:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; border-radius: 10px; }
+details.ufold { margin-top: 8px; }
+details.ufold > summary .h2 { font-size: 18px; color: var(--ink); }
+details.umore > .in { padding: 4px 16px 16px; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); border-top: 1px dashed var(--line); padding-top: 14px; }
+details.umore h3, .ubody h3 { font-size: 15.5px; color: var(--muted); padding-inline-start: 10px; border-inline-start: 3px solid var(--line); margin: 8px 0 0; }
+.ubody { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+nav.upager { margin-top: 28px; display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+nav.upager a { display: block; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); text-decoration: none; font-size: 14.5px; line-height: 1.5; min-height: 44px; }
+nav.upager a .k { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+nav.upager a:hover, nav.upager a:focus-visible { border-color: var(--field); outline: none; }
+nav.upager a.nx { grid-column: 2; text-align: right; border-color: var(--field); }
+nav.upager a.up { grid-column: 1 / -1; text-align: center; font-weight: 700; }
+@media (max-width: 480px) { nav.upager { grid-template-columns: minmax(0, 1fr); } nav.upager a.nx { grid-column: 1; } }
+</style><meta property="og:type" content="website"><meta property="og:site_name" content="কারকাসোন পরিচিতি"><meta property="og:title" content="প্রথম খেলোয়াড়ের সুবিধা কতটা? | সংখ্যায় কারকাসোন"><meta property="og:description" content="প্রথম খেলোয়াড়ের জয়ের হার 57.1%। প্রধান কারণ, প্রথম খেলোয়াড় একটি টাইল বেশি বসাতে পারেন।"><meta property="og:url" content="https://satou-aaaaa.github.io/carcassonne-research/bn/research/stats/first.html"><meta property="og:image" content="https://satou-aaaaa.github.io/carcassonne-research/en/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="bn_IN"><meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ja" href="https://satou-aaaaa.github.io/carcassonne-research/research/stats/first.html"><link rel="alternate" hreflang="en" href="https://satou-aaaaa.github.io/carcassonne-research/en/research/stats/first.html"><link rel="alternate" hreflang="de" href="https://satou-aaaaa.github.io/carcassonne-research/de/research/stats/first.html"><link rel="alternate" hreflang="fr" href="https://satou-aaaaa.github.io/carcassonne-research/fr/research/stats/first.html"><link rel="alternate" hreflang="es" href="https://satou-aaaaa.github.io/carcassonne-research/es/research/stats/first.html"><link rel="alternate" hreflang="it" href="https://satou-aaaaa.github.io/carcassonne-research/it/research/stats/first.html"><link rel="alternate" hreflang="pt" href="https://satou-aaaaa.github.io/carcassonne-research/pt/research/stats/first.html"><link rel="alternate" hreflang="nl" href="https://satou-aaaaa.github.io/carcassonne-research/nl/research/stats/first.html"><link rel="alternate" hreflang="pl" href="https://satou-aaaaa.github.io/carcassonne-research/pl/research/stats/first.html"><link rel="alternate" hreflang="ru" href="https://satou-aaaaa.github.io/carcassonne-research/ru/research/stats/first.html"><link rel="alternate" hreflang="zh-Hans" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hans/research/stats/first.html"><link rel="alternate" hreflang="zh-Hant" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hant/research/stats/first.html"><link rel="alternate" hreflang="ko" href="https://satou-aaaaa.github.io/carcassonne-research/ko/research/stats/first.html"><link rel="alternate" hreflang="cs" href="https://satou-aaaaa.github.io/carcassonne-research/cs/research/stats/first.html"><link rel="alternate" hreflang="sk" href="https://satou-aaaaa.github.io/carcassonne-research/sk/research/stats/first.html"><link rel="alternate" hreflang="ro" href="https://satou-aaaaa.github.io/carcassonne-research/ro/research/stats/first.html"><link rel="alternate" hreflang="el" href="https://satou-aaaaa.github.io/carcassonne-research/el/research/stats/first.html"><link rel="alternate" hreflang="hu" href="https://satou-aaaaa.github.io/carcassonne-research/hu/research/stats/first.html"><link rel="alternate" hreflang="fi" href="https://satou-aaaaa.github.io/carcassonne-research/fi/research/stats/first.html"><link rel="alternate" hreflang="nb" href="https://satou-aaaaa.github.io/carcassonne-research/nb/research/stats/first.html"><link rel="alternate" hreflang="et" href="https://satou-aaaaa.github.io/carcassonne-research/et/research/stats/first.html"><link rel="alternate" hreflang="lv" href="https://satou-aaaaa.github.io/carcassonne-research/lv/research/stats/first.html"><link rel="alternate" hreflang="ca" href="https://satou-aaaaa.github.io/carcassonne-research/ca/research/stats/first.html"><link rel="alternate" hreflang="uk" href="https://satou-aaaaa.github.io/carcassonne-research/uk/research/stats/first.html"><link rel="alternate" hreflang="sv" href="https://satou-aaaaa.github.io/carcassonne-research/sv/research/stats/first.html"><link rel="alternate" hreflang="da" href="https://satou-aaaaa.github.io/carcassonne-research/da/research/stats/first.html"><link rel="alternate" hreflang="tr" href="https://satou-aaaaa.github.io/carcassonne-research/tr/research/stats/first.html"><link rel="alternate" hreflang="bg" href="https://satou-aaaaa.github.io/carcassonne-research/bg/research/stats/first.html"><link rel="alternate" hreflang="hr" href="https://satou-aaaaa.github.io/carcassonne-research/hr/research/stats/first.html"><link rel="alternate" hreflang="lt" href="https://satou-aaaaa.github.io/carcassonne-research/lt/research/stats/first.html"><link rel="alternate" hreflang="sl" href="https://satou-aaaaa.github.io/carcassonne-research/sl/research/stats/first.html"><link rel="alternate" hreflang="sr" href="https://satou-aaaaa.github.io/carcassonne-research/sr/research/stats/first.html"><link rel="alternate" hreflang="ar" href="https://satou-aaaaa.github.io/carcassonne-research/ar/research/stats/first.html"><link rel="alternate" hreflang="hi" href="https://satou-aaaaa.github.io/carcassonne-research/hi/research/stats/first.html"><link rel="alternate" hreflang="bn" href="https://satou-aaaaa.github.io/carcassonne-research/bn/research/stats/first.html"><link rel="alternate" hreflang="id" href="https://satou-aaaaa.github.io/carcassonne-research/id/research/stats/first.html"><link rel="alternate" hreflang="ms" href="https://satou-aaaaa.github.io/carcassonne-research/ms/research/stats/first.html"><link rel="alternate" hreflang="vi" href="https://satou-aaaaa.github.io/carcassonne-research/vi/research/stats/first.html"><link rel="alternate" hreflang="th" href="https://satou-aaaaa.github.io/carcassonne-research/th/research/stats/first.html"><link rel="alternate" hreflang="fa" href="https://satou-aaaaa.github.io/carcassonne-research/fa/research/stats/first.html"><link rel="alternate" hreflang="ur" href="https://satou-aaaaa.github.io/carcassonne-research/ur/research/stats/first.html"><link rel="alternate" hreflang="x-default" href="https://satou-aaaaa.github.io/carcassonne-research/en/research/stats/first.html">
+<script>(function(){var K="site-lang",cur="bn",H={"ja": "../../../research/stats/first.html", "en": "../../../en/research/stats/first.html", "de": "../../../de/research/stats/first.html", "fr": "../../../fr/research/stats/first.html", "es": "../../../es/research/stats/first.html", "it": "../../../it/research/stats/first.html", "pt": "../../../pt/research/stats/first.html", "nl": "../../../nl/research/stats/first.html", "pl": "../../../pl/research/stats/first.html", "ru": "../../../ru/research/stats/first.html", "zh-Hans": "../../../zh-hans/research/stats/first.html", "zh-Hant": "../../../zh-hant/research/stats/first.html", "ko": "../../../ko/research/stats/first.html", "cs": "../../../cs/research/stats/first.html", "sk": "../../../sk/research/stats/first.html", "ro": "../../../ro/research/stats/first.html", "el": "../../../el/research/stats/first.html", "hu": "../../../hu/research/stats/first.html", "fi": "../../../fi/research/stats/first.html", "nb": "../../../nb/research/stats/first.html", "et": "../../../et/research/stats/first.html", "lv": "../../../lv/research/stats/first.html", "ca": "../../../ca/research/stats/first.html", "uk": "../../../uk/research/stats/first.html", "sv": "../../../sv/research/stats/first.html", "da": "../../../da/research/stats/first.html", "tr": "../../../tr/research/stats/first.html", "bg": "../../../bg/research/stats/first.html", "hr": "../../../hr/research/stats/first.html", "lt": "../../../lt/research/stats/first.html", "sl": "../../../sl/research/stats/first.html", "sr": "../../../sr/research/stats/first.html", "ar": "../../../ar/research/stats/first.html", "hi": "../../../hi/research/stats/first.html", "id": "../../../id/research/stats/first.html", "ms": "../../../ms/research/stats/first.html", "vi": "../../../vi/research/stats/first.html", "th": "../../../th/research/stats/first.html", "fa": "../../../fa/research/stats/first.html", "ur": "../../../ur/research/stats/first.html"},s=null;function pick(l){l=(l||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))l='zh-hant';else if(/^zh/.test(l))l='zh-hans';else{l=l.split('-')[0];if(l==='no'||l==='nn')l='nb'}var c=[cur].concat(Object.keys(H));for(var i=0;i<c.length;i++)if(c[i].toLowerCase()===l)return c[i];return null}try{s=localStorage.getItem(K)}catch(e){}if(!/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)){var want=s&&(s===cur||H[s])?s:null;if(!want){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];for(var j=0;j<ls.length&&!want;j++)want=pick(ls[j]);want=want||'en'}if(want!==cur&&H[want]){location.replace(H[want]+location.search+location.hash);return}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(a)try{localStorage.setItem(K,a.getAttribute('data-lang'))}catch(e){}var d=document.querySelectorAll('details.langs[open]');for(var k=0;k<d.length;k++)if(!d[k].contains(e.target))d[k].open=false})})();</script>
+<style id="lang-menu">
+details.langs { position: relative; display: inline-block; }
+details.langs > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 3px 10px; border: 1px solid var(--line, #ccc); border-radius: 999px; color: var(--muted, #555); white-space: nowrap; }
+details.langs > summary::-webkit-details-marker { display: none; }
+details.langs > summary::after { content: "▾"; font-size: .8em; }
+details.langs > summary:hover, details.langs > summary:focus-visible { color: var(--ink, #222); border-color: var(--field, #6a8f3a); outline: none; }
+details.langs .langmenu { position: fixed; inset-inline: max(16px, calc(50vw - 23em)); top: max(16px, 8vh); z-index: 1000; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5em, 1fr)); gap: 2px; max-height: calc(100vh - 2 * max(16px, 8vh)); overflow-y: auto; overscroll-behavior: contain; padding: 6px; background: var(--paper, #fff); border: 1px solid var(--line, #ccc); border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.18); text-align: start; }
+details.langs .langmenu a { display: flex; align-items: center; min-height: 36px; padding: 2px 12px; border-radius: 8px; color: var(--ink, #222); text-decoration: none; font-size: 14px; }
+details.langs .langmenu a:hover, details.langs .langmenu a:focus-visible { background: var(--line, #eee); outline: none; }
+details.langs .langmenu a[aria-current] { font-weight: 700; background: var(--line, #eee); }
+@media (pointer: coarse), (max-width: 480px) { details.langs > summary, details.langs .langmenu a { min-height: 44px; } }
+html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="site" aria-label="সাইটের পাতা"><a class="home" href="../../">কারকাসোন পরিচিতি</a><a class="p" href="../../learn/">কোর্স</a><a class="p" href="../" aria-current="true">গবেষণা</a><a class="play" href="../../play.html">AI-এর সঙ্গে খেলুন</a><details class="langs p lang"><summary aria-label="ভাষা: বাংলা"><span aria-hidden="true">🌐</span>বাংলা</summary><div class="langmenu" role="group" aria-label="ভাষা"><a href="../../../research/stats/first.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../../en/research/stats/first.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../ar/research/stats/first.html" hreflang="ar" lang="ar" data-lang="ar" dir="rtl">العربية</a><a href="../../../bg/research/stats/first.html" hreflang="bg" lang="bg" data-lang="bg">Български</a><a href="first.html" hreflang="bn" lang="bn" data-lang="bn" aria-current="true">বাংলা</a><a href="../../../ca/research/stats/first.html" hreflang="ca" lang="ca" data-lang="ca">Català</a><a href="../../../cs/research/stats/first.html" hreflang="cs" lang="cs" data-lang="cs">Čeština</a><a href="../../../da/research/stats/first.html" hreflang="da" lang="da" data-lang="da">Dansk</a><a href="../../../de/research/stats/first.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../el/research/stats/first.html" hreflang="el" lang="el" data-lang="el">Ελληνικά</a><a href="../../../es/research/stats/first.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../et/research/stats/first.html" hreflang="et" lang="et" data-lang="et">Eesti</a><a href="../../../fa/research/stats/first.html" hreflang="fa" lang="fa" data-lang="fa" dir="rtl">فارسی</a><a href="../../../fi/research/stats/first.html" hreflang="fi" lang="fi" data-lang="fi">Suomi</a><a href="../../../fr/research/stats/first.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../../hi/research/stats/first.html" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../hr/research/stats/first.html" hreflang="hr" lang="hr" data-lang="hr">Hrvatski</a><a href="../../../hu/research/stats/first.html" hreflang="hu" lang="hu" data-lang="hu">Magyar</a><a href="../../../id/research/stats/first.html" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a><a href="../../../it/research/stats/first.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../../../ko/research/stats/first.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="../../../lt/research/stats/first.html" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../../../lv/research/stats/first.html" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../../../ms/research/stats/first.html" hreflang="ms" lang="ms" data-lang="ms">Bahasa Melayu</a><a href="../../../nb/research/stats/first.html" hreflang="nb" lang="nb" data-lang="nb">Norsk bokmål</a><a href="../../../nl/research/stats/first.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../../../pl/research/stats/first.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../../../pt/research/stats/first.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../../../ro/research/stats/first.html" hreflang="ro" lang="ro" data-lang="ro">Română</a><a href="../../../ru/research/stats/first.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../../../sk/research/stats/first.html" hreflang="sk" lang="sk" data-lang="sk">Slovenčina</a><a href="../../../sl/research/stats/first.html" hreflang="sl" lang="sl" data-lang="sl">Slovenščina</a><a href="../../../sr/research/stats/first.html" hreflang="sr" lang="sr" data-lang="sr">Српски</a><a href="../../../sv/research/stats/first.html" hreflang="sv" lang="sv" data-lang="sv">Svenska</a><a href="../../../th/research/stats/first.html" hreflang="th" lang="th" data-lang="th">ไทย</a><a href="../../../tr/research/stats/first.html" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a><a href="../../../uk/research/stats/first.html" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../../../ur/research/stats/first.html" hreflang="ur" lang="ur" data-lang="ur" dir="rtl">اردو</a><a href="../../../vi/research/stats/first.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../zh-hans/research/stats/first.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../../../zh-hant/research/stats/first.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a></div></details><div class="sub" role="group" aria-label="এই অংশের পাতা"><a href="../">সূচিপত্র</a><a href="../stats.html" aria-current="page">সংখ্যায় দেখা</a><a href="../games.html">সবার খেলা</a></div></nav>
+<p class="crumbs"><a href="../stats.html">সংখ্যায় কারকাসোন</a><span aria-hidden="true">›</span><span class="pos">1 / 10</span></p><article class="unit" id="first"><h1 class="uh1"><span class="no">1</span>প্রথম খেলোয়াড়ের সুবিধা কতটা?</h1><div class="ugist"><span class="k">মূল কথা</span><p class="gist">প্রথম খেলোয়াড়ের জয়ের হার <b class="num">57.1%</b>। প্রধান কারণ, প্রথম খেলোয়াড় একটি টাইল বেশি বসাতে পারেন।</p><div class="box learn"><span class="k">শিক্ষা</span><ul>
+    <li>দ্বিতীয় খেলোয়াড় হিসেবে কয়েক পয়েন্ট পিছিয়ে থাকা মানে খেলা প্রায় সমান। ঝুঁকিপূর্ণ চাল জোর করে খেলার দরকার নেই।</li>
+    <li>প্রথম খেলোয়াড় শেষ টাইলটি পায়। শেষপর্বে প্রতিপক্ষের আর একটি পালা বাকি আছে কি না গুনে, কোনটা কোন ক্রমে সম্পূর্ণ করবেন ঠিক করুন।</li>
+    <li>বন্ধু বা পরিবারের সঙ্গে খেললে ন্যায্য রাখতে দুটি খেলা খেলুন আর কে প্রথমে খেলবে তা বদলে নিন।</li>
+  </ul></div></div><details class="umore"><summary>বিস্তারিত পড়ুন</summary><div class="in"><p>2,000টি খেলায়: প্রথম খেলোয়াড় 1,123 জয়, দ্বিতীয় খেলোয়াড় 838 জয়, 39 ড্র। প্রথম খেলোয়াড়ের স্কোর <b class="num">57.1%</b> (95% ব্যবধি 54.9%–59.3%), আর গড়ে <b class="num">+4.0</b> পয়েন্টে জিতেছে (±0.5)। প্রথম খেলোয়াড়ের স্পষ্ট সুবিধা আছে (দৈবক্রমে এমন হওয়ার সম্ভাবনা খুব কম)।</p>
+  <div class="chartbox">
+    <p class="cap">প্রথম ও দ্বিতীয় খেলোয়াড়ের জয় (2,000টি খেলা)</p>
+    <svg viewBox="0 0 480 116" class="chart" role="img" aria-label="প্রথম খেলোয়াড়ের জয় 56.1%"><rect x="1.0" y="0" width="267.5" height="44" rx="4" class="b-first"><title>প্রথম খেলোয়াড়ের জয় 56.1%</title></rect><rect x="270.5" y="0" width="7.4" height="44" rx="4" class="b-draw"><title>ড্র 1.9%</title></rect><rect x="279.9" y="0" width="199.1" height="44" rx="4" class="b-second"><title>দ্বিতীয় খেলোয়াড়ের জয় 41.9%</title></rect><text x="2" y="74" class="val">প্রথম খেলোয়াড়ের জয় 56.1%</text><text x="2" y="104" class="tick">ড্র 1.9%</text><text x="478" y="74" text-anchor="end" class="val">দ্বিতীয় খেলোয়াড়ের জয় 41.9%</text></svg>
+  </div>
+  <p>মূল কারণ টাইলের সংখ্যা। শুরুর টাইলের পরের 71টি টাইল পালা করে বসানো হয়, তাই প্রথম খেলোয়াড় বসায় <b class="num">36</b>টি আর দ্বিতীয় খেলোয়াড় <b class="num">35</b>টি। একদম শেষ টাইলটিও প্রথম খেলোয়াড়ই বসায়। একটি টাইল সরিয়ে দুজনের সংখ্যা সমান করলে ফারাক প্রায় মুছে যায় (<a href="./fair.html">অংশ 9</a>)। ড্র বিরল: 1.9%।</p></div></details></article><nav class="upager" aria-label="বিষয়সমূহ"><a class="nx" href="./scores.html"><span class="k">পরের পাতা <span class="arw" aria-hidden="true">›</span></span>পয়েন্ট ও ব্যবধান</a><a class="up" href="../stats.html">≡ তালিকায় ফিরুন</a></nav>
+<div class="support">এই সাইট কাজে লাগলে লেখককে সমর্থন করতে পারেন।<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Ko-fi-তে সমর্থন করুন</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20bn" target="_blank" rel="noopener">মতামত পাঠান বা ত্রুটি জানান (নাম বা ইমেল লাগবে না; ফর্মটি জাপানি ভাষায়, তবে যেকোনো ভাষায় লিখতে পারেন)</a><a class="terms" href="../../terms.html">শর্তাবলি ও ডেটা নীতি</a></span></div>
+</div>
+</body>
+</html>

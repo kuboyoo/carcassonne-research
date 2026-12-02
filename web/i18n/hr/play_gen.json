@@ -1,0 +1,7 @@
+{
+ "強い（自己対戦で学んだ線形評価のAI {name}{adopted}。1手数秒）": "Jak (AI s linearnom procjenom naučen igrom protiv sebe {name}{adopted}; nekoliko sekundi po potezu)",
+ "、{date} 採用": ", uveden {date}",
+ "標準（NNUE 風の評価つきの軽い探索。1手1秒ほど）": "Standardni (lakše pretraživanje s procjenom u stilu NNUE; oko 1 s po potezu)",
+ "やさしい（目先の点だけを見る練習相手）": "Lagan (protivnik za vježbu koji gleda samo trenutne bodove)",
+ "最強: シャラクソンヌ（深層強化学習AI。WebGPU が必要、1手10秒以内）": "Najjači: Sharakusonne (AI s dubokim podržanim učenjem; treba WebGPU, manje od 10 s po potezu)"
+}

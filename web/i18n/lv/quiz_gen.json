@@ -1,0 +1,9 @@
+{
+ "都市": "pilsēta",
+ "道": "ceļš",
+ "草原": "tīrums",
+ "修道院": "klosteris",
+ "、{date} 採用": ", ieviests {date}",
+ "答えは、対戦ページの「最強」と同じシャラクソンヌ（{name}{when}）で確かめ直したものです。シャラクソンヌは点差ではなく勝つ見込みで考えるAIなので、選択肢ごとにその値も載せています。予想点差は、その前の探索のAIが見積もった値です。シャラクソンヌが別の手を選んだ問題は、見直すまで外しています。": "Atbildes atkārtoti pārbaudītas ar spēļu lapas spēcīgāko MI Sharakusonne ({name}{when}) – dziļās mācīšanās MI, kas domā uzvaras izredzēs, nevis punktos; tā novērtējums ir dots katram variantam. Prognozētās starpības ir no mūsu agrākā meklēšanas MI. Uzdevumi, kuros Sharakusonne izvēlas citu atbildi, ir izņemti līdz pārskatīšanai.",
+ "答えと点差は、対戦ページと同じ最新のAI（{name}{when}）で確かめ直したものです。AIが強くなるたびに確かめ直し、答えが変わった問題は見直すまで外しています。": "Atbildes un punktu starpības atkārtoti pārbaudītas ar to pašu jaunāko MI kā spēļu lapā ({name}{when}). Mēs pārbaudām atkal katru reizi, kad MI kļūst stiprāks, un uzdevumi, kuru atbilde mainījās, ir izņemti līdz pārskatīšanai."
+}

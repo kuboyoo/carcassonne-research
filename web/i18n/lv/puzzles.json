@@ -1,0 +1,316 @@
+{
+ "s0t48": {
+  "src": "a2ad5aefb9f1",
+  "title": "Noslēgt pilsētu vai ceļu?",
+  "prompt": "Tu esi Zilais. Tu paņēmi lauciņu ar pilsētas malu un krustojumu. Šis lauciņš var pabeigt vai nu tavu pilsētu, vai tavu ceļu.",
+  "explain": [
+   "Atbilde ir noslēgt pilsētu, kurā tev ir divi sekotāji. Ar izlikto lauciņu tā kļūst par 8 lauciņu pilsētu ar 2 ģerboņiem, kas pabeigšanas brīdī dod (8 + 2) × 2 = 20 punktus. Arī abi sekotāji atgriežas.",
+   "Pārējie trīs gājieni liek lauciņu tajā pašā laukā citos pagriezienos. Katrs noslēdz 3 lauciņu ceļu ar 4 lauciņiem – 4 punkti.",
+   "Pilsētas pabeigšana dod arī zemniekam tīrumā, kas tai pieskaras (šeit – Sarkanajam), 3 punktus beigās. Pat atņemot tos, pilsētas noslēgšana ir daudz labāka."
+  ],
+  "lesson": "Kad vari pabeigt vairāk nekā vienu lietu, vispirms salīdzini punktus. Pabeigta pilsēta dod 2 par lauciņu (un 2 par ģerboni); ceļš – 1 par lauciņu.",
+  "notes": [
+   "8 lauciņu pilsēta pabeigta – 20 punkti. Abi sekotāji atgriežas.",
+   "Ceļš pabeigts – 4 punkti. Lielā pilsēta paliek nepabeigta.",
+   "Ceļš pabeigts – 4 punkti. Lielā pilsēta paliek nepabeigta.",
+   "Ceļš pabeigts – 4 punkti. Lielā pilsēta paliek nepabeigta."
+  ]
+ },
+ "s18t15": {
+  "src": "383f41c411b2",
+  "title": "Pilsēta, kas nevienam nepieder",
+  "prompt": "Tu esi Sarkanais. Uz laukuma ir neliels pilsētas gabals, ko vēl neviens nav aizņēmis.",
+  "explain": [
+   "Noslēdzot šo pilsētu ar paņemto lauciņu, tiek pabeigta 2 lauciņu pilsēta. Noliec sekotāju uz sava lauciņa pilsētas daļas, un uzreiz iegūsti 4 punktus.",
+   "Sekotājs pabeigtā pilsētā uzreiz atgriežas, tāpēc tā izmantošana neko nemaksā. Lauciņu varētu likt tāpat un sekotāju likt tīrumā kā zemnieku, bet zemnieks neatgriežas līdz spēles beigām.",
+   "Kad neaizņemtai pilsētai līdz pabeigšanai trūkst viena lauciņa, pamata gājiens ir likt uz tās savu sekotāju un vienkārši paņemt punktus."
+  ],
+  "lesson": "Liec sekotāju uz pilsētas vai ceļa, kad to pabeidz: tu iegūsti punktus, un sekotājs uzreiz atgriežas. Punkti būtībā ir par velti.",
+  "notes": [
+   "Mazā pilsēta pabeigta – 4 punkti. Sekotājs uzreiz atgriežas.",
+   "Zemnieks tīrumā. Pagaidām 3 punkti, un sekotājs nekad neatgriežas.",
+   "Sāk jaunu pilsētu. Tās pabeigšanai vēl vajag lauciņus.",
+   "Tikai izliek lauciņu. Nav punktu."
+  ]
+ },
+ "s0t58": {
+  "src": "52c8e2fa0ce8",
+  "title": "Kur būvēt klosteri?",
+  "prompt": "Tu esi Zilais, spēle tuvojas beigām. Tu paņēmi klosteri ar ceļu. Rezervē tev ir 2 sekotāji.",
+  "explain": [
+   "Klosteris ir pabeigts, kad aizpildīti visi 8 apkārtējie lauki, un tas dod 9 punktus. Ja beigās tas ir nepabeigts, tas dod 1 + apkārtējo lauciņu skaitu.",
+   "Pareizajā vietā 7 apkārtējie lauki jau ir aizpildīti, tāpēc mūks ir 8 punktu vērts, tiklīdz novietots, un vēl viens lauciņš to pabeidz. Otrajam kandidātam aizpildīti tikai 4 kaimiņi, un tik vēlu spēlē tie, visticamāk, neaizpildīsies.",
+   "Liekot šeit, tiek savienots arī tīrums ar tavu zemnieku un tīrums ar Sarkanā zemnieku, un zemnieku ir 1 pret 1. Neizšķirta gadījumā abi saņem pilnus punktus, tāpēc tu iegūsti arī 6 punktu tīrumu."
+  ],
+  "lesson": "Būvē klosterus tur, kur apkārtne jau aizpildīta. Tad mūks gandrīz noteikti dos punktus.",
+  "notes": [
+   "Ar mūku. Tagad 8 punkti, un vēl viens lauciņš to pabeidz (9).",
+   "Tā pati vieta, bet bez mūka. Tu iegūsti tikai neizšķirto tīrumu.",
+   "Vieta, kur aizpildīti tikai 4 kaimiņi. Pagaidām 5 punkti."
+  ]
+ },
+ "s9t30": {
+  "src": "fc97248c6013",
+  "title": "Palicis viens sekotājs",
+  "prompt": "Tu esi Zilais, un rezervē tev palicis viens sekotājs. Tu paņēmi lauciņu ar pilsētu tikai vienā malā.",
+  "explain": [
+   "Sākt jaunu pilsētu ir kārdinoši, bet atbilde ir nelikt sekotāju un noslēgt savu 3 lauciņu pilsētu.",
+   "Ar izlikto lauciņu tā kļūst par 4 lauciņu pilsētu ar 2 ģerboņiem: (4 + 2) × 2 = 12 punkti. Arī sekotājs pilsētā atgriežas, tāpēc rezervē tev būs 2.",
+   "Pārējie gājieni izmanto tavu pēdējo sekotāju, lai sāktu jaunu pilsētu. Pagaidām tas ir tikai 1 punkta vērts, un sekotājs ir iestrēdzis, līdz pilsēta tiek pabeigta."
+  ],
+  "lesson": "Kad tev trūkst sekotāju, atgūsti tos, kaut ko pabeidzot. Punkti un sekotāji atgriežas kopā.",
+  "notes": [
+   "Pilsēta pabeigta – 12 punkti, un sekotājs atgriežas. Sarkanā zemnieks iegūst 3, bet tas tik un tā atmaksājas.",
+   "Sāk jaunu pilsētu ar tavu pēdējo sekotāju. Pagaidām 1 punkts.",
+   "Sāk jaunu pilsētu ar tavu pēdējo sekotāju. Pagaidām 1 punkts.",
+   "Sāk jaunu pilsētu ar tavu pēdējo sekotāju. Pagaidām 1 punkts."
+  ]
+ },
+ "s23t43": {
+  "src": "c1da2a605fdd",
+  "title": "Kā izmantot klosteri ar ceļu",
+  "prompt": "Tu esi Sarkanais. Tu paņēmi klosteri ar ceļu. Tavs ceļš ir izaudzis līdz 7 lauciņiem. Rezervē tev ir 1 sekotājs.",
+  "explain": [
+   "Pareizajā laukā klostera ceļš noslēdz tava 7 lauciņu ceļa galu, pabeidzot 8 lauciņu ceļu – 8 punkti.",
+   "Tajā pašā laikā uz klostera vari likt mūku. Ap šo vietu aizpildīti 7 lauki, tāpēc tas ir 8 punktu vērts. Lai gan izmanto pēdējo sekotāju, ceļa sekotājs atgriežas, tāpēc nākamajā gājienā tev joprojām būs sekotājs.",
+   "Varētu likt blakus laukā un iegūt tikai klosteri, bet ceļš paliktu nepabeigts. Meklē vietas, kur viens lauciņš dod divus ieguvumus."
+  ],
+  "lesson": "Vieta, kur viens lauciņš gan kaut ko pabeidz, gan ļauj likt jaunu sekotāju, ir īpaši spēcīga.",
+  "notes": [
+   "Ceļš pabeigts – 8 punkti, un mūks ir vēl 8 punktu vērts.",
+   "Ceļš pabeigts – 8 punkti. Klosteris paliek tukšs.",
+   "Klosteris ir 8 punktu vērts, bet ceļš paliek nepabeigts."
+  ]
+ },
+ "s29t30": {
+  "src": "18a0e2dd6406",
+  "title": "Pilsēta, ko vari pabeigt tieši tagad",
+  "prompt": "Tu esi Zilais. Tu paņēmi lauciņu ar pilsētu tikai vienā malā. Pa kreisi ir pilsēta ar ģerboni un tavu sekotāju, kam līdz noslēgšanai trūkst viena lauciņa.",
+  "explain": [
+   "Atbilde ir noslēgt pilsētu pa kreisi. Ar izlikto lauciņu tiek pabeigta 4 lauciņu pilsēta ar 1 ģerboni, kas uzreiz dod (4 + 1) × 2 = 10 punktus.",
+   "Rezervē tev nebija sekotāju, bet sekotājs no pabeigtās pilsētas atgriežas, tāpēc no nākamā gājiena vari atkal likt.",
+   "Pārējie gājieni tikai paplašina pilsētu par vienu lauciņu un šajā gājienā punktus nedod."
+  ],
+  "lesson": "Vispirms meklē to, ko vari pabeigt tieši tagad. Tu iegūsti punktus, un arī sekotājs atgriežas.",
+  "notes": [
+   "4 lauciņu pilsēta ar 1 ģerboni pabeigta – 10 punkti. Sekotājs atgriežas.",
+   "Tikai paplašina pilsētu par vienu lauciņu. Šajā gājienā 0 punktu.",
+   "Tikai paplašina pilsētu par vienu lauciņu. Šajā gājienā 0 punktu.",
+   "Tikai paplašina pilsētu par vienu lauciņu. Šajā gājienā 0 punktu."
+  ]
+ },
+ "s33t32": {
+  "src": "1e2cea964761",
+  "title": "Kad tev nav sekotāju",
+  "prompt": "Tu esi Zilais. Tu paņēmi lauciņu ar pilsētas malu un trejceļu. Ne tev, ne pretiniekam rezervē nav sekotāju.",
+  "explain": [
+   "Atbilde ir noslēgt pilsētu ar ģerboni, kurā ir tavs sekotājs. 3 lauciņu pilsēta ar 1 ģerboni tiek pabeigta – (3 + 1) × 2 = 8 punkti, un viens sekotājs atgriežas.",
+   "Bez sekotājiem nevar sākt jaunas pilsētas vai ceļus. Kaut ko pabeigt, lai atgūtu sekotāju, ir ātrākais risinājums.",
+   "Liekot pretinieka ceļa galā, tiek pabeigts Sarkanā ceļš, un tas dod viņam 3 punktus."
+  ],
+  "lesson": "Kad rezervē nav sekotāju, pabeidz objektu, kurā ir tavs sekotājs, lai to atgūtu.",
+  "notes": [
+   "3 lauciņu pilsēta ar 1 ģerboni pabeigta – 8 punkti. Viens sekotājs atgriežas.",
+   "Pabeidz tikai īsu ceļu, kas nevienam nepieder. 0 punktu.",
+   "Pabeidz pretinieka ceļu, dodot viņam 3 punktus.",
+   "Neko nepabeidz. Šajā gājienā 0 punktu."
+  ]
+ },
+ "s44t24": {
+  "src": "9025928713f2",
+  "title": "Pabeigt klosteri vai pilsētu?",
+  "prompt": "Tu esi Zilais. Tu paņēmi lauciņu ar pilsētas malu un līkumainu ceļu. Ap tavu klosteri aizpildīti 7 no 8 laukiem, un arī tavu mazo pilsētu var noslēgt ar vēl vienu lauciņu.",
+  "explain": [
+   "Atbilde ir aizpildīt pēdējo lauku ap klosteri. Klosteris tiek pabeigts – 9 punkti, un sekotājs atgriežas.",
+   "Arī mazās pilsētas noslēgšana dod punktus, bet tā ir 2 lauciņu pilsēta bez ģerboņa, tātad 2 × 2 = 4 punkti. Klostera 9 punkti ir vairāk.",
+   "Šis gājiens arī atstāj tikai vienu tukšu lauku ap tavu otru klosteri tieši zem tā."
+  ],
+  "lesson": "Kad vari pabeigt divas lietas, salīdzini punktus. Pabeigts klosteris ir 9 punktu vērts.",
+  "notes": [
+   "Klosteris pabeigts – 9 punkti. Sekotājs atgriežas.",
+   "2 lauciņu pilsēta pabeigta – 4 punkti.",
+   "Tikai paplašina pilsētu. Šajā gājienā 0 punktu.",
+   "Tikai pagarina ceļu. Šajā gājienā 0 punktu."
+  ]
+ },
+ "s60t17": {
+  "src": "fa7495778ae6",
+  "title": "Padari pretinieka pilsētu nepabeidzamu",
+  "prompt": "Tu esi Sarkanais, un rezervē tev nav sekotāju. Laukuma augšdaļā Zilajam ir sekotāji divās pilsētās. Labajai (2 lauciņi, 1 ģerbonis) līdz pabeigšanai trūkst tikai viena lauciņa.",
+  "explain": [
+   "Atbilde ir likt lauciņu tieši zem Zilā pilsētas augšā pa kreisi, paplašinot šo pilsētu uz tukšo lauku pa labi no tās. Tad šim laukam vajag lauciņu ar ceļu augšā, pilsētu pa labi, tīrumu apakšā un pilsētu pa kreisi, un šādas formas lauciņš kavā vairs nav palicis.",
+   "Šis lauks bija Zilā labās pilsētas pēdējais atvērums. Pirms tava gājiena kavā bija 2 lauciņi, kas to varēja aizpildīt, un, paņemot vienu, Zilais pabeigtu pilsētu un atgūtu punktus un sekotāju. Pēc šī gājiena ne labo pilsētu, ne paplašināto pilsētu augšā pa kreisi nekad nevarēs pabeigt. Zilā 2 sekotāji paliek uz laukuma līdz beigām.",
+   "Pilsēta augšā pa kreisi izaug par vienu lauciņu, bet nepabeigta pilsēta beigās dod 1 punktu par lauciņu, tāpēc Zilā prognoze pieaug tikai par 1. Pārējās izvēles tikai paplašina kādu Sarkanā mazo pilsētu par lauciņu. Kad tev nav sekotāju un maz iespēju iegūt punktus, labi der izvietojums, kas aptur pretinieka pilsētas un sekotājus."
+  ],
+  "lesson": "Pārvērt pretinieka pilsētas atvērumu par lauku, ko nevar aizpildīt neviens atlikušais lauciņš, un šī pilsēta nekad netiks pabeigta. Arī tās sekotāji nekad neatgriezīsies.",
+  "notes": [
+   "Nevienu no Zilā pilsētām tagad nevar pabeigt. Zilā 2 sekotāji nekad neatgriežas.",
+   "Paplašina Sarkanā pilsētu par vienu lauciņu (2 vaļējas malas). Zilā pilsētai joprojām trūkst viena lauciņa.",
+   "Paplašina Sarkanā pilsētu par vienu lauciņu (2 vaļējas malas). Zilā pilsētai joprojām trūkst viena lauciņa.",
+   "Paplašina Sarkanā pilsētu par vienu lauciņu (2 vaļējas malas). Zilā pilsētai joprojām trūkst viena lauciņa."
+  ]
+ },
+ "s93t44": {
+  "src": "25cdb722620d",
+  "title": "Audzē pilsētu, aizverot tās atvērumus",
+  "prompt": "Tu esi Zilais, un rezervē tev nav sekotāju. Tu paņēmi diagonālas pilsētas lauciņu ar ģerboni. Zilajam ir sekotāji divās pilsētās: viena augšā pa kreisi (2 lauciņi, 1 ģerbonis) un viena apakšā (3 lauciņi, 1 ģerbonis).",
+  "explain": [
+   "Atbilde ir likt lauciņu tieši pa kreisi no pilsētas augšā pa kreisi. Šim laukam divās pusēs bija pilsētas malas, un tajā varēja derēt tikai 5 kavas lauciņi. Tavs paņemtais lauciņš ir viens no tiem.",
+   "Pilsēta augšā pa kreisi kļūst par 4 lauciņiem ar 2 ģerboņiem. Tā arī pievieno neaizņemtu pilsētas gabalu zemāk, un tās vaļējo malu skaits samazinās no 2 uz 1. Kavā ir 13 lauciņi, kas der pēdējam atvērumam, tāpēc pabeigšana tuvojas.",
+   "Liekot lauciņu pie apakšējās pilsētas, arī tā kļūst par 4 lauciņiem ar 2 ģerboņiem, bet tai paliek 4 vaļējas malas un līdz pabeigšanai ir tālu. Kad rezervē nav sekotāju, atmaksājas audzēt pilsētu, ko drīz vari pabeigt, un atgūt sekotāju."
+  ],
+  "lesson": "Ja to pašu lauciņu var izmantot pilsētas paplašināšanai vairākās vietās, izvēlies to, kas samazina vaļējo malu skaitu (aizpildot neērto caurumu, kam der maz lauciņu). Pilsēta tuvojas pabeigšanai, un punkti un sekotājs atgriežas ātrāk.",
+  "notes": [
+   "Pilsēta augšā pa kreisi kļūst par 4 lauciņiem, 2 ģerboņiem, ar tikai 1 vaļēju malu (der 13 lauciņi).",
+   "Apakšējā pilsēta kļūst par 4 lauciņiem, 2 ģerboņiem, joprojām ar 4 vaļējām malām.",
+   "Apakšējā pilsēta kļūst par 4 lauciņiem, 2 ģerboņiem, joprojām ar 4 vaļējām malām.",
+   "Apakšējā pilsēta kļūst par 4 lauciņiem, 2 ģerboņiem, joprojām ar 4 vaļējām malām."
+  ]
+ },
+ "s81t29": {
+  "src": "ca6b2d02f747",
+  "title": "Tas pats lauks – kā pagriezt?",
+  "prompt": "Tu esi Sarkanais, un rezervē tev palicis viens sekotājs. Tu paņēmi lauciņu ar pilsētu vienā stūrī un līkumainu ceļu. Augšā pa labi ir viena lauciņa pilsētas gabals, ko neviens nav aizņēmis.",
+  "explain": [
+   "Atbilde ir pievienot lauciņu pilsētas gabalam augšā pa labi, izveidojot 2 lauciņu pilsētu, un likt savu sekotāju šajā pilsētā. Pagriez lauciņu tā, lai pilsētas atvērums būtu vērsts pret tukšo lauku augšā, kur apkārt nav citu lauciņu.",
+   "Laukam augšā ir tikai viens nosacījums – pilsētas mala –, tāpēc tam der 23 kavas lauciņi. Ja to pašu lauciņu pagriež ar atvērumu uz leju, apakšējam laukam ir nosacījumi trīs pusēs (augšā, apakšā un pa kreisi), tāpēc der tikai 3 lauciņi. Sekotājs pilsētā, ko grūti pabeigt, ilgi nebūs tavā rezervē.",
+   "Lauciņu varētu likt tāpat bez sekotāja vai paplašināt Sarkanā pilsētu augšā pa kreisi par vienu lauciņu, bet abos gadījumos palaid garām iespēju ar pēdējo sekotāju aizņemt jaunu pilsētu."
+  ],
+  "lesson": "Tajā pašā laukā pagrieziens maina, cik viegli pilsētu pabeigt. Vērs pilsētas atvērumu uz brīvu vietu, kur apkārt maz lauciņu: tad derēs vairāk lauciņu, un tā vieglāk noslēgsies.",
+  "notes": [
+   "Sekotājs 2 lauciņu pilsētā, atvērums uz brīvo lauku augšā (der 23 lauciņi).",
+   "Tas pats izvietojums bez sekotāja. Pilsēta paliek neaizņemta.",
+   "Paplašina Sarkanā pilsētu augšā pa kreisi līdz 2 lauciņiem. Bez sekotāja.",
+   "Sekotājs 2 lauciņu pilsētā, atvērums uz lauku apakšā (der tikai 3 lauciņi)."
+  ]
+ },
+ "s97t53": {
+  "src": "0f471a36e006",
+  "title": "Pārņem kopīgo lielo pilsētu",
+  "prompt": "Tu esi Sarkanais, un rezervē tev nav sekotāju. Lielajā pilsētā apakšā (9 lauciņi, 4 ģerboņi) ir viens Sarkanā un viens Zilā sekotājs. Tieši zem tās ir maza pilsēta (2 lauciņi, 1 ģerbonis) ar Sarkanā sekotāju.",
+  "explain": [
+   "Atbilde ir likt lauciņu starp lielo pilsētu un Sarkanā mazo pilsētu, savienojot abas. Pievienojas arī blakus esošā neaizņemtā viena lauciņa pilsēta, un sanāk 13 lauciņu pilsēta ar 5 ģerboņiem.",
+   "Savienotajā pilsētā ir 2 Sarkanā sekotāji un 1 Zilā. Punktus par pilsētu saņem tikai puse ar vairāk sekotājiem, tāpēc tagad tā pieder tikai Sarkanajam. Pat ja spēle beigtos tagad, nepabeigta pilsēta dod 1 par lauciņu un 1 par ģerboni, tāpēc Sarkanais viens saņem 18 punktus, bet Zilais no tās neko. Pirms gājiena gan Sarkanais, gan Zilais būtu saņēmuši 13 punktus par 9 lauciņu pilsētu ar 4 ģerboņiem.",
+   "Pārējās izvēles tikai paplašina mazu, neaizņemtu pilsētu pa labi par vienu lauciņu."
+  ],
+  "lesson": "Kopīgā pilsētā pievieno citu pilsētu ar savu sekotāju, lai iegūtu vairākumu. No neizšķirta (abi saņem pilnus punktus) vari pretinieka daļu samazināt līdz nullei.",
+  "notes": [
+   "Izveido 13 lauciņu pilsētu ar 5 ģerboņiem, 2 Sarkanā pret 1 Zilā, tāpēc punktus saņem tikai Sarkanais. Zilā prognoze samazinās par 13.",
+   "Tikai paplašina neaizņemtu pilsētu līdz 2 lauciņiem.",
+   "Tikai paplašina neaizņemtu pilsētu līdz 2 lauciņiem.",
+   "Tikai paplašina neaizņemtu pilsētu līdz 2 lauciņiem."
+  ]
+ },
+ "eg_1004_g2_p68": {
+  "src": "36b8f43f66b6",
+  "title": "Aizsprosto atspēlēšanās vietu",
+  "prompt": "Tu esi Sarkanais, un nevienam spēlētājam nav palikuši sekotāji. Rezultāts ir 52–39, un, ja spēle beigtos tagad, tas būtu 89–88, tātad tu vadi tikai ar vienu punktu. Palikuši divi lauciņi (klosteris un pilsēta ar ceļu). Pretinieks paņem vienu, bet otrs tev tiek kā pēdējais lauciņš.",
+  "explain": [
+   "Atbilde ir likt līkumaino ceļu labajā malā. Punkti nemainās, bet lauciņš ar pilsētu un ceļu vairs neder laukā tieši virs tā.",
+   "Ar pārējiem gājieniem, ja pretinieks paņem pilsētu ar ceļu, viņš to liek šajā laukā un pabeidz mazu pilsētu. Šī pilsēta robežojas ar tīrumu, kurā ir Zilā zemnieks (3 pabeigtas pilsētas), tāpēc Zilais iegūst 3 un uzvar ar 91–89. Ja viņš paņem klosteri, tu tomēr uzvari, tāpēc tavas izredzes ir 50%.",
+   "Pēc pareizās atbildes atspēlēšanās iespēju vairs nav, lai kuru lauciņu pretinieks paņemtu, un spēle beidzas ar 90–89 tev par labu. Tavas uzvaras izredzes ir 100%."
+  ],
+  "lesson": "Kad beigu spēlē vadi, mazāk raizējies par saviem punktiem un vispirms aizver vietas, kur pretinieka atlikušie lauciņi varētu pagriezt spēli.",
+  "notes": [
+   "Lauciņu ar pilsētu un ceļu vairs nevar likt virs tā, tāpēc atspēlēšanās vieta ir zudusi. 100% uzvaras izredzes.",
+   "Punkti nemainās. Ja pretinieks paņem pilsētu ar ceļu, Zilā tīrums iegūst 3, un tu zaudē. 50% uzvaras izredzes.",
+   "Punkti nemainās. Ja pretinieks paņem pilsētu ar ceļu, Zilā tīrums iegūst 3, un tu zaudē. 50% uzvaras izredzes."
+  ]
+ },
+ "eg_1002_g17_p68": {
+  "src": "5d40d46c00e4",
+  "title": "Mazā pilsēta pārspēj lielo",
+  "prompt": "Tu esi Sarkanais, un rezervē tev nav sekotāju. Rezultāts ir 28–50, un, ja spēle beigtos tagad, tas būtu 68–82, tātad tu atpaliec. Maisā palikuši divi lauciņi (skat. sarakstu zemāk). Pretinieks paņem vienu no tiem, bet otrs tev tiek kā pēdējais lauciņš.",
+  "explain": [
+   "Atbilde ir pabeigt Sarkanā mazo pilsētu augšdaļā (3 lauciņi, 2 ģerboņi). Tā kļūst par 4 lauciņu pilsētu ar 2 ģerboņiem, kas ir 12 punktu vērta, un Sarkanā sekotājs tajā atgriežas tavā rezervē. Arī jaunā lauciņa ceļš turpinās pa labi.",
+   "Ja pretinieks paņem diagonālo pilsētu ar ģerboni, tavs pēdējais lauciņš ir līkumainais ceļš. Liec to šī ceļa galā (tieši pa labi no atbildes) un uz ceļa novieto atgriezušos sekotāju: 5 lauciņu ceļš – 5 punkti. Tava zemnieka mazais tīrums arī pievienojas tīrumam blakus divām pabeigtām pilsētām, pievienojot 3 punktus, tāpēc spēle beidzas ar 83–82, un tu uzvari. Ja pretinieks paņem līkumaino ceļu, pēdējā diagonālā pilsēta tev neko nedod, un tu zaudē ar 75–83. Tavas uzvaras izredzes ir 50%.",
+   "Pabeidzot Sarkanā lielo pilsētu kreisajā malā (8 lauciņi, 3 ģerboņi), uzreiz iegūsti 22. Bet šī pilsēta robežojas arī ar tīrumiem, kuros ir Zilā zemnieki, tāpēc Zilā prognoze pieaug par 6. Tavs pēdējais lauciņš nevar sagatavot atspēlēšanos, un tu zaudē ar 83–88, lai kurš lauciņš pienāktu."
+  ],
+  "lesson": "Lielākā pabeigšana ne vienmēr ir pareizā. Beigu spēlē ņem vērā ceļu, kā atgūt sekotāju pēdējam lauciņam, un punktus, ko pabeigšana dod pretinieka zemniekiem.",
+  "notes": [
+   "Pabeidz 4 lauciņu pilsētu ar 2 ģerboņiem – 12. Sekotājs atgriežas pēdējam lauciņam. 50% uzvaras izredzes.",
+   "Uzreiz dod 22, bet Zilā zemniekiem dod 6. Tu zaudē, lai kurš lauciņš pienāktu.",
+   "Tavai prognozei pievieno tikai 1 punktu. Nav iespēju sagatavot atspēlēšanos."
+  ]
+ },
+ "eg_1001_g35_p68": {
+  "src": "7c1c6c03e484",
+  "title": "Sargā apvienošanas vietu",
+  "prompt": "Tu esi Sarkanais, un nevienam spēlētājam nav palikuši sekotāji. Rezultāts ir 43–57, un, ja spēle beigtos tagad, tas būtu 79–83, tātad tu atpaliec. Tavam lauciņam pilsēta ir tikai vienā pusē. Palikuši divi lauciņi (līkumains ceļš un pilsēta ar ceļu); pretinieks paņem vienu, bet otrs tev tiek kā pēdējais lauciņš.",
+  "explain": [
+   "Atbilde ir lauks tieši zem Sarkanā mazās pilsētas (3 lauciņi) labā gala. Punkti nemainās, bet līkumainais ceļš vairs neder tukšajā laukā tieši pa kreisi no tā (starp Sarkanā mazo pilsētu un Zilā lielo pilsētu).",
+   "Ja pretinieks paņem līkumaino ceļu, tavs pēdējais lauciņš ir pilsēta ar ceļu. Liec to šajā tukšajā laukā: Sarkanā pilsēta savienojas ar Zilā 7 lauciņu pilsētu 11 lauciņu pilsētā ar vienu Sarkanā un vienu Zilā sekotāju. Ar vienādu sekotāju skaitu abi saņem pilnus punktus, tāpēc Sarkanais pieaug no 4 līdz 15 (+11), bet Zilais no 10 līdz 15 (+5). Spēle beidzas ar 90–88 tev par labu. Ja pretinieks paņem pilsētu ar ceļu, pēdējais līkumainais ceļš neko nevar izdarīt, un tu zaudē ar 79–83. Tavas uzvaras izredzes ir 50%.",
+   "Ar pārējiem gājieniem, ja pretinieks paņem līkumaino ceļu, viņš to liek atbildes laukā, un pilsēta ar ceļu vairs neder tukšajā laukā. Tu zaudē, lai kurš lauciņš pienāktu."
+  ],
+  "lesson": "Vieta, kur vari pievienoties pretinieka lielajai pilsētai, ir atspēlēšanās sēkla beigu spēlē. Pārbaudi atlikušos lauciņus un veido to tā, lai pretinieks to nevarētu aizsprostot.",
+  "notes": [
+   "Līkumainais ceļš vairs nevar aizpildīt tukšo lauku, tāpēc tavs pēdējais lauciņš var savienot pilsētas. 50% uzvaras izredzes.",
+   "Vēl viens lauciņš ap klosteri – 1 punkts. Apvienošanas vieta tiek aizsprostota, un tu zaudē, lai kurš lauciņš pienāktu.",
+   "Vēl viens lauciņš ap klosteri – 1 punkts. Apvienošanas vieta tiek aizsprostota, un tu zaudē, lai kurš lauciņš pienāktu."
+  ]
+ },
+ "eg_1001_g26_p68": {
+  "src": "6c6778dc1f68",
+  "title": "Vispirms apvieno divus zemniekus",
+  "prompt": "Tu esi Sarkanais, un nevienam spēlētājam nav palikuši sekotāji. Rezultāts ir 30–41, un, ja spēle beigtos tagad, tas būtu 66–73, tātad tu atpaliec. Tavs lauciņš ir klosteris ar ceļu (sekotāja, ko likt, tev nav). Palikuši divi lauciņi; pretinieks paņem vienu, bet otrs tev tiek kā pēdējais lauciņš.",
+  "explain": [
+   "Atbilde ir vieta augšā pa kreisi, kas savieno divus tīrumus, kuros ir Sarkanā zemnieki. Savienotajā tīrumā tagad ir divi Sarkanā zemnieki. Punkti pagaidām nemainās.",
+   "Ja pretinieks paņem pilnās pilsētas lauciņu, tavs pēdējais lauciņš ir līkumainais ceļš. Liec to tieši pa kreisi no atbildes: tas savieno tavu divu zemnieku tīrumu ar tīrumu tieši zem tā, kurā ir viens Zilā zemnieks (2 pabeigtas pilsētas, 6 punkti). Punktus par tīrumu saņem tikai puse ar vairāk zemniekiem, tāpēc savienotais tīrums (3 pabeigtas pilsētas, 9 punkti) pieder tikai Sarkanajam. Sarkanais iegūst 3, Zilais zaudē 6, un spēle beidzas ar 69–67 tev par labu. Ja pretinieks paņem līkumaino ceļu, pēdējais pilsētas lauciņš neko nevar izdarīt, un tu zaudē ar 66–73. Tavas uzvaras izredzes ir 50%.",
+   "Ar pārējiem gājieniem pat pēdējais līkumainais ceļš nevar atņemt Zilā tīrumu, un tu zaudē ar 66–73, lai kurš lauciņš pienāktu."
+  ],
+  "lesson": "Zemnieki ir skaitļu spēle. Pat ja sekotāju vairs nav, vispirms apvieno savus zemniekus vienā tīrumā; tad pēdējais lauciņš var atņemt pretinieka tīrumu.",
+  "notes": [
+   "Apvieno Sarkanā zemnieku tīrumus vienā ar 2 zemniekiem. Pēdējais līkumainais ceļš tad atņem Zilā tīrumu. 50% uzvaras izredzes.",
+   "Prognoze nemainās, un nav iespēju sagatavot atspēlēšanos.",
+   "Prognoze nemainās, un nav iespēju sagatavot atspēlēšanos."
+  ]
+ },
+ "eg_1002_g11_p67": {
+  "src": "545c84dc32d0",
+  "title": "Pēdējais sekotājs – tīruma vairākumam",
+  "prompt": "Tu esi Zilais, rezervē tev ir 1 sekotājs (Sarkanajam nav neviena). Tu vadi ar 33–31, bet, ja spēle beigtos tagad, tu zaudētu ar 70–78. Lielajā tīrumā (4 pabeigtas pilsētas, 12 punkti) ir viens Sarkanā un viens Zilā zemnieks. Palikuši divi lauciņi; pretinieks paņem vienu, bet otrs tev tiek kā pēdējais lauciņš.",
+  "explain": [
+   "Atbilde ir likt līkumaino ceļu uz mazā tīruma pa kreisi un tur novietot savu pēdējo sekotāju kā zemnieku. Šis tīrums vēl nepieskaras nevienai pabeigtai pilsētai, tāpēc pagaidām tas ir 0 vērts.",
+   "Ja pretinieks paņem šauro pilsētas lauciņu, tavs pēdējais lauciņš ir klosteris. Liec to tieši virs atbildes: tavs tīrums pievienojas lielajam tīrumam, kurā tagad ir 2 Zilā zemnieki un 1 Sarkanā. Tā 12 punkti tiek tikai Zilajam, Sarkanā prognoze samazinās par 12, un spēle beidzas ar 70–66 Zilajam par labu. Ja pretinieks paņem klosteri, pēdējā šaurā pilsēta neko nevar izdarīt, un tu zaudē ar 71–79. Tavas uzvaras izredzes ir 50%.",
+   "Liekot sekotāju uz ceļa, tavai prognozei pievienojas 4, bet lielais tīrums paliek neizšķirts 1 pret 1, un tu zaudē, lai kurš lauciņš pienāktu."
+  ],
+  "lesson": "Iztērē pēdējo sekotāju, lai iegūtu vairākumu lielā neizšķirtā tīrumā, nevis par dažiem ceļa punktiem.",
+  "notes": [
+   "Tagad zemnieks, tāpēc pēdējais klosteris var pievienoties lielajam tīrumam. 50% uzvaras izredzes.",
+   "Sekotājs uz ceļa, prognoze +4. Tīrums paliek neizšķirts, un tu zaudē, lai kurš lauciņš pienāktu.",
+   "Vēl viens lauciņš ap abiem klosteriem, katram +1. Tu zaudē, lai kurš lauciņš pienāktu."
+  ]
+ },
+ "hg_32fb2c41_p68": {
+  "src": "70640b4291a5",
+  "title": "Pēdējais sekotājs – uz klostera?",
+  "prompt": "Šis uzdevums ir no spēles pret cilvēku. Tu esi Sarkanais, rezervē tev ir 1 sekotājs (arī Zilajam ir 1). Rezultāts ir 58–53, bet, ja spēle beigtos tagad, tu zaudētu ar 93–107. Tu paņēmi klosteri bez ceļa. Palikuši divi lauciņi (līkumains ceļš un lauciņš ar vienu pilsētas malu); pretinieks paņem vienu, bet otrs tev tiek kā pēdējais lauciņš.",
+  "explain": [
+   "Atbilde ir likt klosteri tukšajā laukā augšā pa labi (4 no tā 8 kaimiņiem jau aizpildīti) un novietot uz tā pēdējo sekotāju kā mūku. Mūks vien ir 5 punktu vērts.",
+   "Galvenais ir tukšais lauks divus laukus pa kreisi. Ja pēdējais pienāk līkumainais ceļš un tu to liec tur, tavs tīrums savienojas un iegūst 15 punktus (Zilā tīrums iegūst 3). Ja pretinieks paņem pilsētas lauciņu, līkumainais ceļš pienāk tev. Ar mūku spēle beidzas ar 116–110 (116–113, pat ja pretinieks pēdējo sekotāju liek pilsētā), un tu atspēlējies un uzvari. Ja pretinieks paņem līkumaino ceļu, pēdējais pilsētas lauciņš nevar savienot tīrumu, un tu zaudē ar 101–107. Tavas uzvaras izredzes ir 50%.",
+   "Ja liec klosteri tajā pašā laukā, bet sekotāju patur, tīrums tāpat savienojas, un spēle beidzas ar 111–113 pēc tam, kad pretinieks pēdējo sekotāju liek pilsētā. Bez mūka 5 punktiem tev pietrūkst 2, un tu zaudē, lai kurš lauciņš pienāktu. Īstajā spēlē spēlētājs šeit sekotāju nelika."
+  ],
+  "lesson": "Beigu spēlē rezervē palicis sekotājs dod 0. Pat daži droši punkti var būt atspēlēšanās starpība.",
+  "notes": [
+   "Mūks, +5. Ja pretinieks paņem pilsētas lauciņu, pēdējais līkumainais ceļš savieno tavu tīrumu, un tu uzvari. 50% uzvaras izredzes.",
+   "Tas pats lauks, bet bez sekotāja. Savienojot tīrumu, tev pietrūkst 2, un tu zaudē, lai kurš lauciņš pienāktu.",
+   "Mūks tukšajā laukā apakšā. Tu zaudē, lai kurš lauciņš pienāktu (0% uzvaras izredzes)."
+  ]
+ },
+ "hg_0165c01d_p70": {
+  "src": "118c1d690aba",
+  "title": "Pēdējais lauciņš, pēdējais sekotājs",
+  "prompt": "Šis uzdevums ir no spēles pret cilvēku. Tu esi Sarkanais, rezervē tev ir 1 sekotājs (Zilajam nav neviena). Rezultāts ir 59–28, un, ja spēle beigtos tagad, tu vadītu ar 95–84, tātad uzvara jau ir izšķirta. Tu paņēmi spēles pēdējo lauciņu – līkumainu ceļu.",
+  "explain": [
+   "Atbilde ir likt līkumaino ceļu tukšajā laukā augšā pa labi un pēdējo sekotāju novietot tīrumā kā zemnieku. Jau pats lauciņš pievieno 2 tavam ceļam un 1 tavam klosterim. Zemnieka tīrums pieskaras vienai pabeigtai pilsētai, tātad vēl 3. Spēle beidzas ar 101–84, starpība 17 punkti.",
+   "Pēc pēdējā lauciņa gājienu vairs nav. Rezervē palicis sekotājs dod 0, bet sekotājs uz laukuma spēles beigās dod punktus, ja tev tur ir vairākums – pat uz nepabeigta ceļa, pilsētas vai klostera, vai tīrumā. Ja tam ir vieta, labāk to novietot.",
+   "Tajā pašā laukā bez sekotāja spēle beidzas ar 98–84 (14 punkti). Liekot sekotāju uz ceļa tukšajā laukā apakšā pa kreisi, tā beidzas ar 99–84 (15 punkti). Īstajā spēlē spēlētājs beidza, sekotāju nenovietojot."
+  ],
+  "lesson": "Pat ar pēdējo lauciņu novieto rezervē esošo sekotāju. Beigās nenovietots sekotājs dod 0.",
+  "notes": [
+   "Tas pats lauks ar zemnieku, +3. Beidzas ar 17 punktu starpību.",
+   "Tas pats lauks, bez sekotāja. Beidzas ar 14 punktu starpību.",
+   "Sekotājs uz ceļa tukšajā laukā apakšā pa kreisi. Beidzas ar 15 punktu starpību."
+  ]
+ }
+}

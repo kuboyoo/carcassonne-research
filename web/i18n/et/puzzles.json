@@ -1,0 +1,316 @@
+{
+ "s0t48": {
+  "src": "a2ad5aefb9f1",
+  "title": "Sulgeda linn või tee?",
+  "prompt": "Sina oled Sinine. Tõmbasid plaadi linnaserva ja ristmikuga. See plaat võib lõpetada kas sinu linna või sinu tee.",
+  "explain": [
+   "Vastus on sulgeda linn, kus sul on kaks nuppu. Koos pandava plaadiga saab sellest 8-plaadiline linn 2 vapiga, mis annab valmimise hetkel (8 + 2) × 2 = 20 punkti. Ka mõlemad nupud tulevad tagasi.",
+   "Ülejäänud kolm käiku panevad plaadi samale ruudule eri pööretega. Igaüks sulgeb 3-plaadilise tee 4 plaadiga, 4 punkti eest.",
+   "Linna lõpetamine annab ka sellega piirneval põllul olevale talupojale (siin Punasele) lõpus 3 punkti. Isegi selle mahaarvamisel on linna sulgemine palju parem."
+  ],
+  "lesson": "Kui saad lõpetada mitu asja, võrdle kõigepealt punkte. Valmis linn annab 2 punkti plaadi kohta (ja 2 vapi kohta); tee 1 punkti plaadi kohta.",
+  "notes": [
+   "8-plaadiline linn saab valmis, 20 punkti. Mõlemad nupud tulevad tagasi.",
+   "Tee saab valmis, 4 punkti. Suur linn jääb lõpetamata.",
+   "Tee saab valmis, 4 punkti. Suur linn jääb lõpetamata.",
+   "Tee saab valmis, 4 punkti. Suur linn jääb lõpetamata."
+  ]
+ },
+ "s18t15": {
+  "src": "383f41c411b2",
+  "title": "Linn, mis ei kuulu kellelegi",
+  "prompt": "Sina oled Punane. Laual on väike linnatükk, mida keegi pole veel hõivanud.",
+  "explain": [
+   "Kui katad selle linna tõmmatud plaadiga, saab valmis 2-plaadiline linn. Pane nupp oma plaadi linnaossa ja saad kohe 4 punkti.",
+   "Valmis linnas olev nupp tuleb kohe tagasi, nii et selle kasutamine ei maksa midagi. Võiksid panna plaadi samamoodi ja panna hoopis talupoja põllule, kuid talupoeg ei tule enne mängu lõppu tagasi.",
+   "Kui hõivamata linn on valmimisest ühe plaadi kaugusel, on põhikäik panna sellele oma nupp ja lihtsalt punktid võtta."
+  ],
+  "lesson": "Pane nupp linnale või teele samal ajal, kui selle lõpetad: saad punktid ja nupp tuleb kohe tagasi. Need punktid on sisuliselt tasuta.",
+  "notes": [
+   "Väike linn saab valmis, 4 punkti. Nupp tuleb kohe tagasi.",
+   "Talupoeg põllul. Praegu 3 punkti väärt ja nupp ei tule kunagi tagasi.",
+   "Alustab uut linna. Valmimiseks on vaja veel plaate.",
+   "Lihtsalt paneb plaadi. Punkte pole."
+  ]
+ },
+ "s0t58": {
+  "src": "52c8e2fa0ce8",
+  "title": "Kuhu klooster ehitada?",
+  "prompt": "Sina oled Sinine, mängu lõpuosas. Tõmbasid kloostri teega. Sul on varus 2 nuppu.",
+  "explain": [
+   "Klooster saab valmis, kui kõik 8 ümbritsevat ruutu on täidetud, ja annab 9 punkti. Kui see jääb lõpus lõpetamata, annab see 1 + ümbritsevate plaatide arv.",
+   "Õiges kohas on 7 ümbritsevat ruutu juba täidetud, nii et munk on kohe pärast panemist 8 punkti väärt ja üks plaat veel lõpetab selle. Teisel kandidaadil on täidetud ainult 4 naabrit ja nii hilja mängus see tõenäoliselt ei täitu.",
+   "Siia panemine ühendab ka põllu, kus on sinu talupoeg, põlluga, kus on Punase talupoeg, nii et talupoegi on 1 vs 1. Viigi korral saavad mõlemad täispunktid, nii et saad ka 6-punktise põllu."
+  ],
+  "lesson": "Ehita kloostrid sinna, kus ümbrus on juba täidetud. Siis on munk peaaegu kindlasti punkte toomas.",
+  "notes": [
+   "Mungaga. Praegu 8 punkti väärt ja üks plaat veel lõpetab selle (9).",
+   "Sama koht, aga mungata. Saad ainult viigilise põllu.",
+   "Koht, kus on täidetud ainult 4 naabrit. Praegu 5 punkti väärt."
+  ]
+ },
+ "s9t30": {
+  "src": "fc97248c6013",
+  "title": "Üks nupp alles",
+  "prompt": "Sina oled Sinine ja sul on üks nupp varus. Tõmbasid plaadi, millel on linn ainult ühel serval.",
+  "explain": [
+   "Uue linna alustamine on ahvatlev, kuid vastus on jätta nupp panemata ja sulgeda oma 3-plaadiline linn.",
+   "Koos pandava plaadiga saab sellest 4-plaadiline linn 2 vapiga: (4 + 2) × 2 = 12 punkti. Ka linnas olev nupp tuleb tagasi, nii et sul on varus 2.",
+   "Teised käigud kasutavad sinu viimase nupu uue linna alustamiseks. See on praegu väärt ainult 1 punkti ja nupp on kinni, kuni linn valmis saab."
+  ],
+  "lesson": "Kui nuppe napib, saa need tagasi midagi lõpetades. Punktid ja nupud tulevad koos tagasi.",
+  "notes": [
+   "Linn saab valmis, 12 punkti, ja nupp tuleb tagasi. Punase talupoeg saab 3, kuid see on ikkagi seda väärt.",
+   "Alustab viimase nupuga uut linna. Praegu 1 punkt.",
+   "Alustab viimase nupuga uut linna. Praegu 1 punkt.",
+   "Alustab viimase nupuga uut linna. Praegu 1 punkt."
+  ]
+ },
+ "s23t43": {
+  "src": "c1da2a605fdd",
+  "title": "Teega kloostri kasutamine",
+  "prompt": "Sina oled Punane. Tõmbasid kloostri teega. Sinu tee on kasvanud 7 plaadi pikkuseks. Sul on varus 1 nupp.",
+  "explain": [
+   "Õigel ruudul katab kloostri tee sinu 7-plaadilise tee otsa, lõpetades 8-plaadilise tee 8 punkti eest.",
+   "Samal ajal saad panna kloostrisse munga. Selle koha ümber on 7 ruutu täidetud, nii et see on 8 punkti väärt. Kuigi kasutad oma viimase nupu, tuleb teel olev nupp tagasi, nii et järgmisel käigul on sul ikkagi nupp.",
+   "Võiksid panna naaberruudule ja võtta ainult kloostri, kuid tee jääks lõpetamata. Otsi kohti, kus üks plaat annab sulle kaks asja."
+  ],
+  "lesson": "Koht, kus üks plaat nii lõpetab midagi kui ka laseb panna uue nupu, on eriti tugev.",
+  "notes": [
+   "Tee saab valmis, 8 punkti, ja munk on väärt veel 8.",
+   "Tee saab valmis, 8 punkti. Klooster jääb tühjaks.",
+   "Klooster on 8 punkti väärt, kuid tee jääb lõpetamata."
+  ]
+ },
+ "s29t30": {
+  "src": "18a0e2dd6406",
+  "title": "Linn, mille saad kohe valmis",
+  "prompt": "Sina oled Sinine. Tõmbasid plaadi, millel on linn ainult ühel serval. Vasakul on vapi ja sinu nupuga linn, mis on sulgemisest ühe plaadi kaugusel.",
+  "explain": [
+   "Vastus on sulgeda vasakpoolne linn. Koos pandava plaadiga saab valmis 4-plaadiline linn 1 vapiga, mis annab kohe (4 + 1) × 2 = 10 punkti.",
+   "Sul polnud nuppe varus, kuid valmis linnas olev nupp tuleb tagasi, nii et järgmisest käigust saad jälle panna.",
+   "Teised käigud kasvatavad linna ainult ühe plaadi võrra ega anna sel käigul punkte."
+  ],
+  "lesson": "Otsi kõigepealt midagi, mille saad kohe valmis. Saad punkte ja ka nupp tuleb tagasi.",
+  "notes": [
+   "4-plaadiline 1 vapiga linn saab valmis, 10 punkti. Nupp tuleb tagasi.",
+   "Kasvatab linna ainult ühe plaadi võrra. Sel käigul 0 punkti.",
+   "Kasvatab linna ainult ühe plaadi võrra. Sel käigul 0 punkti.",
+   "Kasvatab linna ainult ühe plaadi võrra. Sel käigul 0 punkti."
+  ]
+ },
+ "s33t32": {
+  "src": "1e2cea964761",
+  "title": "Kui sul pole nuppe",
+  "prompt": "Sina oled Sinine. Tõmbasid plaadi linnaserva ja kolmikristmikuga. Ei sinul ega vastasel pole ühtegi nuppu varus.",
+  "explain": [
+   "Vastus on sulgeda vapiga linn, kus on sinu nupp. 3-plaadiline 1 vapiga linn saab valmis (3 + 1) × 2 = 8 punkti eest ja üks nupp tuleb tagasi.",
+   "Ilma nuppudeta ei saa alustada uusi linnu ega teid. Kiireim lahendus on lõpetada midagi, et üks tagasi saada.",
+   "Vastase tee otsa panemine lõpetab Punase tee ja annab talle 3 punkti."
+  ],
+  "lesson": "Kui sul pole nuppe varus, lõpeta ala, millel on sinu nupp, et üks tagasi saada.",
+  "notes": [
+   "3-plaadiline 1 vapiga linn saab valmis, 8 punkti. Üks nupp tuleb tagasi.",
+   "Lõpetab ainult lühikese tee, mis ei kuulu kellelegi. 0 punkti.",
+   "Lõpetab vastase tee ja annab talle 3 punkti.",
+   "Ei lõpeta midagi. Sel käigul 0 punkti."
+  ]
+ },
+ "s44t24": {
+  "src": "9025928713f2",
+  "title": "Lõpetada klooster või linn?",
+  "prompt": "Sina oled Sinine. Tõmbasid plaadi linnaserva ja kaarja teega. Sinu kloostri ümber on 8 ruudust 7 täidetud ja ka sinu väikese linna saab ühe plaadiga sulgeda.",
+  "explain": [
+   "Vastus on täita kloostri ümber viimane ruut. Klooster saab valmis 9 punkti eest ja nupp tuleb tagasi.",
+   "Väikese linna sulgemine annab ka punkte, kuid see on 2-plaadiline vapita linn, seega 2 × 2 = 4 punkti. Kloostri 9 punkti on rohkem.",
+   "See käik jätab ka otse all oleva teise kloostri ümber ainult ühe tühja ruudu."
+  ],
+  "lesson": "Kui saad lõpetada kaks asja, võrdle punkte. Valmis klooster on väärt 9.",
+  "notes": [
+   "Klooster saab valmis, 9 punkti. Nupp tuleb tagasi.",
+   "2-plaadiline linn saab valmis, 4 punkti.",
+   "Ainult kasvatab linna. Sel käigul 0 punkti.",
+   "Ainult kasvatab teed. Sel käigul 0 punkti."
+  ]
+ },
+ "s60t17": {
+  "src": "fa7495778ae6",
+  "title": "Tee vastase linn lõpetamatuks",
+  "prompt": "Sina oled Punane ja sul pole nuppe varus. Laua ülaosas on Sinisel nupud kahes linnas. Parempoolne (2 plaati, 1 vapp) vajab valmimiseks ainult ühte plaati.",
+  "explain": [
+   "Vastus on panna plaat otse Sinise ülemise vasakpoolse linna alla, pikendades seda linna sellest paremal olevale tühjale ruudule. Siis vajab see ruut plaati, millel on üleval tee, paremal linn, all põld ja vasakul linn, ja sellise kujuga plaati pakis enam pole.",
+   "See ruut oli Sinise parempoolse linna viimane ava. Enne sinu käiku said seda täita 2 pakis olevat plaati ja ühe tõmbamine oleks lasknud Sinisel linna lõpetada ning punktid ja nupu tagasi saada. Pärast seda käiku ei saa ei parempoolne linn ega pikendatud ülemine vasakpoolne linn kunagi valmis. Sinise 2 nuppu jäävad lauale lõpuni.",
+   "Ülemine vasakpoolne linn kasvab ühe plaadi võrra, kuid lõpetamata linn annab lõpus 1 punkti plaadi kohta, nii et Sinise prognoos tõuseb ainult 1 võrra. Teised valikud pikendavad lihtsalt üht Punase väikest linna ühe plaadi võrra. Kui sul pole nuppe ja punktide saamise võimalusi on vähe, toimib hästi paigutus, mis peatab vastase linnad ja nupud."
+  ],
+  "lesson": "Muuda vastase linna ava ruuduks, mida ükski järelejäänud plaat ei täida, ja see linn ei saa kunagi valmis. Ka selle nupud ei tule kunagi tagasi.",
+  "notes": [
+   "Kumbki Sinise linn ei saa nüüd valmis. Sinise 2 nuppu ei tule kunagi tagasi.",
+   "Pikendab Punase linna ühe plaadi võrra (2 avatud serva). Sinise linn on endiselt valmimisest ühe plaadi kaugusel.",
+   "Pikendab Punase linna ühe plaadi võrra (2 avatud serva). Sinise linn on endiselt valmimisest ühe plaadi kaugusel.",
+   "Pikendab Punase linna ühe plaadi võrra (2 avatud serva). Sinise linn on endiselt valmimisest ühe plaadi kaugusel."
+  ]
+ },
+ "s93t44": {
+  "src": "25cdb722620d",
+  "title": "Kasvata linna selle avasid sulgedes",
+  "prompt": "Sina oled Sinine ja sul pole nuppe varus. Tõmbasid vapiga diagonaalse linnaplaadi. Sinisel on nupud kahes linnas: üks üleval vasakul (2 plaati, 1 vapp) ja üks all (3 plaati, 1 vapp).",
+  "explain": [
+   "Vastus on panna plaat ülemisest vasakpoolsest linnast otse vasakule. Sellel ruudul olid kahel küljel linnaservad ja pakist sobis sinna ainult 5 plaati. Sinu tõmmatud plaat on üks neist.",
+   "Ülemine vasakpoolne linn saab 4-plaadiliseks 2 vapiga. See haarab ka all oleva hõivamata linnatüki ja selle avatud servad vähenevad 2-lt 1-le. Pakis on 13 plaati, mis sobivad viimasesse avasse, nii et valmimine läheneb.",
+   "Plaadi panemine alumisele linnale teeb ka selle 4-plaadiliseks 2 vapiga, kuid sellele jääb 4 avatud serva ja see jääb valmimisest kaugele. Kui sul pole nuppe varus, tasub kasvatada linna, mille saad peagi valmis, ja nupp tagasi saada."
+  ],
+  "lesson": "Kui sama plaat saab linna pikendada mitmes kohas, vali see, mis vähendab avatud servi (täites ebamugava augu, kuhu sobib vähe plaate). Linn läheneb valmimisele ning punktid ja nupp tulevad varem tagasi.",
+  "notes": [
+   "Ülemine vasakpoolne linn saab 4 plaati, 2 vappi, ainult 1 avatud servaga (sobib 13 plaati).",
+   "Alumine linn saab 4 plaati, 2 vappi, endiselt 4 avatud servaga.",
+   "Alumine linn saab 4 plaati, 2 vappi, endiselt 4 avatud servaga.",
+   "Alumine linn saab 4 plaati, 2 vappi, endiselt 4 avatud servaga."
+  ]
+ },
+ "s81t29": {
+  "src": "ca6b2d02f747",
+  "title": "Sama ruut, kuidas pöörata?",
+  "prompt": "Sina oled Punane ja sul on üks nupp varus. Tõmbasid plaadi, millel on linn ühes nurgas ja kaarjas tee. Üleval paremal on üheplaadiline linnatükk, mida keegi pole hõivanud.",
+  "explain": [
+   "Vastus on kinnitada plaat ülemise parempoolse linnatüki külge, tehes 2-plaadilise linna, ja panna oma nupp sellesse linna. Pööra plaati nii, et linna ava jääks ülal oleva tühja ruudu poole, mille ümber pole teisi plaate.",
+   "Ülemisel ruudul on ainult üks tingimus, linnaserv, nii et sinna sobib 23 pakis olevat plaati. Kui pöörad sama plaati nii, et ava jääb alla, on alumisel ruudul tingimused kolmel küljel (üleval, all ja vasakul), nii et sobib ainult 3 plaati. Raskesti lõpetatavas linnas olev nupp on pikalt sinu varust väljas.",
+   "Võiksid panna plaadi samamoodi ilma nuputa või pikendada Punase ülemist vasakpoolset linna ühe plaadi võrra, kuid kummalgi juhul jätad kasutamata võimaluse hõivata viimase nupuga uus linn."
+  ],
+  "lesson": "Samal ruudul muudab pööre seda, kui kergesti linn valmis saab. Suuna linna ava vaba ruumi poole, kus ümber on vähe plaate: sinna sobib rohkem plaate, nii et see sulgub kergemini.",
+  "notes": [
+   "Nupp 2-plaadilises linnas, ava ülemise vaba ruudu poole (sobib 23 plaati).",
+   "Sama paigutus nuputa. Linn jääb hõivamata.",
+   "Pikendab Punase ülemist vasakpoolset linna 2 plaadini. Nuputa.",
+   "Nupp 2-plaadilises linnas, ava alumise ruudu poole (sobib ainult 3 plaati)."
+  ]
+ },
+ "s97t53": {
+  "src": "0f471a36e006",
+  "title": "Võta jagatud suur linn üle",
+  "prompt": "Sina oled Punane ja sul pole nuppe varus. All oleval suurel linnal (9 plaati, 4 vappi) on üks Punase ja üks Sinise nupp. Otse selle all on väike linn (2 plaati, 1 vapp) Punase nupuga.",
+  "explain": [
+   "Vastus on panna plaat suure linna ja Punase väikese linna vahele, ühendades need. Ka kõrval olev hõivamata üheplaadiline linn liitub, tehes 13-plaadilise linna 5 vapiga.",
+   "Ühendatud linnas on 2 Punase ja 1 Sinise nupp. Linnast saab punkte ainult rohkemate nuppudega pool, nii et nüüd kuulub see ainult Punasele. Isegi kui mäng lõpeks praegu, annab lõpetamata linn 1 punkti plaadi ja 1 vapi kohta, nii et ainult Punane saab 18 punkti ja Sinine ei saa sellest midagi. Enne käiku pidid nii Punane kui ka Sinine saama 9-plaadilisest 4 vapiga linnast 13 punkti.",
+   "Teised valikud pikendavad lihtsalt paremal olevat väikest hõivamata linna ühe plaadi võrra."
+  ],
+  "lesson": "Jagatud linnas ühenda teine linn, kus on sinu nupp, et saada enamus. Viigist (mõlemad saavad täispunktid) saad vastase osa nulli viia.",
+  "notes": [
+   "Teeb 13-plaadilise 5 vapiga linna, 2 Punast 1 Sinise vastu, nii et punktid saab ainult Punane. Sinise prognoos langeb 13 võrra.",
+   "Ainult pikendab hõivamata linna 2 plaadini.",
+   "Ainult pikendab hõivamata linna 2 plaadini.",
+   "Ainult pikendab hõivamata linna 2 plaadini."
+  ]
+ },
+ "eg_1004_g2_p68": {
+  "src": "36b8f43f66b6",
+  "title": "Blokeeri tagasituleku koht",
+  "prompt": "Sina oled Punane ja kummalgi mängijal pole nuppe alles. Seis on 52–39 ja kui mäng lõpeks praegu, oleks see 89–88, nii et juhid vaid ühe punktiga. Alles on kaks plaati (klooster ja teega linn). Vastane tõmbab ühe ja teine tuleb sulle viimase plaadina.",
+  "explain": [
+   "Vastus on panna kaarjas tee paremale servale. Punktid ei muutu, kuid teega linna plaat ei sobi enam otse selle kohal olevale ruudule.",
+   "Teiste käikude korral, kui vastane tõmbab teega linna, paneb ta selle sinna ruutu ja lõpetab väikese linna. See linn piirneb põlluga, kus on Sinise talupoeg (3 valmis linna), nii et Sinine saab 3 juurde ja võidab 91–89. Kui ta tõmbab kloostri, võidad ikkagi sina, nii et sinu võimalus on 50%.",
+   "Pärast vastust ei jää vastasele tagasitulekut, ükskõik millise plaadi ta tõmbab, ja mäng lõpeb sinu kasuks 90–89. Sinu võiduvõimalus on 100%."
+  ],
+  "lesson": "Kui juhid lõppmängus, muretse vähem oma punktide pärast ja sulge kõigepealt kohad, kus vastase järelejäänud plaadid võiksid mängu pöörata.",
+  "notes": [
+   "Teega linna plaati ei saa enam selle kohale panna, nii et tagasituleku koht on kadunud. 100% võiduvõimalus.",
+   "Punktid ei muutu. Kui ta tõmbab teega linna, saab Sinise põld 3 juurde ja sa kaotad. 50% võiduvõimalus.",
+   "Punktid ei muutu. Kui ta tõmbab teega linna, saab Sinise põld 3 juurde ja sa kaotad. 50% võiduvõimalus."
+  ]
+ },
+ "eg_1002_g17_p68": {
+  "src": "5d40d46c00e4",
+  "title": "Väike linn võidab suure",
+  "prompt": "Sina oled Punane ja sul pole nuppe varus. Seis on 28–50 ja kui mäng lõpeks praegu, oleks see 68–82, nii et oled taga. Kotis on alles kaks plaati (vaata allolevat nimekirja). Vastane tõmbab neist ühe ja teine tuleb sulle viimase plaadina.",
+  "explain": [
+   "Vastus on lõpetada Punase väike linn ülaosa lähedal (3 plaati, 2 vappi). Sellest saab 4-plaadiline 2 vapiga linn 12 punkti väärtuses ja selles olev Punase nupp tuleb sinu varusse tagasi. Uue plaadi tee pikeneb ka paremale.",
+   "Kui vastane tõmbab vapiga diagonaalse linna, on sinu viimane plaat kaarjas tee. Pane see selle tee otsa (vastusest otse paremale) ja pane tagasitulnud nupp teele: 5-plaadiline tee 5 punkti eest. Sinu talupoja väike põld liitub ka põlluga kahe valmis linna kõrval, lisades 3 punkti, nii et mäng lõpeb 83–82 ja sa võidad. Kui vastane tõmbab hoopis kaarja tee, ei anna viimane diagonaalne linn sulle midagi ja kaotad 75–83. Sinu võiduvõimalus on 50%.",
+   "Punase suure linna lõpetamine vasakul serval (8 plaati, 3 vappi) annab kohe 22. Kuid see linn piirneb ka põldudega, kus on Sinise talupojad, nii et Sinise prognoos tõuseb 6 võrra. Sinu viimane plaat ei saa tagasitulekut ette valmistada ja kaotad 83–88, ükskõik milline plaat tuleb."
+  ],
+  "lesson": "Suurim lõpetamine pole alati õige. Lõppmängus arvesta teed, mis toob viimase plaadi jaoks nupu tagasi, ja punkte, mida lõpetamine annab vastase talupoegadele.",
+  "notes": [
+   "Lõpetab 4-plaadilise 2 vapiga linna 12 punkti eest. Nupp tuleb viimase plaadi jaoks tagasi. 50% võiduvõimalus.",
+   "Annab kohe 22, kuid Sinise talupojad saavad 6. Kaotad, ükskõik milline plaat tuleb.",
+   "Lisab prognoosile ainult 1 punkti. Tagasitulekut ei saa ette valmistada."
+  ]
+ },
+ "eg_1001_g35_p68": {
+  "src": "7c1c6c03e484",
+  "title": "Kaitse liitumiskohta",
+  "prompt": "Sina oled Punane ja kummalgi mängijal pole nuppe alles. Seis on 43–57 ja kui mäng lõpeks praegu, oleks see 79–83, nii et oled taga. Sinu plaadil on linn ainult ühel küljel. Alles on kaks plaati (kaarjas tee ja teega linn); vastane tõmbab ühe ja teine tuleb sulle viimase plaadina.",
+  "explain": [
+   "Vastus on ruut otse Punase väikese linna (3 plaati) parema otsa all. Punktid ei muutu, kuid kaarjas tee ei sobi enam otse sellest vasakul olevale tühjale ruudule (Punase väikese linna ja Sinise suure linna vahel).",
+   "Kui vastane tõmbab kaarja tee, on sinu viimane plaat teega linn. Pane see sellele tühjale ruudule: Punase linn liitub Sinise 7-plaadilise linnaga 11-plaadiliseks linnaks, kus on üks Punase ja üks Sinise nupp. Võrdse nuppude arvu korral saavad mõlemad täispunktid, nii et Punane tõuseb 4-lt 15-le (+11) ja Sinine 10-lt 15-le (+5). Mäng lõpeb sinu kasuks 90–88. Kui vastane tõmbab teega linna, ei saa viimane kaarjas tee midagi teha ja kaotad 79–83. Sinu võiduvõimalus on 50%.",
+   "Teiste käikude korral, kui vastane tõmbab kaarja tee, paneb ta selle vastuse ruudule ja teega linn ei sobi enam tühjale ruudule. Kaotad, ükskõik milline plaat tuleb."
+  ],
+  "lesson": "Koht, kus saad liituda vastase suure linnaga, on lõppmängu tagasituleku seeme. Kontrolli järelejäänud plaate ja kujunda see nii, et vastane ei saaks seda blokeerida.",
+  "notes": [
+   "Kaarjas tee ei saa enam tühja ruutu täita, nii et sinu viimane plaat saab linnad ühendada. 50% võiduvõimalus.",
+   "Üks plaat veel kloostri ümber, 1 punkt. Liitumiskoht blokeeritakse ja kaotad, ükskõik milline plaat tuleb.",
+   "Üks plaat veel kloostri ümber, 1 punkt. Liitumiskoht blokeeritakse ja kaotad, ükskõik milline plaat tuleb."
+  ]
+ },
+ "eg_1001_g26_p68": {
+  "src": "6c6778dc1f68",
+  "title": "Too kõigepealt kaks talupoega kokku",
+  "prompt": "Sina oled Punane ja kummalgi mängijal pole nuppe alles. Seis on 30–41 ja kui mäng lõpeks praegu, oleks see 66–73, nii et oled taga. Sinu plaat on klooster teega (sul pole nuppu, mida panna). Alles on kaks plaati; vastane tõmbab ühe ja teine tuleb sulle viimase plaadina.",
+  "explain": [
+   "Vastus on koht üleval vasakul, mis ühendab kaks põldu, kus Punasel on talupojad. Ühendatud põllul on nüüd kaks Punase talupoega. Punktid veel ei muutu.",
+   "Kui vastane tõmbab täislinna plaadi, on sinu viimane plaat kaarjas tee. Pane see vastusest otse vasakule: see ühendab sinu kahe talupojaga põllu otse selle all oleva põlluga, kus on üks Sinise talupoeg (2 valmis linna, 6 punkti). Põllust saab punkte ainult rohkemate talupoegadega pool, nii et ühendatud põld (3 valmis linna, 9 punkti) kuulub ainult Punasele. Punane saab 3 juurde ja Sinine kaotab 6 ning mäng lõpeb sinu kasuks 69–67. Kui vastane tõmbab kaarja tee, ei saa viimane linnaplaat midagi teha ja kaotad 66–73. Sinu võiduvõimalus on 50%.",
+   "Teiste käikude korral ei saa isegi viimane kaarjas tee Sinise põldu võtta ja kaotad 66–73, ükskõik milline plaat tuleb."
+  ],
+  "lesson": "Talupojad on arvumäng. Isegi kui nuppe pole alles, ühenda kõigepealt oma talupojad ühele põllule; siis saab viimane plaat võtta vastase põllu.",
+  "notes": [
+   "Ühendab Punase talupoegade põllud üheks, kus on 2 talupoega. Viimane kaarjas tee võtab siis Sinise põllu. 50% võiduvõimalus.",
+   "Prognoos ei muutu ja tagasitulekut ei saa ette valmistada.",
+   "Prognoos ei muutu ja tagasitulekut ei saa ette valmistada."
+  ]
+ },
+ "eg_1002_g11_p67": {
+  "src": "545c84dc32d0",
+  "title": "Viimane nupp läheb põllu enamuse jaoks",
+  "prompt": "Sina oled Sinine ja sul on 1 nupp varus (Punasel pole ühtegi). Juhid 33–31, kuid kui mäng lõpeks praegu, kaotaksid 70–78. Suurel põllul (4 valmis linna, 12 punkti) on üks Punase ja üks Sinise talupoeg. Alles on kaks plaati; vastane tõmbab ühe ja teine tuleb sulle viimase plaadina.",
+  "explain": [
+   "Vastus on panna kaarjas tee vasakul olevale väikesele põllule ja panna oma viimane nupp sinna talupojaks. See põld ei puutu veel ühtegi valmis linna, nii et praegu on see väärt 0.",
+   "Kui vastane tõmbab kitsa linnaplaadi, on sinu viimane plaat klooster. Pane see vastusest otse üles: sinu põld liitub suure põlluga, kus on nüüd 2 Sinise ja 1 Punase talupoeg. Selle 12 punkti lähevad ainult Sinisele, Punase prognoos langeb 12 võrra ja mäng lõpeb Sinise kasuks 70–66. Kui vastane tõmbab kloostri, ei saa viimane kitsas linn midagi teha ja kaotad 71–79. Sinu võiduvõimalus on 50%.",
+   "Nupu panemine teele lisab prognoosile 4, kuid suur põld jääb 1:1 viiki ja kaotad, ükskõik milline plaat tuleb."
+  ],
+  "lesson": "Kuluta viimane nupp suure viigilise põllu enamuse võtmiseks, mitte mõneks teepunktiks.",
+  "notes": [
+   "Nüüd talupoeg, nii et viimane klooster saab liita suure põlluga. 50% võiduvõimalus.",
+   "Nupp teel, prognoos +4. Põld jääb viiki ja kaotad, ükskõik milline plaat tuleb.",
+   "Üks plaat veel mõlema kloostri ümber, kummalegi +1. Kaotad, ükskõik milline plaat tuleb."
+  ]
+ },
+ "hg_32fb2c41_p68": {
+  "src": "70640b4291a5",
+  "title": "Viimane nupp: kloostrisse?",
+  "prompt": "See ülesanne pärineb mängust inimese vastu. Sina oled Punane ja sul on 1 nupp varus (ka Sinisel on 1). Seis on 58–53, kuid kui mäng lõpeks praegu, kaotaksid 93–107. Tõmbasid teeta kloostri. Alles on kaks plaati (kaarjas tee ja ühe linnaservaga plaat); vastane tõmbab ühe ja teine tuleb sulle viimase plaadina.",
+  "explain": [
+   "Vastus on panna klooster ülemisele parempoolsele tühjale ruudule (8 naabrist 4 on juba täidetud) ja panna oma viimane nupp sinna mungaks. Ainuüksi munk on väärt 5 punkti.",
+   "Võti on kaks ruutu vasakul olev tühi ruut. Kui viimasena tuleb kaarjas tee ja paned selle sinna, liitub sinu põld ja saab 15 punkti juurde (Sinise põld saab 3). Kui vastane tõmbab linnaplaadi, tuleb kaarjas tee sulle. Mungaga lõpeb mäng 116–110 (116–113 isegi siis, kui vastane paneb oma viimase nupu linnale) ja sa tuled tagasi ning võidad. Kui vastane tõmbab kaarja tee, ei saa viimane linnaplaat põldu liita ja kaotad 101–107. Sinu võiduvõimalus on 50%.",
+   "Kui paned kloostri samale ruudule, aga hoiad nupu alles, lõpeb põllu samasugune liitmine 111–113 pärast seda, kui vastane paneb oma viimase nupu linnale. Ilma munga 5 punktita jääb sul 2 puudu ja kaotad, ükskõik milline plaat tuleb. Tegelikus mängus jätkas mängija siin nuppu panemata."
+  ],
+  "lesson": "Lõppmängus annab varusse jäänud nupp 0. Isegi mõni kindel punkt võib olla tagasituleku vahe.",
+  "notes": [
+   "Munk, +5. Kui vastane tõmbab linnaplaadi, liidab viimane kaarjas tee sinu põllu ja sa võidad. 50% võiduvõimalus.",
+   "Sama ruut, aga nuputa. Põllu liitmisel jääb 2 puudu ja kaotad, ükskõik milline plaat tuleb.",
+   "Munk alumisel tühjal ruudul. Kaotad, ükskõik milline plaat tuleb (0% võiduvõimalus)."
+  ]
+ },
+ "hg_0165c01d_p70": {
+  "src": "118c1d690aba",
+  "title": "Viimane plaat, viimane nupp",
+  "prompt": "See ülesanne pärineb mängust inimese vastu. Sina oled Punane ja sul on 1 nupp varus (Sinisel pole ühtegi). Seis on 59–28 ja kui mäng lõpeks praegu, juhiksid 95–84, nii et võit on juba otsustatud. Tõmbasid mängu viimase plaadi, kaarja tee.",
+  "explain": [
+   "Vastus on panna kaarjas tee ülemisele parempoolsele tühjale ruudule ja panna oma viimane nupp põllule talupojaks. Ainuüksi plaadi panemine lisab sinu teele 2 ja kloostrile 1. Talupoja põld puutub üht valmis linna, nii et see on veel 3. Mäng lõpeb 101–84, 17-punktise vahega.",
+   "Pärast viimast plaati käike enam pole. Varusse jäänud nupp annab 0, kuid laual olev nupp annab mängu lõpus punkte, kui sul on seal enamus, isegi lõpetamata teel, linnas või kloostris või põllul. Kui sellele on koht, on panemine parem.",
+   "Samal ruudul ilma nuputa lõpeb mäng 98–84 (14 punkti). Nupu panemine teele all vasakul oleval tühjal ruudul lõpeb 99–84 (15 punkti). Tegelikus mängus lõpetas mängija nuppu panemata."
+  ],
+  "lesson": "Isegi viimase plaadiga pane varus olev nupp lauale. Lõpus panemata jäänud nupp annab 0.",
+  "notes": [
+   "Sama ruut talupojaga, +3. Lõpeb 17-punktise vahega.",
+   "Sama ruut, nuputa. Lõpeb 14-punktise vahega.",
+   "Nupp teel all vasakul oleval tühjal ruudul. Lõpeb 15-punktise vahega."
+  ]
+ }
+}

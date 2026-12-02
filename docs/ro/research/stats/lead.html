@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cum evoluează scorul și revenirile | Carcassonne în cifre</title>
+<meta name="description" content="Cine conduce la jumătatea partidei câștigă în 67% din cazuri. Chiar și cu 15+ puncte în urmă, 18% au întors rezultatul.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root {
+  --bg: #f1f3ee; --paper: #ffffff; --ink: #1d2620; --muted: #5c6a60; --line: #d5dccf;
+  --field: #2f6b3a; --city: #9a6436; --red: #d64541; --blue: #2f6fd6; --board-bg: #e6e2d6;
+  --bar: #2f6b3a; --bar2: #a8c9ae; --draw: #b9c0b5;
+  --font-display: "Dela Gothic One", "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+  --font-num: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141a16; --paper: #1c241f; --ink: #e6ece6; --muted: #9aa89d; --line: #2e3a32;
+    --field: #7cc48a; --city: #d9a571; --red: #f06a62; --blue: #6c9cf0; --board-bg: #2a312c;
+    --bar: #6fbf7e; --bar2: #35583d; --draw: #56635a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141a16; --paper: #1c241f; --ink: #e6ece6; --muted: #9aa89d; --line: #2e3a32;
+  --field: #7cc48a; --city: #d9a571; --red: #f06a62; --blue: #6c9cf0; --board-bg: #2a312c;
+  --bar: #6fbf7e; --bar2: #35583d; --draw: #56635a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.85; padding-inline: 16px; padding-block: 0 64px; }
+.wrap { max-width: 760px; margin: 0 auto; }
+header.hero { padding-block: 40px 20px; display: grid; gap: 12px; }
+.eyebrow { font-size: 13px; letter-spacing: .12em; color: var(--muted); font-weight: 700; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 6vw, 44px); line-height: 1.25; margin: 0; }
+h1 .accent { color: var(--field); }
+.lede { margin: 0; max-width: 38em; }
+section { padding-block: 28px 4px; border-top: 1px solid var(--line); margin-top: 20px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+h2 { font-family: var(--font-display); font-weight: 400; font-size: 22px; margin: 0; display: flex; gap: 12px; align-items: baseline; }
+h2 .no { font-family: var(--font-body); font-weight: 700; font-size: 12px; letter-spacing: .1em; color: var(--paper); background: var(--field); padding: 2px 8px; border-radius: 3px; flex: none; }
+h3 { font-size: 17px; margin: 6px 0 0; }
+p { margin: 0; max-width: 38em; }
+.num { font-family: var(--font-num); font-weight: 500; }
+.tiles-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.stat { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; display: grid; gap: 2px; }
+.stat b { font-family: var(--font-num); font-weight: 500; font-size: 26px; line-height: 1.2; }
+.stat span { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.chartbox { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 14px 14px 8px; }
+.chartbox .cap { font-size: 13.5px; color: var(--muted); margin: 0 0 8px; }
+svg.chart { width: 100%; max-width: 620px; height: auto; display: block; }
+svg.chart .grid { stroke: var(--line); stroke-width: 1; }
+svg.chart .tick { fill: var(--muted); font-size: 13px; font-family: var(--font-num); }
+svg.chart .axis { fill: var(--muted); font-size: 13px; }
+svg.chart .leg { fill: var(--muted); font-size: 14px; }
+svg.chart .rowlbl { fill: var(--ink); font-size: 14px; font-weight: 700; }
+svg.chart .val { fill: var(--ink); font-size: 14px; font-family: var(--font-num); }
+svg.chart .ln { stroke-width: 2.5; stroke-linejoin: round; }
+svg.chart .s-first { stroke: var(--red); fill: var(--red); }
+svg.chart polyline.s-first, svg.chart polyline.s-second { fill: none; }
+svg.chart .s-second { stroke: var(--blue); fill: var(--blue); stroke-dasharray: 7 5; }
+svg.chart circle.s-second { stroke-dasharray: none; }
+svg.chart .pt { stroke: var(--paper); stroke-width: 2; }
+svg.chart .b-main { fill: var(--bar); }
+svg.chart .b-end { fill: var(--bar2); }
+svg.chart .b-first { fill: var(--red); }
+svg.chart .b-second { fill: var(--blue); }
+svg.chart .b-draw { fill: var(--draw); }
+@media (max-width: 560px) {
+  .chartbox { padding: 12px 8px 6px; }
+  svg.chart .tick, svg.chart .axis, svg.chart .leg, svg.chart .val { font-size: 16px; }
+  svg.chart .rowlbl { font-size: 17px; }
+}
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; font-size: 14.5px; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+thead th { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+tbody th { color: var(--ink); white-space: nowrap; }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+.wide table { min-width: 720px; }
+table.games tr.me { background: color-mix(in srgb, var(--field) 10%, transparent); }
+table.games td { font-size: 13.5px; line-height: 1.6; }
+a.src { font-size: 12px; text-decoration: none; white-space: nowrap; }
+table.tiles td { vertical-align: middle; padding: 5px 10px; }
+table.tiles td.tile { display: flex; align-items: center; gap: 10px; line-height: 1.35; }
+table.tiles td.tile svg { flex: none; border-radius: 3px; }
+table.tiles td.tile small { color: var(--muted); margin-left: 6px; font-family: var(--font-num); }
+table.tiles td.bar { width: 45%; position: relative; }
+table.tiles .bv { display: inline-block; height: 14px; background: var(--bar); border-radius: 3px; vertical-align: middle; max-width: calc(100% - 52px); }
+table.tiles td.bar b { font-family: var(--font-num); font-weight: 500; margin-left: 8px; font-size: 14px; }
+sup { font-size: max(12px, .75em); }
+/* スマホでは横長の表を, 1行ずつのカードにする（見出しは data-label で各セルに出す） */
+@media (max-width: 560px) {
+  .wide table { min-width: 0; }
+  table.cards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  table.cards, table.cards tbody, table.cards tr, table.cards th, table.cards td { display: block; }
+  table.cards tr { border-bottom: 1px solid var(--line); padding: 8px 4px; }
+  table.cards tr:last-child { border-bottom: 0; }
+  table.cards th, table.cards td { border: 0; padding: 2px 6px; }
+  table.cards tbody th { font-size: 15.5px; white-space: normal; }
+  table.cards td { display: grid; grid-template-columns: 8.5em 1fr; gap: 8px; }
+  table.cards td::before { content: attr(data-label); color: var(--muted); font-size: 12.5px; font-weight: 700; }
+}
+@media (max-width: 560px) { th, td { padding: 7px 6px; } table.tiles td.tile svg { width: 32px; height: 32px; } table.tiles td.bar { width: 40%; } }
+.box { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 14px 18px; }
+.box ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.learn { border-left: 4px solid var(--field); }
+.learn .k { display: block; font-size: 12px; letter-spacing: .1em; color: var(--field); font-weight: 700; margin-bottom: 4px; }
+.note { font-size: 14px; color: var(--muted); }
+.next { display: flex; flex-wrap: wrap; gap: 10px; }
+.next a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 6px; background: var(--field); color: var(--paper); text-decoration: none; font-weight: 700; }
+.next a.sub { background: var(--paper); color: var(--ink); border: 1px solid var(--line); }
+.red { color: var(--red); font-weight: 700; }
+.blue { color: var(--blue); font-weight: 700; }
+a { color: var(--field); }
+:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
+
+nav.site { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+nav.site .home { font-weight: 700; margin-inline-end: 6px; color: var(--ink); text-decoration: none; }
+nav.site .groups { display: contents; }
+nav.site a.p { color: var(--muted); text-decoration: none; padding: 3px 10px; border-radius: 999px; }
+nav.site a.p:hover, nav.site a.p:focus-visible { color: var(--ink); background: var(--paper); outline: none; }
+nav.site a.p[aria-current] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--field); border-radius: 0; }
+nav.site a.play { margin-inline-start: auto; color: var(--paper); background: var(--field); font-weight: 700; text-decoration: none; padding: 3px 14px; border-radius: 999px; }
+nav.site a.play:hover, nav.site a.play:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
+nav.site a.play[aria-current] { outline: 2px solid var(--ink); outline-offset: 2px; }
+nav.site a.lang { border: 1px solid var(--line); border-radius: 999px; }
+nav.site .sub { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px 6px; padding-top: 6px; margin-top: 4px; border-top: 1px dashed var(--line); font-size: 13.5px; }
+nav.site .sub a { color: var(--muted); text-decoration: none; padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
+nav.site .sub a:hover, nav.site .sub a:focus-visible { color: var(--ink); border-color: var(--field); outline: none; }
+nav.site .sub a[aria-current="page"] { color: var(--paper); background: var(--field); border-color: var(--field); }
+@media (pointer: coarse) { nav.site a { min-height: 44px; display: inline-flex; align-items: center; } }
+@media (max-width: 480px) { nav.site { gap: 4px; } nav.site .home { margin-inline-end: 2px; } nav.site a.p { padding-inline: 6px; } nav.site a.play { padding-inline: 10px; } nav.site a.lang { padding-inline: 8px; font-size: 12.5px; } nav.site .sub { gap: 4px; } nav.site .sub a { padding-inline: 9px; } }
+/* 共通: 見出しを語の切れ目で折り返す・開閉の見出しを押しやすく */
+h1, h2, h3 { word-break: auto-phrase; overflow-wrap: anywhere; hyphens: auto; }
+code { overflow-wrap: anywhere; }
+summary { padding-block: 6px; }
+/* 共通: ページ下の支援リンク（Ko-fi）。目立ちすぎないよう枠線だけのボタンにする */
+.support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
+.support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
+.support .links { margin-inline-start: auto; display: flex; flex-wrap: wrap; gap: 0 14px; }
+.support .links a { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+
+</style>
+<style id="page-split">
+.hubhint { margin: 22px 0 8px; font-size: 14px; font-weight: 700; letter-spacing: .06em; color: var(--muted); }
+ol.ucards { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { ol.ucards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+ol.ucards > li { display: flex; }
+a.ucard { flex: 1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 12px; align-items: start; padding: 14px 14px 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); text-decoration: none; }
+a.ucard:hover, a.ucard:focus-visible { border-color: var(--field); outline: none; box-shadow: 0 0 0 1px var(--field); }
+a.ucard .n { grid-row: span 2; min-width: 26px; text-align: center; font-weight: 700; font-size: 13px; line-height: 22px; color: var(--paper); background: var(--field); border-radius: 4px; padding: 0 6px; margin-top: 3px; }
+a.ucard .n.dot { background: none; color: var(--field); font-size: 18px; }
+a.ucard .t { font-weight: 700; font-size: 17px; line-height: 1.5; }
+a.ucard .g { grid-column: 2; font-size: 14px; line-height: 1.65; color: var(--muted); }
+a.ucard .g b { color: var(--ink); font-weight: 700; }
+a.ucard .ar { grid-row: span 2; grid-column: 3; grid-row-start: 1; align-self: center; color: var(--field); font-size: 22px; line-height: 1; }
+.crumbs { margin: 18px 0 0; font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
+.crumbs a { color: var(--muted); display: inline-flex; align-items: center; min-height: 32px; }
+.crumbs .pos { margin-inline-start: auto; font-weight: 700; color: var(--field); }
+h1.uh1 { font-size: clamp(24px, 5vw, 30px); line-height: 1.35; margin: 6px 0 14px; display: flex; gap: 12px; align-items: baseline; }
+h1.uh1 .no, h1.uh1 .tag { font-family: var(--font-body, inherit); font-size: 13px; font-weight: 700; letter-spacing: .06em; color: var(--paper); background: var(--field); padding: 2px 8px; border-radius: 4px; flex: none; position: relative; top: -3px; }
+.ugist { border-inline-start: 4px solid var(--field); background: var(--paper); border-start-end-radius: 10px; border-end-end-radius: 10px; padding: 12px 16px 14px; display: grid; gap: 8px; margin: 0 0 14px; }
+.ugist > .k { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: var(--field); }
+.ugist > p.gist { font-size: 17.5px; font-weight: 700; line-height: 1.65; margin: 0; max-width: none; }
+.ugist > p.lead { margin: 0; max-width: none; }
+.ugist .box { border: 0; padding: 0; background: none; margin: 0; }
+.ugist .box > .k { display: none; }
+details.umore { border: 1px solid var(--line); border-radius: 10px; background: var(--paper); margin: 0 0 14px; }
+details.umore > summary { cursor: pointer; list-style: none; min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 6px 16px; font-weight: 700; color: var(--field); }
+details.umore > summary::-webkit-details-marker { display: none; }
+details.umore > summary::before { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .15s; flex: none; }
+details.umore[open] > summary::before { transform: rotate(45deg); }
+/* 右から左の言語（ar・fa・ur）: 矢印の向きを左右反転 */
+html[dir="rtl"] details.umore:not([open]) > summary::before { transform: rotate(135deg); }
+html[dir="rtl"] .arw, html[dir="rtl"] a.ucard .ar, html[dir="rtl"] .crumbs > span[aria-hidden] { display: inline-block; transform: scaleX(-1); }
+details.umore > summary:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; border-radius: 10px; }
+details.ufold { margin-top: 8px; }
+details.ufold > summary .h2 { font-size: 18px; color: var(--ink); }
+details.umore > .in { padding: 4px 16px 16px; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); border-top: 1px dashed var(--line); padding-top: 14px; }
+details.umore h3, .ubody h3 { font-size: 15.5px; color: var(--muted); padding-inline-start: 10px; border-inline-start: 3px solid var(--line); margin: 8px 0 0; }
+.ubody { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+nav.upager { margin-top: 28px; display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+nav.upager a { display: block; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); text-decoration: none; font-size: 14.5px; line-height: 1.5; min-height: 44px; }
+nav.upager a .k { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+nav.upager a:hover, nav.upager a:focus-visible { border-color: var(--field); outline: none; }
+nav.upager a.nx { grid-column: 2; text-align: right; border-color: var(--field); }
+nav.upager a.up { grid-column: 1 / -1; text-align: center; font-weight: 700; }
+@media (max-width: 480px) { nav.upager { grid-template-columns: minmax(0, 1fr); } nav.upager a.nx { grid-column: 1; } }
+</style><meta property="og:type" content="website"><meta property="og:site_name" content="Carcassonne pentru începători"><meta property="og:title" content="Cum evoluează scorul și revenirile | Carcassonne în cifre"><meta property="og:description" content="Cine conduce la jumătatea partidei câștigă în 67% din cazuri. Chiar și cu 15+ puncte în urmă, 18% au întors rezultatul."><meta property="og:url" content="https://satou-aaaaa.github.io/carcassonne-research/ro/research/stats/lead.html"><meta property="og:image" content="https://satou-aaaaa.github.io/carcassonne-research/en/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ro_RO"><meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ja" href="https://satou-aaaaa.github.io/carcassonne-research/research/stats/lead.html"><link rel="alternate" hreflang="en" href="https://satou-aaaaa.github.io/carcassonne-research/en/research/stats/lead.html"><link rel="alternate" hreflang="de" href="https://satou-aaaaa.github.io/carcassonne-research/de/research/stats/lead.html"><link rel="alternate" hreflang="fr" href="https://satou-aaaaa.github.io/carcassonne-research/fr/research/stats/lead.html"><link rel="alternate" hreflang="es" href="https://satou-aaaaa.github.io/carcassonne-research/es/research/stats/lead.html"><link rel="alternate" hreflang="it" href="https://satou-aaaaa.github.io/carcassonne-research/it/research/stats/lead.html"><link rel="alternate" hreflang="pt" href="https://satou-aaaaa.github.io/carcassonne-research/pt/research/stats/lead.html"><link rel="alternate" hreflang="nl" href="https://satou-aaaaa.github.io/carcassonne-research/nl/research/stats/lead.html"><link rel="alternate" hreflang="pl" href="https://satou-aaaaa.github.io/carcassonne-research/pl/research/stats/lead.html"><link rel="alternate" hreflang="ru" href="https://satou-aaaaa.github.io/carcassonne-research/ru/research/stats/lead.html"><link rel="alternate" hreflang="zh-Hans" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hans/research/stats/lead.html"><link rel="alternate" hreflang="zh-Hant" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hant/research/stats/lead.html"><link rel="alternate" hreflang="ko" href="https://satou-aaaaa.github.io/carcassonne-research/ko/research/stats/lead.html"><link rel="alternate" hreflang="cs" href="https://satou-aaaaa.github.io/carcassonne-research/cs/research/stats/lead.html"><link rel="alternate" hreflang="sk" href="https://satou-aaaaa.github.io/carcassonne-research/sk/research/stats/lead.html"><link rel="alternate" hreflang="ro" href="https://satou-aaaaa.github.io/carcassonne-research/ro/research/stats/lead.html"><link rel="alternate" hreflang="el" href="https://satou-aaaaa.github.io/carcassonne-research/el/research/stats/lead.html"><link rel="alternate" hreflang="hu" href="https://satou-aaaaa.github.io/carcassonne-research/hu/research/stats/lead.html"><link rel="alternate" hreflang="fi" href="https://satou-aaaaa.github.io/carcassonne-research/fi/research/stats/lead.html"><link rel="alternate" hreflang="nb" href="https://satou-aaaaa.github.io/carcassonne-research/nb/research/stats/lead.html"><link rel="alternate" hreflang="et" href="https://satou-aaaaa.github.io/carcassonne-research/et/research/stats/lead.html"><link rel="alternate" hreflang="lv" href="https://satou-aaaaa.github.io/carcassonne-research/lv/research/stats/lead.html"><link rel="alternate" hreflang="ca" href="https://satou-aaaaa.github.io/carcassonne-research/ca/research/stats/lead.html"><link rel="alternate" hreflang="uk" href="https://satou-aaaaa.github.io/carcassonne-research/uk/research/stats/lead.html"><link rel="alternate" hreflang="sv" href="https://satou-aaaaa.github.io/carcassonne-research/sv/research/stats/lead.html"><link rel="alternate" hreflang="da" href="https://satou-aaaaa.github.io/carcassonne-research/da/research/stats/lead.html"><link rel="alternate" hreflang="tr" href="https://satou-aaaaa.github.io/carcassonne-research/tr/research/stats/lead.html"><link rel="alternate" hreflang="bg" href="https://satou-aaaaa.github.io/carcassonne-research/bg/research/stats/lead.html"><link rel="alternate" hreflang="hr" href="https://satou-aaaaa.github.io/carcassonne-research/hr/research/stats/lead.html"><link rel="alternate" hreflang="lt" href="https://satou-aaaaa.github.io/carcassonne-research/lt/research/stats/lead.html"><link rel="alternate" hreflang="sl" href="https://satou-aaaaa.github.io/carcassonne-research/sl/research/stats/lead.html"><link rel="alternate" hreflang="sr" href="https://satou-aaaaa.github.io/carcassonne-research/sr/research/stats/lead.html"><link rel="alternate" hreflang="ar" href="https://satou-aaaaa.github.io/carcassonne-research/ar/research/stats/lead.html"><link rel="alternate" hreflang="hi" href="https://satou-aaaaa.github.io/carcassonne-research/hi/research/stats/lead.html"><link rel="alternate" hreflang="bn" href="https://satou-aaaaa.github.io/carcassonne-research/bn/research/stats/lead.html"><link rel="alternate" hreflang="id" href="https://satou-aaaaa.github.io/carcassonne-research/id/research/stats/lead.html"><link rel="alternate" hreflang="ms" href="https://satou-aaaaa.github.io/carcassonne-research/ms/research/stats/lead.html"><link rel="alternate" hreflang="vi" href="https://satou-aaaaa.github.io/carcassonne-research/vi/research/stats/lead.html"><link rel="alternate" hreflang="th" href="https://satou-aaaaa.github.io/carcassonne-research/th/research/stats/lead.html"><link rel="alternate" hreflang="fa" href="https://satou-aaaaa.github.io/carcassonne-research/fa/research/stats/lead.html"><link rel="alternate" hreflang="ur" href="https://satou-aaaaa.github.io/carcassonne-research/ur/research/stats/lead.html"><link rel="alternate" hreflang="x-default" href="https://satou-aaaaa.github.io/carcassonne-research/en/research/stats/lead.html">
+<script>(function(){var K="site-lang",cur="ro",H={"ja": "../../../research/stats/lead.html", "en": "../../../en/research/stats/lead.html", "de": "../../../de/research/stats/lead.html", "fr": "../../../fr/research/stats/lead.html", "es": "../../../es/research/stats/lead.html", "it": "../../../it/research/stats/lead.html", "pt": "../../../pt/research/stats/lead.html", "nl": "../../../nl/research/stats/lead.html", "pl": "../../../pl/research/stats/lead.html", "ru": "../../../ru/research/stats/lead.html", "zh-Hans": "../../../zh-hans/research/stats/lead.html", "zh-Hant": "../../../zh-hant/research/stats/lead.html", "ko": "../../../ko/research/stats/lead.html", "cs": "../../../cs/research/stats/lead.html", "sk": "../../../sk/research/stats/lead.html", "el": "../../../el/research/stats/lead.html", "hu": "../../../hu/research/stats/lead.html", "fi": "../../../fi/research/stats/lead.html", "nb": "../../../nb/research/stats/lead.html", "et": "../../../et/research/stats/lead.html", "lv": "../../../lv/research/stats/lead.html", "ca": "../../../ca/research/stats/lead.html", "uk": "../../../uk/research/stats/lead.html", "sv": "../../../sv/research/stats/lead.html", "da": "../../../da/research/stats/lead.html", "tr": "../../../tr/research/stats/lead.html", "bg": "../../../bg/research/stats/lead.html", "hr": "../../../hr/research/stats/lead.html", "lt": "../../../lt/research/stats/lead.html", "sl": "../../../sl/research/stats/lead.html", "sr": "../../../sr/research/stats/lead.html", "ar": "../../../ar/research/stats/lead.html", "hi": "../../../hi/research/stats/lead.html", "bn": "../../../bn/research/stats/lead.html", "id": "../../../id/research/stats/lead.html", "ms": "../../../ms/research/stats/lead.html", "vi": "../../../vi/research/stats/lead.html", "th": "../../../th/research/stats/lead.html", "fa": "../../../fa/research/stats/lead.html", "ur": "../../../ur/research/stats/lead.html"},s=null;function pick(l){l=(l||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))l='zh-hant';else if(/^zh/.test(l))l='zh-hans';else{l=l.split('-')[0];if(l==='no'||l==='nn')l='nb'}var c=[cur].concat(Object.keys(H));for(var i=0;i<c.length;i++)if(c[i].toLowerCase()===l)return c[i];return null}try{s=localStorage.getItem(K)}catch(e){}if(!/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)){var want=s&&(s===cur||H[s])?s:null;if(!want){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];for(var j=0;j<ls.length&&!want;j++)want=pick(ls[j]);want=want||'en'}if(want!==cur&&H[want]){location.replace(H[want]+location.search+location.hash);return}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(a)try{localStorage.setItem(K,a.getAttribute('data-lang'))}catch(e){}var d=document.querySelectorAll('details.langs[open]');for(var k=0;k<d.length;k++)if(!d[k].contains(e.target))d[k].open=false})})();</script>
+<style id="lang-menu">
+details.langs { position: relative; display: inline-block; }
+details.langs > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 3px 10px; border: 1px solid var(--line, #ccc); border-radius: 999px; color: var(--muted, #555); white-space: nowrap; }
+details.langs > summary::-webkit-details-marker { display: none; }
+details.langs > summary::after { content: "▾"; font-size: .8em; }
+details.langs > summary:hover, details.langs > summary:focus-visible { color: var(--ink, #222); border-color: var(--field, #6a8f3a); outline: none; }
+details.langs .langmenu { position: fixed; inset-inline: max(16px, calc(50vw - 23em)); top: max(16px, 8vh); z-index: 1000; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5em, 1fr)); gap: 2px; max-height: calc(100vh - 2 * max(16px, 8vh)); overflow-y: auto; overscroll-behavior: contain; padding: 6px; background: var(--paper, #fff); border: 1px solid var(--line, #ccc); border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.18); text-align: start; }
+details.langs .langmenu a { display: flex; align-items: center; min-height: 36px; padding: 2px 12px; border-radius: 8px; color: var(--ink, #222); text-decoration: none; font-size: 14px; }
+details.langs .langmenu a:hover, details.langs .langmenu a:focus-visible { background: var(--line, #eee); outline: none; }
+details.langs .langmenu a[aria-current] { font-weight: 700; background: var(--line, #eee); }
+@media (pointer: coarse), (max-width: 480px) { details.langs > summary, details.langs .langmenu a { min-height: 44px; } }
+html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="site" aria-label="Paginile site-ului"><a class="home" href="../../">Carcassonne pentru începători</a><a class="p" href="../../learn/">Curs</a><a class="p" href="../" aria-current="true">Cercetare</a><a class="play" href="../../play.html">Joacă cu AI-ul</a><details class="langs p lang"><summary aria-label="Limbă: Română"><span aria-hidden="true">🌐</span>Română</summary><div class="langmenu" role="group" aria-label="Limbă"><a href="../../../research/stats/lead.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../../en/research/stats/lead.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../ar/research/stats/lead.html" hreflang="ar" lang="ar" data-lang="ar" dir="rtl">العربية</a><a href="../../../bg/research/stats/lead.html" hreflang="bg" lang="bg" data-lang="bg">Български</a><a href="../../../bn/research/stats/lead.html" hreflang="bn" lang="bn" data-lang="bn">বাংলা</a><a href="../../../ca/research/stats/lead.html" hreflang="ca" lang="ca" data-lang="ca">Català</a><a href="../../../cs/research/stats/lead.html" hreflang="cs" lang="cs" data-lang="cs">Čeština</a><a href="../../../da/research/stats/lead.html" hreflang="da" lang="da" data-lang="da">Dansk</a><a href="../../../de/research/stats/lead.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../el/research/stats/lead.html" hreflang="el" lang="el" data-lang="el">Ελληνικά</a><a href="../../../es/research/stats/lead.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../et/research/stats/lead.html" hreflang="et" lang="et" data-lang="et">Eesti</a><a href="../../../fa/research/stats/lead.html" hreflang="fa" lang="fa" data-lang="fa" dir="rtl">فارسی</a><a href="../../../fi/research/stats/lead.html" hreflang="fi" lang="fi" data-lang="fi">Suomi</a><a href="../../../fr/research/stats/lead.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../../hi/research/stats/lead.html" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../hr/research/stats/lead.html" hreflang="hr" lang="hr" data-lang="hr">Hrvatski</a><a href="../../../hu/research/stats/lead.html" hreflang="hu" lang="hu" data-lang="hu">Magyar</a><a href="../../../id/research/stats/lead.html" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a><a href="../../../it/research/stats/lead.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../../../ko/research/stats/lead.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="../../../lt/research/stats/lead.html" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../../../lv/research/stats/lead.html" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../../../ms/research/stats/lead.html" hreflang="ms" lang="ms" data-lang="ms">Bahasa Melayu</a><a href="../../../nb/research/stats/lead.html" hreflang="nb" lang="nb" data-lang="nb">Norsk bokmål</a><a href="../../../nl/research/stats/lead.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../../../pl/research/stats/lead.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../../../pt/research/stats/lead.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="lead.html" hreflang="ro" lang="ro" data-lang="ro" aria-current="true">Română</a><a href="../../../ru/research/stats/lead.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../../../sk/research/stats/lead.html" hreflang="sk" lang="sk" data-lang="sk">Slovenčina</a><a href="../../../sl/research/stats/lead.html" hreflang="sl" lang="sl" data-lang="sl">Slovenščina</a><a href="../../../sr/research/stats/lead.html" hreflang="sr" lang="sr" data-lang="sr">Српски</a><a href="../../../sv/research/stats/lead.html" hreflang="sv" lang="sv" data-lang="sv">Svenska</a><a href="../../../th/research/stats/lead.html" hreflang="th" lang="th" data-lang="th">ไทย</a><a href="../../../tr/research/stats/lead.html" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a><a href="../../../uk/research/stats/lead.html" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../../../ur/research/stats/lead.html" hreflang="ur" lang="ur" data-lang="ur" dir="rtl">اردو</a><a href="../../../vi/research/stats/lead.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../zh-hans/research/stats/lead.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../../../zh-hant/research/stats/lead.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a></div></details><div class="sub" role="group" aria-label="Paginile acestei secțiuni"><a href="../">Cuprins</a><a href="../stats.html" aria-current="page">În cifre</a><a href="../games.html">Partidele comunității</a></div></nav>
+<p class="crumbs"><a href="../stats.html">Carcassonne în cifre</a><span aria-hidden="true">›</span><span class="pos">4 / 10</span></p><article class="unit" id="lead"><h1 class="uh1"><span class="no">4</span>Cum evoluează scorul și revenirile</h1><div class="ugist"><span class="k">Ideea principală</span><p class="gist">Cine conduce la jumătatea partidei câștigă în <b class="num">67%</b> din cazuri. Chiar și cu 15+ puncte în urmă, <b class="num">18%</b> au întors rezultatul.</p><div class="box learn"><span class="k">Concluzie</span><p>Un avantaj timpuriu înseamnă puțin. Chiar dacă ești în urmă la mijlocul jocului, poți recupera cu zone pe cale să se închidă și cu câmpii. Compară punctele prognozate, nu cele încasate.</p></div></div><details class="umore"><summary>Citește detaliile</summary><div class="in"><p>Scorul mediu încasat (zone terminate) pe tură. Punctajul accelerează spre final, când se termină orașele mari, și sare la sfârșit, când se adaugă punctajul final.</p>
+  <div class="chartbox">
+    <p class="cap">Scorul mediu pe tură (<span class="red">primul jucător</span>, <span class="blue">al doilea jucător</span>)</p>
+    <svg viewBox="0 0 480 300" class="chart" role="img" aria-label="Scorul mediu pe tură"><line x1="40" x2="468" y1="242.0" y2="242.0" class="grid"/><text x="32" y="246.0" text-anchor="end" class="tick">0</text><line x1="40" x2="468" y1="221.3" y2="221.3" class="grid"/><text x="32" y="225.3" text-anchor="end" class="tick">10</text><line x1="40" x2="468" y1="200.5" y2="200.5" class="grid"/><text x="32" y="204.5" text-anchor="end" class="tick">20</text><line x1="40" x2="468" y1="179.8" y2="179.8" class="grid"/><text x="32" y="183.8" text-anchor="end" class="tick">30</text><line x1="40" x2="468" y1="159.1" y2="159.1" class="grid"/><text x="32" y="163.1" text-anchor="end" class="tick">40</text><line x1="40" x2="468" y1="138.4" y2="138.4" class="grid"/><text x="32" y="142.4" text-anchor="end" class="tick">50</text><line x1="40" x2="468" y1="117.6" y2="117.6" class="grid"/><text x="32" y="121.6" text-anchor="end" class="tick">60</text><line x1="40" x2="468" y1="96.9" y2="96.9" class="grid"/><text x="32" y="100.9" text-anchor="end" class="tick">70</text><line x1="40" x2="468" y1="76.2" y2="76.2" class="grid"/><text x="32" y="80.2" text-anchor="end" class="tick">80</text><line x1="40" x2="468" y1="55.5" y2="55.5" class="grid"/><text x="32" y="59.5" text-anchor="end" class="tick">90</text><line x1="40" x2="468" y1="34.7" y2="34.7" class="grid"/><text x="32" y="38.7" text-anchor="end" class="tick">100</text><line x1="40" x2="468" y1="14.0" y2="14.0" class="grid"/><text x="32" y="18.0" text-anchor="end" class="tick">110</text><text x="40.0" y="264" text-anchor="middle" class="tick">1</text><text x="101.1" y="264" text-anchor="middle" class="tick">11</text><text x="162.3" y="264" text-anchor="middle" class="tick">21</text><text x="223.4" y="264" text-anchor="middle" class="tick">31</text><text x="284.6" y="264" text-anchor="middle" class="tick">41</text><text x="345.7" y="264" text-anchor="middle" class="tick">51</text><text x="406.9" y="264" text-anchor="middle" class="tick">61</text><text x="468.0" y="264" text-anchor="end" class="tick">Final</text><text x="254.0" y="292" text-anchor="middle" class="axis">Tura (a câta plăcuță, numărând toți cei 2 jucători)</text><polyline points="40.0,239.5 46.1,239.5 52.2,238.1 58.3,238.1 64.5,236.6 70.6,236.5 76.7,234.7 82.8,234.7 88.9,232.7 95.0,232.6 101.1,230.5 107.3,230.4 113.4,228.1 119.5,228.0 125.6,225.5 131.7,225.4 137.8,222.7 143.9,222.6 150.1,219.8 156.2,219.7 162.3,216.8 168.4,216.8 174.5,213.4 180.6,213.3 186.7,209.7 192.9,209.6 199.0,206.2 205.1,206.0 211.2,202.6 217.3,202.5 223.4,199.0 229.5,198.9 235.7,195.2 241.8,195.1 247.9,191.6 254.0,191.4 260.1,188.1 266.2,187.9 272.3,184.3 278.5,184.1 284.6,180.3 290.7,180.2 296.8,176.5 302.9,176.3 309.0,172.7 315.1,172.6 321.3,169.0 327.4,168.9 333.5,165.3 339.6,165.1 345.7,161.7 351.8,161.6 357.9,158.2 364.1,158.1 370.2,154.2 376.3,154.0 382.4,150.1 388.5,150.0 394.6,146.4 400.7,146.3 406.9,142.3 413.0,142.2 419.1,138.4 425.2,138.3 431.3,134.6 437.4,134.5 443.5,130.7 449.7,130.6 455.8,128.1 461.9,124.0 468.0,35.1" class="ln s-first" fill="none"/><circle cx="95.0" cy="232.6" r="5" class="pt s-first"><title>Primul jucător: tura 10, 4.5</title></circle><circle cx="156.2" cy="219.7" r="5" class="pt s-first"><title>Primul jucător: tura 20, 10.8</title></circle><circle cx="217.3" cy="202.5" r="5" class="pt s-first"><title>Primul jucător: tura 30, 19.1</title></circle><circle cx="278.5" cy="184.1" r="5" class="pt s-first"><title>Primul jucător: tura 40, 27.9</title></circle><circle cx="339.6" cy="165.1" r="5" class="pt s-first"><title>Primul jucător: tura 50, 37.1</title></circle><circle cx="400.7" cy="146.3" r="5" class="pt s-first"><title>Primul jucător: tura 60, 46.2</title></circle><circle cx="461.9" cy="124.0" r="5" class="pt s-first"><title>Primul jucător: tura 70, 56.9</title></circle><circle cx="468.0" cy="35.1" r="5" class="pt s-first"><title>Primul jucător: tura 71, 99.8</title></circle><polyline points="40.0,242.0 46.1,240.7 52.2,240.7 58.3,239.5 64.5,239.5 70.6,238.2 76.7,238.2 82.8,236.3 88.9,236.2 95.0,234.3 101.1,234.2 107.3,231.9 113.4,231.9 119.5,229.2 125.6,229.1 131.7,226.7 137.8,226.7 143.9,223.8 150.1,223.8 156.2,220.7 162.3,220.6 168.4,217.4 174.5,217.3 180.6,214.2 186.7,214.1 192.9,210.7 199.0,210.6 205.1,207.4 211.2,207.2 217.3,204.0 223.4,203.8 229.5,200.4 235.7,200.2 241.8,196.8 247.9,196.6 254.0,192.9 260.1,192.8 266.2,189.3 272.3,189.1 278.5,185.5 284.6,185.5 290.7,181.8 296.8,181.6 302.9,177.8 309.0,177.6 315.1,173.7 321.3,173.6 327.4,170.0 333.5,169.9 339.6,166.3 345.7,166.2 351.8,162.4 357.9,162.3 364.1,158.6 370.2,158.3 376.3,154.7 382.4,154.4 388.5,150.7 394.6,150.6 400.7,147.4 406.9,147.3 413.0,144.1 419.1,143.9 425.2,140.1 431.3,140.0 437.4,135.8 443.5,135.6 449.7,131.9 455.8,131.7 461.9,125.0 468.0,43.4" class="ln s-second" fill="none"/><circle cx="95.0" cy="234.3" r="5" class="pt s-second"><title>Al doilea jucător: tura 10, 3.7</title></circle><circle cx="156.2" cy="220.7" r="5" class="pt s-second"><title>Al doilea jucător: tura 20, 10.3</title></circle><circle cx="217.3" cy="204.0" r="5" class="pt s-second"><title>Al doilea jucător: tura 30, 18.4</title></circle><circle cx="278.5" cy="185.5" r="5" class="pt s-second"><title>Al doilea jucător: tura 40, 27.2</title></circle><circle cx="339.6" cy="166.3" r="5" class="pt s-second"><title>Al doilea jucător: tura 50, 36.5</title></circle><circle cx="400.7" cy="147.4" r="5" class="pt s-second"><title>Al doilea jucător: tura 60, 45.6</title></circle><circle cx="461.9" cy="125.0" r="5" class="pt s-second"><title>Al doilea jucător: tura 70, 56.4</title></circle><circle cx="468.0" cy="43.4" r="5" class="pt s-second"><title>Al doilea jucător: tura 71, 95.8</title></circle><line x1="54" x2="84" y1="25" y2="25" class="ln s-first"/><text x="92" y="30" class="leg">Primul jucător</text><line x1="54" x2="84" y1="51" y2="51" class="ln s-second"/><text x="92" y="56" class="leg">Al doilea jucător</text><text x="54" y="82" class="tick">Scorul mediu încasat</text></svg>
+  </div>
+  <p>Jucătorul care conducea la punctele prognozate (scorul dacă jocul s-ar termina acum) a câștigat în <b class="num">60%</b> din cazuri în deschidere (tura 17), în <b class="num">67%</b> la jumătate (tura 35) și în <b class="num">79%</b> spre final (tura 52). Conducerea schimbă mâna în medie de 5 ori pe partidă. Un jucător aflat cu 15 sau mai multe puncte în urmă la jumătate a revenit și a câștigat în <b class="num">18%</b> dintre acele partide.</p>
+  <div class="chartbox">
+    <p class="cap">Avantajul prognozat la jumătate vs. cât de des câștigă cel care conduce</p>
+    <svg viewBox="0 0 480 256" class="chart" role="img" aria-label="Avantajul la jumătate și rata de victorie"><text x="110" y="23" text-anchor="end" class="rowlbl">0–4 puncte</text><rect x="120" y="4" width="147.7" height="26" rx="3" class="b-main"><title>0–4 puncte 50</title></rect><text x="275.7" y="23" class="val">50%</text><text x="110" y="59" text-anchor="end" class="rowlbl">5–9 puncte</text><rect x="120" y="40" width="176.1" height="26" rx="3" class="b-main"><title>5–9 puncte 59</title></rect><text x="304.1" y="59" class="val">59%</text><text x="110" y="95" text-anchor="end" class="rowlbl">10–14 puncte</text><rect x="120" y="76" width="211.4" height="26" rx="3" class="b-main"><title>10–14 puncte 71</title></rect><text x="339.4" y="95" class="val">71%</text><text x="110" y="131" text-anchor="end" class="rowlbl">15–19 puncte</text><rect x="120" y="112" width="228.4" height="26" rx="3" class="b-main"><title>15–19 puncte 77</title></rect><text x="356.4" y="131" class="val">77%</text><text x="110" y="167" text-anchor="end" class="rowlbl">20–24 puncte</text><rect x="120" y="148" width="252.9" height="26" rx="3" class="b-main"><title>20–24 puncte 85</title></rect><text x="380.9" y="167" class="val">85%</text><text x="110" y="203" text-anchor="end" class="rowlbl">25–29 puncte</text><rect x="120" y="184" width="239.8" height="26" rx="3" class="b-main"><title>25–29 puncte 81</title></rect><text x="367.8" y="203" class="val">81%</text><text x="110" y="239" text-anchor="end" class="rowlbl">30 puncte sau mai mult</text><rect x="120" y="220" width="272.2" height="26" rx="3" class="b-main"><title>30 puncte sau mai mult 92</title></rect><text x="400.2" y="239" class="val">92%</text></svg>
+  </div></div></details></article><nav class="upager" aria-label="Subiecte"><a class="pv" href="./sources.html"><span class="k"><span class="arw" aria-hidden="true">‹</span> Înapoi</span>De unde vin punctele?</a><a class="nx" href="./meeple.html"><span class="k">Înainte <span class="arw" aria-hidden="true">›</span></span>Folosirea omuleților</a><a class="up" href="../stats.html">≡ Înapoi la listă</a></nav>
+<div class="support">Dacă site-ul ți-a fost util, îl poți susține pe autor.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Susține pe Ko-fi</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20ro" target="_blank" rel="noopener">Trimite o părere sau raportează o eroare (fără nume sau e-mail; formularul este în japoneză, dar poți scrie în orice limbă)</a><a class="terms" href="../../terms.html">Termeni și date</a></span></div>
+</div>
+</body>
+</html>

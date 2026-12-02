@@ -1,0 +1,10 @@
+{
+ "カルカソンヌの研究 | カルカソンヌ入門": "Riset Carcassonne | Pengantar Carcassonne",
+ "強いAIどうし・人とAIのカルカソンヌの対局を集計して分かったこと。データ、みんなの対局、研究ノート。": "Apa yang kami pelajari dari permainan Carcassonne AI vs AI dan manusia vs AI: data, permainan komunitas, dan catatan riset.",
+ "カルカソンヌを<span>研究する</span>": "Meneliti <span>Carcassonne</span>",
+ "このプロジェクトで作った強いAIどうしの対局と、対戦ページで人がAIと指した対局を集計して分かったことをまとめています。": "Temuan dari permainan antar-AI kuat yang dibuat dalam proyek ini, dan dari permainan orang melawan AI di halaman bermain.",
+ "<a href=\"stats.html\"><b>データで見る</b><small>先手はどれくらい有利？ 点はどこから来る？ 強いAI同士の対局から測ったデータと、チェス・囲碁など他のゲームとの比較。</small></a>": "<a href=\"stats.html\"><b>Dalam Angka</b><small>Seberapa besar keunggulan pemain pertama? Dari mana poin berasal? Data dari permainan AI kuat vs AI kuat, dibandingkan dengan catur, Go, dan permainan lain.</small></a>",
+ "<a href=\"games.html\"><b>みんなの対局</b><small>ほかの人がAIと指した対局を、盤面で一手ずつ再生して見られます。</small></a>": "<a href=\"games.html\"><b>Permainan Komunitas</b><small>Putar ulang permainan orang lain melawan AI, langkah demi langkah di papan.</small></a>",
+ "<a href=\"games.html#findings\"><b>研究ノート</b><small>人との対局から分かった、人が外しやすい局面と悪手の傾向。</small></a>": "<a href=\"games.html#findings\"><b>Catatan riset</b><small>Posisi yang sering salah dimainkan dan kesalahan umum, dari permainan manusia vs AI.</small></a>",
+ "研究の手順と、効かなかった試みも含めた記録は <a href=\"https://github.com/satou-aaaaa/carcassonne-research\">GitHub のリポジトリ</a> にあります。": "Cara riset dilakukan, termasuk ide yang tidak berhasil, dicatat di <a href=\"https://github.com/satou-aaaaa/carcassonne-research\">repositori GitHub</a>."
+}

@@ -1,0 +1,12 @@
+{
+ "カルカソンヌ講座 | カルカソンヌ入門": "Carcassonne-tanfolyam | Carcassonne-kalauz",
+ "ボードゲーム「カルカソンヌ」を4章で学ぶ講座。ルール入門、戦略ガイド、強いAIに学ぶコツ、次の一手クイズ。": "Négyfejezetes tanfolyam a Carcassonne társasjátékról: szabályok, stratégia, tanulságok egy erős MI-től és következő lépés kvíz.",
+ "カルカソンヌ<span>講座</span>": "Carcassonne-<span>tanfolyam</span>",
+ "ルールを知らないところから、強いAIのような打ち方まで、4つの章で順に進みます。各章の終わりに次の章へのリンクがあります。": "Négy fejezet vezet el a szabályok nem ismeretétől addig, hogy úgy játssz, mint egy erős MI. Minden fejezet végén van link a következőre.",
+ "<a href=\"rules.html\"><b>1章 ルール入門</b><small>手番の流れ、タイルとミープルの置き方、点の数え方を図で説明します。</small></a>": "<a href=\"rules.html\"><b>1. fejezet: Szabályok</b><small>A kör menete, a lapkák és követők lehelyezése és a pontozás, ábrákkal.</small></a>",
+ "<a href=\"strategy.html\"><b>2章 戦略ガイド</b><small>ルールを覚えたら次はここ。点差で考える土台、タイルの内訳、埋まりにくい穴、序盤・中盤・終盤の方針、よくある失敗、用語集。</small></a>": "<a href=\"strategy.html\"><b>2. fejezet: Stratégia</b><small>Ha már ismered a szabályokat, gyere ide: gondolkodás pontkülönbségben, a lapkák összetétele, nehezen kitölthető lyukak, tervek minden szakaszra, gyakori hibák és szószedet.</small></a>",
+ "<a href=\"ai_tips.html\"><b>3章 強いAIに学ぶコツ</b><small>強いAI同士の対局を集計して分かった、初心者がまねしやすい打ち方。</small></a>": "<a href=\"ai_tips.html\"><b>3. fejezet: Tanulságok az MI-től</b><small>Az erős MI játszmáiból kiolvasott, számokkal igazolt szokások, amelyeket kezdők is könnyen átvehetnek.</small></a>",
+ "<a href=\"quiz.html\"><b>4章 次の一手クイズ</b><small>入門編から実戦編まで。AIならどこに置くかを当てて、解説を読みます。</small></a>": "<a href=\"quiz.html\"><b>4. fejezet: Következő lépés kvíz</b><small>Kezdőtől haladóig. Találd ki, hová tenné az MI a lapkát, majd olvasd el a magyarázatot.</small></a>",
+ "<a href=\"play.html\"><b>仕上げ AIと対戦</b><small>初心者モードで対戦すると、自分の手のあとにAIならどこに置いたかと何点損したかが出ます。「読み」ボタンでは、深層学習のAIが見た勝率と形勢も確かめられます。</small></a>": "<a href=\"play.html\"><b>Utolsó lépés: Játék az MI ellen</b><small>Kezdő módban minden lépésed után látod, hová tette volna az MI a lapkát, és hány pontot vesztettél. Az Értékelés gomb megmutatja, hogyan látja az állást és a nyerési esélyedet a mélytanulásos MI.</small></a>",
+ "急ぐ人は、1章のあと2章の「まず覚える5つ」だけ読んで、4章の入門編に進んでもかまいません。慣れてきたら3章と4章の実戦編へ。": "Sietsz? Az 1. fejezet után olvasd el a 2. fejezetből csak \"Az első öt dolog\" részt, és ugorj a 4. fejezet kezdő sorozatára. A 3. fejezetre és a haladó kvízre később is visszatérhetsz."
+}

@@ -1,0 +1,9 @@
+{
+ "都市": "linn",
+ "道": "tee",
+ "草原": "põld",
+ "修道院": "klooster",
+ "、{date} 採用": ", kasutusel alates {date}",
+ "答えは、対戦ページの「最強」と同じシャラクソンヌ（{name}{when}）で確かめ直したものです。シャラクソンヌは点差ではなく勝つ見込みで考えるAIなので、選択肢ごとにその値も載せています。予想点差は、その前の探索のAIが見積もった値です。シャラクソンヌが別の手を選んだ問題は、見直すまで外しています。": "Vastused kontrolliti üle mängulehe kõige tugevama TI-ga Sharakusonne ({name}{when}), süvaõppe TI-ga, mis mõtleb punktide asemel võiduvõimalustes; tema hinnang on näidatud iga valiku juures. Ennustatud punktivahed on meie varasemalt otsingu-TI-lt. Ülesanded, kus Sharakusonne valib teise vastuse, on kuni ülevaatuseni eemaldatud.",
+ "答えと点差は、対戦ページと同じ最新のAI（{name}{when}）で確かめ直したものです。AIが強くなるたびに確かめ直し、答えが変わった問題は見直すまで外しています。": "Vastused ja punktivahed kontrolliti üle sama uusima TI-ga mis mängulehel ({name}{when}). Kontrollime uuesti iga kord, kui TI tugevamaks saab, ja ülesanded, mille vastus muutus, on kuni ülevaatuseni eemaldatud."
+}

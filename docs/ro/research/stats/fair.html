@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cum elimini avantajul primului jucător | Carcassonne în cifre</title>
+<meta name="description" content="Dă-i celui de-al doilea jucător 4 puncte la început sau scoate o plăcuță din sac, iar avantajul primului jucător aproape dispare.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root {
+  --bg: #f1f3ee; --paper: #ffffff; --ink: #1d2620; --muted: #5c6a60; --line: #d5dccf;
+  --field: #2f6b3a; --city: #9a6436; --red: #d64541; --blue: #2f6fd6; --board-bg: #e6e2d6;
+  --bar: #2f6b3a; --bar2: #a8c9ae; --draw: #b9c0b5;
+  --font-display: "Dela Gothic One", "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+  --font-num: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141a16; --paper: #1c241f; --ink: #e6ece6; --muted: #9aa89d; --line: #2e3a32;
+    --field: #7cc48a; --city: #d9a571; --red: #f06a62; --blue: #6c9cf0; --board-bg: #2a312c;
+    --bar: #6fbf7e; --bar2: #35583d; --draw: #56635a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141a16; --paper: #1c241f; --ink: #e6ece6; --muted: #9aa89d; --line: #2e3a32;
+  --field: #7cc48a; --city: #d9a571; --red: #f06a62; --blue: #6c9cf0; --board-bg: #2a312c;
+  --bar: #6fbf7e; --bar2: #35583d; --draw: #56635a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.85; padding-inline: 16px; padding-block: 0 64px; }
+.wrap { max-width: 760px; margin: 0 auto; }
+header.hero { padding-block: 40px 20px; display: grid; gap: 12px; }
+.eyebrow { font-size: 13px; letter-spacing: .12em; color: var(--muted); font-weight: 700; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 6vw, 44px); line-height: 1.25; margin: 0; }
+h1 .accent { color: var(--field); }
+.lede { margin: 0; max-width: 38em; }
+section { padding-block: 28px 4px; border-top: 1px solid var(--line); margin-top: 20px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+h2 { font-family: var(--font-display); font-weight: 400; font-size: 22px; margin: 0; display: flex; gap: 12px; align-items: baseline; }
+h2 .no { font-family: var(--font-body); font-weight: 700; font-size: 12px; letter-spacing: .1em; color: var(--paper); background: var(--field); padding: 2px 8px; border-radius: 3px; flex: none; }
+h3 { font-size: 17px; margin: 6px 0 0; }
+p { margin: 0; max-width: 38em; }
+.num { font-family: var(--font-num); font-weight: 500; }
+.tiles-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.stat { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; display: grid; gap: 2px; }
+.stat b { font-family: var(--font-num); font-weight: 500; font-size: 26px; line-height: 1.2; }
+.stat span { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.chartbox { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 14px 14px 8px; }
+.chartbox .cap { font-size: 13.5px; color: var(--muted); margin: 0 0 8px; }
+svg.chart { width: 100%; max-width: 620px; height: auto; display: block; }
+svg.chart .grid { stroke: var(--line); stroke-width: 1; }
+svg.chart .tick { fill: var(--muted); font-size: 13px; font-family: var(--font-num); }
+svg.chart .axis { fill: var(--muted); font-size: 13px; }
+svg.chart .leg { fill: var(--muted); font-size: 14px; }
+svg.chart .rowlbl { fill: var(--ink); font-size: 14px; font-weight: 700; }
+svg.chart .val { fill: var(--ink); font-size: 14px; font-family: var(--font-num); }
+svg.chart .ln { stroke-width: 2.5; stroke-linejoin: round; }
+svg.chart .s-first { stroke: var(--red); fill: var(--red); }
+svg.chart polyline.s-first, svg.chart polyline.s-second { fill: none; }
+svg.chart .s-second { stroke: var(--blue); fill: var(--blue); stroke-dasharray: 7 5; }
+svg.chart circle.s-second { stroke-dasharray: none; }
+svg.chart .pt { stroke: var(--paper); stroke-width: 2; }
+svg.chart .b-main { fill: var(--bar); }
+svg.chart .b-end { fill: var(--bar2); }
+svg.chart .b-first { fill: var(--red); }
+svg.chart .b-second { fill: var(--blue); }
+svg.chart .b-draw { fill: var(--draw); }
+@media (max-width: 560px) {
+  .chartbox { padding: 12px 8px 6px; }
+  svg.chart .tick, svg.chart .axis, svg.chart .leg, svg.chart .val { font-size: 16px; }
+  svg.chart .rowlbl { font-size: 17px; }
+}
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; font-size: 14.5px; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+thead th { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+tbody th { color: var(--ink); white-space: nowrap; }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+.wide table { min-width: 720px; }
+table.games tr.me { background: color-mix(in srgb, var(--field) 10%, transparent); }
+table.games td { font-size: 13.5px; line-height: 1.6; }
+a.src { font-size: 12px; text-decoration: none; white-space: nowrap; }
+table.tiles td { vertical-align: middle; padding: 5px 10px; }
+table.tiles td.tile { display: flex; align-items: center; gap: 10px; line-height: 1.35; }
+table.tiles td.tile svg { flex: none; border-radius: 3px; }
+table.tiles td.tile small { color: var(--muted); margin-left: 6px; font-family: var(--font-num); }
+table.tiles td.bar { width: 45%; position: relative; }
+table.tiles .bv { display: inline-block; height: 14px; background: var(--bar); border-radius: 3px; vertical-align: middle; max-width: calc(100% - 52px); }
+table.tiles td.bar b { font-family: var(--font-num); font-weight: 500; margin-left: 8px; font-size: 14px; }
+sup { font-size: max(12px, .75em); }
+/* スマホでは横長の表を, 1行ずつのカードにする（見出しは data-label で各セルに出す） */
+@media (max-width: 560px) {
+  .wide table { min-width: 0; }
+  table.cards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  table.cards, table.cards tbody, table.cards tr, table.cards th, table.cards td { display: block; }
+  table.cards tr { border-bottom: 1px solid var(--line); padding: 8px 4px; }
+  table.cards tr:last-child { border-bottom: 0; }
+  table.cards th, table.cards td { border: 0; padding: 2px 6px; }
+  table.cards tbody th { font-size: 15.5px; white-space: normal; }
+  table.cards td { display: grid; grid-template-columns: 8.5em 1fr; gap: 8px; }
+  table.cards td::before { content: attr(data-label); color: var(--muted); font-size: 12.5px; font-weight: 700; }
+}
+@media (max-width: 560px) { th, td { padding: 7px 6px; } table.tiles td.tile svg { width: 32px; height: 32px; } table.tiles td.bar { width: 40%; } }
+.box { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 14px 18px; }
+.box ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.learn { border-left: 4px solid var(--field); }
+.learn .k { display: block; font-size: 12px; letter-spacing: .1em; color: var(--field); font-weight: 700; margin-bottom: 4px; }
+.note { font-size: 14px; color: var(--muted); }
+.next { display: flex; flex-wrap: wrap; gap: 10px; }
+.next a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 6px; background: var(--field); color: var(--paper); text-decoration: none; font-weight: 700; }
+.next a.sub { background: var(--paper); color: var(--ink); border: 1px solid var(--line); }
+.red { color: var(--red); font-weight: 700; }
+.blue { color: var(--blue); font-weight: 700; }
+a { color: var(--field); }
+:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
+
+nav.site { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+nav.site .home { font-weight: 700; margin-inline-end: 6px; color: var(--ink); text-decoration: none; }
+nav.site .groups { display: contents; }
+nav.site a.p { color: var(--muted); text-decoration: none; padding: 3px 10px; border-radius: 999px; }
+nav.site a.p:hover, nav.site a.p:focus-visible { color: var(--ink); background: var(--paper); outline: none; }
+nav.site a.p[aria-current] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--field); border-radius: 0; }
+nav.site a.play { margin-inline-start: auto; color: var(--paper); background: var(--field); font-weight: 700; text-decoration: none; padding: 3px 14px; border-radius: 999px; }
+nav.site a.play:hover, nav.site a.play:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
+nav.site a.play[aria-current] { outline: 2px solid var(--ink); outline-offset: 2px; }
+nav.site a.lang { border: 1px solid var(--line); border-radius: 999px; }
+nav.site .sub { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px 6px; padding-top: 6px; margin-top: 4px; border-top: 1px dashed var(--line); font-size: 13.5px; }
+nav.site .sub a { color: var(--muted); text-decoration: none; padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
+nav.site .sub a:hover, nav.site .sub a:focus-visible { color: var(--ink); border-color: var(--field); outline: none; }
+nav.site .sub a[aria-current="page"] { color: var(--paper); background: var(--field); border-color: var(--field); }
+@media (pointer: coarse) { nav.site a { min-height: 44px; display: inline-flex; align-items: center; } }
+@media (max-width: 480px) { nav.site { gap: 4px; } nav.site .home { margin-inline-end: 2px; } nav.site a.p { padding-inline: 6px; } nav.site a.play { padding-inline: 10px; } nav.site a.lang { padding-inline: 8px; font-size: 12.5px; } nav.site .sub { gap: 4px; } nav.site .sub a { padding-inline: 9px; } }
+/* 共通: 見出しを語の切れ目で折り返す・開閉の見出しを押しやすく */
+h1, h2, h3 { word-break: auto-phrase; overflow-wrap: anywhere; hyphens: auto; }
+code { overflow-wrap: anywhere; }
+summary { padding-block: 6px; }
+/* 共通: ページ下の支援リンク（Ko-fi）。目立ちすぎないよう枠線だけのボタンにする */
+.support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
+.support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
+.support .links { margin-inline-start: auto; display: flex; flex-wrap: wrap; gap: 0 14px; }
+.support .links a { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+
+</style>
+<style id="page-split">
+.hubhint { margin: 22px 0 8px; font-size: 14px; font-weight: 700; letter-spacing: .06em; color: var(--muted); }
+ol.ucards { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { ol.ucards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+ol.ucards > li { display: flex; }
+a.ucard { flex: 1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 12px; align-items: start; padding: 14px 14px 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); text-decoration: none; }
+a.ucard:hover, a.ucard:focus-visible { border-color: var(--field); outline: none; box-shadow: 0 0 0 1px var(--field); }
+a.ucard .n { grid-row: span 2; min-width: 26px; text-align: center; font-weight: 700; font-size: 13px; line-height: 22px; color: var(--paper); background: var(--field); border-radius: 4px; padding: 0 6px; margin-top: 3px; }
+a.ucard .n.dot { background: none; color: var(--field); font-size: 18px; }
+a.ucard .t { font-weight: 700; font-size: 17px; line-height: 1.5; }
+a.ucard .g { grid-column: 2; font-size: 14px; line-height: 1.65; color: var(--muted); }
+a.ucard .g b { color: var(--ink); font-weight: 700; }
+a.ucard .ar { grid-row: span 2; grid-column: 3; grid-row-start: 1; align-self: center; color: var(--field); font-size: 22px; line-height: 1; }
+.crumbs { margin: 18px 0 0; font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
+.crumbs a { color: var(--muted); display: inline-flex; align-items: center; min-height: 32px; }
+.crumbs .pos { margin-inline-start: auto; font-weight: 700; color: var(--field); }
+h1.uh1 { font-size: clamp(24px, 5vw, 30px); line-height: 1.35; margin: 6px 0 14px; display: flex; gap: 12px; align-items: baseline; }
+h1.uh1 .no, h1.uh1 .tag { font-family: var(--font-body, inherit); font-size: 13px; font-weight: 700; letter-spacing: .06em; color: var(--paper); background: var(--field); padding: 2px 8px; border-radius: 4px; flex: none; position: relative; top: -3px; }
+.ugist { border-inline-start: 4px solid var(--field); background: var(--paper); border-start-end-radius: 10px; border-end-end-radius: 10px; padding: 12px 16px 14px; display: grid; gap: 8px; margin: 0 0 14px; }
+.ugist > .k { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: var(--field); }
+.ugist > p.gist { font-size: 17.5px; font-weight: 700; line-height: 1.65; margin: 0; max-width: none; }
+.ugist > p.lead { margin: 0; max-width: none; }
+.ugist .box { border: 0; padding: 0; background: none; margin: 0; }
+.ugist .box > .k { display: none; }
+details.umore { border: 1px solid var(--line); border-radius: 10px; background: var(--paper); margin: 0 0 14px; }
+details.umore > summary { cursor: pointer; list-style: none; min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 6px 16px; font-weight: 700; color: var(--field); }
+details.umore > summary::-webkit-details-marker { display: none; }
+details.umore > summary::before { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .15s; flex: none; }
+details.umore[open] > summary::before { transform: rotate(45deg); }
+/* 右から左の言語（ar・fa・ur）: 矢印の向きを左右反転 */
+html[dir="rtl"] details.umore:not([open]) > summary::before { transform: rotate(135deg); }
+html[dir="rtl"] .arw, html[dir="rtl"] a.ucard .ar, html[dir="rtl"] .crumbs > span[aria-hidden] { display: inline-block; transform: scaleX(-1); }
+details.umore > summary:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; border-radius: 10px; }
+details.ufold { margin-top: 8px; }
+details.ufold > summary .h2 { font-size: 18px; color: var(--ink); }
+details.umore > .in { padding: 4px 16px 16px; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); border-top: 1px dashed var(--line); padding-top: 14px; }
+details.umore h3, .ubody h3 { font-size: 15.5px; color: var(--muted); padding-inline-start: 10px; border-inline-start: 3px solid var(--line); margin: 8px 0 0; }
+.ubody { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+nav.upager { margin-top: 28px; display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+nav.upager a { display: block; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); text-decoration: none; font-size: 14.5px; line-height: 1.5; min-height: 44px; }
+nav.upager a .k { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+nav.upager a:hover, nav.upager a:focus-visible { border-color: var(--field); outline: none; }
+nav.upager a.nx { grid-column: 2; text-align: right; border-color: var(--field); }
+nav.upager a.up { grid-column: 1 / -1; text-align: center; font-weight: 700; }
+@media (max-width: 480px) { nav.upager { grid-template-columns: minmax(0, 1fr); } nav.upager a.nx { grid-column: 1; } }
+</style><meta property="og:type" content="website"><meta property="og:site_name" content="Carcassonne pentru începători"><meta property="og:title" content="Cum elimini avantajul primului jucător | Carcassonne în cifre"><meta property="og:description" content="Dă-i celui de-al doilea jucător 4 puncte la început sau scoate o plăcuță din sac, iar avantajul primului jucător aproape dispare."><meta property="og:url" content="https://satou-aaaaa.github.io/carcassonne-research/ro/research/stats/fair.html"><meta property="og:image" content="https://satou-aaaaa.github.io/carcassonne-research/en/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ro_RO"><meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ja" href="https://satou-aaaaa.github.io/carcassonne-research/research/stats/fair.html"><link rel="alternate" hreflang="en" href="https://satou-aaaaa.github.io/carcassonne-research/en/research/stats/fair.html"><link rel="alternate" hreflang="de" href="https://satou-aaaaa.github.io/carcassonne-research/de/research/stats/fair.html"><link rel="alternate" hreflang="fr" href="https://satou-aaaaa.github.io/carcassonne-research/fr/research/stats/fair.html"><link rel="alternate" hreflang="es" href="https://satou-aaaaa.github.io/carcassonne-research/es/research/stats/fair.html"><link rel="alternate" hreflang="it" href="https://satou-aaaaa.github.io/carcassonne-research/it/research/stats/fair.html"><link rel="alternate" hreflang="pt" href="https://satou-aaaaa.github.io/carcassonne-research/pt/research/stats/fair.html"><link rel="alternate" hreflang="nl" href="https://satou-aaaaa.github.io/carcassonne-research/nl/research/stats/fair.html"><link rel="alternate" hreflang="pl" href="https://satou-aaaaa.github.io/carcassonne-research/pl/research/stats/fair.html"><link rel="alternate" hreflang="ru" href="https://satou-aaaaa.github.io/carcassonne-research/ru/research/stats/fair.html"><link rel="alternate" hreflang="zh-Hans" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hans/research/stats/fair.html"><link rel="alternate" hreflang="zh-Hant" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hant/research/stats/fair.html"><link rel="alternate" hreflang="ko" href="https://satou-aaaaa.github.io/carcassonne-research/ko/research/stats/fair.html"><link rel="alternate" hreflang="cs" href="https://satou-aaaaa.github.io/carcassonne-research/cs/research/stats/fair.html"><link rel="alternate" hreflang="sk" href="https://satou-aaaaa.github.io/carcassonne-research/sk/research/stats/fair.html"><link rel="alternate" hreflang="ro" href="https://satou-aaaaa.github.io/carcassonne-research/ro/research/stats/fair.html"><link rel="alternate" hreflang="el" href="https://satou-aaaaa.github.io/carcassonne-research/el/research/stats/fair.html"><link rel="alternate" hreflang="hu" href="https://satou-aaaaa.github.io/carcassonne-research/hu/research/stats/fair.html"><link rel="alternate" hreflang="fi" href="https://satou-aaaaa.github.io/carcassonne-research/fi/research/stats/fair.html"><link rel="alternate" hreflang="nb" href="https://satou-aaaaa.github.io/carcassonne-research/nb/research/stats/fair.html"><link rel="alternate" hreflang="et" href="https://satou-aaaaa.github.io/carcassonne-research/et/research/stats/fair.html"><link rel="alternate" hreflang="lv" href="https://satou-aaaaa.github.io/carcassonne-research/lv/research/stats/fair.html"><link rel="alternate" hreflang="ca" href="https://satou-aaaaa.github.io/carcassonne-research/ca/research/stats/fair.html"><link rel="alternate" hreflang="uk" href="https://satou-aaaaa.github.io/carcassonne-research/uk/research/stats/fair.html"><link rel="alternate" hreflang="sv" href="https://satou-aaaaa.github.io/carcassonne-research/sv/research/stats/fair.html"><link rel="alternate" hreflang="da" href="https://satou-aaaaa.github.io/carcassonne-research/da/research/stats/fair.html"><link rel="alternate" hreflang="tr" href="https://satou-aaaaa.github.io/carcassonne-research/tr/research/stats/fair.html"><link rel="alternate" hreflang="bg" href="https://satou-aaaaa.github.io/carcassonne-research/bg/research/stats/fair.html"><link rel="alternate" hreflang="hr" href="https://satou-aaaaa.github.io/carcassonne-research/hr/research/stats/fair.html"><link rel="alternate" hreflang="lt" href="https://satou-aaaaa.github.io/carcassonne-research/lt/research/stats/fair.html"><link rel="alternate" hreflang="sl" href="https://satou-aaaaa.github.io/carcassonne-research/sl/research/stats/fair.html"><link rel="alternate" hreflang="sr" href="https://satou-aaaaa.github.io/carcassonne-research/sr/research/stats/fair.html"><link rel="alternate" hreflang="ar" href="https://satou-aaaaa.github.io/carcassonne-research/ar/research/stats/fair.html"><link rel="alternate" hreflang="hi" href="https://satou-aaaaa.github.io/carcassonne-research/hi/research/stats/fair.html"><link rel="alternate" hreflang="bn" href="https://satou-aaaaa.github.io/carcassonne-research/bn/research/stats/fair.html"><link rel="alternate" hreflang="id" href="https://satou-aaaaa.github.io/carcassonne-research/id/research/stats/fair.html"><link rel="alternate" hreflang="ms" href="https://satou-aaaaa.github.io/carcassonne-research/ms/research/stats/fair.html"><link rel="alternate" hreflang="vi" href="https://satou-aaaaa.github.io/carcassonne-research/vi/research/stats/fair.html"><link rel="alternate" hreflang="th" href="https://satou-aaaaa.github.io/carcassonne-research/th/research/stats/fair.html"><link rel="alternate" hreflang="fa" href="https://satou-aaaaa.github.io/carcassonne-research/fa/research/stats/fair.html"><link rel="alternate" hreflang="ur" href="https://satou-aaaaa.github.io/carcassonne-research/ur/research/stats/fair.html"><link rel="alternate" hreflang="x-default" href="https://satou-aaaaa.github.io/carcassonne-research/en/research/stats/fair.html">
+<script>(function(){var K="site-lang",cur="ro",H={"ja": "../../../research/stats/fair.html", "en": "../../../en/research/stats/fair.html", "de": "../../../de/research/stats/fair.html", "fr": "../../../fr/research/stats/fair.html", "es": "../../../es/research/stats/fair.html", "it": "../../../it/research/stats/fair.html", "pt": "../../../pt/research/stats/fair.html", "nl": "../../../nl/research/stats/fair.html", "pl": "../../../pl/research/stats/fair.html", "ru": "../../../ru/research/stats/fair.html", "zh-Hans": "../../../zh-hans/research/stats/fair.html", "zh-Hant": "../../../zh-hant/research/stats/fair.html", "ko": "../../../ko/research/stats/fair.html", "cs": "../../../cs/research/stats/fair.html", "sk": "../../../sk/research/stats/fair.html", "el": "../../../el/research/stats/fair.html", "hu": "../../../hu/research/stats/fair.html", "fi": "../../../fi/research/stats/fair.html", "nb": "../../../nb/research/stats/fair.html", "et": "../../../et/research/stats/fair.html", "lv": "../../../lv/research/stats/fair.html", "ca": "../../../ca/research/stats/fair.html", "uk": "../../../uk/research/stats/fair.html", "sv": "../../../sv/research/stats/fair.html", "da": "../../../da/research/stats/fair.html", "tr": "../../../tr/research/stats/fair.html", "bg": "../../../bg/research/stats/fair.html", "hr": "../../../hr/research/stats/fair.html", "lt": "../../../lt/research/stats/fair.html", "sl": "../../../sl/research/stats/fair.html", "sr": "../../../sr/research/stats/fair.html", "ar": "../../../ar/research/stats/fair.html", "hi": "../../../hi/research/stats/fair.html", "bn": "../../../bn/research/stats/fair.html", "id": "../../../id/research/stats/fair.html", "ms": "../../../ms/research/stats/fair.html", "vi": "../../../vi/research/stats/fair.html", "th": "../../../th/research/stats/fair.html", "fa": "../../../fa/research/stats/fair.html", "ur": "../../../ur/research/stats/fair.html"},s=null;function pick(l){l=(l||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))l='zh-hant';else if(/^zh/.test(l))l='zh-hans';else{l=l.split('-')[0];if(l==='no'||l==='nn')l='nb'}var c=[cur].concat(Object.keys(H));for(var i=0;i<c.length;i++)if(c[i].toLowerCase()===l)return c[i];return null}try{s=localStorage.getItem(K)}catch(e){}if(!/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)){var want=s&&(s===cur||H[s])?s:null;if(!want){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];for(var j=0;j<ls.length&&!want;j++)want=pick(ls[j]);want=want||'en'}if(want!==cur&&H[want]){location.replace(H[want]+location.search+location.hash);return}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(a)try{localStorage.setItem(K,a.getAttribute('data-lang'))}catch(e){}var d=document.querySelectorAll('details.langs[open]');for(var k=0;k<d.length;k++)if(!d[k].contains(e.target))d[k].open=false})})();</script>
+<style id="lang-menu">
+details.langs { position: relative; display: inline-block; }
+details.langs > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 3px 10px; border: 1px solid var(--line, #ccc); border-radius: 999px; color: var(--muted, #555); white-space: nowrap; }
+details.langs > summary::-webkit-details-marker { display: none; }
+details.langs > summary::after { content: "▾"; font-size: .8em; }
+details.langs > summary:hover, details.langs > summary:focus-visible { color: var(--ink, #222); border-color: var(--field, #6a8f3a); outline: none; }
+details.langs .langmenu { position: fixed; inset-inline: max(16px, calc(50vw - 23em)); top: max(16px, 8vh); z-index: 1000; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5em, 1fr)); gap: 2px; max-height: calc(100vh - 2 * max(16px, 8vh)); overflow-y: auto; overscroll-behavior: contain; padding: 6px; background: var(--paper, #fff); border: 1px solid var(--line, #ccc); border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.18); text-align: start; }
+details.langs .langmenu a { display: flex; align-items: center; min-height: 36px; padding: 2px 12px; border-radius: 8px; color: var(--ink, #222); text-decoration: none; font-size: 14px; }
+details.langs .langmenu a:hover, details.langs .langmenu a:focus-visible { background: var(--line, #eee); outline: none; }
+details.langs .langmenu a[aria-current] { font-weight: 700; background: var(--line, #eee); }
+@media (pointer: coarse), (max-width: 480px) { details.langs > summary, details.langs .langmenu a { min-height: 44px; } }
+html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="site" aria-label="Paginile site-ului"><a class="home" href="../../">Carcassonne pentru începători</a><a class="p" href="../../learn/">Curs</a><a class="p" href="../" aria-current="true">Cercetare</a><a class="play" href="../../play.html">Joacă cu AI-ul</a><details class="langs p lang"><summary aria-label="Limbă: Română"><span aria-hidden="true">🌐</span>Română</summary><div class="langmenu" role="group" aria-label="Limbă"><a href="../../../research/stats/fair.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../../en/research/stats/fair.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../ar/research/stats/fair.html" hreflang="ar" lang="ar" data-lang="ar" dir="rtl">العربية</a><a href="../../../bg/research/stats/fair.html" hreflang="bg" lang="bg" data-lang="bg">Български</a><a href="../../../bn/research/stats/fair.html" hreflang="bn" lang="bn" data-lang="bn">বাংলা</a><a href="../../../ca/research/stats/fair.html" hreflang="ca" lang="ca" data-lang="ca">Català</a><a href="../../../cs/research/stats/fair.html" hreflang="cs" lang="cs" data-lang="cs">Čeština</a><a href="../../../da/research/stats/fair.html" hreflang="da" lang="da" data-lang="da">Dansk</a><a href="../../../de/research/stats/fair.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../el/research/stats/fair.html" hreflang="el" lang="el" data-lang="el">Ελληνικά</a><a href="../../../es/research/stats/fair.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../et/research/stats/fair.html" hreflang="et" lang="et" data-lang="et">Eesti</a><a href="../../../fa/research/stats/fair.html" hreflang="fa" lang="fa" data-lang="fa" dir="rtl">فارسی</a><a href="../../../fi/research/stats/fair.html" hreflang="fi" lang="fi" data-lang="fi">Suomi</a><a href="../../../fr/research/stats/fair.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../../hi/research/stats/fair.html" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../hr/research/stats/fair.html" hreflang="hr" lang="hr" data-lang="hr">Hrvatski</a><a href="../../../hu/research/stats/fair.html" hreflang="hu" lang="hu" data-lang="hu">Magyar</a><a href="../../../id/research/stats/fair.html" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a><a href="../../../it/research/stats/fair.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../../../ko/research/stats/fair.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="../../../lt/research/stats/fair.html" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../../../lv/research/stats/fair.html" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../../../ms/research/stats/fair.html" hreflang="ms" lang="ms" data-lang="ms">Bahasa Melayu</a><a href="../../../nb/research/stats/fair.html" hreflang="nb" lang="nb" data-lang="nb">Norsk bokmål</a><a href="../../../nl/research/stats/fair.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../../../pl/research/stats/fair.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../../../pt/research/stats/fair.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="fair.html" hreflang="ro" lang="ro" data-lang="ro" aria-current="true">Română</a><a href="../../../ru/research/stats/fair.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../../../sk/research/stats/fair.html" hreflang="sk" lang="sk" data-lang="sk">Slovenčina</a><a href="../../../sl/research/stats/fair.html" hreflang="sl" lang="sl" data-lang="sl">Slovenščina</a><a href="../../../sr/research/stats/fair.html" hreflang="sr" lang="sr" data-lang="sr">Српски</a><a href="../../../sv/research/stats/fair.html" hreflang="sv" lang="sv" data-lang="sv">Svenska</a><a href="../../../th/research/stats/fair.html" hreflang="th" lang="th" data-lang="th">ไทย</a><a href="../../../tr/research/stats/fair.html" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a><a href="../../../uk/research/stats/fair.html" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../../../ur/research/stats/fair.html" hreflang="ur" lang="ur" data-lang="ur" dir="rtl">اردو</a><a href="../../../vi/research/stats/fair.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../zh-hans/research/stats/fair.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../../../zh-hant/research/stats/fair.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a></div></details><div class="sub" role="group" aria-label="Paginile acestei secțiuni"><a href="../">Cuprins</a><a href="../stats.html" aria-current="page">În cifre</a><a href="../games.html">Partidele comunității</a></div></nav>
+<p class="crumbs"><a href="../stats.html">Carcassonne în cifre</a><span aria-hidden="true">›</span><span class="pos">9 / 10</span></p><article class="unit" id="fair"><h1 class="uh1"><span class="no">9</span>Cum elimini avantajul primului jucător</h1><div class="ugist"><span class="k">Ideea principală</span><p class="gist">Dă-i celui de-al doilea jucător 4 puncte la început sau scoate o plăcuță din sac, iar avantajul primului jucător aproape dispare.</p><div class="box learn"><span class="k">Concluzie</span><ul>
+    <li>Când jucați o singură partidă cu prietenii sau familia, puneți o plăcuță înapoi în cutie, nevăzută, înainte de început (câte 35 de plăcuțe fiecare). Asta aproape anulează avantajul primului jucător.</li>
+    <li>Dacă marcajul de scor al celui de-al doilea jucător pornește de la 4, diferența scade și ea în marja de eroare.</li>
+    <li>Nici regula de turneu „egalitatea e câștigată de al doilea jucător” nu schimbă aproape deloc avantajul primului jucător, pentru că egalitățile aproape nu apar.</li>
+    <li>4 puncte este cifra pentru jucătorii puternici. Între începători avantajul primului jucător poate fi mai mic, deci e în regulă și să începeți cu 2 sau 3 puncte.</li>
+  </ul></div></div><details class="umore"><summary>Citește detaliile</summary><div class="in"><p>La Go, Albul primește „komi”, puncte în plus care compensează avantajul Negrului de a muta primul. Ca să vedem dacă același lucru merge la Carcassonne, am schimbat regulile și am pus AI-ul să joace cel puțin 1,000 partide cu fiecare variantă.</p>
+  <div class="tablewrap"><table class="cards"><thead><tr><th>Regula</th><th>Partide</th><th>Rata de victorie a primului jucător</th><th>Intervalul de 95%</th><th>Dacă egalitatea e a celui de-al doilea</th><th>Diferența medie a primului jucător</th></tr></thead><tbody><tr><th>Regulile actuale (71 plăcuțe, fără ajustare)</th><td data-label="Partide"><span>2,000</span></td><td data-label="Rata de victorie a primului jucător"><span>57.1%</span></td><td data-label="Intervalul de 95%"><span>54.9%–59.3%</span></td><td data-label="Dacă egalitatea e a celui de-al doilea"><span>56.1%</span></td><td data-label="Diferența medie a primului jucător"><span>+4.0</span></td></tr><tr><th>Al doilea jucător pornește cu 4 puncte (komi 4)</th><td data-label="Partide"><span>1,000</span></td><td data-label="Rata de victorie a primului jucător"><span>52.8%</span></td><td data-label="Intervalul de 95%"><span>49.8%–55.9%</span></td><td data-label="Dacă egalitatea e a celui de-al doilea"><span>51.7%</span></td><td data-label="Diferența medie a primului jucător"><span>+1.3</span></td></tr><tr><th>Se scoate 1 plăcuță cu fața în jos: 70 plăcuțe (câte 35 pentru fiecare dintre cei 2 jucători)</th><td data-label="Partide"><span>1,000</span></td><td data-label="Rata de victorie a primului jucător"><span>51.2%</span></td><td data-label="Intervalul de 95%"><span>48.1%–54.3%</span></td><td data-label="Dacă egalitatea e a celui de-al doilea"><span>50.4%</span></td><td data-label="Diferența medie a primului jucător"><span>+0.5</span></td></tr></tbody></table></div>
+  <p>Cu „Al doilea jucător pornește cu 4 puncte (komi 4)”, primul jucător a obținut 52.8% (diferență medie +1.3); diferența se încadrează în marja de eroare. Cu „Se scoate 1 plăcuță cu fața în jos: 70 plăcuțe (2 jucători, câte 35)”, primul jucător a obținut 51.2% (diferență medie +0.5); diferența se încadrează în marja de eroare.</p>
+  <h3>Regula de turneu: „egalitatea e câștigată de al doilea jucător”</h3>
+  <p>După regulile standard, jucătorii la egalitate împart victoria. Dar la <a href="http://carcassonne.jp/rule.html">Campionatul Japoniei</a> și la <a href="https://carcassonne-meisterschaft.de/en/tournamentrules.htm">campionatul Germaniei</a>, egalitatea este victorie pentru al doilea jucător. Coloana „Dacă egalitatea e a celui de-al doilea” din tabel numără partidele astfel. Cu regulile actuale, primul jucător câștigă atunci <b>56.1%</b> (sau obține 57.1% când egalitatea contează ca jumătate de victorie). Fiindcă egalitățile sunt rare de la bun început, rata primului jucător scade doar cu 1.0 puncte, deci aproape tot avantajul primului jucător rămâne. Estimarea noastră: dacă egalitatea e a celui de-al doilea jucător și acesta pornește și cu 3 puncte, primul jucător câștigă 51.0%; cu 4 puncte, 48.8%, aproximativ egal.</p>
+  <p>Graficul de mai jos estimează ce se întâmplă dacă bonusul celui de-al doilea jucător se adaugă la diferențele partidelor jucate cu regulile actuale. 3 puncte nu sunt suficiente, iar 5 puncte înclină balanța spre al doilea jucător.</p>
+  <div class="chartbox">
+    <p class="cap">Scorul primului jucător pentru fiecare bonus de pornire acordat celui de-al doilea (estimare)</p>
+    <svg viewBox="0 0 480 292" class="chart" role="img" aria-label="Bonusul celui de-al doilea jucător și rata de victorie a primului (estimare)"><text x="60" y="23" text-anchor="end" class="rowlbl">0 puncte</text><rect x="70" y="4" width="197.7" height="26" rx="3" class="b-main"><title>0 puncte 57.1</title></rect><text x="275.7" y="23" class="val">57.1%</text><text x="60" y="59" text-anchor="end" class="rowlbl">1 puncte</text><rect x="70" y="40" width="191.7" height="26" rx="3" class="b-main"><title>1 puncte 55.4</title></rect><text x="269.7" y="59" class="val">55.4%</text><text x="60" y="95" text-anchor="end" class="rowlbl">2 puncte</text><rect x="70" y="76" width="185.9" height="26" rx="3" class="b-main"><title>2 puncte 53.7</title></rect><text x="263.9" y="95" class="val">53.7%</text><text x="60" y="131" text-anchor="end" class="rowlbl">3 puncte</text><rect x="70" y="112" width="179.6" height="26" rx="3" class="b-main"><title>3 puncte 51.9</title></rect><text x="257.6" y="131" class="val">51.9%</text><text x="60" y="167" text-anchor="end" class="rowlbl">4 puncte</text><rect x="70" y="148" width="172.6" height="26" rx="3" class="b-main"><title>4 puncte 49.9</title></rect><text x="250.6" y="167" class="val">49.9%</text><text x="60" y="203" text-anchor="end" class="rowlbl">5 puncte</text><rect x="70" y="184" width="165.1" height="26" rx="3" class="b-main"><title>5 puncte 47.7</title></rect><text x="243.1" y="203" class="val">47.7%</text><text x="60" y="239" text-anchor="end" class="rowlbl">6 puncte</text><rect x="70" y="220" width="157.3" height="26" rx="3" class="b-main"><title>6 puncte 45.5</title></rect><text x="235.3" y="239" class="val">45.5%</text><text x="60" y="275" text-anchor="end" class="rowlbl">7 puncte</text><rect x="70" y="256" width="150.5" height="26" rx="3" class="b-main"><title>7 puncte 43.5</title></rect><text x="228.5" y="275" class="val">43.5%</text></svg>
+  </div></div></details></article><nav class="upager" aria-label="Subiecte"><a class="pv" href="./compare.html"><span class="k"><span class="arw" aria-hidden="true">‹</span> Înapoi</span>Comparație cu alte jocuri</a><a class="nx" href="./endgame.html"><span class="k">Înainte <span class="arw" aria-hidden="true">›</span></span>Rezolvarea exactă a finalului</a><a class="up" href="../stats.html">≡ Înapoi la listă</a></nav>
+<div class="support">Dacă site-ul ți-a fost util, îl poți susține pe autor.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Susține pe Ko-fi</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20ro" target="_blank" rel="noopener">Trimite o părere sau raportează o eroare (fără nume sau e-mail; formularul este în japoneză, dar poți scrie în orice limbă)</a><a class="terms" href="../../terms.html">Termeni și date</a></span></div>
+</div>
+</body>
+</html>

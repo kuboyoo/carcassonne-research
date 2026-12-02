@@ -1,0 +1,12 @@
+{
+ "カルカソンヌ講座 | カルカソンヌ入門": "Kursus Carcassonne | Pengantar Carcassonne",
+ "ボードゲーム「カルカソンヌ」を4章で学ぶ講座。ルール入門、戦略ガイド、強いAIに学ぶコツ、次の一手クイズ。": "Kursus empat bab tentang permainan papan Carcassonne: aturan, strategi, pelajaran dari AI kuat, dan kuis langkah berikutnya.",
+ "カルカソンヌ<span>講座</span>": "<span>Kursus</span> Carcassonne",
+ "ルールを知らないところから、強いAIのような打ち方まで、4つの章で順に進みます。各章の終わりに次の章へのリンクがあります。": "Empat bab membawa Anda dari tidak tahu aturan sampai bermain seperti AI kuat. Setiap bab diakhiri tautan ke bab berikutnya.",
+ "<a href=\"rules.html\"><b>1章 ルール入門</b><small>手番の流れ、タイルとミープルの置き方、点の数え方を図で説明します。</small></a>": "<a href=\"rules.html\"><b>Bab 1: Aturan</b><small>Cara kerja giliran, meletakkan ubin dan meeple, serta penghitungan poin, dijelaskan dengan diagram.</small></a>",
+ "<a href=\"strategy.html\"><b>2章 戦略ガイド</b><small>ルールを覚えたら次はここ。点差で考える土台、タイルの内訳、埋まりにくい穴、序盤・中盤・終盤の方針、よくある失敗、用語集。</small></a>": "<a href=\"strategy.html\"><b>Bab 2: Strategi</b><small>Setelah tahu aturannya, lanjut ke sini: berpikir dalam selisih poin, komposisi ubin, lubang yang sulit diisi, rencana tiap fase, kesalahan umum, dan glosarium.</small></a>",
+ "<a href=\"ai_tips.html\"><b>3章 強いAIに学ぶコツ</b><small>強いAI同士の対局を集計して分かった、初心者がまねしやすい打ち方。</small></a>": "<a href=\"ai_tips.html\"><b>Bab 3: Pelajaran dari AI</b><small>Kebiasaan dari permainan AI kuat yang mudah ditiru pemula, didukung angka.</small></a>",
+ "<a href=\"quiz.html\"><b>4章 次の一手クイズ</b><small>入門編から実戦編まで。AIならどこに置くかを当てて、解説を読みます。</small></a>": "<a href=\"quiz.html\"><b>Bab 4: Kuis Langkah Berikutnya</b><small>Dari pemula sampai mahir. Tebak di mana AI akan meletakkan ubin, lalu baca penjelasannya.</small></a>",
+ "<a href=\"play.html\"><b>仕上げ AIと対戦</b><small>初心者モードで対戦すると、自分の手のあとにAIならどこに置いたかと何点損したかが出ます。「読み」ボタンでは、深層学習のAIが見た勝率と形勢も確かめられます。</small></a>": "<a href=\"play.html\"><b>Langkah terakhir: Lawan AI</b><small>Dalam mode pemula, setelah setiap langkah Anda terlihat di mana AI akan meletakkan ubin dan berapa poin yang hilang. Tombol Bacaan menunjukkan penilaian AI pembelajaran mendalam atas posisi dan peluang menang Anda.</small></a>",
+ "急ぐ人は、1章のあと2章の「まず覚える5つ」だけ読んで、4章の入門編に進んでもかまいません。慣れてきたら3章と4章の実戦編へ。": "Terburu-buru? Setelah bab 1, baca hanya \"Lima hal yang perlu dipelajari dulu\" di bab 2 lalu ke set pemula di bab 4. Kembali ke bab 3 dan kuis mahir nanti."
+}

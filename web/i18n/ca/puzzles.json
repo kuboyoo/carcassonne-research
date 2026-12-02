@@ -1,0 +1,316 @@
+{
+ "s0t48": {
+  "src": "a2ad5aefb9f1",
+  "title": "Tancar la ciutat o el camí?",
+  "prompt": "Sou Blau. Heu tret una peça amb una vora de ciutat i un encreuament. Aquesta peça pot completar la vostra ciutat o el vostre camí.",
+  "explain": [
+   "La resposta és tancar la ciutat on teniu dos seguidors. Comptant la peça que col·loqueu, esdevé una ciutat de 8 peces amb 2 escuts, que val (8 + 2) × 2 = 20 punts en el moment de completar-se. A més, tornen tots dos seguidors.",
+   "Les altres tres jugades col·loquen la peça a la mateixa casella amb rotacions diferents. Totes tanquen el camí de 3 peces a 4 peces, per 4 punts.",
+   "Completar la ciutat també dona al final 3 punts al pagès del prat que la toca (aquí, Vermell). Fins i tot restant-ho, tancar la ciutat és molt millor."
+  ],
+  "lesson": "Quan podeu completar més d’una cosa, compareu primer els punts. Una ciutat completada fa 2 per peça (i 2 per escut); un camí, 1 per peça.",
+  "notes": [
+   "Es completa la ciutat de 8 peces per 20 punts. Tornen tots dos seguidors.",
+   "Es completa el camí per 4 punts. La ciutat gran queda incompleta.",
+   "Es completa el camí per 4 punts. La ciutat gran queda incompleta.",
+   "Es completa el camí per 4 punts. La ciutat gran queda incompleta."
+  ]
+ },
+ "s18t15": {
+  "src": "383f41c411b2",
+  "title": "Una ciutat sense amo",
+  "prompt": "Sou Vermell. Al tauler hi ha un tros petit de ciutat que encara no ha ocupat ningú.",
+  "explain": [
+   "Si tapeu aquesta ciutat amb la peça que heu tret, completeu una ciutat de 2 peces. Poseu un seguidor a la part de ciutat de la vostra peça i feu 4 punts a l’acte.",
+   "Un seguidor en una ciutat completada torna de seguida, així que fer-lo servir no costa res. Podríeu col·locar la peça igual i posar un pagès al prat, però un pagès no torna fins que acaba la partida.",
+   "Quan a una ciutat lliure li falta una peça per completar-se, la jugada bàsica és posar-hi el seguidor i quedar-se els punts."
+  ],
+  "lesson": "Poseu un seguidor en una ciutat o un camí mentre el completeu: puntueu i el seguidor torna de seguida. Els punts són pràcticament gratis.",
+  "notes": [
+   "Es completa la ciutat petita per 4 punts. El seguidor torna de seguida.",
+   "Un pagès al prat. Val 3 punts de moment, i el seguidor no torna mai.",
+   "Comença una ciutat nova. Encara necessita més peces per completar-se.",
+   "Només col·loca la peça. Cap punt."
+  ]
+ },
+ "s0t58": {
+  "src": "52c8e2fa0ce8",
+  "title": "On construir el monestir?",
+  "prompt": "Sou Blau, cap al final de la partida. Heu tret un monestir amb camí. Teniu 2 seguidors a la mà.",
+  "explain": [
+   "Un monestir es completa quan les 8 caselles del voltant són plenes, i fa 9 punts. Si queda incomplet al final, fa 1 + el nombre de peces del voltant.",
+   "A la casella correcta, 7 de les caselles del voltant ja són plenes, així que el monjo val 8 punts només col·locar-lo, i una peça més el completa. L’altra candidata només té 4 veïnes plenes, i tan a prop del final probablement no s’omplirà.",
+   "Col·locar-lo aquí també connecta el prat del vostre pagès amb el prat del pagès de Vermell, i els pagesos queden 1 contra 1. Amb empat tots dos jugadors puntuen sencer, així que també guanyeu el prat de 6 punts."
+  ],
+  "lesson": "Construïu els monestirs on el voltant ja és ple. Així el monjo gairebé segur que puntua.",
+  "notes": [
+   "Amb monjo. Val 8 punts ara, i una peça més el completa (9).",
+   "Mateix lloc, però sense monjo. Només guanyeu el prat empatat.",
+   "Un lloc amb només 4 veïnes plenes. Val 5 punts de moment."
+  ]
+ },
+ "s9t30": {
+  "src": "fc97248c6013",
+  "title": "Un sol seguidor",
+  "prompt": "Sou Blau i us queda un sol seguidor a la mà. Heu tret una peça amb ciutat en una sola vora.",
+  "explain": [
+   "Fa ganes de començar una ciutat nova, però la resposta és no col·locar cap seguidor i tancar la vostra ciutat de 3 peces.",
+   "Comptant la peça que col·loqueu, esdevé una ciutat de 4 peces amb 2 escuts: (4 + 2) × 2 = 12 punts. A més, torna el seguidor de la ciutat, així que en tindreu 2 a la mà.",
+   "Les altres jugades fan servir l’últim seguidor per començar una ciutat nova. Això només val 1 punt de moment, i el seguidor queda encallat fins que es completi la ciutat."
+  ],
+  "lesson": "Quan aneu curts de seguidors, recupereu-los completant alguna cosa. Els punts i els seguidors tornen junts.",
+  "notes": [
+   "Es completa la ciutat per 12 punts i torna el seguidor. El pagès de Vermell en guanya 3, però val la pena.",
+   "Comença una ciutat nova amb l’últim seguidor. Val 1 punt de moment.",
+   "Comença una ciutat nova amb l’últim seguidor. Val 1 punt de moment.",
+   "Comença una ciutat nova amb l’últim seguidor. Val 1 punt de moment."
+  ]
+ },
+ "s23t43": {
+  "src": "c1da2a605fdd",
+  "title": "Aprofitar un monestir amb camí",
+  "prompt": "Sou Vermell. Heu tret un monestir amb camí. El vostre camí ja fa 7 peces. Teniu 1 seguidor a la mà.",
+  "explain": [
+   "A la casella correcta, el camí del monestir tanca l’extrem del vostre camí de 7 peces i completa un camí de 8 peces per 8 punts.",
+   "Alhora podeu posar un monjo al monestir. Hi ha 7 caselles plenes al voltant d’aquest lloc, així que val 8 punts. Encara que gasteu l’últim seguidor, el del camí torna, de manera que el torn següent encara tindreu un seguidor.",
+   "Podríeu col·locar a la casella del costat i quedar-vos només el monestir, però el camí quedaria incomplet. Busqueu llocs on una sola peça us doni dues coses."
+  ],
+  "lesson": "Un lloc on una sola peça completa alguna cosa i alhora us deixa col·locar un seguidor nou és especialment fort.",
+  "notes": [
+   "Es completa el camí per 8 punts, i el monjo en val 8 més.",
+   "Es completa el camí per 8 punts. El monestir queda buit.",
+   "El monestir val 8 punts, però el camí queda incomplet."
+  ]
+ },
+ "s29t30": {
+  "src": "18a0e2dd6406",
+  "title": "Una ciutat que podeu completar ara mateix",
+  "prompt": "Sou Blau. Heu tret una peça amb ciutat en una sola vora. A l’esquerra hi ha una ciutat amb escut i el vostre seguidor, a una peça de tancar-se.",
+  "explain": [
+   "La resposta és tancar la ciutat de l’esquerra. Comptant la peça que col·loqueu, es completa una ciutat de 4 peces amb 1 escut, que fa (4 + 1) × 2 = 10 punts de cop.",
+   "No teníeu seguidors a la mà, però el seguidor de la ciutat completada torna, així que podeu tornar a col·locar a partir del torn següent.",
+   "Les altres jugades només fan créixer una ciutat una peça i no puntuen res aquest torn."
+  ],
+  "lesson": "Primer, busqueu alguna cosa que pugueu completar ara mateix. Puntueu i, a més, el seguidor torna.",
+  "notes": [
+   "Es completa la ciutat de 4 peces amb 1 escut per 10 punts. El seguidor torna.",
+   "Només fa créixer una ciutat una peça. 0 punts aquest torn.",
+   "Només fa créixer una ciutat una peça. 0 punts aquest torn.",
+   "Només fa créixer una ciutat una peça. 0 punts aquest torn."
+  ]
+ },
+ "s33t32": {
+  "src": "1e2cea964761",
+  "title": "Quan no teniu seguidors",
+  "prompt": "Sou Blau. Heu tret una peça amb una vora de ciutat i una bifurcació de tres camins. Ni vosaltres ni el rival teniu seguidors a la mà.",
+  "explain": [
+   "La resposta és tancar la ciutat amb escut on teniu el seguidor. Es completa la ciutat de 3 peces amb 1 escut per (3 + 1) × 2 = 8 punts, i torna un seguidor.",
+   "Sense seguidors no podeu començar ciutats ni camins nous. Completar alguna cosa per recuperar-ne un és la solució més ràpida.",
+   "Col·locar a l’extrem del camí del rival completa el camí de Vermell i li dona 3 punts."
+  ],
+  "lesson": "Quan no tingueu seguidors a la mà, completeu una construcció on tingueu un seguidor per recuperar-lo.",
+  "notes": [
+   "Es completa la ciutat de 3 peces amb 1 escut per 8 punts. Torna un seguidor.",
+   "Només completa un camí curt sense amo. 0 punts.",
+   "Completa el camí del rival i li dona 3 punts.",
+   "No completa res. 0 punts aquest torn."
+  ]
+ },
+ "s44t24": {
+  "src": "9025928713f2",
+  "title": "Completar el monestir o la ciutat?",
+  "prompt": "Sou Blau. Heu tret una peça amb una vora de ciutat i un camí corbat. 7 de les 8 caselles al voltant del vostre monestir són plenes, i la vostra ciutat petita també es pot tancar amb una peça més.",
+  "explain": [
+   "La resposta és omplir l’última casella al voltant del monestir. Es completa el monestir per 9 punts i torna el seguidor.",
+   "Tancar la ciutat petita també puntua, però és una ciutat de 2 peces sense escut, així que fa 2 × 2 = 4 punts. Els 9 punts del monestir són més.",
+   "Aquesta jugada també deixa només una casella buida al voltant de l’altre monestir vostre, just a sota."
+  ],
+  "lesson": "Quan podeu completar dues coses, compareu els punts. Un monestir completat val 9.",
+  "notes": [
+   "Es completa el monestir per 9 punts. Torna el seguidor.",
+   "Es completa la ciutat de 2 peces per 4 punts.",
+   "Només fa créixer una ciutat. 0 punts aquest torn.",
+   "Només fa créixer un camí. 0 punts aquest torn."
+  ]
+ },
+ "s60t17": {
+  "src": "fa7495778ae6",
+  "title": "Feu que la ciutat del rival no es pugui acabar",
+  "prompt": "Sou Vermell i no teniu seguidors a la mà. A prop de la part de dalt del tauler, Blau té seguidors en dues ciutats. La de la dreta (2 peces, 1 escut) només necessita una peça més per completar-se.",
+  "explain": [
+   "La resposta és col·locar la peça just a sota de la ciutat de Blau de dalt a l’esquerra, allargant aquella ciutat cap a la casella buida de la seva dreta. Aquella casella necessitarà llavors una peça amb camí a dalt, ciutat a la dreta, prat a baix i ciutat a l’esquerra, i a la pila no en queda cap amb aquesta forma.",
+   "Aquella casella era l’última obertura de la ciutat de Blau de la dreta. Abans de la vostra jugada, 2 peces de la pila la podien omplir, i si Blau en treia una completaria la ciutat i recuperaria els punts i el seguidor. Després d’aquesta jugada, ni la ciutat de la dreta ni la ciutat allargada de dalt a l’esquerra no es podran completar mai. Els 2 seguidors de Blau es queden al tauler fins al final.",
+   "La ciutat de dalt a l’esquerra creix una peça, però una ciutat incompleta val 1 punt per peça al final, així que la previsió de Blau només puja 1. Les altres opcions només allarguen una peça una de les ciutats petites de Vermell. Quan no teniu seguidors i teniu poques maneres de puntuar, una col·locació que atura les ciutats i els seguidors del rival funciona bé."
+  ],
+  "lesson": "Convertiu l’obertura d’una ciutat del rival en una casella que cap peça restant pugui omplir, i aquella ciutat no es completarà mai. Els seus seguidors tampoc no tornaran.",
+  "notes": [
+   "Ara cap de les dues ciutats de Blau es pot completar. Els 2 seguidors de Blau no tornen mai.",
+   "Allarga una ciutat de Vermell una peça (2 vores obertes). A la ciutat de Blau encara li falta una peça per completar-se.",
+   "Allarga una ciutat de Vermell una peça (2 vores obertes). A la ciutat de Blau encara li falta una peça per completar-se.",
+   "Allarga una ciutat de Vermell una peça (2 vores obertes). A la ciutat de Blau encara li falta una peça per completar-se."
+  ]
+ },
+ "s93t44": {
+  "src": "25cdb722620d",
+  "title": "Feu créixer una ciutat tancant-ne les obertures",
+  "prompt": "Sou Blau i no teniu seguidors a la mà. Heu tret una peça de ciutat en diagonal amb escut. Blau té seguidors en dues ciutats: una a dalt a l’esquerra (2 peces, 1 escut) i una a baix (3 peces, 1 escut).",
+  "explain": [
+   "La resposta és col·locar la peça just a l’esquerra de la ciutat de dalt a l’esquerra. Aquella casella tenia vores de ciutat a dos costats, i només 5 peces de la pila hi podien encaixar. La peça que heu tret n’és una.",
+   "La ciutat de dalt a l’esquerra passa a tenir 4 peces i 2 escuts. També absorbeix un tros de ciutat lliure de sota, i les seves vores obertes baixen de 2 a 1. A la pila hi ha 13 peces que encaixen a l’última obertura, així que la compleció és a prop.",
+   "Col·locar la peça a la ciutat de baix també la deixa amb 4 peces i 2 escuts, però conserva 4 vores obertes i queda lluny de completar-se. Sense seguidors a la mà, surt a compte fer créixer la ciutat que podeu acabar aviat i recuperar el seguidor."
+  ],
+  "lesson": "Quan la mateixa peça pot allargar una ciutat en diversos llocs, trieu el que redueix les vores obertes (omplint el forat incòmode on encaixen poques peces). La ciutat s’acosta a la compleció, i els punts i el seguidor tornen abans.",
+  "notes": [
+   "La ciutat de dalt a l’esquerra passa a 4 peces, 2 escuts, amb només 1 vora oberta (hi encaixen 13 peces).",
+   "La ciutat de baix passa a 4 peces, 2 escuts, encara amb 4 vores obertes.",
+   "La ciutat de baix passa a 4 peces, 2 escuts, encara amb 4 vores obertes.",
+   "La ciutat de baix passa a 4 peces, 2 escuts, encara amb 4 vores obertes."
+  ]
+ },
+ "s81t29": {
+  "src": "ca6b2d02f747",
+  "title": "Mateixa casella, cap a on girar-la?",
+  "prompt": "Sou Vermell i us queda un seguidor a la mà. Heu tret una peça amb ciutat en una cantonada i un camí corbat. A dalt a la dreta hi ha un tros de ciutat d’una peça que no ha ocupat ningú.",
+  "explain": [
+   "La resposta és enganxar la peça al tros de ciutat de dalt a la dreta, fent una ciutat de 2 peces, i posar-hi el seguidor. Gireu la peça de manera que l’obertura de la ciutat doni a la casella buida de dalt, on no hi ha altres peces al voltant.",
+   "La casella de dalt només té una condició, una vora de ciutat, així que hi encaixen 23 peces de la pila. Si gireu la mateixa peça perquè l’obertura doni cap avall, la casella de sota té condicions a tres costats (dalt, baix i esquerra), i només hi encaixen 3 peces. Un seguidor en una ciutat difícil d’acabar passa molt de temps fora de la mà.",
+   "Podríeu col·locar la peça igual sense seguidor, o allargar una peça la ciutat de Vermell de dalt a l’esquerra, però en tots dos casos perdeu l’oportunitat d’ocupar una ciutat nova amb l’últim seguidor."
+  ],
+  "lesson": "A la mateixa casella, la rotació canvia com de fàcil és acabar una ciutat. Orienteu l’obertura de la ciutat cap a un espai obert amb poques peces al voltant: hi encaixaran més peces i es tancarà més fàcilment.",
+  "notes": [
+   "Seguidor en una ciutat de 2 peces, amb l’obertura cap a la casella oberta de dalt (hi encaixen 23 peces).",
+   "Mateixa col·locació sense seguidor. La ciutat queda lliure.",
+   "Allarga la ciutat de Vermell de dalt a l’esquerra fins a 2 peces. Sense seguidor.",
+   "Seguidor en una ciutat de 2 peces, amb l’obertura cap a la casella de sota (només hi encaixen 3 peces)."
+  ]
+ },
+ "s97t53": {
+  "src": "0f471a36e006",
+  "title": "Quedeu-vos la ciutat gran compartida",
+  "prompt": "Sou Vermell i no teniu seguidors a la mà. La ciutat gran de baix (9 peces, 4 escuts) té un seguidor vermell i un de blau. Just a sota hi ha una ciutat petita (2 peces, 1 escut) amb un seguidor vermell.",
+  "explain": [
+   "La resposta és col·locar la peça entre la ciutat gran i la ciutat petita de Vermell, unint-les. La ciutat lliure d’una peça del costat també s’hi uneix, i en surt una ciutat de 13 peces amb 5 escuts.",
+   "La ciutat unida té 2 seguidors vermells i 1 de blau. Una ciutat només la puntua qui hi té més seguidors, així que ara és només de Vermell. Encara que la partida acabés ara, una ciutat incompleta fa 1 per peça i 1 per escut, així que Vermell sol en treu 18 punts i Blau res. Abans de la jugada, tant Vermell com Blau havien de treure 13 punts de la ciutat de 9 peces i 4 escuts.",
+   "Les altres opcions només allarguen una peça una ciutat petita i lliure de la dreta."
+  ],
+  "lesson": "En una ciutat compartida, connecteu-hi una altra ciutat amb el vostre seguidor per obtenir la majoria. D’un empat (tots dos puntuen sencer), podeu deixar el rival sense res.",
+  "notes": [
+   "Fa una ciutat de 13 peces amb 5 escuts, 2 vermells contra 1 blau, així que només puntua Vermell. La previsió de Blau baixa 13.",
+   "Només allarga una ciutat lliure fins a 2 peces.",
+   "Només allarga una ciutat lliure fins a 2 peces.",
+   "Només allarga una ciutat lliure fins a 2 peces."
+  ]
+ },
+ "eg_1004_g2_p68": {
+  "src": "36b8f43f66b6",
+  "title": "Tanqueu el lloc de la remuntada",
+  "prompt": "Sou Vermell i cap jugador no té seguidors. El marcador és 52–39, i si la partida acabés ara seria 89–88, així que aneu davant per només un punt. Queden dues peces (un monestir i una ciutat amb camí). El rival en treu una, i l’altra us arriba a vosaltres com a última peça.",
+  "explain": [
+   "La resposta és posar el camí corbat a la vora dreta. No canvia cap punt, però la peça de ciutat amb camí ja no encaixa a la casella just a sobre.",
+   "Amb les altres jugades, si el rival treu la ciutat amb camí, la col·loca en aquella casella i acaba una ciutat petita. Aquella ciutat toca un prat amb el pagès de Blau (3 ciutats acabades), així que Blau en guanya 3 i guanya 91–89. Si treu el monestir encara guanyeu, així que les possibilitats són del 50%.",
+   "Després de la resposta, no queda cap remuntada sigui quina sigui la peça que tregui el rival, i la partida acaba 90–89 a favor vostre. Les possibilitats de guanyar són del 100%."
+  ],
+  "lesson": "Quan aneu davant al final, preocupeu-vos menys dels vostres punts i tanqueu primer els llocs on les peces restants del rival podrien girar la partida.",
+  "notes": [
+   "La peça de ciutat amb camí ja no hi pot anar a sobre, així que el lloc de la remuntada desapareix. 100% de guanyar.",
+   "No canvia cap punt. Si treu la ciutat amb camí, el prat de Blau en guanya 3 i perdeu. 50% de guanyar.",
+   "No canvia cap punt. Si treu la ciutat amb camí, el prat de Blau en guanya 3 i perdeu. 50% de guanyar."
+  ]
+ },
+ "eg_1002_g17_p68": {
+  "src": "5d40d46c00e4",
+  "title": "La ciutat petita guanya la gran",
+  "prompt": "Sou Vermell i no teniu seguidors a la mà. El marcador és 28–50, i si la partida acabés ara seria 68–82, així que aneu per darrere. Queden dues peces a la pila (vegeu la llista de sota). El rival en treu una, i l’altra us arriba a vosaltres com a última peça.",
+  "explain": [
+   "La resposta és acabar la ciutat petita de Vermell de prop de dalt (3 peces, 2 escuts). Passa a ser una ciutat de 4 peces i 2 escuts que val 12 punts, i el seguidor vermell que hi havia us torna a la mà. El camí de la peça nova també s’allarga cap a la dreta.",
+   "Si el rival treu la ciutat en diagonal amb escut, la vostra última peça és el camí corbat. Poseu-lo a l’extrem d’aquell camí (just a la dreta de la resposta) i col·loqueu-hi el seguidor que us ha tornat: un camí de 5 peces per 5 punts. A més, el prat petit del vostre pagès s’uneix a un prat al costat de dues ciutats acabades i suma 3 punts, així que la partida acaba 83–82 i guanyeu. Si el rival treu el camí corbat, l’última ciutat en diagonal no us dona res i perdeu 75–83. Les possibilitats de guanyar són del 50%.",
+   "Acabar la ciutat gran de Vermell de la vora esquerra (8 peces, 3 escuts) fa 22 punts de cop. Però aquella ciutat també toca prats amb pagesos de Blau, així que la previsió de Blau puja 6. La vostra última peça no pot preparar cap remuntada, i perdeu 83–88 surti la peça que surti."
+  ],
+  "lesson": "La compleció més gran no sempre és la correcta. Al final, tingueu en compte la via que us retorna un seguidor per a l’última peça i els punts que una compleció dona als pagesos del rival.",
+  "notes": [
+   "Acaba una ciutat de 4 peces i 2 escuts per 12. El seguidor torna per a l’última peça. 50% de guanyar.",
+   "Fa 22 punts de cop, però en dona 6 als pagesos de Blau. Perdeu surti la peça que surti.",
+   "Només suma 1 punt a la previsió. No hi ha manera de preparar una remuntada."
+  ]
+ },
+ "eg_1001_g35_p68": {
+  "src": "7c1c6c03e484",
+  "title": "Protegiu el lloc d’unió",
+  "prompt": "Sou Vermell i cap jugador no té seguidors. El marcador és 43–57, i si la partida acabés ara seria 79–83, així que aneu per darrere. La vostra peça té ciutat en un sol costat. Queden dues peces (un camí corbat i una ciutat amb camí); el rival en treu una, i l’altra us arriba a vosaltres com a última peça.",
+  "explain": [
+   "La resposta és la casella just a sota de l’extrem dret de la ciutat petita de Vermell (3 peces). No canvia cap punt, però el camí corbat ja no encaixa a la casella buida just a la seva esquerra (entre la ciutat petita de Vermell i la ciutat gran de Blau).",
+   "Si el rival treu el camí corbat, la vostra última peça és la ciutat amb camí. Poseu-la en aquella casella buida: la ciutat de Vermell s’uneix a la ciutat de 7 peces de Blau i en surt una ciutat d’11 peces amb un seguidor vermell i un de blau. Amb els mateixos seguidors tots dos jugadors puntuen sencer, així que Vermell passa de 4 a 15 (+11) i Blau de 10 a 15 (+5). La partida acaba 90–88 a favor vostre. Si el rival treu la ciutat amb camí, l’últim camí corbat no pot fer res i perdeu 79–83. Les possibilitats de guanyar són del 50%.",
+   "Amb les altres jugades, si el rival treu el camí corbat, el col·loca a la casella de la resposta i la ciutat amb camí ja no encaixa a la casella buida. Perdeu surti la peça que surti."
+  ],
+  "lesson": "Un lloc on podeu unir-vos a la ciutat gran del rival és la llavor d’una remuntada final. Comproveu les peces restants i doneu-li una forma que el rival no pugui bloquejar.",
+  "notes": [
+   "El camí corbat ja no pot omplir la casella buida, així que la vostra última peça pot unir les ciutats. 50% de guanyar.",
+   "Una peça més al voltant d’un monestir per 1 punt. El lloc d’unió queda bloquejat i perdeu surti la peça que surti.",
+   "Una peça més al voltant d’un monestir per 1 punt. El lloc d’unió queda bloquejat i perdeu surti la peça que surti."
+  ]
+ },
+ "eg_1001_g26_p68": {
+  "src": "6c6778dc1f68",
+  "title": "Primer, ajunteu dos pagesos",
+  "prompt": "Sou Vermell i cap jugador no té seguidors. El marcador és 30–41, i si la partida acabés ara seria 66–73, així que aneu per darrere. La vostra peça és un monestir amb camí (no teniu seguidor per col·locar). Queden dues peces; el rival en treu una, i l’altra us arriba a vosaltres com a última peça.",
+  "explain": [
+   "La resposta és el lloc de dalt a l’esquerra que uneix dos prats on Vermell té pagesos. El prat unit té ara dos pagesos vermells. Encara no canvia cap punt.",
+   "Si el rival treu la peça tota de ciutat, la vostra última peça és el camí corbat. Col·loqueu-lo just a l’esquerra de la resposta: uneix el vostre prat de dos pagesos amb el prat just de sota, on Blau té un pagès (2 ciutats acabades, 6 punts). Un prat només el puntua qui hi té més pagesos, així que el prat unit (3 ciutats acabades, 9 punts) és només de Vermell. Vermell en guanya 3 i Blau en perd 6, i la partida acaba 69–67 a favor vostre. Si el rival treu el camí corbat, l’última peça de ciutat no pot fer res i perdeu 66–73. Les possibilitats de guanyar són del 50%.",
+   "Amb les altres jugades, ni tan sols un camí corbat final pot prendre el prat de Blau, i perdeu 66–73 surti la peça que surti."
+  ],
+  "lesson": "Els pagesos són qüestió de nombre. Encara que no us quedin seguidors, primer ajunteu els vostres pagesos en un sol prat; després l’última peça pot prendre el prat del rival.",
+  "notes": [
+   "Uneix els prats dels pagesos de Vermell en un de sol amb 2 pagesos. Llavors un camí corbat final pren el prat de Blau. 50% de guanyar.",
+   "La previsió no canvia, i no hi ha manera de preparar una remuntada.",
+   "La previsió no canvia, i no hi ha manera de preparar una remuntada."
+  ]
+ },
+ "eg_1002_g11_p67": {
+  "src": "545c84dc32d0",
+  "title": "L’últim seguidor, per a la majoria del prat",
+  "prompt": "Sou Blau, amb 1 seguidor a la mà (Vermell no en té cap). Aneu davant 33–31, però si la partida acabés ara perdríeu 70–78. El prat gran (4 ciutats acabades, 12 punts) té un pagès vermell i un de blau. Queden dues peces; el rival en treu una, i l’altra us arriba a vosaltres com a última peça.",
+  "explain": [
+   "La resposta és col·locar el camí corbat al prat petit de l’esquerra i posar-hi l’últim seguidor com a pagès. Aquell prat encara no toca cap ciutat acabada, així que de moment val 0.",
+   "Si el rival treu la peça de ciutat estreta, la vostra última peça és el monestir. Col·loqueu-lo just a sobre de la resposta: el vostre prat s’uneix al prat gran, que ara té 2 pagesos blaus i 1 de vermell. Els seus 12 punts són només per a Blau, la previsió de Vermell baixa 12 i la partida acaba 70–66 per a Blau. Si el rival treu el monestir, l’última ciutat estreta no pot fer res i perdeu 71–79. Les possibilitats de guanyar són del 50%.",
+   "Posar el seguidor al camí suma 4 a la previsió, però el prat gran continua empatat 1 a 1, i perdeu surti la peça que surti."
+  ],
+  "lesson": "Gasteu l’últim seguidor a prendre la majoria d’un prat gran empatat, no en uns quants punts de camí.",
+  "notes": [
+   "Ara hi ha un pagès, així que l’últim monestir pot unir-se al prat gran. 50% de guanyar.",
+   "Seguidor al camí, +4 de previsió. El prat continua empatat i perdeu surti la peça que surti.",
+   "Una peça més al voltant dels dos monestirs, +1 cadascun. Perdeu surti la peça que surti."
+  ]
+ },
+ "hg_32fb2c41_p68": {
+  "src": "70640b4291a5",
+  "title": "L’últim seguidor: al monestir?",
+  "prompt": "Aquest problema surt d’una partida contra una persona. Sou Vermell, amb 1 seguidor a la mà (Blau també en té 1). El marcador és 58–53, però si la partida acabés ara perdríeu 93–107. Heu tret un monestir sense camí. Queden dues peces (un camí corbat i una peça amb una vora de ciutat); el rival en treu una, i l’altra us arriba a vosaltres com a última peça.",
+  "explain": [
+   "La resposta és col·locar el monestir a la casella buida de dalt a la dreta (4 de les 8 veïnes ja són plenes) i posar-hi l’últim seguidor com a monjo. El monjo sol ja val 5 punts.",
+   "La clau és la casella buida dues posicions a l’esquerra. Si l’última peça és un camí corbat i el col·loqueu allà, el vostre prat s’uneix i guanya 15 punts (el prat de Blau en guanya 3). Si el rival treu la peça de ciutat, el camí corbat us arriba a vosaltres. Amb el monjo, la partida acaba 116–110 (116–113 encara que el rival posi l’últim seguidor en una ciutat) i remunteu per guanyar. Si el rival treu el camí corbat, l’última peça de ciutat no pot unir el prat i perdeu 101–107. Les possibilitats de guanyar són del 50%.",
+   "Si col·loqueu el monestir a la mateixa casella però us guardeu el seguidor, unir el prat de la mateixa manera acaba 111–113 després que el rival posi l’últim seguidor en una ciutat. Sense els 5 punts del monjo us en falten 2, i perdeu surti la peça que surti. A la partida real, el jugador va continuar sense col·locar el seguidor aquí."
+  ],
+  "lesson": "Al final, un seguidor que queda a la mà fa 0 punts. Fins i tot uns quants punts segurs poden ser la diferència d’una remuntada.",
+  "notes": [
+   "Monjo, +5. Si el rival treu la peça de ciutat, l’últim camí corbat uneix el vostre prat i guanyeu. 50% de guanyar.",
+   "Mateixa casella però sense seguidor. Unir el prat us deixa a 2 punts, i perdeu surti la peça que surti.",
+   "Monjo a la casella buida de baix. Perdeu surti la peça que surti (0% de guanyar)."
+  ]
+ },
+ "hg_0165c01d_p70": {
+  "src": "118c1d690aba",
+  "title": "Última peça, últim seguidor",
+  "prompt": "Aquest problema surt d’una partida contra una persona. Sou Vermell, amb 1 seguidor a la mà (Blau no en té cap). El marcador és 59–28, i si la partida acabés ara aniríeu davant 95–84, així que la victòria ja està decidida. Heu tret l’última peça de la partida, un camí corbat.",
+  "explain": [
+   "La resposta és col·locar el camí corbat a la casella buida de dalt a la dreta i posar l’últim seguidor al prat com a pagès. Només col·locar la peça suma 2 al vostre camí i 1 al vostre monestir. El prat del pagès toca una ciutat acabada, així que són 3 més. La partida acaba 101–84, amb 17 punts de diferència.",
+   "Després de l’última peça no hi ha més torns. Un seguidor que queda a la mà fa 0 punts, però un seguidor al tauler puntua al final de la partida si hi teniu la majoria, fins i tot en un camí, ciutat o monestir incomplet, o en un prat. Si hi ha lloc per posar-lo, és millor col·locar-lo.",
+   "A la mateixa casella sense seguidor, la partida acaba 98–84 (14 punts). Posar el seguidor en un camí a la casella buida de baix a l’esquerra acaba 99–84 (15 punts). A la partida real, el jugador va acabar sense col·locar el seguidor."
+  ],
+  "lesson": "Fins i tot amb l’última peça, col·loqueu el seguidor que tingueu a la mà. Un seguidor sense col·locar al final fa 0 punts.",
+  "notes": [
+   "Mateixa casella amb pagès, +3. Acaba amb 17 punts de diferència.",
+   "Mateixa casella, sense seguidor. Acaba amb 14 punts de diferència.",
+   "Seguidor de camí a la casella buida de baix a l’esquerra. Acaba amb 15 punts de diferència."
+  ]
+ }
+}

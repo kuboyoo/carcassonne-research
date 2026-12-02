@@ -1,0 +1,316 @@
+{
+ "s0t48": {
+  "src": "a2ad5aefb9f1",
+  "title": "A várost vagy az utat zárd le?",
+  "prompt": "Kék vagy. Városszéllel és kereszteződéssel ellátott lapkát húztál. Ez a lapka a városodat vagy az utadat is lezárhatja.",
+  "explain": [
+   "A helyes válasz a város lezárása, ahol két követőd áll. A letett lapkával együtt 8 lapkás, 2 címeres város lesz belőle, amely a lezáráskor (8 + 2) × 2 = 20 pontot ér. Mindkét követő vissza is jön.",
+   "A másik három lépés ugyanarra a mezőre teszi a lapkát, más forgatással. Mindegyik 4 lapkánál zárja le a 3 lapkás utat, 4 pontért.",
+   "A város lezárása a vele érintkező mezőn álló földművesnek (itt Pirosnak) is 3 pontot ad a játék végén. Ezt levonva is sokkal jobb a város lezárása."
+  ],
+  "lesson": "Ha több dolgot is lezárhatsz, először a pontokat hasonlítsd össze. A lezárt város lapkánként 2 pont (és címerenként 2), az út lapkánként 1.",
+  "notes": [
+   "A 8 lapkás város lezárul, 20 pont. Mindkét követő visszajön.",
+   "Az út lezárul, 4 pont. A nagy város befejezetlen marad.",
+   "Az út lezárul, 4 pont. A nagy város befejezetlen marad.",
+   "Az út lezárul, 4 pont. A nagy város befejezetlen marad."
+  ]
+ },
+ "s18t15": {
+  "src": "383f41c411b2",
+  "title": "Gazdátlan város",
+  "prompt": "Piros vagy. A táblán van egy kis városdarab, amelyet még senki sem foglalt el.",
+  "explain": [
+   "Ha a húzott lapkával lezárod azt a várost, egy 2 lapkás város készül el. Tegyél követőt a lapkád városrészére, és azonnal 4 pontot kapsz.",
+   "A lezárt városban álló követő azonnal visszajön, így a használata semmibe sem kerül. Ugyanígy letehetnéd a lapkát, és helyette földművest tehetnél a mezőre, de a földműves csak a játék végén jön vissza.",
+   "Ha egy gazdátlan város egy lapkára van a lezárástól, az alaplépés az, hogy követőt teszel rá, és egyszerűen elviszed a pontokat."
+  ],
+  "lesson": "Tegyél követőt a városra vagy útra, amikor lezárod: pontot kapsz, és a követő azonnal visszajön. A pont gyakorlatilag ingyen van.",
+  "notes": [
+   "A kis város lezárul, 4 pont. A követő azonnal visszajön.",
+   "Földműves a mezőn. Egyelőre 3 pontot ér, és a követő sosem jön vissza.",
+   "Új várost kezd. Még több lapka kell a lezárásához.",
+   "Csak leteszi a lapkát. Nincs pont."
+  ]
+ },
+ "s0t58": {
+  "src": "52c8e2fa0ce8",
+  "title": "Hová építsd a kolostort?",
+  "prompt": "Kék vagy, a játék vége felé. Utas kolostort húztál. 2 követő van a kezedben.",
+  "explain": [
+   "A kolostor akkor zárul le, ha mind a 8 szomszédos mező foglalt, és ekkor 9 pontot ér. Ha a végén befejezetlen, 1 + a körülötte lévő lapkák számát éri.",
+   "A helyes helyen már 7 szomszédos mező foglalt, így a szerzetes a lerakáskor 8 pontot ér, és egy újabb lapka lezárja. A másik jelöltnek csak 4 szomszédja foglalt, és ilyen későn valószínűleg nem telik meg.",
+   "Ide téve a földművesedet tartalmazó mezőt Piros földművesének mezőjével is összeköti, így a földművesek 1:1 arányban állnak. Döntetlennél mindketten a teljes pontot kapják, így a 6 pontos mezőt te is megkapod."
+  ],
+  "lesson": "Oda építs kolostort, ahol a környéke már tele van. Így a szerzetes szinte biztosan pontot szerez.",
+  "notes": [
+   "Szerzetessel. Most 8 pontot ér, és egy újabb lapka lezárja (9).",
+   "Ugyanaz a hely, de szerzetes nélkül. Csak a döntetlen mezőt nyered.",
+   "Olyan hely, ahol csak 4 szomszéd foglalt. Egyelőre 5 pontot ér."
+  ]
+ },
+ "s9t30": {
+  "src": "fc97248c6013",
+  "title": "Egy követő maradt",
+  "prompt": "Kék vagy, egy követő van a kezedben. Csak egy oldalán várost tartalmazó lapkát húztál.",
+  "explain": [
+   "Csábító új várost kezdeni, de a helyes válasz az, hogy nem teszel követőt, és lezárod a 3 lapkás városodat.",
+   "A letett lapkával együtt 4 lapkás, 2 címeres város lesz belőle: (4 + 2) × 2 = 12 pont. A városban álló követő is visszajön, így 2 lesz a kezedben.",
+   "A többi lépés az utolsó követődet egy új város kezdésére használja. Ez egyelőre csak 1 pontot ér, és a követő beragad, amíg a város le nem zárul."
+  ],
+  "lesson": "Ha kevés a követőd, szerezd vissza őket egy terület lezárásával. A pontok és a követők együtt jönnek vissza.",
+  "notes": [
+   "A város lezárul, 12 pont, és a követő visszajön. Piros földművese 3 pontot kap, de így is megéri.",
+   "Új várost kezd az utolsó követőddel. Egyelőre 1 pontot ér.",
+   "Új várost kezd az utolsó követőddel. Egyelőre 1 pontot ér.",
+   "Új várost kezd az utolsó követőddel. Egyelőre 1 pontot ér."
+  ]
+ },
+ "s23t43": {
+  "src": "c1da2a605fdd",
+  "title": "Az utas kolostor kihasználása",
+  "prompt": "Piros vagy. Utas kolostort húztál. Az utad már 7 lapkás. 1 követő van a kezedben.",
+  "explain": [
+   "A helyes mezőn a kolostor útja lezárja a 7 lapkás utad végét, így egy 8 lapkás út készül el 8 pontért.",
+   "Ugyanakkor szerzetest is tehetsz a kolostorra. E hely körül 7 mező foglalt, így 8 pontot ér. Bár az utolsó követődet használod el, az úton álló követő visszajön, így a következő körben is lesz követőd.",
+   "Tehetnéd a szomszédos mezőre is, és csak a kolostort vinnéd el, de akkor az út befejezetlen maradna. Keress olyan helyeket, ahol egy lapkával két dolgot nyersz."
+  ],
+  "lesson": "Különösen erős az a hely, ahol egyetlen lapka lezár valamit, és közben új követőt is letehetsz.",
+  "notes": [
+   "Az út lezárul, 8 pont, és a szerzetes további 8 pontot ér.",
+   "Az út lezárul, 8 pont. A kolostor üresen marad.",
+   "A kolostor 8 pontot ér, de az út befejezetlen marad."
+  ]
+ },
+ "s29t30": {
+  "src": "18a0e2dd6406",
+  "title": "Azonnal lezárható város",
+  "prompt": "Kék vagy. Csak egy oldalán várost tartalmazó lapkát húztál. Balra egy címeres város áll a követőddel, egy lapkára a lezárástól.",
+  "explain": [
+   "A helyes válasz a bal oldali város lezárása. A letett lapkával együtt egy 4 lapkás, 1 címeres város készül el, amely azonnal (4 + 1) × 2 = 10 pontot ér.",
+   "Nem volt követő a kezedben, de a lezárt városban álló követő visszajön, így a következő körödtől újra lehelyezhetsz.",
+   "A többi lépés csak egy lapkával növel egy várost, és ebben a körben nem hoz pontot."
+  ],
+  "lesson": "Először keress valamit, amit most azonnal lezárhatsz. Pontot kapsz, és a követőd is visszajön.",
+  "notes": [
+   "A 4 lapkás, 1 címeres város lezárul, 10 pont. A követő visszajön.",
+   "Csak egy lapkával növel egy várost. Ebben a körben 0 pont.",
+   "Csak egy lapkával növel egy várost. Ebben a körben 0 pont.",
+   "Csak egy lapkával növel egy várost. Ebben a körben 0 pont."
+  ]
+ },
+ "s33t32": {
+  "src": "1e2cea964761",
+  "title": "Ha nincs követőd",
+  "prompt": "Kék vagy. Városszéllel és háromirányú elágazással ellátott lapkát húztál. Sem neked, sem az ellenfélnek nincs követő a kezében.",
+  "explain": [
+   "A helyes válasz a címeres város lezárása, ahol a követőd áll. A 3 lapkás, 1 címeres város (3 + 1) × 2 = 8 pontért lezárul, és egy követő visszajön.",
+   "Követő nélkül nem kezdhetsz új várost vagy utat. A leggyorsabb megoldás, ha lezársz valamit, és visszakapsz egyet.",
+   "Ha az ellenfél útjának végére teszed, lezárod Piros útját, és 3 pontot adsz neki."
+  ],
+  "lesson": "Ha nincs követő a kezedben, zárj le egy olyan területet, amelyen követőd áll, hogy visszakapj egyet.",
+  "notes": [
+   "A 3 lapkás, 1 címeres város lezárul, 8 pont. Egy követő visszajön.",
+   "Csak egy gazdátlan rövid utat zár le. 0 pont.",
+   "Lezárja az ellenfél útját, és 3 pontot ad neki.",
+   "Semmit sem zár le. Ebben a körben 0 pont."
+  ]
+ },
+ "s44t24": {
+  "src": "9025928713f2",
+  "title": "A kolostort vagy a várost zárd le?",
+  "prompt": "Kék vagy. Városszéllel és kanyarodó úttal ellátott lapkát húztál. A kolostorod körüli 8 mezőből 7 foglalt, és a kis városod is lezárható még egy lapkával.",
+  "explain": [
+   "A helyes válasz a kolostor körüli utolsó mező kitöltése. A kolostor 9 pontért lezárul, és a követő visszajön.",
+   "A kis város lezárása is pontot hoz, de az egy 2 lapkás, címer nélküli város, így 2 × 2 = 4 pont. A kolostor 9 pontja több.",
+   "Ez a lépés a közvetlenül alatta lévő másik kolostorod körül is csak egy üres mezőt hagy."
+  ],
+  "lesson": "Ha két dolgot is lezárhatsz, hasonlítsd össze a pontokat. A lezárt kolostor 9 pontot ér.",
+  "notes": [
+   "A kolostor lezárul, 9 pont. A követő visszajön.",
+   "A 2 lapkás város lezárul, 4 pont.",
+   "Csak egy várost növel. Ebben a körben 0 pont.",
+   "Csak egy utat növel. Ebben a körben 0 pont."
+  ]
+ },
+ "s60t17": {
+  "src": "fa7495778ae6",
+  "title": "Tedd lezárhatatlanná az ellenfél városát",
+  "prompt": "Piros vagy, nincs követő a kezedben. A tábla felső részén Kéknek két városban áll követője. A jobb oldali (2 lapka, 1 címer) már csak egy lapkára van a lezárástól.",
+  "explain": [
+   "A helyes válasz az, hogy a lapkát Kék bal felső városa alá teszed, így ez a város a tőle jobbra lévő üres mezőig nyúlik. Ahhoz a mezőhöz ekkor olyan lapka kellene, amelynek teteje út, jobb oldala város, alja mező, bal oldala város – és ilyen formájú lapka nem maradt a pakliban.",
+   "Ez a mező volt Kék jobb oldali városának utolsó nyílása. A lépésed előtt 2 lapka tölthette volna ki a pakliból, és ha Kék ilyet húz, lezárhatta volna a várost, megkapva a pontokat és a követőt. E lépés után sem a jobb oldali, sem a kibővült bal felső város nem zárulhat le soha. Kék 2 követője a végéig a táblán marad.",
+   "A bal felső város egy lapkával nő, de a befejezetlen város a végén lapkánként 1 pontot ér, így Kék várható pontszáma csak 1-gyel nő. A többi lehetőség csak Piros egyik kis városát bővíti egy lapkával. Ha nincs követőd, és kevés a pontszerzési lehetőség, jól működik az a lerakás, amely megállítja az ellenfél városait és követőit."
+  ],
+  "lesson": "Ha az ellenfél városának nyílását olyan mezővé alakítod, amelyet egy hátralévő lapka sem tölthet ki, az a város soha nem zárul le. A követői sem jönnek vissza.",
+  "notes": [
+   "Kék egyik városa sem zárulhat le már. Kék 2 követője sosem jön vissza.",
+   "Piros egyik városát bővíti egy lapkával (2 nyitott oldal). Kék városa továbbra is egy lapkára van a lezárástól.",
+   "Piros egyik városát bővíti egy lapkával (2 nyitott oldal). Kék városa továbbra is egy lapkára van a lezárástól.",
+   "Piros egyik városát bővíti egy lapkával (2 nyitott oldal). Kék városa továbbra is egy lapkára van a lezárástól."
+  ]
+ },
+ "s93t44": {
+  "src": "25cdb722620d",
+  "title": "Növeld a várost a nyílásai bezárásával",
+  "prompt": "Kék vagy, nincs követő a kezedben. Átlós, címeres városlapkát húztál. Kéknek két városban áll követője: a bal felsőben (2 lapka, 1 címer) és a lentiben (3 lapka, 1 címer).",
+  "explain": [
+   "A helyes válasz az, hogy a lapkát a bal felső város bal oldalára teszed. Annak a mezőnek két oldalán városszél volt, és csak 5 lapka illett bele a pakliból. A húzott lapka ezek egyike.",
+   "A bal felső város 4 lapkás, 2 címeres lesz. Egy alatta lévő gazdátlan városdarabot is magába olvaszt, és nyitott oldalai 2-ről 1-re csökkennek. A pakliban 13 lapka illik az utolsó nyílásba, így közel a lezárás.",
+   "Ha a lenti városhoz teszed a lapkát, az is 4 lapkás, 2 címeres lesz, de 4 nyitott oldala marad, és messze van a lezárástól. Ha nincs követő a kezedben, azt a várost érdemes növelni, amelyet hamar lezárhatsz, és visszakaphatod a követődet."
+  ],
+  "lesson": "Ha ugyanaz a lapka több helyen is bővíthet egy várost, azt válaszd, amely csökkenti a nyitott oldalakat (kitölti a kényes, kevés lapkába illő lyukat). A város közelebb kerül a lezáráshoz, a pontok és a követő hamarabb jönnek vissza.",
+  "notes": [
+   "A bal felső város 4 lapkás, 2 címeres lesz, mindössze 1 nyitott oldallal (13 lapka illik bele).",
+   "A lenti város 4 lapkás, 2 címeres lesz, továbbra is 4 nyitott oldallal.",
+   "A lenti város 4 lapkás, 2 címeres lesz, továbbra is 4 nyitott oldallal.",
+   "A lenti város 4 lapkás, 2 címeres lesz, továbbra is 4 nyitott oldallal."
+  ]
+ },
+ "s81t29": {
+  "src": "ca6b2d02f747",
+  "title": "Ugyanaz a mező – merre forgasd?",
+  "prompt": "Piros vagy, egy követő maradt a kezedben. Egyik sarkában várost és kanyarodó utat tartalmazó lapkát húztál. Jobbra fent van egy egylapkás városdarab, amelyet senki sem foglalt el.",
+  "explain": [
+   "A helyes válasz az, hogy a lapkát a jobb felső városdarabhoz illeszted, így 2 lapkás város lesz, és a követődet erre a városra teszed. Úgy forgasd a lapkát, hogy a város nyílása a felette lévő üres mező felé nézzen, amely körül nincs más lapka.",
+   "A felső mezőnek csak egy feltétele van, egy városszél, így 23 lapka illik bele a pakliból. Ha ugyanazt a lapkát úgy forgatod, hogy a nyílás lefelé nézzen, az alsó mezőnek három oldalról (fent, lent és balra) vannak feltételei, így csak 3 lapka illik bele. A nehezen lezárható városon álló követő sokáig nem kerül vissza a kezedbe.",
+   "Letehetnéd ugyanígy a lapkát követő nélkül, vagy egy lapkával bővíthetnéd Piros bal felső városát, de így is, úgy is elszalasztod a lehetőséget, hogy az utolsó követőddel új várost foglalj."
+  ],
+  "lesson": "Ugyanazon a mezőn a forgatás határozza meg, mennyire könnyű lezárni egy várost. A város nyílását fordítsd olyan szabad terület felé, ahol kevés lapka van körülötte: több lapka illik majd bele, így könnyebben lezárul.",
+  "notes": [
+   "Követő egy 2 lapkás városon, a nyílás a felső szabad mező felé (23 lapka illik bele).",
+   "Ugyanaz a lerakás követő nélkül. A város gazdátlan marad.",
+   "Piros bal felső városát 2 lapkásra bővíti. Követő nélkül.",
+   "Követő egy 2 lapkás városon, a nyílás az alsó mező felé (csak 3 lapka illik bele)."
+  ]
+ },
+ "s97t53": {
+  "src": "0f471a36e006",
+  "title": "Vedd át a közös nagy várost",
+  "prompt": "Piros vagy, nincs követő a kezedben. A lenti nagy városban (9 lapka, 4 címer) egy piros és egy kék követő áll. Közvetlenül alatta egy kis város (2 lapka, 1 címer) van piros követővel.",
+  "explain": [
+   "A helyes válasz az, hogy a lapkát a nagy város és Piros kis városa közé teszed, összekötve a kettőt. A szomszédos gazdátlan egylapkás város is csatlakozik, így 13 lapkás, 5 címeres város jön létre.",
+   "Az egyesített városban 2 piros és 1 kék követő áll. A városért csak a több követővel rendelkező fél kap pontot, így most egyedül Pirosé. Ha most érne véget a játék, a befejezetlen város lapkánként 1 és címerenként 1 pontot ér, így egyedül Piros kap 18 pontot, Kék pedig semmit. A lépés előtt Piros és Kék is 13 pontot kapott volna a 9 lapkás, 4 címeres városért.",
+   "A többi lehetőség csak egy jobbra lévő kis, gazdátlan várost bővít egy lapkával."
+  ],
+  "lesson": "Közös városban köss hozzá egy másik, saját követőt tartalmazó várost, hogy többséget szerezz. Döntetlenből (mindketten teljes pontot kapnak) nullára csökkentheted az ellenfél részét.",
+  "notes": [
+   "13 lapkás, 5 címeres város jön létre, 2 piros és 1 kék követővel, így csak Piros kap érte pontot. Kék várható pontszáma 13-mal csökken.",
+   "Csak 2 lapkásra bővít egy gazdátlan várost.",
+   "Csak 2 lapkásra bővít egy gazdátlan várost.",
+   "Csak 2 lapkásra bővít egy gazdátlan várost."
+  ]
+ },
+ "eg_1004_g2_p68": {
+  "src": "36b8f43f66b6",
+  "title": "Zárd el a fordítás helyét",
+  "prompt": "Piros vagy, és egyik játékosnak sem maradt követője. Az állás 52–39, és ha most érne véget a játék, 89–88 lenne, vagyis csak egy ponttal vezetsz. Két lapka maradt (egy kolostor és egy utas város). Az ellenfél húz egyet, a másik pedig utolsó lapkaként hozzád kerül.",
+  "explain": [
+   "A helyes válasz az, hogy a kanyarodó utat a jobb szélre teszed. Pont nem változik, de az utas városlapka már nem illik a közvetlenül felette lévő mezőbe.",
+   "A többi lépésnél, ha az ellenfél az utas várost húzza, abba a mezőbe teszi, és lezár egy kis várost. Ez a város egy olyan mezővel határos, ahol Kék földművese áll (3 lezárt város), így Kék 3 pontot kap, és 91–89-re nyer. Ha a kolostort húzza, te nyersz, így az esélyed 50%.",
+   "A helyes lépés után nem marad fordítási lehetőség, bármelyik lapkát húzza is az ellenfél, és a játszma 90–89-re a te javadra ér véget. A nyerési esélyed 100%."
+  ],
+  "lesson": "Ha a végjátékban vezetsz, kevésbé a saját pontjaiddal törődj, inkább először zárd el azokat a helyeket, ahol az ellenfél hátralévő lapkái megfordíthatják a játszmát.",
+  "notes": [
+   "Az utas városlapka már nem tehető fölé, így a fordítás helye eltűnt. 100% nyerési esély.",
+   "Pont nem változik. Ha az utas várost húzza, Kék mezője 3 pontot kap, és veszítesz. 50% nyerési esély.",
+   "Pont nem változik. Ha az utas várost húzza, Kék mezője 3 pontot kap, és veszítesz. 50% nyerési esély."
+  ]
+ },
+ "eg_1002_g17_p68": {
+  "src": "5d40d46c00e4",
+  "title": "A kis város többet ér a nagynál",
+  "prompt": "Piros vagy, nincs követő a kezedben. Az állás 28–50, és ha most érne véget a játék, 68–82 lenne, vagyis hátrányban vagy. Két lapka maradt a pakliban (lásd az alábbi listát). Az ellenfél húz egyet, a másik pedig utolsó lapkaként hozzád kerül.",
+  "explain": [
+   "A helyes válasz Piros felső kis városának (3 lapka, 2 címer) lezárása. 4 lapkás, 2 címeres, 12 pontos város lesz belőle, és Piros benne álló követője visszakerül a kezedbe. Az új lapkán lévő út is meghosszabbodik jobbra.",
+   "Ha az ellenfél az átlós, címeres várost húzza, a te utolsó lapkád a kanyarodó út. Tedd annak az útnak a végére (közvetlenül a helyes válasz jobb oldalára), és a visszakapott követődet tedd az útra: 5 lapkás út, 5 pont. A földművesed kis mezője is csatlakozik egy két lezárt várossal határos mezőhöz, ami további 3 pont, így a játszma 83–82-re ér véget, és te nyersz. Ha viszont az ellenfél húzza a kanyarodó utat, az utolsó átlós város semmit sem hoz, és 75–83-ra veszítesz. A nyerési esélyed 50%.",
+   "Piros bal szélen lévő nagy városának (8 lapka, 3 címer) lezárása azonnal 22 pontot hoz. Ez a város azonban Kék földműveseinek mezőivel is határos, így Kék várható pontszáma 6-tal nő. Az utolsó lapkáddal nem tudsz fordítást előkészíteni, és bármelyik lapka jön, 83–88-ra veszítesz."
+  ],
+  "lesson": "Nem mindig a legnagyobb lezárás a helyes. A végjátékban számolj azzal az úttal, amely visszahoz egy követőt az utolsó lapkádhoz, és azokkal a pontokkal is, amelyeket a lezárás az ellenfél földműveseinek ad.",
+  "notes": [
+   "Lezár egy 4 lapkás, 2 címeres várost 12 pontért. A követő visszajön az utolsó lapkádhoz. 50% nyerési esély.",
+   "Azonnal 22 pont, de Kék földműveseinek 6 pontot ad. Bármelyik lapka jön, veszítesz.",
+   "Csak 1 ponttal növeli a várható pontszámodat. Nincs mód fordítást előkészíteni."
+  ]
+ },
+ "eg_1001_g35_p68": {
+  "src": "7c1c6c03e484",
+  "title": "Védd meg az összekötés helyét",
+  "prompt": "Piros vagy, és egyik játékosnak sem maradt követője. Az állás 43–57, és ha most érne véget a játék, 79–83 lenne, vagyis hátrányban vagy. A lapkádnak csak egy oldalán van város. Két lapka maradt (egy kanyarodó út és egy utas város); az ellenfél húz egyet, a másik pedig utolsó lapkaként hozzád kerül.",
+  "explain": [
+   "A helyes válasz Piros kis városa (3 lapka) jobb végének közvetlenül alatta lévő mező. Pont nem változik, de a kanyarodó út már nem illik a tőle közvetlenül balra lévő üres mezőbe (Piros kis városa és Kék nagy városa között).",
+   "Ha az ellenfél a kanyarodó utat húzza, a te utolsó lapkád az utas város. Tedd abba az üres mezőbe: Piros városa összeér Kék 7 lapkás városával, és egy 11 lapkás város jön létre egy piros és egy kék követővel. Egyenlő követőszámnál mindketten a teljes pontot kapják, így Piros 4-ről 15-re (+11), Kék 10-ről 15-re (+5) nő. A játszma 90–88-ra a te javadra ér véget. Ha az ellenfél az utas várost húzza, az utolsó kanyarodó úttal nem tudsz mit kezdeni, és 79–83-ra veszítesz. A nyerési esélyed 50%.",
+   "A többi lépésnél, ha az ellenfél a kanyarodó utat húzza, a helyes válasz mezőjére teszi, és az utas város már nem illik az üres mezőbe. Bármelyik lapka jön, veszítesz."
+  ],
+  "lesson": "Az a hely, ahol csatlakozhatsz az ellenfél nagy városához, a végjátékban fordítás csírája. Nézd meg a hátralévő lapkákat, és formáld úgy, hogy az ellenfél ne tudja elzárni.",
+  "notes": [
+   "A kanyarodó út már nem töltheti ki az üres mezőt, így az utolsó lapkád összekötheti a városokat. 50% nyerési esély.",
+   "Még egy lapka egy kolostor körül, 1 pont. Az összekötés helye elzáródik, és bármelyik lapka jön, veszítesz.",
+   "Még egy lapka egy kolostor körül, 1 pont. Az összekötés helye elzáródik, és bármelyik lapka jön, veszítesz."
+  ]
+ },
+ "eg_1001_g26_p68": {
+  "src": "6c6778dc1f68",
+  "title": "Előbb hozd össze a két földművest",
+  "prompt": "Piros vagy, és egyik játékosnak sem maradt követője. Az állás 30–41, és ha most érne véget a játék, 66–73 lenne, vagyis hátrányban vagy. A lapkád egy utas kolostor (nincs követőd, amit letehetnél). Két lapka maradt; az ellenfél húz egyet, a másik pedig utolsó lapkaként hozzád kerül.",
+  "explain": [
+   "A helyes válasz a bal felső hely, amely összeköt két olyan mezőt, ahol Piros földművesei állnak. Az egyesített mezőn most két piros földműves áll. Pont még nem változik.",
+   "Ha az ellenfél a csupa város lapkát húzza, a te utolsó lapkád a kanyarodó út. Tedd a helyes válasz bal oldalára: összeköti a két földműveses meződet a közvetlenül alatta lévő mezővel, ahol Kéknek egy földművese áll (2 lezárt város, 6 pont). A mezőért csak a több földművessel rendelkező fél kap pontot, így az egyesített mező (3 lezárt város, 9 pont) egyedül Pirosé. Piros 3 pontot nyer, Kék 6-ot veszít, és a játszma 69–67-re a te javadra ér véget. Ha az ellenfél a kanyarodó utat húzza, az utolsó városlapkával nem tudsz mit kezdeni, és 66–73-ra veszítesz. A nyerési esélyed 50%.",
+   "A többi lépésnél még egy utolsó kanyarodó út sem tudja elvenni Kék mezőjét, és bármelyik lapka jön, 66–73-ra veszítesz."
+  ],
+  "lesson": "A földműveseknél a szám dönt. Még ha nincs is több követőd, előbb kösd össze a saját földműveseidet egy mezővé; az utolsó lapkával aztán elveheted az ellenfél mezőjét.",
+  "notes": [
+   "Piros földműveseinek mezőit egy, 2 földművessel bíró mezővé köti össze. Egy utolsó kanyarodó út ezután elveszi Kék mezőjét. 50% nyerési esély.",
+   "A várható pontszám nem változik, és nincs mód fordítást előkészíteni.",
+   "A várható pontszám nem változik, és nincs mód fordítást előkészíteni."
+  ]
+ },
+ "eg_1002_g11_p67": {
+  "src": "545c84dc32d0",
+  "title": "Az utolsó követőd a mezőtöbbséghez kerül",
+  "prompt": "Kék vagy, 1 követő van a kezedben (Pirosnak nincs). 33–31-re vezetsz, de ha most érne véget a játék, 70–78-ra veszítenél. A nagy mezőn (4 lezárt város, 12 pont) egy piros és egy kék földműves áll. Két lapka maradt; az ellenfél húz egyet, a másik pedig utolsó lapkaként hozzád kerül.",
+  "explain": [
+   "A helyes válasz az, hogy a kanyarodó utat a bal oldali kis mezőre teszed, és az utolsó követődet földművesként oda helyezed. Ez a mező még nem érint lezárt várost, így egyelőre 0 pontot ér.",
+   "Ha az ellenfél a keskeny városlapkát húzza, a te utolsó lapkád a kolostor. Tedd a helyes válasz fölé: a meződ csatlakozik a nagy mezőhöz, ahol most 2 kék és 1 piros földműves áll. A 12 pontja egyedül Kéké, Piros várható pontszáma 12-vel csökken, és a játszma 70–66-ra Kék javára ér véget. Ha az ellenfél a kolostort húzza, az utolsó keskeny várossal nem tudsz mit kezdeni, és 71–79-re veszítesz. A nyerési esélyed 50%.",
+   "Ha a követőt az útra teszed, a várható pontszámod 4-gyel nő, de a nagy mező 1:1-es döntetlen marad, és bármelyik lapka jön, veszítesz."
+  ],
+  "lesson": "Az utolsó követődet arra használd, hogy többséget szerezz egy nagy, döntetlen mezőn, ne néhány útpontra.",
+  "notes": [
+   "Most földműves, így az utolsó kolostor összekötheti a nagy mezővel. 50% nyerési esély.",
+   "Követő az úton, +4 várható pont. A mező döntetlen marad, és bármelyik lapka jön, veszítesz.",
+   "Még egy lapka mindkét kolostor körül, egyenként +1. Bármelyik lapka jön, veszítesz."
+  ]
+ },
+ "hg_32fb2c41_p68": {
+  "src": "70640b4291a5",
+  "title": "Az utolsó követőd: a kolostorra?",
+  "prompt": "Ez a feladat egy ember elleni játszmából származik. Piros vagy, 1 követő van a kezedben (Kéknek is 1). Az állás 58–53, de ha most érne véget a játék, 93–107-re veszítenél. Út nélküli kolostort húztál. Két lapka maradt (egy kanyarodó út és egy egyoldalú városszeles lapka); az ellenfél húz egyet, a másik pedig utolsó lapkaként hozzád kerül.",
+  "explain": [
+   "A helyes válasz az, hogy a kolostort a jobb felső üres mezőre teszed (8 szomszédjából 4 már foglalt), és az utolsó követődet szerzetesként ráhelyezed. Egyedül a szerzetes 5 pontot ér.",
+   "A kulcs a kettővel balra lévő üres mező. Ha utoljára kanyarodó út jön, és oda teszed, a meződ összekapcsolódik, és 15 pontot nyer (Kék mezője 3-at). Ha az ellenfél a városlapkát húzza, a kanyarodó út hozzád kerül. A szerzetessel a játszma 116–110-re ér véget (116–113-ra akkor is, ha az ellenfél az utolsó követőjét egy városra teszi), és fordítva nyersz. Ha az ellenfél a kanyarodó utat húzza, az utolsó városlapka nem tudja összekötni a mezőt, és 101–107-re veszítesz. A nyerési esélyed 50%.",
+   "Ha a kolostort ugyanarra a mezőre teszed, de megtartod a követőt, a mező ugyanígy összekötve 111–113 lesz, miután az ellenfél az utolsó követőjét egy városra teszi. A szerzetes 5 pontja nélkül 2 pont hiányzik, és bármelyik lapka jön, veszítesz. A valódi játszmában a játékos itt követő lehelyezése nélkül folytatta."
+  ],
+  "lesson": "A végjátékban a kézben maradt követő 0 pontot ér. Néhány biztos pont is eldöntheti a fordítást.",
+  "notes": [
+   "Szerzetes, +5. Ha az ellenfél a városlapkát húzza, az utolsó kanyarodó út összeköti a meződet, és nyersz. 50% nyerési esély.",
+   "Ugyanaz a mező, de követő nélkül. A mező összekötése után 2 pont hiányzik, és bármelyik lapka jön, veszítesz.",
+   "Szerzetes a lenti üres mezőn. Bármelyik lapka jön, veszítesz (0% nyerési esély)."
+  ]
+ },
+ "hg_0165c01d_p70": {
+  "src": "118c1d690aba",
+  "title": "Utolsó lapka, utolsó követő",
+  "prompt": "Ez a feladat egy ember elleni játszmából származik. Piros vagy, 1 követő van a kezedben (Kéknek nincs). Az állás 59–28, és ha most érne véget a játék, 95–84-re vezetnél, vagyis a győzelem már eldőlt. A játék utolsó lapkáját húztad, egy kanyarodó utat.",
+  "explain": [
+   "A helyes válasz az, hogy a kanyarodó utat a jobb felső üres mezőre teszed, és az utolsó követődet földművesként a mezőre helyezed. Már a lapka lerakása is 2 pontot ad az utadhoz és 1-et a kolostorodhoz. A földműves mezője egy lezárt várost érint, ez további 3 pont. A játszma 101–84-re ér véget, 17 pont különbséggel.",
+   "Az utolsó lapka után nincs több kör. A kézben maradt követő 0 pontot ér, a táblán álló követő viszont a játék végén pontot szerez, ha ott többségben vagy – akár befejezetlen úton, városban vagy kolostorban, akár mezőn. Ha van hely számára, jobb letenni.",
+   "Ugyanarra a mezőre követő nélkül a játszma 98–84-re ér véget (14 pont). Ha a követőt a bal alsó üres mezőnél útra teszed, 99–84 a vége (15 pont). A valódi játszmában a játékos a követő lehelyezése nélkül fejezte be."
+  ],
+  "lesson": "Még az utolsó lapkánál is tedd le a kezedben lévő követőt. A végén le nem tett követő 0 pontot ér.",
+  "notes": [
+   "Ugyanaz a mező földművessel, +3. 17 pont különbséggel ér véget.",
+   "Ugyanaz a mező, követő nélkül. 14 pont különbséggel ér véget.",
+   "Követő úton a bal alsó üres mezőnél. 15 pont különbséggel ér véget."
+  ]
+ }
+}

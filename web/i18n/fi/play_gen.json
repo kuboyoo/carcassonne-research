@@ -1,0 +1,7 @@
+{
+ "強い（自己対戦で学んだ線形評価のAI {name}{adopted}。1手数秒）": "Vahva (itsepelillä opetettu tekoäly, lineaarinen arviointi {name}{adopted}; muutama sekunti siirtoa kohden)",
+ "、{date} 採用": ", käyttöön {date}",
+ "標準（NNUE 風の評価つきの軽い探索。1手1秒ほど）": "Normaali (kevyempi haku NNUE-tyyppisellä arvioinnilla; noin 1 s siirtoa kohden)",
+ "やさしい（目先の点だけを見る練習相手）": "Helppo (harjoitusvastustaja, joka katsoo vain välittömiä pisteitä)",
+ "最強: シャラクソンヌ（深層強化学習AI。WebGPU が必要、1手10秒以内）": "Vahvin: Sharakusonne (syvä vahvistusoppimistekoäly; vaatii WebGPU:n, alle 10 s siirtoa kohden)"
+}

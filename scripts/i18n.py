@@ -57,9 +57,79 @@ LANG_INFO = {
     "zh-Hans": ("简体中文", "zh_CN"),
     "zh-Hant": ("繁體中文", "zh_TW"),
     "ko": ("한국어", "ko_KR"),
+    "cs": ("Čeština", "cs_CZ"),
+    "sk": ("Slovenčina", "sk_SK"),
+    "ro": ("Română", "ro_RO"),
+    "el": ("Ελληνικά", "el_GR"),
+    "hu": ("Magyar", "hu_HU"),
+    "fi": ("Suomi", "fi_FI"),
+    "nb": ("Norsk bokmål", "nb_NO"),
+    "et": ("Eesti", "et_EE"),
+    "lv": ("Latviešu", "lv_LV"),
+    "ca": ("Català", "ca_ES"),
+    "uk": ("Українська", "uk_UA"),
+    "sv": ("Svenska", "sv_SE"),
+    "da": ("Dansk", "da_DK"),
+    "tr": ("Türkçe", "tr_TR"),
+    "bg": ("Български", "bg_BG"),
+    "hr": ("Hrvatski", "hr_HR"),
+    "lt": ("Lietuvių", "lt_LT"),
+    "sl": ("Slovenščina", "sl_SI"),
+    "sr": ("Српски", "sr_RS"),
+    "ar": ("العربية", "ar_AR"),
+    "hi": ("हिन्दी", "hi_IN"),
+    "bn": ("বাংলা", "bn_IN"),
+    "id": ("Bahasa Indonesia", "id_ID"),
+    "ms": ("Bahasa Melayu", "ms_MY"),
+    "vi": ("Tiếng Việt", "vi_VN"),
+    "th": ("ไทย", "th_TH"),
+    "fa": ("فارسی", "fa_IR"),
+    "ur": ("اردو", "ur_PK"),
 }
+# 右から左に書く言語（<html dir="rtl">。盤・数式など左右が意味を持つ部分は各ページで dir="ltr" にする）
+RTL = frozenset({"ar", "fa", "ur"})
 # 公開している英語以外の言語（対訳表 web/i18n/<言語>/ がそろったものだけ足す）
-EXTRA = ("de", "fr", "es", "it", "pt", "nl", "pl", "ru", "zh-Hans", "zh-Hant", "ko")
+EXTRA = (
+    "de",
+    "fr",
+    "es",
+    "it",
+    "pt",
+    "nl",
+    "pl",
+    "ru",
+    "zh-Hans",
+    "zh-Hant",
+    "ko",
+    "cs",
+    "sk",
+    "ro",
+    "el",
+    "hu",
+    "fi",
+    "nb",
+    "et",
+    "lv",
+    "ca",
+    "uk",
+    "sv",
+    "da",
+    "tr",
+    "bg",
+    "hr",
+    "lt",
+    "sl",
+    "sr",
+    "ar",
+    "hi",
+    "bn",
+    "id",
+    "ms",
+    "vi",
+    "th",
+    "fa",
+    "ur",
+)
 LANGS = ("ja", "en", *EXTRA)
 
 # 日本語の文字（ひらがな・カタカナ・漢字・全角の記号と英数字）
@@ -152,6 +222,9 @@ def rel_href(page: str, from_lang: str, to_lang: str) -> str:
     return _rel(there, posixpath.dirname(here))
 
 
+# 言語メニューの並び: 日本語・英語、ほかはコード順（ar bg bn ca cs …。多くの言語で自分の言語名の頭文字に近い）
+MENU_ORDER = ("ja", "en", *sorted(EXTRA, key=str.lower))
+
 # 言語メニューの見出し（そのページの言語で）
 MENU_LABEL = {"ja": "言語", "en": "Language"}
 
@@ -162,8 +235,9 @@ def lang_link(page: str, lang: str, cls: str = "") -> str:
     links = "".join(
         f'<a href="{rel_href(page, lang, lg)}" hreflang="{lg}" lang="{lg}" data-lang="{lg}"'
         + (' aria-current="true"' if lg == lang else "")
+        + (' dir="rtl"' if lg in RTL else "")
         + f">{LANG_INFO[lg][0]}</a>"
-        for lg in LANGS
+        for lg in MENU_ORDER
     )
     c = f' class="langs {cls}"' if cls else ' class="langs"'
     return (
@@ -174,17 +248,19 @@ def lang_link(page: str, lang: str, cls: str = "") -> str:
 
 
 # 言語メニューの見た目（全ページの <head> に lang_head が入れる。色は各ページの色トークン）
+# 言語が多い（41）ので、一覧は画面の中央に固定して出す（ボタンの位置や親の overflow で画面の外に切れないように）
 LANG_CSS = """<style id="lang-menu">
 details.langs { position: relative; display: inline-block; }
 details.langs > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 3px 10px; border: 1px solid var(--line, #ccc); border-radius: 999px; color: var(--muted, #555); white-space: nowrap; }
 details.langs > summary::-webkit-details-marker { display: none; }
 details.langs > summary::after { content: "▾"; font-size: .8em; }
 details.langs > summary:hover, details.langs > summary:focus-visible { color: var(--ink, #222); border-color: var(--field, #6a8f3a); outline: none; }
-details.langs .langmenu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 100; display: grid; grid-template-columns: repeat(2, minmax(max-content, 1fr)); gap: 2px; padding: 6px; background: var(--paper, #fff); border: 1px solid var(--line, #ccc); border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.18); max-width: calc(100vw - 32px); }
-details.langs .langmenu a { display: flex; align-items: center; min-height: 36px; padding: 2px 12px; border-radius: 8px; color: var(--ink, #222); text-decoration: none; white-space: nowrap; font-size: 14px; }
+details.langs .langmenu { position: fixed; inset-inline: max(16px, calc(50vw - 23em)); top: max(16px, 8vh); z-index: 1000; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5em, 1fr)); gap: 2px; max-height: calc(100vh - 2 * max(16px, 8vh)); overflow-y: auto; overscroll-behavior: contain; padding: 6px; background: var(--paper, #fff); border: 1px solid var(--line, #ccc); border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.18); text-align: start; }
+details.langs .langmenu a { display: flex; align-items: center; min-height: 36px; padding: 2px 12px; border-radius: 8px; color: var(--ink, #222); text-decoration: none; font-size: 14px; }
 details.langs .langmenu a:hover, details.langs .langmenu a:focus-visible { background: var(--line, #eee); outline: none; }
-details.langs .langmenu a[aria-current] { font-weight: 700; box-shadow: inset 3px 0 0 var(--field, #6a8f3a); }
+details.langs .langmenu a[aria-current] { font-weight: 700; background: var(--line, #eee); }
 @media (pointer: coarse), (max-width: 480px) { details.langs > summary, details.langs .langmenu a { min-height: 44px; } }
+html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 </style>"""
 
 
@@ -199,7 +275,7 @@ def lang_head(page: str, lang: str) -> str:
     js = (
         "(function(){var K=__K__,cur=__CUR__,H=__H__,s=null;"
         "function pick(l){l=(l||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))l='zh-hant';"
-        "else if(/^zh/.test(l))l='zh-hans';else l=l.split('-')[0];"
+        "else if(/^zh/.test(l))l='zh-hans';else{l=l.split('-')[0];if(l==='no'||l==='nn')l='nb'}"
         "var c=[cur].concat(Object.keys(H));for(var i=0;i<c.length;i++)if(c[i].toLowerCase()===l)return c[i];return null}"
         "try{s=localStorage.getItem(K)}catch(e){}"
         "if(!/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)){"
@@ -555,6 +631,11 @@ def add_head(html: str, page: str, lang: str) -> str:
     if html.count("</head>") != 1:
         raise SystemExit(f"{page}: </head> が1つではありません")
     head = social_head(page, lang, html) + lang_head(page, lang)
+    if lang in RTL:
+        tag = f'<html lang="{lang}">'
+        if html.count(tag) != 1:
+            raise SystemExit(f"{page}: {tag} が1つではありません")
+        html = html.replace(tag, f'<html lang="{lang}" dir="rtl">', 1)
     return html.replace("</head>", head + "</head>", 1)
 
 

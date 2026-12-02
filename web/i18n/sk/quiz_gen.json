@@ -1,0 +1,9 @@
+{
+ "都市": "mesto",
+ "道": "cesta",
+ "草原": "lúka",
+ "修道院": "kláštor",
+ "、{date} 採用": ", prijatá {date}",
+ "答えは、対戦ページの「最強」と同じシャラクソンヌ（{name}{when}）で確かめ直したものです。シャラクソンヌは点差ではなく勝つ見込みで考えるAIなので、選択肢ごとにその値も載せています。予想点差は、その前の探索のAIが見積もった値です。シャラクソンヌが別の手を選んだ問題は、見直すまで外しています。": "Odpovede sme znova overili najsilnejšou AI zo stránky na hranie, Sharakusonne ({name}{when}) – AI s hlbokým učením, ktorá uvažuje v šanciach na výhru, nie v bodoch; jej odhad uvádzame pri každej možnosti. Predpovedané rozdiely bodov pochádzajú z našej staršej prehľadávacej AI. Úlohy, v ktorých Sharakusonne volí inú odpoveď, sú do kontroly vyradené.",
+ "答えと点差は、対戦ページと同じ最新のAI（{name}{when}）で確かめ直したものです。AIが強くなるたびに確かめ直し、答えが変わった問題は見直すまで外しています。": "Odpovede a rozdiely bodov sme znova overili tou istou najnovšou AI ako na stránke na hranie ({name}{when}). Overujeme ich vždy, keď AI zosilnie, a úlohy, ktorých odpoveď sa zmenila, sú do kontroly vyradené."
+}

@@ -1,0 +1,316 @@
+{
+ "s0t48": {
+  "src": "a2ad5aefb9f1",
+  "title": "Luk byen eller vejen?",
+  "prompt": "Du er Blå. Du har trukket en brik med en bykant og et vejkryds. Brikken kan gøre enten din by eller din vej færdig.",
+  "explain": [
+   "Svaret er at lukke byen, hvor du har to følgere. Inklusive den brik, du lægger, bliver det en by på 8 brikker med 2 våbenskjolde, der giver (8 + 2) × 2 = 20 point i det øjeblik, den bliver færdig. Begge følgere kommer også tilbage.",
+   "De tre andre træk lægger brikken på samme felt med forskellige drejninger. Hvert af dem lukker vejen på 3 brikker ved 4 brikker, for 4 point.",
+   "At gøre byen færdig giver også bonden på marken, der rører den (her Rød), 3 point ved slutningen. Selv når man trækker det fra, er det langt bedre at lukke byen."
+  ],
+  "lesson": "Når du kan gøre flere ting færdige, så sammenlign først pointene. En færdig by giver 2 pr. brik (og 2 pr. våbenskjold); en vej 1 pr. brik.",
+  "notes": [
+   "Byen på 8 brikker bliver færdig for 20 point. Begge følgere kommer tilbage.",
+   "Vejen bliver færdig for 4 point. Den store by forbliver ufærdig.",
+   "Vejen bliver færdig for 4 point. Den store by forbliver ufærdig.",
+   "Vejen bliver færdig for 4 point. Den store by forbliver ufærdig."
+  ]
+ },
+ "s18t15": {
+  "src": "383f41c411b2",
+  "title": "En by, som ingen ejer",
+  "prompt": "Du er Rød. På brættet ligger et lille stykke by, som ingen har taget endnu.",
+  "explain": [
+   "Lukker du byen med den brik, du har trukket, bliver en by på 2 brikker færdig. Sæt en følger på bydelen af din brik, og du får 4 point med det samme.",
+   "En følger i en færdig by kommer straks tilbage, så det koster intet at bruge den. Du kunne lægge brikken på samme måde og i stedet sætte en bonde på marken, men en bonde kommer ikke tilbage, før spillet slutter.",
+   "Når en ubesat by er én brik fra at blive færdig, er grundtrækket at sætte din følger på den og bare tage pointene."
+  ],
+  "lesson": "Sæt en følger på en by eller vej, samtidig med at du gør den færdig: du får point, og følgeren kommer straks tilbage. Pointene er reelt gratis.",
+  "notes": [
+   "Den lille by bliver færdig for 4 point. Følgeren kommer straks tilbage.",
+   "En bonde på marken. 3 point værd indtil videre, og følgeren kommer aldrig tilbage.",
+   "Starter en ny by. Den skal bruge flere brikker for at blive færdig.",
+   "Lægger bare brikken. Ingen point."
+  ]
+ },
+ "s0t58": {
+  "src": "52c8e2fa0ce8",
+  "title": "Hvor skal klosteret ligge?",
+  "prompt": "Du er Blå, sent i partiet. Du har trukket et kloster med vej. Du har 2 følgere i forrådet.",
+  "explain": [
+   "Et kloster er færdigt, når alle 8 omkringliggende felter er fyldt, og giver 9 point. Er det ufærdigt ved slutningen, giver det 1 + antallet af omkringliggende brikker.",
+   "På det rigtige sted er 7 af de omkringliggende felter allerede fyldt, så munken er 8 point værd, så snart den sættes, og én brik mere gør klosteret færdigt. Den anden kandidat har kun 4 nabofelter fyldt, og så sent i partiet bliver den nok ikke fyldt op.",
+   "Lægger du det her, forbinder du også marken med din bonde med marken med Røds bonde, så bønderne står 1 mod 1. Ved lighed får begge fulde point, så du får også marken på 6 point."
+  ],
+  "lesson": "Byg klostre, hvor omgivelserne allerede er fyldt. Så er munken næsten sikker på at give point.",
+  "notes": [
+   "Med en munk. 8 point værd nu, og én brik mere gør det færdigt (9).",
+   "Samme sted, men ingen munk. Du får kun den delte mark.",
+   "Et sted med kun 4 nabofelter fyldt. 5 point værd indtil videre."
+  ]
+ },
+ "s9t30": {
+  "src": "fc97248c6013",
+  "title": "Én følger tilbage",
+  "prompt": "Du er Blå med én følger tilbage i forrådet. Du har trukket en brik med by på kun én kant.",
+  "explain": [
+   "Det er fristende at starte en ny by, men svaret er ikke at sætte nogen følger og at lukke din by på 3 brikker.",
+   "Inklusive den brik, du lægger, bliver det en by på 4 brikker med 2 våbenskjolde: (4 + 2) × 2 = 12 point. Følgeren i byen kommer også tilbage, så du har 2 i forrådet.",
+   "De andre træk bruger din sidste følger på at starte en ny by. Det er kun 1 point værd indtil videre, og følgeren sidder fast, til byen bliver færdig."
+  ],
+  "lesson": "Når du mangler følgere, så få dem tilbage ved at gøre noget færdigt. Point og følgere kommer tilbage sammen.",
+  "notes": [
+   "Byen bliver færdig for 12 point, og følgeren kommer tilbage. Røds bonde får 3, men det er stadig det værd.",
+   "Starter en ny by med din sidste følger. 1 point værd indtil videre.",
+   "Starter en ny by med din sidste følger. 1 point værd indtil videre.",
+   "Starter en ny by med din sidste følger. 1 point værd indtil videre."
+  ]
+ },
+ "s23t43": {
+  "src": "c1da2a605fdd",
+  "title": "Brug af et kloster med vej",
+  "prompt": "Du er Rød. Du har trukket et kloster med vej. Din vej er vokset til 7 brikker. Du har 1 følger i forrådet.",
+  "explain": [
+   "På det rigtige felt lukker klosterets vej enden af din vej på 7 brikker, så en vej på 8 brikker bliver færdig for 8 point.",
+   "Samtidig kan du sætte en munk i klosteret. 7 felter omkring stedet er fyldt, så den er 8 point værd. Selvom du bruger din sidste følger, kommer vejens følger tilbage, så du har stadig en følger i næste tur.",
+   "Du kunne lægge på nabofeltet og kun tage klosteret, men så ville vejen forblive ufærdig. Kig efter steder, hvor én brik giver dig to ting."
+  ],
+  "lesson": "Et sted, hvor én brik både gør noget færdigt og lader dig sætte en ny følger, er særlig stærkt.",
+  "notes": [
+   "Vejen bliver færdig for 8 point, og munken er 8 mere værd.",
+   "Vejen bliver færdig for 8 point. Klosteret står tomt.",
+   "Klosteret er 8 point værd, men vejen forbliver ufærdig."
+  ]
+ },
+ "s29t30": {
+  "src": "18a0e2dd6406",
+  "title": "En by, du kan gøre færdig nu",
+  "prompt": "Du er Blå. Du har trukket en brik med by på kun én kant. Til venstre ligger en by med våbenskjold og din følger, én brik fra at blive lukket.",
+  "explain": [
+   "Svaret er at lukke byen til venstre. Inklusive den brik, du lægger, bliver en by på 4 brikker med 1 våbenskjold færdig og giver straks (4 + 1) × 2 = 10 point.",
+   "Du havde ingen følgere i forrådet, men følgeren i den færdige by kommer tilbage, så du kan sætte igen fra næste tur.",
+   "De andre træk lader kun en by vokse med én brik og giver ingen point i denne tur."
+  ],
+  "lesson": "Kig først efter noget, du kan gøre færdigt lige nu. Du får point, og din følger kommer også tilbage.",
+  "notes": [
+   "Byen på 4 brikker med 1 våbenskjold bliver færdig for 10 point. Følgeren kommer tilbage.",
+   "Lader kun en by vokse med én brik. 0 point i denne tur.",
+   "Lader kun en by vokse med én brik. 0 point i denne tur.",
+   "Lader kun en by vokse med én brik. 0 point i denne tur."
+  ]
+ },
+ "s33t32": {
+  "src": "1e2cea964761",
+  "title": "Når du ikke har nogen følgere",
+  "prompt": "Du er Blå. Du har trukket en brik med en bykant og et T-kryds. Hverken du eller modstanderen har følgere i forrådet.",
+  "explain": [
+   "Svaret er at lukke byen med våbenskjold, hvor din følger står. Byen på 3 brikker med 1 våbenskjold bliver færdig for (3 + 1) × 2 = 8 point, og en følger kommer tilbage.",
+   "Uden følgere kan du ikke starte nye byer eller veje. At gøre noget færdigt for at få en tilbage er den hurtigste løsning.",
+   "Lægger du ved enden af modstanderens vej, gør du Røds vej færdig og giver dem 3 point."
+  ],
+  "lesson": "Når du ikke har nogen følgere i forrådet, så gør et område med din følger færdigt for at få en tilbage.",
+  "notes": [
+   "Byen på 3 brikker med 1 våbenskjold bliver færdig for 8 point. En følger kommer tilbage.",
+   "Gør kun en kort vej, som ingen ejer, færdig. 0 point.",
+   "Gør modstanderens vej færdig og giver dem 3 point.",
+   "Gør intet færdigt. 0 point i denne tur."
+  ]
+ },
+ "s44t24": {
+  "src": "9025928713f2",
+  "title": "Gør klosteret eller byen færdig?",
+  "prompt": "Du er Blå. Du har trukket en brik med en bykant og en kurvet vej. 7 af de 8 felter omkring dit kloster er fyldt, og din lille by kan også lukkes med én brik mere.",
+  "explain": [
+   "Svaret er at fylde det sidste felt omkring klosteret. Klosteret bliver færdigt for 9 point, og følgeren kommer tilbage.",
+   "At lukke den lille by giver også point, men det er en by på 2 brikker uden våbenskjold, så 2 × 2 = 4 point. Klosterets 9 point er mere.",
+   "Dette træk efterlader også kun ét tomt felt omkring dit andet kloster lige nedenunder."
+  ],
+  "lesson": "Når du kan gøre to ting færdige, så sammenlign pointene. Et færdigt kloster er 9 værd.",
+  "notes": [
+   "Klosteret bliver færdigt for 9 point. Følgeren kommer tilbage.",
+   "Byen på 2 brikker bliver færdig for 4 point.",
+   "Lader kun en by vokse. 0 point i denne tur.",
+   "Lader kun en vej vokse. 0 point i denne tur."
+  ]
+ },
+ "s60t17": {
+  "src": "fa7495778ae6",
+  "title": "Gør modstanderens by umulig at færdiggøre",
+  "prompt": "Du er Rød uden følgere i forrådet. Nær toppen af brættet har Blå følgere i to byer. Den til højre (2 brikker, 1 våbenskjold) mangler kun én brik for at blive færdig.",
+  "explain": [
+   "Svaret er at lægge brikken lige under Blås by øverst til venstre, så den by forlænges ind i det tomme felt til højre for den. Det felt kræver så en brik med vej foroven, by til højre, mark forneden og by til venstre, og der er ingen brik med den form tilbage i bunken.",
+   "Det felt var den sidste åbning i Blås by til højre. Før dit træk kunne 2 brikker i bunken fylde det, og trak Blå en af dem, kunne Blå gøre byen færdig og få pointene og følgeren tilbage. Efter dette træk kan hverken byen til højre eller den forlængede by øverst til venstre nogensinde blive færdig. Blås 2 følgere bliver stående på brættet til slutningen.",
+   "Byen øverst til venstre vokser med én brik, men en ufærdig by er 1 point pr. brik værd ved slutningen, så Blås forventede point stiger kun med 1. De andre valg forlænger bare en af Røds små byer med en brik. Når du ikke har følgere og få måder at score på, virker en placering, der stopper modstanderens byer og følgere, godt."
+  ],
+  "lesson": "Gør åbningen i en modstanders by til et felt, som ingen resterende brik kan fylde, så bliver byen aldrig færdig. Dens følgere kommer heller aldrig tilbage.",
+  "notes": [
+   "Ingen af Blås byer kan blive færdige nu. Blås 2 følgere kommer aldrig tilbage.",
+   "Forlænger en rød by med én brik (2 åbne kanter). Blås by er stadig én brik fra at blive færdig.",
+   "Forlænger en rød by med én brik (2 åbne kanter). Blås by er stadig én brik fra at blive færdig.",
+   "Forlænger en rød by med én brik (2 åbne kanter). Blås by er stadig én brik fra at blive færdig."
+  ]
+ },
+ "s93t44": {
+  "src": "25cdb722620d",
+  "title": "Lad en by vokse ved at lukke dens åbninger",
+  "prompt": "Du er Blå uden følgere i forrådet. Du har trukket en diagonal bybrik med våbenskjold. Blå har følgere i to byer: én øverst til venstre (2 brikker, 1 våbenskjold) og én forneden (3 brikker, 1 våbenskjold).",
+  "explain": [
+   "Svaret er at lægge brikken lige til venstre for byen øverst til venstre. Det felt havde bykanter på to sider, og kun 5 brikker i bunken kunne passe. Den brik, du har trukket, er en af dem.",
+   "Byen øverst til venstre bliver på 4 brikker med 2 våbenskjolde. Den optager også et ubesat stykke by nedenunder, og dens åbne kanter falder fra 2 til 1. Bunken indeholder 13 brikker, der passer i den sidste åbning, så færdiggørelsen nærmer sig.",
+   "Lægger du brikken ved byen forneden, bliver den også på 4 brikker med 2 våbenskjolde, men den beholder 4 åbne kanter og er stadig langt fra at blive færdig. Uden følgere i forrådet betaler det sig at lade den by vokse, som du snart kan gøre færdig, og få din følger tilbage."
+  ],
+  "lesson": "Når samme brik kan forlænge en by flere steder, så vælg det, der mindsker antallet af åbne kanter (fyld det akavede hul, som få brikker passer i). Byen kommer tættere på at blive færdig, og point og følger kommer hurtigere tilbage.",
+  "notes": [
+   "Byen øverst til venstre bliver på 4 brikker, 2 våbenskjolde, med kun 1 åben kant (13 brikker passer).",
+   "Byen forneden bliver på 4 brikker, 2 våbenskjolde, stadig med 4 åbne kanter.",
+   "Byen forneden bliver på 4 brikker, 2 våbenskjolde, stadig med 4 åbne kanter.",
+   "Byen forneden bliver på 4 brikker, 2 våbenskjolde, stadig med 4 åbne kanter."
+  ]
+ },
+ "s81t29": {
+  "src": "ca6b2d02f747",
+  "title": "Samme felt – hvordan skal den drejes?",
+  "prompt": "Du er Rød med én følger tilbage i forrådet. Du har trukket en brik med by i det ene hjørne og en kurvet vej. Øverst til højre ligger et stykke by på én brik, som ingen har taget.",
+  "explain": [
+   "Svaret er at lægge brikken ved bystykket øverst til højre, så der bliver en by på 2 brikker, og sætte din følger i byen. Drej brikken, så byens åbning vender mod det tomme felt ovenover, hvor der ikke ligger andre brikker omkring.",
+   "Feltet ovenover har kun ét krav, en bykant, så 23 brikker i bunken passer. Drejer du samme brik, så åbningen vender nedad, har feltet nedenunder krav på tre sider (top, bund og venstre), så kun 3 brikker passer. En følger i en by, der er svær at gøre færdig, er ude af dit forråd længe.",
+   "Du kunne lægge brikken på samme måde uden følger eller forlænge Røds by øverst til venstre med én brik, men begge dele går glip af chancen for at tage en ny by med din sidste følger."
+  ],
+  "lesson": "På samme felt ændrer drejningen, hvor let en by er at gøre færdig. Vend byens åbning mod åbent land med få brikker omkring: så passer flere brikker, og den lukkes lettere.",
+  "notes": [
+   "Følger i en by på 2 brikker, åbning mod det åbne felt ovenover (23 brikker passer).",
+   "Samme placering uden følger. Byen forbliver ubesat.",
+   "Forlænger Røds by øverst til venstre til 2 brikker. Ingen følger.",
+   "Følger i en by på 2 brikker, åbning mod feltet nedenunder (kun 3 brikker passer)."
+  ]
+ },
+ "s97t53": {
+  "src": "0f471a36e006",
+  "title": "Overtag den delte store by",
+  "prompt": "Du er Rød uden følgere i forrådet. Den store by forneden (9 brikker, 4 våbenskjolde) har én rød og én blå følger. Lige under den ligger en lille by (2 brikker, 1 våbenskjold) med en rød følger.",
+  "explain": [
+   "Svaret er at lægge brikken mellem den store by og Røds lille by, så de to forbindes. Den ubesatte by på én brik ved siden af bliver også forbundet, så der bliver en by på 13 brikker med 5 våbenskjolde.",
+   "Den forbundne by har 2 røde følgere og 1 blå. Kun siden med flest følgere får point for en by, så den tilhører nu Rød alene. Selv hvis spillet sluttede nu, giver en ufærdig by 1 pr. brik og 1 pr. våbenskjold, så Rød alene får 18 point, og Blå får intet for den. Før trækket skulle både Rød og Blå have 13 point fra byen på 9 brikker med 4 våbenskjolde.",
+   "De andre valg forlænger bare en lille, ubesat by ude til højre med én brik."
+  ],
+  "lesson": "I en delt by kan du forbinde en anden by med din følger for at få flertallet. Fra lighed (begge får fulde point) kan du skære modstanderens andel ned til nul.",
+  "notes": [
+   "Giver en by på 13 brikker med 5 våbenskjolde, 2 røde mod 1 blå, så kun Rød får point. Blås forventede point falder med 13.",
+   "Forlænger bare en ubesat by til 2 brikker.",
+   "Forlænger bare en ubesat by til 2 brikker.",
+   "Forlænger bare en ubesat by til 2 brikker."
+  ]
+ },
+ "eg_1004_g2_p68": {
+  "src": "36b8f43f66b6",
+  "title": "Spær comeback-feltet",
+  "prompt": "Du er Rød, og ingen af spillerne har følgere tilbage. Stillingen er 52–39, og sluttede spillet nu, ville det ende 89–88, så du fører med kun ét point. Der er to brikker tilbage (et kloster og en by med vej). Modstanderen trækker den ene, og den anden kommer til dig som den sidste brik.",
+  "explain": [
+   "Svaret er at lægge den kurvede vej i højre kant. Ingen point ændrer sig, men brikken med by og vej passer ikke længere i feltet lige ovenover.",
+   "Med de andre træk lægger modstanderen, hvis de trækker byen med vej, den i det felt og gør en lille by færdig. Den by grænser op til en mark med Blås bonde (3 færdige byer), så Blå får 3 og vinder 91–89. Trækker de klosteret, vinder du stadig, så din chance er 50 %.",
+   "Efter svaret er der intet comeback tilbage, uanset hvilken brik modstanderen trækker, og partiet ender 90–89 til dig. Din vinderchance er 100 %."
+  ],
+  "lesson": "Når du fører i slutspillet, så tænk mindre på dine egne point og luk først de steder, hvor modstanderens resterende brikker kan vende partiet.",
+  "notes": [
+   "Brikken med by og vej kan ikke længere ligge ovenover, så comeback-feltet er væk. 100 % vinderchance.",
+   "Ingen point ændrer sig. Trækker de byen med vej, får Blås mark 3, og du taber. 50 % vinderchance.",
+   "Ingen point ændrer sig. Trækker de byen med vej, får Blås mark 3, og du taber. 50 % vinderchance."
+  ]
+ },
+ "eg_1002_g17_p68": {
+  "src": "5d40d46c00e4",
+  "title": "Den lille by slår den store",
+  "prompt": "Du er Rød uden følgere i forrådet. Stillingen er 28–50, og sluttede spillet nu, ville det ende 68–82, så du er bagud. Der er to brikker tilbage i posen (se listen nedenfor). Modstanderen trækker den ene, og den anden kommer til dig som den sidste brik.",
+  "explain": [
+   "Svaret er at gøre Røds lille by nær toppen (3 brikker, 2 våbenskjolde) færdig. Den bliver en by på 4 brikker med 2 våbenskjolde til 12 point, og Røds følger i den kommer tilbage til dit forråd. Vejen på den nye brik forlænges også mod højre.",
+   "Trækker modstanderen den diagonale by med våbenskjold, er din sidste brik den kurvede vej. Læg den ved enden af den vej (lige til højre for svaret), og sæt din tilbagevendte følger på vejen: en vej på 5 brikker til 5 point. Din bondes lille mark bliver også forbundet med en mark ved siden af to færdige byer, hvilket giver 3 point mere, så partiet ender 83–82, og du vinder. Trækker modstanderen i stedet den kurvede vej, giver den sidste diagonale by dig intet, og du taber 75–83. Din vinderchance er 50 %.",
+   "At gøre Røds store by i venstre kant (8 brikker, 3 våbenskjolde) færdig giver straks 22. Men den by grænser også op til marker med Blås bønder, så Blås forventede point stiger med 6. Din sidste brik kan ikke skabe et comeback, og du taber 83–88, uanset hvilken brik der kommer."
+  ],
+  "lesson": "Den største færdiggørelse er ikke altid den rigtige. Regn i slutspillet med den vej, der giver dig en følger tilbage til din sidste brik, og med de point, en færdiggørelse giver modstanderens bønder.",
+  "notes": [
+   "Gør en by på 4 brikker med 2 våbenskjolde færdig for 12. Følgeren kommer tilbage til din sidste brik. 50 % vinderchance.",
+   "Giver straks 22, men giver Blås bønder 6. Du taber, uanset hvilken brik der kommer.",
+   "Lægger kun 1 point til dine forventede point. Ingen måde at skabe et comeback på."
+  ]
+ },
+ "eg_1001_g35_p68": {
+  "src": "7c1c6c03e484",
+  "title": "Beskyt sammenkoblingsfeltet",
+  "prompt": "Du er Rød, og ingen af spillerne har følgere tilbage. Stillingen er 43–57, og sluttede spillet nu, ville det ende 79–83, så du er bagud. Din brik har by på kun én side. Der er to brikker tilbage (en kurvet vej og en by med vej); modstanderen trækker den ene, og den anden kommer til dig som den sidste brik.",
+  "explain": [
+   "Svaret er feltet lige under højre ende af Røds lille by (3 brikker). Ingen point ændrer sig, men den kurvede vej passer ikke længere i det tomme felt lige til venstre for det (mellem Røds lille by og Blås store by).",
+   "Trækker modstanderen den kurvede vej, er din sidste brik byen med vej. Læg den i det tomme felt: Røds by forbindes med Blås by på 7 brikker til en by på 11 brikker med én rød og én blå følger. Med lige mange følgere får begge fulde point, så Rød går fra 4 til 15 (+11) og Blå fra 10 til 15 (+5). Partiet ender 90–88 til dig. Trækker modstanderen byen med vej, kan den sidste kurvede vej ikke gøre noget, og du taber 79–83. Din vinderchance er 50 %.",
+   "Med de andre træk lægger modstanderen, hvis de trækker den kurvede vej, den på svarets felt, og byen med vej passer ikke længere i det tomme felt. Du taber, uanset hvilken brik der kommer."
+  ],
+  "lesson": "Et sted, hvor du kan koble dig på modstanderens store by, er kimen til et comeback i slutspillet. Tjek de resterende brikker, og form det, så modstanderen ikke kan blokere det.",
+  "notes": [
+   "Den kurvede vej kan ikke længere fylde det tomme felt, så din sidste brik kan forbinde byerne. 50 % vinderchance.",
+   "Én brik mere omkring et kloster for 1 point. Sammenkoblingsfeltet bliver blokeret, og du taber, uanset hvilken brik der kommer.",
+   "Én brik mere omkring et kloster for 1 point. Sammenkoblingsfeltet bliver blokeret, og du taber, uanset hvilken brik der kommer."
+  ]
+ },
+ "eg_1001_g26_p68": {
+  "src": "6c6778dc1f68",
+  "title": "Saml først to bønder",
+  "prompt": "Du er Rød, og ingen af spillerne har følgere tilbage. Stillingen er 30–41, og sluttede spillet nu, ville det ende 66–73, så du er bagud. Din brik er et kloster med vej (du har ingen følger at sætte). Der er to brikker tilbage; modstanderen trækker den ene, og den anden kommer til dig som den sidste brik.",
+  "explain": [
+   "Svaret er stedet øverst til venstre, der forbinder to marker, hvor Rød har bønder. Den forbundne mark har nu to røde bønder. Ingen point ændrer sig endnu.",
+   "Trækker modstanderen brikken med by på alle sider, er din sidste brik den kurvede vej. Læg den lige til venstre for svaret: den forbinder din mark med to bønder med marken lige nedenunder, hvor Blå har én bonde (2 færdige byer, 6 point). Kun siden med flest bønder får point for en mark, så den forbundne mark (3 færdige byer, 9 point) tilhører Rød alene. Rød får 3, Blå mister 6, og partiet ender 69–67 til dig. Trækker modstanderen den kurvede vej, kan den sidste bybrik ikke gøre noget, og du taber 66–73. Din vinderchance er 50 %.",
+   "Med de andre træk kan selv en sidste kurvet vej ikke tage Blås mark, og du taber 66–73, uanset hvilken brik der kommer."
+  ],
+  "lesson": "Bønder handler om antal. Selv uden følgere tilbage skal du først samle dine egne bønder på én mark; så kan den sidste brik tage modstanderens mark.",
+  "notes": [
+   "Forbinder Røds marker med bønder til én med 2 bønder. En sidste kurvet vej tager så Blås mark. 50 % vinderchance.",
+   "Ingen ændring i forventede point og ingen måde at skabe et comeback på.",
+   "Ingen ændring i forventede point og ingen måde at skabe et comeback på."
+  ]
+ },
+ "eg_1002_g11_p67": {
+  "src": "545c84dc32d0",
+  "title": "Din sidste følger går til flertallet på marken",
+  "prompt": "Du er Blå med 1 følger i forrådet (Rød har ingen). Du fører 33–31, men sluttede spillet nu, ville du tabe 70–78. Den store mark (4 færdige byer, 12 point) har én rød og én blå bonde. Der er to brikker tilbage; modstanderen trækker den ene, og den anden kommer til dig som den sidste brik.",
+  "explain": [
+   "Svaret er at lægge den kurvede vej på den lille mark til venstre og sætte din sidste følger der som bonde. Marken rører endnu ikke en færdig by, så den er 0 værd indtil videre.",
+   "Trækker modstanderen den smalle bybrik, er din sidste brik klosteret. Læg det lige over svaret: din mark forbindes med den store mark, som nu har 2 blå bønder og 1 rød. Dens 12 point går til Blå alene, Røds forventede point falder med 12, og partiet ender 70–66 til Blå. Trækker modstanderen klosteret, kan den sidste smalle by ikke gøre noget, og du taber 71–79. Din vinderchance er 50 %.",
+   "At sætte følgeren på vejen giver 4 forventede point mere, men den store mark forbliver lige 1 mod 1, og du taber, uanset hvilken brik der kommer."
+  ],
+  "lesson": "Brug din sidste følger på at tage flertallet på en stor delt mark, ikke på et par vejpoint.",
+  "notes": [
+   "En bonde nu, så det sidste kloster kan forbinde til den store mark. 50 % vinderchance.",
+   "Følger på vejen, +4 forventede point. Marken forbliver lige, og du taber, uanset hvilken brik der kommer.",
+   "Én brik mere omkring begge klostre, +1 hver. Du taber, uanset hvilken brik der kommer."
+  ]
+ },
+ "hg_32fb2c41_p68": {
+  "src": "70640b4291a5",
+  "title": "Din sidste følger: i klosteret?",
+  "prompt": "Denne opgave stammer fra et parti mod et menneske. Du er Rød med 1 følger i forrådet (Blå har også 1). Stillingen er 58–53, men sluttede spillet nu, ville du tabe 93–107. Du har trukket et kloster uden vej. Der er to brikker tilbage (en kurvet vej og en brik med én bykant); modstanderen trækker den ene, og den anden kommer til dig som den sidste brik.",
+  "explain": [
+   "Svaret er at lægge klosteret på det tomme felt øverst til højre (4 af dets 8 nabofelter er allerede fyldt) og sætte din sidste følger i det som munk. Munken alene er 5 point værd.",
+   "Nøglen er det tomme felt to til venstre. Kommer en kurvet vej til sidst, og du lægger den dér, bliver din mark forbundet og får 15 point (Blås mark får 3). Trækker modstanderen bybrikken, kommer den kurvede vej til dig. Med munken ender partiet 116–110 (116–113, selv hvis modstanderen sætter sin sidste følger i en by), og du kommer tilbage og vinder. Trækker modstanderen den kurvede vej, kan den sidste bybrik ikke forbinde marken, og du taber 101–107. Din vinderchance er 50 %.",
+   "Lægger du klosteret på samme felt, men beholder følgeren, ender det – med marken forbundet på samme måde – 111–113, efter at modstanderen har sat sin sidste følger i en by. Uden munkens 5 point mangler du 2, og du taber, uanset hvilken brik der kommer. I det rigtige parti spillede spilleren videre uden at sætte følgeren her."
+  ],
+  "lesson": "I slutspillet giver en følger i forrådet 0 point. Selv nogle få sikre point kan være forskellen, der giver et comeback.",
+  "notes": [
+   "Munk, +5. Trækker modstanderen bybrikken, forbinder den sidste kurvede vej din mark, og du vinder. 50 % vinderchance.",
+   "Samme felt, men ingen følger. Når marken forbindes, mangler du 2, og du taber, uanset hvilken brik der kommer.",
+   "Munk på det tomme felt forneden. Du taber, uanset hvilken brik der kommer (0 % vinderchance)."
+  ]
+ },
+ "hg_0165c01d_p70": {
+  "src": "118c1d690aba",
+  "title": "Sidste brik, sidste følger",
+  "prompt": "Denne opgave stammer fra et parti mod et menneske. Du er Rød med 1 følger i forrådet (Blå har ingen). Stillingen er 59–28, og sluttede spillet nu, ville du føre 95–84, så sejren er allerede afgjort. Du har trukket partiets sidste brik, en kurvet vej.",
+  "explain": [
+   "Svaret er at lægge den kurvede vej på det tomme felt øverst til højre og sætte din sidste følger på marken som bonde. Bare det at lægge brikken giver 2 til din vej og 1 til dit kloster. Bondens mark rører én færdig by, så det er 3 mere. Partiet ender 101–84, en forskel på 17 point.",
+   "Efter den sidste brik er der ikke flere ture. En følger i forrådet giver 0 point, men en følger på brættet giver point ved spillets slutning, hvis du har flertallet dér – selv på en ufærdig vej, by eller et ufærdigt kloster eller på en mark. Er der plads til den, er det bedre at sætte den.",
+   "På samme felt uden følger ender partiet 98–84 (14 point). Sætter du følgeren på en vej på det tomme felt nederst til venstre, ender det 99–84 (15 point). I det rigtige parti sluttede spilleren uden at sætte følgeren."
+  ],
+  "lesson": "Selv med den sidste brik skal du sætte følgeren fra dit forråd. En følger, der ikke er sat ved slutningen, giver 0 point.",
+  "notes": [
+   "Samme felt med en bonde, +3. Ender med en forskel på 17 point.",
+   "Samme felt, ingen følger. Ender med en forskel på 14 point.",
+   "Følger på vejen på det tomme felt nederst til venstre. Ender med en forskel på 15 point."
+  ]
+ }
+}

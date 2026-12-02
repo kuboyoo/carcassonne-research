@@ -1,0 +1,9 @@
+{
+ "都市": "miestas",
+ "道": "kelias",
+ "草原": "laukas",
+ "修道院": "vienuolynas",
+ "、{date} 採用": ", priimtas {date}",
+ "答えは、対戦ページの「最強」と同じシャラクソンヌ（{name}{when}）で確かめ直したものです。シャラクソンヌは点差ではなく勝つ見込みで考えるAIなので、選択肢ごとにその値も載せています。予想点差は、その前の探索のAIが見積もった値です。シャラクソンヌが別の手を選んだ問題は、見直すまで外しています。": "Atsakymai dar kartą patikrinti su stipriausiu žaidimo puslapio DI Sharakusonne ({name}{when}) – giliojo mokymosi DI, kuris mąsto pergalės tikimybėmis, o ne taškais; prie kiekvieno varianto rodomas jo įvertis. Numatyti skirtumai gauti iš mūsų ankstesnio paieškos DI. Uždaviniai, kuriuose Sharakusonne renkasi kitą atsakymą, pašalinti, kol bus peržiūrėti.",
+ "答えと点差は、対戦ページと同じ最新のAI（{name}{when}）で確かめ直したものです。AIが強くなるたびに確かめ直し、答えが変わった問題は見直すまで外しています。": "Atsakymai ir taškų skirtumai dar kartą patikrinti su tuo pačiu naujausiu DI kaip žaidimo puslapyje ({name}{when}). Tikriname kaskart, kai DI sustiprėja, o uždaviniai, kurių atsakymas pasikeitė, pašalinami, kol bus peržiūrėti."
+}

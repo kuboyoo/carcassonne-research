@@ -1,0 +1,316 @@
+{
+ "s0t48": {
+  "src": "a2ad5aefb9f1",
+  "title": "Lukke byen eller veien?",
+  "prompt": "Du er Blå. Du trakk en brikke med en bykant og et veikryss. Denne brikken kan fullføre enten byen din eller veien din.",
+  "explain": [
+   "Svaret er å lukke byen der du har to følgesvenner. Med brikken du legger, blir det en by på 8 brikker med 2 våpenskjold, verdt (8 + 2) × 2 = 20 poeng i det øyeblikket den fullføres. Begge følgesvennene kommer også tilbake.",
+   "De tre andre trekkene legger brikken på samme rute med ulik retning. Hvert av dem lukker veien på 3 brikker ved 4 brikker, for 4 poeng.",
+   "Å fullføre byen gir også bonden på enga som grenser til den (her Rød) 3 poeng ved slutten. Selv når du trekker fra det, er det langt bedre å lukke byen."
+  ],
+  "lesson": "Når du kan fullføre mer enn én ting, sammenlign poengene først. En fullført by gir 2 per brikke (og 2 per våpenskjold); en vei gir 1 per brikke.",
+  "notes": [
+   "Byen på 8 brikker fullføres for 20 poeng. Begge følgesvennene kommer tilbake.",
+   "Veien fullføres for 4 poeng. Den store byen forblir uferdig.",
+   "Veien fullføres for 4 poeng. Den store byen forblir uferdig.",
+   "Veien fullføres for 4 poeng. Den store byen forblir uferdig."
+  ]
+ },
+ "s18t15": {
+  "src": "383f41c411b2",
+  "title": "En by uten eier",
+  "prompt": "Du er Rød. På brettet ligger en liten bybit som ingen har tatt ennå.",
+  "explain": [
+   "Lukker du den byen med brikken du trakk, fullføres en by på 2 brikker. Sett en følgesvenn på bydelen av brikken din, så får du 4 poeng med en gang.",
+   "En følgesvenn i en fullført by kommer straks tilbake, så det koster ingenting å bruke den. Du kunne lagt brikken på samme måte og satt en bonde på enga i stedet, men en bonde kommer ikke tilbake før spillet er slutt.",
+   "Når en by uten eier er én brikke fra å bli fullført, er grunntrekket å sette følgesvennen din der og bare ta poengene."
+  ],
+  "lesson": "Sett en følgesvenn på en by eller vei idet du fullfører den: du får poeng, og følgesvennen kommer straks tilbake. Poengene er i praksis gratis.",
+  "notes": [
+   "Den lille byen fullføres for 4 poeng. Følgesvennen kommer straks tilbake.",
+   "En bonde på enga. Verdt 3 poeng foreløpig, og følgesvennen kommer aldri tilbake.",
+   "Starter en ny by. Den trenger flere brikker for å bli fullført.",
+   "Legger bare brikken. Ingen poeng."
+  ]
+ },
+ "s0t58": {
+  "src": "52c8e2fa0ce8",
+  "title": "Hvor skal klosteret bygges?",
+  "prompt": "Du er Blå, sent i partiet. Du trakk et kloster med vei. Du har 2 følgesvenner i forrådet.",
+  "explain": [
+   "Et kloster er fullført når alle de 8 rutene rundt er fylt, og gir da 9 poeng. Er det uferdig ved slutten, gir det 1 + antall brikker rundt.",
+   "På riktig plass er 7 av rutene rundt allerede fylt, så munken er verdt 8 poeng så snart den settes, og én brikke til fullfører klosteret. Den andre kandidaten har bare 4 naboruter fylt, og så sent i partiet blir den sannsynligvis ikke fylt opp.",
+   "Å legge den her kobler også enga med bonden din sammen med enga med bonden til Rød, slik at det blir 1 mot 1 bonde. Ved likt antall får begge full poengsum, så du får også enga verdt 6 poeng."
+  ],
+  "lesson": "Bygg klostre der omgivelsene allerede er fylt. Da er munken nesten sikker på å gi poeng.",
+  "notes": [
+   "Med munk. Verdt 8 poeng nå, og én brikke til fullfører det (9).",
+   "Samme plass, men uten munk. Du får bare den delte enga.",
+   "En plass med bare 4 naboruter fylt. Verdt 5 poeng foreløpig."
+  ]
+ },
+ "s9t30": {
+  "src": "fc97248c6013",
+  "title": "Én følgesvenn igjen",
+  "prompt": "Du er Blå med én følgesvenn igjen i forrådet. Du trakk en brikke med by på bare én kant.",
+  "explain": [
+   "Det er fristende å starte en ny by, men svaret er å ikke sette noen følgesvenn og lukke byen din på 3 brikker.",
+   "Med brikken du legger, blir det en by på 4 brikker med 2 våpenskjold: (4 + 2) × 2 = 12 poeng. Følgesvennen i byen kommer også tilbake, så du får 2 i forrådet.",
+   "De andre trekkene bruker den siste følgesvennen din til å starte en ny by. Det er bare verdt 1 poeng foreløpig, og følgesvennen sitter fast til byen er fullført."
+  ],
+  "lesson": "Når du har få følgesvenner, få dem tilbake ved å fullføre noe. Poeng og følgesvenner kommer tilbake sammen.",
+  "notes": [
+   "Byen fullføres for 12 poeng, og følgesvennen kommer tilbake. Bonden til Rød får 3, men det lønner seg likevel.",
+   "Starter en ny by med den siste følgesvennen. Verdt 1 poeng foreløpig.",
+   "Starter en ny by med den siste følgesvennen. Verdt 1 poeng foreløpig.",
+   "Starter en ny by med den siste følgesvennen. Verdt 1 poeng foreløpig."
+  ]
+ },
+ "s23t43": {
+  "src": "c1da2a605fdd",
+  "title": "Bruke et kloster med vei",
+  "prompt": "Du er Rød. Du trakk et kloster med vei. Veien din har vokst til 7 brikker. Du har 1 følgesvenn i forrådet.",
+  "explain": [
+   "På riktig rute avslutter klosterets vei enden av veien din på 7 brikker og fullfører en vei på 8 brikker for 8 poeng.",
+   "Samtidig kan du sette en munk i klosteret. 7 ruter rundt denne plassen er fylt, så den er verdt 8 poeng. Selv om du bruker din siste følgesvenn, kommer følgesvennen på veien tilbake, så du har fortsatt en følgesvenn neste tur.",
+   "Du kunne lagt på naboruten og bare tatt klosteret, men da ville veien forblitt uferdig. Se etter plasser der én brikke gir deg to ting."
+  ],
+  "lesson": "En plass der én brikke både fullfører noe og lar deg sette en ny følgesvenn, er spesielt sterk.",
+  "notes": [
+   "Veien fullføres for 8 poeng, og munken er verdt 8 til.",
+   "Veien fullføres for 8 poeng. Klosteret står tomt.",
+   "Klosteret er verdt 8 poeng, men veien forblir uferdig."
+  ]
+ },
+ "s29t30": {
+  "src": "18a0e2dd6406",
+  "title": "En by du kan fullføre nå",
+  "prompt": "Du er Blå. Du trakk en brikke med by på bare én kant. Til venstre ligger en by med våpenskjold og følgesvennen din, én brikke fra å bli lukket.",
+  "explain": [
+   "Svaret er å lukke byen til venstre. Med brikken du legger, fullføres en by på 4 brikker med 1 våpenskjold, som gir (4 + 1) × 2 = 10 poeng med en gang.",
+   "Du hadde ingen følgesvenner i forrådet, men følgesvennen i den fullførte byen kommer tilbake, så du kan sette igjen fra neste tur.",
+   "De andre trekkene får bare en by til å vokse med én brikke og gir ingen poeng denne turen."
+  ],
+  "lesson": "Se først etter noe du kan fullføre med en gang. Du får poeng, og følgesvennen kommer også tilbake.",
+  "notes": [
+   "Byen på 4 brikker med 1 våpenskjold fullføres for 10 poeng. Følgesvennen kommer tilbake.",
+   "Får bare en by til å vokse med én brikke. 0 poeng denne turen.",
+   "Får bare en by til å vokse med én brikke. 0 poeng denne turen.",
+   "Får bare en by til å vokse med én brikke. 0 poeng denne turen."
+  ]
+ },
+ "s33t32": {
+  "src": "1e2cea964761",
+  "title": "Når du ikke har følgesvenner",
+  "prompt": "Du er Blå. Du trakk en brikke med en bykant og et T-kryss. Verken du eller motstanderen har følgesvenner i forrådet.",
+  "explain": [
+   "Svaret er å lukke byen med våpenskjold der følgesvennen din står. Byen på 3 brikker med 1 våpenskjold fullføres for (3 + 1) × 2 = 8 poeng, og én følgesvenn kommer tilbake.",
+   "Uten følgesvenner kan du ikke starte nye byer eller veier. Å fullføre noe for å få én tilbake er den raskeste løsningen.",
+   "Å legge brikken ved enden av motstanderens vei fullfører veien til Rød og gir dem 3 poeng."
+  ],
+  "lesson": "Når du ikke har følgesvenner i forrådet, fullfør et område med følgesvennen din på for å få én tilbake.",
+  "notes": [
+   "Byen på 3 brikker med 1 våpenskjold fullføres for 8 poeng. Én følgesvenn kommer tilbake.",
+   "Fullfører bare en kort vei uten eier. 0 poeng.",
+   "Fullfører motstanderens vei og gir dem 3 poeng.",
+   "Fullfører ingenting. 0 poeng denne turen."
+  ]
+ },
+ "s44t24": {
+  "src": "9025928713f2",
+  "title": "Fullføre klosteret eller byen?",
+  "prompt": "Du er Blå. Du trakk en brikke med en bykant og en svingete vei. 7 av de 8 rutene rundt klosteret ditt er fylt, og den lille byen din kan også lukkes med én brikke til.",
+  "explain": [
+   "Svaret er å fylle den siste ruten rundt klosteret. Klosteret fullføres for 9 poeng, og følgesvennen kommer tilbake.",
+   "Å lukke den lille byen gir også poeng, men det er en by på 2 brikker uten våpenskjold, så 2 × 2 = 4 poeng. Klosterets 9 poeng er mer.",
+   "Dette trekket gjør også at det bare er én tom rute igjen rundt det andre klosteret ditt rett under."
+  ],
+  "lesson": "Når du kan fullføre to ting, sammenlign poengene. Et fullført kloster er verdt 9.",
+  "notes": [
+   "Klosteret fullføres for 9 poeng. Følgesvennen kommer tilbake.",
+   "Byen på 2 brikker fullføres for 4 poeng.",
+   "Får bare en by til å vokse. 0 poeng denne turen.",
+   "Får bare en vei til å vokse. 0 poeng denne turen."
+  ]
+ },
+ "s60t17": {
+  "src": "fa7495778ae6",
+  "title": "Gjør motstanderens by umulig å fullføre",
+  "prompt": "Du er Rød, uten følgesvenner i forrådet. Øverst på brettet har Blå følgesvenner i to byer. Den til høyre (2 brikker, 1 våpenskjold) trenger bare én brikke til for å bli fullført.",
+  "explain": [
+   "Svaret er å legge brikken rett under byen til Blå øverst til venstre, slik at den byen forlenges inn i den tomme ruten til høyre for den. Den ruten trenger da en brikke med vei øverst, by til høyre, eng nederst og by til venstre, og ingen brikke med den formen er igjen i bunken.",
+   "Den ruten var den siste åpningen i byen til Blå til høyre. Før trekket ditt kunne 2 brikker i bunken fylle den, og trakk Blå en av dem, kunne Blå fullføre byen og få poengene og følgesvennen tilbake. Etter dette trekket kan verken byen til høyre eller den forlengede byen øverst til venstre noen gang fullføres. De 2 følgesvennene til Blå blir stående på brettet til slutten.",
+   "Byen øverst til venstre vokser med én brikke, men en uferdig by er verdt 1 poeng per brikke ved slutten, så anslaget for Blå går bare opp med 1. De andre valgene forlenger bare en av de små byene til Rød med én brikke. Når du ikke har følgesvenner og få måter å få poeng på, fungerer en plassering som stopper motstanderens byer og følgesvenner godt."
+  ],
+  "lesson": "Gjør åpningen i en motstanders by til en rute som ingen gjenværende brikke kan fylle, så blir den byen aldri fullført. Følgesvennene der kommer heller aldri tilbake.",
+  "notes": [
+   "Ingen av byene til Blå kan fullføres nå. De 2 følgesvennene til Blå kommer aldri tilbake.",
+   "Forlenger en by til Rød med én brikke (2 åpne kanter). Byen til Blå er fortsatt én brikke fra å bli fullført.",
+   "Forlenger en by til Rød med én brikke (2 åpne kanter). Byen til Blå er fortsatt én brikke fra å bli fullført.",
+   "Forlenger en by til Rød med én brikke (2 åpne kanter). Byen til Blå er fortsatt én brikke fra å bli fullført."
+  ]
+ },
+ "s93t44": {
+  "src": "25cdb722620d",
+  "title": "La en by vokse ved å lukke åpningene",
+  "prompt": "Du er Blå, uten følgesvenner i forrådet. Du trakk en diagonal bybrikke med våpenskjold. Blå har følgesvenner i to byer: en øverst til venstre (2 brikker, 1 våpenskjold) og en nederst (3 brikker, 1 våpenskjold).",
+  "explain": [
+   "Svaret er å legge brikken rett til venstre for byen øverst til venstre. Den ruten hadde bykanter på to sider, og bare 5 brikker i bunken kunne passe der. Brikken du trakk, er en av dem.",
+   "Byen øverst til venstre blir 4 brikker med 2 våpenskjold. Den tar også med seg en bybit uten eier nedenfor, og de åpne kantene går ned fra 2 til 1. Bunken har 13 brikker som passer i den siste åpningen, så fullføringen nærmer seg.",
+   "Legger du brikken på byen nederst, blir den også 4 brikker med 2 våpenskjold, men den beholder 4 åpne kanter og er fortsatt langt fra fullført. Uten følgesvenner i forrådet lønner det seg å la byen du snart kan fullføre vokse, og få følgesvennen tilbake."
+  ],
+  "lesson": "Når samme brikke kan forlenge en by flere steder, velg det stedet som reduserer antall åpne kanter (fyll det vanskelige hullet få brikker passer i). Byen kommer nærmere fullføring, og poengene og følgesvennen kommer raskere tilbake.",
+  "notes": [
+   "Byen øverst til venstre blir 4 brikker, 2 våpenskjold, med bare 1 åpen kant (13 brikker passer).",
+   "Byen nederst blir 4 brikker, 2 våpenskjold, fortsatt med 4 åpne kanter.",
+   "Byen nederst blir 4 brikker, 2 våpenskjold, fortsatt med 4 åpne kanter.",
+   "Byen nederst blir 4 brikker, 2 våpenskjold, fortsatt med 4 åpne kanter."
+  ]
+ },
+ "s81t29": {
+  "src": "ca6b2d02f747",
+  "title": "Samme rute, hvilken vei skal den snus?",
+  "prompt": "Du er Rød, med én følgesvenn igjen i forrådet. Du trakk en brikke med by i ett hjørne og en svingete vei. Øverst til høyre ligger en bybit på én brikke som ingen har tatt.",
+  "explain": [
+   "Svaret er å legge brikken inntil bybiten øverst til høyre, slik at det blir en by på 2 brikker, og sette følgesvennen din i den byen. Snu brikken slik at byens åpning vender mot den tomme ruten over, der det ikke ligger andre brikker rundt.",
+   "Ruten over har bare ett krav, en bykant, så 23 brikker i bunken passer der. Snur du den samme brikken slik at åpningen vender nedover i stedet, har ruten under krav på tre sider (topp, bunn og venstre), så bare 3 brikker passer. En følgesvenn i en by som er vanskelig å fullføre, blir lenge borte fra forrådet ditt.",
+   "Du kunne lagt brikken på samme måte uten følgesvenn, eller forlenget byen til Rød øverst til venstre med én brikke, men begge deler går glipp av sjansen til å ta en ny by med din siste følgesvenn."
+  ],
+  "lesson": "På samme rute endrer retningen hvor lett en by er å fullføre. La byens åpning vende mot åpen plass med få brikker rundt: flere brikker vil passe, så den lukkes lettere.",
+  "notes": [
+   "Følgesvenn i en by på 2 brikker, åpning mot den åpne ruten over (23 brikker passer).",
+   "Samme plassering uten følgesvenn. Byen forblir uten eier.",
+   "Forlenger byen til Rød øverst til venstre til 2 brikker. Ingen følgesvenn.",
+   "Følgesvenn i en by på 2 brikker, åpning mot ruten under (bare 3 brikker passer)."
+  ]
+ },
+ "s97t53": {
+  "src": "0f471a36e006",
+  "title": "Ta over den delte storbyen",
+  "prompt": "Du er Rød, uten følgesvenner i forrådet. Den store byen nederst (9 brikker, 4 våpenskjold) har én rød og én blå følgesvenn. Rett under den ligger en liten by (2 brikker, 1 våpenskjold) med en rød følgesvenn.",
+  "explain": [
+   "Svaret er å legge brikken mellom den store byen og den lille byen til Rød, slik at de to kobles sammen. Den eierløse byen på én brikke ved siden av blir også med, og det blir en by på 13 brikker med 5 våpenskjold.",
+   "Den sammenkoblede byen har 2 røde følgesvenner og 1 blå. Bare siden med flest følgesvenner får poeng for en by, så den tilhører nå Rød alene. Selv om spillet sluttet nå, gir en uferdig by 1 per brikke og 1 per våpenskjold, så Rød alene får 18 poeng og Blå får ingenting fra den. Før trekket lå både Rød og Blå an til å få 13 poeng fra byen på 9 brikker med 4 våpenskjold.",
+   "De andre valgene forlenger bare en liten by uten eier lenger til høyre med én brikke."
+  ],
+  "lesson": "I en delt by kan du koble på en annen by med følgesvennen din for å få flertallet. Fra likt antall (begge får full poengsum) kan du kutte motstanderens andel til null.",
+  "notes": [
+   "Gir en by på 13 brikker med 5 våpenskjold, 2 røde mot 1 blå, så bare Rød får poeng for den. Anslaget for Blå faller med 13.",
+   "Forlenger bare en by uten eier til 2 brikker.",
+   "Forlenger bare en by uten eier til 2 brikker.",
+   "Forlenger bare en by uten eier til 2 brikker."
+  ]
+ },
+ "eg_1004_g2_p68": {
+  "src": "36b8f43f66b6",
+  "title": "Steng plassen for en snuoperasjon",
+  "prompt": "Du er Rød, og ingen av spillerne har følgesvenner igjen. Stillingen er 52–39, og hvis spillet sluttet nå, ville det blitt 89–88, så du leder med bare ett poeng. To brikker er igjen (et kloster og en by med vei). Motstanderen trekker én, og den andre får du som siste brikke.",
+  "explain": [
+   "Svaret er å legge den svingete veien på høyre kant. Ingen poeng endres, men brikken med by og vei passer ikke lenger i ruten rett over.",
+   "Med de andre trekkene vil motstanderen, hvis de trekker byen med vei, legge den i den ruten og fullføre en liten by. Den byen grenser til en eng med bonden til Blå (3 fullførte byer), så Blå får 3 og vinner 91–89. Trekker de klosteret, vinner du fortsatt, så sjansen din er 50 %.",
+   "Etter svaret finnes det ingen snuoperasjon uansett hvilken brikke motstanderen trekker, og partiet ender 90–89 til deg. Vinnersjansen din er 100 %."
+  ],
+  "lesson": "Når du leder i sluttspillet, bry deg mindre om dine egne poeng og steng først plassene der motstanderens gjenværende brikker kan snu partiet.",
+  "notes": [
+   "Brikken med by og vei kan ikke lenger legges over, så plassen for snuoperasjonen er borte. 100 % vinnersjanse.",
+   "Ingen poeng endres. Trekker de byen med vei, får enga til Blå 3, og du taper. 50 % vinnersjanse.",
+   "Ingen poeng endres. Trekker de byen med vei, får enga til Blå 3, og du taper. 50 % vinnersjanse."
+  ]
+ },
+ "eg_1002_g17_p68": {
+  "src": "5d40d46c00e4",
+  "title": "Den lille byen slår den store",
+  "prompt": "Du er Rød, uten følgesvenner i forrådet. Stillingen er 28–50, og hvis spillet sluttet nå, ville det blitt 68–82, så du ligger under. To brikker er igjen i posen (se listen nedenfor). Motstanderen trekker én av dem, og den andre får du som siste brikke.",
+  "explain": [
+   "Svaret er å fullføre den lille byen til Rød nær toppen (3 brikker, 2 våpenskjold). Den blir en by på 4 brikker med 2 våpenskjold verdt 12 poeng, og den røde følgesvennen i den kommer tilbake til forrådet ditt. Veien på den nye brikken forlenges også mot høyre.",
+   "Trekker motstanderen den diagonale byen med våpenskjold, er din siste brikke den svingete veien. Legg den ved enden av den veien (rett til høyre for svaret) og sett følgesvennen som kom tilbake, på veien: en vei på 5 brikker for 5 poeng. Den lille enga til bonden din kobles også til en eng ved siden av to fullførte byer, som gir 3 poeng til, så partiet ender 83–82 og du vinner. Trekker motstanderen den svingete veien i stedet, gir den siste diagonale byen deg ingenting, og du taper 75–83. Vinnersjansen din er 50 %.",
+   "Å fullføre den store byen til Rød på venstre kant (8 brikker, 3 våpenskjold) gir 22 med en gang. Men den byen grenser også til enger med bøndene til Blå, så anslaget for Blå stiger med 6. Den siste brikken din kan ikke legge opp til en snuoperasjon, og du taper 83–88 uansett hvilken brikke som kommer."
+  ],
+  "lesson": "Den største fullføringen er ikke alltid riktig. I sluttspillet bør du regne med veien som gir deg en følgesvenn tilbake til den siste brikken, og poengene en fullføring gir motstanderens bønder.",
+  "notes": [
+   "Fullfører en by på 4 brikker med 2 våpenskjold for 12. Følgesvennen kommer tilbake til den siste brikken. 50 % vinnersjanse.",
+   "Gir 22 med en gang, men gir bøndene til Blå 6. Du taper uansett hvilken brikke som kommer.",
+   "Legger bare 1 poeng til anslaget ditt. Ingen måte å legge opp til en snuoperasjon."
+  ]
+ },
+ "eg_1001_g35_p68": {
+  "src": "7c1c6c03e484",
+  "title": "Beskytt plassen for sammenkobling",
+  "prompt": "Du er Rød, og ingen av spillerne har følgesvenner igjen. Stillingen er 43–57, og hvis spillet sluttet nå, ville det blitt 79–83, så du ligger under. Brikken din har by på bare én side. To brikker er igjen (en svingete vei og en by med vei); motstanderen trekker én, og den andre får du som siste brikke.",
+  "explain": [
+   "Svaret er ruten rett under den høyre enden av den lille byen til Rød (3 brikker). Ingen poeng endres, men den svingete veien passer ikke lenger i den tomme ruten rett til venstre for den (mellom den lille byen til Rød og den store byen til Blå).",
+   "Trekker motstanderen den svingete veien, er din siste brikke byen med vei. Legg den i den tomme ruten: byen til Rød kobles til byen på 7 brikker til Blå og blir en by på 11 brikker med én rød og én blå følgesvenn. Med like mange følgesvenner får begge full poengsum, så Rød går fra 4 til 15 (+11) og Blå fra 10 til 15 (+5). Partiet ender 90–88 til deg. Trekker motstanderen byen med vei, kan den siste svingete veien ikke gjøre noe, og du taper 79–83. Vinnersjansen din er 50 %.",
+   "Med de andre trekkene vil motstanderen, hvis de trekker den svingete veien, legge den på svarets rute, og byen med vei passer ikke lenger i den tomme ruten. Du taper uansett hvilken brikke som kommer."
+  ],
+  "lesson": "En plass der du kan koble deg på motstanderens store by, er et frø til en snuoperasjon i sluttspillet. Sjekk de gjenværende brikkene og form den slik at motstanderen ikke kan blokkere den.",
+  "notes": [
+   "Den svingete veien kan ikke lenger fylle den tomme ruten, så den siste brikken din kan koble sammen byene. 50 % vinnersjanse.",
+   "Én brikke til rundt et kloster for 1 poeng. Sammenkoblingsplassen blir blokkert, og du taper uansett hvilken brikke som kommer.",
+   "Én brikke til rundt et kloster for 1 poeng. Sammenkoblingsplassen blir blokkert, og du taper uansett hvilken brikke som kommer."
+  ]
+ },
+ "eg_1001_g26_p68": {
+  "src": "6c6778dc1f68",
+  "title": "Samle to bønder først",
+  "prompt": "Du er Rød, og ingen av spillerne har følgesvenner igjen. Stillingen er 30–41, og hvis spillet sluttet nå, ville det blitt 66–73, så du ligger under. Brikken din er et kloster med vei (du har ingen følgesvenn å sette). To brikker er igjen; motstanderen trekker én, og den andre får du som siste brikke.",
+  "explain": [
+   "Svaret er plassen øverst til venstre som kobler sammen to enger der Rød har bønder. Den sammenkoblede enga har nå to røde bønder. Ingen poeng endres ennå.",
+   "Trekker motstanderen brikken med bare by, er din siste brikke den svingete veien. Legg den rett til venstre for svaret: den kobler enga med dine to bønder til enga rett under, der Blå har én bonde (2 fullførte byer, 6 poeng). Bare siden med flest bønder får poeng for en eng, så den sammenkoblede enga (3 fullførte byer, 9 poeng) tilhører Rød alene. Rød får 3 og Blå mister 6, og partiet ender 69–67 til deg. Trekker motstanderen den svingete veien, kan den siste bybrikken ikke gjøre noe, og du taper 66–73. Vinnersjansen din er 50 %.",
+   "Med de andre trekkene kan ikke engang en siste svingete vei ta enga til Blå, og du taper 66–73 uansett hvilken brikke som kommer."
+  ],
+  "lesson": "Bønder er et tallspill. Selv uten følgesvenner igjen bør du først samle dine egne bønder på én eng; da kan den siste brikken ta motstanderens eng.",
+  "notes": [
+   "Kobler engene med bøndene til Rød sammen til én med 2 bønder. En siste svingete vei tar da enga til Blå. 50 % vinnersjanse.",
+   "Ingen endring i anslaget, og ingen måte å legge opp til en snuoperasjon.",
+   "Ingen endring i anslaget, og ingen måte å legge opp til en snuoperasjon."
+  ]
+ },
+ "eg_1002_g11_p67": {
+  "src": "545c84dc32d0",
+  "title": "Den siste følgesvennen går til flertallet på enga",
+  "prompt": "Du er Blå, med 1 følgesvenn i forrådet (Rød har ingen). Du leder 33–31, men hvis spillet sluttet nå, ville du tapt 70–78. Den store enga (4 fullførte byer, 12 poeng) har én rød og én blå bonde. To brikker er igjen; motstanderen trekker én, og den andre får du som siste brikke.",
+  "explain": [
+   "Svaret er å legge den svingete veien på den lille enga til venstre og sette din siste følgesvenn der som bonde. Den enga grenser ikke til noen fullført by ennå, så den er verdt 0 foreløpig.",
+   "Trekker motstanderen den smale bybrikken, er din siste brikke klosteret. Legg det rett over svaret: enga di kobles til den store enga, som nå har 2 blå bønder og 1 rød. De 12 poengene går til Blå alene, anslaget for Rød faller med 12, og partiet ender 70–66 til Blå. Trekker motstanderen klosteret, kan den siste smale byen ikke gjøre noe, og du taper 71–79. Vinnersjansen din er 50 %.",
+   "Å sette følgesvennen på veien legger 4 til anslaget ditt, men den store enga forblir likt 1 mot 1, og du taper uansett hvilken brikke som kommer."
+  ],
+  "lesson": "Bruk den siste følgesvennen på å ta flertallet på en stor eng med likt antall, ikke på noen få veipoeng.",
+  "notes": [
+   "En bonde nå, så det siste klosteret kan koble seg til den store enga. 50 % vinnersjanse.",
+   "Følgesvenn på veien, +4 i anslag. Enga forblir likt, og du taper uansett hvilken brikke som kommer.",
+   "Én brikke til rundt begge klostrene, +1 hver. Du taper uansett hvilken brikke som kommer."
+  ]
+ },
+ "hg_32fb2c41_p68": {
+  "src": "70640b4291a5",
+  "title": "Den siste følgesvennen: i klosteret?",
+  "prompt": "Denne oppgaven kommer fra et parti mot et menneske. Du er Rød, med 1 følgesvenn i forrådet (Blå har også 1). Stillingen er 58–53, men hvis spillet sluttet nå, ville du tapt 93–107. Du trakk et kloster uten vei. To brikker er igjen (en svingete vei og en brikke med én bykant); motstanderen trekker én, og den andre får du som siste brikke.",
+  "explain": [
+   "Svaret er å legge klosteret på den tomme ruten øverst til høyre (4 av de 8 naborutene er allerede fylt) og sette din siste følgesvenn der som munk. Munken alene er verdt 5 poeng.",
+   "Nøkkelen er den tomme ruten to plasser til venstre. Kommer en svingete vei til slutt og du legger den der, kobles enga di sammen og får 15 poeng (enga til Blå får 3). Trekker motstanderen bybrikken, får du den svingete veien. Med munken ender partiet 116–110 (116–113 selv om motstanderen setter sin siste følgesvenn i en by), og du snur partiet og vinner. Trekker motstanderen den svingete veien, kan den siste bybrikken ikke kobles til enga, og du taper 101–107. Vinnersjansen din er 50 %.",
+   "Legger du klosteret på samme rute, men beholder følgesvennen, ender det med samme engsammenkobling 111–113 etter at motstanderen har satt sin siste følgesvenn i en by. Uten munkens 5 poeng mangler du 2, og du taper uansett hvilken brikke som kommer. I det faktiske partiet fortsatte spilleren uten å sette følgesvennen her."
+  ],
+  "lesson": "I sluttspillet gir en følgesvenn som blir liggende i forrådet, 0 poeng. Selv noen få sikre poeng kan utgjøre marginen i en snuoperasjon.",
+  "notes": [
+   "Munk, +5. Trekker motstanderen bybrikken, kobler den siste svingete veien enga di sammen, og du vinner. 50 % vinnersjanse.",
+   "Samme rute, men ingen følgesvenn. Engsammenkoblingen gjør at du mangler 2, og du taper uansett hvilken brikke som kommer.",
+   "Munk på den tomme ruten nederst. Du taper uansett hvilken brikke som kommer (0 % vinnersjanse)."
+  ]
+ },
+ "hg_0165c01d_p70": {
+  "src": "118c1d690aba",
+  "title": "Siste brikke, siste følgesvenn",
+  "prompt": "Denne oppgaven kommer fra et parti mot et menneske. Du er Rød, med 1 følgesvenn i forrådet (Blå har ingen). Stillingen er 59–28, og hvis spillet sluttet nå, ville du ledet 95–84, så seieren er allerede avgjort. Du trakk partiets siste brikke, en svingete vei.",
+  "explain": [
+   "Svaret er å legge den svingete veien på den tomme ruten øverst til høyre og sette din siste følgesvenn på enga som bonde. Bare å legge brikken gir 2 til veien din og 1 til klosteret ditt. Bondens eng grenser til én fullført by, så det er 3 til. Partiet ender 101–84, en margin på 17 poeng.",
+   "Etter den siste brikken er det ingen flere turer. En følgesvenn som blir liggende i forrådet, gir 0 poeng, men en følgesvenn på brettet gir poeng ved slutten av spillet hvis du har flertallet der, selv på en uferdig vei, by eller et uferdig kloster, eller på en eng. Finnes det en plass til den, er det bedre å sette den.",
+   "På samme rute uten følgesvenn ender partiet 98–84 (14 poeng). Å sette følgesvennen på en vei på den tomme ruten nede til venstre ender 99–84 (15 poeng). I det faktiske partiet avsluttet spilleren uten å sette følgesvennen."
+  ],
+  "lesson": "Sett følgesvennen i forrådet selv med den siste brikken. En følgesvenn som ikke er satt ved slutten, gir 0 poeng.",
+  "notes": [
+   "Samme rute med en bonde, +3. Ender med en margin på 17 poeng.",
+   "Samme rute, ingen følgesvenn. Ender med en margin på 14 poeng.",
+   "Følgesvenn på veien på den tomme ruten nede til venstre. Ender med en margin på 15 poeng."
+  ]
+ }
+}

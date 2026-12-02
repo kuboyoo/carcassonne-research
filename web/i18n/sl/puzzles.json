@@ -1,0 +1,316 @@
+{
+ "s0t48": {
+  "src": "a2ad5aefb9f1",
+  "title": "Zapreti mesto ali cesto?",
+  "prompt": "Igrate kot Modri. Izvlekli ste ploščico z robom mesta in križiščem. S to ploščico lahko dokončate svoje mesto ali svojo cesto.",
+  "explain": [
+   "Pravilno je zapreti mesto, v katerem imate dva možica. Skupaj s položeno ploščico postane mesto iz 8 ploščic z 2 grboma, vredno (8 + 2) × 2 = 20 točk v trenutku dokončanja. Vrneta se tudi oba možica.",
+   "Ostale tri poteze položijo ploščico na isto polje v drugih zasukih. Vsaka zapre cesto iz 3 ploščic pri 4 ploščicah, za 4 točke.",
+   "Dokončanje mesta prinese tudi kmetu na travniku, ki se ga dotika (tu Rdečemu), ob koncu 3 točke. Tudi ko to odštejemo, je zapiranje mesta veliko boljše."
+  ],
+  "lesson": "Ko lahko dokončate več stvari, najprej primerjajte točke. Dokončano mesto prinese 2 na ploščico (in 2 na grb), cesta 1 na ploščico.",
+  "notes": [
+   "Mesto iz 8 ploščic je dokončano za 20 točk. Vrneta se oba možica.",
+   "Cesta je dokončana za 4 točke. Veliko mesto ostane nedokončano.",
+   "Cesta je dokončana za 4 točke. Veliko mesto ostane nedokončano.",
+   "Cesta je dokončana za 4 točke. Veliko mesto ostane nedokončano."
+  ]
+ },
+ "s18t15": {
+  "src": "383f41c411b2",
+  "title": "Mesto brez lastnika",
+  "prompt": "Igrate kot Rdeči. Na plošči je majhen kos mesta, ki ga še nihče ni zasedel.",
+  "explain": [
+   "Če to mesto zaključite z izvlečeno ploščico, dokončate mesto iz 2 ploščic. Postavite možica na del mesta na svoji ploščici in takoj dobite 4 točke.",
+   "Možic v dokončanem mestu se takoj vrne, zato vas njegova uporaba nič ne stane. Ploščico bi lahko položili enako in namesto tega postavili kmeta na travnik, a kmet se ne vrne do konca igre.",
+   "Ko je nezasedeno mesto eno ploščico od dokončanja, je osnovna poteza, da nanj postavite možica in preprosto vzamete točke."
+  ],
+  "lesson": "Postavite možica na mesto ali cesto, ko jo dokončate: dobite točke in možic se takoj vrne. Točke so tako rekoč zastonj.",
+  "notes": [
+   "Majhno mesto je dokončano za 4 točke. Možic se takoj vrne.",
+   "Kmet na travniku. Zaenkrat vreden 3 točke, možic pa se ne vrne.",
+   "Začne novo mesto. Za dokončanje potrebuje še več ploščic.",
+   "Le položi ploščico. Brez točk."
+  ]
+ },
+ "s0t58": {
+  "src": "52c8e2fa0ce8",
+  "title": "Kje zgraditi samostan?",
+  "prompt": "Igrate kot Modri, pozno v igri. Izvlekli ste samostan s cesto. V zalogi imate 2 možica.",
+  "explain": [
+   "Samostan je dokončan, ko je vseh 8 okoliških polj zapolnjenih, in prinese 9 točk. Če ob koncu ni dokončan, prinese 1 + število okoliških ploščic.",
+   "Na pravilnem mestu je zapolnjenih že 7 okoliških polj, zato je menih vreden 8 točk takoj, ko ga postavite, ena ploščica več pa ga dokonča. Drugi kandidat ima zapolnjena le 4 sosednja polja in tako pozno v igri se verjetno ne bo zapolnil.",
+   "Postavitev tukaj poveže tudi travnik z vašim kmetom s travnikom z Rdečim kmetom, tako da je kmetov 1 proti 1. Ob izenačenju oba igralca dobita polne točke, zato tudi vi dobite travnik za 6 točk."
+  ],
+  "lesson": "Samostane gradite tam, kjer je okolica že zapolnjena. Menih tako skoraj zagotovo prinese točke.",
+  "notes": [
+   "Z menihom. Zdaj vreden 8 točk, ena ploščica več ga dokonča (9).",
+   "Isto mesto, a brez meniha. Pridobite le izenačeni travnik.",
+   "Mesto z le 4 zapolnjenimi sosednjimi polji. Zaenkrat vredno 5 točk."
+  ]
+ },
+ "s9t30": {
+  "src": "fc97248c6013",
+  "title": "Zadnji možic",
+  "prompt": "Igrate kot Modri in imate v zalogi le še enega možica. Izvlekli ste ploščico z mestom le na enem robu.",
+  "explain": [
+   "Začeti novo mesto je mamljivo, a pravilno je ne postaviti možica in zapreti svoje mesto iz 3 ploščic.",
+   "Skupaj s položeno ploščico postane mesto iz 4 ploščic z 2 grboma: (4 + 2) × 2 = 12 točk. Vrne se tudi možic v mestu, zato jih boste imeli v zalogi 2.",
+   "Druge poteze porabijo zadnjega možica za začetek novega mesta. To je zaenkrat vredno le 1 točko, možic pa obtiči, dokler mesto ni dokončano."
+  ],
+  "lesson": "Ko vam primanjkuje možicev, jih dobite nazaj z dokončanjem. Točke in možici se vrnejo skupaj.",
+  "notes": [
+   "Mesto je dokončano za 12 točk, možic se vrne. Rdeči kmet dobi 3, a se še vedno splača.",
+   "Z zadnjim možicem začne novo mesto. Zaenkrat vredno 1 točko.",
+   "Z zadnjim možicem začne novo mesto. Zaenkrat vredno 1 točko.",
+   "Z zadnjim možicem začne novo mesto. Zaenkrat vredno 1 točko."
+  ]
+ },
+ "s23t43": {
+  "src": "c1da2a605fdd",
+  "title": "Kako izkoristiti samostan s cesto",
+  "prompt": "Igrate kot Rdeči. Izvlekli ste samostan s cesto. Vaša cesta je zrasla na 7 ploščic. V zalogi imate 1 možica.",
+  "explain": [
+   "Na pravilnem polju cesta samostana zaključi konec vaše ceste iz 7 ploščic in dokonča cesto iz 8 ploščic za 8 točk.",
+   "Hkrati lahko v samostan postavite meniha. Okoli tega mesta je zapolnjenih 7 polj, zato je vreden 8 točk. Čeprav porabite zadnjega možica, se cestni možic vrne, zato boste imeli možica tudi v naslednji potezi.",
+   "Lahko bi položili na sosednje polje in vzeli le samostan, a cesta bi ostala nedokončana. Iščite mesta, kjer vam ena ploščica prinese dve stvari."
+  ],
+  "lesson": "Mesto, kjer ena ploščica nekaj dokonča in vam hkrati omogoči postaviti novega možica, je posebej močno.",
+  "notes": [
+   "Cesta je dokončana za 8 točk, menih je vreden še 8.",
+   "Cesta je dokončana za 8 točk. Samostan ostane prazen.",
+   "Samostan je vreden 8 točk, a cesta ostane nedokončana."
+  ]
+ },
+ "s29t30": {
+  "src": "18a0e2dd6406",
+  "title": "Mesto, ki ga lahko dokončate takoj",
+  "prompt": "Igrate kot Modri. Izvlekli ste ploščico z mestom le na enem robu. Levo je mesto z grbom in vašim možicem, eno ploščico od zaprtja.",
+  "explain": [
+   "Pravilno je zapreti mesto na levi. Skupaj s položeno ploščico je dokončano mesto iz 4 ploščic z 1 grbom, ki takoj prinese (4 + 1) × 2 = 10 točk.",
+   "V zalogi niste imeli možicev, a možic v dokončanem mestu se vrne, zato lahko od naslednje poteze spet postavljate.",
+   "Druge poteze mesto le povečajo za eno ploščico in v tej potezi ne prinesejo točk."
+  ],
+  "lesson": "Najprej poiščite nekaj, kar lahko dokončate takoj. Dobite točke in možic se vrne.",
+  "notes": [
+   "Mesto iz 4 ploščic z 1 grbom je dokončano za 10 točk. Možic se vrne.",
+   "Mesto le poveča za eno ploščico. V tej potezi 0 točk.",
+   "Mesto le poveča za eno ploščico. V tej potezi 0 točk.",
+   "Mesto le poveča za eno ploščico. V tej potezi 0 točk."
+  ]
+ },
+ "s33t32": {
+  "src": "1e2cea964761",
+  "title": "Ko nimate možicev",
+  "prompt": "Igrate kot Modri. Izvlekli ste ploščico z robom mesta in razcepom. Ne vi ne nasprotnik nimata možicev v zalogi.",
+  "explain": [
+   "Pravilno je zapreti mesto z grbom, kjer je vaš možic. Mesto iz 3 ploščic z 1 grbom je dokončano za (3 + 1) × 2 = 8 točk in en možic se vrne.",
+   "Brez možicev ne morete začeti novih mest ali cest. Najhitrejša rešitev je nekaj dokončati in možica dobiti nazaj.",
+   "Postavitev na konec nasprotnikove ceste dokonča Rdečo cesto in mu prinese 3 točke."
+  ],
+  "lesson": "Ko nimate možicev v zalogi, dokončajte element s svojim možicem, da ga dobite nazaj.",
+  "notes": [
+   "Mesto iz 3 ploščic z 1 grbom je dokončano za 8 točk. En možic se vrne.",
+   "Dokonča le kratko cesto brez lastnika. 0 točk.",
+   "Dokonča nasprotnikovo cesto in mu prinese 3 točke.",
+   "Ne dokonča ničesar. V tej potezi 0 točk."
+  ]
+ },
+ "s44t24": {
+  "src": "9025928713f2",
+  "title": "Dokončati samostan ali mesto?",
+  "prompt": "Igrate kot Modri. Izvlekli ste ploščico z robom mesta in ukrivljeno cesto. Zapolnjenih je 7 od 8 polj okoli vašega samostana, tudi vaše majhno mesto pa lahko zaprete z eno ploščico.",
+  "explain": [
+   "Pravilno je zapolniti zadnje polje okoli samostana. Samostan je dokončan za 9 točk, možic se vrne.",
+   "Zapiranje majhnega mesta prav tako prinese točke, a gre za mesto iz 2 ploščic brez grba, torej 2 × 2 = 4 točke. 9 točk samostana je več.",
+   "Ta poteza pusti tudi le eno prazno polje okoli vašega drugega samostana tik pod njim."
+  ],
+  "lesson": "Ko lahko dokončate dve stvari, primerjajte točke. Dokončan samostan je vreden 9.",
+  "notes": [
+   "Samostan je dokončan za 9 točk. Možic se vrne.",
+   "Mesto iz 2 ploščic je dokončano za 4 točke.",
+   "Le poveča mesto. V tej potezi 0 točk.",
+   "Le podaljša cesto. V tej potezi 0 točk."
+  ]
+ },
+ "s60t17": {
+  "src": "fa7495778ae6",
+  "title": "Naredite nasprotnikovo mesto nedokončljivo",
+  "prompt": "Igrate kot Rdeči in nimate možicev v zalogi. Blizu vrha plošče ima Modri možice v dveh mestih. Desno (2 ploščici, 1 grb) potrebuje za dokončanje le še eno ploščico.",
+  "explain": [
+   "Pravilno je položiti ploščico tik pod Modrim mestom zgoraj levo, tako da se to mesto podaljša na prazno polje desno od njega. To polje nato potrebuje ploščico s cesto zgoraj, mestom desno, travnikom spodaj in mestom levo, take oblike pa v kupu ni več.",
+   "To polje je bilo zadnja odprtina Modrega mesta na desni. Pred vašo potezo sta ga lahko zapolnili 2 ploščici v kupu in če bi Modri izvlekel eno, bi mesto dokončal ter dobil točke in možica nazaj. Po tej potezi ni mogoče nikoli dokončati ne mesta na desni ne podaljšanega mesta zgoraj levo. Modra možica ostaneta na plošči do konca.",
+   "Mesto zgoraj levo se poveča za eno ploščico, a nedokončano mesto je ob koncu vredno 1 točko na ploščico, zato se napoved Modrega poveča le za 1. Druge možnosti le podaljšajo eno od majhnih Rdečih mest za ploščico. Ko nimate možicev in malo možnosti za točke, se dobro obnese postavitev, ki ustavi nasprotnikova mesta in možice."
+  ],
+  "lesson": "Odprtino nasprotnikovega mesta spremenite v polje, ki ga ne more zapolniti nobena preostala ploščica, in tega mesta ne bo nikoli mogoče dokončati. Tudi njegovi možici se ne bodo nikoli vrnili.",
+  "notes": [
+   "Nobenega od Modrih mest zdaj ni mogoče dokončati. Modra možica se nikoli ne vrneta.",
+   "Podaljša Rdeče mesto za eno ploščico (2 odprta robova). Modro mesto je še vedno eno ploščico od dokončanja.",
+   "Podaljša Rdeče mesto za eno ploščico (2 odprta robova). Modro mesto je še vedno eno ploščico od dokončanja.",
+   "Podaljša Rdeče mesto za eno ploščico (2 odprta robova). Modro mesto je še vedno eno ploščico od dokončanja."
+  ]
+ },
+ "s93t44": {
+  "src": "25cdb722620d",
+  "title": "Povečajte mesto z zapiranjem odprtin",
+  "prompt": "Igrate kot Modri in nimate možicev v zalogi. Izvlekli ste diagonalno ploščico z mestom in grbom. Modri ima možice v dveh mestih: zgoraj levo (2 ploščici, 1 grb) in spodaj (3 ploščice, 1 grb).",
+  "explain": [
+   "Pravilno je položiti ploščico tik levo od mesta zgoraj levo. To polje je imelo robove mesta na dveh straneh in prilegalo se mu je le 5 ploščic v kupu. Izvlečena ploščica je ena od njih.",
+   "Mesto zgoraj levo postane mesto iz 4 ploščic z 2 grboma. Vključi tudi nezaseden kos mesta spodaj, njegovi odprti robovi pa se zmanjšajo z 2 na 1. V kupu je 13 ploščic, ki ustrezajo zadnji odprtini, zato je dokončanje vse bližje.",
+   "Položitev ploščice na spodnje mesto ga prav tako naredi za mesto iz 4 ploščic z 2 grboma, a ohrani 4 odprte robove in ostane daleč od dokončanja. Brez možicev v zalogi se splača povečati mesto, ki ga lahko kmalu dokončate, in dobiti možica nazaj."
+  ],
+  "lesson": "Ko lahko ista ploščica podaljša mesto na več mestih, izberite tisto, ki zmanjša število odprtih robov (zapolni nerodno luknjo, ki ji ustreza malo ploščic). Mesto je bližje dokončanju, točke in možic pa se vrnejo prej.",
+  "notes": [
+   "Mesto zgoraj levo postane 4 ploščice, 2 grba, le 1 odprt rob (ustreza 13 ploščic).",
+   "Spodnje mesto postane 4 ploščice, 2 grba, še vedno 4 odprti robovi.",
+   "Spodnje mesto postane 4 ploščice, 2 grba, še vedno 4 odprti robovi.",
+   "Spodnje mesto postane 4 ploščice, 2 grba, še vedno 4 odprti robovi."
+  ]
+ },
+ "s81t29": {
+  "src": "ca6b2d02f747",
+  "title": "Isto polje – v katero smer zavrteti?",
+  "prompt": "Igrate kot Rdeči in imate v zalogi le še enega možica. Izvlekli ste ploščico z mestom v enem kotu in ukrivljeno cesto. Zgoraj desno je kos mesta iz ene ploščice, ki ga nihče ni zasedel.",
+  "explain": [
+   "Pravilno je ploščico pripeti h kosu mesta zgoraj desno, tako da nastane mesto iz 2 ploščic, in vanj postaviti možica. Ploščico zavrtite tako, da je odprtina mesta obrnjena proti praznemu polju zgoraj, okoli katerega ni drugih ploščic.",
+   "Polje zgoraj ima le en pogoj, rob mesta, zato mu ustreza 23 ploščic v kupu. Če isto ploščico zavrtite tako, da je odprtina obrnjena navzdol, ima polje spodaj pogoje na treh straneh (zgoraj, spodaj in levo), zato ustrezajo le 3 ploščice. Možic v mestu, ki ga je težko dokončati, je dolgo zunaj vaše zaloge.",
+   "Ploščico bi lahko položili enako brez možica ali za eno ploščico podaljšali Rdeče mesto zgoraj levo, a v obeh primerih zamudite priložnost, da z zadnjim možicem zasedete novo mesto."
+  ],
+  "lesson": "Na istem polju zasuk spremeni, kako lahko je mesto dokončati. Odprtino mesta usmerite proti odprtemu prostoru z malo ploščicami okoli: ustrezalo bo več ploščic, zato se bo laže zaprlo.",
+  "notes": [
+   "Možic v mestu iz 2 ploščic, odprtina proti odprtemu polju zgoraj (ustreza 23 ploščic).",
+   "Ista postavitev brez možica. Mesto ostane nezasedeno.",
+   "Podaljša Rdeče mesto zgoraj levo na 2 ploščici. Brez možica.",
+   "Možic v mestu iz 2 ploščic, odprtina proti polju spodaj (ustrezajo le 3 ploščice)."
+  ]
+ },
+ "s97t53": {
+  "src": "0f471a36e006",
+  "title": "Prevzemite skupno veliko mesto",
+  "prompt": "Igrate kot Rdeči in nimate možicev v zalogi. V velikem mestu spodaj (9 ploščic, 4 grbi) sta en Rdeči in en Modri možic. Tik pod njim je majhno mesto (2 ploščici, 1 grb) z Rdečim možicem.",
+  "explain": [
+   "Pravilno je položiti ploščico med veliko mesto in majhno Rdeče mesto ter ju združiti. Pridruži se tudi sosednje nezasedeno mesto iz ene ploščice, tako da nastane mesto iz 13 ploščic s 5 grbi.",
+   "V združenem mestu sta 2 Rdeča možica in 1 Modri. Točke za mesto dobi le stran z več možici, zato zdaj pripada le Rdečemu. Tudi če bi se igra končala zdaj, nedokončano mesto prinese 1 na ploščico in 1 na grb, zato Rdeči sam dobi 18 točk, Modri pa nič. Pred potezo sta oba, Rdeči in Modri, iz mesta z 9 ploščicami in 4 grbi pričakovala po 13 točk.",
+   "Druge možnosti le podaljšajo majhno nezasedeno mesto na desni za eno ploščico."
+  ],
+  "lesson": "V skupnem mestu priključite drugo mesto s svojim možicem, da prevzamete večino. Iz izenačenja (oba dobita polne točke) lahko nasprotnikov delež zmanjšate na nič.",
+  "notes": [
+   "Nastane mesto iz 13 ploščic s 5 grbi, 2 Rdeča proti 1 Modremu, zato točke dobi le Rdeči. Napoved Modrega pade za 13.",
+   "Le podaljša nezasedeno mesto na 2 ploščici.",
+   "Le podaljša nezasedeno mesto na 2 ploščici.",
+   "Le podaljša nezasedeno mesto na 2 ploščici."
+  ]
+ },
+ "eg_1004_g2_p68": {
+  "src": "36b8f43f66b6",
+  "title": "Zaprite mesto za preobrat",
+  "prompt": "Igrate kot Rdeči, nobeden od igralcev nima več možicev. Rezultat je 52–39, če bi se igra končala zdaj, pa bi bilo 89–88, zato vodite le za eno točko. Ostali sta dve ploščici (samostan in mesto s cesto). Nasprotnik izvleče eno, druga pa pride k vam kot zadnja ploščica.",
+  "explain": [
+   "Pravilno je položiti ukrivljeno cesto na desni rob. Točke se ne spremenijo, a ploščica z mestom in cesto se ne prilega več na polje tik nad njo.",
+   "Pri drugih potezah, če nasprotnik izvleče mesto s cesto, ga položi na to polje in dokonča majhno mesto. To mesto meji na travnik z Modrim kmetom (3 dokončana mesta), zato Modri pridobi 3 in zmaga 91–89. Če izvleče samostan, še vedno zmagate, zato je vaša možnost 50 %.",
+   "Po pravilni potezi ne ostane noben preobrat, ne glede na to, katero ploščico izvleče nasprotnik, in igra se konča 90–89 za vas. Vaša možnost zmage je 100 %."
+  ],
+  "lesson": "Ko ob koncu igre vodite, se manj ukvarjajte s svojimi točkami in najprej zaprite mesta, kjer bi preostale nasprotnikove ploščice lahko obrnile igro.",
+  "notes": [
+   "Ploščica z mestom in cesto ne gre več nad njo, zato mesta za preobrat ni več. 100 % za zmago.",
+   "Točke se ne spremenijo. Če izvleče mesto s cesto, Modri travnik pridobi 3 in izgubite. 50 % za zmago.",
+   "Točke se ne spremenijo. Če izvleče mesto s cesto, Modri travnik pridobi 3 in izgubite. 50 % za zmago."
+  ]
+ },
+ "eg_1002_g17_p68": {
+  "src": "5d40d46c00e4",
+  "title": "Majhno mesto premaga veliko",
+  "prompt": "Igrate kot Rdeči in nimate možicev v zalogi. Rezultat je 28–50, če bi se igra končala zdaj, pa bi bilo 68–82, zato zaostajate. V kupu sta ostali dve ploščici (glejte seznam spodaj). Nasprotnik izvleče eno od njiju, druga pa pride k vam kot zadnja ploščica.",
+  "explain": [
+   "Pravilno je dokončati majhno Rdeče mesto blizu vrha (3 ploščice, 2 grba). Postane mesto iz 4 ploščic z 2 grboma, vredno 12 točk, Rdeči možic v njem pa se vrne v vašo zalogo. Cesta na novi ploščici se podaljša tudi v desno.",
+   "Če nasprotnik izvleče diagonalno mesto z grbom, je vaša zadnja ploščica ukrivljena cesta. Položite jo na konec te ceste (tik desno od pravilne poteze) in na cesto postavite vrnjenega možica: cesta iz 5 ploščic za 5 točk. Majhen travnik vašega kmeta se pridruži tudi travniku ob dveh dokončanih mestih, kar doda 3 točke, zato se igra konča 83–82 in zmagate. Če nasprotnik izvleče ukrivljeno cesto, vam zadnje diagonalno mesto ne prinese ničesar in izgubite 75–83. Vaša možnost zmage je 50 %.",
+   "Dokončanje velikega Rdečega mesta na levem robu (8 ploščic, 3 grbi) takoj prinese 22. A to mesto meji tudi na travnike z Modrimi kmeti, zato se napoved Modrega poveča za 6. Vaša zadnja ploščica ne more pripraviti preobrata in izgubite 83–88, ne glede na to, katera ploščica pride."
+  ],
+  "lesson": "Največje dokončanje ni vedno pravilno. Ob koncu igre upoštevajte pot, ki vam za zadnjo ploščico vrne možica, in točke, ki jih dokončanje prinese nasprotnikovim kmetom.",
+  "notes": [
+   "Dokonča mesto iz 4 ploščic z 2 grboma za 12. Možic se vrne za vašo zadnjo ploščico. 50 % za zmago.",
+   "Takoj prinese 22, a Modrim kmetom da 6. Izgubite, ne glede na to, katera ploščica pride.",
+   "Vaši napovedi doda le 1 točko. Ni mogoče pripraviti preobrata."
+  ]
+ },
+ "eg_1001_g35_p68": {
+  "src": "7c1c6c03e484",
+  "title": "Zaščitite mesto za združitev",
+  "prompt": "Igrate kot Rdeči, nobeden od igralcev nima več možicev. Rezultat je 43–57, če bi se igra končala zdaj, pa bi bilo 79–83, zato zaostajate. Vaša ploščica ima mesto le na eni strani. Ostali sta dve ploščici (ukrivljena cesta in mesto s cesto); nasprotnik izvleče eno, druga pa pride k vam kot zadnja ploščica.",
+  "explain": [
+   "Pravilno je polje tik pod desnim koncem majhnega Rdečega mesta (3 ploščice). Točke se ne spremenijo, a ukrivljena cesta se ne prilega več na prazno polje tik levo od njega (med majhnim Rdečim mestom in velikim Modrim mestom).",
+   "Če nasprotnik izvleče ukrivljeno cesto, je vaša zadnja ploščica mesto s cesto. Položite jo na to prazno polje: Rdeče mesto se združi z Modrim mestom iz 7 ploščic v mesto iz 11 ploščic z enim Rdečim in enim Modrim možicem. Ob enakem številu možicev oba dobita polne točke, zato Rdeči napreduje s 4 na 15 (+11), Modri pa z 10 na 15 (+5). Igra se konča 90–88 za vas. Če nasprotnik izvleče mesto s cesto, zadnja ukrivljena cesta ne more narediti ničesar in izgubite 79–83. Vaša možnost zmage je 50 %.",
+   "Pri drugih potezah, če nasprotnik izvleče ukrivljeno cesto, jo položi na polje pravilne poteze in mesto s cesto se ne prilega več na prazno polje. Izgubite, ne glede na to, katera ploščica pride."
+  ],
+  "lesson": "Mesto, kjer se lahko pridružite velikemu nasprotnikovemu mestu, je seme preobrata ob koncu igre. Preverite preostale ploščice in ga oblikujte tako, da ga nasprotnik ne more blokirati.",
+  "notes": [
+   "Ukrivljena cesta ne more več zapolniti praznega polja, zato lahko vaša zadnja ploščica združi mesti. 50 % za zmago.",
+   "Še ena ploščica okoli samostana za 1 točko. Mesto za združitev je blokirano in izgubite, ne glede na to, katera ploščica pride.",
+   "Še ena ploščica okoli samostana za 1 točko. Mesto za združitev je blokirano in izgubite, ne glede na to, katera ploščica pride."
+  ]
+ },
+ "eg_1001_g26_p68": {
+  "src": "6c6778dc1f68",
+  "title": "Najprej združite dva kmeta",
+  "prompt": "Igrate kot Rdeči, nobeden od igralcev nima več možicev. Rezultat je 30–41, če bi se igra končala zdaj, pa bi bilo 66–73, zato zaostajate. Vaša ploščica je samostan s cesto (možica nimate). Ostali sta dve ploščici; nasprotnik izvleče eno, druga pa pride k vam kot zadnja ploščica.",
+  "explain": [
+   "Pravilno je mesto zgoraj levo, ki združi dva travnika z Rdečimi kmeti. Na združenem travniku sta zdaj dva Rdeča kmeta. Točke se še ne spremenijo.",
+   "Če nasprotnik izvleče ploščico s samim mestom, je vaša zadnja ploščica ukrivljena cesta. Položite jo tik levo od pravilne poteze: vaš travnik z dvema kmetoma združi s travnikom tik pod njim, kjer ima Modri enega kmeta (2 dokončani mesti, 6 točk). Točke za travnik dobi le stran z več kmeti, zato je združeni travnik (3 dokončana mesta, 9 točk) le Rdeč. Rdeči pridobi 3, Modri izgubi 6 in igra se konča 69–67 za vas. Če nasprotnik izvleče ukrivljeno cesto, zadnja ploščica z mestom ne more narediti ničesar in izgubite 66–73. Vaša možnost zmage je 50 %.",
+   "Pri drugih potezah tudi zadnja ukrivljena cesta ne more prevzeti Modrega travnika in izgubite 66–73, ne glede na to, katera ploščica pride."
+  ],
+  "lesson": "Pri kmetih šteje število. Tudi brez možicev najprej združite svoje kmete na en travnik; nato lahko zadnja ploščica prevzame nasprotnikov travnik.",
+  "notes": [
+   "Združi travnika Rdečih kmetov v enega z 2 kmetoma. Zadnja ukrivljena cesta nato prevzame Modri travnik. 50 % za zmago.",
+   "Napoved se ne spremeni in preobrata ni mogoče pripraviti.",
+   "Napoved se ne spremeni in preobrata ni mogoče pripraviti."
+  ]
+ },
+ "eg_1002_g11_p67": {
+  "src": "545c84dc32d0",
+  "title": "Zadnji možic gre na večino na travniku",
+  "prompt": "Igrate kot Modri z 1 možicem v zalogi (Rdeči nima nobenega). Vodite 33–31, a če bi se igra končala zdaj, bi izgubili 70–78. Na velikem travniku (4 dokončana mesta, 12 točk) sta en Rdeči in en Modri kmet. Ostali sta dve ploščici; nasprotnik izvleče eno, druga pa pride k vam kot zadnja ploščica.",
+  "explain": [
+   "Pravilno je položiti ukrivljeno cesto na majhen travnik levo in tja postaviti zadnjega možica kot kmeta. Ta travnik se še ne dotika dokončanega mesta, zato je zaenkrat vreden 0.",
+   "Če nasprotnik izvleče ozko ploščico z mestom, je vaša zadnja ploščica samostan. Položite ga tik nad pravilno potezo: vaš travnik se pridruži velikemu travniku, na katerem sta zdaj 2 Modra kmeta in 1 Rdeči. Njegovih 12 točk dobi le Modri, napoved Rdečega pade za 12 in igra se konča 70–66 za Modrega. Če nasprotnik izvleče samostan, zadnje ozko mesto ne more narediti ničesar in izgubite 71–79. Vaša možnost zmage je 50 %.",
+   "Postavitev možica na cesto napovedi doda 4, a veliki travnik ostane izenačen 1 proti 1 in izgubite, ne glede na to, katera ploščica pride."
+  ],
+  "lesson": "Zadnjega možica porabite za prevzem večine na velikem izenačenem travniku, ne za nekaj točk s ceste.",
+  "notes": [
+   "Zdaj kmet, zato lahko zadnji samostan pridruži veliki travnik. 50 % za zmago.",
+   "Cestni možic, napoved +4. Travnik ostane izenačen in izgubite, ne glede na to, katera ploščica pride.",
+   "Še ena ploščica okoli obeh samostanov, vsak +1. Izgubite, ne glede na to, katera ploščica pride."
+  ]
+ },
+ "hg_32fb2c41_p68": {
+  "src": "70640b4291a5",
+  "title": "Zadnji možic: v samostan?",
+  "prompt": "Ta naloga izvira iz partije proti človeku. Igrate kot Rdeči z 1 možicem v zalogi (Modri ima tudi 1). Rezultat je 58–53, a če bi se igra končala zdaj, bi izgubili 93–107. Izvlekli ste samostan brez ceste. Ostali sta dve ploščici (ukrivljena cesta in ploščica z enim robom mesta); nasprotnik izvleče eno, druga pa pride k vam kot zadnja ploščica.",
+  "explain": [
+   "Pravilno je položiti samostan na prazno polje zgoraj desno (4 od 8 sosednjih polj so že zapolnjena) in vanj postaviti zadnjega možica kot meniha. Že sam menih je vreden 5 točk.",
+   "Ključno je prazno polje dve mesti levo. Če kot zadnja pride ukrivljena cesta in jo položite tja, se vaš travnik poveže in pridobi 15 točk (Modri travnik pridobi 3). Če nasprotnik izvleče ploščico z mestom, ukrivljena cesta pride k vam. Z menihom se igra konča 116–110 (116–113, tudi če nasprotnik zadnjega možica postavi v mesto), in s preobratom zmagate. Če nasprotnik izvleče ukrivljeno cesto, se zadnja ploščica z mestom ne more pridružiti travniku in izgubite 101–107. Vaša možnost zmage je 50 %.",
+   "Če samostan položite na isto polje, a možica obdržite, se pri enaki združitvi travnika igra konča 111–113, potem ko nasprotnik zadnjega možica postavi v mesto. Brez 5 točk meniha vam manjkata 2 in izgubite, ne glede na to, katera ploščica pride. V resnični partiji je igralec tu nadaljeval brez postavitve možica."
+  ],
+  "lesson": "Ob koncu igre možic v zalogi prinese 0. Že nekaj zanesljivih točk je lahko razlika, ki odloči preobrat.",
+  "notes": [
+   "Menih, +5. Če nasprotnik izvleče ploščico z mestom, zadnja ukrivljena cesta poveže vaš travnik in zmagate. 50 % za zmago.",
+   "Isto polje, a brez možica. Pri združitvi travnika vam manjkata 2 in izgubite, ne glede na to, katera ploščica pride.",
+   "Menih na praznem polju spodaj. Izgubite, ne glede na to, katera ploščica pride (0 % za zmago)."
+  ]
+ },
+ "hg_0165c01d_p70": {
+  "src": "118c1d690aba",
+  "title": "Zadnja ploščica, zadnji možic",
+  "prompt": "Ta naloga izvira iz partije proti človeku. Igrate kot Rdeči z 1 možicem v zalogi (Modri nima nobenega). Rezultat je 59–28, če bi se igra končala zdaj, pa bi vodili 95–84, zato je zmaga že odločena. Izvlekli ste zadnjo ploščico igre, ukrivljeno cesto.",
+  "explain": [
+   "Pravilno je položiti ukrivljeno cesto na prazno polje zgoraj desno in zadnjega možica postaviti na travnik kot kmeta. Že sama ploščica doda 2 vaši cesti in 1 vašemu samostanu. Kmetov travnik se dotika enega dokončanega mesta, kar so še 3. Igra se konča 101–84, z razliko 17 točk.",
+   "Po zadnji ploščici ni več potez. Možic v zalogi prinese 0, možic na plošči pa ob koncu igre prinese točke, če imate tam večino, tudi na nedokončani cesti, mestu ali samostanu ali na travniku. Če je zanj prostor, ga je bolje postaviti.",
+   "Na istem polju brez možica se igra konča 98–84 (14 točk). Možic na cesti na praznem polju spodaj levo pomeni konec 99–84 (15 točk). V resnični partiji je igralec končal brez postavitve možica."
+  ],
+  "lesson": "Tudi z zadnjo ploščico postavite možica iz zaloge. Možic, ki ob koncu ostane nepostavljen, prinese 0.",
+  "notes": [
+   "Isto polje s kmetom, +3. Konec z razliko 17 točk.",
+   "Isto polje, brez možica. Konec z razliko 14 točk.",
+   "Cestni možic na praznem polju spodaj levo. Konec z razliko 15 točk."
+  ]
+ }
+}

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Käyttöehdot ja tiedot</title>
+<meta name="description" content="Carcassonne-tekoälytutkimussivuston käyttöehdot: lähettämiesi pelitallenteiden julkaisu ja käyttö, datan lisenssi (CC BY 4.0), henkilötiedot, vastuuvapaus ja tavaramerkit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root {
+  --bg: #f1f3ee; --paper: #ffffff; --ink: #1d2620; --muted: #5c6a60; --line: #d5dccf;
+  --field: #2f6b3a; --city: #9a6436; --red: #d64541; --blue: #2f6fd6; --board-bg: #e6e2d6;
+  --bar: #2f6b3a; --bar2: #a8c9ae; --draw: #b9c0b5;
+  --font-display: "Dela Gothic One", "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+  --font-num: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141a16; --paper: #1c241f; --ink: #e6ece6; --muted: #9aa89d; --line: #2e3a32;
+    --field: #7cc48a; --city: #d9a571; --red: #f06a62; --blue: #6c9cf0; --board-bg: #2a312c;
+    --bar: #6fbf7e; --bar2: #35583d; --draw: #56635a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141a16; --paper: #1c241f; --ink: #e6ece6; --muted: #9aa89d; --line: #2e3a32;
+  --field: #7cc48a; --city: #d9a571; --red: #f06a62; --blue: #6c9cf0; --board-bg: #2a312c;
+  --bar: #6fbf7e; --bar2: #35583d; --draw: #56635a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.85; padding-inline: 16px; padding-block: 0 64px; }
+.wrap { max-width: 760px; margin: 0 auto; }
+header.hero { padding-block: 40px 20px; display: grid; gap: 12px; }
+.eyebrow { font-size: 13px; letter-spacing: .12em; color: var(--muted); font-weight: 700; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 6vw, 44px); line-height: 1.25; margin: 0; }
+h1 .accent { color: var(--field); }
+.lede { margin: 0; max-width: 38em; }
+section { padding-block: 28px 4px; border-top: 1px solid var(--line); margin-top: 20px; display: grid; gap: 14px; }
+h2 { font-family: var(--font-display); font-weight: 400; font-size: 21px; margin: 0; }
+p, li { max-width: 40em; }
+p { margin: 0; }
+ol, ul { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; }
+.note { font-size: 14px; color: var(--muted); }
+.sum { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--field); border-radius: 6px; padding: 14px 16px; display: grid; gap: 6px; }
+.sum b { color: var(--field); }
+a { color: var(--field); }
+code { font-family: var(--font-num); font-size: 14px; }
+
+nav.site { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+nav.site .home { font-weight: 700; margin-inline-end: 6px; color: var(--ink); text-decoration: none; }
+nav.site .groups { display: contents; }
+nav.site a.p { color: var(--muted); text-decoration: none; padding: 3px 10px; border-radius: 999px; }
+nav.site a.p:hover, nav.site a.p:focus-visible { color: var(--ink); background: var(--paper); outline: none; }
+nav.site a.p[aria-current] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--field); border-radius: 0; }
+nav.site a.play { margin-inline-start: auto; color: var(--paper); background: var(--field); font-weight: 700; text-decoration: none; padding: 3px 14px; border-radius: 999px; }
+nav.site a.play:hover, nav.site a.play:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
+nav.site a.play[aria-current] { outline: 2px solid var(--ink); outline-offset: 2px; }
+nav.site a.lang { border: 1px solid var(--line); border-radius: 999px; }
+nav.site .sub { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px 6px; padding-top: 6px; margin-top: 4px; border-top: 1px dashed var(--line); font-size: 13.5px; }
+nav.site .sub a { color: var(--muted); text-decoration: none; padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
+nav.site .sub a:hover, nav.site .sub a:focus-visible { color: var(--ink); border-color: var(--field); outline: none; }
+nav.site .sub a[aria-current="page"] { color: var(--paper); background: var(--field); border-color: var(--field); }
+@media (pointer: coarse) { nav.site a { min-height: 44px; display: inline-flex; align-items: center; } }
+@media (max-width: 480px) { nav.site { gap: 4px; } nav.site .home { margin-inline-end: 2px; } nav.site a.p { padding-inline: 6px; } nav.site a.play { padding-inline: 10px; } nav.site a.lang { padding-inline: 8px; font-size: 12.5px; } nav.site .sub { gap: 4px; } nav.site .sub a { padding-inline: 9px; } }
+/* 共通: 見出しを語の切れ目で折り返す・開閉の見出しを押しやすく */
+h1, h2, h3 { word-break: auto-phrase; overflow-wrap: anywhere; hyphens: auto; }
+code { overflow-wrap: anywhere; }
+summary { padding-block: 6px; }
+/* 共通: ページ下の支援リンク（Ko-fi）。目立ちすぎないよう枠線だけのボタンにする */
+.support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
+.support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
+.support .links { margin-inline-start: auto; display: flex; flex-wrap: wrap; gap: 0 14px; }
+.support .links a { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+
+</style>
+<style id="page-aids">
+nav.pagetoc { margin: 18px 0 8px; padding: 12px 0; border-block: 1px solid var(--line); }
+nav.pagetoc .h { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: var(--muted); margin: 0 0 8px; }
+nav.pagetoc ol { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+nav.pagetoc a { display: inline-flex; align-items: center; min-height: 32px; padding: 2px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; }
+nav.pagetoc a:hover, nav.pagetoc a:focus-visible { border-color: var(--field); outline: none; }
+@media (pointer: coarse) { nav.pagetoc a { min-height: 44px; } }
+section[id], [id="page-toc"] { scroll-margin-top: 12px; }
+a.totop { position: fixed; inset-inline-end: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 50; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; box-shadow: 0 2px 10px rgba(0,0,0,.15); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s, transform .2s, visibility .2s; }
+a.totop.on { opacity: 1; visibility: visible; transform: none; }
+a.totop:hover, a.totop:focus-visible { border-color: var(--field); outline: none; }
+@media print { a.totop { display: none; } }
+@media (prefers-reduced-motion: reduce) { a.totop { transition: none; } html { scroll-behavior: auto; } }
+nav.nextread { margin-top: 40px; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+nav.nextread a { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); text-decoration: none; }
+nav.nextread a:hover, nav.nextread a:focus-visible { border-color: var(--field); outline: none; }
+nav.nextread .k { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; color: var(--muted); }
+nav.nextread .t { display: block; font-size: 17px; font-weight: 700; margin: 2px 0 4px; }
+nav.nextread .d { display: block; font-size: 14px; color: var(--muted); }
+nav.nextread a.next { border-color: var(--field); }
+</style><meta property="og:type" content="website"><meta property="og:site_name" content="Carcassonne-opas"><meta property="og:title" content="Käyttöehdot ja tiedot"><meta property="og:description" content="Carcassonne-tekoälytutkimussivuston käyttöehdot: lähettämiesi pelitallenteiden julkaisu ja käyttö, datan lisenssi (CC BY 4.0), henkilötiedot, vastuuvapaus ja tavaramerkit."><meta property="og:url" content="https://satou-aaaaa.github.io/carcassonne-research/fi/terms.html"><meta property="og:image" content="https://satou-aaaaa.github.io/carcassonne-research/en/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="fi_FI"><meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ja" href="https://satou-aaaaa.github.io/carcassonne-research/terms.html"><link rel="alternate" hreflang="en" href="https://satou-aaaaa.github.io/carcassonne-research/en/terms.html"><link rel="alternate" hreflang="de" href="https://satou-aaaaa.github.io/carcassonne-research/de/terms.html"><link rel="alternate" hreflang="fr" href="https://satou-aaaaa.github.io/carcassonne-research/fr/terms.html"><link rel="alternate" hreflang="es" href="https://satou-aaaaa.github.io/carcassonne-research/es/terms.html"><link rel="alternate" hreflang="it" href="https://satou-aaaaa.github.io/carcassonne-research/it/terms.html"><link rel="alternate" hreflang="pt" href="https://satou-aaaaa.github.io/carcassonne-research/pt/terms.html"><link rel="alternate" hreflang="nl" href="https://satou-aaaaa.github.io/carcassonne-research/nl/terms.html"><link rel="alternate" hreflang="pl" href="https://satou-aaaaa.github.io/carcassonne-research/pl/terms.html"><link rel="alternate" hreflang="ru" href="https://satou-aaaaa.github.io/carcassonne-research/ru/terms.html"><link rel="alternate" hreflang="zh-Hans" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hans/terms.html"><link rel="alternate" hreflang="zh-Hant" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hant/terms.html"><link rel="alternate" hreflang="ko" href="https://satou-aaaaa.github.io/carcassonne-research/ko/terms.html"><link rel="alternate" hreflang="cs" href="https://satou-aaaaa.github.io/carcassonne-research/cs/terms.html"><link rel="alternate" hreflang="sk" href="https://satou-aaaaa.github.io/carcassonne-research/sk/terms.html"><link rel="alternate" hreflang="ro" href="https://satou-aaaaa.github.io/carcassonne-research/ro/terms.html"><link rel="alternate" hreflang="el" href="https://satou-aaaaa.github.io/carcassonne-research/el/terms.html"><link rel="alternate" hreflang="hu" href="https://satou-aaaaa.github.io/carcassonne-research/hu/terms.html"><link rel="alternate" hreflang="fi" href="https://satou-aaaaa.github.io/carcassonne-research/fi/terms.html"><link rel="alternate" hreflang="nb" href="https://satou-aaaaa.github.io/carcassonne-research/nb/terms.html"><link rel="alternate" hreflang="et" href="https://satou-aaaaa.github.io/carcassonne-research/et/terms.html"><link rel="alternate" hreflang="lv" href="https://satou-aaaaa.github.io/carcassonne-research/lv/terms.html"><link rel="alternate" hreflang="ca" href="https://satou-aaaaa.github.io/carcassonne-research/ca/terms.html"><link rel="alternate" hreflang="uk" href="https://satou-aaaaa.github.io/carcassonne-research/uk/terms.html"><link rel="alternate" hreflang="sv" href="https://satou-aaaaa.github.io/carcassonne-research/sv/terms.html"><link rel="alternate" hreflang="da" href="https://satou-aaaaa.github.io/carcassonne-research/da/terms.html"><link rel="alternate" hreflang="tr" href="https://satou-aaaaa.github.io/carcassonne-research/tr/terms.html"><link rel="alternate" hreflang="bg" href="https://satou-aaaaa.github.io/carcassonne-research/bg/terms.html"><link rel="alternate" hreflang="hr" href="https://satou-aaaaa.github.io/carcassonne-research/hr/terms.html"><link rel="alternate" hreflang="lt" href="https://satou-aaaaa.github.io/carcassonne-research/lt/terms.html"><link rel="alternate" hreflang="sl" href="https://satou-aaaaa.github.io/carcassonne-research/sl/terms.html"><link rel="alternate" hreflang="sr" href="https://satou-aaaaa.github.io/carcassonne-research/sr/terms.html"><link rel="alternate" hreflang="ar" href="https://satou-aaaaa.github.io/carcassonne-research/ar/terms.html"><link rel="alternate" hreflang="hi" href="https://satou-aaaaa.github.io/carcassonne-research/hi/terms.html"><link rel="alternate" hreflang="bn" href="https://satou-aaaaa.github.io/carcassonne-research/bn/terms.html"><link rel="alternate" hreflang="id" href="https://satou-aaaaa.github.io/carcassonne-research/id/terms.html"><link rel="alternate" hreflang="ms" href="https://satou-aaaaa.github.io/carcassonne-research/ms/terms.html"><link rel="alternate" hreflang="vi" href="https://satou-aaaaa.github.io/carcassonne-research/vi/terms.html"><link rel="alternate" hreflang="th" href="https://satou-aaaaa.github.io/carcassonne-research/th/terms.html"><link rel="alternate" hreflang="fa" href="https://satou-aaaaa.github.io/carcassonne-research/fa/terms.html"><link rel="alternate" hreflang="ur" href="https://satou-aaaaa.github.io/carcassonne-research/ur/terms.html"><link rel="alternate" hreflang="x-default" href="https://satou-aaaaa.github.io/carcassonne-research/en/terms.html">
+<script>(function(){var K="site-lang",cur="fi",H={"ja": "../terms.html", "en": "../en/terms.html", "de": "../de/terms.html", "fr": "../fr/terms.html", "es": "../es/terms.html", "it": "../it/terms.html", "pt": "../pt/terms.html", "nl": "../nl/terms.html", "pl": "../pl/terms.html", "ru": "../ru/terms.html", "zh-Hans": "../zh-hans/terms.html", "zh-Hant": "../zh-hant/terms.html", "ko": "../ko/terms.html", "cs": "../cs/terms.html", "sk": "../sk/terms.html", "ro": "../ro/terms.html", "el": "../el/terms.html", "hu": "../hu/terms.html", "nb": "../nb/terms.html", "et": "../et/terms.html", "lv": "../lv/terms.html", "ca": "../ca/terms.html", "uk": "../uk/terms.html", "sv": "../sv/terms.html", "da": "../da/terms.html", "tr": "../tr/terms.html", "bg": "../bg/terms.html", "hr": "../hr/terms.html", "lt": "../lt/terms.html", "sl": "../sl/terms.html", "sr": "../sr/terms.html", "ar": "../ar/terms.html", "hi": "../hi/terms.html", "bn": "../bn/terms.html", "id": "../id/terms.html", "ms": "../ms/terms.html", "vi": "../vi/terms.html", "th": "../th/terms.html", "fa": "../fa/terms.html", "ur": "../ur/terms.html"},s=null;function pick(l){l=(l||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))l='zh-hant';else if(/^zh/.test(l))l='zh-hans';else{l=l.split('-')[0];if(l==='no'||l==='nn')l='nb'}var c=[cur].concat(Object.keys(H));for(var i=0;i<c.length;i++)if(c[i].toLowerCase()===l)return c[i];return null}try{s=localStorage.getItem(K)}catch(e){}if(!/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)){var want=s&&(s===cur||H[s])?s:null;if(!want){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];for(var j=0;j<ls.length&&!want;j++)want=pick(ls[j]);want=want||'en'}if(want!==cur&&H[want]){location.replace(H[want]+location.search+location.hash);return}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(a)try{localStorage.setItem(K,a.getAttribute('data-lang'))}catch(e){}var d=document.querySelectorAll('details.langs[open]');for(var k=0;k<d.length;k++)if(!d[k].contains(e.target))d[k].open=false})})();</script>
+<style id="lang-menu">
+details.langs { position: relative; display: inline-block; }
+details.langs > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 3px 10px; border: 1px solid var(--line, #ccc); border-radius: 999px; color: var(--muted, #555); white-space: nowrap; }
+details.langs > summary::-webkit-details-marker { display: none; }
+details.langs > summary::after { content: "▾"; font-size: .8em; }
+details.langs > summary:hover, details.langs > summary:focus-visible { color: var(--ink, #222); border-color: var(--field, #6a8f3a); outline: none; }
+details.langs .langmenu { position: fixed; inset-inline: max(16px, calc(50vw - 23em)); top: max(16px, 8vh); z-index: 1000; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5em, 1fr)); gap: 2px; max-height: calc(100vh - 2 * max(16px, 8vh)); overflow-y: auto; overscroll-behavior: contain; padding: 6px; background: var(--paper, #fff); border: 1px solid var(--line, #ccc); border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.18); text-align: start; }
+details.langs .langmenu a { display: flex; align-items: center; min-height: 36px; padding: 2px 12px; border-radius: 8px; color: var(--ink, #222); text-decoration: none; font-size: 14px; }
+details.langs .langmenu a:hover, details.langs .langmenu a:focus-visible { background: var(--line, #eee); outline: none; }
+details.langs .langmenu a[aria-current] { font-weight: 700; background: var(--line, #eee); }
+@media (pointer: coarse), (max-width: 480px) { details.langs > summary, details.langs .langmenu a { min-height: 44px; } }
+html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="site" aria-label="Sivuston sivut"><a class="home" href="./">Carcassonne-opas</a><a class="p" href="learn/">Kurssi</a><a class="p" href="research/">Tutkimus</a><a class="play" href="play.html">Pelaa tekoälyä vastaan</a><details class="langs p lang"><summary aria-label="Kieli: Suomi"><span aria-hidden="true">🌐</span>Suomi</summary><div class="langmenu" role="group" aria-label="Kieli"><a href="../terms.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../en/terms.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../ar/terms.html" hreflang="ar" lang="ar" data-lang="ar" dir="rtl">العربية</a><a href="../bg/terms.html" hreflang="bg" lang="bg" data-lang="bg">Български</a><a href="../bn/terms.html" hreflang="bn" lang="bn" data-lang="bn">বাংলা</a><a href="../ca/terms.html" hreflang="ca" lang="ca" data-lang="ca">Català</a><a href="../cs/terms.html" hreflang="cs" lang="cs" data-lang="cs">Čeština</a><a href="../da/terms.html" hreflang="da" lang="da" data-lang="da">Dansk</a><a href="../de/terms.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../el/terms.html" hreflang="el" lang="el" data-lang="el">Ελληνικά</a><a href="../es/terms.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../et/terms.html" hreflang="et" lang="et" data-lang="et">Eesti</a><a href="../fa/terms.html" hreflang="fa" lang="fa" data-lang="fa" dir="rtl">فارسی</a><a href="terms.html" hreflang="fi" lang="fi" data-lang="fi" aria-current="true">Suomi</a><a href="../fr/terms.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../hi/terms.html" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../hr/terms.html" hreflang="hr" lang="hr" data-lang="hr">Hrvatski</a><a href="../hu/terms.html" hreflang="hu" lang="hu" data-lang="hu">Magyar</a><a href="../id/terms.html" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a><a href="../it/terms.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../ko/terms.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="../lt/terms.html" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../lv/terms.html" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../ms/terms.html" hreflang="ms" lang="ms" data-lang="ms">Bahasa Melayu</a><a href="../nb/terms.html" hreflang="nb" lang="nb" data-lang="nb">Norsk bokmål</a><a href="../nl/terms.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../pl/terms.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../pt/terms.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../ro/terms.html" hreflang="ro" lang="ro" data-lang="ro">Română</a><a href="../ru/terms.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../sk/terms.html" hreflang="sk" lang="sk" data-lang="sk">Slovenčina</a><a href="../sl/terms.html" hreflang="sl" lang="sl" data-lang="sl">Slovenščina</a><a href="../sr/terms.html" hreflang="sr" lang="sr" data-lang="sr">Српски</a><a href="../sv/terms.html" hreflang="sv" lang="sv" data-lang="sv">Svenska</a><a href="../th/terms.html" hreflang="th" lang="th" data-lang="th">ไทย</a><a href="../tr/terms.html" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a><a href="../uk/terms.html" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../ur/terms.html" hreflang="ur" lang="ur" data-lang="ur" dir="rtl">اردو</a><a href="../vi/terms.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../zh-hans/terms.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../zh-hant/terms.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a></div></details></nav>
+<header class="hero">
+  <div class="eyebrow">TERMS</div>
+  <h1>Käyttöehdot <span class="accent">ja tiedot</span></h1>
+  <p class="lede">Nämä ehdot koskevat tätä sivustoa (Carcassonne-tekoälytutkimus) ja pelisivulta lähetettyjä pelitallenteita. Lue ne ennen kuin lähetät pelin.</p>
+  <p class="note">Laadittu ja voimassa: 12. marraskuuta 2026</p>
+</header>
+<nav class="pagetoc" id="page-toc" aria-labelledby="page-toc-h"><p class="h" id="page-toc-h">Tällä sivulla</p><ol><li><a href="#summary">Tärkeimmät kohdat</a></li><li><a href="#scope">1. Näistä ehdoista</a></li><li><a href="#send">2. Pelitallenteen lähettäminen</a></li><li><a href="#consent">3. Suostumus julkaisuun ja käyttöön</a></li><li><a href="#nodelete">4. Poistaminen tai korjaaminen lähettämisen jälkeen</a></li><li><a href="#license">5. Datan lisenssi</a></li><li><a href="#privacy">6. Henkilötiedot</a></li><li><a href="#disclaimer">7. Vastuuvapaus</a></li><li><a href="#trademark">8. Tavaramerkit ja epävirallisuus</a></li><li><a href="#change">9. Muutokset näihin ehtoihin</a></li><li><a href="#contact">10. Yhteydenotto</a></li><li><a href="#sources">Käytetyt lähteet</a></li></ol></nav>
+
+<section id="summary">
+  <h2>Tärkeimmät kohdat</h2>
+  <div class="sum">
+    <p><b>Lähettäminen on vapaaehtoista.</b> Voit käyttää pelisivua, uusintoja ja kaikkia oppisivuja lähettämättä mitään.</p>
+    <p><b>Lähettämäsi pelit julkaistaan.</b> Ne näkyvät Yhteisön pelit -sivulla, kuka tahansa voi nähdä ne, ja niistä tulee kenen tahansa käytettävissä olevaa dataa CC BY 4.0 -lisenssillä.</p>
+    <p><b>Pelejä ei voi poistaa lähettämisen jälkeen.</b> Niissä ei ole nimiä, joten emme tiedä, kenen peli on kenenkin.</p>
+    <p><b>Emme kerää nimiä emmekä yhteystietoja.</b> Älä kirjoita niitä lähettämääsi sisältöön.</p>
+  </div>
+</section>
+
+<section id="scope">
+  <h2>1. Näistä ehdoista</h2>
+  <p>Nämä ehdot koskevat tätä sivustoa, jota julkaisee henkilökohtainen tutkimusprojekti <a href="https://github.com/satou-aaaaa/carcassonne-research">carcassonne-research</a> ("ylläpitäjä"), sekä pelisivulta lähetettyjä pelitallenteita. Käyttämällä sivustoa tai lähettämällä pelitallenteen hyväksyt nämä ehdot.</p>
+</section>
+
+<section id="send">
+  <h2>2. Pelitallenteen lähettäminen</h2>
+  <ol>
+    <li>Pelitallenteen lähettäminen on sinun päätöksesi. Lähettämättä jättämisestä ei koidu sinulle mitään haittaa.</li>
+    <li>Tallenne sisältää vain laattapinon järjestyksen, siirrot, pisteet, tekoälyn tason ja version, oliko aloittelijatila päällä sekä vihjeiden ja perumisten määrän. Siinä ei ole nimiä eikä sähköpostiosoitteita.</li>
+    <li>Lähettämiseen on kaksi tapaa, ja molemmat käyttävät ulkopuolisia palveluja. Myös niiden omat ehdot ja tietosuojakäytännöt ovat voimassa.
+      <ul>
+        <li>"Hyväksy ehdot ja lähetä (tiliä ei tarvita)" käyttää Google-lomaketta. Ylläpitäjä saa vain lähetysajan ja tallenteen eikä kerää sähköpostiosoitteita. Vastaustaulukko on julkaistu verkossa, jotta tallenteet voidaan tuoda.</li>
+        <li>"Hyväksy ehdot ja lähetä GitHubin kautta" käyttää GitHub Issueta. GitHub-tilisi nimi julkaistaan tallenteen mukana.</li>
+      </ul>
+    </li>
+    <li>Älä kirjoita lähetysnäkymään mitään, mistä sinut tai joku muu voitaisiin tunnistaa, kuten nimiä tai yhteystietoja. Mitään muuta kuin pelitallennetta ei tuoda.</li>
+    <li>Tallenteet tarkistetaan sääntöjä vasten ennen tuontia. Tallenteita, joita ei voi tarkistaa, ei tuoda.</li>
+  </ol>
+</section>
+
+<section id="consent">
+  <h2>3. Suostumus julkaisuun ja käyttöön</h2>
+  <p>Lähettämällä pelitallenteen hyväksyt, että:</p>
+  <ol>
+    <li>tallenne julkaistaan esimerkiksi Yhteisön pelit -sivulla ja kuka tahansa voi nähdä sen;</li>
+    <li>tallennetta käytetään tekoälyn opettamiseen, sen heikkouksien analysointiin, tutkimukseen ja tulosten julkaisemiseen;</li>
+    <li>tallennetta jaetaan kenen tahansa käytettävissä olevana datana alla olevan kohdan "5. Datan lisenssi" ehdoin;</li>
+    <li>siltä osin kuin tallenteeseen liittyy oikeuksia, annat ylläpitäjälle maksuttoman, pysyvän ja peruuttamattoman luvan käyttää sitä (mukaan lukien julkaisu, muokkaus, edelleenjakelu ja tarjoaminen CC BY 4.0 -lisenssillä), etkä käytä moraalisia oikeuksiasi ylläpitäjää tai datan käyttäjiä vastaan.</li>
+  </ol>
+</section>
+
+<section id="nodelete">
+  <h2>4. Poistaminen tai korjaaminen lähettämisen jälkeen</h2>
+  <p>Emme ota vastaan pyyntöjä poistaa tai korjata tallenteita lähettämisen jälkeen. Tallenteissa ei ole nimiä, joten emme tiedä, kuka lähetti minkäkin pelin. Säilytämme myös kerätyn datan poistamatta sitä tutkimusaineistona. Varmista ennen lähettämistä, että pelin julkaiseminen sopii sinulle.</p>
+</section>
+
+<section id="license">
+  <h2>5. Datan lisenssi</h2>
+  <p>Kerätyt ihminen vastaan tekoäly -pelitallenteet (<a href="../human_games.json">human_games.json</a>, <a href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/data/human_games.jsonl">data/human_games.jsonl</a>) on julkaistu <a href="https://creativecommons.org/licenses/by/4.0/deed.fi">Creative Commons Nimeä 4.0 Kansainvälinen -lisenssillä (CC BY 4.0)</a>. Kuka tahansa saa kopioida, jakaa edelleen ja muokata niitä kaupallisesti tai ei-kaupallisesti, kunhan mainitsee lähteen.</p>
+  <p>Esimerkki lähdemaininnasta: "carcassonne-research, ihminen vastaan tekoäly -pelidata (CC BY 4.0)" sekä linkki tälle sivustolle. Jos muokkasit dataa, mainitse sekin.</p>
+  <p class="note">Nämä ehdot eivät määrää lisenssiä muulle tekstille, ohjelmille tai kuville kuin tälle datalle.</p>
+</section>
+
+<section id="privacy">
+  <h2>6. Henkilötiedot</h2>
+  <ol>
+    <li>Sivusto on rakennettu niin, ettei ylläpitäjä kerää tietoja, joista yksittäinen henkilö voidaan tunnistaa, kuten nimiä tai sähköpostiosoitteita ("henkilötiedot" Japanin henkilötietojen suojaa koskevan lain tarkoittamassa merkityksessä).</li>
+    <li>Pelisivu tallentaa viimeisimmät pelisi (enintään 20), kielen ja asetukset selaimeesi (localStorage). Niitä ei lähetetä ylläpitäjälle, ja ne katoavat, kun tyhjennät selaimen tiedot.</li>
+    <li>Sivut voivat ladata Google Fonts -kirjasimia. Silloin selaimesi muodostaa yhteyden Googleen.</li>
+  </ol>
+</section>
+
+<section id="disclaimer">
+  <h2>7. Vastuuvapaus</h2>
+  <ol>
+    <li>Sivusto, tekoäly ja data tarjotaan sellaisenaan tutkimuskäyttöön. Emme takaa sisällön tarkkuutta, tekoälyn arvioiden oikeellisuutta emmekä sitä, että sivusto ja data pysyvät saatavilla.</li>
+    <li>Lain sallimissa rajoissa ylläpitäjä ei vastaa vahingoista, jotka aiheutuvat sivuston tai datan käytöstä.</li>
+    <li>Ylläpitäjä pyrkii pitämään kerätyn datan turvassa esimerkiksi varmuuskopioiden avulla.</li>
+  </ol>
+</section>
+
+<section id="trademark">
+  <h2>8. Tavaramerkit ja epävirallisuus</h2>
+  <p>"Carcassonne" on Hans im Glück Verlags-GmbH:n tavaramerkki. Tämä sivusto on yksityishenkilön tekemä epävirallinen fanisivusto lautapelin tutkimiseen ja oppimiseen, eikä se liity oikeudenhaltijaan tai kustantajiin. Laudan ja laattojen kuvat on piirretty tätä sivustoa varten.</p>
+  <p>Tällä sivustolla sanaa "meeple" käytetään pelinappuloiden yleisnimenä (suomenkielisissä säännöissä: seuraaja). Pelien ja nappuloiden nimet ja tavaramerkit kuuluvat omistajilleen.</p>
+</section>
+
+<section id="change">
+  <h2>9. Muutokset näihin ehtoihin</h2>
+  <ol>
+    <li>Ylläpitäjä voi muuttaa näitä ehtoja. Muutoksista ilmoitetaan tällä sivulla muutospäivän kera.</li>
+    <li>Muutoksen jälkeen lähetettyihin tallenteisiin sovelletaan muutettuja ehtoja.</li>
+    <li>Jo CC BY 4.0 -lisenssillä julkaistun datan ehtoja ei myöhemmin kavenneta (CC-lisenssejä ei voi peruuttaa).</li>
+  </ol>
+</section>
+
+<section id="contact">
+  <h2>10. Yhteydenotto</h2>
+  <p>Lähetä näitä ehtoja tai sivustoa koskeva palaute, kysymykset tai virheilmoitukset <a href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=terms%20fi" target="_blank" rel="noopener">palautelomakkeella</a> (Google Forms; se on japaniksi, mutta voit kirjoittaa millä kielellä tahansa). Lomake ei kysy nimeäsi eikä sähköpostiosoitettasi. Lähettämääsi sisältöä käytetään vain sivuston ja tekoälyn parantamiseen, eikä sitä julkaista.</p>
+  <p>Emme voi vastata lomakkeen kautta. Jos tarvitset vastauksen, tee <a href="https://github.com/satou-aaaaa/carcassonne-research/issues">GitHub Issue</a> (tarvitset GitHub-tilin, ja sisältö on julkinen).</p>
+</section>
+
+<section id="sources">
+  <h2>Käytetyt lähteet</h2>
+  <ul class="note">
+    <li><a href="https://creativecommons.org/licenses/by/4.0/deed.fi">CC BY 4.0 -tiivistelmä</a> ja <a href="https://creativecommons.org/licenses/by/4.0/legalcode.en">lisenssiteksti</a> (Creative Commons)</li>
+    <li><a href="https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/">Henkilötietojen suojaa koskevan lain ohjeet (yleiset säännöt)</a> (Japanin henkilötietojen suojakomissio; japaniksi)</li>
+    <li><a href="https://www.hans-im-glueck.de/en/about-us/">Tietoa Hans im Glückistä</a> (kustantaja)</li>
+  </ul>
+</section>
+<nav class="nextread" aria-label="Edellinen ja seuraava sivu"><a class="next" href="research/games.html"><span class="k">Seuraava</span><span class="t">Yhteisön pelit</span><span class="d">Katso ihmisten ja tekoälyn pelejä uudelleen ja tunnista yleiset virheet.</span></a></nav>
+<div class="support">Jos sivustosta oli apua, voit tukea tekijää.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Tue Ko-fissä</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20fi" target="_blank" rel="noopener">Lähetä palautetta tai ilmoita virheestä (ei nimeä eikä sähköpostia; lomake on japaniksi, mutta voit kirjoittaa millä kielellä tahansa)</a><a class="terms" href="terms.html">Käyttöehdot ja tietojen käsittely</a></span></div>
+</div>
+<a class="totop" href="#page-toc"><span aria-hidden="true">↑</span>Sisällys</a><script>(function(){var b=document.querySelector('a.totop');if(!b)return;function f(){b.classList.toggle('on',window.scrollY>window.innerHeight)}addEventListener('scroll',f,{passive:true});f()})()</script></body>
+</html>

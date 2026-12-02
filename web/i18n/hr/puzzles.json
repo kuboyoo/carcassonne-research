@@ -1,0 +1,316 @@
+{
+ "s0t48": {
+  "src": "a2ad5aefb9f1",
+  "title": "Zatvoriti grad ili cestu?",
+  "prompt": "Vi ste Plavi. Izvukli ste pločicu s rubom grada i raskrižjem. Ova pločica može završiti ili vaš grad ili vašu cestu.",
+  "explain": [
+   "Odgovor je zatvoriti grad u kojem imate dva sljedbenika. Zajedno s pločicom koju postavljate, postaje grad od 8 pločica s 2 grba, vrijedan (8 + 2) × 2 = 20 bodova čim se završi. Vraćaju se i oba sljedbenika.",
+   "Ostala tri poteza postavljaju pločicu na isto polje u drugim okretima. Svaki zatvara cestu od 3 pločice na 4 pločice, za 4 boda.",
+   "Završavanje grada daje i seljaku na livadi koja ga dodiruje (ovdje Crvenom) 3 boda na kraju. Čak i kad se to oduzme, zatvaranje grada daleko je bolje."
+  ],
+  "lesson": "Kad možete završiti više stvari, najprije usporedite bodove. Završeni grad donosi 2 po pločici (i 2 po grbu); cesta 1 po pločici.",
+  "notes": [
+   "Grad od 8 pločica završen je za 20 bodova. Vraćaju se oba sljedbenika.",
+   "Cesta je završena za 4 boda. Veliki grad ostaje nedovršen.",
+   "Cesta je završena za 4 boda. Veliki grad ostaje nedovršen.",
+   "Cesta je završena za 4 boda. Veliki grad ostaje nedovršen."
+  ]
+ },
+ "s18t15": {
+  "src": "383f41c411b2",
+  "title": "Grad koji nije ničiji",
+  "prompt": "Vi ste Crveni. Na ploči je mali komad grada koji još nitko nije zauzeo.",
+  "explain": [
+   "Zatvorite li taj grad izvučenom pločicom, završavate grad od 2 pločice. Stavite sljedbenika na gradski dio svoje pločice i odmah osvajate 4 boda.",
+   "Sljedbenik u završenom gradu odmah se vraća, pa njegovo korištenje ne košta ništa. Pločicu biste mogli postaviti isto i umjesto toga staviti seljaka na livadu, ali seljak se ne vraća do kraja igre.",
+   "Kad je nezauzetom gradu do završetka potrebna samo jedna pločica, osnovni je potez staviti na njega svojeg sljedbenika i jednostavno uzeti bodove."
+  ],
+  "lesson": "Stavite sljedbenika na grad ili cestu dok ih završavate: osvajate bodove, a sljedbenik se odmah vraća. Bodovi su praktički besplatni.",
+  "notes": [
+   "Mali grad završen je za 4 boda. Sljedbenik se odmah vraća.",
+   "Seljak na livadi. Zasad vrijedi 3 boda, a sljedbenik se nikad ne vraća.",
+   "Započinje novi grad. Za završetak su potrebne još pločice.",
+   "Samo postavlja pločicu. Nema bodova."
+  ]
+ },
+ "s0t58": {
+  "src": "52c8e2fa0ce8",
+  "title": "Gdje sagraditi samostan?",
+  "prompt": "Vi ste Plavi, kasno u igri. Izvukli ste samostan s cestom. U zalihi imate 2 sljedbenika.",
+  "explain": [
+   "Samostan je završen kad je svih 8 okolnih polja popunjeno i tada donosi 9 bodova. Ako je na kraju nedovršen, donosi 1 + broj okolnih pločica.",
+   "Na točnom mjestu već je popunjeno 7 okolnih polja, pa redovnik vrijedi 8 bodova čim se postavi, a još jedna pločica ga završava. Drugi kandidat ima popunjena samo 4 susjedna polja i ovako kasno u igri vjerojatno se neće popuniti.",
+   "Postavljanje ovdje također spaja livadu s vašim seljakom s livadom sa seljakom Crvenog, pa su seljaci 1 prema 1. Pri izjednačenju oba igrača dobivaju pune bodove, pa i vi dobivate livadu od 6 bodova."
+  ],
+  "lesson": "Gradite samostane ondje gdje je okolina već popunjena. Redovnik tada gotovo sigurno donosi bodove.",
+  "notes": [
+   "S redovnikom. Sada vrijedi 8 bodova, a još jedna pločica ga završava (9).",
+   "Isto mjesto, ali bez redovnika. Dobivate samo izjednačenu livadu.",
+   "Mjesto sa samo 4 popunjena susjedna polja. Zasad vrijedi 5 bodova."
+  ]
+ },
+ "s9t30": {
+  "src": "fc97248c6013",
+  "title": "Ostao je jedan sljedbenik",
+  "prompt": "Vi ste Plavi i u zalihi imate još jednog sljedbenika. Izvukli ste pločicu s gradom na samo jednom rubu.",
+  "explain": [
+   "Započeti novi grad je primamljivo, ali odgovor je ne postaviti sljedbenika i zatvoriti svoj grad od 3 pločice.",
+   "Zajedno s pločicom koju postavljate, postaje grad od 4 pločice s 2 grba: (4 + 2) × 2 = 12 bodova. Vraća se i sljedbenik iz grada, pa ćete ih u zalihi imati 2.",
+   "Ostali potezi troše posljednjeg sljedbenika na novi grad. To zasad vrijedi samo 1 bod, a sljedbenik je zapeo dok se grad ne završi."
+  ],
+  "lesson": "Kad vam nedostaje sljedbenika, vratite ih završavanjem nečega. Bodovi i sljedbenici vraćaju se zajedno.",
+  "notes": [
+   "Grad je završen za 12 bodova, a sljedbenik se vraća. Seljak Crvenog dobiva 3, ali i dalje se isplati.",
+   "Započinje novi grad posljednjim sljedbenikom. Zasad vrijedi 1 bod.",
+   "Započinje novi grad posljednjim sljedbenikom. Zasad vrijedi 1 bod.",
+   "Započinje novi grad posljednjim sljedbenikom. Zasad vrijedi 1 bod."
+  ]
+ },
+ "s23t43": {
+  "src": "c1da2a605fdd",
+  "title": "Kako iskoristiti samostan s cestom",
+  "prompt": "Vi ste Crveni. Izvukli ste samostan s cestom. Vaša je cesta narasla na 7 pločica. U zalihi imate 1 sljedbenika.",
+  "explain": [
+   "Na točnom polju cesta samostana zatvara kraj vaše ceste od 7 pločica i završava cestu od 8 pločica za 8 bodova.",
+   "Istodobno možete staviti redovnika u samostan. Oko ovog mjesta popunjeno je 7 polja, pa vrijedi 8 bodova. Iako trošite posljednjeg sljedbenika, sljedbenik s ceste se vraća, pa ćete u sljedećem potezu i dalje imati sljedbenika.",
+   "Mogli biste postaviti na susjedno polje i uzeti samo samostan, ali cesta bi ostala nedovršena. Tražite mjesta na kojima vam jedna pločica donosi dvije stvari."
+  ],
+  "lesson": "Mjesto na kojem jedna pločica i nešto završava i omogućuje postavljanje novog sljedbenika posebno je jako.",
+  "notes": [
+   "Cesta je završena za 8 bodova, a redovnik vrijedi još 8.",
+   "Cesta je završena za 8 bodova. Samostan ostaje prazan.",
+   "Samostan vrijedi 8 bodova, ali cesta ostaje nedovršena."
+  ]
+ },
+ "s29t30": {
+  "src": "18a0e2dd6406",
+  "title": "Grad koji možete završiti odmah",
+  "prompt": "Vi ste Plavi. Izvukli ste pločicu s gradom na samo jednom rubu. Lijevo je grad s grbom i vašim sljedbenikom, jednu pločicu od zatvaranja.",
+  "explain": [
+   "Odgovor je zatvoriti grad lijevo. Zajedno s pločicom koju postavljate, završava se grad od 4 pločice s 1 grbom, koji odmah donosi (4 + 1) × 2 = 10 bodova.",
+   "U zalihi niste imali sljedbenika, ali sljedbenik iz završenog grada se vraća, pa od sljedećeg poteza opet možete postavljati.",
+   "Ostali potezi samo povećavaju grad za jednu pločicu i u ovom potezu ne donose bodove."
+  ],
+  "lesson": "Najprije potražite nešto što možete završiti odmah. Osvajate bodove, a vraća vam se i sljedbenik.",
+  "notes": [
+   "Grad od 4 pločice s 1 grbom završen je za 10 bodova. Sljedbenik se vraća.",
+   "Samo povećava grad za jednu pločicu. 0 bodova u ovom potezu.",
+   "Samo povećava grad za jednu pločicu. 0 bodova u ovom potezu.",
+   "Samo povećava grad za jednu pločicu. 0 bodova u ovom potezu."
+  ]
+ },
+ "s33t32": {
+  "src": "1e2cea964761",
+  "title": "Kad nemate sljedbenika",
+  "prompt": "Vi ste Plavi. Izvukli ste pločicu s rubom grada i trokrakim raskrižjem. Ni vi ni protivnik nemate sljedbenika u zalihi.",
+  "explain": [
+   "Odgovor je zatvoriti grad s grbom u kojem je vaš sljedbenik. Grad od 3 pločice s 1 grbom završen je za (3 + 1) × 2 = 8 bodova, a jedan se sljedbenik vraća.",
+   "Bez sljedbenika ne možete započinjati nove gradove ni ceste. Završiti nešto da biste ga vratili najbrže je rješenje.",
+   "Postavljanje na kraj protivnikove ceste završava cestu Crvenog i donosi mu 3 boda."
+  ],
+  "lesson": "Kad nemate sljedbenika u zalihi, završite dio na kojem je vaš sljedbenik da ga vratite.",
+  "notes": [
+   "Grad od 3 pločice s 1 grbom završen je za 8 bodova. Jedan se sljedbenik vraća.",
+   "Završava samo kratku cestu koja nije ničija. 0 bodova.",
+   "Završava protivnikovu cestu i donosi mu 3 boda.",
+   "Ništa ne završava. 0 bodova u ovom potezu."
+  ]
+ },
+ "s44t24": {
+  "src": "9025928713f2",
+  "title": "Završiti samostan ili grad?",
+  "prompt": "Vi ste Plavi. Izvukli ste pločicu s rubom grada i zakrivljenom cestom. Oko vašeg samostana popunjeno je 7 od 8 polja, a i vaš mali grad može se zatvoriti još jednom pločicom.",
+  "explain": [
+   "Odgovor je popuniti posljednje polje oko samostana. Samostan je završen za 9 bodova, a sljedbenik se vraća.",
+   "I zatvaranje malog grada donosi bodove, ali to je grad od 2 pločice bez grba, pa 2 × 2 = 4 boda. 9 bodova samostana je više.",
+   "Ovaj potez ostavlja i samo jedno prazno polje oko vašeg drugog samostana odmah ispod."
+  ],
+  "lesson": "Kad možete završiti dvije stvari, usporedite bodove. Završeni samostan vrijedi 9.",
+  "notes": [
+   "Samostan je završen za 9 bodova. Sljedbenik se vraća.",
+   "Grad od 2 pločice završen je za 4 boda.",
+   "Samo povećava grad. 0 bodova u ovom potezu.",
+   "Samo produžuje cestu. 0 bodova u ovom potezu."
+  ]
+ },
+ "s60t17": {
+  "src": "fa7495778ae6",
+  "title": "Učinite protivnikov grad nezavršivim",
+  "prompt": "Vi ste Crveni i nemate sljedbenika u zalihi. Pri vrhu ploče Plavi ima sljedbenike u dva grada. Desnom (2 pločice, 1 grb) do završetka treba još samo jedna pločica.",
+  "explain": [
+   "Odgovor je postaviti pločicu odmah ispod grada Plavog gore lijevo i produžiti taj grad u prazno polje desno od njega. To polje tada traži pločicu s cestom gore, gradom desno, livadom dolje i gradom lijevo, a pločica tog oblika više nema u hrpi.",
+   "To je polje bilo posljednji otvor desnog grada Plavog. Prije vašeg poteza 2 pločice u hrpi mogle su ga popuniti, a izvlačenje jedne omogućilo bi Plavom da završi grad te vrati bodove i sljedbenika. Nakon ovog poteza ni desni grad ni produženi grad gore lijevo nikad se ne mogu završiti. 2 sljedbenika Plavog ostaju na ploči do kraja.",
+   "Grad gore lijevo raste za jednu pločicu, ali nedovršeni grad na kraju vrijedi 1 bod po pločici, pa se predviđanje Plavog povećava samo za 1. Ostali izbori samo produžuju jedan od malih gradova Crvenog za pločicu. Kad nemate sljedbenika i malo načina za bodovanje, dobro djeluje postavljanje koje zaustavlja protivnikove gradove i sljedbenike."
+  ],
+  "lesson": "Pretvorite otvor protivnikova grada u polje koje nijedna preostala pločica ne može popuniti i taj se grad nikad neće završiti. Ni njegovi se sljedbenici nikad neće vratiti.",
+  "notes": [
+   "Nijedan grad Plavog sada se ne može završiti. 2 sljedbenika Plavog nikad se ne vraćaju.",
+   "Produžuje grad Crvenog za jednu pločicu (2 otvorena ruba). Grad Plavog i dalje je jednu pločicu od završetka.",
+   "Produžuje grad Crvenog za jednu pločicu (2 otvorena ruba). Grad Plavog i dalje je jednu pločicu od završetka.",
+   "Produžuje grad Crvenog za jednu pločicu (2 otvorena ruba). Grad Plavog i dalje je jednu pločicu od završetka."
+  ]
+ },
+ "s93t44": {
+  "src": "25cdb722620d",
+  "title": "Povećajte grad zatvarajući otvore",
+  "prompt": "Vi ste Plavi i nemate sljedbenika u zalihi. Izvukli ste dijagonalnu gradsku pločicu s grbom. Plavi ima sljedbenike u dva grada: jednom gore lijevo (2 pločice, 1 grb) i jednom dolje (3 pločice, 1 grb).",
+  "explain": [
+   "Odgovor je postaviti pločicu odmah lijevo od grada gore lijevo. To polje imalo je rubove grada s dvije strane i u njega je moglo pristati samo 5 pločica iz hrpe. Izvučena pločica jedna je od njih.",
+   "Grad gore lijevo postaje grad od 4 pločice s 2 grba. Usto pripaja nezauzeti komad grada ispod, a broj otvorenih rubova pada s 2 na 1. U hrpi je 13 pločica koje pristaju u posljednji otvor, pa se završetak približava.",
+   "Postavljanje pločice na donji grad također ga čini gradom od 4 pločice s 2 grba, ali on zadržava 4 otvorena ruba i ostaje daleko od završetka. Bez sljedbenika u zalihi isplati se povećati grad koji uskoro možete završiti i vratiti sljedbenika."
+  ],
+  "lesson": "Kad ista pločica može produžiti grad na nekoliko mjesta, odaberite ono koje smanjuje broj otvorenih rubova (popunite nezgodnu rupu u koju pristaje malo pločica). Grad se približava završetku, a bodovi i sljedbenik vraćaju se prije.",
+  "notes": [
+   "Grad gore lijevo postaje grad od 4 pločice s 2 grba i samo 1 otvorenim rubom (pristaje 13 pločica).",
+   "Donji grad postaje grad od 4 pločice s 2 grba, i dalje s 4 otvorena ruba.",
+   "Donji grad postaje grad od 4 pločice s 2 grba, i dalje s 4 otvorena ruba.",
+   "Donji grad postaje grad od 4 pločice s 2 grba, i dalje s 4 otvorena ruba."
+  ]
+ },
+ "s81t29": {
+  "src": "ca6b2d02f747",
+  "title": "Isto polje, kako je okrenuti?",
+  "prompt": "Vi ste Crveni i u zalihi imate još jednog sljedbenika. Izvukli ste pločicu s gradom u jednom kutu i zakrivljenom cestom. Gore desno je komad grada od jedne pločice koji nitko nije zauzeo.",
+  "explain": [
+   "Odgovor je pripojiti pločicu komadu grada gore desno, tako da nastane grad od 2 pločice, i staviti sljedbenika u taj grad. Okrenite pločicu tako da otvor grada gleda prema praznom polju iznad, oko kojeg nema drugih pločica.",
+   "Polje iznad ima samo jedan uvjet, rub grada, pa u njega pristaju 23 pločice iz hrpe. Okrenete li istu pločicu tako da otvor gleda prema dolje, polje ispod ima uvjete s tri strane (gore, dolje i lijevo), pa pristaju samo 3 pločice. Sljedbenik u gradu koji se teško završava dugo je izvan vaše zalihe.",
+   "Pločicu biste mogli postaviti isto bez sljedbenika ili produžiti grad Crvenog gore lijevo za jednu pločicu, ali tako biste propustili priliku da posljednjim sljedbenikom zauzmete novi grad."
+  ],
+  "lesson": "Na istom polju okret mijenja koliko se lako grad završava. Usmjerite otvor grada prema otvorenom prostoru s malo pločica okolo: pristajat će više pločica, pa se lakše zatvara.",
+  "notes": [
+   "Sljedbenik u gradu od 2 pločice, otvor prema otvorenom polju iznad (pristaju 23 pločice).",
+   "Isto postavljanje bez sljedbenika. Grad ostaje nezauzet.",
+   "Produžuje grad Crvenog gore lijevo na 2 pločice. Bez sljedbenika.",
+   "Sljedbenik u gradu od 2 pločice, otvor prema polju ispod (pristaju samo 3 pločice)."
+  ]
+ },
+ "s97t53": {
+  "src": "0f471a36e006",
+  "title": "Preuzmite zajednički veliki grad",
+  "prompt": "Vi ste Crveni i nemate sljedbenika u zalihi. U velikom gradu dolje (9 pločica, 4 grba) su jedan crveni i jedan plavi sljedbenik. Odmah ispod je mali grad (2 pločice, 1 grb) s crvenim sljedbenikom.",
+  "explain": [
+   "Odgovor je postaviti pločicu između velikog grada i malog grada Crvenog i tako ih spojiti. Pripaja se i susjedni nezauzeti grad od jedne pločice, pa nastaje grad od 13 pločica s 5 grbova.",
+   "Spojeni grad ima 2 crvena sljedbenika i 1 plavog. Grad boduje samo strana s više sljedbenika, pa sada pripada samo Crvenom. Čak i da igra sada završi, nedovršeni grad donosi 1 po pločici i 1 po grbu, pa samo Crveni dobiva 18 bodova, a Plavi od njega ništa. Prije poteza i Crveni i Plavi trebali su dobiti po 13 bodova od grada s 9 pločica i 4 grba.",
+   "Ostali izbori samo produžuju mali, nezauzeti grad desno za jednu pločicu."
+  ],
+  "lesson": "U zajednički grad pripojite drugi grad u kojem je vaš sljedbenik kako biste preuzeli većinu. Iz izjednačenja (oba dobivaju pune bodove) protivnikov udio možete svesti na nulu.",
+  "notes": [
+   "Nastaje grad od 13 pločica s 5 grbova, 2 crvena prema 1 plavom, pa ga boduje samo Crveni. Predviđanje Plavog pada za 13.",
+   "Samo produžuje nezauzeti grad na 2 pločice.",
+   "Samo produžuje nezauzeti grad na 2 pločice.",
+   "Samo produžuje nezauzeti grad na 2 pločice."
+  ]
+ },
+ "eg_1004_g2_p68": {
+  "src": "36b8f43f66b6",
+  "title": "Zatvorite mjesto za preokret",
+  "prompt": "Vi ste Crveni i nijedan igrač nema više sljedbenika. Rezultat je 52–39, a da igra sada završi bio bi 89–88, pa vodite samo jednim bodom. Preostale su dvije pločice (samostan i grad s cestom). Protivnik izvlači jednu, a druga vama dolazi kao posljednja pločica.",
+  "explain": [
+   "Odgovor je staviti zakrivljenu cestu na desni rub. Bodovi se ne mijenjaju, ali pločica grada s cestom više ne pristaje u polje odmah iznad.",
+   "Uz ostale poteze, ako protivnik izvuče grad s cestom, postavlja ga u to polje i završava mali grad. Taj grad graniči s livadom na kojoj je seljak Plavog (3 završena grada), pa Plavi dobiva 3 i pobjeđuje 91–89. Ako izvuče samostan, i dalje pobjeđujete, pa su vaši izgledi 50%.",
+   "Nakon točnog poteza ne ostaje nikakav preokret koju god pločicu protivnik izvukao, a igra završava 90–89 za vas. Izgledi za pobjedu su 100%."
+  ],
+  "lesson": "Kad vodite u završnici, manje brinite o svojim bodovima, a najprije zatvorite mjesta na kojima bi protivnikove preostale pločice mogle preokrenuti igru.",
+  "notes": [
+   "Pločica grada s cestom više ne može ići iznad, pa mjesta za preokret više nema. 100% za pobjedu.",
+   "Bodovi se ne mijenjaju. Ako izvuče grad s cestom, livada Plavog dobiva 3 i gubite. 50% za pobjedu.",
+   "Bodovi se ne mijenjaju. Ako izvuče grad s cestom, livada Plavog dobiva 3 i gubite. 50% za pobjedu."
+  ]
+ },
+ "eg_1002_g17_p68": {
+  "src": "5d40d46c00e4",
+  "title": "Mali grad je bolji od velikog",
+  "prompt": "Vi ste Crveni i nemate sljedbenika u zalihi. Rezultat je 28–50, a da igra sada završi bio bi 68–82, pa zaostajete. U vrećici su još dvije pločice (vidi popis ispod). Protivnik izvlači jednu, a druga vama dolazi kao posljednja pločica.",
+  "explain": [
+   "Odgovor je završiti mali grad Crvenog pri vrhu (3 pločice, 2 grba). Postaje grad od 4 pločice s 2 grba vrijedan 12 bodova, a sljedbenik Crvenog iz njega vraća se u zalihu. Cesta na novoj pločici također se produžuje udesno.",
+   "Ako protivnik izvuče dijagonalni grad s grbom, vaša je posljednja pločica zakrivljena cesta. Stavite je na kraj te ceste (odmah desno od točnog poteza) i na cestu postavite vraćenog sljedbenika: cesta od 5 pločica za 5 bodova. Mala livada vašeg seljaka usto se spaja s livadom uz dva završena grada i dodaje 3 boda, pa igra završava 83–82 i pobjeđujete. Ako protivnik izvuče zakrivljenu cestu, posljednji dijagonalni grad vam ništa ne donosi i gubite 75–83. Izgledi za pobjedu su 50%.",
+   "Završavanje velikog grada Crvenog na lijevom rubu (8 pločica, 3 grba) odmah donosi 22. No taj grad graniči i s livadama na kojima su seljaci Plavog, pa predviđanje Plavog raste za 6. Vaša posljednja pločica ne može pripremiti preokret i gubite 83–88 koja god pločica došla."
+  ],
+  "lesson": "Najveće završavanje nije uvijek ispravno. U završnici računajte put koji vam vraća sljedbenika za posljednju pločicu i bodove koje završavanje daje protivnikovim seljacima.",
+  "notes": [
+   "Završava grad od 4 pločice s 2 grba za 12. Sljedbenik se vraća za vašu posljednju pločicu. 50% za pobjedu.",
+   "Odmah donosi 22, ali seljacima Plavog daje 6. Gubite koja god pločica došla.",
+   "Vašem predviđanju dodaje samo 1 bod. Nema načina za pripremu preokreta."
+  ]
+ },
+ "eg_1001_g35_p68": {
+  "src": "7c1c6c03e484",
+  "title": "Zaštitite mjesto spajanja",
+  "prompt": "Vi ste Crveni i nijedan igrač nema više sljedbenika. Rezultat je 43–57, a da igra sada završi bio bi 79–83, pa zaostajete. Vaša pločica ima grad samo na jednoj strani. Preostale su dvije pločice (zakrivljena cesta i grad s cestom); protivnik izvlači jednu, a druga vama dolazi kao posljednja pločica.",
+  "explain": [
+   "Odgovor je polje odmah ispod desnog kraja malog grada Crvenog (3 pločice). Bodovi se ne mijenjaju, ali zakrivljena cesta više ne pristaje u prazno polje odmah lijevo od njega (između malog grada Crvenog i velikog grada Plavog).",
+   "Ako protivnik izvuče zakrivljenu cestu, vaša je posljednja pločica grad s cestom. Stavite je u to prazno polje: grad Crvenog spaja se s gradom Plavog od 7 pločica u grad od 11 pločica s jednim crvenim i jednim plavim sljedbenikom. Uz jednak broj sljedbenika oba igrača dobivaju pune bodove, pa Crveni ide s 4 na 15 (+11), a Plavi s 10 na 15 (+5). Igra završava 90–88 za vas. Ako protivnik izvuče grad s cestom, posljednja zakrivljena cesta ne može ništa i gubite 79–83. Izgledi za pobjedu su 50%.",
+   "Uz ostale poteze, ako protivnik izvuče zakrivljenu cestu, postavlja je na polje točnog poteza i grad s cestom više ne pristaje u prazno polje. Gubite koja god pločica došla."
+  ],
+  "lesson": "Mjesto na kojem se možete spojiti s protivnikovim velikim gradom sjeme je preokreta u završnici. Provjerite preostale pločice i oblikujte ga tako da ga protivnik ne može blokirati.",
+  "notes": [
+   "Zakrivljena cesta više ne može popuniti prazno polje, pa vaša posljednja pločica može spojiti gradove. 50% za pobjedu.",
+   "Još jedna pločica oko samostana za 1 bod. Mjesto spajanja se blokira i gubite koja god pločica došla.",
+   "Još jedna pločica oko samostana za 1 bod. Mjesto spajanja se blokira i gubite koja god pločica došla."
+  ]
+ },
+ "eg_1001_g26_p68": {
+  "src": "6c6778dc1f68",
+  "title": "Najprije spojite dva seljaka",
+  "prompt": "Vi ste Crveni i nijedan igrač nema više sljedbenika. Rezultat je 30–41, a da igra sada završi bio bi 66–73, pa zaostajete. Vaša je pločica samostan s cestom (nemate sljedbenika za postavljanje). Preostale su dvije pločice; protivnik izvlači jednu, a druga vama dolazi kao posljednja pločica.",
+  "explain": [
+   "Odgovor je mjesto gore lijevo koje spaja dvije livade na kojima Crveni ima seljake. Spojena livada sada ima dva crvena seljaka. Bodovi se zasad ne mijenjaju.",
+   "Ako protivnik izvuče pločicu koja je sva grad, vaša je posljednja pločica zakrivljena cesta. Postavite je odmah lijevo od točnog poteza: spaja vašu livadu s dva seljaka s livadom odmah ispod, na kojoj Plavi ima jednog seljaka (2 završena grada, 6 bodova). Livadu boduje samo strana s više seljaka, pa spojena livada (3 završena grada, 9 bodova) pripada samo Crvenom. Crveni dobiva 3, Plavi gubi 6, a igra završava 69–67 za vas. Ako protivnik izvuče zakrivljenu cestu, posljednja gradska pločica ne može ništa i gubite 66–73. Izgledi za pobjedu su 50%.",
+   "Uz ostale poteze ni posljednja zakrivljena cesta ne može preuzeti livadu Plavog i gubite 66–73 koja god pločica došla."
+  ],
+  "lesson": "Kod seljaka odlučuju brojevi. Čak i bez preostalih sljedbenika najprije spojite svoje seljake na jednu livadu; tada posljednja pločica može preuzeti protivnikovu livadu.",
+  "notes": [
+   "Spaja livade sa seljacima Crvenog u jednu s 2 seljaka. Posljednja zakrivljena cesta tada preuzima livadu Plavog. 50% za pobjedu.",
+   "Predviđanje se ne mijenja i nema načina za pripremu preokreta.",
+   "Predviđanje se ne mijenja i nema načina za pripremu preokreta."
+  ]
+ },
+ "eg_1002_g11_p67": {
+  "src": "545c84dc32d0",
+  "title": "Posljednji sljedbenik ide na većinu na livadi",
+  "prompt": "Vi ste Plavi i u zalihi imate 1 sljedbenika (Crveni nema nijednog). Vodite 33–31, ali da igra sada završi, izgubili biste 70–78. Na velikoj livadi (4 završena grada, 12 bodova) su jedan crveni i jedan plavi seljak. Preostale su dvije pločice; protivnik izvlači jednu, a druga vama dolazi kao posljednja pločica.",
+  "explain": [
+   "Odgovor je postaviti zakrivljenu cestu na malu livadu lijevo i na nju staviti posljednjeg sljedbenika kao seljaka. Ta livada još ne dodiruje nijedan završeni grad, pa zasad vrijedi 0.",
+   "Ako protivnik izvuče usku gradsku pločicu, vaša je posljednja pločica samostan. Postavite ga odmah iznad točnog poteza: vaša livada spaja se s velikom livadom, koja sada ima 2 plava seljaka i 1 crvenog. Njezinih 12 bodova dobiva samo Plavi, predviđanje Crvenog pada za 12, a igra završava 70–66 za Plavog. Ako protivnik izvuče samostan, posljednji uski grad ne može ništa i gubite 71–79. Izgledi za pobjedu su 50%.",
+   "Stavljanje sljedbenika na cestu dodaje 4 vašem predviđanju, ali velika livada ostaje izjednačena 1 prema 1 i gubite koja god pločica došla."
+  ],
+  "lesson": "Posljednjeg sljedbenika potrošite na preuzimanje većine na velikoj izjednačenoj livadi, a ne na nekoliko bodova s ceste.",
+  "notes": [
+   "Sada seljak, pa posljednji samostan može spojiti veliku livadu. 50% za pobjedu.",
+   "Sljedbenik na cesti, +4 predviđanju. Livada ostaje izjednačena i gubite koja god pločica došla.",
+   "Još jedna pločica oko oba samostana, +1 svaki. Gubite koja god pločica došla."
+  ]
+ },
+ "hg_32fb2c41_p68": {
+  "src": "70640b4291a5",
+  "title": "Posljednji sljedbenik: u samostan?",
+  "prompt": "Ovaj zadatak potječe iz partije protiv čovjeka. Vi ste Crveni i u zalihi imate 1 sljedbenika (i Plavi ima 1). Rezultat je 58–53, ali da igra sada završi, izgubili biste 93–107. Izvukli ste samostan bez ceste. Preostale su dvije pločice (zakrivljena cesta i pločica s jednim rubom grada); protivnik izvlači jednu, a druga vama dolazi kao posljednja pločica.",
+  "explain": [
+   "Odgovor je postaviti samostan na prazno polje gore desno (4 od 8 susjednih polja već su popunjena) i na njega staviti posljednjeg sljedbenika kao redovnika. Sam redovnik vrijedi 5 bodova.",
+   "Ključ je prazno polje dva mjesta ulijevo. Ako posljednja dođe zakrivljena cesta i postavite je ondje, vaša se livada spaja i dobiva 15 bodova (livada Plavog dobiva 3). Ako protivnik izvuče gradsku pločicu, zakrivljena cesta dolazi vama. S redovnikom igra završava 116–110 (116–113 čak i ako protivnik stavi posljednjeg sljedbenika na grad) i preokrećete u pobjedu. Ako protivnik izvuče zakrivljenu cestu, posljednja gradska pločica ne može spojiti livadu i gubite 101–107. Izgledi za pobjedu su 50%.",
+   "Postavite li samostan na isto polje, ali zadržite sljedbenika, isto spajanje livade završava 111–113 nakon što protivnik stavi posljednjeg sljedbenika na grad. Bez 5 bodova redovnika nedostaju vam 2 i gubite koja god pločica došla. U stvarnoj partiji igrač je ovdje nastavio bez postavljanja sljedbenika."
+  ],
+  "lesson": "U završnici sljedbenik ostavljen u zalihi donosi 0. I nekoliko sigurnih bodova može biti razlika za preokret.",
+  "notes": [
+   "Redovnik, +5. Ako protivnik izvuče gradsku pločicu, posljednja zakrivljena cesta spaja vašu livadu i pobjeđujete. 50% za pobjedu.",
+   "Isto polje, ali bez sljedbenika. Nakon spajanja livade nedostaju vam 2 i gubite koja god pločica došla.",
+   "Redovnik na praznom polju dolje. Gubite koja god pločica došla (0% za pobjedu)."
+  ]
+ },
+ "hg_0165c01d_p70": {
+  "src": "118c1d690aba",
+  "title": "Posljednja pločica, posljednji sljedbenik",
+  "prompt": "Ovaj zadatak potječe iz partije protiv čovjeka. Vi ste Crveni i u zalihi imate 1 sljedbenika (Plavi nema nijednog). Rezultat je 59–28, a da igra sada završi vodili biste 95–84, pa je pobjeda već odlučena. Izvukli ste posljednju pločicu igre, zakrivljenu cestu.",
+  "explain": [
+   "Odgovor je postaviti zakrivljenu cestu na prazno polje gore desno i staviti posljednjeg sljedbenika na livadu kao seljaka. Samo postavljanje pločice dodaje 2 vašoj cesti i 1 vašem samostanu. Livada seljaka dodiruje jedan završeni grad, pa je to još 3. Igra završava 101–84, razlikom od 17 bodova.",
+   "Nakon posljednje pločice nema više poteza. Sljedbenik ostavljen u zalihi donosi 0, ali sljedbenik na ploči na kraju igre boduje ako ondje imate većinu, čak i na nedovršenoj cesti, gradu ili samostanu, ili na livadi. Ako za njega ima mjesta, bolje ga je postaviti.",
+   "Na istom polju bez sljedbenika igra završava 98–84 (14 bodova). Sljedbenik na cesti na praznom polju dolje lijevo završava 99–84 (15 bodova). U stvarnoj partiji igrač je završio bez postavljanja sljedbenika."
+  ],
+  "lesson": "Čak i s posljednjom pločicom postavite sljedbenika iz zalihe. Sljedbenik koji na kraju ostane nepostavljen donosi 0.",
+  "notes": [
+   "Isto polje sa seljakom, +3. Završava razlikom od 17 bodova.",
+   "Isto polje, bez sljedbenika. Završava razlikom od 14 bodova.",
+   "Sljedbenik na cesti na praznom polju dolje lijevo. Završava razlikom od 15 bodova."
+  ]
+ }
+}

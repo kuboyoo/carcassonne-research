@@ -1,0 +1,9 @@
+{
+ "都市": "bandar",
+ "道": "jalan",
+ "草原": "padang",
+ "修道院": "biara",
+ "、{date} 採用": ", diguna pakai {date}",
+ "答えは、対戦ページの「最強」と同じシャラクソンヌ（{name}{when}）で確かめ直したものです。シャラクソンヌは点差ではなく勝つ見込みで考えるAIなので、選択肢ごとにその値も載せています。予想点差は、その前の探索のAIが見積もった値です。シャラクソンヌが別の手を選んだ問題は、見直すまで外しています。": "Jawapan disemak semula dengan AI terkuat di halaman permainan, Sharakusonne ({name}{when}), AI pembelajaran mendalam yang berfikir dari segi peluang menang dan bukan mata; anggarannya ditunjukkan bagi setiap pilihan. Beza mata ramalan adalah daripada AI carian kami yang lebih awal. Soalan yang Sharakusonne memilih jawapan lain dikeluarkan sehingga disemak.",
+ "答えと点差は、対戦ページと同じ最新のAI（{name}{when}）で確かめ直したものです。AIが強くなるたびに確かめ直し、答えが変わった問題は見直すまで外しています。": "Jawapan dan beza mata disemak semula dengan AI terkini yang sama seperti di halaman permainan ({name}{when}). Kami menyemak semula setiap kali AI menjadi lebih kuat, dan soalan yang jawapannya berubah dikeluarkan sehingga disemak."
+}

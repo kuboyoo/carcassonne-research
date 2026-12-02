@@ -1,0 +1,316 @@
+{
+ "s0t48": {
+  "src": "a2ad5aefb9f1",
+  "title": "Tutup bandar atau jalan?",
+  "prompt": "Anda Biru. Anda mendapat jubin dengan sisi bandar dan persimpangan. Jubin ini boleh melengkapkan sama ada bandar atau jalan anda.",
+  "explain": [
+   "Jawapannya ialah menutup bandar yang ada dua meeple anda. Termasuk jubin yang anda letakkan, ia menjadi bandar 8 jubin dengan 2 perisai, bernilai (8 + 2) × 2 = 20 mata sebaik sahaja lengkap. Kedua-dua meeple juga kembali.",
+   "Tiga langkah lain meletakkan jubin pada petak yang sama dengan putaran berbeza. Setiap satu menutup jalan 3 jubin menjadi 4 jubin, untuk 4 mata.",
+   "Melengkapkan bandar juga memberi petani di padang yang bersentuh dengannya (di sini, Merah) 3 mata pada akhir. Walaupun ditolak, menutup bandar jauh lebih baik."
+  ],
+  "lesson": "Apabila anda boleh melengkapkan lebih daripada satu perkara, bandingkan mata dahulu. Bandar lengkap bernilai 2 setiap jubin (dan 2 setiap perisai); jalan 1 setiap jubin.",
+  "notes": [
+   "Bandar 8 jubin dilengkapkan untuk 20 mata. Kedua-dua meeple kembali.",
+   "Jalan dilengkapkan untuk 4 mata. Bandar besar kekal belum lengkap.",
+   "Jalan dilengkapkan untuk 4 mata. Bandar besar kekal belum lengkap.",
+   "Jalan dilengkapkan untuk 4 mata. Bandar besar kekal belum lengkap."
+  ]
+ },
+ "s18t15": {
+  "src": "383f41c411b2",
+  "title": "Bandar tanpa pemilik",
+  "prompt": "Anda Merah. Di papan ada sekeping kecil bandar yang belum dituntut sesiapa.",
+  "explain": [
+   "Menutup bandar itu dengan jubin yang anda ambil melengkapkan bandar 2 jubin. Letakkan meeple pada bahagian bandar jubin anda dan anda mendapat 4 mata serta-merta.",
+   "Meeple dalam bandar lengkap terus kembali, jadi menggunakannya tidak merugikan apa-apa. Anda boleh meletakkan jubin dengan cara yang sama dan meletakkan petani di padang sebagai ganti, tetapi petani tidak kembali sehingga permainan tamat.",
+   "Apabila bandar yang belum dituntut tinggal satu jubin untuk lengkap, langkah asas ialah meletakkan meeple padanya dan terus ambil mata."
+  ],
+  "lesson": "Letakkan meeple pada bandar atau jalan semasa anda melengkapkannya: anda dapat mata dan meeple terus kembali. Mata itu boleh dikatakan percuma.",
+  "notes": [
+   "Bandar kecil dilengkapkan untuk 4 mata. Meeple terus kembali.",
+   "Petani di padang. Bernilai 3 mata buat masa ini, dan meeple tidak akan kembali.",
+   "Memulakan bandar baharu. Ia masih memerlukan lebih banyak jubin untuk lengkap.",
+   "Hanya meletakkan jubin. Tiada mata."
+  ]
+ },
+ "s0t58": {
+  "src": "52c8e2fa0ce8",
+  "title": "Di mana hendak membina biara?",
+  "prompt": "Anda Biru, lewat dalam permainan. Anda mendapat biara dengan jalan. Anda ada 2 meeple di tangan.",
+  "explain": [
+   "Biara lengkap apabila kesemua 8 petak sekeliling terisi, mendapat 9 mata. Jika belum lengkap pada akhir, ia mendapat 1 + bilangan jubin di sekeliling.",
+   "Di tempat yang betul, 7 petak sekeliling sudah terisi, jadi rahib bernilai 8 mata sebaik diletakkan, dan satu lagi jubin melengkapkannya. Calon lain hanya ada 4 jiran terisi, dan selewat ini dalam permainan ia mungkin tidak akan penuh.",
+   "Meletakkannya di sini juga menyambungkan padang dengan petani anda ke padang dengan petani Merah, menjadikan petani 1 lawan 1. Jika seri, kedua-dua pemain mendapat mata penuh, jadi anda juga mendapat padang 6 mata."
+  ],
+  "lesson": "Bina biara di tempat yang sekelilingnya sudah terisi. Rahib kemudian hampir pasti mendapat mata.",
+  "notes": [
+   "Dengan rahib. Bernilai 8 mata sekarang, dan satu lagi jubin melengkapkannya (9).",
+   "Tempat sama, tetapi tiada rahib. Anda hanya mendapat padang yang seri.",
+   "Tempat dengan hanya 4 jiran terisi. Bernilai 5 mata buat masa ini."
+  ]
+ },
+ "s9t30": {
+  "src": "fc97248c6013",
+  "title": "Tinggal satu meeple",
+  "prompt": "Anda Biru dengan satu meeple tinggal di tangan. Anda mendapat jubin dengan bandar di satu sisi sahaja.",
+  "explain": [
+   "Memulakan bandar baharu memang menggoda, tetapi jawapannya ialah tidak meletakkan meeple dan menutup bandar 3 jubin anda.",
+   "Termasuk jubin yang anda letakkan, ia menjadi bandar 4 jubin dengan 2 perisai: (4 + 2) × 2 = 12 mata. Meeple dalam bandar juga kembali, jadi anda akan ada 2 di tangan.",
+   "Langkah lain menggunakan meeple terakhir anda untuk memulakan bandar baharu. Itu hanya bernilai 1 mata buat masa ini, dan meeple tersangkut sehingga bandar lengkap."
+  ],
+  "lesson": "Apabila kekurangan meeple, dapatkan semula dengan melengkapkan sesuatu. Mata dan meeple datang bersama.",
+  "notes": [
+   "Bandar dilengkapkan untuk 12 mata, dan meeple kembali. Petani Merah mendapat 3, tetapi tetap berbaloi.",
+   "Memulakan bandar baharu dengan meeple terakhir anda. Bernilai 1 mata buat masa ini.",
+   "Memulakan bandar baharu dengan meeple terakhir anda. Bernilai 1 mata buat masa ini.",
+   "Memulakan bandar baharu dengan meeple terakhir anda. Bernilai 1 mata buat masa ini."
+  ]
+ },
+ "s23t43": {
+  "src": "c1da2a605fdd",
+  "title": "Menggunakan biara dengan jalan",
+  "prompt": "Anda Merah. Anda mendapat biara dengan jalan. Jalan anda sudah menjadi 7 jubin. Anda ada 1 meeple di tangan.",
+  "explain": [
+   "Di petak yang betul, jalan biara menutup hujung jalan 7 jubin anda, melengkapkan jalan 8 jubin untuk 8 mata.",
+   "Pada masa yang sama anda boleh meletakkan rahib di biara. 7 petak di sekeliling tempat ini terisi, jadi ia bernilai 8 mata. Walaupun anda menggunakan meeple terakhir, meeple jalan kembali, jadi anda masih ada meeple pada giliran seterusnya.",
+   "Anda boleh meletakkan di petak sebelah dan hanya mengambil biara, tetapi jalan akan kekal belum lengkap. Cari tempat di mana satu jubin memberi anda dua perkara."
+  ],
+  "lesson": "Tempat di mana satu jubin melengkapkan sesuatu dan membolehkan anda meletakkan meeple baharu amat kuat.",
+  "notes": [
+   "Jalan dilengkapkan untuk 8 mata, dan rahib bernilai 8 lagi.",
+   "Jalan dilengkapkan untuk 8 mata. Biara dibiarkan kosong.",
+   "Biara bernilai 8 mata, tetapi jalan kekal belum lengkap."
+  ]
+ },
+ "s29t30": {
+  "src": "18a0e2dd6406",
+  "title": "Bandar yang boleh dilengkapkan sekarang",
+  "prompt": "Anda Biru. Anda mendapat jubin dengan bandar di satu sisi sahaja. Di sebelah kiri ada bandar berperisai dengan meeple anda, satu jubin daripada tertutup.",
+  "explain": [
+   "Jawapannya ialah menutup bandar di kiri. Termasuk jubin yang anda letakkan, bandar 4 jubin dengan 1 perisai dilengkapkan, mendapat (4 + 1) × 2 = 10 mata serta-merta.",
+   "Anda tiada meeple di tangan, tetapi meeple dalam bandar lengkap kembali, jadi anda boleh meletakkan lagi mulai giliran seterusnya.",
+   "Langkah lain hanya membesarkan bandar satu jubin dan tidak mendapat mata pada giliran ini."
+  ],
+  "lesson": "Mula-mula, cari sesuatu yang boleh anda lengkapkan sekarang. Anda dapat mata, dan meeple anda juga kembali.",
+  "notes": [
+   "Bandar 4 jubin dengan 1 perisai dilengkapkan untuk 10 mata. Meeple kembali.",
+   "Hanya membesarkan bandar satu jubin. 0 mata pada giliran ini.",
+   "Hanya membesarkan bandar satu jubin. 0 mata pada giliran ini.",
+   "Hanya membesarkan bandar satu jubin. 0 mata pada giliran ini."
+  ]
+ },
+ "s33t32": {
+  "src": "1e2cea964761",
+  "title": "Apabila anda tiada meeple",
+  "prompt": "Anda Biru. Anda mendapat jubin dengan sisi bandar dan simpang tiga. Anda dan lawan tiada meeple di tangan.",
+  "explain": [
+   "Jawapannya ialah menutup bandar berperisai yang ada meeple anda. Bandar 3 jubin dengan 1 perisai dilengkapkan untuk (3 + 1) × 2 = 8 mata, dan satu meeple kembali.",
+   "Tanpa meeple anda tidak boleh memulakan bandar atau jalan baharu. Melengkapkan sesuatu untuk mendapatkan satu kembali ialah penyelesaian terpantas.",
+   "Meletakkan di hujung jalan lawan melengkapkan jalan Merah dan memberi mereka 3 mata."
+  ],
+  "lesson": "Apabila anda tiada meeple di tangan, lengkapkan kawasan yang ada meeple anda untuk mendapatkan satu kembali.",
+  "notes": [
+   "Bandar 3 jubin dengan 1 perisai dilengkapkan untuk 8 mata. Satu meeple kembali.",
+   "Hanya melengkapkan jalan pendek tanpa pemilik. 0 mata.",
+   "Melengkapkan jalan lawan, memberi mereka 3 mata.",
+   "Tidak melengkapkan apa-apa. 0 mata pada giliran ini."
+  ]
+ },
+ "s44t24": {
+  "src": "9025928713f2",
+  "title": "Lengkapkan biara atau bandar?",
+  "prompt": "Anda Biru. Anda mendapat jubin dengan sisi bandar dan jalan bengkok. 7 daripada 8 petak di sekeliling biara anda terisi, dan bandar kecil anda juga boleh ditutup dengan satu lagi jubin.",
+  "explain": [
+   "Jawapannya ialah mengisi petak terakhir di sekeliling biara. Biara dilengkapkan untuk 9 mata, dan meeple kembali.",
+   "Menutup bandar kecil juga memberi mata, tetapi ia bandar 2 jubin tanpa perisai, jadi 2 × 2 = 4 mata. 9 mata biara lebih banyak.",
+   "Langkah ini juga meninggalkan hanya satu petak kosong di sekeliling biara anda yang lain betul-betul di bawahnya."
+  ],
+  "lesson": "Apabila anda boleh melengkapkan dua perkara, bandingkan mata. Biara lengkap bernilai 9.",
+  "notes": [
+   "Biara dilengkapkan untuk 9 mata. Meeple kembali.",
+   "Bandar 2 jubin dilengkapkan untuk 4 mata.",
+   "Hanya membesarkan bandar. 0 mata pada giliran ini.",
+   "Hanya memanjangkan jalan. 0 mata pada giliran ini."
+  ]
+ },
+ "s60t17": {
+  "src": "fa7495778ae6",
+  "title": "Jadikan bandar lawan mustahil siap",
+  "prompt": "Anda Merah, tanpa meeple di tangan. Berhampiran bahagian atas papan, Biru ada meeple dalam dua bandar. Yang di kanan (2 jubin, 1 perisai) hanya memerlukan satu lagi jubin untuk lengkap.",
+  "explain": [
+   "Jawapannya ialah meletakkan jubin betul-betul di bawah bandar Biru di kiri atas, memanjangkan bandar itu ke petak kosong di sebelah kanannya. Petak itu kemudian memerlukan jubin dengan jalan di atas, bandar di kanan, padang di bawah dan bandar di kiri, dan tiada jubin berbentuk begitu yang tinggal dalam timbunan.",
+   "Petak itu ialah bukaan terakhir bandar Biru di kanan. Sebelum langkah anda, 2 jubin dalam timbunan boleh mengisinya, dan mendapat salah satu akan membolehkan Biru melengkapkan bandar dan mendapat semula mata dan meeple. Selepas langkah ini, bandar di kanan mahupun bandar yang dipanjangkan di kiri atas tidak akan dapat dilengkapkan. 2 meeple Biru kekal di papan hingga akhir.",
+   "Bandar kiri atas membesar satu jubin, tetapi bandar belum lengkap bernilai 1 mata setiap jubin pada akhir, jadi unjuran Biru hanya naik 1. Pilihan lain hanya memanjangkan salah satu bandar kecil Merah satu jubin. Apabila anda tiada meeple dan sedikit cara untuk mendapat mata, peletakan yang menghentikan bandar dan meeple lawan sangat berkesan."
+  ],
+  "lesson": "Jadikan bukaan bandar lawan petak yang tidak boleh diisi oleh mana-mana jubin yang tinggal, dan bandar itu tidak akan lengkap. Meeplenya juga tidak akan kembali.",
+  "notes": [
+   "Kedua-dua bandar Biru kini tidak boleh dilengkapkan. 2 meeple Biru tidak akan kembali.",
+   "Memanjangkan bandar Merah satu jubin (2 sisi terbuka). Bandar Biru masih satu jubin daripada lengkap.",
+   "Memanjangkan bandar Merah satu jubin (2 sisi terbuka). Bandar Biru masih satu jubin daripada lengkap.",
+   "Memanjangkan bandar Merah satu jubin (2 sisi terbuka). Bandar Biru masih satu jubin daripada lengkap."
+  ]
+ },
+ "s93t44": {
+  "src": "25cdb722620d",
+  "title": "Besarkan bandar dengan menutup bukaannya",
+  "prompt": "Anda Biru, tanpa meeple di tangan. Anda mendapat jubin bandar pepenjuru dengan perisai. Biru ada meeple dalam dua bandar: satu di kiri atas (2 jubin, 1 perisai) dan satu di bawah (3 jubin, 1 perisai).",
+  "explain": [
+   "Jawapannya ialah meletakkan jubin betul-betul di kiri bandar kiri atas. Petak itu ada sisi bandar di dua sisi, dan hanya 5 jubin dalam timbunan boleh muat. Jubin yang anda ambil ialah salah satunya.",
+   "Bandar kiri atas menjadi 4 jubin dengan 2 perisai. Ia juga menyerap sekeping bandar tanpa pemilik di bawah, dan sisi terbukanya berkurang daripada 2 kepada 1. Timbunan ada 13 jubin yang muat pada bukaan terakhir, jadi ia semakin hampir lengkap.",
+   "Meletakkan jubin pada bandar bawah juga menjadikannya 4 jubin dengan 2 perisai, tetapi ia kekal dengan 4 sisi terbuka dan masih jauh daripada lengkap. Tanpa meeple di tangan, lebih berbaloi membesarkan bandar yang boleh anda siapkan tidak lama lagi dan mendapatkan semula meeple."
+  ],
+  "lesson": "Apabila jubin yang sama boleh memanjangkan bandar di beberapa tempat, pilih yang mengurangkan sisi terbuka (mengisi lubang janggal yang sedikit jubin muat). Bandar semakin hampir lengkap, dan mata serta meeple kembali lebih cepat.",
+  "notes": [
+   "Bandar kiri atas menjadi 4 jubin, 2 perisai, dengan hanya 1 sisi terbuka (13 jubin muat).",
+   "Bandar bawah menjadi 4 jubin, 2 perisai, masih dengan 4 sisi terbuka.",
+   "Bandar bawah menjadi 4 jubin, 2 perisai, masih dengan 4 sisi terbuka.",
+   "Bandar bawah menjadi 4 jubin, 2 perisai, masih dengan 4 sisi terbuka."
+  ]
+ },
+ "s81t29": {
+  "src": "ca6b2d02f747",
+  "title": "Petak sama, putar ke arah mana?",
+  "prompt": "Anda Merah, dengan satu meeple tinggal di tangan. Anda mendapat jubin dengan bandar di satu penjuru dan jalan bengkok. Di kanan atas ada sekeping bandar satu jubin yang belum dituntut sesiapa.",
+  "explain": [
+   "Jawapannya ialah menyambungkan jubin ke kepingan bandar di kanan atas, menjadikan bandar 2 jubin, dan meletakkan meeple anda dalam bandar itu. Putar jubin supaya bukaan bandar menghadap petak kosong di atas, yang tiada jubin lain di sekelilingnya.",
+   "Petak di atas hanya ada satu syarat, iaitu sisi bandar, jadi 23 jubin dalam timbunan muat. Putar jubin yang sama supaya bukaan menghadap ke bawah, dan petak di bawah ada syarat di tiga sisi (atas, bawah dan kiri), jadi hanya 3 jubin muat. Meeple dalam bandar yang sukar disiapkan lama tidak kembali ke tangan anda.",
+   "Anda boleh meletakkan jubin dengan cara yang sama tanpa meeple, atau memanjangkan bandar Merah di kiri atas satu jubin, tetapi kedua-duanya melepaskan peluang menuntut bandar baharu dengan meeple terakhir anda."
+  ],
+  "lesson": "Pada petak yang sama, putaran mengubah betapa mudah bandar disiapkan. Halakan bukaan bandar ke ruang terbuka yang sedikit jubin di sekelilingnya: lebih banyak jubin akan muat, jadi ia lebih mudah ditutup.",
+  "notes": [
+   "Meeple dalam bandar 2 jubin, bukaan menghadap petak terbuka di atas (23 jubin muat).",
+   "Peletakan sama tanpa meeple. Bandar kekal tanpa pemilik.",
+   "Memanjangkan bandar kiri atas Merah menjadi 2 jubin. Tiada meeple.",
+   "Meeple dalam bandar 2 jubin, bukaan menghadap petak di bawah (hanya 3 jubin muat)."
+  ]
+ },
+ "s97t53": {
+  "src": "0f471a36e006",
+  "title": "Ambil alih bandar besar yang dikongsi",
+  "prompt": "Anda Merah, tanpa meeple di tangan. Bandar besar di bawah (9 jubin, 4 perisai) ada satu meeple Merah dan satu Biru. Betul-betul di bawahnya ada bandar kecil (2 jubin, 1 perisai) dengan meeple Merah.",
+  "explain": [
+   "Jawapannya ialah meletakkan jubin antara bandar besar dan bandar kecil Merah, menyambungkan kedua-duanya. Bandar satu jubin tanpa pemilik di sebelah turut bergabung, menjadikan bandar 13 jubin dengan 5 perisai.",
+   "Bandar yang bergabung ada 2 meeple Merah dan 1 Biru. Hanya pihak dengan lebih banyak meeple mendapat mata bandar, jadi kini ia milik Merah seorang. Walaupun permainan tamat sekarang, bandar belum lengkap mendapat 1 setiap jubin dan 1 setiap perisai, jadi Merah seorang mendapat 18 mata dan Biru tidak mendapat apa-apa daripadanya. Sebelum langkah ini, Merah dan Biru masing-masing akan mendapat 13 mata daripada bandar 9 jubin, 4 perisai itu.",
+   "Pilihan lain hanya memanjangkan bandar kecil tanpa pemilik di sebelah kanan satu jubin."
+  ],
+  "lesson": "Dalam bandar yang dikongsi, sambungkan bandar lain yang ada meeple anda untuk merebut majoriti. Daripada seri (kedua-duanya mendapat mata penuh), anda boleh memotong bahagian lawan kepada sifar.",
+  "notes": [
+   "Membentuk bandar 13 jubin dengan 5 perisai, 2 Merah lawan 1 Biru, jadi hanya Merah mendapat mata. Unjuran Biru jatuh 13.",
+   "Hanya memanjangkan bandar tanpa pemilik menjadi 2 jubin.",
+   "Hanya memanjangkan bandar tanpa pemilik menjadi 2 jubin.",
+   "Hanya memanjangkan bandar tanpa pemilik menjadi 2 jubin."
+  ]
+ },
+ "eg_1004_g2_p68": {
+  "src": "36b8f43f66b6",
+  "title": "Sekat tempat kebangkitan semula",
+  "prompt": "Anda Merah, dan kedua-dua pemain tiada meeple lagi. Mata ialah 52–39, dan jika permainan tamat sekarang ia akan menjadi 89–88, jadi anda hanya mendahului satu mata. Dua jubin tinggal (biara dan bandar dengan jalan). Lawan anda mengambil satu, dan satu lagi datang kepada anda sebagai jubin terakhir.",
+  "explain": [
+   "Jawapannya ialah meletakkan jalan bengkok di tepi kanan. Tiada mata berubah, tetapi jubin bandar dengan jalan tidak lagi muat pada petak betul-betul di atasnya.",
+   "Dengan langkah lain, jika lawan mendapat bandar dengan jalan, mereka meletakkannya di petak itu dan menyiapkan bandar kecil. Bandar itu bersempadan dengan padang yang ada petani Biru (3 bandar siap), jadi Biru mendapat 3 dan menang 91–89. Jika mereka mendapat biara anda masih menang, jadi peluang anda 50%.",
+   "Selepas jawapan, tiada kebangkitan semula yang tinggal apa pun jubin yang diambil lawan, dan permainan tamat 90–89 memihak kepada anda. Peluang anda untuk menang 100%."
+  ],
+  "lesson": "Apabila mendahului pada penghujung permainan, kurangkan risau tentang mata sendiri dan tutup dahulu tempat di mana jubin lawan yang tinggal boleh mengubah keputusan.",
+  "notes": [
+   "Jubin bandar dengan jalan tidak lagi boleh diletakkan di atasnya, jadi tempat kebangkitan semula hilang. 100% untuk menang.",
+   "Tiada perubahan mata. Jika mereka mendapat bandar dengan jalan, padang Biru bertambah 3 dan anda kalah. 50% untuk menang.",
+   "Tiada perubahan mata. Jika mereka mendapat bandar dengan jalan, padang Biru bertambah 3 dan anda kalah. 50% untuk menang."
+  ]
+ },
+ "eg_1002_g17_p68": {
+  "src": "5d40d46c00e4",
+  "title": "Bandar kecil mengalahkan bandar besar",
+  "prompt": "Anda Merah, tanpa meeple di tangan. Mata ialah 28–50, dan jika permainan tamat sekarang ia akan menjadi 68–82, jadi anda ketinggalan. Dua jubin tinggal dalam beg (lihat senarai di bawah). Lawan anda mengambil salah satu, dan satu lagi datang kepada anda sebagai jubin terakhir.",
+  "explain": [
+   "Jawapannya ialah menyiapkan bandar kecil Merah berhampiran bahagian atas (3 jubin, 2 perisai). Ia menjadi bandar 4 jubin, 2 perisai bernilai 12 mata, dan meeple Merah di dalamnya kembali ke tangan anda. Jalan pada jubin baharu juga memanjang ke kanan.",
+   "Jika lawan mendapat bandar pepenjuru berperisai, jubin terakhir anda ialah jalan bengkok. Letakkan di hujung jalan itu (betul-betul di kanan jawapan) dan letakkan meeple yang kembali di jalan: jalan 5 jubin untuk 5 mata. Padang kecil petani anda juga bergabung dengan padang bersebelahan dua bandar siap, menambah 3 mata, jadi permainan tamat 83–82 dan anda menang. Jika lawan mendapat jalan bengkok pula, bandar pepenjuru terakhir tidak memberi apa-apa dan anda kalah 75–83. Peluang anda untuk menang 50%.",
+   "Menyiapkan bandar besar Merah di tepi kiri (8 jubin, 3 perisai) memberi 22 mata serta-merta. Tetapi bandar itu juga bersempadan dengan padang yang ada petani Biru, jadi unjuran Biru naik 6. Jubin terakhir anda tidak dapat menyediakan kebangkitan semula, dan anda kalah 83–88 apa pun jubin yang datang."
+  ],
+  "lesson": "Penyiapan terbesar tidak semestinya betul. Pada penghujung permainan, kira laluan yang mendapatkan semula meeple untuk jubin terakhir anda, dan mata yang diberi penyiapan kepada petani lawan.",
+  "notes": [
+   "Menyiapkan bandar 4 jubin, 2 perisai untuk 12. Meeple kembali untuk jubin terakhir anda. 50% untuk menang.",
+   "Mendapat 22 serta-merta, tetapi memberi petani Biru 6. Anda kalah apa pun jubin yang datang.",
+   "Hanya menambah 1 mata pada unjuran anda. Tiada cara untuk menyediakan kebangkitan semula."
+  ]
+ },
+ "eg_1001_g35_p68": {
+  "src": "7c1c6c03e484",
+  "title": "Lindungi tempat penyambungan",
+  "prompt": "Anda Merah, dan kedua-dua pemain tiada meeple lagi. Mata ialah 43–57, dan jika permainan tamat sekarang ia akan menjadi 79–83, jadi anda ketinggalan. Jubin anda ada bandar di satu sisi sahaja. Dua jubin tinggal (jalan bengkok dan bandar dengan jalan); lawan anda mengambil satu, dan satu lagi datang kepada anda sebagai jubin terakhir.",
+  "explain": [
+   "Jawapannya ialah petak betul-betul di bawah hujung kanan bandar kecil Merah (3 jubin). Tiada mata berubah, tetapi jalan bengkok tidak lagi muat pada petak kosong betul-betul di kirinya (antara bandar kecil Merah dan bandar besar Biru).",
+   "Jika lawan mendapat jalan bengkok, jubin terakhir anda ialah bandar dengan jalan. Letakkan di petak kosong itu: bandar Merah bergabung dengan bandar 7 jubin Biru menjadi bandar 11 jubin dengan satu meeple Merah dan satu Biru. Dengan meeple sama banyak kedua-dua pemain mendapat mata penuh, jadi Merah naik daripada 4 kepada 15 (+11) dan Biru daripada 10 kepada 15 (+5). Permainan tamat 90–88 memihak kepada anda. Jika lawan mendapat bandar dengan jalan, jalan bengkok terakhir tidak dapat berbuat apa-apa dan anda kalah 79–83. Peluang anda untuk menang 50%.",
+   "Dengan langkah lain, jika lawan mendapat jalan bengkok, mereka meletakkannya di petak jawapan dan bandar dengan jalan tidak lagi muat pada petak kosong itu. Anda kalah apa pun jubin yang datang."
+  ],
+  "lesson": "Tempat di mana anda boleh menyambung ke bandar besar lawan ialah benih kebangkitan semula pada penghujung permainan. Semak jubin yang tinggal dan bentukkannya supaya lawan tidak dapat menyekatnya.",
+  "notes": [
+   "Jalan bengkok tidak lagi boleh mengisi petak kosong, jadi jubin terakhir anda boleh menyambung bandar. 50% untuk menang.",
+   "Satu lagi jubin di sekeliling biara untuk 1 mata. Tempat penyambungan tersekat, dan anda kalah apa pun jubin yang datang.",
+   "Satu lagi jubin di sekeliling biara untuk 1 mata. Tempat penyambungan tersekat, dan anda kalah apa pun jubin yang datang."
+  ]
+ },
+ "eg_1001_g26_p68": {
+  "src": "6c6778dc1f68",
+  "title": "Satukan dua petani dahulu",
+  "prompt": "Anda Merah, dan kedua-dua pemain tiada meeple lagi. Mata ialah 30–41, dan jika permainan tamat sekarang ia akan menjadi 66–73, jadi anda ketinggalan. Jubin anda ialah biara dengan jalan (anda tiada meeple untuk diletakkan). Dua jubin tinggal; lawan anda mengambil satu, dan satu lagi datang kepada anda sebagai jubin terakhir.",
+  "explain": [
+   "Jawapannya ialah tempat di kiri atas yang menyambungkan dua padang yang ada petani Merah. Padang yang bergabung kini ada dua petani Merah. Belum ada mata berubah.",
+   "Jika lawan mendapat jubin bandar penuh, jubin terakhir anda ialah jalan bengkok. Letakkan betul-betul di kiri jawapan: ia menyambungkan padang dua petani anda dengan padang betul-betul di bawahnya, yang ada satu petani Biru (2 bandar siap, 6 mata). Hanya pihak dengan lebih banyak petani mendapat mata padang, jadi padang yang bergabung (3 bandar siap, 9 mata) milik Merah seorang. Merah mendapat 3 dan Biru kehilangan 6, dan permainan tamat 69–67 memihak kepada anda. Jika lawan mendapat jalan bengkok, jubin bandar terakhir tidak dapat berbuat apa-apa dan anda kalah 66–73. Peluang anda untuk menang 50%.",
+   "Dengan langkah lain, jalan bengkok terakhir pun tidak dapat merampas padang Biru, dan anda kalah 66–73 apa pun jubin yang datang."
+  ],
+  "lesson": "Petani ialah permainan angka. Walaupun tiada meeple lagi, satukan dahulu petani anda dalam satu padang; kemudian jubin terakhir boleh merampas padang lawan.",
+  "notes": [
+   "Menyatukan padang petani Merah menjadi satu dengan 2 petani. Jalan bengkok terakhir kemudian merampas padang Biru. 50% untuk menang.",
+   "Tiada perubahan unjuran, dan tiada cara untuk menyediakan kebangkitan semula.",
+   "Tiada perubahan unjuran, dan tiada cara untuk menyediakan kebangkitan semula."
+  ]
+ },
+ "eg_1002_g11_p67": {
+  "src": "545c84dc32d0",
+  "title": "Meeple terakhir anda untuk majoriti padang",
+  "prompt": "Anda Biru, dengan 1 meeple di tangan (Merah tiada). Anda mendahului 33–31, tetapi jika permainan tamat sekarang anda akan kalah 70–78. Padang besar (4 bandar siap, 12 mata) ada satu petani Merah dan satu Biru. Dua jubin tinggal; lawan anda mengambil satu, dan satu lagi datang kepada anda sebagai jubin terakhir.",
+  "explain": [
+   "Jawapannya ialah meletakkan jalan bengkok pada padang kecil di kiri dan meletakkan meeple terakhir anda di situ sebagai petani. Padang itu belum bersentuh dengan bandar siap, jadi ia bernilai 0 buat masa ini.",
+   "Jika lawan mendapat jubin bandar sempit, jubin terakhir anda ialah biara. Letakkan betul-betul di atas jawapan: padang anda bergabung dengan padang besar, yang kini ada 2 petani Biru dan 1 Merah. 12 matanya menjadi milik Biru seorang, unjuran Merah jatuh 12, dan permainan tamat 70–66 memihak kepada Biru. Jika lawan mendapat biara, bandar sempit terakhir tidak dapat berbuat apa-apa dan anda kalah 71–79. Peluang anda untuk menang 50%.",
+   "Meletakkan meeple di jalan menambah 4 pada unjuran anda, tetapi padang besar kekal seri 1 lawan 1, dan anda kalah apa pun jubin yang datang."
+  ],
+  "lesson": "Gunakan meeple terakhir anda untuk merebut majoriti padang besar yang seri, bukan untuk beberapa mata jalan.",
+  "notes": [
+   "Petani sekarang, jadi biara terakhir boleh menyambung ke padang besar. 50% untuk menang.",
+   "Meeple jalan, unjuran +4. Padang kekal seri, dan anda kalah apa pun jubin yang datang.",
+   "Satu lagi jubin di sekeliling kedua-dua biara, +1 setiap satu. Anda kalah apa pun jubin yang datang."
+  ]
+ },
+ "hg_32fb2c41_p68": {
+  "src": "70640b4291a5",
+  "title": "Meeple terakhir anda: di biara?",
+  "prompt": "Soalan ini daripada permainan menentang manusia. Anda Merah, dengan 1 meeple di tangan (Biru juga ada 1). Mata ialah 58–53, tetapi jika permainan tamat sekarang anda akan kalah 93–107. Anda mendapat biara tanpa jalan. Dua jubin tinggal (jalan bengkok dan jubin dengan satu sisi bandar); lawan anda mengambil satu, dan satu lagi datang kepada anda sebagai jubin terakhir.",
+  "explain": [
+   "Jawapannya ialah meletakkan biara di petak kosong di kanan atas (4 daripada 8 jirannya sudah terisi) dan meletakkan meeple terakhir anda padanya sebagai rahib. Rahib sahaja bernilai 5 mata.",
+   "Kuncinya ialah petak kosong dua petak ke kiri. Jika jalan bengkok datang terakhir dan anda meletakkannya di situ, padang anda bergabung dan mendapat 15 mata (padang Biru mendapat 3). Jika lawan mendapat jubin bandar, jalan bengkok datang kepada anda. Dengan rahib, permainan tamat 116–110 (116–113 walaupun lawan meletakkan meeple terakhirnya di bandar) dan anda bangkit menang. Jika lawan mendapat jalan bengkok, jubin bandar terakhir tidak dapat menyambung padang dan anda kalah 101–107. Peluang anda untuk menang 50%.",
+   "Jika anda meletakkan biara di petak yang sama tetapi menyimpan meeple, menyambung padang dengan cara yang sama tamat 111–113 selepas lawan meletakkan meeple terakhirnya di bandar. Tanpa 5 mata rahib anda kurang 2, dan anda kalah apa pun jubin yang datang. Dalam permainan sebenar, pemain meneruskan tanpa meletakkan meeple di sini."
+  ],
+  "lesson": "Pada penghujung permainan, meeple yang tinggal di tangan bernilai 0. Beberapa mata yang pasti pun boleh menjadi penentu kebangkitan semula.",
+  "notes": [
+   "Rahib, +5. Jika lawan mendapat jubin bandar, jalan bengkok terakhir menyambung padang anda dan anda menang. 50% untuk menang.",
+   "Petak sama tetapi tiada meeple. Menyambung padang menyebabkan anda kurang 2, dan anda kalah apa pun jubin yang datang.",
+   "Rahib di petak kosong di bawah. Anda kalah apa pun jubin yang datang (0% untuk menang)."
+  ]
+ },
+ "hg_0165c01d_p70": {
+  "src": "118c1d690aba",
+  "title": "Jubin terakhir, meeple terakhir",
+  "prompt": "Soalan ini daripada permainan menentang manusia. Anda Merah, dengan 1 meeple di tangan (Biru tiada). Mata ialah 59–28, dan jika permainan tamat sekarang anda akan mendahului 95–84, jadi kemenangan sudah pasti. Anda mendapat jubin terakhir permainan, jalan bengkok.",
+  "explain": [
+   "Jawapannya ialah meletakkan jalan bengkok di petak kosong di kanan atas dan meletakkan meeple terakhir anda di padang sebagai petani. Meletakkan jubin sahaja menambah 2 pada jalan anda dan 1 pada biara anda. Padang petani bersentuh dengan satu bandar siap, jadi 3 lagi. Permainan tamat 101–84, beza 17 mata.",
+   "Selepas jubin terakhir tiada giliran lagi. Meeple yang tinggal di tangan bernilai 0, tetapi meeple di papan mendapat mata pada akhir permainan jika anda memegang majoriti di situ, walaupun di jalan, bandar atau biara yang belum lengkap, atau di padang. Jika ada tempat untuknya, lebih baik meletakkannya.",
+   "Di petak yang sama tanpa meeple, permainan tamat 98–84 (14 mata). Meletakkan meeple di jalan pada petak kosong di kiri bawah tamat 99–84 (15 mata). Dalam permainan sebenar, pemain menamatkan permainan tanpa meletakkan meeple."
+  ],
+  "lesson": "Walaupun dengan jubin terakhir, letakkan meeple di tangan anda. Meeple yang tidak diletakkan pada akhir bernilai 0.",
+  "notes": [
+   "Petak sama dengan petani, +3. Tamat dengan beza 17 mata.",
+   "Petak sama, tiada meeple. Tamat dengan beza 14 mata.",
+   "Meeple jalan di petak kosong di kiri bawah. Tamat dengan beza 15 mata."
+  ]
+ }
+}

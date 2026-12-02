@@ -1,0 +1,2074 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Παίξτε με την ΤΝ | Εισαγωγή στο Carcassonne</title>
+<meta name="description" content="Παίξτε Carcassonne για δύο (βασικό παιχνίδι) με μια δυνατή ΤΝ στο πρόγραμμα περιήγησης. Δωρεάν, χωρίς εγγραφή. Στη λειτουργία αρχαρίου η ΤΝ βαθμολογεί κάθε κίνηση, και μετά την παρτίδα μπορείτε να δείτε τις πιο ακριβές κινήσεις σας.">
+<style>
+  .local-only { display:none; }
+  :root { --bg:#f4f1ea; --panel:#fff; --ink:#2b2b2b; --muted:#777; --line:#ddd6c7; --p0:#d64541; --p1:#2f6fd6; --accent:#2e7d32; --coach:#8e44ad; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1d1f1c; --panel:#2a2d29; --ink:#e8e6df; --muted:#9a9a90; --line:#43463f; --accent:#6fbf73; --coach:#c08ad8; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.5 system-ui, "Hiragino Sans", "Yu Gothic UI", sans-serif; background:var(--bg); color:var(--ink); height:100vh; display:flex; }
+  #stage { flex:1; position:relative; min-width:0; display:flex; flex-direction:column; }
+  canvas#board { width:100%; flex:1; min-height:0; display:block; cursor:grab; touch-action:none; }
+  /* 盤の上の手番の帯（誰の番か・次にやること・ΥπόδειξηとΑναίρεση）。帯の上の線と札の色は手番の側の色 */
+  #turnBar { flex:none; display:flex; align-items:center; gap:10px; padding:8px 14px; min-height:58px; background:var(--panel); border-bottom:1px solid var(--line); border-top:4px solid var(--who, var(--line)); z-index:1; height:64px; }
+  #turnTag { flex:none; font-size:12.5px; font-weight:700; color:#fff; background:var(--who, var(--muted)); border-radius:4px; padding:2px 8px; white-space:nowrap; }
+  #turnTag[hidden] { display:none; }
+  /* 案内文は2行まで（行数で帯の高さが変わると盤が上下に動く） */
+  #hint { flex:1; min-width:0; font-size:14.5px; line-height:1.4; max-height:2.8em; overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
+  #turnActs { flex:none; display:flex; gap:8px; }
+  #turnActs button { min-height:40px; padding:6px 14px; }
+  /* 右上の盤のボタン（+−・Περιοχές・読み・Προσαρμογή ταμπλό）に案内文が重ならないように、上の max-width はボタンの幅より広く空ける */
+  #hint.busy::before { content:""; display:inline-block; width:10px; height:10px; margin-right:8px; border-radius:50%; border:2px solid var(--accent); border-right-color:transparent; animation:spin .8s linear infinite; vertical-align:-1px; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  #viewBtns { position:absolute; right:12px; bottom:12px; display:flex; gap:6px; z-index:1; }
+  #viewBtns button { background:var(--panel); padding:4px 10px; }
+  #viewBtns button[aria-pressed="true"] { background:var(--accent); color:#fff; border-color:var(--accent); }
+  /* 仮置きしたタイルのすぐ下に出すΕνέργειες（Περιστροφή・Ακύρωση・Επιβεβαίωση）。盤から目と指を離さずに置ける */
+  #tileBar { position:absolute; z-index:2; display:flex; gap:6px; padding:5px; background:var(--panel); border:1px solid var(--line); border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.25); }
+  #tileBar[hidden] { display:none; }
+  /* ミープル選びは盤の下の端に重ねた1行（PC もスマホも同じ場所） */
+  #pieceDock { display:flex; position:absolute; left:0; right:0; bottom:0; z-index:2; gap:6px; padding:6px 8px; overflow-x:auto; background:color-mix(in srgb, var(--panel) 92%, transparent); border-top:1px solid var(--line); box-shadow:0 -2px 8px rgba(0,0,0,.12); }
+  #pieceDock:empty { display:none; }
+  #pieceDock button { flex:none; min-height:40px; font-size:14px; padding:4px 12px; white-space:nowrap; }
+  #stage:has(#pieceDock:not(:empty)) #viewBtns { display:none; }
+  #tileBar button { min-width:40px; min-height:36px; font-size:15px; padding:4px 10px; }
+  #tileBar button.primary { font-weight:600; }
+  aside { width:360px; background:var(--panel); border-left:1px solid var(--line); padding:12px; overflow-y:auto; display:flex; flex-direction:column; gap:12px; }
+  h2 { font-size:13px; margin:0 0 6px; color:var(--muted); font-weight:600; }
+  /* 右の欄: 「Σκορ」「Πλακίδιο που τραβήχτηκε」「AIの見立て」をひとかたまりのΕνέργειες欄に、記録（Ιστορικό κινήσεων・残りタイル）とΚανόνες・リンクはその下に控えめに */
+  #scoreSec h2 { display:none; }
+  /* 対局者の札: 上が相手（AI）、下がΕσείς（lichess と同じ並び）。Πλακίδιο που τραβήχτηκεは手番のΆνθρωποςの札の中に出す */
+  .score { flex-direction:column; }
+  #boxAi { order:-1; }
+  .score > div { padding:10px 12px; border-radius:10px; min-height:96px; }
+  .score > div:has(#curBox) { padding-right:96px; }
+  .score b { font-size:26px; }
+  .score #curBox { position:absolute; right:10px; top:50%; transform:translateY(-50%); }
+  #curBox[hidden] { display:none; }
+  #cur { width:76px !important; height:76px !important; border-radius:4px; box-shadow:0 1px 4px rgba(0,0,0,.25); }
+  /* Πλακίδιο που τραβήχτηκεの欄は「山札の残り」と特徴の説明だけ（Ενέργειεςは盤の上の帯と、仮置きしたタイルの下のバー） */
+  #tileSec, #tileSec[data-who] { border:0 !important; box-shadow:none !important; padding:0 !important; }
+  #tileWho, #tileCtl { display:none !important; }
+  #tileSec h2 { display:none; }
+  #tabDeck { font-size:12px; color:var(--muted); font-weight:normal; }
+  #featInfo:empty { display:none; }
+  /* 記録・残りタイル・Κανόνεςはタブで1つずつ */
+  #infoTabs { display:flex; gap:2px; border-bottom:1px solid var(--line); }
+  #infoTabs button { border:0; border-radius:6px 6px 0 0; background:transparent; color:var(--muted); padding:8px 12px; font-size:13px; border-bottom:2px solid transparent; }
+  #infoTabs button[aria-selected="true"] { color:var(--ink); font-weight:600; border-bottom-color:var(--accent); }
+  #infoTabs button[hidden] { display:none; }
+  .tabPanel.off { display:none !important; }
+  .tabPanel > h2 { display:none; }
+  #rulesSec { font-size:12.5px; color:var(--muted); }
+  #botNav { display:none; }
+  #tileSec { border:1px solid var(--line); border-radius:10px; padding:8px 10px; }
+  #tileSec h2 { margin-bottom:8px; }
+  /* Πλακίδιο που τραβήχτηκεが誰のものか: 手番の側の色の枠と見出し（「Το πλακίδιό σας」／「Πλακίδιο της ΤΝ」）。Πλακίδιο της ΤΝがまだ無いときは空の枠に「Σκέφτεται…」 */
+  #tileSec[data-who] { border-color:var(--who); box-shadow:inset 4px 0 0 var(--who); padding-left:14px; }
+  #tileSec[data-who] #tileWho { color:var(--who); font-weight:700; }
+  #curBox { position:relative; flex:none; line-height:0; }
+  #curWait { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; line-height:1.3; font-size:12px; font-weight:600; color:var(--who, var(--muted)); border:2px dashed var(--who, var(--line)); border-radius:6px; text-align:center; }
+  #curWait[hidden] { display:none; }
+  #remainSec > summary { font-size:13px; font-weight:600; color:var(--muted); }
+  #remainSec[open] > summary { margin-bottom:4px; }
+  .score { display:flex; gap:8px; }
+  .score > div { flex:1; border:1px solid var(--line); border-radius:8px; padding:6px 8px; position:relative; }
+  .score .me { border-left:5px solid var(--p0); } .score .ai { border-left:5px solid var(--p1); }
+  .score b { font-size:22px; }
+  .score small { color:var(--muted); display:block; font-size:12px; }
+  .score .pr { color:var(--muted); font-size:12px; margin-inline-start:4px; }
+  .score .mp { display:block; height:14px; line-height:0; }
+  .score .mp svg { width:12px; height:12px; margin-right:1px; }
+  /* 欄の右上の角: Σκορの浮き上がり（+4 など）と「考え中」を横に並べる（同じ所に重ねると読めない。スマホは欄が低い） */
+  .score .corner { position:absolute; right:8px; top:6px; display:flex; gap:6px; align-items:center; pointer-events:none; }
+  .score .pop { font-weight:700; font-size:18px; animation:pop 1.4s ease-out forwards; pointer-events:none; }
+  @keyframes pop { 0% { opacity:0; transform:translateY(6px); } 15% { opacity:1; transform:translateY(0); } 70% { opacity:1; } 100% { opacity:0; transform:translateY(-14px); } }
+  .turn { outline:2px solid var(--accent); }
+  /* AIの考え中: AIのΣκορ欄の右上に回る印と「考え中」（スマホで盤の上の案内が見えなくても分かるように。欄の高さは変えない） */
+  .score .think { display:none; background:var(--panel); font-size:12px; line-height:16px; font-weight:600; color:var(--accent); white-space:nowrap; }
+  .score .think::before { content:""; display:inline-block; width:9px; height:9px; margin-inline-end:4px; border-radius:50%; border:2px solid currentColor; border-right-color:transparent; animation:spin .8s linear infinite; vertical-align:-1px; }
+  .score .thinking .think { display:inline; }
+  @media (prefers-reduced-motion: reduce) { .score .think::before, #hint.busy::before { animation-duration:2.4s; } }
+  button { font:inherit; padding:6px 12px; border-radius:6px; border:1px solid var(--line); background:var(--bg); color:var(--ink); cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  button:disabled { opacity:.45; cursor:default; }
+  button.sel { outline:2px solid var(--accent); font-weight:600; }
+  /* 対局中は「Νέα παρτίδα」を控えめな枠線のボタンにして、緑の「Επιβεβαίωση」と見分けやすくし、置き場所もΙστορικό κινήσεωνの下へ離す
+     （押し間違えると対局が消えるため。Τέλος παρτίδας後・対局前は緑に戻して上に出す） */
+  body.playing #newRow { order:1; margin-top:auto; } body.playing #foot { margin-top:0; }
+  #newWarn { margin:0 0 8px; padding:6px 8px; border-left:4px solid #d9822b; background:var(--bg); font-size:13.5px; }
+  kbd { font:11px/1 system-ui, sans-serif; border:1px solid var(--line); border-radius:3px; padding:1px 4px; margin-left:4px; color:var(--muted); }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  #tilebox { display:flex; gap:12px; align-items:flex-start; }
+  #cur { flex:none; }
+  #tileCtl { display:flex; flex-direction:column; gap:6px; min-width:0; flex:1; }
+  /* Ενέργειεςのボタンは欄の幅にそろえて並べる（大きさがばらばらだと探しにくい） */
+  #tileCtl .row:not(#pieceBtns) { flex-wrap:nowrap; } #tileCtl .row:not(#pieceBtns) > button { flex:1 1 0; white-space:nowrap; padding-inline:8px; }
+  /* 「Επιβεβαίωση（Μοναστήρι）」のように長くなるΕπιβεβαίωσηボタンは折り返し、欄からはみ出さない */
+  #tileCtl .row > #btnOk { white-space:normal; min-width:0; }
+  #pieceBtns { gap:4px; min-height:29px; } #pieceBtns button { padding:3px 8px; font-size:13px; }
+  #featInfo { font-size:12.5px; min-height:38px; color:var(--ink); margin-top:6px; }
+  #featInfo:empty::before { content:"　"; }
+  #log { height:180px; overflow-y:auto; border:1px solid var(--line); border-radius:8px; padding:6px 8px; font-size:12.5px; }
+  #log div.p0 { color:var(--p0); } #log div.p1 { color:var(--p1); }
+  #log div.coach { color:var(--coach); }
+  #log div[data-x] { cursor:pointer; } #log div[data-x]:hover { text-decoration:underline; }
+  #remain { display:flex; flex-wrap:wrap; gap:4px; }
+  #remain div { text-align:center; font-size:12px; color:var(--muted); width:38px; }
+  #remain div.zero { opacity:.3; }
+  #remain div.fit { outline:2px solid #ff9800; border-radius:3px; color:var(--ink); font-weight:600; }
+  #remain canvas { width:34px; height:34px; display:block; }
+  label { display:block; margin:6px 0 2px; color:var(--muted); font-size:12px; }
+  input, select { width:100%; font:inherit; padding:5px; border-radius:6px; border:1px solid var(--line); background:var(--bg); color:var(--ink); }
+  dialog { border:1px solid var(--line); border-radius:12px; background:var(--panel); color:var(--ink); max-width:420px; }
+  dialog::backdrop { background:rgba(0,0,0,.4); }
+  dialog details { margin-top:10px; }
+  details { font-size:12.5px; color:var(--muted); }
+  #coachBox { font-size:13px; padding:6px 10px; border-left:4px solid var(--coach); background:var(--bg); color:var(--ink); border-radius:0 8px 8px 0; }
+  label.chk { display:flex; gap:6px; align-items:center; margin-top:10px; min-height:24px; }
+  label.chk input { width:auto; flex:none; }
+  #result { font-size:14px; padding:8px; border:2px solid var(--accent); border-radius:8px; }
+  #result .title { font-size:15px; font-weight:600; margin-bottom:6px; }
+  #result table { width:100%; border-collapse:collapse; font-size:13px; }
+  #result td, #result th { padding:2px 4px; border-bottom:1px solid var(--line); text-align:right; }
+  #result td:first-child, #result th:first-child { text-align:left; font-weight:normal; color:var(--muted); }
+  #result tr.sum td { font-weight:700; color:var(--ink); border-bottom:0; }
+  #replayBar { border:2px solid var(--accent); border-radius:8px; padding:6px 8px; display:flex; flex-direction:column; gap:4px; }
+  #replayBar[hidden] { display:none; }
+  /* 再生中は置く・Υπόδειξη・Αναίρεσηのボタンを出さない（押せないボタンが並ぶだけになるため） */
+  body.replaying #tileCtl { display:none; }
+  /* Τέλος παρτίδας後（再生でないとき）は、空の「Πλακίδιο που τραβήχτηκε」と押せないΥπόδειξη・Αναίρεσηを隠し、結果の欄を上に寄せる */
+  body.over #tileSec > h2, body.over #tilebox, body.over #featInfo:empty { display:none; }
+  #replayBar .row { align-items:center; justify-content:space-between; flex-wrap:nowrap; }
+  #replayBar button { min-width:44px; min-height:40px; }
+  #rpGraphBox .cap { font-size:12px; color:var(--muted); }
+  #rpGraph { width:100%; height:64px; display:block; cursor:pointer; background:var(--bg); border-radius:4px; }
+  #rpGraph .zero { stroke:var(--line); stroke-width:1; }
+  #rpGraph .line { fill:none; stroke:var(--ink); stroke-width:1.5; vector-effect:non-scaling-stroke; opacity:.7; }
+  #rpGraph .cur { stroke:var(--coach); stroke-width:2; vector-effect:non-scaling-stroke; }
+  #rpEvalLbl { font-size:13px; }
+  #rpNote { font-size:13px; line-height:1.5; color:var(--coach); min-height:1.5em; }
+  #recList { display:flex; flex-direction:column; gap:6px; max-height:50vh; overflow:auto; }
+  #recList button { text-align:left; }
+  #recDlg .note { font-size:13px; color:var(--muted); margin:0 0 8px; }
+  #rpPos { font-size:14px; font-weight:600; text-align:center; flex:1; display:flex; flex-direction:column; align-items:center; line-height:1.25; }
+  /* 今の手を指した側（盤の枠と同じ色） */
+  #rpWho { font-size:12px; font-weight:600; }
+  #rpWho:empty { display:none; }
+  #rpPlayRow { gap:8px; }
+  #rpPlay { flex:none; white-space:nowrap; }
+  #rpPlay[aria-pressed="true"] { background:var(--accent); color:#fff; border-color:var(--accent); }
+  #rpRange { width:100%; flex:1; min-width:0; }
+  #rpGraphWrap { position:relative; }
+  #rpGraphWrap .lead { position:absolute; left:4px; font-size:12px; font-weight:600; line-height:1; pointer-events:none; opacity:.85; }
+  #rpGraphWrap .up { top:3px; } #rpGraphWrap .dn { bottom:3px; }
+  /* AIの読み（シャラクソンヌの網の予測。「読み」ボタンで出す） */
+  #readSec { font-size:13px; padding:6px 8px; border-left:4px solid var(--coach); background:var(--bg); border-radius:0 8px 8px 0; display:flex; flex-direction:column; gap:4px; }
+  #readSec[hidden] { display:none; }
+  #readLine b { font-size:14px; }
+  #readGraph { width:100%; height:40px; display:block; background:var(--panel); border-radius:4px; }
+  #readGraph:empty { display:none; }
+  #readGraph .zero { stroke:var(--line); stroke-width:1; vector-effect:non-scaling-stroke; }
+  #readGraph .line { fill:none; stroke:var(--ink); stroke-width:1.5; vector-effect:non-scaling-stroke; opacity:.75; }
+  #readGraph .cur { stroke:var(--coach); stroke-width:2; vector-effect:non-scaling-stroke; }
+  #readKey { display:flex; flex-wrap:wrap; gap:4px 10px; font-size:12px; color:var(--muted); }
+  #readKey:empty { display:none; }
+  #readKey i { display:inline-block; width:11px; height:11px; border-radius:2px; margin-right:3px; vertical-align:-1px; }
+  #readHelp p { margin:4px 0; line-height:1.5; }
+  #result .review { margin-top:8px; padding-top:8px; border-top:1px solid var(--line); font-size:13.5px; line-height:1.55; }
+  #result .review .sub { margin-top:6px; font-size:12.5px; color:var(--muted); }
+  #result .review ol { margin:4px 0 0; padding-left:0; list-style:none; }
+  #result .review li { display:flex; align-items:center; gap:8px; margin:4px 0; }
+  #result .review li button { flex:none; min-height:36px; }
+  #result .review .learn { margin-top:8px; font-size:12.5px; color:var(--muted); }
+  /* Τέλος παρτίδαςしたら、次の対局の設定（Θέση・Δύναμη ΤΝ）をその場に出す（「Νέα παρτίδα」を押さなくても選べる） */
+  #nextBox { border:2px solid var(--accent); border-radius:8px; padding:8px 10px; display:flex; flex-direction:column; gap:6px; font-size:13.5px; }
+  #nextBox[hidden] { display:none; }
+  body.over #btnNew { display:none; }  /* Τέλος παρτίδας後は「次の対局」の欄から始める（「Περισσότερες ρυθμίσεις」で同じ窓も開ける） */
+  #nextBox .nrow { display:flex; gap:8px; }
+  #nextBox .nrow label { flex:1; margin:0; min-width:0; }
+  #nextBox label.chk { margin-top:0; color:var(--ink); }
+  #result .again { margin-top:8px; }
+  #endDlg { width:760px; max-width:calc(100vw - 24px); max-height:calc(100dvh - 24px); padding:18px; overflow:auto; }
+  #endDlg[open] { display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:start; }
+  #endDlg #nextBox { order:0; }
+  #endDlg .ecol { display:flex; flex-direction:column; gap:10px; min-width:0; }
+  #endClose { position:absolute; top:6px; right:6px; min-width:40px; min-height:40px; padding:0; background:transparent; border-color:transparent; font-size:18px; color:var(--muted); }
+  #endHead { grid-column:1 / -1; padding-right:40px; }
+  #endHead .verdict { display:block; font-size:24px; font-weight:700; }
+  #endHead .sc { font-size:30px; font-weight:700; margin-right:8px; }
+  #endHead .sub { color:var(--muted); font-size:13px; }
+  #endActs { flex-wrap:nowrap; }
+  #endActs button { flex:1 1 0; min-width:0; }
+  #endKofi .kofi { display:flex; align-items:center; gap:8px; padding:6px 6px 6px 10px; background:var(--bg); border-radius:8px; font-size:13px; }
+  #endKofi .kofi .txt { flex:1 1 0; min-width:0; color:var(--muted); }
+  #endKofi .kofi .btnlike { display:inline-flex; align-items:center; min-height:36px; padding:0 12px; border-radius:6px; background:#ff5e5b; color:#fff; font-weight:600; text-decoration:none; white-space:nowrap; }
+  #endKofi .fbline { margin:6px 0 0; font-size:13px; }
+  #endKofi .fbline a { display:inline-flex; align-items:center; min-height:36px; color:var(--muted); }
+  #endKofi .kofi button { min-width:36px; min-height:36px; padding:0; background:transparent; border-color:transparent; color:var(--muted); }
+  #btnEndOpen { flex:none; min-height:40px; padding:6px 14px; }
+  #btnEndOpen[hidden] { display:none; }
+  #recPop { border:2px solid var(--accent); border-radius:10px; padding:10px 12px; background:color-mix(in srgb, var(--accent) 7%, var(--panel)); }
+  #recPop[hidden] { display:none; }
+  #recPop.fresh { animation:popIn .6s ease-out .2s both; }
+  #recPop .share { margin:0; padding:0; border:0; }
+  #recPop .share > b:first-child { font-size:15px; }
+  @keyframes popIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:none; } }
+  @media (prefers-reduced-motion: reduce) { #recPop.fresh { animation:none; } }
+  #result details.fine, #recPop details.fine { margin-top:4px; font-size:12.5px; }
+  #result .brag { margin-top:8px; padding-top:8px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted); line-height:1.5; }
+  #result .brag b { color:var(--ink); }
+  #result .brag .row { margin:6px 0 4px; flex-wrap:wrap; }
+  #result .brag button, #result .brag .btnlike { min-height:36px; }
+  #result .brag .btnlike { display:inline-flex; align-items:center; padding:0 14px; border-radius:6px; background:#000; color:#fff; font-weight:bold; text-decoration:none; }
+  .share { margin-top:8px; padding-top:8px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted); line-height:1.5; }
+  .share b { color:var(--ink); }
+  .share .pubnote { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
+  .share .row { margin:6px 0 4px; flex-wrap:wrap; }
+  .share button { min-height:36px; }
+  .share .sent { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
+  /* Κανόνες・サイト内リンクは右の欄の一番下にまとめる（PCでもΣκορ・Πλακίδιο που τραβήχτηκεを欄の上に出す） */
+  #foot { order:10; margin-top:auto; padding-top:8px; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:4px; }
+  #home { font-size:12.5px; color:var(--muted); }
+  #home nav { display:flex; flex-wrap:wrap; gap:0 12px; margin-bottom:2px; }
+  #home a { color:inherit; display:inline-flex; align-items:center; justify-content:center; min-height:28px; min-width:28px; }
+  @media (pointer: coarse) { #home a { min-height:44px; } }
+  summary { padding-block:6px; cursor:pointer; }
+  .touch .kbd-only { display:none; }
+  @media (pointer: coarse) {
+    #tileBar button { min-width:48px; min-height:44px; font-size:17px; }
+    #tileCtl button, #viewBtns button { min-height:44px; }
+  }
+  /* 指で押す端末とスマホ幅では、押す部品の高さを 44px 以上にそろえる（Apple HIG の目安。scripts/ui_check.mjs が対戦ページで確かめる） */
+  @media (pointer: coarse), (max-width: 760px) {
+    button, select, input:not([type=checkbox]):not([type=range]) { min-height:44px; }
+    summary { padding-block:13px; } /* display を変えると開閉の三角が消えるので、余白で高さを取る */
+    label.chk { min-height:44px; }
+    label.chk input { width:20px; height:20px; }
+    #home a, #result .brag .btnlike, #endKofi .kofi .btnlike, #endKofi .kofi button, #endKofi .fbline a, .share button, #endActs button, #btnEndOpen { min-height:44px; }
+    #endKofi .kofi button, #endClose { min-width:44px; }
+
+  }
+  @media (max-width: 760px) {
+    #endDlg[open] { grid-template-columns:1fr; width:calc(100vw - 16px); max-width:none; padding:14px 12px; gap:12px; }
+    #endHead .verdict { font-size:20px; } #endHead .sc { font-size:26px; }
+    #btnEndOpen { padding:4px 10px; font-size:13px; }
+    body { flex-direction:column; height:auto; }
+    /* 盤とΕνέργειες欄（Σκορ・Πλακίδιο που τραβήχτηκε）で1画面に収める。高さはΕνέργειες欄に合わせて画面側で決める */
+    #stage { height:calc(100vh - var(--barh, 220px)); height:calc(100dvh - var(--barh, 220px)); min-height:240px; flex:none; display:flex; flex-direction:column; }
+    /* 案内文は2行の高さに決める（行数が変わると盤が上下に動き、押そうとしたマスが指の下からずれる） */
+    #turnBar { padding:4px 10px; min-height:0; height:auto; gap:8px; border-top-width:3px; }
+    /* スマホは案内文を2行に収めるため札（Η σειρά σας）は出さない。手番は帯の色・札の枠・札の中のタイルで分かる */
+    #turnTag { display:none !important; }
+    #turnActs { display:none; }
+    #hint { font-size:13px; line-height:1.45; height:2.9em; max-height:none; flex:1; overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
+    /* 盤の上のボタンは右下に縦に小さくまとめ、盤をふさがない（指で使う端末ではΜεγέθυνση・Σμίκρυνσηは2本指で行うので隠す） */
+    #viewBtns { top:auto; bottom:8px; right:8px; flex-direction:row; align-items:stretch; gap:4px; }
+    #viewBtns button { padding:2px 10px; font-size:13px; min-height:44px; background:color-mix(in srgb, var(--panel) 88%, transparent); box-shadow:0 1px 4px rgba(0,0,0,.18); }
+    .touch #btnZoomIn, .touch #btnZoomOut { display:none; }
+    /* 再生中のΕνέργειες欄を低くして盤を広く取る（形勢グラフは細く、説明文は高さを決めて盤の高さが手ごとに変わらないように） */
+    #rpPos { white-space:nowrap; font-size:13px; }
+    #rpGraphBox .cap { display:none; }
+    #rpGraph { height:40px; }
+    #rpNote { height:4.5em; overflow-y:auto; }
+    #rpEvalLbl { order:2; margin-top:0; font-size:12.5px; } #replayBar > .row:last-child { order:3; }
+    aside { width:auto; border-left:0; border-top:1px solid var(--line); overflow:visible; padding:8px 10px; gap:8px; }
+    #scoreSec { order:-3; } #tileSec { order:-2; } #nextBox, #result { order:-1; } #recPop { order:-4; } #foot { order:10; }
+    /* 再生中は ◀ ▶ をΣκορのすぐ下に出し、盤と同じ1画面に収める（Πλακίδιο που τραβήχτηκεの欄は畳む） */
+    body.replaying #replayBar { order:-2; } body.replaying #tileSec { display:none; }
+    #scoreSec h2, #coachBox { display:none; }
+    /* スマホの札は横に2つ（左がΕσείς、右がAI）。手番のΆνθρωποςの札にタイルを出す */
+    .score { flex-direction:row; }
+    #boxAi { order:0; }
+    .score b { font-size:18px; }
+    .score > div { padding:3px 8px; min-height:66px; }
+    .score > div:has(#curBox) { padding-right:70px; }
+    .score #curBox { right:4px; }
+    .score small { display:inline; margin-right:4px; }
+    /* スマホは枠を付けない（Ενέργειες欄が高くなると盤が狭くなる） */
+    #tileSec { border:0; border-radius:0; padding:0; }
+    #tileSec[data-who] { padding-left:10px; }
+    #tileSec h2 { margin-bottom:4px; }
+    #cur { width:60px !important; height:60px !important; }
+    /* スマホではΠεριστροφή・Επιβεβαίωσηは盤の上（#tileBar）で行うので、Ενέργειες欄の同じボタンは隠して盤を広く取る */
+    .dupctl { display:none !important; }
+    #pieceDock button { min-height:44px; }
+    /* 仮置き・ミープルを選ぶ間は、右下の盤のボタンを隠す（タイルのΕνέργειεςバーやミープル選びと重ならないように） */
+    #stage:has(#pieceDock:not(:empty)) #viewBtns, #stage:has(#tileBar:not([hidden])) #viewBtns { display:none; }
+    /* 細い画面でも「Υπόδειξη」「Αναίρεση」を1行に並べ、Ενέργειες欄を低くする */
+    #tileCtl .row:not(#pieceBtns) { gap:6px; flex-wrap:nowrap; } #tileCtl .row:not(#pieceBtns) button { padding:6px 9px; white-space:nowrap; }
+    #featInfo, #featInfo:empty { display:block; height:54px; min-height:0; overflow-y:auto; font-size:12px; line-height:1.45; margin-top:2px; }
+    /* 下のボタン列（よく使うΕνέργειες）。盤と札と同じ1画面に入れる（高さは layoutMobile で差し引く） */
+    #botNav { display:flex; position:fixed; left:0; right:0; bottom:0; z-index:5; background:var(--panel); border-top:1px solid var(--line); padding-bottom:env(safe-area-inset-bottom); }
+    #botNav button { flex:1; border:0; border-radius:0; background:transparent; padding:4px 0 6px; font-size:12px; color:var(--muted); min-height:52px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; }
+    #botNav button b { font-size:18px; line-height:1.2; font-weight:normal; color:var(--ink); }
+    #botNav button:disabled b { opacity:.45; }
+    aside { padding-bottom:calc(64px + env(safe-area-inset-bottom)); }
+    /* 読みの欄は低く（盤を狭くしない） */
+    #readSec { padding:4px 8px; gap:2px; } #readGraph { height:28px; }
+  }
+</style>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Εισαγωγή στο Carcassonne"><meta property="og:title" content="Παίξτε με την ΤΝ | Εισαγωγή στο Carcassonne"><meta property="og:description" content="Παίξτε Carcassonne για δύο (βασικό παιχνίδι) με μια δυνατή ΤΝ στο πρόγραμμα περιήγησης. Δωρεάν, χωρίς εγγραφή. Στη λειτουργία αρχαρίου η ΤΝ βαθμολογεί κάθε κίνηση, και μετά την παρτίδα μπορείτε να δείτε τις πιο ακριβές κινήσεις σας."><meta property="og:url" content="https://satou-aaaaa.github.io/carcassonne-research/el/play.html"><meta property="og:image" content="https://satou-aaaaa.github.io/carcassonne-research/en/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="el_GR"><meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ja" href="https://satou-aaaaa.github.io/carcassonne-research/play.html"><link rel="alternate" hreflang="en" href="https://satou-aaaaa.github.io/carcassonne-research/en/play.html"><link rel="alternate" hreflang="de" href="https://satou-aaaaa.github.io/carcassonne-research/de/play.html"><link rel="alternate" hreflang="fr" href="https://satou-aaaaa.github.io/carcassonne-research/fr/play.html"><link rel="alternate" hreflang="es" href="https://satou-aaaaa.github.io/carcassonne-research/es/play.html"><link rel="alternate" hreflang="it" href="https://satou-aaaaa.github.io/carcassonne-research/it/play.html"><link rel="alternate" hreflang="pt" href="https://satou-aaaaa.github.io/carcassonne-research/pt/play.html"><link rel="alternate" hreflang="nl" href="https://satou-aaaaa.github.io/carcassonne-research/nl/play.html"><link rel="alternate" hreflang="pl" href="https://satou-aaaaa.github.io/carcassonne-research/pl/play.html"><link rel="alternate" hreflang="ru" href="https://satou-aaaaa.github.io/carcassonne-research/ru/play.html"><link rel="alternate" hreflang="zh-Hans" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hans/play.html"><link rel="alternate" hreflang="zh-Hant" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hant/play.html"><link rel="alternate" hreflang="ko" href="https://satou-aaaaa.github.io/carcassonne-research/ko/play.html"><link rel="alternate" hreflang="cs" href="https://satou-aaaaa.github.io/carcassonne-research/cs/play.html"><link rel="alternate" hreflang="sk" href="https://satou-aaaaa.github.io/carcassonne-research/sk/play.html"><link rel="alternate" hreflang="ro" href="https://satou-aaaaa.github.io/carcassonne-research/ro/play.html"><link rel="alternate" hreflang="el" href="https://satou-aaaaa.github.io/carcassonne-research/el/play.html"><link rel="alternate" hreflang="hu" href="https://satou-aaaaa.github.io/carcassonne-research/hu/play.html"><link rel="alternate" hreflang="fi" href="https://satou-aaaaa.github.io/carcassonne-research/fi/play.html"><link rel="alternate" hreflang="nb" href="https://satou-aaaaa.github.io/carcassonne-research/nb/play.html"><link rel="alternate" hreflang="et" href="https://satou-aaaaa.github.io/carcassonne-research/et/play.html"><link rel="alternate" hreflang="lv" href="https://satou-aaaaa.github.io/carcassonne-research/lv/play.html"><link rel="alternate" hreflang="ca" href="https://satou-aaaaa.github.io/carcassonne-research/ca/play.html"><link rel="alternate" hreflang="uk" href="https://satou-aaaaa.github.io/carcassonne-research/uk/play.html"><link rel="alternate" hreflang="sv" href="https://satou-aaaaa.github.io/carcassonne-research/sv/play.html"><link rel="alternate" hreflang="da" href="https://satou-aaaaa.github.io/carcassonne-research/da/play.html"><link rel="alternate" hreflang="tr" href="https://satou-aaaaa.github.io/carcassonne-research/tr/play.html"><link rel="alternate" hreflang="bg" href="https://satou-aaaaa.github.io/carcassonne-research/bg/play.html"><link rel="alternate" hreflang="hr" href="https://satou-aaaaa.github.io/carcassonne-research/hr/play.html"><link rel="alternate" hreflang="lt" href="https://satou-aaaaa.github.io/carcassonne-research/lt/play.html"><link rel="alternate" hreflang="sl" href="https://satou-aaaaa.github.io/carcassonne-research/sl/play.html"><link rel="alternate" hreflang="sr" href="https://satou-aaaaa.github.io/carcassonne-research/sr/play.html"><link rel="alternate" hreflang="ar" href="https://satou-aaaaa.github.io/carcassonne-research/ar/play.html"><link rel="alternate" hreflang="hi" href="https://satou-aaaaa.github.io/carcassonne-research/hi/play.html"><link rel="alternate" hreflang="bn" href="https://satou-aaaaa.github.io/carcassonne-research/bn/play.html"><link rel="alternate" hreflang="id" href="https://satou-aaaaa.github.io/carcassonne-research/id/play.html"><link rel="alternate" hreflang="ms" href="https://satou-aaaaa.github.io/carcassonne-research/ms/play.html"><link rel="alternate" hreflang="vi" href="https://satou-aaaaa.github.io/carcassonne-research/vi/play.html"><link rel="alternate" hreflang="th" href="https://satou-aaaaa.github.io/carcassonne-research/th/play.html"><link rel="alternate" hreflang="fa" href="https://satou-aaaaa.github.io/carcassonne-research/fa/play.html"><link rel="alternate" hreflang="ur" href="https://satou-aaaaa.github.io/carcassonne-research/ur/play.html"><link rel="alternate" hreflang="x-default" href="https://satou-aaaaa.github.io/carcassonne-research/en/play.html">
+<script>(function(){var K="site-lang",cur="el",H={"ja": "../play.html", "en": "../en/play.html", "de": "../de/play.html", "fr": "../fr/play.html", "es": "../es/play.html", "it": "../it/play.html", "pt": "../pt/play.html", "nl": "../nl/play.html", "pl": "../pl/play.html", "ru": "../ru/play.html", "zh-Hans": "../zh-hans/play.html", "zh-Hant": "../zh-hant/play.html", "ko": "../ko/play.html", "cs": "../cs/play.html", "sk": "../sk/play.html", "ro": "../ro/play.html", "hu": "../hu/play.html", "fi": "../fi/play.html", "nb": "../nb/play.html", "et": "../et/play.html", "lv": "../lv/play.html", "ca": "../ca/play.html", "uk": "../uk/play.html", "sv": "../sv/play.html", "da": "../da/play.html", "tr": "../tr/play.html", "bg": "../bg/play.html", "hr": "../hr/play.html", "lt": "../lt/play.html", "sl": "../sl/play.html", "sr": "../sr/play.html", "ar": "../ar/play.html", "hi": "../hi/play.html", "bn": "../bn/play.html", "id": "../id/play.html", "ms": "../ms/play.html", "vi": "../vi/play.html", "th": "../th/play.html", "fa": "../fa/play.html", "ur": "../ur/play.html"},s=null;function pick(l){l=(l||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))l='zh-hant';else if(/^zh/.test(l))l='zh-hans';else{l=l.split('-')[0];if(l==='no'||l==='nn')l='nb'}var c=[cur].concat(Object.keys(H));for(var i=0;i<c.length;i++)if(c[i].toLowerCase()===l)return c[i];return null}try{s=localStorage.getItem(K)}catch(e){}if(!/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)){var want=s&&(s===cur||H[s])?s:null;if(!want){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];for(var j=0;j<ls.length&&!want;j++)want=pick(ls[j]);want=want||'en'}if(want!==cur&&H[want]){location.replace(H[want]+location.search+location.hash);return}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(a)try{localStorage.setItem(K,a.getAttribute('data-lang'))}catch(e){}var d=document.querySelectorAll('details.langs[open]');for(var k=0;k<d.length;k++)if(!d[k].contains(e.target))d[k].open=false})})();</script>
+<style id="lang-menu">
+details.langs { position: relative; display: inline-block; }
+details.langs > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 3px 10px; border: 1px solid var(--line, #ccc); border-radius: 999px; color: var(--muted, #555); white-space: nowrap; }
+details.langs > summary::-webkit-details-marker { display: none; }
+details.langs > summary::after { content: "▾"; font-size: .8em; }
+details.langs > summary:hover, details.langs > summary:focus-visible { color: var(--ink, #222); border-color: var(--field, #6a8f3a); outline: none; }
+details.langs .langmenu { position: fixed; inset-inline: max(16px, calc(50vw - 23em)); top: max(16px, 8vh); z-index: 1000; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5em, 1fr)); gap: 2px; max-height: calc(100vh - 2 * max(16px, 8vh)); overflow-y: auto; overscroll-behavior: contain; padding: 6px; background: var(--paper, #fff); border: 1px solid var(--line, #ccc); border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.18); text-align: start; }
+details.langs .langmenu a { display: flex; align-items: center; min-height: 36px; padding: 2px 12px; border-radius: 8px; color: var(--ink, #222); text-decoration: none; font-size: 14px; }
+details.langs .langmenu a:hover, details.langs .langmenu a:focus-visible { background: var(--line, #eee); outline: none; }
+details.langs .langmenu a[aria-current] { font-weight: 700; background: var(--line, #eee); }
+@media (pointer: coarse), (max-width: 480px) { details.langs > summary, details.langs .langmenu a { min-height: 44px; } }
+html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- 手番の帯: 誰の番か・次にやること・ΥπόδειξηとΑναίρεση（Board Game Arena の上の帯と同じ役割） -->
+  <div id="turnBar"><span id="turnTag" hidden></span><div id="hint">Φόρτωση…</div><span id="turnActs">
+    <button id="btnHint" disabled title="Προεπισκόπηση της θέσης που θα διάλεγε η ΤΝ">Υπόδειξη</button>
+    <button id="btnBack" disabled title="Αναίρεση της τελευταίας σας κίνησης και της απάντησης της ΤΝ">Αναίρεση</button>
+  </span><button type="button" id="btnEndOpen" class="primary" hidden>Αποτέλεσμα και νέα παρτίδα</button></div>
+  <canvas id="board" dir="ltr"></canvas>
+  <div id="viewBtns">
+    <button id="btnZoomIn" title="Μεγέθυνση" aria-label="Μεγέθυνση">+</button>
+    <button id="btnZoomOut" title="Σμίκρυνση" aria-label="Σμίκρυνση">−</button>
+    <button id="btnAreas" aria-pressed="false" title="Χρωματίζει κάθε πόλη, δρόμο, λιβάδι ή μοναστήρι με ακόλουθους στο χρώμα του κατόχου">Περιοχές</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Η εκτίμηση της Sharakusonne (ΤΝ βαθιάς μάθησης): πιθανότητα νίκης, προβλεπόμενη διαφορά πόντων και ποιος μάλλον θα πάρει τους πόντους κάθε πόλης, δρόμου, λιβαδιού και μοναστηριού">Εκτίμηση</button>
+    <button id="btnFit">Προσαρμογή ταμπλό</button>
+  </div>
+  <div id="pieceDock"></div>
+  <div id="tileBar" hidden>
+    <button id="tbRot" type="button" title="Περιστροφή (R)" aria-label="Περιστροφή">⟳</button>
+    <button id="tbCancel" type="button" title="Ακύρωση τοποθέτησης (Esc)" aria-label="Ακύρωση">✕</button>
+    <button id="tbOk" type="button" class="primary" title="Επιβεβαίωση τοποθέτησης (Enter)">✓ Επιβεβαίωση</button>
+  </div>
+</div>
+<aside>
+  <div class="row" id="newRow">
+    <button class="primary" id="btnNew">Νέα παρτίδα</button>
+    <button id="btnRematch" hidden>Ρεβάνς, ίδια πλακίδια, αντίστροφες θέσεις</button>
+    <button id="btnOpenRec" type="button" hidden title="Επανάληψη ολοκληρωμένης παρτίδας ή αποθηκευμένης καταγραφής κίνηση προς κίνηση">Επανάληψη παρτίδας</button>
+    <input id="recFile" type="file" accept=".json,application/json" hidden>
+  </div>
+  <div id="replayBar" hidden>
+    <div class="row">
+      <button type="button" id="rpFirst" aria-label="Στην αρχή" title="Στην αρχή">|◀</button>
+      <button type="button" id="rpPrev" aria-label="Μία κίνηση πίσω" title="Μία κίνηση πίσω (←)">◀</button>
+      <span id="rpPos" aria-live="polite"><span id="rpNum"></span><span id="rpWho"></span></span>
+      <button type="button" id="rpNext" aria-label="Μία κίνηση μπροστά" title="Μία κίνηση μπροστά (→)">▶</button>
+      <button type="button" id="rpLast" aria-label="Στο τέλος" title="Στο τέλος">▶|</button>
+    </div>
+    <div class="row" id="rpPlayRow"><button type="button" id="rpPlay" aria-pressed="false" title="Αυτόματη προβολή των κινήσεων (Space)">⏵ Αυτόματα</button><input id="rpRange" type="range" min="0" value="0" aria-label="Ποια κίνηση να εμφανιστεί"></div>
+    <div id="rpGraphBox"><div class="cap">Ισορροπία: προβλεπόμενη διαφορά για τον άνθρωπο (αν η παρτίδα τελείωνε τώρα). Πατήστε για να πάτε σε εκείνη την κίνηση</div><div id="rpGraphWrap"><svg id="rpGraph" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="Γράφημα ισορροπίας"></svg><span class="lead up" id="rpLeadUp">▲ Προηγείται ο άνθρωπος</span><span class="lead dn" id="rpLeadDn">▼ Προηγείται η ΤΝ</span></div></div>
+    <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> Εμφάνιση της αξιολόγησης της ΤΝ για κάθε κίνηση (πού θα έπαιζε η ΤΝ και πόσοι πόντοι χάθηκαν)</label>
+    <div id="rpNote" aria-live="polite"></div>
+    <div class="row"><button type="button" id="rpLink" title="Αντιγραφή συνδέσμου με τον οποίο ο καθένας μπορεί να δει ξανά αυτή την παρτίδα">Αντιγραφή συνδέσμου επανάληψης</button><button type="button" id="rpClose">Διακοπή επανάληψης</button></div>
+  </div>
+  <div id="result" hidden></div>
+  <div id="scoreSec">
+    <h2>Σκορ</h2>
+    <div class="score" title="«πρόβλ.» = πόντοι αν η παρτίδα τελείωνε τώρα">
+      <div class="me" id="boxMe"><span class="corner"></span><small id="nameMe">Εσείς</small><b id="scMe">0</b><span class="pr" id="prMe"></span><span class="mp" id="spMe"></span></div>
+      <div class="ai" id="boxAi"><span class="corner"><span class="think" id="thinkAi" role="status">σκέφτεται</span></span><small>ΤΝ</small><b id="scAi">0</b><span class="pr" id="prAi"></span><span class="mp" id="spAi"></span></div>
+    </div>
+  </div>
+  <div id="readSec" hidden>
+    <div id="readLine" aria-live="polite"></div>
+    <svg id="readGraph" viewBox="0 0 300 40" preserveAspectRatio="none" role="img" aria-label="Πώς άλλαξε η εκτίμηση της Sharakusonne"></svg>
+    <div id="readKey"></div>
+    <details id="readHelp"><summary>Πώς διαβάζεται</summary>
+      <p>Αυτό προβλέπει η Sharakusonne (η ΤΝ βαθιάς μάθησης) με μια ματιά από το τρέχον ταμπλό. Δεν ψάχνει μπροστά, οπότε μπορεί να διαφέρει λίγο από το πώς αξιολογεί η ΤΝ τις κινήσεις που πράγματι παίζει.</p>
+      <p><b>Πιθανότητα νίκης</b> είναι το πόσο πιθανό είναι να νικήσετε αν και οι δύο παίξουν καλά από εδώ και πέρα. <b>Προβλεπόμενη διαφορά</b> είναι η αναμενόμενη διαφορά πόντων στο τέλος, όπως η μέτρηση πόντων στο Go. Το γράφημα δείχνει πώς άλλαξαν γύρο με γύρο.</p>
+      <p><b>Τα χρώματα στο ταμπλό</b> δείχνουν ποιος μάλλον θα πάρει τους πόντους κάθε πόλης, δρόμου, λιβαδιού και μοναστηριού (όπως η περιοχή στο Go). Το δικό σας χρώμα ή το χρώμα της ΤΝ σημαίνει αυτόν τον παίκτη, το κίτρινο ότι το μοιράζονται και οι δύο, και χωρίς χρώμα ότι δεν αναμένεται να το βαθμολογήσει κανείς. Πιο σκούρο σημαίνει μεγαλύτερη βεβαιότητα. Χρώμα σε στοιχείο χωρίς ακόμη ακόλουθο σημαίνει ότι η ΤΝ περιμένει κάποιος να το καταλάβει αργότερα.</p>
+      <p>Συγκρίνετέ το με τη δική σας κρίση. Όπου μία κίνηση αλλάζει πολύ τα χρώματα ή τη διαφορά, εκείνη ήταν σημείο καμπής.</p>
+    </details>
+  </div>
+  <div id="tileSec">
+    <h2><span id="tileWho">Πλακίδιο που τραβήχτηκε</span><span class="deck"> (<span id="deckLeft">-</span> στο σακουλάκι)</span></h2>
+    <div id="tilebox">
+      <div id="curBox"><canvas id="cur" width="192" height="192" style="width:96px;height:96px"></canvas><span id="curWait" hidden>Σκέφτεται…</span></div>
+      <div id="tileCtl">
+        <div class="row dupctl">
+          <button id="btnRot">Περιστροφή<kbd class="kbd-only">R</kbd></button>
+          <button id="btnUndo" disabled>Ακύρωση<kbd class="kbd-only">Esc</kbd></button>
+        </div>
+        <div class="row" id="pieceBtns"></div>
+        <div class="row dupctl"><button class="primary" id="btnOk" disabled>Επιβεβαίωση<kbd class="kbd-only" style="color:inherit">Enter</kbd></button></div>
+      </div>
+    </div>
+    <div id="featInfo"></div>
+  </div>
+  <div id="coachBox" hidden></div>
+  <div id="infoTabs" role="tablist">
+    <button type="button" role="tab" id="tabLog" data-tab="log">Κινήσεις</button>
+    <button type="button" role="tab" id="tabRemain" data-tab="remain">Απομένουν <span id="tabDeck"></span></button>
+    <button type="button" role="tab" id="tabRules" data-tab="rules">Κανόνες</button>
+  </div>
+  <div id="logSec" class="tabPanel">
+    <h2>Ιστορικό κινήσεων</h2>
+    <div id="log" title="Πατήστε μια γραμμή για να εμφανιστεί στο ταμπλό"></div>
+  </div>
+  <div id="remainSec" class="tabPanel">
+    <h2>Πλακίδια που απομένουν στο σακουλάκι (δημόσια πληροφορία)</h2>
+    <div id="remain"></div>
+  </div>
+  <div id="rulesSec" class="tabPanel">
+    <h2>Κανόνες αυτής της μηχανής (οι εκδόσεις διαφέρουν)</h2>
+    <ul style="padding-left:18px;margin:6px 0">
+      <li>Βασικό παιχνίδι, 72 πλακίδια, δύο παίκτες. 7 ακόλουθοι ο καθένας.</li>
+      <li>Ολοκληρωμένα: πόλη = πλακίδια × 2 + θυρεοί × 2, δρόμος = πλακίδια, μοναστήρι = 9.</li>
+      <li>Τέλος παρτίδας: ημιτελείς πόλεις και δρόμοι δίνουν 1 ανά πλακίδιο (θυρεοί πόλης 1 ο καθένας), μοναστήρια 1 + καλυμμένα γειτονικά, αγρότες 3 ανά γειτονική ολοκληρωμένη πόλη.</li>
+      <li>Πόντους παίρνει η πλευρά με τους περισσότερους ακόλουθους (σε ισοπαλία: και οι δύο όλους).</li>
+      <li>Ακόλουθοι στο ταμπλό: οι όρθιοι είναι σε πόλεις, δρόμους και μοναστήρια· οι ξαπλωμένοι είναι αγρότες σε λιβάδια (όπως στο πραγματικό παιχνίδι). Το κουμπί «Περιοχές» χρωματίζει κάθε κατειλημμένο στοιχείο στο χρώμα του κατόχου (κίτρινο σε ισοπαλία).</li>
+      <li>Πλακίδιο που δεν ταιριάζει πουθενά απορρίπτεται και τραβιέται άλλο (ίδιος παίκτης).</li>
+      <li>Χειρισμός: πατήστε ένα πράσινο τετράγωνο για να βάλετε το πλακίδιο → περιστρέψτε με το ⟳ ακριβώς κάτω από το πλακίδιο ή πατώντας ξανά το πλακίδιο (περνά μόνο από έγκυρους προσανατολισμούς) → διαλέξτε θέση ακολούθου με κύκλο ή κουμπί → ✓ Επιβεβαίωση (και ένα δεύτερο πάτημα στον επιλεγμένο κύκλο επιβεβαιώνει). Το ✕ ακυρώνει την τοποθέτηση.</li>
+      <li>Η «Υπόδειξη» δείχνει πώς θα τοποθετούσε η ΤΝ. Η «Αναίρεση» παίρνει πίσω την τελευταία σας κίνηση (η τοπική έκδοση καταγράφει πόσες φορές, και αυτές οι παρτίδες εξαιρούνται από τα στατιστικά δύναμης).</li>
+      <li>Περάστε τον δείκτη πάνω από ένα κενό τετράγωνο (πατήστε στο κινητό) για να δείτε πόσα πλακίδια του σακουλακιού ταιριάζουν εκεί.</li>
+      <li>Σύρετε για να μετακινήσετε το ταμπλό· ζουμ με τη ροδέλα (στο κινητό, τσιμπήστε με δύο δάχτυλα και μετακινήστε τα για να κυλήσετε ταυτόχρονα) ή με τα κουμπιά +/−. Περάστε τον δείκτη πάνω από έναν ακόλουθο (πατήστε στο κινητό) για να δείτε το στοιχείο και τους πόντους του.</li>
+    </ul>
+  </div>
+  <div id="foot">
+    <div id="home" class="local-only"><nav aria-label="Σελίδες του ιστότοπου"><a href="./">← Εισαγωγή στο Carcassonne</a><a href="learn/">Μαθήματα</a><a href="research/">Έρευνα</a><a href="research/games.html">Παρτίδες παικτών</a><details class="langs lang"><summary aria-label="Γλώσσα: Ελληνικά"><span aria-hidden="true">🌐</span>Ελληνικά</summary><div class="langmenu" role="group" aria-label="Γλώσσα"><a href="../play.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../en/play.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../ar/play.html" hreflang="ar" lang="ar" data-lang="ar" dir="rtl">العربية</a><a href="../bg/play.html" hreflang="bg" lang="bg" data-lang="bg">Български</a><a href="../bn/play.html" hreflang="bn" lang="bn" data-lang="bn">বাংলা</a><a href="../ca/play.html" hreflang="ca" lang="ca" data-lang="ca">Català</a><a href="../cs/play.html" hreflang="cs" lang="cs" data-lang="cs">Čeština</a><a href="../da/play.html" hreflang="da" lang="da" data-lang="da">Dansk</a><a href="../de/play.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="play.html" hreflang="el" lang="el" data-lang="el" aria-current="true">Ελληνικά</a><a href="../es/play.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../et/play.html" hreflang="et" lang="et" data-lang="et">Eesti</a><a href="../fa/play.html" hreflang="fa" lang="fa" data-lang="fa" dir="rtl">فارسی</a><a href="../fi/play.html" hreflang="fi" lang="fi" data-lang="fi">Suomi</a><a href="../fr/play.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../hi/play.html" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../hr/play.html" hreflang="hr" lang="hr" data-lang="hr">Hrvatski</a><a href="../hu/play.html" hreflang="hu" lang="hu" data-lang="hu">Magyar</a><a href="../id/play.html" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a><a href="../it/play.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../ko/play.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="../lt/play.html" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../lv/play.html" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../ms/play.html" hreflang="ms" lang="ms" data-lang="ms">Bahasa Melayu</a><a href="../nb/play.html" hreflang="nb" lang="nb" data-lang="nb">Norsk bokmål</a><a href="../nl/play.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../pl/play.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../pt/play.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../ro/play.html" hreflang="ro" lang="ro" data-lang="ro">Română</a><a href="../ru/play.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../sk/play.html" hreflang="sk" lang="sk" data-lang="sk">Slovenčina</a><a href="../sl/play.html" hreflang="sl" lang="sl" data-lang="sl">Slovenščina</a><a href="../sr/play.html" hreflang="sr" lang="sr" data-lang="sr">Српски</a><a href="../sv/play.html" hreflang="sv" lang="sv" data-lang="sv">Svenska</a><a href="../th/play.html" hreflang="th" lang="th" data-lang="th">ไทย</a><a href="../tr/play.html" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a><a href="../uk/play.html" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../ur/play.html" hreflang="ur" lang="ur" data-lang="ur" dir="rtl">اردو</a><a href="../vi/play.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../zh-hans/play.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../zh-hant/play.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a></div></details></nav>Η ΤΝ σκέφτεται μέσα στο πρόγραμμα περιήγησής σας.<br><a href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>&nbsp;Στηρίξτε τον ιστότοπο στο Ko-fi</a><br><a id="homeFb" href="#" target="_blank" rel="noopener" hidden><span aria-hidden="true">💬</span>&nbsp;Στείλτε σχόλια ή αναφέρετε σφάλμα (χωρίς όνομα ή email· η φόρμα είναι στα ιαπωνικά, αλλά μπορείτε να γράψετε σε οποιαδήποτε γλώσσα)</a></div>
+  </div>
+</aside>
+<!-- スマホの下のボタン列（よく使うΕνέργειεςを親指の届く所に。lichess・chess.com のアプリと同じ置き方） -->
+<nav id="botNav" aria-label="Ενέργειες">
+  <button type="button" id="navHint" title="Προεπισκόπηση της θέσης που θα διάλεγε η ΤΝ"><b aria-hidden="true">💡</b>Υπόδειξη</button>
+  <button type="button" id="navBack" title="Αναίρεση της τελευταίας σας κίνησης και της απάντησης της ΤΝ"><b aria-hidden="true">↶</b>Αναίρεση</button>
+  <button type="button" id="navLog" title="Εμφάνιση ιστορικού κινήσεων"><b aria-hidden="true">📜</b>Κινήσεις</button>
+  <button type="button" id="navRemain" title="Εμφάνιση των πλακιδίων στο σακουλάκι"><b aria-hidden="true">🀫</b><span><span id="navDeck">-</span> απομένουν</span></button>
+  <button type="button" id="navMenu" title="Νέα παρτίδα, επαναλήψεις και σελίδες"><b aria-hidden="true">☰</b>Μενού</button>
+</nav>
+
+<!-- Τέλος παρτίδαςの窓（chess.com・BGA のΤέλος παρτίδας画面と同じ役割）: 結果・次の対局・振り返り・Κινήσειςの提供を盤の正面に出す。✕ で閉じて盤を見られ、上の帯の「Αποτέλεσμα και νέα παρτίδα」で開き直せる -->
+<dialog id="endDlg" aria-labelledby="endHead">
+  <button type="button" id="endClose" aria-label="Κλείσιμο και προβολή ταμπλό" title="Κλείσιμο και προβολή ταμπλό">✕</button>
+  <div id="endHead"></div>
+  <div class="ecol">
+    <form id="nextBox" hidden>
+      <b>Επόμενη παρτίδα</b>
+      <div class="nrow">
+      <label>Θέση<select id="nSeat"><option value="0">Πρώτος (κόκκινος)</option><option value="1">Δεύτερος (μπλε)</option></select></label>
+      <label>Δύναμη ΤΝ<select id="nLevel"></select></label>
+      </div>
+      <label class="chk"><input type="checkbox" id="nCoach"> Λειτουργία αρχαρίου (η ΤΝ βαθμολογεί κάθε κίνηση)</label>
+      <div class="row"><button class="primary" id="btnNext">Έναρξη με αυτές τις ρυθμίσεις</button><button type="button" id="btnNextMore" title="Άνοιγμα όλων των ρυθμίσεων (σπόρος σειράς πλακιδίων κ.λπ.)">Περισσότερες ρυθμίσεις</button></div>
+    </form>
+    <div class="row" id="endActs"><button type="button" id="endReplay" title="Ξανά οι κινήσεις βήμα βήμα">Ανασκόπηση</button><button type="button" id="endBoard">Προβολή ταμπλό</button></div>
+  </div>
+  <div class="ecol">
+    <div id="recPop" hidden></div>
+    <div id="endKofi"></div>
+  </div>
+</dialog>
+<dialog id="recDlg">
+  <form method="dialog">
+    <h3 style="margin-top:0">Επανάληψη παρτίδας</h3>
+    <p class="note">Παρτίδες που τελείωσαν πρόσφατα σε αυτό το πρόγραμμα περιήγησης (νεότερες πρώτα). Πατήστε μία για επανάληψη κίνηση προς κίνηση.</p>
+    <div id="recList"></div>
+    <div class="row" style="margin-top:10px"><button type="button" id="btnRecFile">Άνοιγμα αρχείου</button></div>
+    <p class="note" style="margin-top:12px">Παρτίδες άλλων παικτών μπορείτε να δείτε στη σελίδα <a href="research/games.html">Παρτίδες παικτών</a>.</p>
+    <div class="row" style="margin-top:14px;justify-content:flex-end"><button value="close">Κλείσιμο</button></div>
+  </form>
+</dialog>
+<dialog id="dlg">
+  <form method="dialog" id="newForm">
+    <h3 style="margin-top:0">Νέα παρτίδα</h3>
+    <p id="newWarn" role="alert" hidden>Υπάρχει παρτίδα σε εξέλιξη. Αν ξεκινήσετε νέα, αυτή τελειώνει και δεν μπορείτε να τη συνεχίσετε αργότερα.</p>
+    <label class="server-only">Το όνομά σας (για την καταγραφή)</label><input class="server-only" id="fName" placeholder="π.χ. Νίκος">
+    <label>Θέση</label>
+    <select id="fSeat"><option value="0">Πρώτος (κόκκινος)</option><option value="1">Δεύτερος (μπλε)</option></select>
+    <label>Δύναμη ΤΝ</label><select id="fLevel"></select>
+    <label class="chk"><input type="checkbox" id="fCoach" checked> Λειτουργία αρχαρίου: μετά από κάθε κίνηση, δείχνει πού θα έπαιζε η ΤΝ και πόσους πόντους χάσατε</label>
+    <details>
+      <summary>Προχωρημένες ρυθμίσεις</summary>
+      <label>Σπόρος σειράς πλακιδίων (ίδιος αριθμός = ίδια σειρά πλακιδίων· στα ζευγάρια παρτίδων παίζονται δύο παρτίδες με αντίστροφες θέσεις)</label>
+      <div class="row"><input id="fSeed" type="number" min="0" style="flex:1"><button type="button" id="btnRand">Τυχαίο</button></div>
+    </details>
+    <div class="row" style="margin-top:14px;justify-content:flex-end">
+      <button type="button" id="btnCancel">Ακύρωση</button>
+      <button class="primary" value="ok">Έναρξη</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="play_features.js"></script>
+<script src="tile_art.js"></script>
+<style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
+<script src="play_data.js"></script>
+<script src="carcassonne_engine.js"></script>
+<script src="play_local.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const KIND_JA = {C:"Πόλη", R:"Δρόμος", F:"Λιβάδι", M:"Μοναστήρι"};
+const PCOL = ["#d64541", "#2f6fd6"];
+let rpTimer = null;  // Κινήσειςの自動再生のタイマー（下の rpToggle）
+const COACH = "#8e44ad";
+const TOUCH = matchMedia("(hover: none)").matches;
+if (TOUCH) document.documentElement.classList.add("touch");
+let LIB = [], LEVELS = {}, G = null;
+let view = {ox: 0, oy: 0, s: 72};
+let selV = 0, pending = null, hover = null, busy = false, lastForm = null;
+let inspect = null, inflight = null, hoverPiece = null, cellInfo = null;
+const cache = new Map();
+
+// ---------- タイル描画 ----------
+const EM = [[.5,0],[1,.5],[.5,1],[0,.5]];            // 辺の中点 N,E,S,W（画面座標 0..1）
+const HP = [[.25,0],[.75,0],[1,.25],[1,.75],[.75,1],[.25,1],[0,.75],[0,.25]]; // 半辺
+// Πόληの形・ミープルの位置・Δρόμοςの線は tile_art.js（絵と同じ形を使う）
+const cityShapes = TileArt.cityShapes;
+function anchorOf(p, variant) {
+  if (p.kind === "M") return [.5, .5];
+  if (p.kind === "C") return TileArt.cityAnchor(p.sides, TileArt.hasRoad(variant));
+  if (p.kind === "R") {
+    if (p.sides.length >= 2) {
+      const pts = p.sides.map(s => EM[s]);
+      const m = [pts.reduce((a,q)=>a+q[0],0)/pts.length, pts.reduce((a,q)=>a+q[1],0)/pts.length];
+      return [m[0]*.5 + .25, m[1]*.5 + .25];
+    }
+    const e = EM[p.sides[0]]; return [e[0] + (.5-e[0])*.6, e[1] + (.5-e[1])*.6];
+  }
+  const pts = p.halves.map(h => HP[h]);
+  const c = [pts.reduce((a,q)=>a+q[0],0)/pts.length, pts.reduce((a,q)=>a+q[1],0)/pts.length];
+  return [c[0] + (.5-c[0])*.3, c[1] + (.5-c[1])*.3];
+}
+const anchorCache = new Map();
+// 各断片のミープル位置。Λιβάδιが他の断片と重なる場合は、Λιβάδιの辺上の点に退避させる
+function anchors(t, v) {
+  const key = t + ":" + v;
+  if (anchorCache.has(key)) return anchorCache.get(key);
+  const vr = LIB[t].variants[v], res = vr.pieces.map(p => anchorOf(p, vr));
+  const dist = (a, b) => Math.hypot(a[0]-b[0], a[1]-b[1]);
+  vr.pieces.forEach((p, i) => {
+    if (p.kind !== "F") return;
+    const others = res.filter((_, j) => j !== i);
+    if (others.every(o => dist(o, res[i]) > .3)) return;  // 円どうしが重ならない間隔（スマホの指でも押し分けられる）
+    let best = res[i], bs = -1;
+    for (const h of p.halves) {
+      const c = [HP[h][0] + (.5-HP[h][0])*.2, HP[h][1] + (.5-HP[h][1])*.2];
+      const sc = Math.min(...others.map(o => dist(o, c)));
+      if (sc > bs) { bs = sc; best = c; }
+    }
+    res[i] = best;
+  });
+  anchorCache.set(key, res); return res;
+}
+function tileCanvas(t, v) {
+  const key = t + ":" + v;
+  if (cache.has(key)) return cache.get(key);
+  // 256px で描く（Μεγέθυνση・高解像度の画面でもにじまない）。絵柄は tile_art.js
+  const S = 256, c = document.createElement("canvas"); c.width = c.height = S;
+  const vr = LIB[t].variants[v];
+  TileArt.paint(c.getContext("2d"), S, vr);
+  cache.set(key, c); return c;
+}
+
+
+// ---------- 盤面描画 ----------
+const cv = $("board");
+let ctx = cv.getContext("2d");
+const cellLeft = x => view.ox + x*view.s, cellTop = y => view.oy - y*view.s;
+const keyOf = (x, y) => x + "," + y;
+function resize() {
+  layoutMobile();
+  const r = cv.getBoundingClientRect(); cv.width = r.width * devicePixelRatio; cv.height = r.height * devicePixelRatio; draw();
+}
+function cellAt(px, py) { return [Math.floor((px - view.ox)/view.s), -Math.floor((py - view.oy)/view.s)]; }
+function playing() { return !!(G && !G.replay && !G.over); }
+function myTurn() { return G && !G.replay && !G.over && G.player === G.human_seat && !busy; }
+function curVariants() { return G && G.current !== null ? LIB[G.current].variants.length : 0; }
+// そのマスに置ける向き（置き方）の一覧
+function cellPlacements(x, y) { return G.placements.filter(p => p.x === x && p.y === y); }
+function placeCells() {
+  const seen = new Map();
+  for (const p of G.placements) if (!seen.has(keyOf(p.x, p.y))) seen.set(keyOf(p.x, p.y), p);
+  return [...seen.values()];
+}
+// マスを押したときの向き: 今の向きで置ければそれ、だめなら置ける最初の向き
+function preferred(x, y) { const ps = cellPlacements(x, y); return ps.find(p => p.v === selV) || ps[0]; }
+function boardWith(extra) { return extra ? G.board.concat([extra]) : G.board; }
+function variantAt(x, y) {
+  if (pending && pending.x === x && pending.y === y) return LIB[G.current].variants[pending.v];
+  const b = G.board.find(q => q.x === x && q.y === y);
+  return b ? LIB[b.t].variants[b.v] : null;
+}
+function pieceOf(x, y, pi) { const vr = variantAt(x, y); return vr ? vr.pieces[pi] : null; }
+
+// ---- 演出（タイルの出現・Σκορの表示・完成した特徴の点滅） ----
+let anims = [], rafOn = false, viewAnim = null;
+function requestDraw() {
+  if (rafOn) return;
+  rafOn = true;
+  requestAnimationFrame(() => { rafOn = false; draw(); if (anims.length || viewAnim) requestDraw(); });
+}
+function addAnim(a) { anims.push({t0: performance.now(), ...a}); requestDraw(); }
+
+// 特徴の範囲を塗る（Πόλη=城壁の形、Δρόμος=Δρόμος筋、Μοναστήρι=建物、Λιβάδι=半辺から中心への扇形）
+function fillPart(x, y, p, color, alpha) {
+  const s = view.s, L = cellLeft(x), T = cellTop(y);
+  const pt = q => [L + q[0]*s, T + q[1]*s];
+  ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = color; ctx.strokeStyle = color;
+  const poly = pts => { ctx.beginPath(); pts.forEach((q, i) => { const [a, b] = pt(q); i ? ctx.lineTo(a, b) : ctx.moveTo(a, b); }); ctx.closePath(); ctx.fill(); };
+  if (p.kind === "C") { const vr = variantAt(x, y); for (const sh of cityShapes(p.sides, !!vr && TileArt.hasRoad(vr))) poly(sh); }
+  else if (p.kind === "M") poly([[.3,.28],[.7,.28],[.7,.7],[.3,.7]]);
+  else if (p.kind === "R") {
+    ctx.lineWidth = s*.24; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.beginPath();
+    TileArt.roadLine(p.sides, p.sides.length >= 2 ? 1 : 0).forEach((q, i) => { const [a, b] = pt(q); i ? ctx.lineTo(a, b) : ctx.moveTo(a, b); });
+    ctx.stroke();
+  } else {
+    const seg = [[[0,0],[.5,0]],[[.5,0],[1,0]],[[1,0],[1,.5]],[[1,.5],[1,1]],[[1,1],[.5,1]],[[.5,1],[0,1]],[[0,1],[0,.5]],[[0,.5],[0,0]]];
+    for (const h of p.halves) poly([seg[h][0], seg[h][1], [.5, .5]]);
+  }
+  ctx.restore();
+}
+function drawFeature(f, color, alpha) {
+  for (const q of f.parts) { const p = pieceOf(q.x, q.y, q.piece); if (p) fillPart(q.x, q.y, p, color, alpha); }
+}
+// 盤で枠を付ける直前の手 {x, y, p}（p は指したΘέση）
+function lastMark() {
+  if (G.replay) return G.replay.last && G.replay.last.p !== undefined ? G.replay.last : null;
+  return G.last_ai ? {x: G.last_ai.x, y: G.last_ai.y, p: 1 - G.human_seat} : null;
+}
+function tag(x, y, text, color) {
+  const L = cellLeft(x) + 3, T = cellTop(y) + 3;
+  ctx.font = "bold 11px system-ui, sans-serif";
+  const w = ctx.measureText(text).width + 8;
+  ctx.fillStyle = color; ctx.fillRect(L, T, w, 16);
+  ctx.fillStyle = "#fff"; ctx.fillText(text, L + 4, T + 12);
+}
+
+function draw() {
+  const now = performance.now();
+  if (viewAnim) {
+    const k = Math.min(1, (now - viewAnim.t0) / 260), e = 1 - (1 - k)**3;
+    for (const n of ["ox", "oy", "s"]) view[n] = viewAnim.from[n] + (viewAnim.to[n] - viewAnim.from[n]) * e;
+    if (k >= 1) viewAnim = null;
+  }
+  anims = anims.filter(a => now - a.t0 < a.dur);
+  const W = cv.width / devicePixelRatio, H = cv.height / devicePixelRatio;
+  ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+  ctx.fillStyle = getComputedStyle(document.body).backgroundColor; ctx.fillRect(0, 0, W, H);
+  placeTileBar();
+  if (!G) return;
+  const s = view.s;
+  const drops = new Map(anims.filter(a => a.type === "drop").map(a => [keyOf(a.x, a.y), a]));
+  for (const b of G.board) {
+    const d = drops.get(keyOf(b.x, b.y));
+    if (d) {
+      const k = Math.max(0, Math.min(1, (now - d.t0) / d.dur)), sc = 1.35 - .35 * (1 - (1 - k)**3);
+      ctx.globalAlpha = k; const ns = s * sc;
+      ctx.drawImage(tileCanvas(b.t, b.v), cellLeft(b.x) - (ns - s)/2, cellTop(b.y) - (ns - s)/2, ns, ns);
+      ctx.globalAlpha = 1;
+    } else ctx.drawImage(tileCanvas(b.t, b.v), cellLeft(b.x), cellTop(b.y), s, s);
+  }
+  // ΕπιβεβαίωσηしてAIの返事を待つ間も、置いたタイルを表示しておく
+  if (inflight) ctx.drawImage(tileCanvas(inflight.t, inflight.v), cellLeft(inflight.x), cellTop(inflight.y), s, s);
+  // 完成した特徴の点滅
+  for (const a of anims.filter(a => a.type === "flash")) {
+    const k = (now - a.t0) / a.dur, alpha = .55 * Math.abs(Math.sin(k * Math.PI * 3)) * (1 - k * .5);
+    drawFeature(a.feature, a.color, alpha);
+  }
+  // 直前の手の枠（対局中はΚίνηση ΤΝ。再生中はΚίνηση ανθρώπουもΚίνηση ΤΝも、今の手を指した側の色で示す）
+  const lm = lastMark();
+  if (lm) {
+    ctx.strokeStyle = PCOL[lm.p]; ctx.lineWidth = 4; ctx.strokeRect(cellLeft(lm.x)+2, cellTop(lm.y)+2, s-4, s-4);
+    if (s >= 40) tag(lm.x, lm.y, lm.p === G.human_seat ? "Άνθρωπος" : "AI", PCOL[lm.p]);
+  }
+  // 調べている特徴（置いたミープルにカーソル／タップ）
+  if (inspect && !pending) drawFeature(inspect.feature, inspect.color, .45);
+  if (cellInfo && !pending) { ctx.strokeStyle = "#ff9800"; ctx.lineWidth = 3; ctx.setLineDash([5, 4]); ctx.strokeRect(cellLeft(cellInfo.x)+2, cellTop(cellInfo.y)+2, s-4, s-4); ctx.setLineDash([]); }
+  if (showRead && readOwner() && !pending) drawLayered(readAreas());
+  else if (showAreas && !pending) drawAreas();
+  for (const m of G.meeples) drawMeeple(cellLeft(m.x), cellTop(m.y), m.piece, m.player, G.board.find(b => b.x === m.x && b.y === m.y));
+  // AIが直前に置いたミープルを輪で示す（どこに置いたか見落とさない）
+  if (lm) for (const m of G.meeples) if (m.x === lm.x && m.y === lm.y && m.player === lm.p) {
+    const b = G.board.find(q => q.x === m.x && q.y === m.y), [ax, ay] = anchors(b.t, b.v)[m.piece];
+    ctx.save(); ctx.strokeStyle = PCOL[m.player]; ctx.lineWidth = 2.5; ctx.beginPath();
+    ctx.arc(cellLeft(m.x) + ax*s, cellTop(m.y) + ay*s, meepleSize() * .72, 0, 7); ctx.stroke(); ctx.restore();
+  }
+  if (inflight && inflight.piece !== null) drawMeeple(cellLeft(inflight.x), cellTop(inflight.y), inflight.piece, G.human_seat, inflight);
+  if (myTurn() && G.current !== null) {
+    if (!pending) {
+      ctx.fillStyle = "rgba(46,125,50,.28)"; ctx.strokeStyle = "rgba(46,125,50,.9)"; ctx.lineWidth = 2;
+      for (const p of placeCells()) { ctx.fillRect(cellLeft(p.x), cellTop(p.y), s, s); ctx.strokeRect(cellLeft(p.x)+1, cellTop(p.y)+1, s-2, s-2); }
+      drawOffMarks(W, H);
+      if (hover) {
+        const p = cellPlacements(hover[0], hover[1]).length ? preferred(hover[0], hover[1]) : null;
+        if (p) { ctx.globalAlpha = .8; ctx.drawImage(tileCanvas(G.current, p.v), cellLeft(p.x), cellTop(p.y), s, s); ctx.globalAlpha = 1; }
+      }
+    } else {
+      ctx.drawImage(tileCanvas(G.current, pending.v), cellLeft(pending.x), cellTop(pending.y), s, s);
+      ctx.strokeStyle = "#2e7d32"; ctx.lineWidth = 3; ctx.strokeRect(cellLeft(pending.x)+1.5, cellTop(pending.y)+1.5, s-3, s-3);
+      const shown = pending.piece !== null ? pending.piece : hoverPiece;
+      if (shown !== null) { const f = pendingFeature(shown); if (f) drawFeature(f, "#ffeb3b", .55); }
+      const an = anchors(G.current, pending.v), rr = spotRadius();
+      for (const pi of pending.pieces) {
+        const [ax, ay] = an[pi];
+        const x = cellLeft(pending.x) + ax*s, y = cellTop(pending.y) + ay*s;
+        if (pi === pending.piece) { drawMeeple(cellLeft(pending.x), cellTop(pending.y), pi, G.human_seat, {t: G.current, v: pending.v}); continue; }
+        ctx.beginPath(); ctx.arc(x, y, rr, 0, 7); ctx.fillStyle = "rgba(255,255,255,.6)"; ctx.fill();
+        ctx.strokeStyle = PCOL[G.human_seat]; ctx.lineWidth = 2.5; ctx.setLineDash([4, 3]); ctx.stroke(); ctx.setLineDash([]);
+        // 円の中に置いたときの形をうすく出す（Λιβάδιは寝かせた農民）
+        const kind = LIB[G.current].variants[pending.v].pieces[pi].kind;
+        meepleGlyph(x, y, rr * 1.45, PCOL[G.human_seat], kind === "F", .55);
+      }
+    }
+  }
+  // 初心者モード: 直前の自分の手番でAIが選んだマス（紫の点線）
+  // 置く前のΥπόδειξη（紫の点線+「Υπόδειξη」）
+  if (G.hint && myTurn()) {
+    const c = G.hint;
+    ctx.strokeStyle = COACH; ctx.lineWidth = 4; ctx.setLineDash([7, 5]); ctx.strokeRect(cellLeft(c.x)+2, cellTop(c.y)+2, s-4, s-4); ctx.setLineDash([]);
+    if (s >= 40) tag(c.x, c.y, "Υπόδειξη", COACH);
+  } else if (G.last_coach && (G.last_coach.loss === null || G.last_coach.loss >= 1) && (!G.over || G.replay) && !pending) {
+    const c = G.last_coach.best;
+    ctx.strokeStyle = COACH; ctx.lineWidth = 4; ctx.setLineDash([7, 5]); ctx.strokeRect(cellLeft(c.x)+2, cellTop(c.y)+2, s-4, s-4); ctx.setLineDash([]);
+    if (s >= 40) tag(c.x, c.y, "προτείνεται", COACH);
+  }
+  // Σκορの浮き上がり・Ιστορικό κινήσεωνから示したマス
+  for (const a of anims) {
+    const k = (now - a.t0) / a.dur;
+    if (a.type === "pop") {
+      ctx.save(); ctx.globalAlpha = k < .7 ? 1 : (1 - k) / .3;
+      ctx.font = `bold ${Math.max(16, s*.32)}px system-ui, sans-serif`; ctx.textAlign = "center";
+      const x = cellLeft(a.x) + s/2, y = cellTop(a.y) + s*.45 - k * s*.5;
+      ctx.lineWidth = 4; ctx.strokeStyle = "#fff"; ctx.strokeText(a.text, x, y); ctx.fillStyle = a.color; ctx.fillText(a.text, x, y);
+      ctx.restore();
+    } else if (a.type === "ping") {
+      ctx.save(); ctx.globalAlpha = 1 - k; ctx.strokeStyle = "#ff9800"; ctx.lineWidth = 4;
+      const g = (k * 3 % 1) * s * .35;
+      ctx.strokeRect(cellLeft(a.x) - g, cellTop(a.y) - g, s + 2*g, s + 2*g); ctx.restore();
+    }
+  }
+}
+// 画面の外にある置ける緑のマスを、画面の端の緑の矢印で示す（押すとそのマスへ盤が動く）。
+// スマホでは盤を大きく見せるので、置ける場所の多くが画面の外になる（2026-11 点検で iPhone SE の後半は半分以上）
+let offMarks = [];
+function drawOffMarks(W, H) {
+  const a = safeArea(), s = view.s, top = a.top, bottom = a.bottom, r = 9, seen = new Set();
+  const vbe = $("viewBtns"), c = cv.getBoundingClientRect(), vr = vbe.getBoundingClientRect();
+  const vb = isMobile() && vbe.offsetWidth && getComputedStyle(vbe).display !== "none" ? {l: vr.left - c.left, t: vr.top - c.top} : null;
+  offMarks = [];
+  for (const p of placeCells()) {
+    const L = cellLeft(p.x), T = cellTop(p.y), cx = L + s/2, cy = T + s/2;
+    if (L + s > 0 && L < W && T + s > top && T < bottom) continue;  // 少しでも見えている
+    const px = Math.max(r + 3, Math.min(W - r - 3, cx));
+    let py = Math.max(top + r + 3, Math.min(bottom - r - 3, cy));
+    if (vb && px > vb.l - r - 3 && py > vb.t - r - 3) py = vb.t - r - 6;  // 右下のボタンの下に出さない（押せないため）
+    const k = Math.round(px / 22) + ":" + Math.round(py / 22);
+    if (seen.has(k)) continue;  // 近い矢印は1つにまとめる
+    seen.add(k); offMarks.push({x: p.x, y: p.y, px, py});
+    const ang = Math.atan2(cy - py, cx - px);
+    ctx.save(); ctx.translate(px, py); ctx.rotate(ang);
+    ctx.beginPath(); ctx.arc(0, 0, r + 2, 0, 7); ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(r, 0); ctx.lineTo(-r*.6, -r*.75); ctx.lineTo(-r*.6, r*.75); ctx.closePath();
+    ctx.fillStyle = "#2e7d32"; ctx.fill(); ctx.restore();
+  }
+  const n = placeCells().length, vis = n - placeCells().filter(p => { const L = cellLeft(p.x), T = cellTop(p.y); return !(L + s > 0 && L < W && T + s > top && T < bottom); }).length;
+  const t = offMarks.length ? (vis ? `Πατήστε ένα πράσινο τετράγωνο για να βάλετε το πλακίδιο. Υπάρχουν κι άλλα εκτός οθόνης: πατήστε ένα πράσινο βέλος` : `Τα τετράγωνα όπου ταιριάζει το πλακίδιο είναι εκτός οθόνης. Πατήστε ένα πράσινο βέλος για να πάτε εκεί`) : "Πατήστε ένα πράσινο τετράγωνο για να τοποθετήσετε το πλακίδιο (μπορείτε να το περιστρέψετε μετά)";
+  if ($("hint").textContent !== t) setHint(t);
+}
+// 仮置きしたタイルの下（入らなければ上）にΕνέργειεςバーを出す。盤の外にはみ出さないよう寄せる
+function placeTileBar() {
+  const bar = $("tileBar"), show = !!(G && pending && myTurn());
+  if (bar.hidden === show) bar.hidden = !show;
+  if (!show) return;
+  // 盤に重なる案内文・Μεγέθυνσηボタンの場所（safeArea）は避ける
+  const a = safeArea(), s = view.s, W = a.w, bw = bar.offsetWidth, bh = bar.offsetHeight, gap = 8;
+  const L = cellLeft(pending.x), T = cellTop(pending.y);
+  let x = L + s/2 - bw/2, y = T + s + gap;
+  if (y + bh > a.bottom - 4) y = T - bh - gap;
+  x = Math.max(4, Math.min(W - bw - 4, x)); y = Math.max(a.top + 4, Math.min(a.bottom - bh - 4, y));
+  bar.style.left = (cv.offsetLeft + x) + "px"; bar.style.top = (cv.offsetTop + y) + "px";
+}
+// ミープルの形（100×100 の枠）。Λιβάδιの農民は実物と同じく寝かせて描き、Πόλη・Δρόμος・Μοναστήριの駒と見分けやすくする
+const MEEPLE_D = "M50 4C60 4 66 12 66 21C66 27 63 31 60 34L90 44C97 46 99 52 96 58C93 63 88 63 82 61L68 57L82 92C84 97 80 100 75 100L58 100L50 82L42 100L25 100C20 100 16 97 18 92L32 57L18 61C12 63 7 63 4 58C1 52 3 46 10 44L40 34C37 31 34 27 34 21C34 12 40 4 50 4Z";
+const MEEPLE_PATH = new Path2D(MEEPLE_D);
+// (x, y) を中心に、大きさ size（px）のミープルを描く。lying なら横に寝かせる
+function meepleGlyph(x, y, size, color, lying, alpha = 1) {
+  ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y);
+  if (lying) { ctx.rotate(-Math.PI / 2); ctx.scale(.82, 1.12); }
+  const k = size / 100; ctx.scale(k, k); ctx.translate(-50, -52);
+  if (alpha >= 1) { ctx.shadowColor = "rgba(0,0,0,.5)"; ctx.shadowBlur = 3; ctx.shadowOffsetY = 1; }
+  ctx.fillStyle = color; ctx.fill(MEEPLE_PATH);
+  ctx.shadowColor = "transparent"; ctx.strokeStyle = "#fff"; ctx.lineWidth = Math.min(10, 1.6 / k); ctx.lineJoin = "round"; ctx.stroke(MEEPLE_PATH);
+  ctx.restore();
+}
+const meepleSize = () => Math.max(13, view.s * .27);
+function drawMeeple(left, top, pi, player, b) {
+  const [ax, ay] = anchors(b.t, b.v)[pi], s = view.s, p = LIB[b.t].variants[b.v].pieces[pi];
+  meepleGlyph(left + ax*s, top + ay*s, meepleSize(), PCOL[player], p.kind === "F");
+}
+
+// ---------- 特徴の範囲と点数 ----------
+// 「Περιοχές」: ミープルが乗っている特徴を持ち主の色で塗る（同数なら黄色）。盤面ごとに一度だけ計算する
+let showAreas = false, areasOf = null, areasList = [];
+function ownedAreas() {
+  if (areasOf === G) return areasList;
+  const B = CarcFeatures.build(LIB, G.board), seen = new Set();
+  areasList = [];
+  for (const m of G.meeples) {
+    const f = B.feature(m.x, m.y, m.piece);
+    if (!f || seen.has(f)) continue;
+    seen.add(f);
+    const o = CarcFeatures.owners(B, f, G.meeples);
+    areasList.push({feature: f, color: o[0] === o[1] ? "#ffd600" : PCOL[o[0] > o[1] ? 0 : 1]});
+  }
+  areasOf = G; return areasList;
+}
+// 別の層に不透明で塗ってから半透明で重ねる（隣り合う断片の重なりが濃い線にならない）。Λιβάδιは広いので薄く
+let areaLayer = null;
+function drawAreas() { drawLayered(ownedAreas().map(a => ({...a, alpha: 1}))); }
+// list: [{feature, color, alpha（1 が既定の濃さ）}]。同じ濃さの特徴をまとめて1つの層に塗る
+function drawLayered(list) {
+  if (!areaLayer) areaLayer = document.createElement("canvas");
+  if (areaLayer.width !== cv.width || areaLayer.height !== cv.height) { areaLayer.width = cv.width; areaLayer.height = cv.height; }
+  const main = ctx, lc = areaLayer.getContext("2d"), groups = new Map();
+  for (const a of list) {
+    const k = (a.feature.kind === "F") + ":" + a.alpha;
+    if (!groups.has(k)) groups.set(k, {fields: a.feature.kind === "F", alpha: a.alpha, items: []});
+    groups.get(k).items.push(a);
+  }
+  // Λιβάδιを先に（下に）塗る
+  for (const g of [...groups.values()].sort((a, b) => b.fields - a.fields)) {
+    lc.setTransform(1, 0, 0, 1, 0, 0); lc.clearRect(0, 0, areaLayer.width, areaLayer.height);
+    lc.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    ctx = lc;
+    for (const a of g.items) drawFeature(a.feature, a.color, 1);
+    ctx = main;
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = (g.fields ? .2 : .4) * g.alpha; ctx.drawImage(areaLayer, 0, 0); ctx.restore();
+  }
+}
+function setAreas(on) {
+  showAreas = on; $("btnAreas").setAttribute("aria-pressed", on ? "true" : "false");
+  store.set("cc_areas", on ? "1" : "0"); requestDraw();
+}
+// ---------- AIの読み（シャラクソンヌの網が見た局面。web/play_local.js の DEEP_READ、docs/PLAY_DEEP.md「AIの読み」） ----------
+// 勝率・予測点差（囲碁の目数差にあたる）と、地物ごとに最後に誰が点を取りそうか（囲碁の地にあたる）を見せる。
+// 網が予測点差・帰属を出さないときは勝率だけを出す。公開ページだけの機能（ローカルサーバー版には DEEP_READ が無い）
+let showRead = false, readNow = null, readKeyNow = null, readCurve = [], readFeat = null;
+const readKeyOf = () => G ? (G.replay ? "r" + G.replay.ply : "p" + G.seed + ":" + G.human_seat + ":" + G.board.length + ":" + G.player) : null;
+// 今の盤面の帰属の読み（x,y,断片 → [誰もいない, 先手, 後手, 両方]）。読みが今の盤面のものでなければ null
+function readOwner() {
+  if (!readNow || readNow.key !== readKeyOf() || !readNow.read || !readNow.read.owner) return null;
+  if (!readNow.map) readNow.map = new Map(readNow.read.owner.map(([x, y, pi, p]) => [x + "," + y + "," + pi, p]));
+  return readNow.map;
+}
+// 特徴ごとに断片の予測を平均し、いちばん見込みの高い取り手の色で塗る（誰も取らない見込みなら塗らない）。濃さは自信の高さ
+function readAreas() {
+  if (readFeat && readFeat.of === readNow) return readFeat.list;
+  const own = readOwner(), B = CarcFeatures.build(LIB, G.board), list = [], seen = new Set();
+  for (const b of G.board) for (let pi = 0; pi < LIB[b.t].variants[b.v].pieces.length; pi++) {
+    const f = B.feature(b.x, b.y, pi);
+    if (!f || seen.has(f)) continue;
+    seen.add(f);
+    const sum = [0, 0, 0, 0];
+    let n = 0;
+    for (const q of f.parts) { const p = own.get(q.x + "," + q.y + "," + q.piece); if (p) { p.forEach((v, i) => sum[i] += v); n++; } }
+    if (!n) continue;
+    const p = sum.map(v => v / n), best = p.indexOf(Math.max(...p));
+    if (best === 0) continue;
+    list.push({feature: f, color: best === 3 ? "#ffd600" : PCOL[best - 1], alpha: p[best] >= .8 ? 1.25 : p[best] >= .6 ? .85 : .5});
+  }
+  readFeat = {of: readNow, list};
+  return list;
+}
+function setRead(on) {
+  showRead = on; $("btnRead").setAttribute("aria-pressed", on ? "true" : "false");
+  store.set("cc_read", on ? "1" : "0");
+  readKeyNow = null; refreshRead(); requestDraw();
+}
+// 盤面が変わったら読み直す（同じ盤面の読みは play_local.js が覚えている）
+function refreshRead() {
+  const sec = $("readSec");
+  if (!showRead || !G || !window.DEEP_READ) { sec.hidden = true; return; }
+  sec.hidden = false;
+  const key = readKeyOf();
+  if (key === readKeyNow) return renderRead();
+  readKeyNow = key;
+  if (!readNow || readNow.key !== key) $("readLine").textContent = "Η Sharakusonne διαβάζει το ταμπλό…";
+  window.DEEP_READ.now().then(r => {
+    if (readKeyNow !== key) return;
+    readNow = {key, read: r ? r.read : null};
+    renderRead(); requestDraw();
+    // 再生中は全手を順に読み、1手ごとにグラフを伸ばす（対局中は、これまでに読んだ手数だけ）
+    return window.DEEP_READ.curve(G && G.replay ? () => { if (readKeyNow === key) { readCurve = window.DEEP_READ.done(); renderRead(); } } : null);
+  }).then(c => { if (c && readKeyNow === key) { readCurve = c; renderRead(); } })
+    .catch(err => { if (readKeyNow === key) $("readLine").textContent = "Δεν ήταν δυνατή η εκτίμηση: " + err.message; });
+}
+function signed(d) { const r = Math.round(d); return (r > 0 ? "+" : r < 0 ? "−" : "±") + Math.abs(r); }
+function renderRead() {
+  const h = G.human_seat, me = G.replay ? "Άνθρωπος" : "Εσείς", r = readNow && readNow.key === readKeyOf() ? readNow.read : null;
+  if (G.over) $("readLine").textContent = "Η παρτίδα τελείωσε. Το γράφημα δείχνει πώς άλλαξε η εκτίμηση.";
+  else if (r) {
+    const win = h === 0 ? r.win : 1 - r.win;
+    let t = `Εκτίμηση της Sharakusonne: πιθανότητα νίκης για ${me} <b>${Math.round(win * 100)}%</b>`;
+    if (r.diff !== null) t += ` · προβλεπόμενη διαφορά <b>${signed(h === 0 ? r.diff : -r.diff)}</b>`;
+    if (r.score) t += ` (${me} ${Math.round(r.score[h])} − ΤΝ ${Math.round(r.score[1 - h])})`;
+    $("readLine").innerHTML = t;
+  }
+  $("readKey").innerHTML = readOwner() ? `<span><i style="background:${PCOL[h]}"></i>μάλλον ${me}</span><span><i style="background:${PCOL[1 - h]}"></i>μάλλον ΤΝ</span><span><i style="background:#ffd600"></i>Και οι δύο</span><span>πιο σκούρο = πιο βέβαιο</span>` : "";
+  drawReadGraph();
+}
+// 推移のグラフ: 予測点差（無ければ勝率 − 50%）を、上がΆνθρωποςのリードになる向きで描く。再生中は押すとその手へ
+function drawReadGraph() {
+  const h = G.human_seat, useDiff = readCurve.some(c => c.diff !== null);
+  const pts = readCurve.map(c => ({ply: c.ply, v: useDiff ? (h === 0 ? c.diff : -c.diff) : ((h === 0 ? c.win : 1 - c.win) - .5) * 100}));
+  if (pts.length < 2) { $("readGraph").innerHTML = ""; return; }
+  const total = G.replay ? G.replay.total : Math.max(...pts.map(p => p.ply), 1), m = Math.max(useDiff ? 10 : 25, ...pts.map(p => Math.abs(p.v)));
+  const X = k => (k / Math.max(1, total)) * 300, Y = v => 20 - (v / m) * 18;
+  const line = pts.map(p => `${X(p.ply).toFixed(1)},${Y(p.v).toFixed(1)}`).join(" ");
+  const area = `${X(pts[0].ply).toFixed(1)},20 ${line} ${X(pts[pts.length - 1].ply).toFixed(1)},20`;
+  const cur = G.replay ? G.replay.ply : pts[pts.length - 1].ply, cx = X(cur).toFixed(1);
+  $("readGraph").innerHTML =
+    `<defs><clipPath id="rdUp"><rect x="0" y="0" width="300" height="20"/></clipPath><clipPath id="rdDn"><rect x="0" y="20" width="300" height="20"/></clipPath></defs>` +
+    `<polygon points="${area}" fill="${PCOL[h]}" fill-opacity=".28" clip-path="url(#rdUp)"/>` +
+    `<polygon points="${area}" fill="${PCOL[1 - h]}" fill-opacity=".28" clip-path="url(#rdDn)"/>` +
+    `<line class="zero" x1="0" y1="20" x2="300" y2="20"/><polyline class="line" points="${line}"/>` +
+    `<line class="cur" x1="${cx}" y1="0" x2="${cx}" y2="40"/>`;
+  $("readGraph").setAttribute("aria-label", useDiff ? "Προβλεπόμενη διαφορά στη διάρκεια της παρτίδας (πάνω = προηγείται ο άνθρωπος)" : "Πιθανότητα νίκης στη διάρκεια της παρτίδας (πάνω = προηγείται ο άνθρωπος)");
+}
+$("readGraph").addEventListener("click", e => {
+  if (!G || !G.replay) return;
+  rpStop();
+  const b = e.currentTarget.getBoundingClientRect();
+  replayGoto(Math.round((e.clientX - b.left) / b.width * G.replay.total));
+});
+function pendingBoard() { return CarcFeatures.build(LIB, boardWith({x: pending.x, y: pending.y, t: G.current, v: pending.v})); }
+function pendingFeature(pi) { return pendingBoard().feature(pending.x, pending.y, pi); }
+function featureText(f, B, meeples, placing) {
+  const name = KIND_JA[f.kind], cv = CarcFeatures.completeValue(f), ev = CarcFeatures.endValue(f);
+  let t;
+  if (f.kind === "C" || f.kind === "R") {
+    const size = `${f.cells.size} πλακίδια${f.pennants ? ` · ${f.pennants} θυρεοί` : ""}`;
+    t = f.complete ? `${name} (${size}): ολοκληρώνεται με αυτό το πλακίδιο και δίνει αμέσως ${cv}. Ο ακόλουθος επιστρέφει.`
+                   : `${name} (${size}): ${cv} αν ολοκληρωθεί, ${ev} αν μείνει ημιτελές στο τέλος.`;
+    if (!placing && !f.complete) t = `${name} (${size}): ${cv} αν ολοκληρωθεί, ${ev} αν η παρτίδα τελείωνε τώρα.`;
+  } else if (f.kind === "M") {
+    t = `Μοναστήρι: ${f.around}/8 γειτονικά καλυμμένα. 9 αν καλυφθούν όλα, ${ev} αν η παρτίδα τελείωνε τώρα.`;
+  } else {
+    const open = f.cities.length - f.doneCities;
+    t = `Λιβάδι: ακουμπά ${f.doneCities} ολοκληρωμένες πόλεις (${open} ημιτελείς). ${ev} αν η παρτίδα τελείωνε τώρα. Ένας ακόλουθος σε λιβάδι (αγρότης) ξαπλώνει και μένει ως το τέλος.`;
+  }
+  if (!placing) {
+    const m = CarcFeatures.owners(B, f, meeples), h = G.human_seat;
+    const who = m[h] > m[1-h] ? "Εσείς" : m[h] < m[1-h] ? "AI" : "και οι δύο (ισοπαλία)";
+    t += ` Κάτοχος: ${who} (εσείς ${m[h]}, ΤΝ ${m[1-h]}).`;
+  }
+  return t;
+}
+function setInspect(x, y, pi) {
+  if (pi === null) { if (inspect) { inspect = null; refreshInfo(); requestDraw(); } return; }
+  if (inspect && inspect.x === x && inspect.y === y && inspect.piece === pi) return;
+  const B = CarcFeatures.build(LIB, G.board), f = B.feature(x, y, pi);
+  if (!f) return;
+  const m = CarcFeatures.owners(B, f, G.meeples);
+  const color = m[0] === m[1] ? "#ffeb3b" : PCOL[m[0] > m[1] ? 0 : 1];
+  inspect = {x, y, piece: pi, feature: f, color, text: featureText(f, B, G.meeples, false)};
+  refreshInfo(); requestDraw();
+}
+// 置いてあるミープルのうち、画面上の点に近いもの
+function meepleNear(px, py, r) {
+  let best = null, bd = r;
+  for (const m of G.meeples) {
+    const b = G.board.find(q => q.x === m.x && q.y === m.y), [ax, ay] = anchors(b.t, b.v)[m.piece];
+    const d = Math.hypot(cellLeft(m.x) + ax*view.s - px, cellTop(m.y) + ay*view.s - py);
+    if (d < bd) { bd = d; best = m; }
+  }
+  return best;
+}
+// ミープル候補の円の半径。候補が詰まっているタイル（十字路など）では円が重ならない大きさにする
+function spotRadius() {
+  const an = anchors(G.current, pending.v), ps = pending.pieces;
+  let md = 1;
+  for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) md = Math.min(md, Math.hypot(an[ps[i]][0] - an[ps[j]][0], an[ps[i]][1] - an[ps[j]][1]));
+  return view.s * Math.min(TOUCH ? .16 : .13, md * .45);
+}
+function candidateNear(px, py) {
+  const an = anchors(G.current, pending.v);
+  let best = null, bd = view.s * (TOUCH ? .26 : .2);  // 一番近い円を選ぶので、円の外側を押しても届く
+  for (const pi of pending.pieces) {
+    const [ax, ay] = an[pi];
+    const d = Math.hypot(cellLeft(pending.x) + ax*view.s - px, cellTop(pending.y) + ay*view.s - py);
+    if (d < bd) { bd = d; best = pi; }
+  }
+  return best;
+}
+
+// ---------- 空きマスに合うタイル ----------
+const DIRS = [[0, 1], [1, 0], [0, -1], [-1, 0]];
+// (x, y) に置けるタイルの種類と、山札に残る枚数（向きを問わず辺が合うもの）
+function fitsAt(x, y) {
+  const at = new Map(G.board.map(b => [keyOf(b.x, b.y), b]));
+  if (at.has(keyOf(x, y))) return null;
+  const need = DIRS.map(([dx, dy], s) => { const b = at.get(keyOf(x + dx, y + dy)); return b ? LIB[b.t].variants[b.v].edges[(s + 2) % 4] : null; });
+  if (need.every(e => e === null)) return null;  // 盤に接していないマス
+  const types = [];
+  let n = 0;
+  LIB.forEach((t, i) => {
+    if (!G.remaining[i]) return;
+    if (t.variants.some(vr => need.every((e, s) => e === null || vr.edges[s] === e))) { types.push(i); n += G.remaining[i]; }
+  });
+  return {types, n};
+}
+function setCellInfo(x, y) {
+  if (x === null || !G) { if (cellInfo) { cellInfo = null; refreshInfo(); markFits(); requestDraw(); } return; }
+  if (cellInfo && cellInfo.x === x && cellInfo.y === y) return;
+  const f = fitsAt(x, y);
+  if (!f) { setCellInfo(null); return; }
+  const total = G.remaining.reduce((a, b) => a + b, 0);
+  const text = f.n ? `${f.n} πλακίδια του σακουλακιού ταιριάζουν σε αυτό το τετράγωνο (από ${total} συνολικά). Είναι τα πλακίδια με πορτοκαλί πλαίσιο.`
+                   : "Κανένα πλακίδιο του σακουλακιού δεν ταιριάζει σε αυτό το τετράγωνο. Θα μείνει κενό ως το τέλος.";
+  cellInfo = {x, y, text, types: f.types};
+  refreshInfo(); markFits(); requestDraw();
+}
+function markFits() {
+  const set = new Set(cellInfo && !pending ? cellInfo.types : []);
+  [...$("remain").children].forEach((d, i) => d.classList.toggle("fit", set.has(i)));
+}
+
+// ---------- 視点 ----------
+function bounds(cells) {
+  const xs = cells.map(c => c.x), ys = cells.map(c => c.y);
+  return {x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys)};
+}
+// 盤の上に重なるボタン・案内文の分だけ、上を空けて使う（PC。スマホのボタンは右下に小さく置く）
+function safeArea() {
+  const r = cv.getBoundingClientRect(), mob = matchMedia("(max-width: 760px)").matches;
+  const dock = $("pieceDock"), dh = dock.childElementCount ? dock.offsetHeight : 0;
+  return {w: r.width, top: 0, bottom: r.height - dh};
+}
+const isMobile = () => matchMedia("(max-width: 760px)").matches;
+// スマホで自動で合わせるときの、タイル1枚の最小の大きさ（px）。これより小さいと絵もミープルも見分けられない
+const MIN_AUTO_TILE = 36;
+// スマホで自動で合わせるときのタイルの最大の大きさ。序盤（盤が数枚）に盤の欄が空白ばかりにならないよう、絵が見やすい大きさまで広げる
+const MAX_TOUCH_TILE = 112;
+// 盤と置けるマスが全部見えるようにΜεγέθυνση率と位置を決める。
+// スマホで全部入れるとタイルが小さくなりすぎるときは、focus（直前に置かれたマス）を中心に MIN_AUTO_TILE で見せる
+// （盤の端より外に余白が出ないように寄せる）。all なら小さくなっても全部入れる（「Προσαρμογή ταμπλό」ボタン）
+function fitTarget(focus, all) {
+  const a = safeArea(), cells = G.board.concat(G.placements || []);
+  const b = bounds(cells), w = b.x1 - b.x0 + 1, h = b.y1 - b.y0 + 1, H = a.bottom - a.top;
+  const fit = Math.min(a.w / (w + .8), H / (h + .8));
+  const minS = all ? 12 : isMobile() && focus && focus.length ? MIN_AUTO_TILE : 24;
+  const s = Math.max(minS, Math.min(TOUCH ? MAX_TOUCH_TILE : 96, fit));
+  if (fit >= minS || minS !== MIN_AUTO_TILE) return {s, ox: a.w/2 - (b.x0 + w/2) * s, oy: a.top + H/2 + (b.y0 + h/2 - 1) * s};
+  const f = bounds(focus), m = s * .4;
+  const clamp = (v, lo, hi) => lo > hi ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, v));
+  // 盤の左端（b.x0）が画面の左 m より右に来ない・右端が画面の右 m より左に来ない範囲で寄せる
+  const ox = clamp(a.w/2 - ((f.x0 + f.x1) / 2 + .5) * s, a.w - m - (b.x1 + 1) * s, m - b.x0 * s);
+  // 上下も同じ（y は上が大きい）: 盤の上端が画面の上 m より下に来ない・下端が画面の下 m より上に来ない
+  const oy = clamp(a.top + H/2 + ((f.y0 + f.y1) / 2 - .5) * s, a.bottom - m + (b.y0 - 1) * s, a.top + m + b.y1 * s);
+  return {s, ox, oy, focused: true};
+}
+function fitAll(animate, focus, all) {
+  if (!G || !G.board.length) return;
+  const to = dodgeButtons(fitTarget(focus, all), focus);
+  if (animate) { viewAnim = {from: {...view}, to, t0: performance.now()}; requestDraw(); }
+  else { Object.assign(view, to); draw(); }
+}
+// 指定のマスが画面外なら全体表示に戻す（スマホで全体が小さくなりすぎるときは focus のマスへ寄る）
+// 盤が動いている途中（viewAnim）に呼ばれたら、動いた先の位置で判断する。今の途中の位置で判断して新しい動きにすると、
+// Μεγέθυνση率が途中のまま止まり、マスが画面の外に残る（2026-11-20、再生で ▶| を押したときに起きた）
+function ensureVisible(cells, focus) {
+  const a = safeArea(), m = 4, v = viewAnim ? viewAnim.to : view;
+  const L = c => v.ox + c.x*v.s, T = c => v.oy - c.y*v.s;
+  const out = cells.some(c => L(c) < m || T(c) < a.top + m || L(c) + v.s > a.w - m || T(c) + v.s > a.bottom - m);
+  if (out) return fitAll(true, focus);
+  const to = dodgeButtons({...v}, focus);
+  if (to.ox !== v.ox || to.oy !== v.oy || to.s !== v.s) { viewAnim = {from: {...view}, to, t0: performance.now()}; requestDraw(); }
+}
+// スマホで、置ける緑のマスが盤の右下のボタン（Περιοχές・Προσαρμογή ταμπλό）の下に隠れるなら、盤を少しずらして見えるようにする
+// （隠れたマスを押すとボタンが反応して置けない。画面の外のマスは緑の矢印で示すので、隠れるよりは外に出るほうがよい）
+// 再生中は、今の手のマスがボタンに少しでもかからないようにする（どこに置いたかを見るのが再生の目的のため）
+function dodgeButtons(to, focus) {
+  const rl = G && G.replay ? (G.replay.last ? [G.replay.last] : []) : null;
+  if (!isMobile() || !G || !(rl ? rl.length : G.placements && G.placements.length)) return to;
+  const vb = $("viewBtns");
+  if (getComputedStyle(vb).display === "none" || !vb.offsetWidth) return to;
+  const c = cv.getBoundingClientRect(), r = vb.getBoundingClientRect(), a = safeArea(), s = to.s, k = s * (rl ? .55 : .3);
+  const bl = r.left - c.left, bt = r.top - c.top;  // ボタンの左上（盤の中の座標）
+  const cells = rl || placeCells();
+  // ボタンの下に真ん中（押す所）が隠れるマスと、それを出すのに要る左・上へのずらし量
+  const hidden = v => cells.map(p => [v.ox + (p.x + .5)*s, v.oy - (p.y - .5)*s])
+    .filter(([x, y]) => x > bl - k && y > bt - k && x < a.w && y < a.bottom);
+  let best = to, bn = hidden(to).length;
+  for (let v = to, i = 0; i < 3 && bn; i++) {
+    const h = hidden(v);
+    if (!h.length) break;
+    const dx = Math.min(...h.map(([x]) => bl - k - x)), dy = Math.min(...h.map(([, y]) => bt - k - y));
+    // 直前に置かれたマス（focus）は画面の外に出さない。左と上のうち、ずらす量の少ないほうから試す
+    const keeps = w => (focus || []).every(f => { const L = w.ox + f.x*s, T = w.oy - f.y*s; return L >= 0 && T >= a.top && L + s <= a.w && T + s <= a.bottom; });
+    const opts = [{...v, ox: v.ox + dx}, {...v, oy: v.oy + dy}].sort((p, q) => Math.abs(p.ox - v.ox + p.oy - v.oy) - Math.abs(q.ox - v.ox + q.oy - v.oy)).filter(keeps);
+    if (!opts.length) break;
+    v = opts[0];
+    const n = hidden(v).length;
+    if (n < bn) { best = v; bn = n; }
+  }
+  return best;
+}
+
+// ---------- Ενέργειες ----------
+let drag = null;
+// ポインタΕνέργειες（マウス・タッチ共通）。2本指はピンチでΜεγέθυνσηΣμίκρυνση
+const touches = new Map();
+let pinch = null;
+cv.addEventListener("pointerdown", e => {
+  touches.set(e.pointerId, [e.clientX, e.clientY]);
+  viewAnim = null;
+  if (touches.size === 2) {
+    const [a, b] = [...touches.values()];
+    const r = cv.getBoundingClientRect(), mx = (a[0]+b[0])/2 - r.left, my = (a[1]+b[1])/2 - r.top;
+    // 2本指の中点の下にある盤の点が、指についてくるようにする（ΜεγέθυνσηΣμίκρυνσηと移動を同時に）
+    pinch = {d: Math.hypot(a[0]-b[0], a[1]-b[1]), s: view.s, wx: (mx - view.ox) / view.s, wy: (my - view.oy) / view.s}; drag = null; return;
+  }
+  drag = {x: e.clientX, y: e.clientY, ox: view.ox, oy: view.oy, moved: false, slop: e.pointerType === "mouse" ? 5 : 12}; cv.style.cursor = "grabbing";
+});
+window.addEventListener("pointerup", e => {
+  touches.delete(e.pointerId);
+  if (pinch) { if (!touches.size) pinch = null; return; }
+  cv.style.cursor = "grab";
+  if (drag && !drag.moved && e.target === cv && e.button === 0) onClick(e);
+  drag = null;
+});
+window.addEventListener("pointercancel", e => { touches.delete(e.pointerId); pinch = null; drag = null; });
+window.addEventListener("pointermove", e => {
+  if (touches.has(e.pointerId)) touches.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pinch && touches.size === 2) {
+    const [a, b] = [...touches.values()], r = cv.getBoundingClientRect();
+    const mx = (a[0]+b[0])/2 - r.left, my = (a[1]+b[1])/2 - r.top;
+    const ns = Math.max(12, Math.min(160, pinch.s * Math.hypot(a[0]-b[0], a[1]-b[1]) / pinch.d));
+    viewAnim = null; view.s = ns; view.ox = mx - pinch.wx * ns; view.oy = my - pinch.wy * ns; draw();
+    return;
+  }
+  if (drag) {
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (Math.abs(dx) + Math.abs(dy) > drag.slop) drag.moved = true;
+    if (drag.moved) { view.ox = drag.ox + dx; view.oy = drag.oy + dy; draw(); }
+  } else if (e.target === cv && e.pointerType === "mouse" && G) {
+    const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+    hover = cellAt(px, py);
+    if (pending && myTurn()) {
+      const pi = candidateNear(px, py);
+      if (pi !== hoverPiece) { hoverPiece = pi; refreshInfo(); }
+    } else {
+      const m = meepleNear(px, py, view.s * .2);
+      setInspect(m && m.x, m && m.y, m ? m.piece : null);
+      if (!m) setCellInfo(hover[0], hover[1]); else setCellInfo(null);
+    }
+    draw();
+  }
+});
+cv.addEventListener("pointerleave", () => { hover = null; if (hoverPiece !== null) { hoverPiece = null; refreshInfo(); } setCellInfo(null); draw(); });
+cv.addEventListener("contextmenu", e => { e.preventDefault(); cancelPending(); });
+cv.addEventListener("wheel", e => {
+  e.preventDefault();
+  const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+  // トラックパッドの細かい量にも合わせて滑らかにΜεγέθυνσηΣμίκρυνσηする（マウスホイール1目盛り ≒ 1.16倍）
+  const k = Math.exp(-e.deltaY * (e.deltaMode === 1 ? .05 : .0015));
+  zoomAt(px, py, view.s * Math.max(.5, Math.min(2, k)));
+}, {passive: false});
+function zoomAt(px, py, size) {
+  viewAnim = null;
+  const ns = Math.max(12, Math.min(160, size)), f = ns / view.s;
+  view.ox = px - (px - view.ox)*f; view.oy = py - (py - view.oy)*f; view.s = ns; draw();
+}
+function zoomCenter(f) { const r = cv.getBoundingClientRect(); zoomAt(r.width/2, r.height/2, view.s * f); }
+$("btnZoomIn").onclick = () => zoomCenter(1.25);
+$("btnZoomOut").onclick = () => zoomCenter(1/1.25);
+$("btnFit").onclick = () => fitAll(true, null, true);
+$("btnAreas").onclick = () => setAreas(!showAreas);
+$("btnRead").onclick = () => setRead(!showRead);
+window.addEventListener("keydown", e => {
+  if (document.querySelector("dialog[open]")) return;
+  // 入力欄・チェックボックス・スライダー・リンクでは、そのキー本来の働き（スペースでチェック、R の入力など）を優先する
+  if (["INPUT", "SELECT", "TEXTAREA", "A", "SUMMARY"].includes(e.target.tagName) || e.target.isContentEditable) return;
+  if (e.target.tagName === "BUTTON" && (e.key === " " || e.key === "Enter")) return;
+  if (e.key === "r" || e.key === "R" || e.key === " ") { e.preventDefault(); rotate(); }
+  if (e.key === "Escape") cancelPending();
+  if (G && G.replay && (e.key === "ArrowLeft" || e.key === "ArrowRight") && e.target.tagName !== "INPUT") { e.preventDefault(); rpStop(); replayGoto(G.replay.ply + (e.key === "ArrowLeft" ? -1 : 1)); }
+  if (G && G.replay && e.key === " " && !["INPUT", "BUTTON", "SELECT", "TEXTAREA"].includes(e.target.tagName)) { e.preventDefault(); rpToggle(); }
+  if (e.key === "Enter" && pending && myTurn()) { e.preventDefault(); confirmMove(); }
+});
+function startPending(p, piece = null) {
+  pending = {x: p.x, y: p.y, v: p.v, pieces: p.pieces, piece}; selV = p.v; hoverPiece = null; inspect = null; cellInfo = null;
+  refresh();
+  // スマホで盤が小さいときは、仮置きしたマスに寄ってΜεγέθυνσηする（ミープルの円を押しやすくする）。
+  // スマホでは、タイルとその下のΕνέργειεςバーが下のミープル選び（#pieceDock）や画面の端に隠れるときも、見える所へ寄せる
+  const big = TOUCH && view.s < 72, a = safeArea(), ns = big ? 84 : view.s, barH = 60;
+  const L = cellLeft(p.x), T = cellTop(p.y);
+  const hidden = isMobile() && (L < 0 || L + ns > a.w || T < a.top || T + ns + barH > a.bottom);
+  if (big || hidden) {
+    const cy = (a.top + a.bottom - barH) / 2;
+    viewAnim = {from: {...view}, to: {s: ns, ox: a.w/2 - (p.x + .5)*ns, oy: cy + (p.y - .5)*ns}, t0: performance.now()};
+    requestDraw();
+  }
+}
+function onClick(e) {
+  if (!G) return;
+  const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+  const [cx, cy] = cellAt(px, py);
+  const mine = myTurn() && G.current !== null;
+  if (mine && !pending) {
+    const hit = offMarks.find(m => Math.hypot(m.px - px, m.py - py) <= 22);
+    if (hit) {
+      const a = safeArea(), s = view.s;
+      viewAnim = {from: {...view}, to: dodgeButtons({s, ox: a.w/2 - (hit.x + .5)*s, oy: (a.top + a.bottom)/2 + (hit.y - .5)*s}), t0: performance.now()};
+      return requestDraw();
+    }
+  }
+  if (mine && pending) {
+    // 円はタイルの端にもあるので、マスの外側（となりのマス）を押しても近い円を選ぶ
+    const pi = candidateNear(px, py);
+    if (pi !== null) {
+      if (pending.piece === pi) return confirmMove();  // 選んだ円をもう一度押すとΕπιβεβαίωση
+      pending.piece = pi; return refresh();
+    }
+    if (cx === pending.x && cy === pending.y) return rotate();  // タイル自体を押すと向きを変える
+    if (cellPlacements(cx, cy).length) return startPending(preferred(cx, cy));
+    return cancelPending();
+  }
+  if (mine && cellPlacements(cx, cy).length) return startPending(preferred(cx, cy));
+  // 置いてあるミープルを押すと、その特徴の範囲と点数を出す。空きマスなら合うタイルの残り枚数
+  const m = meepleNear(px, py, view.s * (TOUCH ? .3 : .2));
+  setInspect(m && m.x, m && m.y, m ? m.piece : null);
+  setCellInfo(m ? null : cx, cy);
+}
+function cancelPending() { if (pending) { pending = null; hoverPiece = null; refresh(); } }
+function rotate() {
+  if (!G || G.current === null || !myTurn()) return;
+  if (pending) {
+    const ps = cellPlacements(pending.x, pending.y);
+    if (ps.length <= 1) return;
+    const i = ps.findIndex(p => p.v === pending.v);
+    return startPending(ps[(i + 1) % ps.length]);
+  }
+  selV = (selV + 1) % curVariants(); refresh();
+}
+function confirmMove() {
+  if (!pending || !myTurn()) return;
+  sendMove(pending.x, pending.y, pending.v, pending.piece);
+}
+$("btnRot").onclick = rotate;
+$("btnUndo").onclick = cancelPending;
+$("btnOk").onclick = confirmMove;
+$("tbRot").onclick = rotate;
+$("tbCancel").onclick = cancelPending;
+$("tbOk").onclick = confirmMove;
+// 置く前のΥπόδειξη: AIの最善手を受け取り、その手を仮置きにする
+$("btnHint").onclick = async () => {
+  if (!myTurn()) return;
+  busy = true; pending = null; refresh(); setHint("Η ΤΝ σκέφτεται… (υπόδειξη)");
+  try { G = await api("/api/hint", {}); }
+  catch (err) { alert(err.message); }
+  busy = false;
+  const h = G.hint, p = h && G.placements.find(q => q.x === h.x && q.y === h.y && q.v === h.v);
+  if (p) { ensureVisible([p]); startPending(p, h.piece); } else refresh();
+};
+// Αναίρεση: Αναίρεση της τελευταίας σας κίνησης και της απάντησης της ΤΝ
+$("btnBack").onclick = async () => {
+  if (!G || !G.can_undo || busy) return;
+  busy = true; pending = null; refresh();
+  try { setState(await api("/api/undo", {})); }
+  catch (err) { alert(err.message); }
+  busy = false; refresh();
+};
+
+async function api(path, body) {
+  if (window.LOCAL_API) return window.LOCAL_API(path, body);  // 公開ページ（docs/play.html）: ブラウザ内で対局する
+  const r = await fetch(path, body ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)} : undefined);
+  const j = await r.json(); if (j && j.error) throw new Error(j.error); return j;
+}
+async function sendMove(x, y, v, piece) {
+  inflight = {x, y, v, t: G.current, piece};
+  busy = true; pending = null; hoverPiece = null; startThinking(); refresh();
+  try { setState(await api("/api/move", {x, y, variant: v, piece})); }
+  catch (err) { alert(err.message); inflight = null; }
+  busy = false; stopThinking(); refresh();
+}
+// AIの考え中の表示: AIのΣκορ欄の「考え中」と、案内の経過秒数（2秒を過ぎたら。終盤は読み切り中と出す）
+let thinkT0 = 0, thinkTimer = null;
+function startThinking() {
+  thinkT0 = Date.now();
+  clearInterval(thinkTimer);
+  thinkTimer = setInterval(() => { if (busy && thinkT0) setHint(thinkingText()); }, 1000);
+  $("boxAi").classList.add("thinking");
+}
+function stopThinking() {
+  thinkT0 = 0; clearInterval(thinkTimer); thinkTimer = null;
+  $("boxAi").classList.remove("thinking");
+}
+// 公開ページの「シャラクソンヌ」の読み込み中の案内（web/play_local.js が知らせる。null で元の案内に戻す）
+let localStatus = null;
+window.onLocalStatus = t => {
+  localStatus = t; if (busy) setHint(t || thinkingText());
+  // 「読み」を押して網を読み込んでいる間は、読みの欄にも進み具合を出す
+  if (t && showRead && !$("readSec").hidden && !(readNow && readNow.key === readKeyOf())) $("readLine").textContent = t;
+};
+function thinkingText() {
+  if (localStatus) return localStatus;
+  const sec = thinkT0 ? Math.floor((Date.now() - thinkT0) / 1000) : 0;
+  const endgame = G && !G.over && G.deck_left <= 3 && lastForm && lastForm.level !== "greedy" && lastForm.level !== "deep";
+  const head = endgame ? "Η ΤΝ υπολογίζει ακριβώς το τέλος της παρτίδας…" : "Η ΤΝ σκέφτεται…";
+  return sec >= 2 ? `${head} (${sec} δευτ.)` : head;
+}
+// 自分の手を置いた直後の盤面（AIの思考中に表示する）
+window.onInterimState = v => setState(v);
+// 新しい盤面を受け取る。前の盤面との差分（新しいタイル・Σκορ・回収されたミープル）を演出する
+function setState(next) {
+  const prev = G, sent = inflight;
+  G = next; inflight = null; pending = null; inspect = null; hoverPiece = null; cellInfo = null;
+  selV = 0;
+  if (G && G.current !== null && G.placements.length) selV = G.placements[0].v;
+  if (prev && G && prev.seed === G.seed && prev.human_seat === G.human_seat && G.board.length >= prev.board.length) animateDiff(prev, G, sent);
+  refresh();
+  if (G && G.over && G.record && !G.replay) rememberGame(G.record);
+  if (G && G.over && !G.replay && (!prev || (!prev.over && !prev.replay))) showEnd();
+}
+// Τέλος παρτίδαςしたら、盤の正面にΤέλος παρτίδαςの窓（#endDlg）を出す。最後のタイルが置かれる動きを見せてから開く
+const endDlg = $("endDlg");
+function showEnd(delay = 700) {
+  setTimeout(() => {
+    if (!G || !G.over || G.replay || endDlg.open || document.querySelector("dialog[open]")) return;
+    syncEnd(); endDlg.showModal(); $("btnEndOpen").hidden = true;
+    document.body.dataset.endShown = recordId(G.record);
+    $("btnNext").focus();
+  }, delay);
+}
+function syncEnd() {
+  if (!G || !G.over || !G.record) return;
+  const h = G.human_seat, a = 1 - h, d = G.scores[h] - G.scores[a];
+  const verdict = d > 0 ? "Νικήσατε" : d < 0 ? "Νίκη ΤΝ" : "Ισοπαλία";
+  $("endHead").innerHTML = `<span class="verdict" style="color:${d > 0 ? PCOL[h] : d < 0 ? PCOL[a] : "inherit"}">${verdict}</span>` +
+    `<span class="sc">${G.scores[h]} − ${G.scores[a]}</span><span class="sub">AI: ${levelShort(G.record.level)}</span>`;
+  $("endKofi").innerHTML = kofiHtml() + feedbackHtml();
+}
+// 閉じたら上の帯に「Αποτέλεσμα και νέα παρτίδα」を出す（Esc で閉じたときの close は少し遅れて届くので、ボタンではその場で出す）
+function endClosed() { if (G && G.over && !G.replay) $("btnEndOpen").hidden = false; }
+endDlg.addEventListener("close", endClosed);
+$("endClose").onclick = $("endBoard").onclick = () => { endDlg.close(); endClosed(); };
+$("btnEndOpen").onclick = () => { syncEnd(); endDlg.showModal(); $("btnEndOpen").hidden = true; };
+$("endReplay").onclick = () => { endDlg.close(); replayOpen(G.record, 0); window.scrollTo({ top: 0, behavior: "smooth" }); };
+function animateDiff(prev, next, sent) {
+  const had = new Set(prev.board.map(b => keyOf(b.x, b.y)));
+  const fresh = next.board.filter(b => !had.has(keyOf(b.x, b.y)));
+  let delay = 0;
+  for (const b of fresh) {
+    if (sent && sent.x === b.x && sent.y === b.y) continue;  // 自分の手はすでに表示している
+    addAnim({type: "drop", x: b.x, y: b.y, dur: 380, t0: performance.now() + delay}); delay += 200;
+  }
+  const at = fresh.length ? fresh[fresh.length - 1] : null;
+  // 回収されたミープル = 完成した特徴（Τέλος παρτίδαςの一括回収は内訳表で示す）
+  if (!next.over) {
+    const ids = new Set(next.meeples.map(m => m.id)), B = CarcFeatures.build(LIB, next.board), done = new Set();
+    for (const m of prev.meeples.concat(sent && sent.piece !== null ? [{x: sent.x, y: sent.y, piece: sent.piece, player: next.human_seat, id: -1}] : [])) {
+      if (ids.has(m.id)) continue;
+      const f = B.feature(m.x, m.y, m.piece);
+      if (!f || done.has(f) || !f.complete) continue;
+      done.add(f);
+      addAnim({type: "flash", feature: f, color: "#ffd600", dur: 1500});
+    }
+  }
+  // Τέλος παρτίδαςの一括Σκορは結果欄の内訳で示すので、浮き上がり表示はしない
+  for (const p of next.over ? [] : [0, 1]) {
+    const d = next.scores[p] - prev.scores[p];
+    if (d <= 0) continue;
+    if (at) addAnim({type: "pop", x: at.x, y: at.y + (p === next.human_seat ? 0 : .3), text: `+${d}`, color: PCOL[p], dur: 1500});
+    const box = $(p === next.human_seat ? "boxMe" : "boxAi"), el = document.createElement("span");
+    el.className = "pop"; el.style.color = PCOL[p]; el.textContent = `+${d}`;
+    box.querySelector(".corner").prepend(el); setTimeout(() => el.remove(), 1500);
+  }
+  // スマホで盤が広がったら、置かれたばかりのタイルに寄る（全体は「Προσαρμογή ταμπλό」で見られる）
+  ensureVisible(fresh.concat(fresh.length && fitTarget(fresh).focused ? [] : next.placements || []), fresh);
+}
+
+// ---------- パネル ----------
+function setHint(t) { $("hint").textContent = t; $("hint").classList.toggle("busy", busy); }
+const MEEPLE_SVG = c => `<svg viewBox="0 0 100 104"><path d="${MEEPLE_D}" fill="${c}"/></svg>`;
+function meepleIcons(n, col) { return MEEPLE_SVG(col).repeat(n) + MEEPLE_SVG("rgba(128,128,128,.3)").repeat(Math.max(0, 7 - n)); }
+function pieceLabel(pi, all) {
+  const k = LIB[G.current].variants[pending.v].pieces[pi].kind;
+  const same = all.filter(q => LIB[G.current].variants[pending.v].pieces[q].kind === k);
+  return KIND_JA[k] + (same.length > 1 ? "①②③④"[same.indexOf(pi)] : "");
+}
+function lastCoachText() { return G && G.last_coach ? (G.events.filter(e => e.text.startsWith("Υπόδειξη")).slice(-1)[0]?.text ?? "") : ""; }
+// Ενέργειες欄の説明: 選んだミープル候補 → 調べている特徴 → 直前のΥπόδειξη（スマホ）の順
+function refreshInfo() {
+  let t = "";
+  if (pending && myTurn()) {
+    const shown = pending.piece !== null ? pending.piece : hoverPiece;
+    if (shown !== null) { const B = pendingBoard(); t = featureText(B.feature(pending.x, pending.y, shown), B, G.meeples, true); }
+    const h = G.hint;
+    if (h && h.x === pending.x && h.y === pending.y && h.v === pending.v && h.piece === pending.piece)
+      t = `Υπόδειξη: η ΤΝ θα το τοποθετούσε έτσι (${h.kind ? "ακόλουθος: " + h.kind + "" : "χωρίς ακόλουθο"}). Μπορείτε να επιβεβαιώσετε ή να το αλλάξετε.` + (t ? " " + t : "");
+    else if (pending.pieces.length) t = "Για να βάλετε ακόλουθο, διαλέξτε έναν κύκλο ή κουμπί. Η κίτρινη περιοχή γίνεται τότε δική σας (ξαπλωμένος ακόλουθος είναι αγρότης σε λιβάδι).";
+    else t = G.supply[G.human_seat] ? "Δεν υπάρχει θέση για ακόλουθο σε αυτό το πλακίδιο." : "Δεν έχετε ακόλουθους στο απόθεμα.";
+  } else if (inspect) t = inspect.text;
+  else if (cellInfo) t = cellInfo.text;
+  else if (!G.over && matchMedia("(max-width: 760px)").matches) t = lastCoachText();
+  $("featInfo").textContent = t;
+}
+function refresh() {
+  if (!G) { $("readSec").hidden = true; syncRecPop(); draw(); return; }
+  refreshRead();
+  const h = G.human_seat, a = 1 - h;
+  $("scMe").textContent = G.scores[h]; $("scAi").textContent = G.scores[a];
+  $("prMe").textContent = G.over ? "" : `πρόβλ. ${G.projected[h]}`; $("prAi").textContent = G.over ? "" : `πρόβλ. ${G.projected[a]}`;
+  $("spMe").innerHTML = meepleIcons(G.supply[h], PCOL[h]); $("spAi").innerHTML = meepleIcons(G.supply[a], PCOL[a]);
+  $("spMe").title = `ακόλουθοι ${G.supply[h]}`; $("spAi").title = `ακόλουθοι ${G.supply[a]}`;
+  const mob = matchMedia("(max-width: 760px)").matches;
+  $("nameMe").textContent = mob ? (G.replay ? "Άνθρωπος" : G.name || "Εσείς") : `${G.replay ? "Άνθρωπος" : G.name || "Εσείς"} (${h === 0 ? "πρώτος, κόκκινος" : "δεύτερος, μπλε"})`;
+  $("boxMe").style.borderLeftColor = PCOL[h]; $("boxAi").style.borderLeftColor = PCOL[a];
+  $("boxMe").classList.toggle("turn", !G.over && G.player === h); $("boxAi").classList.toggle("turn", !G.over && G.player === a);
+  $("deckLeft").textContent = $("navDeck").textContent = $("tabDeck").textContent = G.deck_left;
+  const log = $("log"); log.innerHTML = "";
+  for (const ev of G.events) {
+    const d = document.createElement("div");
+    d.className = ev.text.startsWith("Υπόδειξη") ? "coach" : ev.player === h ? "p" + h : "p" + a;
+    d.textContent = ev.text;
+    if (ev.x !== undefined) { d.dataset.x = ev.x; d.dataset.y = ev.y; d.title = "Εμφάνιση στο ταμπλό"; }
+    log.appendChild(d);
+  }
+  log.scrollTop = log.scrollHeight;
+  log.parentElement.hidden = !G.events.length;  // 空のΙστορικό κινήσεων（対局の最初・再生の0手目）は場所を取らせない
+  // Πλακίδιο που τραβήχτηκε（仮置き中はその向き、そうでなければ次に置くときの向き）
+  const cc = $("cur").getContext("2d"); cc.clearRect(0, 0, 192, 192);
+  const tileShown = G.current !== null && !inflight;
+  if (tileShown) cc.drawImage(tileCanvas(G.current, pending ? pending.v : selV), 0, 0, 192, 192);
+  const mine = myTurn();
+  // 誰のタイルか（自分の番＝自分の色で「Το πλακίδιό σας」、Σειρά της ΤΝ＝AIの色で「Πλακίδιο της ΤΝ」。AIが置くタイルも同じ場所に出るので、色と見出しで見分ける）
+  const who = G.over || G.replay ? null : mine && !inflight ? h : a;
+  const ts = $("tileSec");
+  if (who === null) { delete ts.dataset.who; ts.style.removeProperty("--who"); }
+  else { ts.dataset.who = who === h ? "me" : "ai"; ts.style.setProperty("--who", PCOL[who]); }
+  $("tileWho").textContent = who === null ? "Πλακίδιο που τραβήχτηκε" : who === h ? "Το πλακίδιό σας" : "Πλακίδιο της ΤΝ";
+  $("curWait").hidden = who !== a || tileShown;  // Πλακίδιο της ΤΝがまだ見えないときだけ「Σκέφτεται…」
+  // Πλακίδιο που τραβήχτηκεは手番のΆνθρωποςの札の中に出す。盤の上の帯にも誰の番かを出す
+  const curB = $("curBox"), box = $(who === a ? "boxAi" : "boxMe");
+  curB.hidden = who === null;
+  if (curB.parentElement !== box) box.appendChild(curB);
+  const tag = $("turnTag"), st = $("stage");
+  tag.hidden = !G.replay && who === null && !G.over;
+  tag.textContent = G.replay ? "Επανάληψη" : G.over ? "Τέλος παρτίδας" : who === h ? "Η σειρά σας" : "Σειρά της ΤΝ";
+  if (who === null) st.style.removeProperty("--who"); else st.style.setProperty("--who", PCOL[who]);
+  $("btnRot").disabled = !mine || (pending ? cellPlacements(pending.x, pending.y).length <= 1 : curVariants() <= 1);
+  $("btnUndo").disabled = !(mine && pending);
+  $("btnOk").disabled = !(mine && pending);
+  $("btnHint").disabled = !mine || G.current === null;
+  $("btnBack").disabled = !(G.can_undo && !busy && G.player === h);
+  $("tbRot").disabled = $("btnRot").disabled;
+  $("navHint").disabled = $("btnHint").disabled; $("navBack").disabled = $("btnBack").disabled;
+  $("tbOk").title = pending ? (pending.piece !== null ? `Επιβεβαίωση (ακόλουθος: ${pieceLabel(pending.piece, pending.pieces)})` : "Επιβεβαίωση (χωρίς ακόλουθο)") : "Επιβεβαίωση";
+  $("btnOk").firstChild.textContent = pending ? (pending.piece !== null ? `Επιβεβαίωση (ακόλουθος: ${pieceLabel(pending.piece, pending.pieces)})` : "Επιβεβαίωση (χωρίς ακόλουθο)") : "Επιβεβαίωση";
+  // ミープルの選択ボタン。PC はΕνέργειες欄（#pieceBtns）、スマホは盤の下の端に重ねた1行（#pieceDock、横に送れる）に出す
+  // （スマホでΕνέργειες欄の高さが変わると盤の高さも変わり、押そうとしたタイルが指の下から動いてしまうため）
+  const pb = $("pieceDock"); $("pieceBtns").innerHTML = ""; $("pieceDock").innerHTML = "";
+  if (mine && pending && pending.pieces.length) {
+    for (const pi of [...pending.pieces, null]) {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = pi === null ? "Κανένας" : pieceLabel(pi, pending.pieces);
+      if (pending.piece === pi) b.className = "sel";
+      b.onclick = () => { pending.piece = pi; refresh(); };
+      if (pi !== null) { b.onmouseenter = () => { hoverPiece = pi; refreshInfo(); draw(); }; b.onmouseleave = () => { hoverPiece = null; refreshInfo(); draw(); }; }
+      pb.appendChild(b);
+    }
+  }
+  // 残りタイル
+  // Τέλος παρτίδας後は全部 ×0 で役に立たないので隠す（Επανάληψη中は途中の山札なので出す）
+  $("remainSec").hidden = !!(G.over && !G.replay);
+  syncTabs();
+  const rem = $("remain"); rem.innerHTML = "";
+  LIB.forEach((t, i) => {
+    const d = document.createElement("div"); if (!G.remaining[i]) d.className = "zero";
+    const c = document.createElement("canvas"); c.width = c.height = 68; c.getContext("2d").drawImage(tileCanvas(i, 0), 0, 0, 68, 68);
+    d.appendChild(c); d.appendChild(document.createTextNode("×" + G.remaining[i])); rem.appendChild(d);
+  });
+  markFits();
+  // Υπόδειξη・結果
+  const res = $("result");
+  const keys = TOUCH ? "" : " (R: περιστροφή, Enter: επιβεβαίωση, Esc: ακύρωση)";
+  $("replayBar").hidden = !G.replay;
+  document.body.classList.toggle("replaying", !!G.replay);
+  document.body.classList.toggle("over", !!(G.over && !G.replay));
+  syncRecPop();
+  if (G.replay) {
+    const r = G.replay;
+    $("rpNum").textContent = `Κίνηση ${r.ply} / ${r.total}`;
+    const lm = r.last && r.last.p !== undefined ? r.last.p : null;
+    $("rpWho").textContent = lm === null ? "" : lm === h ? "Κίνηση ανθρώπου" : "Κίνηση ΤΝ";
+    $("rpWho").style.color = lm === null ? "" : PCOL[lm];
+    $("rpLeadUp").style.color = PCOL[h]; $("rpLeadDn").style.color = PCOL[1 - h];
+    $("rpPlay").textContent = rpTimer ? "⏸ Παύση" : "⏵ Αυτόματα";
+    $("rpPlay").setAttribute("aria-pressed", rpTimer ? "true" : "false");
+    $("rpPlay").disabled = r.ply === r.total && !rpTimer;
+    $("rpRange").max = r.total; $("rpRange").value = r.ply;
+    $("rpFirst").disabled = $("rpPrev").disabled = r.ply === 0;
+    $("rpNext").disabled = $("rpLast").disabled = r.ply === r.total;
+    drawCurve(r);
+    $("rpNote").textContent = replayNote(r);
+  }
+  if (G.over) {
+    res.hidden = false; res.innerHTML = resultHtml();
+    setHint(G.replay ? "Επανάληψη: τέλος παρτίδας. Πατήστε ◀ για να πάτε πίσω" : "Τέλος παρτίδας. Η ανάλυση των πόντων είναι στην ενότητα αποτελεσμάτων");
+  } else if (G.replay) { res.hidden = true;
+    setHint(`Επανάληψη: μετά την κίνηση ${G.replay.ply}. Πατήστε ◀ ▶ για να πηγαίνετε μία κίνηση τη φορά`);
+  } else { res.hidden = true;
+    if (busy) setHint(thinkingText());
+    else if (G.player !== h) setHint("Σειρά της ΤΝ");
+    else if (pending) setHint(`Περιστρέψτε με το ⟳ ή πατώντας το πλακίδιο. Πατήστε έναν κύκλο για θέση ακολούθου, μετά ✓ Επιβεβαίωση${keys}`);
+    else setHint("Πατήστε ένα πράσινο τετράγωνο για να τοποθετήσετε το πλακίδιο (μπορείτε να το περιστρέψετε μετά)");
+  }
+  const cb = $("coachBox");
+  cb.hidden = !G.last_coach || !!G.replay;
+  if (G.last_coach) cb.textContent = lastCoachText();
+  $("btnRematch").hidden = !G.over || !!G.replay;
+  const nb = $("nextBox"), showNext = !!(G.over && !G.replay);
+  if (showNext && nb.hidden) {  // 出すたびに前回の設定を入れる（Θέσηは前の対局と入れ替えて先後を交互に）
+    $("nSeat").value = String(1 - G.human_seat); $("nLevel").value = $("fLevel").value; $("nCoach").checked = $("fCoach").checked;
+  }
+  nb.hidden = !showNext;
+  if (!showNext) { $("btnEndOpen").hidden = true; if (endDlg.open) endDlg.close(); }
+  else if (!endDlg.open && $("btnEndOpen").hidden && G.record && document.body.dataset.endShown === recordId(G.record)) $("btnEndOpen").hidden = false;
+  document.body.classList.toggle("playing", playing());
+  $("btnNew").classList.toggle("primary", !playing());
+  refreshInfo();
+  layoutMobile();
+  draw();
+}
+// Τέλος παρτίδαςのΣκορ内訳: Πόντοι από στοιχεία που ολοκληρώθηκαν κατά την παρτίδα + Τέλος παρτίδας時のΣκορ（未完成のΠόλη・Δρόμος、Μοναστήρι、Λιβάδι）
+function resultHtml() {
+  const h = G.human_seat, a = 1 - h, d = G.scores[h] - G.scores[a];
+  const E = CarcFeatures.endScores(LIB, G.board, G.end_meeples || []);
+  const rows = [
+    ["Πόντοι από στοιχεία που ολοκληρώθηκαν κατά την παρτίδα", p => G.scores[p] - E.total[p]],
+    ["Τέλος: ημιτελείς πόλεις", p => E.kinds[p].C],
+    ["Τέλος: ημιτελείς δρόμοι", p => E.kinds[p].R],
+    ["Τέλος: μοναστήρια", p => E.kinds[p].M],
+    ["Τέλος: λιβάδια (αγρότες)", p => E.kinds[p].F],
+  ];
+  const tr = (label, f, cls) => `<tr${cls ? ` class="${cls}"` : ""}><td>${label}</td><td>${f(h)}</td><td>${f(a)}</td></tr>`;
+  const verdict = d > 0 ? (G.replay ? "Νίκη ανθρώπου" : "Νικήσατε") : d < 0 ? "Νίκη ΤΝ" : "Ισοπαλία";
+  return `<div class="title">Τελικό: ${G.scores[h]} − ${G.scores[a]} (${verdict})</div>` +
+    `<table><tr><th></th><th style="color:${PCOL[h]}">${G.replay ? "Άνθρωπος" : "Εσείς"}</th><th style="color:${PCOL[a]}">AI</th></tr>` +
+    rows.map(([l, f]) => tr(l, f)).join("") + tr("Σύνολο", p => G.scores[p], "sum") + "</table>" +
+    (G.saved === false ? "" : `<div style="font-size:12px;color:var(--muted);margin-top:4px">Η καταγραφή αποθηκεύτηκε.</div>`) +
+    // 学び（振り返り・再生）を先に、シェアとΚινήσειςの提供はその下に
+    (G.record ? reviewHtml() + againHtml() : "") +
+    (G.record && !G.replay ? bragHtml() : "") +
+    (G.record && G.replay ? shareHtml() : "");
+}
+// 対戦結果をSNSに共有する（X の投稿画面を開くだけ。送信はしない。名前・Κινήσειςは入れない）。
+// X の Web Intent（https://docs.x.com/x-for-websites/post-button/guides/web-intent）: text・url・hashtags（# なし）を URL エンコードして渡す
+const SITE_PLAY = "https://satou-aaaaa.github.io/carcassonne-research/" + (document.documentElement.lang === "ja" ? "" : document.documentElement.lang.toLowerCase() + "/") + "play.html";
+function bragText() {
+  const r = G.record, h = r.human_seat, me = r.scores[h], ai = r.scores[1 - h], lv = levelShort(r.level);
+  if (me > ai) return `Νίκησα την ΤΝ του Carcassonne (${lv}) ${me} − ${ai}! Μπορείτε κι εσείς;`;
+  if (me < ai) return `Έχασα από την ΤΝ του Carcassonne (${lv}) ${me} − ${ai}, με διαφορά ${ai - me} πόντων… Μπορείτε καλύτερα;`;
+  return `Ήρθα ισόπαλος με την ΤΝ του Carcassonne (${lv}) ${me} − ${ai}! Μπορείτε να τη νικήσετε;`;
+}
+const BRAG_TAG = "Carcassonne";
+// 貼るリンク: 結果（点差）×Δύναμη ΤΝごとに別の画像のカードが出るページ（docs/share/<結果>-<強さ>.html）。
+// X のカードは貼った URL の HTML から静的に作られるので、組ごとにページと画像を用意してある
+// （scripts/build_share_pages.py・make_share_cards.mjs、組と文言は web/share_cards.json。しきい値はそちらと同じにする）。
+// 開いたΆνθρωποςはすぐ対戦ページへ移る。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
+const SHARE_CLOSE = 5, SHARE_BIG = 25;
+const SHARE_LEVELS = ["deep","strong","standard","greedy"];
+function shareResult(d) {
+  if (d === 0) return "draw";
+  const side = d > 0 ? "win" : "lose", a = Math.abs(d);
+  return a <= SHARE_CLOSE ? side + "-close" : a >= SHARE_BIG ? side + "-big" : side;
+}
+function bragUrl() {
+  const r = G.record, h = r.human_seat;
+  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY;
+  return SITE_PLAY.replace(/play\.html$/, "share/" + shareResult(r.scores[h] - r.scores[1 - h]) + "-" + r.level + ".html");
+}
+function bragXUrl() {
+  return `https://x.com/intent/tweet?text=${encodeURIComponent(bragText())}&url=${encodeURIComponent(bragUrl())}&hashtags=${encodeURIComponent(BRAG_TAG)}`;
+}
+// X の投稿リンクには画像を付けられない（項目は text・url・hashtags など）ので、この対局の最終盤面そのものは「Αποθήκευση εικόνας ταμπλό」で渡す
+let bragImg = null;  // {id, url}: 対局ごとに1回だけ描く
+function bragCanvas() {
+  const r = G.record, h = r.human_seat, me = r.scores[h], ai = r.scores[1 - h];
+  const xs = G.board.map(b => b.x), ys = G.board.map(b => b.y);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const cols = x1 - x0 + 1, rows = y1 - y0 + 1;
+  const S = Math.max(28, Math.min(80, Math.floor(1000 / Math.max(cols, rows))));
+  const pad = 28, head = 116, foot = 48, W = Math.max(720, cols * S + pad * 2), H = head + rows * S + foot;
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const g = c.getContext("2d"), font = (px, b = "bold ") => `${b}${px}px system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif`;
+  g.fillStyle = "#f4efe4"; g.fillRect(0, 0, W, H);
+  g.fillStyle = "#444"; g.font = font(24); g.textBaseline = "alphabetic";
+  g.fillText(`Carcassonne εναντίον ΤΝ (ΤΝ: ${levelShort(r.level)})`, pad, 42);
+  const verdict = me > ai ? "Νικήσατε" : me < ai ? "Νίκη ΤΝ" : "Ισοπαλία";
+  let x = pad;
+  const put = (t, col, px) => { g.font = font(px); g.fillStyle = col; g.fillText(t, x, 92); x += g.measureText(t).width; };
+  put("Εσείς ", PCOL[h], 30); put(String(me), PCOL[h], 44); put(" − ", "#444", 44); put(String(ai), PCOL[1 - h], 44); put(" AI", PCOL[1 - h], 30);
+  put(`   ${verdict}`, "#444", 26);
+  const ox = Math.round((W - cols * S) / 2), oy = head;
+  for (const b of G.board) g.drawImage(tileCanvas(b.t, b.v), ox + (b.x - x0) * S, oy + (y1 - b.y) * S, S, S);
+  // ミープルは盤と同じ形（meepleGlyph は ctx に描くので、一時的にこの画像へ向ける）
+  const ms = G.end_meeples && G.end_meeples.length ? G.end_meeples : G.meeples, keep = ctx;
+  ctx = g;
+  try {
+    for (const m of ms) {
+      const b = G.board.find(q => q.x === m.x && q.y === m.y); if (!b) continue;
+      const [ax, ay] = anchors(b.t, b.v)[m.piece];
+      meepleGlyph(ox + (m.x - x0 + ax) * S, oy + (y1 - m.y + ay) * S, Math.max(12, S * .3), PCOL[m.player], LIB[b.t].variants[b.v].pieces[m.piece].kind === "F");
+    }
+  } finally { ctx = keep; }
+  g.fillStyle = "#666"; g.font = font(18, ""); g.fillText(SITE_PLAY.replace("https://", ""), pad, H - 18);
+  return c;
+}
+function bragImage() {
+  const id = recordId(G.record);
+  if (!bragImg || bragImg.id !== id) bragImg = {id, url: bragCanvas().toDataURL("image/png")};
+  return bragImg;
+}
+const BRAG_FILE = "carcassonne-result.png";
+function bragHtml() {
+  const sheet = navigator.share ? `<button type="button" id="btnBragShare">Κοινοποίηση μέσω εφαρμογής</button>` : "";
+  return `<div class="brag"><b>Κοινοποιήστε το αποτέλεσμα</b><div class="row"><a class="btnlike" id="btnBragX" href="${bragXUrl()}" target="_blank" rel="noopener">Κοινοποίηση στο X</a>${sheet}` +
+    `<button type="button" id="btnBragSave">Αποθήκευση εικόνας ταμπλό</button></div>` +
+    `<details class="fine"><summary>Τι δημοσιεύεται</summary>Αυτό ανοίγει μόνο την οθόνη ανάρτησης· τίποτα δεν δημοσιεύεται μέχρι να πατήσετε «Δημοσίευση». Περιλαμβάνει μόνο το σκορ, τη δύναμη της ΤΝ και σύνδεσμο σε αυτή τη σελίδα. Ο σύνδεσμος δείχνει μια κάρτα με εικόνα ανάλογα με το αποτέλεσμα, τη διαφορά και τη δύναμη της ΤΝ (28 είδη). Για να δείξετε το τελικό ταμπλό αυτής της παρτίδας, επισυνάψτε την αποθηκευμένη εικόνα στην ανάρτησή σας.</details></div>`;
+}
+function bragShare() {
+  navigator.share({text: bragText() + " #" + BRAG_TAG, url: bragUrl()}).catch(() => {});  // 閉じただけなら何もしない
+}
+function bragSave() {
+  const link = document.createElement("a");
+  link.href = bragImage().url; link.download = BRAG_FILE;
+  document.body.appendChild(link); link.click(); link.remove();
+}
+// Τέλος παρτίδαςの振り返り: 初心者モードの採点（G.review）から、いい手の数・損のΣύνολο・損の大きかった手を出す。
+// 手を押すと、その手を置いた直後の盤から再生する（再生欄にAIの最善手が紫の点線で出る）
+const REVIEW_TOP = 3;
+function reviewHtml() {
+  const more = `<div class="learn">Μάθετε περισσότερα: <a href="learn/ai_tips.html">Συμβουλές της δυνατής ΤΝ</a> · <a href="learn/quiz.html">Κουίζ επόμενης κίνησης</a> · <a href="learn/strategy.html">Οδηγός στρατηγικής</a></div>`;
+  const rv = G.review;
+  if (!rv) return `<div class="review"><b>Ανασκόπηση</b><br>Με το «Επανάληψη αυτής της παρτίδας» η ΤΝ βαθμολογεί κάθε κίνηση. Παίξτε με τη λειτουργία αρχαρίου ενεργή και οι πιο ακριβές κινήσεις σας θα εμφανίζονται εδώ.${more}</div>`;
+  const scored = rv.filter(r => r.loss !== null);
+  if (!scored.length) return `<div class="review"><b>Ανασκόπηση</b><br>Δεν βαθμολογήθηκε καμία κίνηση.${more}</div>`;
+  const good = scored.filter(r => r.loss < 1).length;
+  const total = Math.round(scored.reduce((t, r) => t + r.loss, 0));
+  const top = scored.filter(r => r.loss >= 1).sort((a, b) => b.loss - a.loss || a.ply - b.ply).slice(0, REVIEW_TOP);
+  const put = b => b.kind ? `ακόλουθος: ${b.kind}` : "χωρίς ακόλουθο";
+  const items = top.map(r => `<li><button type="button" class="rvGo" data-ply="${r.ply}">Εμφάνιση κίνησης ${r.ply}</button>Χάθηκαν περίπου ${r.loss.toFixed(0)} πόντοι. Η ΤΝ: ${put(r.best)}.</li>`).join("");
+  // 損の大きかった手で、AIが勧めた置き方の傾向（2手以上そろったときだけ）
+  const kinds = {};
+  for (const r of scored.filter(r => r.loss >= 2)) { const k = put(r.best); kinds[k] = (kinds[k] || 0) + 1; }
+  const [tk, tn] = Object.entries(kinds).sort((a, b) => b[1] - a[1])[0] || ["", 0];
+  const trend = tn >= 2 ? `<br>Στις ακριβές κινήσεις σας, η ΤΝ διάλεγε συχνότερα «${tk}» (${tn} κινήσεις).` : "";
+  return `<div class="review"><b>Ανασκόπηση</b> (εκτίμηση ΤΝ)<br>Από τις ${scored.length} κινήσεις που βαθμολογήθηκαν, οι ${good} ήταν περίπου τόσο καλές όσο η καλύτερη της ΤΝ. Συνολική απώλεια: περίπου ${total} πόντοι.${trend}` +
+    (items ? `<div class="sub">Οι πιο ακριβές κινήσεις (πατήστε για επανάληψη από το ταμπλό αμέσως μετά την κίνηση)</div><ol>${items}</ol>` : `<br>Καμία μεγάλη απώλεια.`) + more + `</div>`;
+}
+// 送った対局はこのブラウザに覚えておき、同じ対局を何度も送らないように「送信済み」と出す（PR: 重複送信を防ぐ）。
+// 受け取る側も同じ対局（山札・指し手・ΆνθρωποςのΘέσηが同じ）は1局にまとめる（src/carcassonne/human_games.py の key）。
+const SENT_KEY = "cc_sent_games", SENT_MAX = 300;
+function recordId(rec) {
+  const s = JSON.stringify([rec.deck, rec.moves, rec.human_seat]);
+  let a = 0x811c9dc5, b = 0;
+  for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 16777619) >>> 0; b = (Math.imul(b, 31) + c) >>> 0; }
+  return a.toString(36) + "." + b.toString(36);
+}
+function sentGames() { try { const m = JSON.parse(store.get(SENT_KEY) || "{}"); return m && typeof m === "object" && !Array.isArray(m) ? m : {}; } catch (e) { return {}; } }
+function sentVia(rec) { return rec ? sentGames()[recordId(rec)] || null : null; }
+function markSent(rec, via) {
+  const m = sentGames();
+  m[recordId(rec)] = {t: Date.now(), via};
+  const keep = Object.entries(m).sort((x, y) => y[1].t - x[1].t).slice(0, SENT_MAX);
+  store.set(SENT_KEY, JSON.stringify(Object.fromEntries(keep)));
+}
+// Τέλος παρτίδας後の「Κινήσειςを送る」欄。Google フォーム（アカウント不要）は設定があるときだけ出す（data/human_games_form.json）
+// sent はこの対局を送ったときの記録（markSent）。送った対局は「送信済み」の欄にする
+// Τέλος παρτίδαςしたら、Κινήσειςを研究に送る欄（Google フォーム）を右の欄（スマホは盤の下の欄）の一番上に出す。どの端末でもスクロールせずに見える
+// （2026-12 satou「Κινήσειςを送る仕組みを一番見やすく」）。公開されること・任意・名前が出ないことは送る前に同じ欄で示す（shareHtml）
+let recSeen = null;  // ふわっと出す動きは対局ごとに1回だけ
+function syncRecPop() {
+  const box = $("recPop");
+  const id = G && G.over && G.record && !G.replay ? recordId(G.record) : null;
+  if (!id) { box.hidden = true; box.innerHTML = ""; return; }
+  box.className = recSeen !== id ? "fresh" : ""; recSeen = id;
+  box.innerHTML = shareHtml(); box.hidden = false;
+}
+// 応援（Ko-fi）はΤέλος παρτίδαςの窓の下に控えめな1行。公開ページ（#home が出る版）だけ。✕ でその対局のあいだはΚλείσιμο
+const KOFI_URL = "https://ko-fi.com/satouaaaaa";
+let kofiClosed = null;
+function kofiHtml() {
+  const home = $("home");
+  if (!home || getComputedStyle(home).display === "none" || kofiClosed === recordId(G.record)) return "";
+  return `<div class="kofi" id="kofiBox"><span class="txt">Σας άρεσε; Η στήριξη του ιστότοπου είναι πάντα ευπρόσδεκτη</span>` +
+    `<a class="btnlike" id="btnKofi" href="${KOFI_URL}" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>&nbsp;Στήριξη στο Ko-fi</a>` +
+    `<button type="button" id="btnKofiHide" aria-label="Κλείσιμο σημείωσης" title="Κλείσιμο σημείωσης">✕</button></div>`;
+}
+// ご意見・不具合のお知らせ（全ゲーム共通の Google フォーム。名前・メールは聞かない）。
+// 付属情報の欄に、直すときに要る対局の情報（言語・Δύναμη ΤΝ・点・対局の番号・画面の大きさ）を入れておく
+const FEEDBACK = window.PLAY_DATA ? window.PLAY_DATA.feedback : null;
+function feedbackUrl() {
+  const parts = ["play", document.documentElement.lang];
+  if (G && G.record) {
+    const h = G.human_seat;
+    parts.push(`AI ${G.record.level}`, `${G.scores[h]}-${G.scores[1 - h]}`, `game ${recordId(G.record)}`);
+  }
+  parts.push(`${innerWidth}x${innerHeight}`);
+  return `${FEEDBACK.url}&${FEEDBACK.info}=${encodeURIComponent(parts.join(" / "))}`;
+}
+function feedbackHtml() {
+  const home = $("home");
+  if (!FEEDBACK || !home || getComputedStyle(home).display === "none") return "";
+  return `<p class="fbline"><a id="btnFeedback" href="${feedbackUrl()}" target="_blank" rel="noopener"><span aria-hidden="true">💬</span>&nbsp;Στείλτε σχόλια ή αναφέρετε σφάλμα (χωρίς όνομα ή email· η φόρμα είναι στα ιαπωνικά, αλλά μπορείτε να γράψετε σε οποιαδήποτε γλώσσα)</a></p>`;
+}
+if (FEEDBACK && $("homeFb")) {
+  const a = $("homeFb");
+  a.hidden = false;
+  a.addEventListener("click", () => { a.href = feedbackUrl(); });
+  a.href = feedbackUrl();
+}
+function againHtml() {
+  return `<div class="row again"><button type="button" id="btnReplayThis">Επανάληψη αυτής της παρτίδας</button><button type="button" id="btnLinkThis">Αντιγραφή συνδέσμου επανάληψης</button></div>`;
+}
+function shareHtml(sent = sentVia(G && G.record)) {
+  if (sent) {
+    // 送る画面を開いたあと。送信を押したかどうかはページからは分からないので、押さずに閉じたときのために開き直しは残す
+    const reopen = sent.via === "form" && REC_FORM ? `<button type="button" id="btnFormRec">Ξανά άνοιγμα της σελίδας αποστολής</button>`
+      : `<button type="button" id="btnSendRec">Ξανά άνοιγμα της σελίδας αποστολής</button>`;
+    return `<div class="share"><div class="sent" id="sentNote"><b>✓ Ανοίξατε τη σελίδα αποστολής για αυτή την παρτίδα. Ευχαριστούμε για τη βοήθεια!</b><br>Αν πατήσατε εκεί «Υποβολή», έχει ήδη φτάσει. Αρκεί να στείλετε μια παρτίδα μία φορά.</div>` +
+      `<div class="row">${reopen}<button type="button" id="btnSaveRec">Αποθήκευση σε αρχείο</button></div>` +
+      `Ανοίξτε την ξανά μόνο αν την κλείσατε χωρίς να υποβάλετε. Αν τη στείλετε δύο φορές κατά λάθος, κανένα πρόβλημα: η ίδια παρτίδα μετρά μόνο μία φορά.</div>`;
+  }
+  const form = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">Αποδοχή όρων και αποστολή (χωρίς λογαριασμό)</button>` : "";
+  return `<div class="share"><b>Αν θέλετε, αφήστε μας να χρησιμοποιήσουμε την παρτίδα σας για έρευνα (προαιρετικό)</b><br>Οι παρτίδες με ανθρώπους μάς βοηθούν να βρούμε τις αδυναμίες της ΤΝ και να την εκπαιδεύσουμε. Χωρίς αποστολή, μπορείτε να παίζετε και να ξαναβλέπετε όπως πριν.` +
+    `<p class="pubnote">Οι παρτίδες που στέλνετε δημοσιεύονται στη σελίδα <a href="research/games.html" target="_blank" rel="noopener">Παρτίδες παικτών</a> και γίνονται δεδομένα που μπορεί να δει και να χρησιμοποιήσει ο καθένας (CC BY 4.0). Δεν εμφανίζονται ονόματα, αλλά οι παρτίδες δεν αφαιρούνται αργότερα. Πριν στείλετε, διαβάστε τους <a href="terms.html" target="_blank" rel="noopener">Όρους χρήσης και δεδομένα</a>.</p>` +
+    `<div class="row">${form}<button type="button" id="btnSendRec">Αποδοχή όρων και αποστολή μέσω GitHub</button><button type="button" id="btnSaveRec">Αποθήκευση σε αρχείο</button></div>` +
+    `<details class="fine"><summary>Τι στέλνεται και πώς</summary>Στέλνονται μόνο η σειρά πλακιδίων, οι κινήσεις, οι πόντοι και το επίπεδο της ΤΝ· το όνομά σας δεν περιλαμβάνεται. Ελέγξτε το περιεχόμενο στη σελίδα που ανοίγει και μετά πατήστε το κουμπί υποβολής της.` +
+    (REC_FORM ? ` Το «Αποδοχή όρων και αποστολή» χρησιμοποιεί φόρμα Google: δεν χρειάζεται λογαριασμός ή email.` : "") +
+    ` Η αποστολή μέσω GitHub κάνει δημόσια την καταγραφή και το όνομα του λογαριασμού σας. Η αποθήκευση σε αρχείο την κρατά στη συσκευή σας χωρίς να στέλνει τίποτα.</details></div>`;
+}
+const REC_FORM = window.PLAY_DATA ? window.PLAY_DATA.form : null;
+function recordFormUrl() { return `${REC_FORM.url}?usp=pp_url&${REC_FORM.entry}=${encodeURIComponent(recordJson())}`; }
+// Κινήσειςの送り先（Issue の画面を内容入りで開く。受け取りは .github/workflows/human-games.yml）
+const REC_REPO = "https://github.com/satou-aaaaa/carcassonne-research";
+function recordJson() { return JSON.stringify(G.record); }
+function recordIssueUrl() {
+  const r = G.record, h = r.human_seat, a = 1 - h;
+  const title = `[Καταγραφή παρτίδας] ${r.scores[h]} − ${r.scores[a]} (ΤΝ: ${r.level})`;
+  const body = "<!-- carcassonne-game-record -->\nΚαταγραφή παρτίδας από τη σελίδα παιχνιδιού, για την εκπαίδευση της ΤΝ και την αναζήτηση των αδυναμιών της.\nΟι καταγραφές που στέλνονται δημοσιεύονται στη σελίδα Παρτίδες παικτών (https://satou-aaaaa.github.io/carcassonne-research/el/research/games.html) ως δεδομένα που μπορεί να χρησιμοποιήσει ο καθένας με CC BY 4.0. Στέλνω αυτή την καταγραφή αποδεχόμενος τους όρους (https://satou-aaaaa.github.io/carcassonne-research/el/terms.html).\n\n```json\n" + recordJson() + "\n```\n";
+  return `${REC_REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+}
+function onResultClick(e) {
+  if (!G || !G.record) return;
+  // 送る画面を開いたら「送信済み」に切り替える（同じ対局を続けて何度も送らないように）
+  const sendVia = e.target.id === "btnFormRec" ? "form" : e.target.id === "btnSendRec" ? "github" : null;
+  if (sendVia) {
+    window.open(sendVia === "form" ? recordFormUrl() : recordIssueUrl(), "_blank", "noopener");
+    markSent(G.record, sendVia);
+    $("result").innerHTML = resultHtml(); syncRecPop();
+    const note = $("sentNote"); if (note) note.scrollIntoView({block: "nearest"});
+  }
+  // 再生は盤の上で見るので、スマホ（盤がページの上にある）では上まで戻す
+  const toBoard = () => window.scrollTo({ top: 0, behavior: "smooth" });
+  if (e.target.id === "btnBragShare") bragShare();
+  if (e.target.id === "btnBragSave") bragSave();
+  if (e.target.id === "btnKofiHide") { kofiClosed = recordId(G.record); $("endKofi").innerHTML = ""; }
+  if (e.target.id === "btnReplayThis") { replayOpen(G.record, 0); toBoard(); }
+  if (e.target.classList.contains("rvGo")) { replayOpen(G.record, +e.target.dataset.ply); toBoard(); }
+  if (e.target.id === "btnLinkThis") copyReplayLink(G.record, e.target);
+  if (e.target.id === "btnSaveRec") {
+    const url = URL.createObjectURL(new Blob([recordJson() + "\n"], {type: "application/json"}));
+    const link = document.createElement("a");
+    link.href = url; link.download = `carcassonne-game-${G.seed}-${G.human_seat}.json`;
+    document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+}
+$("result").addEventListener("click", onResultClick);
+endDlg.addEventListener("click", onResultClick);  // Τέλος παρτίδαςの窓の中のΚινήσειςを送る欄・応援の1行
+// スマホ: 盤の高さを「画面 − Ενέργειες欄（Σκορ・Πλακίδιο που τραβήχτηκε）」にする
+function layoutMobile() {
+  const mob = matchMedia("(max-width: 760px)").matches;
+  // 再生中は ◀ ▶・グラフ・説明文までを1画面に入れる（評価の切り替え・リンクのボタンは下へ送る）
+  const rb = $("replayBar"), rp = rb.hidden ? 0 : $("rpNote").getBoundingClientRect().bottom - rb.getBoundingClientRect().top + 8;
+  const barh = mob ? $("scoreSec").offsetHeight + $("tileSec").offsetHeight + $("botNav").offsetHeight + rp + 30 : 0;
+  const cur = document.documentElement.style.getPropertyValue("--barh");
+  if (mob && cur !== barh + "px") {
+    document.documentElement.style.setProperty("--barh", barh + "px");
+    const r = cv.getBoundingClientRect();
+    if (cv.width !== Math.round(r.width * devicePixelRatio) || cv.height !== Math.round(r.height * devicePixelRatio)) { cv.width = r.width * devicePixelRatio; cv.height = r.height * devicePixelRatio; }
+  }
+}
+// Ιστορικό κινήσεωνの行を押すと、そのマスを示す
+$("log").addEventListener("click", e => {
+  const d = e.target.closest("div[data-x]");
+  if (!d || !G) return;
+  const x = +d.dataset.x, y = +d.dataset.y;
+  const r = cv.getBoundingClientRect();
+  if (cellLeft(x) < 0 || cellTop(y) < 0 || cellLeft(x) + view.s > r.width || cellTop(y) + view.s > r.height)
+    { viewAnim = {from: {...view}, to: {s: view.s, ox: r.width/2 - (x + .5)*view.s, oy: r.height/2 + (y - .5)*view.s}, t0: performance.now()}; }
+  addAnim({type: "ping", x, y, dur: 1600});
+  if (matchMedia("(max-width: 760px)").matches) $("stage").scrollIntoView({behavior: "smooth"});
+});
+
+// ---------- 新規対局 ----------
+const dlg = $("dlg");
+const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* 保存できなくても続ける */ } } };
+// 記録（Κινήσεις・残りタイル・Κανόνες）のタブ。選んだタブを覚える。隠れている欄（空のΚινήσεις・Τέλος παρτίδας後の残りタイル）のタブは出さない
+var TABS = {log: "logSec", remain: "remainSec", rules: "rulesSec"};
+var curTab = TABS[store.get("cc_tab")] ? store.get("cc_tab") : "log";
+function syncTabs() {
+  if (!TABS) return;  // ページの読み込みの途中（下の var より前に呼ばれたとき）
+  let t = curTab;
+  if ($(TABS[t]).hidden) t = Object.keys(TABS).find(k => !$(TABS[k]).hidden) || t;
+  for (const [k, id] of Object.entries(TABS)) {
+    const b = document.querySelector(`#infoTabs [data-tab="${k}"]`);
+    b.hidden = $(id).hidden; b.setAttribute("aria-selected", k === t ? "true" : "false");
+    $(id).classList.toggle("off", k !== t);
+  }
+}
+function setTab(t) { curTab = t; store.set("cc_tab", t); syncTabs(); }
+$("infoTabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) setTab(b.dataset.tab); });
+syncTabs();
+// スマホの下のボタン列
+const showTab = t => { setTab(t); $("infoTabs").scrollIntoView({behavior: "smooth", block: "start"}); };
+$("navHint").onclick = () => $("btnHint").click();
+$("navBack").onclick = () => $("btnBack").click();
+$("navLog").onclick = () => showTab("log");
+$("navRemain").onclick = () => showTab("remain");
+$("navMenu").onclick = () => $("newRow").scrollIntoView({behavior: "smooth", block: "center"});
+$("btnNew").onclick = () => {
+  $("fSeed").value = Math.floor(Math.random()*1e6);
+  // 対局の途中なら、消えることを知らせ、Ακύρωσηを選んだ状態で開く（「Επιβεβαίωση」のつもりの押し間違いで対局を消さない）
+  // Επανάληψη中でも、裏に途中の対局が残っていれば同じ（Διακοπή επανάληψηςと戻るが、新しく始めると消える）
+  const mid = playing() || liveKept;
+  $("newWarn").hidden = !mid;
+  dlg.showModal();
+  if (mid) $("btnCancel").focus();
+};
+$("btnRand").onclick = () => $("fSeed").value = Math.floor(Math.random()*1e6);
+$("btnCancel").onclick = () => dlg.close();
+$("newForm").addEventListener("submit", () => {
+  lastForm = {name: $("fName").value, seed: +$("fSeed").value, human_seat: +$("fSeat").value, level: $("fLevel").value, coach: $("fCoach").checked};
+  store.set("cc_name", lastForm.name); store.set("cc_level", lastForm.level); store.set("cc_coach", lastForm.coach ? "1" : "0");
+  start(lastForm);
+});
+// Τέλος παρτίδαςの欄の「次の対局」: 選んだΘέση・強さ・初心者モードで、新しい山札から始める（窓の設定にも同じ値を入れる）
+function nextToForm() { $("fSeat").value = $("nSeat").value; $("fLevel").value = $("nLevel").value; $("fCoach").checked = $("nCoach").checked; }
+$("nextBox").addEventListener("submit", e => {
+  e.preventDefault(); nextToForm(); endDlg.close();
+  $("fSeed").value = Math.floor(Math.random()*1e6);
+  $("newForm").requestSubmit();
+});
+$("btnNextMore").onclick = () => { nextToForm(); endDlg.close(); $("btnNew").click(); };
+$("btnRematch").onclick = () => start({...lastForm, human_seat: 1 - lastForm.human_seat});
+// ---------- Επανάληψη（公開ページのみ。web/play_local.js の ReplayGame） ----------
+// Τέλος παρτίδαςした自分の対局はこのブラウザに最近の20局まで残す（名前は入れない。Κινήσειςの形は play_local.js の gameRecord）
+const RECENT_KEY = "cc_recent_games", RECENT_MAX = 20;
+function recentGames() { try { const a = JSON.parse(store.get(RECENT_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+function rememberGame(rec) {
+  const id = JSON.stringify([rec.deck, rec.moves]);
+  const list = recentGames().filter(g => JSON.stringify([g.rec.deck, g.rec.moves]) !== id);
+  list.unshift({t: Date.now(), rec});
+  store.set(RECENT_KEY, JSON.stringify(list.slice(0, RECENT_MAX)));
+}
+// 再生リンク: play.html#rec=<Κινήσειςの JSON を base64url>。サーバーに送らず、リンクを開いたΆνθρωποςのブラウザで再生する
+function recordToHash(rec) {
+  const bytes = new TextEncoder().encode(JSON.stringify(rec));
+  let bin = ""; for (const b of bytes) bin += String.fromCharCode(b);
+  return "rec=" + btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function recordFromHash(s) {
+  const bin = atob(s.replace(/-/g, "+").replace(/_/g, "/"));
+  return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
+}
+async function copyReplayLink(rec, btn) {
+  const url = location.href.split("#")[0] + "#" + recordToHash(rec);
+  const old = btn.textContent;
+  try { await navigator.clipboard.writeText(url); btn.textContent = "Αντιγράφηκε"; }
+  catch (e) { prompt("Αντιγραφή συνδέσμου", url); return; }
+  setTimeout(() => { btn.textContent = old; }, 1500);
+}
+// 送ってもらったΚινήσεις（scripts/human_games.py report が docs/human_games/ に100局ずつ書く。英語版 docs/en/ からは一つ上）
+const PUBLIC_GAMES = document.documentElement.lang !== "ja" ? "../human_games/" : "human_games/";
+const PUBLIC_CHUNK = 100;  // src/carcassonne/human_games.py の CHUNK と同じ
+let liveKept = false;  // Επανάληψη中、裏に途中の対局が残っているか（Διακοπή επανάληψηςと戻る）
+let replayRec = null;  // 再生中のΚινήσεις（再生リンク用）。play_local.js は検査済みのΚινήσειςしか開かない
+async function replayOpen(record, ply) {
+  const keep = G;
+  busy = true; G = null; anims = []; pending = null; draw();
+  rpStop();
+  try { const v = await api("/api/replay", {record, ply}); liveKept = !!v.live_kept; setState(v); replayRec = record; fitAll(false, G.replay.last && [G.replay.last]); setTimeout(replayAnalyze, 0); }
+  catch (err) { alert("Δεν άνοιξε η καταγραφή παρτίδας: " + err.message); if (keep) setState(keep); }
+  busy = false; refresh();
+}
+// 強さの名前の短い形（「最強（…）」の括弧の中を省く）
+function levelShort(k) { return String(LEVELS[k] || k).split(/[\uFF08(]/)[0].trim(); }
+function showRecent() {
+  const list = recentGames(), box = $("recList");
+  box.innerHTML = "";
+  if (!list.length) box.textContent = "Καμία ακόμη (οι ολοκληρωμένες παρτίδες φυλάσσονται εδώ)";
+  for (const g of list) {
+    const r = g.rec, h = r.human_seat, b = document.createElement("button");
+    b.type = "button";
+    b.textContent = `${new Date(g.t).toLocaleString()}  ${r.scores[h]} − ${r.scores[1 - h]} (ΤΝ: ${levelShort(r.level)})`;
+    b.onclick = () => { $("recDlg").close(); replayOpen(r, 0); };
+    box.appendChild(b);
+  }
+  $("recDlg").showModal();
+}
+// 形勢の線（ReplayGame.curve）と今の手数の印
+// 0 の線より上（Άνθρωποςのリード）はΆνθρωποςの色、下（AIのリード）はAIの色で塗り、どちらが優勢かを色で見せる
+function drawCurve(r) {
+  const c = r.curve || [], n = Math.max(1, c.length - 1), m = Math.max(10, ...c.map(Math.abs));
+  const X = i => (i / n) * 300, Y = d => 30 - (d / m) * 27;
+  const h = G.human_seat, pts = c.map((d, i) => `${X(i).toFixed(1)},${Y(d).toFixed(1)}`).join(" ");
+  const area = c.length ? `0,30 ${pts} ${X(c.length - 1).toFixed(1)},30` : "";
+  const cx = X(r.ply).toFixed(1), cy = c.length > r.ply ? Y(c[r.ply]).toFixed(1) : 30;
+  $("rpGraph").innerHTML =
+    `<defs><clipPath id="rpUp"><rect x="0" y="0" width="300" height="30"/></clipPath><clipPath id="rpDn"><rect x="0" y="30" width="300" height="30"/></clipPath></defs>` +
+    `<polygon points="${area}" fill="${PCOL[h]}" fill-opacity=".28" clip-path="url(#rpUp)"/>` +
+    `<polygon points="${area}" fill="${PCOL[1 - h]}" fill-opacity=".28" clip-path="url(#rpDn)"/>` +
+    `<line class="zero" x1="0" y1="30" x2="300" y2="30"/>` +
+    `<polyline class="line" points="${pts}"/>` +
+    `<line class="cur" x1="${cx}" y1="0" x2="${cx}" y2="60"/>` +
+    `<ellipse cx="${cx}" cy="${cy}" rx="3.2" ry="5" fill="var(--coach)"/>`;
+}
+$("rpGraph").addEventListener("click", e => {
+  if (!G || !G.replay) return;
+  rpStop();
+  const b = e.currentTarget.getBoundingClientRect();
+  replayGoto(Math.round((e.clientX - b.left) / b.width * G.replay.total));
+});
+// 今の手の採点の説明
+let rpThinking = false;
+function replayNote(r) {
+  const d = r.curve ? r.curve[r.ply] : 0;
+  const ds = (d > 0 ? "+" : "") + d;
+  const now = r.curve ? `Προβλεπόμενη διαφορά ${ds} (για τον άνθρωπο). ` : "";
+  if (!r.ply || !$("rpEval").checked) return now;
+  const a = r.analysis;
+  if (!a) return now + (rpThinking ? "Η ΤΝ εξετάζει αυτή την κίνηση…" : "");
+  const who = a.human ? "Άνθρωπος" : "AI", b = a.best;
+  const put = b.kind ? `ακόλουθος: ${b.kind}` : "χωρίς ακόλουθο";
+  const ai = `η ΤΝ θα έπαιζε στο μωβ διάστικτο τετράγωνο, ${put}`;
+  if (a.loss === null) return now + `Αυτή η κίνηση (${who}): η ΤΝ σχεδόν δεν την εξέτασε· ${ai}.`;
+  if (a.loss < 1) return now + `Αυτή η κίνηση (${who}): περίπου τόσο καλή όσο η καλύτερη της ΤΝ. Μπράβο.`;
+  return now + `Αυτή η κίνηση (${who}): περίπου ${a.loss.toFixed(0)} πόντοι χειρότερη από την καλύτερη της ΤΝ κατά την εκτίμησή της· ${ai}.`;
+}
+// 今の手の採点を頼む（シャラクソンヌで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
+async function replayAnalyze() {
+  if (!G || !G.replay || !G.replay.ply || G.replay.analysis || !$("rpEval").checked) return;
+  const ply = G.replay.ply;
+  rpThinking = true; refresh();
+  try {
+    const v = await api("/api/replay_analyze", {ply});
+    if (v && G && G.replay && G.replay.ply === ply) setState(v);
+  } catch (err) { /* 調べられなくても再生は続ける */ }
+  rpThinking = false;
+  if (G && G.replay) { refresh(); if (G.replay.ply !== ply) replayAnalyze(); }
+}
+$("rpEval").onchange = () => { store.set("cc_rp_eval", $("rpEval").checked ? "1" : "0"); refresh(); replayAnalyze(); };
+async function replayGoto(ply) {
+  if (!G || !G.replay || busy) return;
+  ply = Math.max(0, Math.min(G.replay.total, ply));
+  if (ply === G.replay.ply) return;
+  setState(await api("/api/replay_goto", {ply}));
+  if (G.replay.last) { ensureVisible([G.replay.last], [G.replay.last]); addAnim({type: "ping", x: G.replay.last.x, y: G.replay.last.y, dur: 1200}); }
+  if (!rpThinking) replayAnalyze();
+}
+// 自動再生: 1手ずつ進め、盤で今の手を見る間を取る（評価を出すときは採点が終わるのを待ってから次へ）
+const RP_STEP_MS = 1600;
+function rpStop() { if (rpTimer) { clearTimeout(rpTimer); rpTimer = null; if (G && G.replay) refresh(); } }
+function rpTick() {
+  if (!G || !G.replay || G.replay.ply >= G.replay.total) { rpStop(); return; }
+  if (busy || (rpThinking && $("rpEval").checked)) { rpTimer = setTimeout(rpTick, 300); return; }
+  replayGoto(G.replay.ply + 1).then(() => { if (rpTimer) rpTimer = G.replay.ply >= G.replay.total ? (rpStop(), null) : setTimeout(rpTick, RP_STEP_MS); });
+}
+async function rpToggle() {
+  if (rpTimer) return rpStop();
+  if (!G || !G.replay) return;
+  rpTimer = -1; refresh();  // 押したらすぐ「停止」に変える
+  if (G.replay.ply >= G.replay.total) await replayGoto(0);
+  if (rpTimer === -1) rpTimer = setTimeout(rpTick, 400);
+}
+$("rpPlay").onclick = rpToggle;
+$("rpFirst").onclick = () => { rpStop(); replayGoto(0); };
+$("rpPrev").onclick = () => { rpStop(); replayGoto(G.replay.ply - 1); };
+$("rpNext").onclick = () => { rpStop(); replayGoto(G.replay.ply + 1); };
+$("rpLast").onclick = () => { rpStop(); replayGoto(G.replay.total); };
+$("rpRange").oninput = e => { rpStop(); replayGoto(+e.target.value); };
+$("btnOpenRec").onclick = showRecent;
+$("btnRecFile").onclick = () => { $("recDlg").close(); $("recFile").click(); };
+$("rpLink").onclick = e => replayRec && copyReplayLink(replayRec, e.target);
+$("rpClose").onclick = async () => {
+  rpStop(); clearHash(); replayRec = null; liveKept = false; const st = await api("/api/replay_close");
+  if (st) { setState(st); fitAll(false, G.last_ai && [G.last_ai]); }
+  else { G = null; $("replayBar").hidden = $("result").hidden = true; document.body.classList.remove("replaying"); setHint("Πατήστε «Νέα παρτίδα»"); draw(); $("btnNew").click(); }
+};
+$("recFile").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = "";
+  if (!f) return;
+  try { await replayOpen(JSON.parse(await f.text()), 0); } catch (err) { alert("Δεν διαβάστηκε η καταγραφή παρτίδας: " + err.message); }
+};
+// play.html#replay=3（送ってもらった対局の3局目）、#replay=3&ply=20 で20手目から、#rec=…（再生リンク）
+async function openFromHash() {
+  if (!window.LOCAL_API) return false;
+  const m = location.hash.match(/replay=(\d+)(?:&ply=(\d+))?/), r = location.hash.match(/rec=([A-Za-z0-9_-]+)/);
+  if (!m && !r) return false;
+  try {
+    let rec;
+    if (r) rec = recordFromHash(r[1]);
+    else {
+      const n = +m[1] - 1, games = await fetch(`${PUBLIC_GAMES}${Math.floor(n / PUBLIC_CHUNK)}.json`)
+        .then(x => x.ok ? x.json() : []).catch(() => []);
+      rec = games[n % PUBLIC_CHUNK];
+      if (!rec) throw new Error(`Δεν υπάρχει παρτίδα ${m[1]}`);
+    }
+    await replayOpen(rec, m && m[2] ? +m[2] : 0);
+  } catch (err) { alert("Δεν άνοιξε η καταγραφή παρτίδας: " + err.message); return false; }
+  return !!(G && G.replay);
+}
+window.addEventListener("hashchange", openFromHash);
+function clearHash() { if (location.hash) history.replaceState(null, "", location.pathname + location.search); }
+async function start(form) {
+  clearHash(); replayRec = null; liveKept = false;
+  lastForm = form; busy = true; G = null; inflight = null; anims = []; stopThinking(); setHint("Προετοιμασία παρτίδας… (αν παίζει πρώτη η ΤΝ, διαλέγει την πρώτη της κίνηση)"); draw();
+  try { setState(await api("/api/new", form)); fitAll(false); }
+  catch (err) { alert(err.message); }
+  busy = false; refresh();
+  $("fSeat").value = String(lastForm.human_seat);
+}
+async function init() {
+  const lib = await api("/api/tiles"); LIB = lib.tiles; LEVELS = lib.levels;
+  const off = lib.unavailable || {};  // この端末では選べない強さ（理由を選択肢に添える）
+  for (const [k, v] of Object.entries(LEVELS)) { const o = document.createElement("option"); o.value = k; o.textContent = v + (off[k] || ""); o.disabled = !!off[k]; $("fLevel").appendChild(o); $("nLevel").appendChild(o.cloneNode(true)); }
+  // 初めてのΆνθρωπος向けに「やさしい」と初心者モードを既定にする（前回の選択があればそれ）
+  const lv = store.get("cc_level");
+  $("fLevel").value = lv && LEVELS[lv] && !off[lv] ? lv : (LEVELS.greedy ? "greedy" : Object.keys(LEVELS)[0]);
+  setAreas(store.get("cc_areas") === "1");
+  // 「読み」はシャラクソンヌを動かせる端末だけ（押したときに網を読み込む）
+  $("btnRead").hidden = !(window.DEEP_READ && LEVELS.deep && !off.deep);
+  if (!$("btnRead").hidden && store.get("cc_read") === "1") setRead(true);
+  if (store.get("cc_coach") !== null) $("fCoach").checked = store.get("cc_coach") === "1";
+  $("fName").value = store.get("cc_name") || "";
+  $("btnOpenRec").hidden = !window.LOCAL_API;
+  if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
+  if (await openFromHash()) return;
+  const st = await api("/api/state");
+  if (st) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach}; setState(st); fitAll(false); }
+  else { setHint("Πατήστε «Νέα παρτίδα»"); $("btnNew").click(); }
+}
+window.addEventListener("resize", resize);
+resize(); init();
+</script>
+</body>
+</html>

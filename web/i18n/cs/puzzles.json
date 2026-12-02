@@ -1,0 +1,316 @@
+{
+ "s0t48": {
+  "src": "a2ad5aefb9f1",
+  "title": "Uzavřít město, nebo cestu?",
+  "prompt": "Hrajete za modrého. Vytáhli jste kartu s okrajem města a křižovatkou. Touto kartou můžete uzavřít buď své město, nebo svou cestu.",
+  "explain": [
+   "Správně je uzavřít město, kde máte dvě figurky. Včetně položené karty vznikne město z 8 karet se 2 erby, které ve chvíli uzavření dá (8 + 2) × 2 = 20 bodů. Navíc se vrátí obě figurky.",
+   "Ostatní tři tahy pokládají kartu na stejné pole v jiném natočení. Každý uzavře cestu ze 3 karet na 4 karty, za 4 body.",
+   "Uzavření města dá na konci hry 3 body i sedlákovi na sousední louce (zde červenému). I po odečtení je uzavření města mnohem lepší."
+  ],
+  "lesson": "Když můžete uzavřít víc věcí, nejdřív porovnejte body. Uzavřené město dává 2 za kartu (a 2 za erb); cesta 1 za kartu.",
+  "notes": [
+   "Město z 8 karet se uzavře za 20 bodů. Obě figurky se vrátí.",
+   "Cesta se uzavře za 4 body. Velké město zůstane neuzavřené.",
+   "Cesta se uzavře za 4 body. Velké město zůstane neuzavřené.",
+   "Cesta se uzavře za 4 body. Velké město zůstane neuzavřené."
+  ]
+ },
+ "s18t15": {
+  "src": "383f41c411b2",
+  "title": "Město, které nikomu nepatří",
+  "prompt": "Hrajete za červeného. Na ploše je malý kousek města, který zatím nikdo neobsadil.",
+  "explain": [
+   "Když tažená karta toto město uzavře, vznikne uzavřené město ze 2 karet. Postavte figurku na městskou část své karty a hned získáte 4 body.",
+   "Figurka v uzavřeném městě se ihned vrátí, takže její použití nic nestojí. Kartu byste mohli položit stejně a místo toho postavit sedláka na louku, ale sedlák se vrátí až na konci hry.",
+   "Když je neobsazené město jednu kartu od uzavření, základním tahem je postavit na něj figurku a prostě si body vzít."
+  ],
+  "lesson": "Postavte figurku na město nebo cestu, které právě uzavíráte: získáte body a figurka se hned vrátí. Body jsou v podstatě zadarmo.",
+  "notes": [
+   "Malé město se uzavře za 4 body. Figurka se hned vrátí.",
+   "Sedlák na louce. Zatím za 3 body a figurka se už nevrátí.",
+   "Založí nové město. K uzavření potřebuje ještě další karty.",
+   "Jen položí kartu. Žádné body."
+  ]
+ },
+ "s0t58": {
+  "src": "52c8e2fa0ce8",
+  "title": "Kam postavit klášter?",
+  "prompt": "Hrajete za modrého, ke konci hry. Vytáhli jste klášter s cestou. V zásobě máte 2 figurky.",
+  "explain": [
+   "Klášter je uzavřený, když je všech 8 okolních polí zaplněno, a dá 9 bodů. Pokud zůstane na konci neuzavřený, dá 1 + počet okolních karet.",
+   "Na správném místě je už 7 okolních polí zaplněno, takže mnich má hned po umístění hodnotu 8 bodů a jedna další karta klášter uzavře. Druhý kandidát má zaplněná jen 4 okolní pole a takhle pozdě ve hře se nejspíš nezaplní.",
+   "Položení sem také propojí louku s vaším sedlákem s loukou se sedlákem červeného, takže sedláci jsou 1 na 1. Při shodě získají oba hráči plný počet, takže dostanete i louku za 6 bodů."
+  ],
+  "lesson": "Kláštery stavte tam, kde je okolí už zaplněné. Mnich pak skoro jistě získá body.",
+  "notes": [
+   "S mnichem. Teď za 8 bodů a jedna další karta ho uzavře (9).",
+   "Stejné místo, ale bez mnicha. Získáte jen louku se shodou.",
+   "Místo jen se 4 zaplněnými sousedy. Zatím za 5 bodů."
+  ]
+ },
+ "s9t30": {
+  "src": "fc97248c6013",
+  "title": "Poslední figurka",
+  "prompt": "Hrajete za modrého a v zásobě vám zbývá jedna figurka. Vytáhli jste kartu s městem jen na jednom okraji.",
+  "explain": [
+   "Založit nové město je lákavé, ale správně je figurku neumisťovat a uzavřít své město ze 3 karet.",
+   "Včetně položené karty vznikne město ze 4 karet se 2 erby: (4 + 2) × 2 = 12 bodů. Vrátí se i figurka z města, takže budete mít v zásobě 2.",
+   "Ostatní tahy použijí poslední figurku k založení nového města. To má zatím hodnotu jen 1 bod a figurka uvízne, dokud se město neuzavře."
+  ],
+  "lesson": "Když vám docházejí figurky, získejte je zpět uzavřením stavby. Body i figurky se vrátí zároveň.",
+  "notes": [
+   "Město se uzavře za 12 bodů a figurka se vrátí. Sedlák červeného získá 3, ale i tak se to vyplatí.",
+   "Založí nové město s poslední figurkou. Zatím za 1 bod.",
+   "Založí nové město s poslední figurkou. Zatím za 1 bod.",
+   "Založí nové město s poslední figurkou. Zatím za 1 bod."
+  ]
+ },
+ "s23t43": {
+  "src": "c1da2a605fdd",
+  "title": "Jak využít klášter s cestou",
+  "prompt": "Hrajete za červeného. Vytáhli jste klášter s cestou. Vaše cesta se rozrostla na 7 karet. V zásobě máte 1 figurku.",
+  "explain": [
+   "Na správném poli cesta kláštera zakončí konec vaší cesty ze 7 karet a uzavře cestu z 8 karet za 8 bodů.",
+   "Zároveň můžete do kláštera postavit mnicha. Kolem tohoto místa je zaplněno 7 polí, takže má hodnotu 8 bodů. I když použijete poslední figurku, figurka z cesty se vrátí, takže v dalším tahu budete figurku mít.",
+   "Mohli byste kartu položit na sousední pole a vzít jen klášter, ale cesta by zůstala neuzavřená. Hledejte místa, kde vám jedna karta přinese dvě věci."
+  ],
+  "lesson": "Místo, kde jedna karta něco uzavře a zároveň vám umožní umístit novou figurku, je obzvlášť silné.",
+  "notes": [
+   "Cesta se uzavře za 8 bodů a mnich má hodnotu dalších 8.",
+   "Cesta se uzavře za 8 bodů. Klášter zůstane prázdný.",
+   "Klášter má hodnotu 8 bodů, ale cesta zůstane neuzavřená."
+  ]
+ },
+ "s29t30": {
+  "src": "18a0e2dd6406",
+  "title": "Město, které můžete uzavřít hned",
+  "prompt": "Hrajete za modrého. Vytáhli jste kartu s městem jen na jednom okraji. Vlevo je město s erbem a vaší figurkou, jednu kartu od uzavření.",
+  "explain": [
+   "Správně je uzavřít město vlevo. Včetně položené karty se uzavře město ze 4 karet s 1 erbem a hned dá (4 + 1) × 2 = 10 bodů.",
+   "V zásobě jste neměli žádnou figurku, ale figurka z uzavřeného města se vrátí, takže od dalšího tahu můžete zase umisťovat.",
+   "Ostatní tahy jen zvětší město o jednu kartu a v tomto tahu nic nezískají."
+  ],
+  "lesson": "Nejdřív hledejte něco, co můžete uzavřít hned. Získáte body a vrátí se vám i figurka.",
+  "notes": [
+   "Město ze 4 karet s 1 erbem se uzavře za 10 bodů. Figurka se vrátí.",
+   "Jen zvětší město o jednu kartu. V tomto tahu 0 bodů.",
+   "Jen zvětší město o jednu kartu. V tomto tahu 0 bodů.",
+   "Jen zvětší město o jednu kartu. V tomto tahu 0 bodů."
+  ]
+ },
+ "s33t32": {
+  "src": "1e2cea964761",
+  "title": "Když nemáte figurky",
+  "prompt": "Hrajete za modrého. Vytáhli jste kartu s okrajem města a trojitým rozcestím. Vy ani soupeř nemáte v zásobě žádnou figurku.",
+  "explain": [
+   "Správně je uzavřít město s erbem, kde stojí vaše figurka. Město ze 3 karet s 1 erbem se uzavře za (3 + 1) × 2 = 8 bodů a jedna figurka se vrátí.",
+   "Bez figurek nemůžete zakládat nová města ani cesty. Nejrychlejší náprava je něco uzavřít a figurku získat zpět.",
+   "Položení na konec soupeřovy cesty uzavře cestu červeného a dá mu 3 body."
+  ],
+  "lesson": "Když nemáte v zásobě žádnou figurku, uzavřete stavbu se svou figurkou a jednu získáte zpět.",
+  "notes": [
+   "Město ze 3 karet s 1 erbem se uzavře za 8 bodů. Jedna figurka se vrátí.",
+   "Jen uzavře krátkou cestu, která nikomu nepatří. 0 bodů.",
+   "Uzavře soupeřovu cestu a dá mu 3 body.",
+   "Nic neuzavře. V tomto tahu 0 bodů."
+  ]
+ },
+ "s44t24": {
+  "src": "9025928713f2",
+  "title": "Uzavřít klášter, nebo město?",
+  "prompt": "Hrajete za modrého. Vytáhli jste kartu s okrajem města a zatáčkou cesty. Kolem vašeho kláštera je zaplněno 7 z 8 polí a i vaše malé město lze uzavřít jednou další kartou.",
+  "explain": [
+   "Správně je zaplnit poslední pole kolem kláštera. Klášter se uzavře za 9 bodů a figurka se vrátí.",
+   "Uzavření malého města také dá body, ale je to město ze 2 karet bez erbu, tedy 2 × 2 = 4 body. Devět bodů za klášter je víc.",
+   "Tento tah navíc nechá jen jedno prázdné pole kolem vašeho druhého kláštera hned pod ním."
+  ],
+  "lesson": "Když můžete uzavřít dvě věci, porovnejte body. Uzavřený klášter má hodnotu 9.",
+  "notes": [
+   "Klášter se uzavře za 9 bodů. Figurka se vrátí.",
+   "Město ze 2 karet se uzavře za 4 body.",
+   "Jen zvětší město. V tomto tahu 0 bodů.",
+   "Jen prodlouží cestu. V tomto tahu 0 bodů."
+  ]
+ },
+ "s60t17": {
+  "src": "fa7495778ae6",
+  "title": "Znemožněte dokončení soupeřova města",
+  "prompt": "Hrajete za červeného a nemáte v zásobě žádnou figurku. U horního okraje plochy má modrý figurky ve dvou městech. Tomu vpravo (2 karty, 1 erb) chybí k uzavření jen jedna karta.",
+  "explain": [
+   "Správně je položit kartu těsně pod město modrého vlevo nahoře a rozšířit tak toto město do prázdného pole napravo od něj. Toto pole pak potřebuje kartu s cestou nahoře, městem vpravo, loukou dole a městem vlevo, a žádná karta takového tvaru už v balíčku nezbývá.",
+   "Toto pole bylo posledním otevřeným okrajem města modrého vpravo. Před vaším tahem ho mohly zaplnit 2 karty v balíčku, a kdyby si modrý jednu vytáhl, uzavřel by město a získal body i figurku zpět. Po tomto tahu se už nikdy neuzavře ani město vpravo, ani rozšířené město vlevo nahoře. Obě figurky modrého zůstanou na ploše až do konce.",
+   "Město vlevo nahoře se zvětší o jednu kartu, ale neuzavřené město má na konci hodnotu 1 bod za kartu, takže odhad modrého stoupne jen o 1. Ostatní možnosti jen prodlouží jedno z malých měst červeného o kartu. Když nemáte figurky a máte málo možností bodovat, dobře funguje položení, které zastaví soupeřova města i figurky."
+  ],
+  "lesson": "Proměňte otevřený okraj soupeřova města v pole, které nezaplní žádná zbývající karta, a toto město se už nikdy neuzavře. Ani jeho figurky se nevrátí.",
+  "notes": [
+   "Žádné z měst modrého se teď nemůže uzavřít. Obě figurky modrého se už nevrátí.",
+   "Rozšíří město červeného o jednu kartu (2 otevřené okraje). Městu modrého stále chybí jedna karta.",
+   "Rozšíří město červeného o jednu kartu (2 otevřené okraje). Městu modrého stále chybí jedna karta.",
+   "Rozšíří město červeného o jednu kartu (2 otevřené okraje). Městu modrého stále chybí jedna karta."
+  ]
+ },
+ "s93t44": {
+  "src": "25cdb722620d",
+  "title": "Zvětšujte město a uzavírejte jeho okraje",
+  "prompt": "Hrajete za modrého a nemáte v zásobě žádnou figurku. Vytáhli jste kartu s úhlopříčným městem a erbem. Modrý má figurky ve dvou městech: vlevo nahoře (2 karty, 1 erb) a dole (3 karty, 1 erb).",
+  "explain": [
+   "Správně je položit kartu hned vlevo od města vlevo nahoře. Toto pole mělo okraje města na dvou stranách a pasovalo do něj jen 5 karet z balíčku. Vaše tažená karta je jednou z nich.",
+   "Město vlevo nahoře bude mít 4 karty a 2 erby. Pohltí také neobsazený kousek města pod sebou a počet jeho otevřených okrajů klesne ze 2 na 1. V balíčku je 13 karet, které pasují na poslední okraj, takže uzavření se blíží.",
+   "Položení karty k dolnímu městu z něj také udělá město ze 4 karet se 2 erby, ale zůstanou mu 4 otevřené okraje a k uzavření bude mít daleko. Bez figurek v zásobě se vyplatí zvětšit město, které brzy uzavřete, a získat figurku zpět."
+  ],
+  "lesson": "Když může stejná karta rozšířit město na více místech, zvolte to, které sníží počet otevřených okrajů (zaplní nepohodlnou díru, do které pasuje málo karet). Město se přiblíží k uzavření a body i figurka se vrátí dřív.",
+  "notes": [
+   "Město vlevo nahoře: 4 karty, 2 erby, jen 1 otevřený okraj (pasuje 13 karet).",
+   "Dolní město: 4 karty, 2 erby, stále 4 otevřené okraje.",
+   "Dolní město: 4 karty, 2 erby, stále 4 otevřené okraje.",
+   "Dolní město: 4 karty, 2 erby, stále 4 otevřené okraje."
+  ]
+ },
+ "s81t29": {
+  "src": "ca6b2d02f747",
+  "title": "Stejné pole, jak kartu otočit?",
+  "prompt": "Hrajete za červeného a v zásobě vám zbývá jedna figurka. Vytáhli jste kartu s městem v jednom rohu a zatáčkou cesty. Vpravo nahoře je kousek města z jedné karty, který nikdo neobsadil.",
+  "explain": [
+   "Správně je přiložit kartu ke kousku města vpravo nahoře, vytvořit město ze 2 karet a postavit do něj figurku. Kartu otočte tak, aby otevřený okraj města mířil na prázdné pole nahoře, kolem kterého nejsou další karty.",
+   "Pole nahoře má jedinou podmínku, okraj města, takže na něj pasuje 23 karet z balíčku. Otočíte-li stejnou kartu tak, aby okraj mířil dolů, má pole dole podmínky na třech stranách (nahoře, dole a vlevo) a pasují jen 3 karty. Figurka ve městě, které se těžko uzavírá, vám bude dlouho chybět.",
+   "Kartu byste mohli položit stejně bez figurky nebo rozšířit město červeného vlevo nahoře o jednu kartu, ale tak jako tak přijdete o příležitost obsadit poslední figurkou nové město."
+  ],
+  "lesson": "Na stejném poli natočení mění, jak snadno se město uzavře. Otevřený okraj města směřujte do volného prostoru s málo kartami kolem: pasovat bude víc karet, takže se uzavře snáz.",
+  "notes": [
+   "Figurka ve městě ze 2 karet, okraj míří na volné pole nahoře (pasuje 23 karet).",
+   "Stejné položení bez figurky. Město zůstane neobsazené.",
+   "Rozšíří město červeného vlevo nahoře na 2 karty. Bez figurky.",
+   "Figurka ve městě ze 2 karet, okraj míří na pole dole (pasují jen 3 karty)."
+  ]
+ },
+ "s97t53": {
+  "src": "0f471a36e006",
+  "title": "Převezměte sdílené velké město",
+  "prompt": "Hrajete za červeného a nemáte v zásobě žádnou figurku. Ve velkém městě dole (9 karet, 4 erby) stojí jedna červená a jedna modrá figurka. Hned pod ním je malé město (2 karty, 1 erb) s červenou figurkou.",
+  "explain": [
+   "Správně je položit kartu mezi velké město a malé město červeného a obě spojit. Připojí se i sousední neobsazené město z jedné karty, takže vznikne město ze 13 karet s 5 erby.",
+   "Ve spojeném městě jsou 2 červené figurky a 1 modrá. Body za město získá jen strana s více figurkami, takže teď patří jen červenému. I kdyby hra skončila teď, neuzavřené město dává 1 bod za kartu a 1 za erb, takže červený sám získá 18 bodů a modrý z něj nedostane nic. Před tahem měli červený i modrý z města z 9 karet se 4 erby získat po 13 bodech.",
+   "Ostatní možnosti jen prodlouží malé neobsazené město vpravo o jednu kartu."
+  ],
+  "lesson": "Ve sdíleném městě připojte další město se svou figurkou a získejte většinu. Ze shody (oba získají plný počet) můžete soupeřův podíl snížit na nulu.",
+  "notes": [
+   "Vznikne město ze 13 karet s 5 erby, 2 červené proti 1 modré, takže body získá jen červený. Odhad modrého klesne o 13.",
+   "Jen rozšíří neobsazené město na 2 karty.",
+   "Jen rozšíří neobsazené město na 2 karty.",
+   "Jen rozšíří neobsazené město na 2 karty."
+  ]
+ },
+ "eg_1004_g2_p68": {
+  "src": "36b8f43f66b6",
+  "title": "Zablokujte místo pro obrat",
+  "prompt": "Hrajete za červeného a ani jeden hráč už nemá figurky. Skóre je 52–39, a kdyby hra skončila teď, bylo by 89–88, takže vedete jen o jeden bod. Zbývají dvě karty (klášter a město s cestou). Soupeř si jednu vytáhne a druhá vám přijde jako poslední karta.",
+  "explain": [
+   "Správně je položit zatáčku cesty k pravému okraji. Body se nezmění, ale karta s městem a cestou už nepasuje na pole těsně nad ní.",
+   "Při ostatních tazích, pokud si soupeř vytáhne město s cestou, položí ho na toto pole a uzavře malé město. To sousedí s loukou se sedlákem modrého (3 uzavřená města), takže modrý získá 3 a vyhraje 91–89. Když si vytáhne klášter, stále vyhrajete, takže vaše šance je 50 %.",
+   "Po správném tahu nezbývá žádný obrat, ať si soupeř vytáhne kteroukoli kartu, a hra skončí 90–89 pro vás. Vaše šance na výhru je 100 %."
+  ],
+  "lesson": "Když v koncovce vedete, nestarejte se tolik o vlastní body a nejdřív zavřete místa, kde by soupeřovy zbývající karty mohly hru otočit.",
+  "notes": [
+   "Karta s městem a cestou už nad ni nepasuje, takže místo pro obrat zmizí. Šance na výhru 100 %.",
+   "Body se nezmění. Pokud si soupeř vytáhne město s cestou, louka modrého získá 3 a prohrajete. Šance na výhru 50 %.",
+   "Body se nezmění. Pokud si soupeř vytáhne město s cestou, louka modrého získá 3 a prohrajete. Šance na výhru 50 %."
+  ]
+ },
+ "eg_1002_g17_p68": {
+  "src": "5d40d46c00e4",
+  "title": "Malé město porazí velké",
+  "prompt": "Hrajete za červeného a nemáte v zásobě žádnou figurku. Skóre je 28–50, a kdyby hra skončila teď, bylo by 68–82, takže prohráváte. V sáčku zbývají dvě karty (viz seznam níže). Soupeř si jednu vytáhne a druhá vám přijde jako poslední karta.",
+  "explain": [
+   "Správně je uzavřít malé město červeného u horního okraje (3 karty, 2 erby). Vznikne město ze 4 karet se 2 erby za 12 bodů a figurka červeného se vám vrátí do zásoby. Cesta na nové kartě se také prodlouží doprava.",
+   "Pokud si soupeř vytáhne úhlopříčné město s erbem, vaší poslední kartou bude zatáčka cesty. Položte ji na konec té cesty (hned vpravo od správného tahu) a vrácenou figurku postavte na cestu: cesta z 5 karet za 5 bodů. Malá louka vašeho sedláka se navíc spojí s loukou vedle dvou uzavřených měst a přidá 3 body, takže hra skončí 83–82 a vyhrajete. Pokud si soupeř naopak vytáhne zatáčku cesty, poslední úhlopříčné město vám nic nedá a prohrajete 75–83. Vaše šance na výhru je 50 %.",
+   "Uzavření velkého města červeného u levého okraje (8 karet, 3 erby) dá hned 22 bodů. To město ale sousedí i s loukami se sedláky modrého, takže odhad modrého stoupne o 6. Vaše poslední karta nedokáže připravit obrat a prohrajete 83–88, ať přijde kterákoli karta."
+  ],
+  "lesson": "Největší uzavření není vždy správné. V koncovce počítejte s cestou, jak získat figurku zpět pro poslední kartu, a s body, které uzavření dá soupeřovým sedlákům.",
+  "notes": [
+   "Uzavře město ze 4 karet se 2 erby za 12. Figurka se vrátí pro poslední kartu. Šance na výhru 50 %.",
+   "Hned získá 22, ale dá sedlákům modrého 6. Prohrajete, ať přijde kterákoli karta.",
+   "Přidá k vašemu odhadu jen 1 bod. Žádná možnost připravit obrat."
+  ]
+ },
+ "eg_1001_g35_p68": {
+  "src": "7c1c6c03e484",
+  "title": "Chraňte místo pro spojení",
+  "prompt": "Hrajete za červeného a ani jeden hráč už nemá figurky. Skóre je 43–57, a kdyby hra skončila teď, bylo by 79–83, takže prohráváte. Vaše karta má město jen na jedné straně. Zbývají dvě karty (zatáčka cesty a město s cestou); soupeř si jednu vytáhne a druhá vám přijde jako poslední karta.",
+  "explain": [
+   "Správně je pole těsně pod pravým koncem malého města červeného (3 karty). Body se nezmění, ale zatáčka cesty už nepasuje na prázdné pole hned vlevo od něj (mezi malým městem červeného a velkým městem modrého).",
+   "Pokud si soupeř vytáhne zatáčku cesty, vaší poslední kartou bude město s cestou. Položte ho na to prázdné pole: město červeného se spojí s městem modrého ze 7 karet do města z 11 karet s jednou červenou a jednou modrou figurkou. Při stejném počtu figurek získají oba hráči plný počet, takže červený stoupne ze 4 na 15 (+11) a modrý z 10 na 15 (+5). Hra skončí 90–88 pro vás. Pokud si soupeř vytáhne město s cestou, poslední zatáčka cesty nic nezmůže a prohrajete 79–83. Vaše šance na výhru je 50 %.",
+   "Při ostatních tazích, pokud si soupeř vytáhne zatáčku cesty, položí ji na pole správného tahu a město s cestou už na prázdné pole nepasuje. Prohrajete, ať přijde kterákoli karta."
+  ],
+  "lesson": "Místo, kde se můžete připojit k velkému soupeřovu městu, je zárodkem obratu v koncovce. Zkontrolujte zbývající karty a upravte ho tak, aby ho soupeř nemohl zablokovat.",
+  "notes": [
+   "Zatáčka cesty už nemůže zaplnit prázdné pole, takže vaše poslední karta může města spojit. Šance na výhru 50 %.",
+   "Jedna další karta kolem kláštera za 1 bod. Místo pro spojení se zablokuje a prohrajete, ať přijde kterákoli karta.",
+   "Jedna další karta kolem kláštera za 1 bod. Místo pro spojení se zablokuje a prohrajete, ať přijde kterákoli karta."
+  ]
+ },
+ "eg_1001_g26_p68": {
+  "src": "6c6778dc1f68",
+  "title": "Nejdřív spojte dva sedláky",
+  "prompt": "Hrajete za červeného a ani jeden hráč už nemá figurky. Skóre je 30–41, a kdyby hra skončila teď, bylo by 66–73, takže prohráváte. Vaše karta je klášter s cestou (figurku k umístění nemáte). Zbývají dvě karty; soupeř si jednu vytáhne a druhá vám přijde jako poslední karta.",
+  "explain": [
+   "Správně je místo vlevo nahoře, které spojí dvě louky se sedláky červeného. Na spojené louce jsou teď dva červení sedláci. Body se zatím nezmění.",
+   "Pokud si soupeř vytáhne kartu celou s městem, vaší poslední kartou bude zatáčka cesty. Položte ji hned vlevo od správného tahu: spojí vaši louku se dvěma sedláky s loukou těsně pod ní, kde má modrý jednoho sedláka (2 uzavřená města, 6 bodů). Body za louku získá jen strana s více sedláky, takže spojená louka (3 uzavřená města, 9 bodů) patří jen červenému. Červený získá 3, modrý ztratí 6 a hra skončí 69–67 pro vás. Pokud si soupeř vytáhne zatáčku cesty, poslední karta s městem nic nezmůže a prohrajete 66–73. Vaše šance na výhru je 50 %.",
+   "Při ostatních tazích ani poslední zatáčka cesty louku modrého nezíská a prohrajete 66–73, ať přijde kterákoli karta."
+  ],
+  "lesson": "U sedláků rozhodují počty. I když už nemáte figurky, nejdřív spojte své sedláky na jednu louku; pak může poslední karta získat soupeřovu louku.",
+  "notes": [
+   "Spojí louky se sedláky červeného do jedné se 2 sedláky. Poslední zatáčka cesty pak získá louku modrého. Šance na výhru 50 %.",
+   "Odhad se nezmění a žádná možnost připravit obrat.",
+   "Odhad se nezmění a žádná možnost připravit obrat."
+  ]
+ },
+ "eg_1002_g11_p67": {
+  "src": "545c84dc32d0",
+  "title": "Poslední figurka jde na většinu na louce",
+  "prompt": "Hrajete za modrého s 1 figurkou v zásobě (červený nemá žádnou). Vedete 33–31, ale kdyby hra skončila teď, prohráli byste 70–78. Na velké louce (4 uzavřená města, 12 bodů) je jeden červený a jeden modrý sedlák. Zbývají dvě karty; soupeř si jednu vytáhne a druhá vám přijde jako poslední karta.",
+  "explain": [
+   "Správně je položit zatáčku cesty na malou louku vlevo a postavit tam poslední figurku jako sedláka. Tato louka zatím nesousedí s žádným uzavřeným městem, takže má teď hodnotu 0.",
+   "Pokud si soupeř vytáhne kartu s úzkým městem, vaší poslední kartou bude klášter. Položte ho hned nad správný tah: vaše louka se spojí s velkou loukou, na které jsou teď 2 modří sedláci a 1 červený. Jejích 12 bodů získá jen modrý, odhad červeného klesne o 12 a hra skončí 70–66 pro modrého. Pokud si soupeř vytáhne klášter, poslední úzké město nic nezmůže a prohrajete 71–79. Vaše šance na výhru je 50 %.",
+   "Postavení figurky na cestu přidá k vašemu odhadu 4, ale velká louka zůstane ve shodě 1 na 1 a prohrajete, ať přijde kterákoli karta."
+  ],
+  "lesson": "Poslední figurku použijte k získání většiny na velké louce se shodou, ne na pár bodů za cestu.",
+  "notes": [
+   "Teď sedlák, takže poslední klášter může louku spojit s velkou loukou. Šance na výhru 50 %.",
+   "Figurka na cestě, odhad +4. Louka zůstane ve shodě a prohrajete, ať přijde kterákoli karta.",
+   "O jednu kartu víc kolem obou klášterů, každý +1. Prohrajete, ať přijde kterákoli karta."
+  ]
+ },
+ "hg_32fb2c41_p68": {
+  "src": "70640b4291a5",
+  "title": "Poslední figurka: do kláštera?",
+  "prompt": "Tato úloha pochází z partie proti člověku. Hrajete za červeného s 1 figurkou v zásobě (modrý má také 1). Skóre je 58–53, ale kdyby hra skončila teď, prohráli byste 93–107. Vytáhli jste klášter bez cesty. Zbývají dvě karty (zatáčka cesty a karta s jedním okrajem města); soupeř si jednu vytáhne a druhá vám přijde jako poslední karta.",
+  "explain": [
+   "Správně je položit klášter na prázdné pole vpravo nahoře (4 z 8 okolních polí jsou už zaplněná) a postavit do něj poslední figurku jako mnicha. Samotný mnich má hodnotu 5 bodů.",
+   "Klíčem je prázdné pole o dvě doleva. Pokud jako poslední přijde zatáčka cesty a položíte ji tam, vaše louka se spojí a získá 15 bodů (louka modrého získá 3). Pokud si soupeř vytáhne kartu s městem, zatáčka cesty přijde vám. S mnichem hra skončí 116–110 (116–113, i když soupeř postaví poslední figurku do města) a otočíte ji ve svůj prospěch. Pokud si soupeř vytáhne zatáčku cesty, poslední karta s městem louku nespojí a prohrajete 101–107. Vaše šance na výhru je 50 %.",
+   "Pokud klášter položíte na stejné pole, ale figurku si necháte, stejné spojení louky skončí 111–113 poté, co soupeř postaví poslední figurku do města. Bez 5 bodů za mnicha vám chybějí 2 a prohrajete, ať přijde kterákoli karta. Ve skutečné partii hráč pokračoval, aniž by zde figurku umístil."
+  ],
+  "lesson": "V koncovce má figurka ponechaná v zásobě hodnotu 0. I pár jistých bodů může rozhodnout o obratu.",
+  "notes": [
+   "Mnich, +5. Pokud si soupeř vytáhne kartu s městem, poslední zatáčka cesty spojí vaši louku a vyhrajete. Šance na výhru 50 %.",
+   "Stejné pole, ale bez figurky. Po spojení louky vám chybějí 2 a prohrajete, ať přijde kterákoli karta.",
+   "Mnich na prázdném poli dole. Prohrajete, ať přijde kterákoli karta (šance na výhru 0 %)."
+  ]
+ },
+ "hg_0165c01d_p70": {
+  "src": "118c1d690aba",
+  "title": "Poslední karta, poslední figurka",
+  "prompt": "Tato úloha pochází z partie proti člověku. Hrajete za červeného s 1 figurkou v zásobě (modrý nemá žádnou). Skóre je 59–28, a kdyby hra skončila teď, vedli byste 95–84, takže výhra je už rozhodnutá. Vytáhli jste poslední kartu hry, zatáčku cesty.",
+  "explain": [
+   "Správně je položit zatáčku cesty na prázdné pole vpravo nahoře a postavit poslední figurku na louku jako sedláka. Samotné položení karty přidá 2 vaší cestě a 1 vašemu klášteru. Louka sedláka sousedí s jedním uzavřeným městem, takže to jsou další 3. Hra skončí 101–84, rozdílem 17 bodů.",
+   "Po poslední kartě už žádné tahy nejsou. Figurka ponechaná v zásobě má hodnotu 0, ale figurka na ploše na konci hry boduje, pokud tam máte většinu – i na neuzavřené cestě, městě či klášteře nebo na louce. Pokud pro ni je místo, je lepší ji umístit.",
+   "Na stejném poli bez figurky hra skončí 98–84 (14 bodů). Figurka na cestě na prázdném poli vlevo dole skončí 99–84 (15 bodů). Ve skutečné partii hráč hru dokončil, aniž by figurku umístil."
+  ],
+  "lesson": "I s poslední kartou umístěte figurku, kterou máte v zásobě. Neumístěná figurka má na konci hodnotu 0.",
+  "notes": [
+   "Stejné pole se sedlákem, +3. Konec s rozdílem 17 bodů.",
+   "Stejné pole, bez figurky. Konec s rozdílem 14 bodů.",
+   "Figurka na cestě na prázdném poli vlevo dole. Konec s rozdílem 15 bodů."
+  ]
+ }
+}

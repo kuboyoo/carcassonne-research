@@ -1,0 +1,316 @@
+{
+ "s0t48": {
+  "src": "a2ad5aefb9f1",
+  "title": "Tutup kota atau jalan?",
+  "prompt": "Anda Biru. Anda mengambil ubin dengan sisi kota dan persimpangan. Ubin ini bisa menyelesaikan kota Anda atau jalan Anda.",
+  "explain": [
+   "Jawabannya adalah menutup kota tempat Anda punya dua meeple. Termasuk ubin yang Anda letakkan, kota itu menjadi 8 ubin dengan 2 lambang, bernilai (8 + 2) × 2 = 20 poin begitu selesai. Kedua meeple juga kembali.",
+   "Tiga langkah lainnya meletakkan ubin di petak yang sama dengan rotasi berbeda. Masing-masing menutup jalan 3 ubin menjadi 4 ubin, senilai 4 poin.",
+   "Menyelesaikan kota juga memberi petani di padang rumput yang menyentuhnya (di sini Merah) 3 poin di akhir. Bahkan setelah dikurangi itu, menutup kota jauh lebih baik."
+  ],
+  "lesson": "Jika Anda bisa menyelesaikan lebih dari satu hal, bandingkan poinnya dulu. Kota yang selesai bernilai 2 per ubin (dan 2 per lambang); jalan 1 per ubin.",
+  "notes": [
+   "Kota 8 ubin selesai, 20 poin. Kedua meeple kembali.",
+   "Jalan selesai, 4 poin. Kota besar tetap belum selesai.",
+   "Jalan selesai, 4 poin. Kota besar tetap belum selesai.",
+   "Jalan selesai, 4 poin. Kota besar tetap belum selesai."
+  ]
+ },
+ "s18t15": {
+  "src": "383f41c411b2",
+  "title": "Kota tanpa pemilik",
+  "prompt": "Anda Merah. Di papan ada potongan kota kecil yang belum diklaim siapa pun.",
+  "explain": [
+   "Menutup kota itu dengan ubin yang Anda ambil menyelesaikan kota 2 ubin. Taruh meeple di bagian kota pada ubin Anda dan Anda langsung mendapat 4 poin.",
+   "Meeple di kota yang selesai langsung kembali, jadi memakainya tidak merugikan apa-apa. Anda bisa meletakkan ubin dengan cara yang sama dan menaruh petani di padang rumput, tetapi petani tidak kembali sampai permainan berakhir.",
+   "Jika kota tanpa pemilik tinggal satu ubin lagi selesai, langkah dasarnya adalah menaruh meeple di sana dan mengambil poinnya."
+  ],
+  "lesson": "Taruh meeple di kota atau jalan saat Anda menyelesaikannya: Anda dapat poin dan meeple langsung kembali. Poinnya praktis gratis.",
+  "notes": [
+   "Kota kecil selesai, 4 poin. Meeple langsung kembali.",
+   "Petani di padang rumput. Bernilai 3 poin untuk saat ini, dan meeple tidak pernah kembali.",
+   "Memulai kota baru. Masih butuh ubin lagi untuk selesai.",
+   "Hanya meletakkan ubin. Tanpa poin."
+  ]
+ },
+ "s0t58": {
+  "src": "52c8e2fa0ce8",
+  "title": "Di mana membangun biara?",
+  "prompt": "Anda Biru, menjelang akhir permainan. Anda mengambil biara dengan jalan. Anda punya 2 meeple di tangan.",
+  "explain": [
+   "Biara selesai jika 8 petak di sekelilingnya terisi, bernilai 9 poin. Jika belum selesai di akhir, nilainya 1 + jumlah ubin di sekelilingnya.",
+   "Di tempat yang benar, 7 petak di sekeliling sudah terisi, jadi biarawan langsung bernilai 8 poin begitu diletakkan, dan satu ubin lagi menyelesaikannya. Kandidat lain hanya punya 4 tetangga terisi, dan di tahap akhir ini kemungkinan tidak akan penuh.",
+   "Meletakkan di sini juga menyambungkan padang tempat petani Anda dengan padang tempat petani Merah, sehingga petani menjadi 1 lawan 1. Dengan seri keduanya mendapat poin penuh, jadi Anda juga mendapat padang 6 poin."
+  ],
+  "lesson": "Bangun biara di tempat yang sekelilingnya sudah terisi. Biarawan pun hampir pasti mendapat poin.",
+  "notes": [
+   "Dengan biarawan. Bernilai 8 poin sekarang, dan satu ubin lagi menyelesaikannya (9).",
+   "Tempat sama, tetapi tanpa biarawan. Anda hanya mendapat padang yang seri.",
+   "Tempat dengan hanya 4 tetangga terisi. Bernilai 5 poin untuk saat ini."
+  ]
+ },
+ "s9t30": {
+  "src": "fc97248c6013",
+  "title": "Tinggal satu meeple",
+  "prompt": "Anda Biru dengan satu meeple tersisa di tangan. Anda mengambil ubin dengan kota hanya di satu sisi.",
+  "explain": [
+   "Memulai kota baru memang menggoda, tetapi jawabannya adalah tidak meletakkan meeple dan menutup kota 3 ubin Anda.",
+   "Termasuk ubin yang Anda letakkan, kota itu menjadi 4 ubin dengan 2 lambang: (4 + 2) × 2 = 12 poin. Meeple di kota juga kembali, jadi Anda punya 2 di tangan.",
+   "Langkah lainnya memakai meeple terakhir Anda untuk memulai kota baru. Nilainya hanya 1 poin untuk saat ini, dan meeple tersangkut sampai kota selesai."
+  ],
+  "lesson": "Saat kekurangan meeple, dapatkan kembali dengan menyelesaikan sesuatu. Poin dan meeple kembali bersamaan.",
+  "notes": [
+   "Kota selesai, 12 poin, dan meeple kembali. Petani Merah dapat 3, tetapi tetap sepadan.",
+   "Memulai kota baru dengan meeple terakhir. Bernilai 1 poin untuk saat ini.",
+   "Memulai kota baru dengan meeple terakhir. Bernilai 1 poin untuk saat ini.",
+   "Memulai kota baru dengan meeple terakhir. Bernilai 1 poin untuk saat ini."
+  ]
+ },
+ "s23t43": {
+  "src": "c1da2a605fdd",
+  "title": "Memanfaatkan biara dengan jalan",
+  "prompt": "Anda Merah. Anda mengambil biara dengan jalan. Jalan Anda sudah sepanjang 7 ubin. Anda punya 1 meeple di tangan.",
+  "explain": [
+   "Di petak yang benar, jalan biara menutup ujung jalan 7 ubin Anda, menyelesaikan jalan 8 ubin senilai 8 poin.",
+   "Sekaligus Anda bisa menaruh biarawan di biara. 7 petak di sekitar tempat ini sudah terisi, jadi nilainya 8 poin. Meski memakai meeple terakhir, meeple jalan kembali, jadi Anda tetap punya meeple di giliran berikutnya.",
+   "Anda bisa meletakkan di petak sebelahnya dan hanya mengambil biara, tetapi jalannya tetap belum selesai. Carilah tempat di mana satu ubin memberi dua keuntungan."
+  ],
+  "lesson": "Tempat di mana satu ubin sekaligus menyelesaikan sesuatu dan memungkinkan Anda meletakkan meeple baru sangat kuat.",
+  "notes": [
+   "Jalan selesai, 8 poin, dan biarawan bernilai 8 lagi.",
+   "Jalan selesai, 8 poin. Biara dibiarkan kosong.",
+   "Biara bernilai 8 poin, tetapi jalan tetap belum selesai."
+  ]
+ },
+ "s29t30": {
+  "src": "18a0e2dd6406",
+  "title": "Kota yang bisa diselesaikan sekarang",
+  "prompt": "Anda Biru. Anda mengambil ubin dengan kota hanya di satu sisi. Di kiri ada kota berlambang dengan meeple Anda, tinggal satu ubin lagi tertutup.",
+  "explain": [
+   "Jawabannya adalah menutup kota di kiri. Termasuk ubin yang Anda letakkan, kota 4 ubin dengan 1 lambang selesai, langsung bernilai (4 + 1) × 2 = 10 poin.",
+   "Anda tidak punya meeple di tangan, tetapi meeple di kota yang selesai kembali, jadi Anda bisa meletakkan lagi mulai giliran berikutnya.",
+   "Langkah lainnya hanya memperbesar kota satu ubin dan tidak mendapat poin di giliran ini."
+  ],
+  "lesson": "Pertama, cari sesuatu yang bisa Anda selesaikan sekarang juga. Anda dapat poin, dan meeple Anda juga kembali.",
+  "notes": [
+   "Kota 4 ubin dengan 1 lambang selesai, 10 poin. Meeple kembali.",
+   "Hanya memperbesar kota satu ubin. 0 poin giliran ini.",
+   "Hanya memperbesar kota satu ubin. 0 poin giliran ini.",
+   "Hanya memperbesar kota satu ubin. 0 poin giliran ini."
+  ]
+ },
+ "s33t32": {
+  "src": "1e2cea964761",
+  "title": "Saat Anda tidak punya meeple",
+  "prompt": "Anda Biru. Anda mengambil ubin dengan sisi kota dan pertigaan. Baik Anda maupun lawan tidak punya meeple di tangan.",
+  "explain": [
+   "Jawabannya adalah menutup kota berlambang tempat meeple Anda berada. Kota 3 ubin dengan 1 lambang selesai, (3 + 1) × 2 = 8 poin, dan satu meeple kembali.",
+   "Tanpa meeple Anda tidak bisa memulai kota atau jalan baru. Menyelesaikan sesuatu untuk mendapatkan meeple kembali adalah solusi tercepat.",
+   "Meletakkan di ujung jalan lawan menyelesaikan jalan Merah dan memberinya 3 poin."
+  ],
+  "lesson": "Saat tidak punya meeple di tangan, selesaikan area yang ada meeple Anda untuk mendapatkan satu kembali.",
+  "notes": [
+   "Kota 3 ubin dengan 1 lambang selesai, 8 poin. Satu meeple kembali.",
+   "Hanya menyelesaikan jalan pendek tanpa pemilik. 0 poin.",
+   "Menyelesaikan jalan lawan, memberinya 3 poin.",
+   "Tidak menyelesaikan apa pun. 0 poin giliran ini."
+  ]
+ },
+ "s44t24": {
+  "src": "9025928713f2",
+  "title": "Selesaikan biara atau kota?",
+  "prompt": "Anda Biru. Anda mengambil ubin dengan sisi kota dan jalan melengkung. 7 dari 8 petak di sekitar biara Anda sudah terisi, dan kota kecil Anda juga bisa ditutup dengan satu ubin lagi.",
+  "explain": [
+   "Jawabannya adalah mengisi petak terakhir di sekitar biara. Biara selesai, 9 poin, dan meeple kembali.",
+   "Menutup kota kecil juga mendapat poin, tetapi itu kota 2 ubin tanpa lambang, jadi 2 × 2 = 4 poin. 9 poin dari biara lebih banyak.",
+   "Langkah ini juga menyisakan hanya satu petak kosong di sekitar biara Anda yang lain tepat di bawahnya."
+  ],
+  "lesson": "Jika Anda bisa menyelesaikan dua hal, bandingkan poinnya. Biara yang selesai bernilai 9.",
+  "notes": [
+   "Biara selesai, 9 poin. Meeple kembali.",
+   "Kota 2 ubin selesai, 4 poin.",
+   "Hanya memperbesar kota. 0 poin giliran ini.",
+   "Hanya memperpanjang jalan. 0 poin giliran ini."
+  ]
+ },
+ "s60t17": {
+  "src": "fa7495778ae6",
+  "title": "Buat kota lawan mustahil selesai",
+  "prompt": "Anda Merah, tanpa meeple di tangan. Di dekat bagian atas papan, Biru punya meeple di dua kota. Yang di kanan (2 ubin, 1 lambang) tinggal butuh satu ubin lagi untuk selesai.",
+  "explain": [
+   "Jawabannya adalah meletakkan ubin tepat di bawah kota Biru di kiri atas, memperluas kota itu ke petak kosong di kanannya. Petak itu lalu butuh ubin dengan jalan di atas, kota di kanan, padang di bawah, dan kota di kiri, dan tidak ada ubin berbentuk itu yang tersisa di tumpukan.",
+   "Petak itu adalah bukaan terakhir kota Biru di kanan. Sebelum langkah Anda, 2 ubin di tumpukan bisa mengisinya, dan jika Biru mengambil salah satunya ia bisa menyelesaikan kota dan mendapat poin serta meeple kembali. Setelah langkah ini, baik kota di kanan maupun kota yang diperluas di kiri atas tidak akan pernah bisa selesai. 2 meeple Biru tetap di papan sampai akhir.",
+   "Kota kiri atas bertambah satu ubin, tetapi kota yang belum selesai bernilai 1 poin per ubin di akhir, jadi prediksi Biru hanya naik 1. Pilihan lain hanya memperbesar salah satu kota kecil Merah satu ubin. Saat Anda tidak punya meeple dan sedikit cara mencetak poin, penempatan yang menghentikan kota dan meeple lawan sangat efektif."
+  ],
+  "lesson": "Ubah bukaan kota lawan menjadi petak yang tak bisa diisi ubin tersisa mana pun, dan kota itu tidak akan pernah selesai. Meeple-nya pun tidak pernah kembali.",
+  "notes": [
+   "Kedua kota Biru kini tak bisa selesai. 2 meeple Biru tidak pernah kembali.",
+   "Memperbesar kota Merah satu ubin (2 sisi terbuka). Kota Biru masih tinggal satu ubin lagi selesai.",
+   "Memperbesar kota Merah satu ubin (2 sisi terbuka). Kota Biru masih tinggal satu ubin lagi selesai.",
+   "Memperbesar kota Merah satu ubin (2 sisi terbuka). Kota Biru masih tinggal satu ubin lagi selesai."
+  ]
+ },
+ "s93t44": {
+  "src": "25cdb722620d",
+  "title": "Perbesar kota sambil menutup bukaannya",
+  "prompt": "Anda Biru, tanpa meeple di tangan. Anda mengambil ubin kota diagonal berlambang. Biru punya meeple di dua kota: satu di kiri atas (2 ubin, 1 lambang) dan satu di bawah (3 ubin, 1 lambang).",
+  "explain": [
+   "Jawabannya adalah meletakkan ubin tepat di kiri kota kiri atas. Petak itu punya sisi kota di dua sisi, dan hanya 5 ubin di tumpukan yang bisa cocok. Ubin yang Anda ambil salah satunya.",
+   "Kota kiri atas menjadi 4 ubin dengan 2 lambang. Kota itu juga menyerap potongan kota tanpa pemilik di bawahnya, dan sisi terbukanya turun dari 2 menjadi 1. Tumpukan masih berisi 13 ubin yang cocok untuk bukaan terakhir, jadi kota itu makin dekat selesai.",
+   "Meletakkan ubin di kota bawah juga membuatnya 4 ubin dengan 2 lambang, tetapi masih ada 4 sisi terbuka dan tetap jauh dari selesai. Tanpa meeple di tangan, lebih menguntungkan memperbesar kota yang bisa segera selesai dan mendapatkan meeple kembali."
+  ],
+  "lesson": "Jika ubin yang sama bisa memperbesar kota di beberapa tempat, pilih yang mengurangi sisi terbuka (mengisi lubang sulit yang hanya cocok untuk sedikit ubin). Kota makin dekat selesai, dan poin serta meeple kembali lebih cepat.",
+  "notes": [
+   "Kota kiri atas menjadi 4 ubin, 2 lambang, dengan hanya 1 sisi terbuka (13 ubin cocok).",
+   "Kota bawah menjadi 4 ubin, 2 lambang, masih dengan 4 sisi terbuka.",
+   "Kota bawah menjadi 4 ubin, 2 lambang, masih dengan 4 sisi terbuka.",
+   "Kota bawah menjadi 4 ubin, 2 lambang, masih dengan 4 sisi terbuka."
+  ]
+ },
+ "s81t29": {
+  "src": "ca6b2d02f747",
+  "title": "Petak sama, diputar ke mana?",
+  "prompt": "Anda Merah, dengan satu meeple tersisa di tangan. Anda mengambil ubin dengan kota di satu sudut dan jalan melengkung. Di kanan atas ada potongan kota satu ubin yang belum diklaim siapa pun.",
+  "explain": [
+   "Jawabannya adalah menempelkan ubin ke potongan kota di kanan atas, membentuk kota 2 ubin, dan menaruh meeple Anda di kota itu. Putar ubin sehingga bukaan kota menghadap petak kosong di atas, yang tidak dikelilingi ubin lain.",
+   "Petak di atas hanya punya satu syarat, sisi kota, jadi 23 ubin di tumpukan cocok. Putar ubin yang sama sehingga bukaan menghadap ke bawah, maka petak di bawah punya syarat di tiga sisi (atas, bawah, dan kiri), sehingga hanya 3 ubin yang cocok. Meeple di kota yang sulit diselesaikan akan lama tidak kembali ke tangan.",
+   "Anda bisa meletakkan ubin dengan cara yang sama tanpa meeple, atau memperbesar kota Merah di kiri atas satu ubin, tetapi keduanya melewatkan kesempatan mengklaim kota baru dengan meeple terakhir Anda."
+  ],
+  "lesson": "Pada petak yang sama, rotasi mengubah seberapa mudah kota diselesaikan. Arahkan bukaan kota ke ruang terbuka yang sedikit ubin di sekitarnya: lebih banyak ubin akan cocok, jadi lebih mudah ditutup.",
+  "notes": [
+   "Meeple di kota 2 ubin, bukaan menghadap petak terbuka di atas (23 ubin cocok).",
+   "Penempatan sama tanpa meeple. Kota tetap tanpa pemilik.",
+   "Memperbesar kota Merah di kiri atas menjadi 2 ubin. Tanpa meeple.",
+   "Meeple di kota 2 ubin, bukaan menghadap petak di bawah (hanya 3 ubin cocok)."
+  ]
+ },
+ "s97t53": {
+  "src": "0f471a36e006",
+  "title": "Ambil alih kota besar bersama",
+  "prompt": "Anda Merah, tanpa meeple di tangan. Kota besar di bawah (9 ubin, 4 lambang) punya satu meeple Merah dan satu Biru. Tepat di bawahnya ada kota kecil (2 ubin, 1 lambang) dengan meeple Merah.",
+  "explain": [
+   "Jawabannya adalah meletakkan ubin di antara kota besar dan kota kecil Merah, menyatukan keduanya. Kota satu ubin tanpa pemilik di sebelahnya juga ikut tersambung, membentuk kota 13 ubin dengan 5 lambang.",
+   "Kota gabungan punya 2 meeple Merah dan 1 Biru. Hanya pihak dengan meeple lebih banyak yang mendapat poin kota, jadi kini kota itu milik Merah saja. Bahkan jika permainan berakhir sekarang, kota yang belum selesai bernilai 1 per ubin dan 1 per lambang, jadi Merah sendiri mendapat 18 poin dan Biru tidak mendapat apa-apa darinya. Sebelum langkah ini, Merah dan Biru sama-sama akan mendapat 13 poin dari kota 9 ubin dengan 4 lambang.",
+   "Pilihan lain hanya memperbesar kota kecil tanpa pemilik di sebelah kanan satu ubin."
+  ],
+  "lesson": "Di kota bersama, sambungkan kota lain yang berisi meeple Anda untuk meraih mayoritas. Dari posisi seri (keduanya dapat poin penuh), Anda bisa memangkas bagian lawan menjadi nol.",
+  "notes": [
+   "Membentuk kota 13 ubin dengan 5 lambang, 2 Merah lawan 1 Biru, jadi hanya Merah yang dapat poin. Prediksi Biru turun 13.",
+   "Hanya memperbesar kota tanpa pemilik menjadi 2 ubin.",
+   "Hanya memperbesar kota tanpa pemilik menjadi 2 ubin.",
+   "Hanya memperbesar kota tanpa pemilik menjadi 2 ubin."
+  ]
+ },
+ "eg_1004_g2_p68": {
+  "src": "36b8f43f66b6",
+  "title": "Tutup tempat untuk berbalik unggul",
+  "prompt": "Anda Merah, dan kedua pemain tidak punya meeple lagi. Skor 52–39, dan jika permainan berakhir sekarang menjadi 89–88, jadi Anda unggul hanya satu poin. Tersisa dua ubin (biara dan kota dengan jalan). Lawan mengambil satu, dan yang lain menjadi ubin terakhir Anda.",
+  "explain": [
+   "Jawabannya adalah meletakkan jalan melengkung di tepi kanan. Tidak ada poin yang berubah, tetapi ubin kota dengan jalan tidak lagi cocok di petak tepat di atasnya.",
+   "Dengan langkah lain, jika lawan mengambil kota dengan jalan, ia meletakkannya di petak itu dan menyelesaikan kota kecil. Kota itu berbatasan dengan padang tempat petani Biru (3 kota selesai), jadi Biru mendapat 3 dan menang 91–89. Jika ia mengambil biara Anda tetap menang, jadi peluang Anda 50%.",
+   "Setelah jawaban, tidak ada lagi cara berbalik unggul ubin mana pun yang diambil lawan, dan permainan berakhir 90–89 untuk Anda. Peluang menang Anda 100%."
+  ],
+  "lesson": "Saat unggul di akhir permainan, jangan terlalu memikirkan poin sendiri; tutup dulu tempat di mana ubin tersisa lawan bisa membalikkan permainan.",
+  "notes": [
+   "Ubin kota dengan jalan tidak lagi bisa diletakkan di atasnya, jadi tempat untuk berbalik unggul hilang. Peluang menang 100%.",
+   "Tidak ada poin yang berubah. Jika lawan mengambil kota dengan jalan, padang Biru bertambah 3 dan Anda kalah. Peluang menang 50%.",
+   "Tidak ada poin yang berubah. Jika lawan mengambil kota dengan jalan, padang Biru bertambah 3 dan Anda kalah. Peluang menang 50%."
+  ]
+ },
+ "eg_1002_g17_p68": {
+  "src": "5d40d46c00e4",
+  "title": "Kota kecil mengalahkan kota besar",
+  "prompt": "Anda Merah, tanpa meeple di tangan. Skor 28–50, dan jika permainan berakhir sekarang menjadi 68–82, jadi Anda tertinggal. Tersisa dua ubin di kantong (lihat daftar di bawah). Lawan mengambil salah satunya, dan yang lain menjadi ubin terakhir Anda.",
+  "explain": [
+   "Jawabannya adalah menyelesaikan kota kecil Merah di dekat atas (3 ubin, 2 lambang). Kota itu menjadi 4 ubin dengan 2 lambang senilai 12 poin, dan meeple Merah di dalamnya kembali ke tangan Anda. Jalan pada ubin baru juga memanjang ke kanan.",
+   "Jika lawan mengambil kota diagonal berlambang, ubin terakhir Anda adalah jalan melengkung. Letakkan di ujung jalan itu (tepat di kanan jawaban) dan taruh meeple yang kembali di jalan: jalan 5 ubin senilai 5 poin. Padang kecil petani Anda juga tersambung ke padang di sebelah dua kota selesai, menambah 3 poin, jadi permainan berakhir 83–82 dan Anda menang. Jika lawan mengambil jalan melengkung, kota diagonal terakhir tidak memberi apa-apa dan Anda kalah 75–83. Peluang menang Anda 50%.",
+   "Menyelesaikan kota besar Merah di tepi kiri (8 ubin, 3 lambang) langsung bernilai 22. Tetapi kota itu juga berbatasan dengan padang tempat petani Biru, jadi prediksi Biru naik 6. Ubin terakhir Anda tidak bisa menyiapkan balasan, dan Anda kalah 83–88 ubin mana pun yang datang."
+  ],
+  "lesson": "Penyelesaian terbesar belum tentu benar. Di akhir permainan, perhitungkan jalur untuk mendapatkan meeple kembali bagi ubin terakhir Anda, dan poin yang diberikan penyelesaian kepada petani lawan.",
+  "notes": [
+   "Menyelesaikan kota 4 ubin dengan 2 lambang, 12 poin. Meeple kembali untuk ubin terakhir Anda. Peluang menang 50%.",
+   "Langsung 22 poin, tetapi memberi petani Biru 6. Anda kalah ubin mana pun yang datang.",
+   "Hanya menambah 1 poin pada prediksi Anda. Tidak ada cara menyiapkan balasan."
+  ]
+ },
+ "eg_1001_g35_p68": {
+  "src": "7c1c6c03e484",
+  "title": "Lindungi tempat penggabungan",
+  "prompt": "Anda Merah, dan kedua pemain tidak punya meeple lagi. Skor 43–57, dan jika permainan berakhir sekarang menjadi 79–83, jadi Anda tertinggal. Ubin Anda punya kota hanya di satu sisi. Tersisa dua ubin (jalan melengkung dan kota dengan jalan); lawan mengambil satu, dan yang lain menjadi ubin terakhir Anda.",
+  "explain": [
+   "Jawabannya adalah petak tepat di bawah ujung kanan kota kecil Merah (3 ubin). Tidak ada poin yang berubah, tetapi jalan melengkung tidak lagi cocok di petak kosong tepat di kirinya (di antara kota kecil Merah dan kota besar Biru).",
+   "Jika lawan mengambil jalan melengkung, ubin terakhir Anda adalah kota dengan jalan. Letakkan di petak kosong itu: kota Merah bergabung dengan kota Biru 7 ubin menjadi kota 11 ubin dengan satu meeple Merah dan satu Biru. Dengan jumlah meeple sama keduanya mendapat poin penuh, jadi Merah naik dari 4 ke 15 (+11) dan Biru dari 10 ke 15 (+5). Permainan berakhir 90–88 untuk Anda. Jika lawan mengambil kota dengan jalan, jalan melengkung terakhir tidak bisa berbuat apa-apa dan Anda kalah 79–83. Peluang menang Anda 50%.",
+   "Dengan langkah lain, jika lawan mengambil jalan melengkung, ia meletakkannya di petak jawaban dan kota dengan jalan tidak lagi cocok di petak kosong. Anda kalah ubin mana pun yang datang."
+  ],
+  "lesson": "Tempat di mana Anda bisa bergabung ke kota besar lawan adalah benih untuk berbalik unggul di akhir permainan. Periksa ubin tersisa dan bentuk agar lawan tidak bisa memblokirnya.",
+  "notes": [
+   "Jalan melengkung tidak lagi bisa mengisi petak kosong, jadi ubin terakhir Anda bisa menyatukan kota. Peluang menang 50%.",
+   "Satu ubin lagi di sekitar biara, 1 poin. Tempat penggabungan terblokir, dan Anda kalah ubin mana pun yang datang.",
+   "Satu ubin lagi di sekitar biara, 1 poin. Tempat penggabungan terblokir, dan Anda kalah ubin mana pun yang datang."
+  ]
+ },
+ "eg_1001_g26_p68": {
+  "src": "6c6778dc1f68",
+  "title": "Satukan dulu dua petani",
+  "prompt": "Anda Merah, dan kedua pemain tidak punya meeple lagi. Skor 30–41, dan jika permainan berakhir sekarang menjadi 66–73, jadi Anda tertinggal. Ubin Anda adalah biara dengan jalan (Anda tidak punya meeple untuk diletakkan). Tersisa dua ubin; lawan mengambil satu, dan yang lain menjadi ubin terakhir Anda.",
+  "explain": [
+   "Jawabannya adalah tempat di kiri atas yang menyatukan dua padang tempat petani Merah. Padang gabungan kini punya dua petani Merah. Belum ada poin yang berubah.",
+   "Jika lawan mengambil ubin kota penuh, ubin terakhir Anda adalah jalan melengkung. Letakkan tepat di kiri jawaban: ubin itu menyatukan padang dua petani Anda dengan padang tepat di bawahnya, tempat Biru punya satu petani (2 kota selesai, 6 poin). Hanya pihak dengan petani lebih banyak yang mendapat poin padang, jadi padang gabungan (3 kota selesai, 9 poin) milik Merah saja. Merah bertambah 3 dan Biru kehilangan 6, dan permainan berakhir 69–67 untuk Anda. Jika lawan mengambil jalan melengkung, ubin kota terakhir tidak bisa berbuat apa-apa dan Anda kalah 66–73. Peluang menang Anda 50%.",
+   "Dengan langkah lain, bahkan jalan melengkung terakhir tidak bisa merebut padang Biru, dan Anda kalah 66–73 ubin mana pun yang datang."
+  ],
+  "lesson": "Petani adalah soal jumlah. Meski tidak punya meeple lagi, satukan dulu petani Anda dalam satu padang; lalu ubin terakhir bisa merebut padang lawan.",
+  "notes": [
+   "Menyatukan padang petani Merah menjadi satu dengan 2 petani. Jalan melengkung terakhir lalu merebut padang Biru. Peluang menang 50%.",
+   "Prediksi tidak berubah, dan tidak ada cara menyiapkan balasan.",
+   "Prediksi tidak berubah, dan tidak ada cara menyiapkan balasan."
+  ]
+ },
+ "eg_1002_g11_p67": {
+  "src": "545c84dc32d0",
+  "title": "Meeple terakhir untuk mayoritas padang",
+  "prompt": "Anda Biru, dengan 1 meeple di tangan (Merah tidak punya). Anda unggul 33–31, tetapi jika permainan berakhir sekarang Anda kalah 70–78. Padang besar (4 kota selesai, 12 poin) punya satu petani Merah dan satu Biru. Tersisa dua ubin; lawan mengambil satu, dan yang lain menjadi ubin terakhir Anda.",
+  "explain": [
+   "Jawabannya adalah meletakkan jalan melengkung di padang kecil di kiri dan menaruh meeple terakhir Anda di sana sebagai petani. Padang itu belum menyentuh kota selesai, jadi untuk saat ini bernilai 0.",
+   "Jika lawan mengambil ubin kota sempit, ubin terakhir Anda adalah biara. Letakkan tepat di atas jawaban: padang Anda bergabung dengan padang besar, yang kini punya 2 petani Biru dan 1 Merah. 12 poinnya menjadi milik Biru saja, prediksi Merah turun 12, dan permainan berakhir 70–66 untuk Biru. Jika lawan mengambil biara, kota sempit terakhir tidak bisa berbuat apa-apa dan Anda kalah 71–79. Peluang menang Anda 50%.",
+   "Menaruh meeple di jalan menambah 4 pada prediksi Anda, tetapi padang besar tetap seri 1 lawan 1, dan Anda kalah ubin mana pun yang datang."
+  ],
+  "lesson": "Gunakan meeple terakhir untuk meraih mayoritas padang besar yang seri, bukan untuk beberapa poin jalan.",
+  "notes": [
+   "Kini ada petani, jadi biara terakhir bisa menyambungkan ke padang besar. Peluang menang 50%.",
+   "Meeple di jalan, prediksi +4. Padang tetap seri, dan Anda kalah ubin mana pun yang datang.",
+   "Satu ubin lagi di sekitar kedua biara, masing-masing +1. Anda kalah ubin mana pun yang datang."
+  ]
+ },
+ "hg_32fb2c41_p68": {
+  "src": "70640b4291a5",
+  "title": "Meeple terakhir: di biara?",
+  "prompt": "Soal ini berasal dari permainan melawan manusia. Anda Merah, dengan 1 meeple di tangan (Biru juga punya 1). Skor 58–53, tetapi jika permainan berakhir sekarang Anda kalah 93–107. Anda mengambil biara tanpa jalan. Tersisa dua ubin (jalan melengkung dan ubin dengan satu sisi kota); lawan mengambil satu, dan yang lain menjadi ubin terakhir Anda.",
+  "explain": [
+   "Jawabannya adalah meletakkan biara di petak kosong di kanan atas (4 dari 8 tetangganya sudah terisi) dan menaruh meeple terakhir Anda di sana sebagai biarawan. Biarawan saja bernilai 5 poin.",
+   "Kuncinya adalah petak kosong dua ke kiri. Jika jalan melengkung datang terakhir dan Anda meletakkannya di sana, padang Anda tersambung dan bertambah 15 poin (padang Biru bertambah 3). Jika lawan mengambil ubin kota, jalan melengkung datang ke Anda. Dengan biarawan, permainan berakhir 116–110 (116–113 meski lawan menaruh meeple terakhirnya di kota) dan Anda berbalik menang. Jika lawan mengambil jalan melengkung, ubin kota terakhir tidak bisa menyambungkan padang dan Anda kalah 101–107. Peluang menang Anda 50%.",
+   "Jika Anda meletakkan biara di petak yang sama tetapi menyimpan meeple, menyambungkan padang dengan cara yang sama berakhir 111–113 setelah lawan menaruh meeple terakhirnya di kota. Tanpa 5 poin biarawan Anda kurang 2, dan Anda kalah ubin mana pun yang datang. Dalam permainan sebenarnya, pemain melanjutkan tanpa meletakkan meeple di sini."
+  ],
+  "lesson": "Di akhir permainan, meeple yang tersisa di tangan bernilai 0. Beberapa poin pasti pun bisa menjadi selisih untuk berbalik menang.",
+  "notes": [
+   "Biarawan, +5. Jika lawan mengambil ubin kota, jalan melengkung terakhir menyambungkan padang Anda dan Anda menang. Peluang menang 50%.",
+   "Petak sama tetapi tanpa meeple. Menyambungkan padang masih kurang 2, dan Anda kalah ubin mana pun yang datang.",
+   "Biarawan di petak kosong di bawah. Anda kalah ubin mana pun yang datang (peluang menang 0%)."
+  ]
+ },
+ "hg_0165c01d_p70": {
+  "src": "118c1d690aba",
+  "title": "Ubin terakhir, meeple terakhir",
+  "prompt": "Soal ini berasal dari permainan melawan manusia. Anda Merah, dengan 1 meeple di tangan (Biru tidak punya). Skor 59–28, dan jika permainan berakhir sekarang Anda unggul 95–84, jadi kemenangan sudah pasti. Anda mengambil ubin terakhir permainan, jalan melengkung.",
+  "explain": [
+   "Jawabannya adalah meletakkan jalan melengkung di petak kosong di kanan atas dan menaruh meeple terakhir Anda di padang rumput sebagai petani. Meletakkan ubin saja menambah 2 pada jalan Anda dan 1 pada biara Anda. Padang petani menyentuh satu kota selesai, jadi tambah 3 lagi. Permainan berakhir 101–84, selisih 17 poin.",
+   "Setelah ubin terakhir tidak ada giliran lagi. Meeple yang tersisa di tangan bernilai 0, tetapi meeple di papan mendapat poin di akhir permainan jika Anda memegang mayoritas di sana, bahkan di jalan, kota, atau biara yang belum selesai, atau di padang rumput. Jika ada tempat untuknya, lebih baik meletakkannya.",
+   "Di petak yang sama tanpa meeple, permainan berakhir 98–84 (14 poin). Menaruh meeple di jalan pada petak kosong di kiri bawah berakhir 99–84 (15 poin). Dalam permainan sebenarnya, pemain menyelesaikan permainan tanpa meletakkan meeple."
+  ],
+  "lesson": "Bahkan dengan ubin terakhir, letakkan meeple di tangan Anda. Meeple yang tidak diletakkan di akhir bernilai 0.",
+  "notes": [
+   "Petak sama dengan petani, +3. Berakhir dengan selisih 17 poin.",
+   "Petak sama, tanpa meeple. Berakhir dengan selisih 14 poin.",
+   "Meeple di jalan pada petak kosong di kiri bawah. Berakhir dengan selisih 15 poin."
+  ]
+ }
+}

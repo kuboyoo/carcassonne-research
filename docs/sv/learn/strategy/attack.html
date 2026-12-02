@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ansluta och försvara | Carcassonne: strategiguide</title>
+<meta name="description" content="Anslut till motståndarens stora stad från sidan för att dela den, och ge dina egna städer få öppningar så att du kan avsluta dem tidigt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root {
+  --bg: #f1f3ee; --paper: #ffffff; --ink: #1d2620; --muted: #5c6a60; --line: #d5dccf;
+  --field: #2f6b3a; --city: #9a6436; --red: #d64541; --blue: #2f6fd6; --board-bg: #e6e2d6; --warn: #b3261e;
+  --font-display: "Dela Gothic One", "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141a16; --paper: #1c241f; --ink: #e6ece6; --muted: #9aa89d; --line: #2e3a32;
+    --field: #7cc48a; --city: #d9a571; --red: #f06a62; --blue: #6c9cf0; --board-bg: #2a312c; --warn: #f2938c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141a16; --paper: #1c241f; --ink: #e6ece6; --muted: #9aa89d; --line: #2e3a32;
+  --field: #7cc48a; --city: #d9a571; --red: #f06a62; --blue: #6c9cf0; --board-bg: #2a312c; --warn: #f2938c; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.85; padding-inline: 16px; padding-block: 0 64px; }
+.wrap { max-width: 760px; margin: 0 auto; }
+header.hero { padding-block: 40px 20px; display: grid; gap: 12px; }
+.eyebrow { font-size: 13px; letter-spacing: .12em; color: var(--muted); font-weight: 700; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 6vw, 44px); line-height: 1.25; margin: 0; }
+h1 .accent { color: var(--field); }
+.lede { margin: 0; max-width: 36em; }
+.toc { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+.toc a { display: inline-block; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; }
+.toc a:hover, .toc a:focus-visible { border-color: var(--field); outline: none; }
+section { padding-block: 28px 4px; border-top: 1px solid var(--line); margin-top: 20px; display: grid; gap: 14px; }
+h2 { font-family: var(--font-display); font-weight: 400; font-size: 22px; margin: 0; display: flex; gap: 12px; align-items: baseline; }
+h2 .no { font-family: var(--font-body); font-weight: 700; font-size: 12px; letter-spacing: .1em; color: var(--paper); background: var(--field); padding: 2px 8px; border-radius: 3px; }
+h3 { font-size: 18px; margin: 6px 0 0; }
+p { margin: 0; max-width: 38em; }
+.box { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 14px 18px; }
+.box ul, .box ol { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; display: grid; gap: 6px; align-content: start; }
+.card b.t { font-size: 16.5px; }
+.card .when { font-size: 12.5px; color: var(--muted); font-weight: 700; letter-spacing: .06em; }
+.card ul { margin: 0; padding-left: 1.2em; font-size: 15px; display: grid; gap: 4px; }
+.big { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.big div { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; }
+.big b { display: block; font-size: 26px; line-height: 1.2; color: var(--field); }
+.big small { color: var(--muted); font-size: 13px; }
+.gallery { display: flex; flex-wrap: wrap; gap: 8px; }
+.tt { display: inline-grid; justify-items: center; gap: 0; }
+.tt svg { display: block; border-radius: 3px; }
+.tt small { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+figure.hole { margin: 0; display: grid; grid-template-columns: minmax(0, 156px) minmax(0, 1fr); gap: 16px; align-items: start; }
+figure .board { border-radius: 6px; overflow: hidden; border: 1px solid var(--line); background: var(--board-bg); }
+figure .board svg { display: block; width: 100%; height: auto; }
+figcaption { font-size: 14.5px; line-height: 1.75; display: grid; gap: 6px; }
+figcaption .k { display: block; font-size: 12px; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
+figcaption .thumbs { display: flex; flex-wrap: wrap; gap: 6px; }
+@media (max-width: 560px) { figure.hole { grid-template-columns: 1fr; } figure .board { max-width: 180px; } }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 480px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; font-size: 15px; }
+th, td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+@media (max-width: 560px) { table { min-width: 0; font-size: 14px; } th, td { padding: 8px 6px; overflow-wrap: anywhere; hyphens: auto; } }
+thead th { font-size: 13px; color: var(--muted); font-weight: 700; }
+tbody th { color: var(--ink); font-size: 15px; white-space: nowrap; }
+td.n { text-align: right; white-space: nowrap; font-weight: 700; }
+tr.few td.n { color: var(--city); }
+tr.zero td.n { color: var(--warn); }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+dl.terms { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; }
+dl.terms dt { font-weight: 700; }
+dl.terms dd { margin: 0; }
+@media (max-width: 560px) { dl.terms { grid-template-columns: 1fr; } dl.terms dd { margin-bottom: 6px; } }
+.next { display: flex; flex-wrap: wrap; gap: 10px; }
+.next a { display: inline-block; padding: 8px 16px; border-radius: 6px; background: var(--field); color: var(--paper); text-decoration: none; font-weight: 700; }
+.next a.sub { background: var(--paper); color: var(--ink); border: 1px solid var(--line); }
+.note { font-size: 14px; color: var(--muted); }
+a { color: var(--field); }
+:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
+
+nav.site { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+nav.site .home { font-weight: 700; margin-inline-end: 6px; color: var(--ink); text-decoration: none; }
+nav.site .groups { display: contents; }
+nav.site a.p { color: var(--muted); text-decoration: none; padding: 3px 10px; border-radius: 999px; }
+nav.site a.p:hover, nav.site a.p:focus-visible { color: var(--ink); background: var(--paper); outline: none; }
+nav.site a.p[aria-current] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--field); border-radius: 0; }
+nav.site a.play { margin-inline-start: auto; color: var(--paper); background: var(--field); font-weight: 700; text-decoration: none; padding: 3px 14px; border-radius: 999px; }
+nav.site a.play:hover, nav.site a.play:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
+nav.site a.play[aria-current] { outline: 2px solid var(--ink); outline-offset: 2px; }
+nav.site a.lang { border: 1px solid var(--line); border-radius: 999px; }
+nav.site .sub { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px 6px; padding-top: 6px; margin-top: 4px; border-top: 1px dashed var(--line); font-size: 13.5px; }
+nav.site .sub a { color: var(--muted); text-decoration: none; padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
+nav.site .sub a:hover, nav.site .sub a:focus-visible { color: var(--ink); border-color: var(--field); outline: none; }
+nav.site .sub a[aria-current="page"] { color: var(--paper); background: var(--field); border-color: var(--field); }
+@media (pointer: coarse) { nav.site a { min-height: 44px; display: inline-flex; align-items: center; } }
+@media (max-width: 480px) { nav.site { gap: 4px; } nav.site .home { margin-inline-end: 2px; } nav.site a.p { padding-inline: 6px; } nav.site a.play { padding-inline: 10px; } nav.site a.lang { padding-inline: 8px; font-size: 12.5px; } nav.site .sub { gap: 4px; } nav.site .sub a { padding-inline: 9px; } }
+/* 共通: 見出しを語の切れ目で折り返す・開閉の見出しを押しやすく */
+h1, h2, h3 { word-break: auto-phrase; overflow-wrap: anywhere; hyphens: auto; }
+code { overflow-wrap: anywhere; }
+summary { padding-block: 6px; }
+/* 共通: ページ下の支援リンク（Ko-fi）。目立ちすぎないよう枠線だけのボタンにする */
+.support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
+.support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
+.support .links { margin-inline-start: auto; display: flex; flex-wrap: wrap; gap: 0 14px; }
+.support .links a { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+
+</style>
+<style id="page-split">
+.hubhint { margin: 22px 0 8px; font-size: 14px; font-weight: 700; letter-spacing: .06em; color: var(--muted); }
+ol.ucards { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { ol.ucards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+ol.ucards > li { display: flex; }
+a.ucard { flex: 1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 12px; align-items: start; padding: 14px 14px 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); text-decoration: none; }
+a.ucard:hover, a.ucard:focus-visible { border-color: var(--field); outline: none; box-shadow: 0 0 0 1px var(--field); }
+a.ucard .n { grid-row: span 2; min-width: 26px; text-align: center; font-weight: 700; font-size: 13px; line-height: 22px; color: var(--paper); background: var(--field); border-radius: 4px; padding: 0 6px; margin-top: 3px; }
+a.ucard .n.dot { background: none; color: var(--field); font-size: 18px; }
+a.ucard .t { font-weight: 700; font-size: 17px; line-height: 1.5; }
+a.ucard .g { grid-column: 2; font-size: 14px; line-height: 1.65; color: var(--muted); }
+a.ucard .g b { color: var(--ink); font-weight: 700; }
+a.ucard .ar { grid-row: span 2; grid-column: 3; grid-row-start: 1; align-self: center; color: var(--field); font-size: 22px; line-height: 1; }
+.crumbs { margin: 18px 0 0; font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
+.crumbs a { color: var(--muted); display: inline-flex; align-items: center; min-height: 32px; }
+.crumbs .pos { margin-inline-start: auto; font-weight: 700; color: var(--field); }
+h1.uh1 { font-size: clamp(24px, 5vw, 30px); line-height: 1.35; margin: 6px 0 14px; display: flex; gap: 12px; align-items: baseline; }
+h1.uh1 .no, h1.uh1 .tag { font-family: var(--font-body, inherit); font-size: 13px; font-weight: 700; letter-spacing: .06em; color: var(--paper); background: var(--field); padding: 2px 8px; border-radius: 4px; flex: none; position: relative; top: -3px; }
+.ugist { border-inline-start: 4px solid var(--field); background: var(--paper); border-start-end-radius: 10px; border-end-end-radius: 10px; padding: 12px 16px 14px; display: grid; gap: 8px; margin: 0 0 14px; }
+.ugist > .k { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: var(--field); }
+.ugist > p.gist { font-size: 17.5px; font-weight: 700; line-height: 1.65; margin: 0; max-width: none; }
+.ugist > p.lead { margin: 0; max-width: none; }
+.ugist .box { border: 0; padding: 0; background: none; margin: 0; }
+.ugist .box > .k { display: none; }
+details.umore { border: 1px solid var(--line); border-radius: 10px; background: var(--paper); margin: 0 0 14px; }
+details.umore > summary { cursor: pointer; list-style: none; min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 6px 16px; font-weight: 700; color: var(--field); }
+details.umore > summary::-webkit-details-marker { display: none; }
+details.umore > summary::before { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .15s; flex: none; }
+details.umore[open] > summary::before { transform: rotate(45deg); }
+/* 右から左の言語（ar・fa・ur）: 矢印の向きを左右反転 */
+html[dir="rtl"] details.umore:not([open]) > summary::before { transform: rotate(135deg); }
+html[dir="rtl"] .arw, html[dir="rtl"] a.ucard .ar, html[dir="rtl"] .crumbs > span[aria-hidden] { display: inline-block; transform: scaleX(-1); }
+details.umore > summary:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; border-radius: 10px; }
+details.ufold { margin-top: 8px; }
+details.ufold > summary .h2 { font-size: 18px; color: var(--ink); }
+details.umore > .in { padding: 4px 16px 16px; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); border-top: 1px dashed var(--line); padding-top: 14px; }
+details.umore h3, .ubody h3 { font-size: 15.5px; color: var(--muted); padding-inline-start: 10px; border-inline-start: 3px solid var(--line); margin: 8px 0 0; }
+.ubody { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+nav.upager { margin-top: 28px; display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+nav.upager a { display: block; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); text-decoration: none; font-size: 14.5px; line-height: 1.5; min-height: 44px; }
+nav.upager a .k { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+nav.upager a:hover, nav.upager a:focus-visible { border-color: var(--field); outline: none; }
+nav.upager a.nx { grid-column: 2; text-align: right; border-color: var(--field); }
+nav.upager a.up { grid-column: 1 / -1; text-align: center; font-weight: 700; }
+@media (max-width: 480px) { nav.upager { grid-template-columns: minmax(0, 1fr); } nav.upager a.nx { grid-column: 1; } }
+</style><meta property="og:type" content="website"><meta property="og:site_name" content="Carcassonne-skolan"><meta property="og:title" content="Ansluta och försvara | Carcassonne: strategiguide"><meta property="og:description" content="Anslut till motståndarens stora stad från sidan för att dela den, och ge dina egna städer få öppningar så att du kan avsluta dem tidigt."><meta property="og:url" content="https://satou-aaaaa.github.io/carcassonne-research/sv/learn/strategy/attack.html"><meta property="og:image" content="https://satou-aaaaa.github.io/carcassonne-research/en/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="sv_SE"><meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ja" href="https://satou-aaaaa.github.io/carcassonne-research/learn/strategy/attack.html"><link rel="alternate" hreflang="en" href="https://satou-aaaaa.github.io/carcassonne-research/en/learn/strategy/attack.html"><link rel="alternate" hreflang="de" href="https://satou-aaaaa.github.io/carcassonne-research/de/learn/strategy/attack.html"><link rel="alternate" hreflang="fr" href="https://satou-aaaaa.github.io/carcassonne-research/fr/learn/strategy/attack.html"><link rel="alternate" hreflang="es" href="https://satou-aaaaa.github.io/carcassonne-research/es/learn/strategy/attack.html"><link rel="alternate" hreflang="it" href="https://satou-aaaaa.github.io/carcassonne-research/it/learn/strategy/attack.html"><link rel="alternate" hreflang="pt" href="https://satou-aaaaa.github.io/carcassonne-research/pt/learn/strategy/attack.html"><link rel="alternate" hreflang="nl" href="https://satou-aaaaa.github.io/carcassonne-research/nl/learn/strategy/attack.html"><link rel="alternate" hreflang="pl" href="https://satou-aaaaa.github.io/carcassonne-research/pl/learn/strategy/attack.html"><link rel="alternate" hreflang="ru" href="https://satou-aaaaa.github.io/carcassonne-research/ru/learn/strategy/attack.html"><link rel="alternate" hreflang="zh-Hans" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hans/learn/strategy/attack.html"><link rel="alternate" hreflang="zh-Hant" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hant/learn/strategy/attack.html"><link rel="alternate" hreflang="ko" href="https://satou-aaaaa.github.io/carcassonne-research/ko/learn/strategy/attack.html"><link rel="alternate" hreflang="cs" href="https://satou-aaaaa.github.io/carcassonne-research/cs/learn/strategy/attack.html"><link rel="alternate" hreflang="sk" href="https://satou-aaaaa.github.io/carcassonne-research/sk/learn/strategy/attack.html"><link rel="alternate" hreflang="ro" href="https://satou-aaaaa.github.io/carcassonne-research/ro/learn/strategy/attack.html"><link rel="alternate" hreflang="el" href="https://satou-aaaaa.github.io/carcassonne-research/el/learn/strategy/attack.html"><link rel="alternate" hreflang="hu" href="https://satou-aaaaa.github.io/carcassonne-research/hu/learn/strategy/attack.html"><link rel="alternate" hreflang="fi" href="https://satou-aaaaa.github.io/carcassonne-research/fi/learn/strategy/attack.html"><link rel="alternate" hreflang="nb" href="https://satou-aaaaa.github.io/carcassonne-research/nb/learn/strategy/attack.html"><link rel="alternate" hreflang="et" href="https://satou-aaaaa.github.io/carcassonne-research/et/learn/strategy/attack.html"><link rel="alternate" hreflang="lv" href="https://satou-aaaaa.github.io/carcassonne-research/lv/learn/strategy/attack.html"><link rel="alternate" hreflang="ca" href="https://satou-aaaaa.github.io/carcassonne-research/ca/learn/strategy/attack.html"><link rel="alternate" hreflang="uk" href="https://satou-aaaaa.github.io/carcassonne-research/uk/learn/strategy/attack.html"><link rel="alternate" hreflang="sv" href="https://satou-aaaaa.github.io/carcassonne-research/sv/learn/strategy/attack.html"><link rel="alternate" hreflang="da" href="https://satou-aaaaa.github.io/carcassonne-research/da/learn/strategy/attack.html"><link rel="alternate" hreflang="tr" href="https://satou-aaaaa.github.io/carcassonne-research/tr/learn/strategy/attack.html"><link rel="alternate" hreflang="bg" href="https://satou-aaaaa.github.io/carcassonne-research/bg/learn/strategy/attack.html"><link rel="alternate" hreflang="hr" href="https://satou-aaaaa.github.io/carcassonne-research/hr/learn/strategy/attack.html"><link rel="alternate" hreflang="lt" href="https://satou-aaaaa.github.io/carcassonne-research/lt/learn/strategy/attack.html"><link rel="alternate" hreflang="sl" href="https://satou-aaaaa.github.io/carcassonne-research/sl/learn/strategy/attack.html"><link rel="alternate" hreflang="sr" href="https://satou-aaaaa.github.io/carcassonne-research/sr/learn/strategy/attack.html"><link rel="alternate" hreflang="ar" href="https://satou-aaaaa.github.io/carcassonne-research/ar/learn/strategy/attack.html"><link rel="alternate" hreflang="hi" href="https://satou-aaaaa.github.io/carcassonne-research/hi/learn/strategy/attack.html"><link rel="alternate" hreflang="bn" href="https://satou-aaaaa.github.io/carcassonne-research/bn/learn/strategy/attack.html"><link rel="alternate" hreflang="id" href="https://satou-aaaaa.github.io/carcassonne-research/id/learn/strategy/attack.html"><link rel="alternate" hreflang="ms" href="https://satou-aaaaa.github.io/carcassonne-research/ms/learn/strategy/attack.html"><link rel="alternate" hreflang="vi" href="https://satou-aaaaa.github.io/carcassonne-research/vi/learn/strategy/attack.html"><link rel="alternate" hreflang="th" href="https://satou-aaaaa.github.io/carcassonne-research/th/learn/strategy/attack.html"><link rel="alternate" hreflang="fa" href="https://satou-aaaaa.github.io/carcassonne-research/fa/learn/strategy/attack.html"><link rel="alternate" hreflang="ur" href="https://satou-aaaaa.github.io/carcassonne-research/ur/learn/strategy/attack.html"><link rel="alternate" hreflang="x-default" href="https://satou-aaaaa.github.io/carcassonne-research/en/learn/strategy/attack.html">
+<script>(function(){var K="site-lang",cur="sv",H={"ja": "../../../learn/strategy/attack.html", "en": "../../../en/learn/strategy/attack.html", "de": "../../../de/learn/strategy/attack.html", "fr": "../../../fr/learn/strategy/attack.html", "es": "../../../es/learn/strategy/attack.html", "it": "../../../it/learn/strategy/attack.html", "pt": "../../../pt/learn/strategy/attack.html", "nl": "../../../nl/learn/strategy/attack.html", "pl": "../../../pl/learn/strategy/attack.html", "ru": "../../../ru/learn/strategy/attack.html", "zh-Hans": "../../../zh-hans/learn/strategy/attack.html", "zh-Hant": "../../../zh-hant/learn/strategy/attack.html", "ko": "../../../ko/learn/strategy/attack.html", "cs": "../../../cs/learn/strategy/attack.html", "sk": "../../../sk/learn/strategy/attack.html", "ro": "../../../ro/learn/strategy/attack.html", "el": "../../../el/learn/strategy/attack.html", "hu": "../../../hu/learn/strategy/attack.html", "fi": "../../../fi/learn/strategy/attack.html", "nb": "../../../nb/learn/strategy/attack.html", "et": "../../../et/learn/strategy/attack.html", "lv": "../../../lv/learn/strategy/attack.html", "ca": "../../../ca/learn/strategy/attack.html", "uk": "../../../uk/learn/strategy/attack.html", "da": "../../../da/learn/strategy/attack.html", "tr": "../../../tr/learn/strategy/attack.html", "bg": "../../../bg/learn/strategy/attack.html", "hr": "../../../hr/learn/strategy/attack.html", "lt": "../../../lt/learn/strategy/attack.html", "sl": "../../../sl/learn/strategy/attack.html", "sr": "../../../sr/learn/strategy/attack.html", "ar": "../../../ar/learn/strategy/attack.html", "hi": "../../../hi/learn/strategy/attack.html", "bn": "../../../bn/learn/strategy/attack.html", "id": "../../../id/learn/strategy/attack.html", "ms": "../../../ms/learn/strategy/attack.html", "vi": "../../../vi/learn/strategy/attack.html", "th": "../../../th/learn/strategy/attack.html", "fa": "../../../fa/learn/strategy/attack.html", "ur": "../../../ur/learn/strategy/attack.html"},s=null;function pick(l){l=(l||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))l='zh-hant';else if(/^zh/.test(l))l='zh-hans';else{l=l.split('-')[0];if(l==='no'||l==='nn')l='nb'}var c=[cur].concat(Object.keys(H));for(var i=0;i<c.length;i++)if(c[i].toLowerCase()===l)return c[i];return null}try{s=localStorage.getItem(K)}catch(e){}if(!/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)){var want=s&&(s===cur||H[s])?s:null;if(!want){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];for(var j=0;j<ls.length&&!want;j++)want=pick(ls[j]);want=want||'en'}if(want!==cur&&H[want]){location.replace(H[want]+location.search+location.hash);return}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(a)try{localStorage.setItem(K,a.getAttribute('data-lang'))}catch(e){}var d=document.querySelectorAll('details.langs[open]');for(var k=0;k<d.length;k++)if(!d[k].contains(e.target))d[k].open=false})})();</script>
+<style id="lang-menu">
+details.langs { position: relative; display: inline-block; }
+details.langs > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 3px 10px; border: 1px solid var(--line, #ccc); border-radius: 999px; color: var(--muted, #555); white-space: nowrap; }
+details.langs > summary::-webkit-details-marker { display: none; }
+details.langs > summary::after { content: "▾"; font-size: .8em; }
+details.langs > summary:hover, details.langs > summary:focus-visible { color: var(--ink, #222); border-color: var(--field, #6a8f3a); outline: none; }
+details.langs .langmenu { position: fixed; inset-inline: max(16px, calc(50vw - 23em)); top: max(16px, 8vh); z-index: 1000; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5em, 1fr)); gap: 2px; max-height: calc(100vh - 2 * max(16px, 8vh)); overflow-y: auto; overscroll-behavior: contain; padding: 6px; background: var(--paper, #fff); border: 1px solid var(--line, #ccc); border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.18); text-align: start; }
+details.langs .langmenu a { display: flex; align-items: center; min-height: 36px; padding: 2px 12px; border-radius: 8px; color: var(--ink, #222); text-decoration: none; font-size: 14px; }
+details.langs .langmenu a:hover, details.langs .langmenu a:focus-visible { background: var(--line, #eee); outline: none; }
+details.langs .langmenu a[aria-current] { font-weight: 700; background: var(--line, #eee); }
+@media (pointer: coarse), (max-width: 480px) { details.langs > summary, details.langs .langmenu a { min-height: 44px; } }
+html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="site" aria-label="Webbplatsens sidor"><a class="home" href="../../">Carcassonne-skolan</a><a class="p" href="../" aria-current="true">Kurs</a><a class="p" href="../../research/">Forskning</a><a class="play" href="../../play.html">Spela mot AI:n</a><details class="langs p lang"><summary aria-label="Språk: Svenska"><span aria-hidden="true">🌐</span>Svenska</summary><div class="langmenu" role="group" aria-label="Språk"><a href="../../../learn/strategy/attack.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../../en/learn/strategy/attack.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../ar/learn/strategy/attack.html" hreflang="ar" lang="ar" data-lang="ar" dir="rtl">العربية</a><a href="../../../bg/learn/strategy/attack.html" hreflang="bg" lang="bg" data-lang="bg">Български</a><a href="../../../bn/learn/strategy/attack.html" hreflang="bn" lang="bn" data-lang="bn">বাংলা</a><a href="../../../ca/learn/strategy/attack.html" hreflang="ca" lang="ca" data-lang="ca">Català</a><a href="../../../cs/learn/strategy/attack.html" hreflang="cs" lang="cs" data-lang="cs">Čeština</a><a href="../../../da/learn/strategy/attack.html" hreflang="da" lang="da" data-lang="da">Dansk</a><a href="../../../de/learn/strategy/attack.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../el/learn/strategy/attack.html" hreflang="el" lang="el" data-lang="el">Ελληνικά</a><a href="../../../es/learn/strategy/attack.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../et/learn/strategy/attack.html" hreflang="et" lang="et" data-lang="et">Eesti</a><a href="../../../fa/learn/strategy/attack.html" hreflang="fa" lang="fa" data-lang="fa" dir="rtl">فارسی</a><a href="../../../fi/learn/strategy/attack.html" hreflang="fi" lang="fi" data-lang="fi">Suomi</a><a href="../../../fr/learn/strategy/attack.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../../hi/learn/strategy/attack.html" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../hr/learn/strategy/attack.html" hreflang="hr" lang="hr" data-lang="hr">Hrvatski</a><a href="../../../hu/learn/strategy/attack.html" hreflang="hu" lang="hu" data-lang="hu">Magyar</a><a href="../../../id/learn/strategy/attack.html" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a><a href="../../../it/learn/strategy/attack.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../../../ko/learn/strategy/attack.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="../../../lt/learn/strategy/attack.html" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../../../lv/learn/strategy/attack.html" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../../../ms/learn/strategy/attack.html" hreflang="ms" lang="ms" data-lang="ms">Bahasa Melayu</a><a href="../../../nb/learn/strategy/attack.html" hreflang="nb" lang="nb" data-lang="nb">Norsk bokmål</a><a href="../../../nl/learn/strategy/attack.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../../../pl/learn/strategy/attack.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../../../pt/learn/strategy/attack.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../../../ro/learn/strategy/attack.html" hreflang="ro" lang="ro" data-lang="ro">Română</a><a href="../../../ru/learn/strategy/attack.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../../../sk/learn/strategy/attack.html" hreflang="sk" lang="sk" data-lang="sk">Slovenčina</a><a href="../../../sl/learn/strategy/attack.html" hreflang="sl" lang="sl" data-lang="sl">Slovenščina</a><a href="../../../sr/learn/strategy/attack.html" hreflang="sr" lang="sr" data-lang="sr">Српски</a><a href="attack.html" hreflang="sv" lang="sv" data-lang="sv" aria-current="true">Svenska</a><a href="../../../th/learn/strategy/attack.html" hreflang="th" lang="th" data-lang="th">ไทย</a><a href="../../../tr/learn/strategy/attack.html" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a><a href="../../../uk/learn/strategy/attack.html" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../../../ur/learn/strategy/attack.html" hreflang="ur" lang="ur" data-lang="ur" dir="rtl">اردو</a><a href="../../../vi/learn/strategy/attack.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../zh-hans/learn/strategy/attack.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../../../zh-hant/learn/strategy/attack.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a></div></details><div class="sub" role="group" aria-label="Sidor i det här avsnittet"><a href="../">Innehåll</a><a href="../rules.html">1 Regler</a><a href="../strategy.html" aria-current="page">2 Strategi</a><a href="../ai_tips.html">3 AI-lärdomar</a><a href="../quiz.html">4 Quiz</a></div></nav>
+<p class="crumbs"><a href="../strategy.html">Carcassonne: strategiguide</a><span aria-hidden="true">›</span><span class="pos">6 / 10</span></p><article class="unit" id="attack"><h1 class="uh1"><span class="no">6</span>Ansluta och försvara</h1><div class="ugist"><span class="k">Huvudpoäng</span><p class="gist">Anslut till motståndarens stora stad från sidan för att dela den, och ge dina egna städer få öppningar så att du kan avsluta dem tidigt.</p></div><details class="umore"><summary>Läs mer</summary><div class="in"><h3>Anfall: anslut till motståndarens stad</h3>
+  <p>Du får inte placera direkt i en stad som motståndaren har tagit, men du kan <b>starta en egen liten stad alldeles bredvid med en meeple och sedan koppla ihop dem med en bricka</b>. Med lika många meeples får båda full poäng; med fler får bara du poäng. Ju större deras stad är, desto mer lönar det sig att ansluta.</p>
+  <h3>Anfall: gör motståndarens stad svår att avsluta</h3>
+  <p>När du lägger intill en öppning i motståndarens stad, välj den vridning som lämnar ett hål med få passande brickor i tabellen ovan. Kan du skapa <b>ett hål som ingen bricka kan fylla</b>, som stad · väg · stad · väg, kan staden aldrig avslutas. Den sjunker från 2 poäng per bricka till 1, och motståndarens meeple sitter fast till slutet.</p>
+  <h3>Försvar: skydda dina städer från anslutning och blockering</h3>
+  <div class="box"><ul>
+    <li>Ha få öppningar i dina städer och avsluta dem när du kan. Ju större en stad blir, desto större mål blir den för anslutning och blockering.</li>
+    <li>Om motståndaren startar en ny stad bredvid din planerar de att ansluta. Avsluta din först, eller forma den så att de två inte kan kopplas ihop.</li>
+    <li>Skapa inte själv hål med stad på tre sidor. Få brickor passar.</li>
+  </ul></div></div></details></article><nav class="upager" aria-label="Ämnen"><a class="pv" href="./phase.html"><span class="k"><span class="arw" aria-hidden="true">‹</span> Föregående</span>Planer för öppning, mittspel och slutspel</a><a class="nx" href="./farm.html"><span class="k">Nästa <span class="arw" aria-hidden="true">›</span></span>Grunder för bönder (fält)</a><a class="up" href="../strategy.html">≡ Tillbaka till listan</a></nav>
+<div class="support">Om sidan hjälpte dig kan du stödja upphovspersonen.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Stöd på Ko-fi</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20sv" target="_blank" rel="noopener">Skicka synpunkter eller rapportera ett fel (inget namn eller e-post behövs; formuläret är på japanska, men du kan skriva på vilket språk som helst)</a><a class="terms" href="../../terms.html">Villkor och datapolicy</a></span></div>
+</div>
+</body>
+</html>

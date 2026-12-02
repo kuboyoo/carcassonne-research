@@ -1,0 +1,316 @@
+{
+ "s0t48": {
+  "src": "a2ad5aefb9f1",
+  "title": "Şehri mi kapatmalı, yolu mu?",
+  "prompt": "Mavisiniz. Bir şehir kenarı ve bir kavşak olan bir karo çektiniz. Bu karo ya şehrinizi ya da yolunuzu tamamlayabilir.",
+  "explain": [
+   "Cevap, iki piyonunuzun olduğu şehri kapatmaktır. Koyduğunuz karoyla birlikte 2 armalı 8 karoluk bir şehir olur ve tamamlandığı anda (8 + 2) × 2 = 20 puan değerindedir. İki piyon da geri döner.",
+   "Diğer üç hamle karoyu aynı kareye farklı yönlerde koyar. Her biri 3 karoluk yolu 4 karoda kapatır ve 4 puan getirir.",
+   "Şehri tamamlamak, ona değen tarladaki çiftçiye (burada Kırmızı’nın) oyun sonunda 3 puan da verir. Bunu çıkarsanız bile şehri kapatmak çok daha iyidir."
+  ],
+  "lesson": "Birden fazla şeyi tamamlayabildiğinizde önce puanları karşılaştırın. Tamamlanmış bir şehir karo başına 2 (ve arma başına 2) puandır; yol karo başına 1 puandır.",
+  "notes": [
+   "8 karoluk şehir 20 puanla tamamlanır. İki piyon da geri döner.",
+   "Yol 4 puanla tamamlanır. Büyük şehir tamamlanmadan kalır.",
+   "Yol 4 puanla tamamlanır. Büyük şehir tamamlanmadan kalır.",
+   "Yol 4 puanla tamamlanır. Büyük şehir tamamlanmadan kalır."
+  ]
+ },
+ "s18t15": {
+  "src": "383f41c411b2",
+  "title": "Kimsenin olmayan bir şehir",
+  "prompt": "Kırmızısınız. Tahtada henüz kimsenin sahiplenmediği küçük bir şehir parçası var.",
+  "explain": [
+   "Çektiğiniz karoyla o şehri kapatmak 2 karoluk bir şehri tamamlar. Karonuzun şehir kısmına bir piyon koyarsanız anında 4 puan alırsınız.",
+   "Tamamlanmış bir şehirdeki piyon hemen geri döner, yani onu kullanmanın bir bedeli yoktur. Karoyu aynı şekilde koyup piyonu tarlaya çiftçi olarak da koyabilirdiniz, ama çiftçi oyun bitene kadar geri dönmez.",
+   "Sahipsiz bir şehir tamamlanmaya bir karo uzaktaysa temel hamle, üzerine piyonunuzu koyup puanları almaktır."
+  ],
+  "lesson": "Bir şehri ya da yolu tamamlarken üzerine piyon koyun: puan alırsınız ve piyon hemen geri döner. Puanlar adeta bedavadır.",
+  "notes": [
+   "Küçük şehir 4 puanla tamamlanır. Piyon hemen geri döner.",
+   "Tarlada bir çiftçi. Şimdilik 3 puan değerinde ve piyon hiç geri dönmez.",
+   "Yeni bir şehir başlatır. Tamamlanması için daha çok karo gerekir.",
+   "Yalnızca karoyu koyar. Puan yok."
+  ]
+ },
+ "s0t58": {
+  "src": "52c8e2fa0ce8",
+  "title": "Manastırı nereye kurmalı?",
+  "prompt": "Mavisiniz, oyunun sonlarındasınız. Yollu bir manastır çektiniz. Elinizde 2 piyon var.",
+  "explain": [
+   "Bir manastır, çevresindeki 8 karenin hepsi dolunca tamamlanır ve 9 puan getirir. Oyun sonunda tamamlanmamışsa 1 + çevresindeki karo sayısı kadar puan getirir.",
+   "Doğru yerde çevredeki karelerin 7’si zaten dolu, bu yüzden keşiş konur konmaz 8 puan değerindedir ve bir karo daha onu tamamlar. Diğer adayın yalnızca 4 komşusu dolu ve oyunun bu kadar geç bir anında muhtemelen dolmaz.",
+   "Buraya koymak ayrıca çiftçinizin olduğu tarlayı Kırmızı’nın çiftçisinin olduğu tarlaya bağlar ve çiftçiler 1’e 1 olur. Eşitlikte iki oyuncu da tam puan aldığı için 6 puanlık tarlayı siz de alırsınız."
+  ],
+  "lesson": "Manastırları çevresi zaten dolu yerlere kurun. Böylece keşiş neredeyse kesin puan alır.",
+  "notes": [
+   "Keşişle. Şimdi 8 puan değerinde ve bir karo daha onu tamamlar (9).",
+   "Aynı yer, ama keşiş yok. Yalnızca eşit paylaşılan tarlayı kazanırsınız.",
+   "Yalnızca 4 komşusu dolu bir yer. Şimdilik 5 puan değerinde."
+  ]
+ },
+ "s9t30": {
+  "src": "fc97248c6013",
+  "title": "Tek piyon kaldı",
+  "prompt": "Mavisiniz ve elinizde tek piyon kaldı. Yalnızca bir kenarında şehir olan bir karo çektiniz.",
+  "explain": [
+   "Yeni bir şehir başlatmak cazip gelir, ama cevap piyon koymadan 3 karoluk şehrinizi kapatmaktır.",
+   "Koyduğunuz karoyla birlikte 2 armalı 4 karoluk bir şehir olur: (4 + 2) × 2 = 12 puan. Şehirdeki piyon da geri döner, böylece elinizde 2 piyon olur.",
+   "Diğer hamleler son piyonunuzu yeni bir şehir başlatmak için kullanır. Bu şimdilik yalnızca 1 puan eder ve piyon şehir tamamlanana kadar takılı kalır."
+  ],
+  "lesson": "Piyonunuz azsa bir şeyi tamamlayarak onları geri alın. Puan ve piyon birlikte geri gelir.",
+  "notes": [
+   "Şehir 12 puanla tamamlanır ve piyon geri döner. Kırmızı’nın çiftçisi 3 puan alır, ama yine de değer.",
+   "Son piyonunuzla yeni bir şehir başlatır. Şimdilik 1 puan değerinde.",
+   "Son piyonunuzla yeni bir şehir başlatır. Şimdilik 1 puan değerinde.",
+   "Son piyonunuzla yeni bir şehir başlatır. Şimdilik 1 puan değerinde."
+  ]
+ },
+ "s23t43": {
+  "src": "c1da2a605fdd",
+  "title": "Yollu manastırı kullanmak",
+  "prompt": "Kırmızısınız. Yollu bir manastır çektiniz. Yolunuz 7 karoya ulaştı. Elinizde 1 piyon var.",
+  "explain": [
+   "Doğru karede manastırın yolu 7 karoluk yolunuzun ucunu kapatır ve 8 karoluk yolu 8 puanla tamamlar.",
+   "Aynı anda manastıra bir keşiş koyabilirsiniz. Bu yerin çevresinde 7 kare dolu, yani 8 puan değerinde. Son piyonunuzu kullansanız da yol piyonu geri döner, böylece sonraki turda yine piyonunuz olur.",
+   "Komşu kareye koyup yalnızca manastırı alabilirdiniz, ama yol tamamlanmadan kalırdı. Tek karonun size iki şey kazandırdığı yerleri arayın."
+  ],
+  "lesson": "Tek bir karonun hem bir şeyi tamamladığı hem de yeni bir piyon koymanıza izin verdiği yer özellikle güçlüdür.",
+  "notes": [
+   "Yol 8 puanla tamamlanır ve keşiş 8 puan daha değerinde.",
+   "Yol 8 puanla tamamlanır. Manastır boş kalır.",
+   "Manastır 8 puan değerinde, ama yol tamamlanmadan kalır."
+  ]
+ },
+ "s29t30": {
+  "src": "18a0e2dd6406",
+  "title": "Hemen tamamlayabileceğiniz bir şehir",
+  "prompt": "Mavisiniz. Yalnızca bir kenarında şehir olan bir karo çektiniz. Solda, armalı ve piyonunuzun olduğu, kapanmaya bir karo kalmış bir şehir var.",
+  "explain": [
+   "Cevap, soldaki şehri kapatmaktır. Koyduğunuz karoyla birlikte 1 armalı 4 karoluk bir şehir tamamlanır ve hemen (4 + 1) × 2 = 10 puan getirir.",
+   "Elinizde piyon yoktu, ama tamamlanan şehirdeki piyon geri döner; böylece sonraki turunuzdan itibaren yeniden piyon koyabilirsiniz.",
+   "Diğer hamleler bir şehri yalnızca bir karo büyütür ve bu tur puan getirmez."
+  ],
+  "lesson": "Önce hemen tamamlayabileceğiniz bir şey arayın. Puan alırsınız ve piyonunuz da geri döner.",
+  "notes": [
+   "1 armalı 4 karoluk şehir 10 puanla tamamlanır. Piyon geri döner.",
+   "Bir şehri yalnızca bir karo büyütür. Bu tur 0 puan.",
+   "Bir şehri yalnızca bir karo büyütür. Bu tur 0 puan.",
+   "Bir şehri yalnızca bir karo büyütür. Bu tur 0 puan."
+  ]
+ },
+ "s33t32": {
+  "src": "1e2cea964761",
+  "title": "Piyonunuz kalmadığında",
+  "prompt": "Mavisiniz. Bir şehir kenarı ve üçlü kavşak olan bir karo çektiniz. Ne sizin ne de rakibinizin elinde piyon var.",
+  "explain": [
+   "Cevap, piyonunuzun olduğu armalı şehri kapatmaktır. 1 armalı 3 karoluk şehir (3 + 1) × 2 = 8 puanla tamamlanır ve bir piyon geri döner.",
+   "Piyonunuz yokken yeni şehir ya da yol başlatamazsınız. Bir şeyi tamamlayıp piyon geri almak en hızlı çözümdür.",
+   "Rakibin yolunun ucuna koymak Kırmızı’nın yolunu tamamlar ve ona 3 puan verir."
+  ],
+  "lesson": "Elinizde piyon yokken, piyonunuzun olduğu bir alanı tamamlayarak birini geri alın.",
+  "notes": [
+   "1 armalı 3 karoluk şehir 8 puanla tamamlanır. Bir piyon geri döner.",
+   "Yalnızca kimsenin olmayan kısa bir yolu tamamlar. 0 puan.",
+   "Rakibin yolunu tamamlar ve ona 3 puan verir.",
+   "Hiçbir şeyi tamamlamaz. Bu tur 0 puan."
+  ]
+ },
+ "s44t24": {
+  "src": "9025928713f2",
+  "title": "Manastırı mı tamamlamalı, şehri mi?",
+  "prompt": "Mavisiniz. Bir şehir kenarı ve kıvrık yol olan bir karo çektiniz. Manastırınızın çevresindeki 8 karenin 7’si dolu ve küçük şehriniz de bir karoyla kapatılabilir.",
+  "explain": [
+   "Cevap, manastırın çevresindeki son kareyi doldurmaktır. Manastır 9 puanla tamamlanır ve piyon geri döner.",
+   "Küçük şehri kapatmak da puan getirir, ama armasız 2 karoluk bir şehir olduğu için 2 × 2 = 4 puan. Manastırın 9 puanı daha fazladır.",
+   "Bu hamle ayrıca hemen altındaki diğer manastırınızın çevresinde yalnızca tek boş kare bırakır."
+  ],
+  "lesson": "İki şeyi tamamlayabildiğinizde puanları karşılaştırın. Tamamlanmış bir manastır 9 puan eder.",
+  "notes": [
+   "Manastır 9 puanla tamamlanır. Piyon geri döner.",
+   "2 karoluk şehir 4 puanla tamamlanır.",
+   "Yalnızca bir şehri büyütür. Bu tur 0 puan.",
+   "Yalnızca bir yolu büyütür. Bu tur 0 puan."
+  ]
+ },
+ "s60t17": {
+  "src": "fa7495778ae6",
+  "title": "Rakibin şehrini bitirilemez yapın",
+  "prompt": "Kırmızısınız ve elinizde piyon yok. Tahtanın üst kısmında Mavi’nin iki şehirde piyonu var. Sağdaki (2 karo, 1 arma) tamamlanmak için yalnızca bir karoya daha ihtiyaç duyuyor.",
+  "explain": [
+   "Cevap, karoyu Mavi’nin sol üstteki şehrinin hemen altına koyup o şehri sağındaki boş kareye doğru uzatmaktır. O kare artık üstte yol, sağda şehir, altta tarla ve solda şehir olan bir karo ister ve destede bu şekilde hiç karo kalmamıştır.",
+   "O kare, Mavi’nin sağdaki şehrinin son açıklığıydı. Hamlenizden önce destedeki 2 karo onu doldurabilirdi ve birini çekmek Mavi’nin şehri tamamlayıp puanı ve piyonu geri almasını sağlardı. Bu hamleden sonra ne sağdaki şehir ne de uzatılan sol üstteki şehir asla tamamlanamaz. Mavi’nin 2 piyonu oyun sonuna kadar tahtada kalır.",
+   "Sol üstteki şehir bir karo büyür, ama tamamlanmamış bir şehir oyun sonunda karo başına 1 puan eder, bu yüzden Mavi’nin tahmini yalnızca 1 artar. Diğer seçenekler yalnızca Kırmızı’nın küçük şehirlerinden birini bir karo uzatır. Piyonunuz yokken ve puan alma yollarınız azken rakibin şehirlerini ve piyonlarını durduran bir yerleşim işe yarar."
+  ],
+  "lesson": "Rakibin şehrinin açıklığını kalan hiçbir karonun dolduramayacağı bir kareye çevirin; o şehir asla tamamlanmaz. Piyonları da hiç geri dönmez.",
+  "notes": [
+   "Mavi’nin iki şehri de artık tamamlanamaz. Mavi’nin 2 piyonu hiç geri dönmez.",
+   "Kırmızı’nın bir şehrini bir karo uzatır (2 açık kenar). Mavi’nin şehri hâlâ tamamlanmaya bir karo uzakta.",
+   "Kırmızı’nın bir şehrini bir karo uzatır (2 açık kenar). Mavi’nin şehri hâlâ tamamlanmaya bir karo uzakta.",
+   "Kırmızı’nın bir şehrini bir karo uzatır (2 açık kenar). Mavi’nin şehri hâlâ tamamlanmaya bir karo uzakta."
+  ]
+ },
+ "s93t44": {
+  "src": "25cdb722620d",
+  "title": "Açıklıklarını kapatarak şehri büyütün",
+  "prompt": "Mavisiniz ve elinizde piyon yok. Armalı çapraz bir şehir karosu çektiniz. Mavi’nin iki şehirde piyonu var: biri sol üstte (2 karo, 1 arma), biri altta (3 karo, 1 arma).",
+  "explain": [
+   "Cevap, karoyu sol üstteki şehrin hemen soluna koymaktır. O karenin iki tarafında şehir kenarı vardı ve destede yalnızca 5 karo ona uyabiliyordu. Çektiğiniz karo onlardan biri.",
+   "Sol üstteki şehir 2 armalı 4 karo olur. Ayrıca alttaki sahipsiz bir şehir parçasını da içine alır ve açık kenarları 2’den 1’e düşer. Destede son açıklığa uyan 13 karo var, yani tamamlanma yaklaşıyor.",
+   "Karoyu alttaki şehre koymak da onu 2 armalı 4 karo yapar, ama 4 açık kenarı kalır ve tamamlanmaktan uzak durur. Elinizde piyon yokken yakında bitirebileceğiniz şehri büyütüp piyonunuzu geri almak kazandırır."
+  ],
+  "lesson": "Aynı karo bir şehri birkaç yerden uzatabiliyorsa açık kenarları azaltanı seçin (az karonun uyduğu zor boşluğu doldurmak). Şehir tamamlanmaya yaklaşır; puan ve piyon daha erken geri gelir.",
+  "notes": [
+   "Sol üstteki şehir 2 armalı 4 karo olur ve yalnızca 1 açık kenarı kalır (13 karo uyar).",
+   "Alttaki şehir 2 armalı 4 karo olur, hâlâ 4 açık kenarı var.",
+   "Alttaki şehir 2 armalı 4 karo olur, hâlâ 4 açık kenarı var.",
+   "Alttaki şehir 2 armalı 4 karo olur, hâlâ 4 açık kenarı var."
+  ]
+ },
+ "s81t29": {
+  "src": "ca6b2d02f747",
+  "title": "Aynı kare, hangi yöne çevirmeli?",
+  "prompt": "Kırmızısınız ve elinizde tek piyon kaldı. Bir köşesinde şehir ve kıvrık yol olan bir karo çektiniz. Sağ üstte kimsenin sahiplenmediği tek karoluk bir şehir parçası var.",
+  "explain": [
+   "Cevap, karoyu sağ üstteki şehir parçasına ekleyip 2 karoluk bir şehir yapmak ve piyonunuzu o şehre koymaktır. Karoyu, şehrin açıklığı çevresinde başka karo olmayan yukarıdaki boş kareye bakacak şekilde çevirin.",
+   "Yukarıdaki karenin tek koşulu vardır, bir şehir kenarı; bu yüzden destedeki 23 karo ona uyar. Aynı karoyu açıklık aşağı bakacak şekilde çevirirseniz alttaki karenin üç tarafında (üst, alt ve sol) koşul olur ve yalnızca 3 karo uyar. Bitirilmesi zor bir şehirdeki piyon uzun süre elinize dönmez.",
+   "Karoyu aynı şekilde piyonsuz koyabilir ya da Kırmızı’nın sol üstteki şehrini bir karo uzatabilirdiniz, ama iki durumda da son piyonunuzla yeni bir şehir sahiplenme fırsatını kaçırırsınız."
+  ],
+  "lesson": "Aynı karede yön, bir şehrin ne kadar kolay bitirileceğini değiştirir. Şehrin açıklığını çevresinde az karo olan açık alana çevirin: daha çok karo uyar, böylece daha kolay kapanır.",
+  "notes": [
+   "2 karoluk şehirde piyon, açıklık yukarıdaki açık kareye bakıyor (23 karo uyar).",
+   "Aynı yerleşim, piyonsuz. Şehir sahipsiz kalır.",
+   "Kırmızı’nın sol üstteki şehrini 2 karoya uzatır. Piyon yok.",
+   "2 karoluk şehirde piyon, açıklık alttaki kareye bakıyor (yalnızca 3 karo uyar)."
+  ]
+ },
+ "s97t53": {
+  "src": "0f471a36e006",
+  "title": "Paylaşılan büyük şehri ele geçirin",
+  "prompt": "Kırmızısınız ve elinizde piyon yok. Alttaki büyük şehirde (9 karo, 4 arma) bir Kırmızı ve bir Mavi piyon var. Hemen altında Kırmızı piyonlu küçük bir şehir (2 karo, 1 arma) var.",
+  "explain": [
+   "Cevap, karoyu büyük şehir ile Kırmızı’nın küçük şehri arasına koyup ikisini birleştirmektir. Yandaki sahipsiz tek karoluk şehir de katılır ve 5 armalı 13 karoluk bir şehir oluşur.",
+   "Birleşen şehirde 2 Kırmızı ve 1 Mavi piyon var. Bir şehirde yalnızca piyonu fazla olan taraf puan alır, bu yüzden şehir artık yalnızca Kırmızı’nındır. Oyun şimdi bitse bile tamamlanmamış şehir karo başına 1 ve arma başına 1 puan getirir; yani yalnızca Kırmızı 18 puan alır, Mavi hiçbir şey almaz. Hamleden önce Kırmızı da Mavi de 9 karoluk, 4 armalı şehirden 13’er puan alacaktı.",
+   "Diğer seçenekler yalnızca sağdaki küçük, sahipsiz bir şehri bir karo uzatır."
+  ],
+  "lesson": "Paylaşılan bir şehre piyonunuzun olduğu başka bir şehri bağlayarak çoğunluğu alın. Eşitlikten (ikisi de tam puan) rakibin payını sıfıra indirebilirsiniz.",
+  "notes": [
+   "5 armalı 13 karoluk bir şehir oluşur, 2 Kırmızı’ya 1 Mavi; puanı yalnızca Kırmızı alır. Mavi’nin tahmini 13 düşer.",
+   "Yalnızca sahipsiz bir şehri 2 karoya uzatır.",
+   "Yalnızca sahipsiz bir şehri 2 karoya uzatır.",
+   "Yalnızca sahipsiz bir şehri 2 karoya uzatır."
+  ]
+ },
+ "eg_1004_g2_p68": {
+  "src": "36b8f43f66b6",
+  "title": "Geri dönüş noktasını kapatın",
+  "prompt": "Kırmızısınız ve iki oyuncunun da piyonu kalmadı. Skor 52–39; oyun şimdi bitse 89–88 olurdu, yani yalnızca bir puan öndesiniz. İki karo kaldı (bir manastır ve yollu bir şehir). Rakibiniz birini çeker, diğeri son karo olarak size gelir.",
+  "explain": [
+   "Cevap, kıvrık yolu sağ kenara koymaktır. Puanlar değişmez, ama yollu şehir karosu artık hemen üstündeki kareye uymaz.",
+   "Diğer hamlelerde rakibiniz yollu şehri çekerse onu o kareye koyar ve küçük bir şehri bitirir. O şehir Mavi’nin çiftçisinin olduğu bir tarlaya (3 tamamlanmış şehir) komşudur, bu yüzden Mavi 3 puan kazanır ve 91–89 kazanır. Manastırı çekerse yine siz kazanırsınız, yani şansınız %50’dir.",
+   "Cevaptan sonra rakibiniz hangi karoyu çekerse çeksin geri dönüş imkânı kalmaz ve oyun 90–89 sizin lehinize biter. Kazanma şansınız %100’dür."
+  ],
+  "lesson": "Oyun sonunda öndeyken kendi puanlarınızı daha az dert edin; önce rakibin kalan karolarının oyunu çevirebileceği yerleri kapatın.",
+  "notes": [
+   "Yollu şehir karosu artık üstüne konamaz, geri dönüş noktası kalmadı. Kazanma şansı %100.",
+   "Puanlar değişmez. Rakip yollu şehri çekerse Mavi’nin tarlası 3 puan kazanır ve kaybedersiniz. Kazanma şansı %50.",
+   "Puanlar değişmez. Rakip yollu şehri çekerse Mavi’nin tarlası 3 puan kazanır ve kaybedersiniz. Kazanma şansı %50."
+  ]
+ },
+ "eg_1002_g17_p68": {
+  "src": "5d40d46c00e4",
+  "title": "Küçük şehir büyüğünü yener",
+  "prompt": "Kırmızısınız ve elinizde piyon yok. Skor 28–50; oyun şimdi bitse 68–82 olurdu, yani geridesiniz. Torbada iki karo kaldı (aşağıdaki listeye bakın). Rakibiniz bunlardan birini çeker, diğeri son karo olarak size gelir.",
+  "explain": [
+   "Cevap, Kırmızı’nın üst kısımdaki küçük şehrini (3 karo, 2 arma) bitirmektir. 12 puan değerinde 2 armalı 4 karoluk bir şehir olur ve içindeki Kırmızı piyon elinize döner. Yeni karodaki yol da sağa doğru uzar.",
+   "Rakibiniz armalı çapraz şehri çekerse son karonuz kıvrık yol olur. Onu o yolun ucuna (cevabın hemen sağına) koyup geri dönen piyonunuzu yola koyun: 5 karoluk yol, 5 puan. Çiftçinizin küçük tarlası da iki tamamlanmış şehrin yanındaki bir tarlaya katılır ve 3 puan ekler; oyun 83–82 biter ve siz kazanırsınız. Rakibiniz bunun yerine kıvrık yolu çekerse son çapraz şehir size bir şey kazandırmaz ve 75–83 kaybedersiniz. Kazanma şansınız %50’dir.",
+   "Kırmızı’nın sol kenardaki büyük şehrini (8 karo, 3 arma) bitirmek hemen 22 puan getirir. Ama o şehir Mavi’nin çiftçilerinin olduğu tarlalara da komşudur, bu yüzden Mavi’nin tahmini 6 artar. Son karonuz bir geri dönüş kuramaz ve hangi karo gelirse gelsin 83–88 kaybedersiniz."
+  ],
+  "lesson": "En büyük tamamlama her zaman doğru değildir. Oyun sonunda, son karonuz için piyon geri kazandıran yolu ve bir tamamlamanın rakibin çiftçilerine verdiği puanları hesaplayın.",
+  "notes": [
+   "2 armalı 4 karoluk şehri 12 puanla bitirir. Piyon son karonuz için geri döner. Kazanma şansı %50.",
+   "Hemen 22 puan getirir, ama Mavi’nin çiftçilerine 6 puan verir. Hangi karo gelirse gelsin kaybedersiniz.",
+   "Tahmininize yalnızca 1 puan ekler. Geri dönüş kurmanın yolu yok."
+  ]
+ },
+ "eg_1001_g35_p68": {
+  "src": "7c1c6c03e484",
+  "title": "Birleşme noktasını koruyun",
+  "prompt": "Kırmızısınız ve iki oyuncunun da piyonu kalmadı. Skor 43–57; oyun şimdi bitse 79–83 olurdu, yani geridesiniz. Karonuzun yalnızca bir tarafında şehir var. İki karo kaldı (kıvrık yol ve yollu şehir); rakibiniz birini çeker, diğeri son karo olarak size gelir.",
+  "explain": [
+   "Cevap, Kırmızı’nın küçük şehrinin (3 karo) sağ ucunun hemen altındaki karedir. Puanlar değişmez, ama kıvrık yol artık hemen solundaki boş kareye (Kırmızı’nın küçük şehri ile Mavi’nin büyük şehri arası) uymaz.",
+   "Rakibiniz kıvrık yolu çekerse son karonuz yollu şehir olur. Onu o boş kareye koyun: Kırmızı’nın şehri Mavi’nin 7 karoluk şehriyle birleşir ve bir Kırmızı ile bir Mavi piyonlu 11 karoluk bir şehir olur. Piyonlar eşit olduğundan iki oyuncu da tam puan alır; Kırmızı 4’ten 15’e (+11), Mavi 10’dan 15’e (+5) çıkar. Oyun 90–88 sizin lehinize biter. Rakibiniz yollu şehri çekerse son kıvrık yol bir şey yapamaz ve 79–83 kaybedersiniz. Kazanma şansınız %50’dir.",
+   "Diğer hamlelerde rakibiniz kıvrık yolu çekerse onu cevabın karesine koyar ve yollu şehir artık boş kareye uymaz. Hangi karo gelirse gelsin kaybedersiniz."
+  ],
+  "lesson": "Rakibin büyük şehrine katılabileceğiniz bir nokta, oyun sonu geri dönüşünün tohumudur. Kalan karoları kontrol edin ve rakibin engelleyemeyeceği şekilde biçimlendirin.",
+  "notes": [
+   "Kıvrık yol artık boş kareyi dolduramaz, böylece son karonuz şehirleri birleştirebilir. Kazanma şansı %50.",
+   "Bir manastırın çevresine bir karo daha, 1 puan. Katılma noktası kapanır ve hangi karo gelirse gelsin kaybedersiniz.",
+   "Bir manastırın çevresine bir karo daha, 1 puan. Katılma noktası kapanır ve hangi karo gelirse gelsin kaybedersiniz."
+  ]
+ },
+ "eg_1001_g26_p68": {
+  "src": "6c6778dc1f68",
+  "title": "Önce iki çiftçiyi bir araya getirin",
+  "prompt": "Kırmızısınız ve iki oyuncunun da piyonu kalmadı. Skor 30–41; oyun şimdi bitse 66–73 olurdu, yani geridesiniz. Karonuz yollu bir manastır (koyacak piyonunuz yok). İki karo kaldı; rakibiniz birini çeker, diğeri son karo olarak size gelir.",
+  "explain": [
+   "Cevap, sol üstte Kırmızı’nın çiftçilerinin olduğu iki tarlayı birleştiren yerdir. Birleşen tarlada artık iki Kırmızı çiftçi var. Puanlar henüz değişmez.",
+   "Rakibiniz tamamı şehir olan karoyu çekerse son karonuz kıvrık yol olur. Onu cevabın hemen soluna koyun: iki çiftçili tarlanız, hemen altındaki Mavi’nin bir çiftçisinin olduğu tarlayla (2 tamamlanmış şehir, 6 puan) birleşir. Bir tarlada yalnızca çiftçisi fazla olan taraf puan alır, bu yüzden birleşen tarla (3 tamamlanmış şehir, 9 puan) yalnızca Kırmızı’nındır. Kırmızı 3 kazanır, Mavi 6 kaybeder ve oyun 69–67 sizin lehinize biter. Rakibiniz kıvrık yolu çekerse son şehir karosu bir şey yapamaz ve 66–73 kaybedersiniz. Kazanma şansınız %50’dir.",
+   "Diğer hamlelerde son karo kıvrık yol olsa bile Mavi’nin tarlasını alamaz ve hangi karo gelirse gelsin 66–73 kaybedersiniz."
+  ],
+  "lesson": "Çiftçiler bir sayı oyunudur. Piyonunuz kalmasa bile önce kendi çiftçilerinizi tek tarlada birleştirin; sonra son karo rakibin tarlasını alabilir.",
+  "notes": [
+   "Kırmızı’nın çiftçili tarlalarını 2 çiftçili tek tarlada birleştirir. Son karo kıvrık yolsa Mavi’nin tarlasını alır. Kazanma şansı %50.",
+   "Tahminde değişiklik yok ve geri dönüş kurmanın yolu yok.",
+   "Tahminde değişiklik yok ve geri dönüş kurmanın yolu yok."
+  ]
+ },
+ "eg_1002_g11_p67": {
+  "src": "545c84dc32d0",
+  "title": "Son piyonunuz tarla çoğunluğuna",
+  "prompt": "Mavisiniz, elinizde 1 piyon var (Kırmızı’nın yok). 33–31 öndesiniz, ama oyun şimdi bitse 70–78 kaybederdiniz. Büyük tarlada (4 tamamlanmış şehir, 12 puan) bir Kırmızı ve bir Mavi çiftçi var. İki karo kaldı; rakibiniz birini çeker, diğeri son karo olarak size gelir.",
+  "explain": [
+   "Cevap, kıvrık yolu soldaki küçük tarlaya koyup son piyonunuzu oraya çiftçi olarak koymaktır. O tarla henüz tamamlanmış bir şehre değmiyor, bu yüzden şimdilik 0 puan değerinde.",
+   "Rakibiniz dar şehir karosunu çekerse son karonuz manastır olur. Onu cevabın hemen üstüne koyun: tarlanız büyük tarlaya katılır ve orada artık 2 Mavi ve 1 Kırmızı çiftçi olur. 12 puanı yalnızca Mavi alır, Kırmızı’nın tahmini 12 düşer ve oyun 70–66 Mavi’nin lehine biter. Rakibiniz manastırı çekerse son dar şehir bir şey yapamaz ve 71–79 kaybedersiniz. Kazanma şansınız %50’dir.",
+   "Piyonu yola koymak tahmininize 4 ekler, ama büyük tarla 1’e 1 eşit kalır ve hangi karo gelirse gelsin kaybedersiniz."
+  ],
+  "lesson": "Son piyonunuzu birkaç yol puanına değil, eşit durumdaki büyük bir tarlanın çoğunluğunu almaya harcayın.",
+  "notes": [
+   "Şimdi bir çiftçi, böylece son manastır büyük tarlayı birleştirebilir. Kazanma şansı %50.",
+   "Yol piyonu, tahmin +4. Tarla eşit kalır ve hangi karo gelirse gelsin kaybedersiniz.",
+   "İki manastırın çevresine birer karo daha, her biri +1. Hangi karo gelirse gelsin kaybedersiniz."
+  ]
+ },
+ "hg_32fb2c41_p68": {
+  "src": "70640b4291a5",
+  "title": "Son piyonunuz: manastıra mı?",
+  "prompt": "Bu soru bir insana karşı oynanan oyundan alınmıştır. Kırmızısınız, elinizde 1 piyon var (Mavi’nin de 1). Skor 58–53, ama oyun şimdi bitse 93–107 kaybederdiniz. Yolsuz bir manastır çektiniz. İki karo kaldı (kıvrık yol ve bir şehir kenarlı karo); rakibiniz birini çeker, diğeri son karo olarak size gelir.",
+  "explain": [
+   "Cevap, manastırı sağ üstteki boş kareye (8 komşusunun 4’ü zaten dolu) koyup son piyonunuzu keşiş olarak üzerine koymaktır. Keşiş tek başına 5 puan değerindedir.",
+   "Kilit nokta, iki kare soldaki boş karedir. Son karo kıvrık yol gelir ve onu oraya koyarsanız tarlanız birleşir ve 15 puan kazanır (Mavi’nin tarlası 3 kazanır). Rakibiniz şehir karosunu çekerse kıvrık yol size gelir. Keşişle oyun 116–110 biter (rakibiniz son piyonunu bir şehre koysa bile 116–113) ve geri dönüp kazanırsınız. Rakibiniz kıvrık yolu çekerse son şehir karosu tarlayı birleştiremez ve 101–107 kaybedersiniz. Kazanma şansınız %50’dir.",
+   "Manastırı aynı kareye koyup piyonu elde tutarsanız, tarlayı aynı şekilde birleştirmek rakibiniz son piyonunu bir şehre koyduktan sonra 111–113 biter. Keşişin 5 puanı olmadan 2 puan eksik kalırsınız ve hangi karo gelirse gelsin kaybedersiniz. Gerçek oyunda oyuncu burada piyon koymadan devam etti."
+  ],
+  "lesson": "Oyun sonunda elde kalan piyon 0 puan getirir. Birkaç kesin puan bile geri dönüşün farkı olabilir.",
+  "notes": [
+   "Keşiş, +5. Rakibiniz şehir karosunu çekerse son kıvrık yol tarlanızı birleştirir ve kazanırsınız. Kazanma şansı %50.",
+   "Aynı kare ama piyon yok. Tarlayı birleştirmek sizi 2 puan eksik bırakır ve hangi karo gelirse gelsin kaybedersiniz.",
+   "Alttaki boş kareye keşiş. Hangi karo gelirse gelsin kaybedersiniz (kazanma şansı %0)."
+  ]
+ },
+ "hg_0165c01d_p70": {
+  "src": "118c1d690aba",
+  "title": "Son karo, son piyon",
+  "prompt": "Bu soru bir insana karşı oynanan oyundan alınmıştır. Kırmızısınız, elinizde 1 piyon var (Mavi’nin yok). Skor 59–28; oyun şimdi bitse 95–84 önde olurdunuz, yani galibiyet zaten kesin. Oyunun son karosunu, bir kıvrık yolu çektiniz.",
+  "explain": [
+   "Cevap, kıvrık yolu sağ üstteki boş kareye koyup son piyonunuzu tarlaya çiftçi olarak koymaktır. Yalnızca karoyu koymak yolunuza 2, manastırınıza 1 puan ekler. Çiftçinin tarlası bir tamamlanmış şehre değiyor, bu da 3 puan daha. Oyun 101–84, 17 puan farkla biter.",
+   "Son karodan sonra başka tur yoktur. Elde kalan piyon 0 puan getirir, ama tahtadaki piyon, orada çoğunluk sizdeyse tamamlanmamış bir yol, şehir ya da manastırda veya bir tarlada olsa bile oyun sonunda puan getirir. Koyacak yer varsa koymak daha iyidir.",
+   "Aynı karede piyonsuz oyun 98–84 (14 puan) biter. Piyonu sol alttaki boş karede bir yola koymak 99–84 (15 puan) bitirir. Gerçek oyunda oyuncu piyonu koymadan bitirdi."
+  ],
+  "lesson": "Son karoda bile elinizdeki piyonu koyun. Oyun sonunda konmamış piyon 0 puan getirir.",
+  "notes": [
+   "Aynı kare, çiftçiyle, +3. 17 puan farkla biter.",
+   "Aynı kare, piyon yok. 14 puan farkla biter.",
+   "Sol alttaki boş karede yol piyonu. 15 puan farkla biter."
+  ]
+ }
+}

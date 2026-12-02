@@ -1,0 +1,10 @@
+{
+ "カルカソンヌの研究 | カルカソンヌ入門": "Carcassonne Araştırması | Carcassonne’a Giriş",
+ "強いAIどうし・人とAIのカルカソンヌの対局を集計して分かったこと。データ、みんなの対局、研究ノート。": "YZ–YZ ve insan–YZ Carcassonne oyunlarından öğrendiklerimiz: veriler, topluluk oyunları ve araştırma notları.",
+ "カルカソンヌを<span>研究する</span>": "<span>Carcassonne</span> araştırması",
+ "このプロジェクトで作った強いAIどうしの対局と、対戦ページで人がAIと指した対局を集計して分かったことをまとめています。": "Bu projede geliştirilen güçlü YZ’lerin kendi aralarındaki oyunlardan ve insanların oyun sayfasında YZ’ye karşı oynadığı oyunlardan elde edilen bulgular.",
+ "<a href=\"stats.html\"><b>データで見る</b><small>先手はどれくらい有利？ 点はどこから来る？ 強いAI同士の対局から測ったデータと、チェス・囲碁など他のゲームとの比較。</small></a>": "<a href=\"stats.html\"><b>Rakamlarla</b><small>Başlayan oyuncunun avantajı ne kadar büyük? Puanlar nereden geliyor? Güçlü YZ–YZ oyunlarından veriler; satranç, Go ve başka oyunlarla karşılaştırmalı.</small></a>",
+ "<a href=\"games.html\"><b>みんなの対局</b><small>ほかの人がAIと指した対局を、盤面で一手ずつ再生して見られます。</small></a>": "<a href=\"games.html\"><b>Topluluk Oyunları</b><small>Başkalarının YZ’ye karşı oynadığı oyunları tahtada hamle hamle tekrar izleyin.</small></a>",
+ "<a href=\"games.html#findings\"><b>研究ノート</b><small>人との対局から分かった、人が外しやすい局面と悪手の傾向。</small></a>": "<a href=\"games.html#findings\"><b>Araştırma notları</b><small>İnsan–YZ oyunlarından: insanların sık yanıldığı pozisyonlar ve yaygın hatalar.</small></a>",
+ "研究の手順と、効かなかった試みも含めた記録は <a href=\"https://github.com/satou-aaaaa/carcassonne-research\">GitHub のリポジトリ</a> にあります。": "Araştırmanın nasıl yapıldığı, işe yaramayan fikirler de dahil olmak üzere, <a href=\"https://github.com/satou-aaaaa/carcassonne-research\">GitHub deposunda</a> kayıtlıdır."
+}

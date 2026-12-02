@@ -26,6 +26,7 @@ from i18n import (
     LANGS,
     LOGICAL,
     MOVED,
+    RTL,
     check_lang,
     ldir,
     leftover,
@@ -90,7 +91,8 @@ def test_hreflang_reciprocal(page):
     for lang in LANGS:
         path = DOCS / ldir(lang) / out_path(page)
         html = path.read_text(encoding="utf-8")
-        assert f'<html lang="{lang}">' in html, path
+        want = f'<html lang="{lang}" dir="rtl">' if lang in RTL else f'<html lang="{lang}">'
+        assert want in html, path
         for lg in LANGS:
             assert f'hreflang="{lg}" href="{page_url(page, lg)}"' in html, (path, lg)
             assert f'data-lang="{lg}"' in html, f"{path}: 言語メニューに {lg} がない"

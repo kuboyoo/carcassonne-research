@@ -1,0 +1,316 @@
+{
+ "s0t48": {
+  "src": "a2ad5aefb9f1",
+  "title": "Suljetaanko kaupunki vai tie?",
+  "prompt": "Olet Sininen. Nostit laatan, jossa on kaupungin reuna ja risteys. Tällä laatalla voit saada valmiiksi joko kaupunkisi tai tiesi.",
+  "explain": [
+   "Oikea vastaus on sulkea kaupunki, jossa sinulla on kaksi seuraajaa. Asettamasi laatta mukaan lukien siitä tulee 8 laatan kaupunki, jossa on 2 vaakunakilpeä, ja se tuottaa valmistuessaan heti (8 + 2) × 2 = 20 pistettä. Myös molemmat seuraajat palaavat.",
+   "Muut kolme siirtoa asettavat laatan samaan ruutuun eri asentoihin. Kukin sulkee 3 laatan tien 4 laatan mittaisena, 4 pistettä.",
+   "Kaupungin valmistuminen antaa myös sitä koskettavan pellon talonpojalle (tässä Punaisen) 3 pistettä lopussa. Senkin vähentämisen jälkeen kaupungin sulkeminen on paljon parempi."
+  ],
+  "lesson": "Kun voit saada valmiiksi useamman asian, vertaa ensin pisteitä. Valmis kaupunki on 2 / laatta (ja 2 / vaakunakilpi); tie on 1 / laatta.",
+  "notes": [
+   "8 laatan kaupunki valmistuu, 20 pistettä. Molemmat seuraajat palaavat.",
+   "Tie valmistuu, 4 pistettä. Suuri kaupunki jää keskeneräiseksi.",
+   "Tie valmistuu, 4 pistettä. Suuri kaupunki jää keskeneräiseksi.",
+   "Tie valmistuu, 4 pistettä. Suuri kaupunki jää keskeneräiseksi."
+  ]
+ },
+ "s18t15": {
+  "src": "383f41c411b2",
+  "title": "Kaupunki, jota kukaan ei omista",
+  "prompt": "Olet Punainen. Laudalla on pieni kaupungin pala, jota kukaan ei ole vielä vallannut.",
+  "explain": [
+   "Kun suljet kaupungin nostamallasi laatalla, valmistuu 2 laatan kaupunki. Aseta seuraaja laattasi kaupunkiosaan, niin saat heti 4 pistettä.",
+   "Valmiin kaupungin seuraaja palaa saman tien, joten sen käyttäminen ei maksa mitään. Voisit asettaa laatan samoin ja laittaa sen sijaan talonpojan pellolle, mutta talonpoika ei palaa ennen pelin loppua.",
+   "Kun valtaamaton kaupunki on yhden laatan päässä valmistumisesta, perussiirto on laittaa siihen seuraaja ja ottaa pisteet."
+  ],
+  "lesson": "Aseta seuraaja kaupunkiin tai tielle samalla kun saat sen valmiiksi: saat pisteet ja seuraaja palaa saman tien. Pisteet ovat käytännössä ilmaisia.",
+  "notes": [
+   "Pieni kaupunki valmistuu, 4 pistettä. Seuraaja palaa saman tien.",
+   "Talonpoika pellolle. Tällä hetkellä 3 pisteen arvoinen, eikä seuraaja palaa koskaan.",
+   "Aloittaa uuden kaupungin. Se tarvitsee vielä lisää laattoja valmistuakseen.",
+   "Asettaa vain laatan. Ei pisteitä."
+  ]
+ },
+ "s0t58": {
+  "src": "52c8e2fa0ce8",
+  "title": "Mihin luostari rakennetaan?",
+  "prompt": "Olet Sininen, ja peli on loppupuolella. Nostit luostarin, jossa on tie. Sinulla on 2 seuraajaa varastossa.",
+  "explain": [
+   "Luostari valmistuu, kun kaikki 8 ympäröivää ruutua on täytetty, ja tuottaa 9 pistettä. Jos se on lopussa keskeneräinen, se tuottaa 1 + ympäröivien laattojen määrän.",
+   "Oikeassa paikassa 7 ympäröivää ruutua on jo täytetty, joten munkki on heti asetettuna 8 pisteen arvoinen, ja yksi laatta lisää saa luostarin valmiiksi. Toisella ehdokkaalla vain 4 naapuria on täytetty, eikä se näin myöhään todennäköisesti täyty.",
+   "Tähän asettaminen yhdistää myös pellon, jolla on talonpoikasi, peltoon, jolla on Punaisen talonpoika, jolloin talonpoikia on 1 vastaan 1. Tasatilanteessa molemmat saavat täydet pisteet, joten saat myös 6 pisteen pellon."
+  ],
+  "lesson": "Rakenna luostarit sinne, missä ympäristö on jo täynnä. Silloin munkki tuottaa pisteitä lähes varmasti.",
+  "notes": [
+   "Munkin kanssa. Nyt 8 pisteen arvoinen, ja yksi laatta lisää saa sen valmiiksi (9).",
+   "Sama paikka, mutta ilman munkkia. Saat vain tasan jaetun pellon.",
+   "Paikka, jossa vain 4 naapuria on täytetty. Tällä hetkellä 5 pisteen arvoinen."
+  ]
+ },
+ "s9t30": {
+  "src": "fc97248c6013",
+  "title": "Yksi seuraaja jäljellä",
+  "prompt": "Olet Sininen, ja varastossasi on yksi seuraaja. Nostit laatan, jossa on kaupunki vain yhdellä reunalla.",
+  "explain": [
+   "Uuden kaupungin aloittaminen houkuttaa, mutta oikea vastaus on jättää seuraaja asettamatta ja sulkea 3 laatan kaupunkisi.",
+   "Asettamasi laatta mukaan lukien siitä tulee 4 laatan kaupunki, jossa on 2 vaakunakilpeä: (4 + 2) × 2 = 12 pistettä. Kaupungin seuraaja palaa myös, joten sinulla on 2 varastossa.",
+   "Muut siirrot käyttävät viimeisen seuraajasi uuden kaupungin aloittamiseen. Se on tällä hetkellä vain 1 pisteen arvoinen, ja seuraaja on jumissa, kunnes kaupunki valmistuu."
+  ],
+  "lesson": "Kun seuraajista on pulaa, hanki niitä takaisin saamalla jotain valmiiksi. Pisteet ja seuraajat palaavat yhdessä.",
+  "notes": [
+   "Kaupunki valmistuu, 12 pistettä, ja seuraaja palaa. Punaisen talonpoika saa 3, mutta siirto kannattaa silti.",
+   "Aloittaa uuden kaupungin viimeisellä seuraajallasi. Tällä hetkellä 1 pisteen arvoinen.",
+   "Aloittaa uuden kaupungin viimeisellä seuraajallasi. Tällä hetkellä 1 pisteen arvoinen.",
+   "Aloittaa uuden kaupungin viimeisellä seuraajallasi. Tällä hetkellä 1 pisteen arvoinen."
+  ]
+ },
+ "s23t43": {
+  "src": "c1da2a605fdd",
+  "title": "Tiellisen luostarin hyödyntäminen",
+  "prompt": "Olet Punainen. Nostit luostarin, jossa on tie. Tiesi on kasvanut 7 laatan mittaiseksi. Sinulla on 1 seuraaja varastossa.",
+  "explain": [
+   "Oikeassa ruudussa luostarin tie päättää 7 laatan tiesi, jolloin valmistuu 8 laatan tie ja saat 8 pistettä.",
+   "Samalla voit asettaa munkin luostariin. Tämän paikan ympärillä on 7 ruutua täytetty, joten se on 8 pisteen arvoinen. Vaikka käytät viimeisen seuraajasi, tien seuraaja palaa, joten sinulla on seuraaja myös seuraavalla vuorolla.",
+   "Voisit asettaa laatan viereiseen ruutuun ja ottaa vain luostarin, mutta tie jäisi keskeneräiseksi. Etsi paikkoja, joissa yksi laatta tuo kaksi hyötyä."
+  ],
+  "lesson": "Paikka, jossa yksi laatta sekä saa jotain valmiiksi että antaa asettaa uuden seuraajan, on erityisen vahva.",
+  "notes": [
+   "Tie valmistuu, 8 pistettä, ja munkki on 8 pisteen arvoinen lisää.",
+   "Tie valmistuu, 8 pistettä. Luostari jää tyhjäksi.",
+   "Luostari on 8 pisteen arvoinen, mutta tie jää keskeneräiseksi."
+  ]
+ },
+ "s29t30": {
+  "src": "18a0e2dd6406",
+  "title": "Kaupunki, jonka voit saada valmiiksi heti",
+  "prompt": "Olet Sininen. Nostit laatan, jossa on kaupunki vain yhdellä reunalla. Vasemmalla on kaupunki, jossa on vaakunakilpi ja seuraajasi, yhden laatan päässä sulkeutumisesta.",
+  "explain": [
+   "Oikea vastaus on sulkea vasemmanpuoleinen kaupunki. Asettamasi laatta mukaan lukien valmistuu 4 laatan kaupunki, jossa on 1 vaakunakilpi, ja saat heti (4 + 1) × 2 = 10 pistettä.",
+   "Sinulla ei ollut seuraajia varastossa, mutta valmiin kaupungin seuraaja palaa, joten voit asettaa taas seuraavasta vuorostasi alkaen.",
+   "Muut siirrot vain kasvattavat kaupunkia yhdellä laatalla eivätkä tuota tällä vuorolla pisteitä."
+  ],
+  "lesson": "Etsi ensin jotain, minkä voit saada valmiiksi heti. Saat pisteet, ja seuraajasikin palaa.",
+  "notes": [
+   "4 laatan kaupunki, jossa 1 vaakunakilpi, valmistuu, 10 pistettä. Seuraaja palaa.",
+   "Kasvattaa kaupunkia vain yhdellä laatalla. 0 pistettä tällä vuorolla.",
+   "Kasvattaa kaupunkia vain yhdellä laatalla. 0 pistettä tällä vuorolla.",
+   "Kasvattaa kaupunkia vain yhdellä laatalla. 0 pistettä tällä vuorolla."
+  ]
+ },
+ "s33t32": {
+  "src": "1e2cea964761",
+  "title": "Kun seuraajia ei ole",
+  "prompt": "Olet Sininen. Nostit laatan, jossa on kaupungin reuna ja T-risteys. Kummallakaan pelaajalla ei ole seuraajia varastossa.",
+  "explain": [
+   "Oikea vastaus on sulkea vaakunakilvellinen kaupunki, jossa seuraajasi on. 3 laatan kaupunki, jossa on 1 vaakunakilpi, valmistuu ja tuottaa (3 + 1) × 2 = 8 pistettä, ja yksi seuraaja palaa.",
+   "Ilman seuraajia et voi aloittaa uusia kaupunkeja tai teitä. Jonkin saaminen valmiiksi seuraajan palauttamiseksi on nopein korjaus.",
+   "Asettaminen vastustajan tien päähän saa valmiiksi Punaisen tien ja antaa hänelle 3 pistettä."
+  ],
+  "lesson": "Kun sinulla ei ole seuraajia varastossa, saa valmiiksi alue, jolla seuraajasi on, ja saat yhden takaisin.",
+  "notes": [
+   "3 laatan kaupunki, jossa 1 vaakunakilpi, valmistuu, 8 pistettä. Yksi seuraaja palaa.",
+   "Saa valmiiksi vain lyhyen tien, jota kukaan ei omista. 0 pistettä.",
+   "Saa valmiiksi vastustajan tien ja antaa hänelle 3 pistettä.",
+   "Ei saa mitään valmiiksi. 0 pistettä tällä vuorolla."
+  ]
+ },
+ "s44t24": {
+  "src": "9025928713f2",
+  "title": "Luostari vai kaupunki valmiiksi?",
+  "prompt": "Olet Sininen. Nostit laatan, jossa on kaupungin reuna ja kaareva tie. Luostarisi ympärillä olevista 8 ruudusta 7 on täytetty, ja pienen kaupunkisikin voi sulkea yhdellä laatalla.",
+  "explain": [
+   "Oikea vastaus on täyttää luostarin ympäriltä viimeinen ruutu. Luostari valmistuu ja tuottaa 9 pistettä, ja seuraaja palaa.",
+   "Pienen kaupungin sulkeminen tuottaa myös pisteitä, mutta se on 2 laatan kaupunki ilman vaakunakilpeä, joten 2 × 2 = 4 pistettä. Luostarin 9 pistettä on enemmän.",
+   "Tämä siirto jättää myös aivan alapuolella olevan toisen luostarisi ympärille vain yhden tyhjän ruudun."
+  ],
+  "lesson": "Kun voit saada valmiiksi kaksi asiaa, vertaa pisteitä. Valmis luostari on 9 pisteen arvoinen.",
+  "notes": [
+   "Luostari valmistuu, 9 pistettä. Seuraaja palaa.",
+   "2 laatan kaupunki valmistuu, 4 pistettä.",
+   "Kasvattaa vain kaupunkia. 0 pistettä tällä vuorolla.",
+   "Kasvattaa vain tietä. 0 pistettä tällä vuorolla."
+  ]
+ },
+ "s60t17": {
+  "src": "fa7495778ae6",
+  "title": "Tee vastustajan kaupungin valmistuminen mahdottomaksi",
+  "prompt": "Olet Punainen, eikä sinulla ole seuraajia varastossa. Laudan yläosassa Sinisellä on seuraajat kahdessa kaupungissa. Oikeanpuoleinen (2 laattaa, 1 vaakunakilpi) tarvitsee vain yhden laatan valmistuakseen.",
+  "explain": [
+   "Oikea vastaus on asettaa laatta aivan Sinisen vasemman yläkulman kaupungin alapuolelle niin, että kaupunki jatkuu sen oikealla puolella olevaan tyhjään ruutuun. Siihen ruutuun tarvitaan silloin laatta, jossa on tie ylhäällä, kaupunki oikealla, pelto alhaalla ja kaupunki vasemmalla, eikä sen muotoista laattaa ole pinossa jäljellä.",
+   "Se ruutu oli Sinisen oikeanpuoleisen kaupungin viimeinen aukko. Ennen siirtoasi pinossa oli 2 laattaa, jotka sopivat siihen, ja sellaisen nostaminen antaisi Siniselle mahdollisuuden saada kaupunki valmiiksi ja saada pisteet ja seuraajan takaisin. Tämän siirron jälkeen kumpikaan, oikeanpuoleinen kaupunki tai jatkettu vasemman yläkulman kaupunki, ei voi koskaan valmistua. Sinisen 2 seuraajaa jäävät laudalle loppuun asti.",
+   "Vasemman yläkulman kaupunki kasvaa yhdellä laatalla, mutta keskeneräinen kaupunki on lopussa 1 pisteen arvoinen laattaa kohden, joten Sinisen ennuste nousee vain 1:llä. Muut vaihtoehdot vain jatkavat jotakin Punaisen pienistä kaupungeista yhdellä laatalla. Kun sinulla ei ole seuraajia ja pisteenteon tapoja on vähän, vastustajan kaupungit ja seuraajat pysäyttävä asettaminen toimii hyvin."
+  ],
+  "lesson": "Tee vastustajan kaupungin aukosta ruutu, jota mikään jäljellä oleva laatta ei voi täyttää, niin kaupunki ei koskaan valmistu. Eivätkä sen seuraajat palaa koskaan.",
+  "notes": [
+   "Kumpikaan Sinisen kaupungeista ei voi enää valmistua. Sinisen 2 seuraajaa eivät palaa koskaan.",
+   "Jatkaa Punaisen kaupunkia yhdellä laatalla (2 avointa reunaa). Sinisen kaupunki on yhä yhden laatan päässä valmistumisesta.",
+   "Jatkaa Punaisen kaupunkia yhdellä laatalla (2 avointa reunaa). Sinisen kaupunki on yhä yhden laatan päässä valmistumisesta.",
+   "Jatkaa Punaisen kaupunkia yhdellä laatalla (2 avointa reunaa). Sinisen kaupunki on yhä yhden laatan päässä valmistumisesta."
+  ]
+ },
+ "s93t44": {
+  "src": "25cdb722620d",
+  "title": "Kasvata kaupunkia sulkemalla sen aukkoja",
+  "prompt": "Olet Sininen, eikä sinulla ole seuraajia varastossa. Nostit vinon kaupunkilaatan, jossa on vaakunakilpi. Sinisellä on seuraajat kahdessa kaupungissa: yksi vasemmassa yläkulmassa (2 laattaa, 1 vaakunakilpi) ja yksi alhaalla (3 laattaa, 1 vaakunakilpi).",
+  "explain": [
+   "Oikea vastaus on asettaa laatta aivan vasemman yläkulman kaupungin vasemmalle puolelle. Siinä ruudussa oli kaupungin reunat kahdella sivulla, ja pinosta vain 5 laattaa sopi siihen. Nostamasi laatta on yksi niistä.",
+   "Vasemman yläkulman kaupungista tulee 4 laatan kaupunki, jossa on 2 vaakunakilpeä. Se ottaa mukaansa myös alapuolella olevan valtaamattoman kaupungin palan, ja sen avoimet reunat vähenevät 2:sta 1:een. Pinossa on 13 laattaa, jotka sopivat viimeiseen aukkoon, joten valmistuminen lähestyy.",
+   "Laatan asettaminen alakaupunkiin tekee siitäkin 4 laatan kaupungin, jossa on 2 vaakunakilpeä, mutta siihen jää 4 avointa reunaa ja se on yhä kaukana valmistumisesta. Kun varastossa ei ole seuraajia, kannattaa kasvattaa kaupunkia, jonka saat pian valmiiksi, ja saada seuraaja takaisin."
+  ],
+  "lesson": "Kun sama laatta voi jatkaa kaupunkia useassa kohdassa, valitse se, joka vähentää avoimia reunoja (täytä hankala aukko, johon sopii harva laatta). Kaupunki lähenee valmistumista, ja pisteet ja seuraaja palaavat aiemmin.",
+  "notes": [
+   "Vasemman yläkulman kaupunki: 4 laattaa, 2 vaakunakilpeä, vain 1 avoin reuna (13 laattaa sopii).",
+   "Alakaupunki: 4 laattaa, 2 vaakunakilpeä, yhä 4 avointa reunaa.",
+   "Alakaupunki: 4 laattaa, 2 vaakunakilpeä, yhä 4 avointa reunaa.",
+   "Alakaupunki: 4 laattaa, 2 vaakunakilpeä, yhä 4 avointa reunaa."
+  ]
+ },
+ "s81t29": {
+  "src": "ca6b2d02f747",
+  "title": "Sama ruutu – mihin asentoon?",
+  "prompt": "Olet Punainen, ja varastossasi on yksi seuraaja. Nostit laatan, jossa on kaupunki yhdessä kulmassa ja kaartuva tie. Oikeassa yläkulmassa on yhden laatan kaupungin pala, jota kukaan ei ole vallannut.",
+  "explain": [
+   "Oikea vastaus on liittää laatta oikean yläkulman kaupungin palaan, jolloin syntyy 2 laatan kaupunki, ja asettaa seuraajasi siihen kaupunkiin. Käännä laatta niin, että kaupungin aukko osoittaa yläpuolella olevaan tyhjään ruutuun, jonka ympärillä ei ole muita laattoja.",
+   "Yläpuolen ruudulla on vain yksi ehto, kaupungin reuna, joten pinosta 23 laattaa sopii siihen. Jos käännät saman laatan niin, että aukko osoittaa alas, alapuolen ruudulla on ehdot kolmella sivulla (ylä, ala ja vasen), joten vain 3 laattaa sopii. Vaikeasti valmistuvan kaupungin seuraaja on pitkään poissa varastostasi.",
+   "Voisit asettaa laatan samoin ilman seuraajaa tai jatkaa Punaisen vasemman yläkulman kaupunkia yhdellä laatalla, mutta kummassakin tapauksessa menetät tilaisuuden vallata uusi kaupunki viimeisellä seuraajallasi."
+  ],
+  "lesson": "Samassa ruudussa asento vaikuttaa siihen, kuinka helposti kaupunki valmistuu. Suuntaa kaupungin aukko kohti avointa tilaa, jonka ympärillä on vähän laattoja: siihen sopii useampi laatta, joten se sulkeutuu helpommin.",
+  "notes": [
+   "Seuraaja 2 laatan kaupunkiin, aukko kohti avointa yläruutua (23 laattaa sopii).",
+   "Sama asettelu ilman seuraajaa. Kaupunki jää valtaamatta.",
+   "Jatkaa Punaisen vasemman yläkulman kaupungin 2 laatan mittaiseksi. Ei seuraajaa.",
+   "Seuraaja 2 laatan kaupunkiin, aukko kohti alaruutua (vain 3 laattaa sopii)."
+  ]
+ },
+ "s97t53": {
+  "src": "0f471a36e006",
+  "title": "Ota jaettu suurkaupunki haltuun",
+  "prompt": "Olet Punainen, eikä sinulla ole seuraajia varastossa. Alhaalla olevassa suuressa kaupungissa (9 laattaa, 4 vaakunakilpeä) on yksi punainen ja yksi sininen seuraaja. Aivan sen alapuolella on pieni kaupunki (2 laattaa, 1 vaakunakilpi), jossa on punainen seuraaja.",
+  "explain": [
+   "Oikea vastaus on asettaa laatta suuren kaupungin ja Punaisen pienen kaupungin väliin, jolloin ne yhdistyvät. Myös viereinen valtaamaton yhden laatan kaupunki liittyy mukaan, ja syntyy 13 laatan kaupunki, jossa on 5 vaakunakilpeä.",
+   "Yhdistetyssä kaupungissa on 2 punaista seuraajaa ja 1 sininen. Vain se, jolla on enemmän seuraajia, saa kaupungin pisteet, joten se kuuluu nyt yksin Punaiselle. Vaikka peli päättyisi nyt, keskeneräinen kaupunki tuottaa 1 / laatta ja 1 / vaakunakilpi, joten Punainen saa yksin 18 pistettä eikä Sininen saa siitä mitään. Ennen siirtoa sekä Punainen että Sininen olivat saamassa 13 pistettä 9 laatan ja 4 vaakunakilven kaupungista.",
+   "Muut vaihtoehdot vain jatkavat oikealla olevaa pientä valtaamatonta kaupunkia yhdellä laatalla."
+  ],
+  "lesson": "Jaetussa kaupungissa yhdistä siihen toinen kaupunki, jossa on seuraajasi, niin saat enemmistön. Tasatilanteesta (molemmat saavat täydet pisteet) voit pudottaa vastustajan osuuden nollaan.",
+  "notes": [
+   "Syntyy 13 laatan kaupunki, jossa 5 vaakunakilpeä, Punainen 2 vastaan Sininen 1, joten vain Punainen saa pisteet. Sinisen ennuste putoaa 13:lla.",
+   "Vain jatkaa valtaamattoman kaupungin 2 laatan mittaiseksi.",
+   "Vain jatkaa valtaamattoman kaupungin 2 laatan mittaiseksi.",
+   "Vain jatkaa valtaamattoman kaupungin 2 laatan mittaiseksi."
+  ]
+ },
+ "eg_1004_g2_p68": {
+  "src": "36b8f43f66b6",
+  "title": "Tuki käänteen paikka",
+  "prompt": "Olet Punainen, eikä kummallakaan pelaajalla ole seuraajia jäljellä. Tilanne on 52–39, ja jos peli päättyisi nyt, se olisi 89–88, joten johdat vain yhdellä pisteellä. Kaksi laattaa on jäljellä (luostari ja kaupunki, jossa on tie). Vastustaja nostaa toisen, ja toinen tulee sinulle viimeisenä laattana.",
+  "explain": [
+   "Oikea vastaus on asettaa kaareva tie oikeaan reunaan. Pisteet eivät muutu, mutta laatta, jossa on kaupunki ja tie, ei enää sovi aivan sen yläpuolella olevaan ruutuun.",
+   "Muilla siirroilla, jos vastustaja nostaa kaupungin ja tien, hän asettaa sen siihen ruutuun ja saa valmiiksi pienen kaupungin. Se kaupunki rajoittuu peltoon, jolla on Sinisen talonpoika (3 valmista kaupunkia), joten Sininen saa 3 ja voittaa 91–89. Jos hän nostaa luostarin, voitat silti, joten voittomahdollisuutesi on 50 %.",
+   "Oikean vastauksen jälkeen käännettä ei jää, nosti vastustaja minkä laatan tahansa, ja peli päättyy 90–89 sinulle. Voittomahdollisuutesi on 100 %."
+  ],
+  "lesson": "Kun johdat loppupelissä, älä huolehdi niinkään omista pisteistäsi, vaan sulje ensin paikat, joissa vastustajan jäljellä olevat laatat voisivat kääntää pelin.",
+  "notes": [
+   "Kaupunki-tie-laatta ei enää mahdu sen yläpuolelle, joten käänteen paikka on poissa. 100 % voittoon.",
+   "Pisteet eivät muutu. Jos hän nostaa kaupungin ja tien, Sinisen pelto saa 3 ja häviät. 50 % voittoon.",
+   "Pisteet eivät muutu. Jos hän nostaa kaupungin ja tien, Sinisen pelto saa 3 ja häviät. 50 % voittoon."
+  ]
+ },
+ "eg_1002_g17_p68": {
+  "src": "5d40d46c00e4",
+  "title": "Pieni kaupunki voittaa suuren",
+  "prompt": "Olet Punainen, eikä sinulla ole seuraajia varastossa. Tilanne on 28–50, ja jos peli päättyisi nyt, se olisi 68–82, joten olet jäljessä. Pussissa on kaksi laattaa jäljellä (ks. lista alla). Vastustaja nostaa toisen niistä, ja toinen tulee sinulle viimeisenä laattana.",
+  "explain": [
+   "Oikea vastaus on saada valmiiksi Punaisen pieni kaupunki yläosassa (3 laattaa, 2 vaakunakilpeä). Siitä tulee 4 laatan ja 2 vaakunakilven kaupunki, joka tuottaa 12 pistettä, ja Punaisen seuraaja palaa siitä varastoosi. Uuden laatan tie jatkuu myös oikealle.",
+   "Jos vastustaja nostaa vinon kaupungin, jossa on vaakunakilpi, viimeinen laattasi on kaareva tie. Aseta se sen tien päähän (aivan oikean vastauksen oikealle puolelle) ja aseta palannut seuraajasi tielle: 5 laatan tie, 5 pistettä. Talonpoikasi pieni pelto liittyy myös peltoon kahden valmiin kaupungin vieressä, mikä tuo 3 pistettä, joten peli päättyy 83–82 ja voitat. Jos vastustaja nostaa sen sijaan kaarevan tien, viimeinen vino kaupunki ei anna sinulle mitään ja häviät 75–83. Voittomahdollisuutesi on 50 %.",
+   "Punaisen suuren kaupungin valmistaminen vasemmassa reunassa (8 laattaa, 3 vaakunakilpeä) tuottaa heti 22. Mutta se kaupunki rajoittuu myös peltoihin, joilla on Sinisen talonpoikia, joten Sinisen ennuste nousee 6:lla. Viimeinen laattasi ei voi valmistella käännettä, ja häviät 83–88, tuli mikä laatta tahansa."
+  ],
+  "lesson": "Suurin valmistuminen ei aina ole oikea ratkaisu. Laske loppupelissä reitti, joka palauttaa seuraajan viimeistä laattaasi varten, ja pisteet, jotka valmistuminen antaa vastustajan talonpojille.",
+  "notes": [
+   "Valmistaa 4 laatan ja 2 vaakunakilven kaupungin, 12. Seuraaja palaa viimeistä laattaa varten. 50 % voittoon.",
+   "Tuottaa heti 22, mutta antaa Sinisen talonpojille 6. Häviät, tuli mikä laatta tahansa.",
+   "Lisää ennusteeseesi vain 1 pisteen. Käännettä ei voi valmistella."
+  ]
+ },
+ "eg_1001_g35_p68": {
+  "src": "7c1c6c03e484",
+  "title": "Suojaa yhdistämisen paikka",
+  "prompt": "Olet Punainen, eikä kummallakaan pelaajalla ole seuraajia jäljellä. Tilanne on 43–57, ja jos peli päättyisi nyt, se olisi 79–83, joten olet jäljessä. Laatassasi on kaupunki vain yhdellä sivulla. Kaksi laattaa on jäljellä (kaareva tie ja kaupunki, jossa on tie); vastustaja nostaa toisen, ja toinen tulee sinulle viimeisenä laattana.",
+  "explain": [
+   "Oikea vastaus on ruutu aivan Punaisen pienen kaupungin (3 laattaa) oikean pään alapuolella. Pisteet eivät muutu, mutta kaareva tie ei enää sovi aivan sen vasemmalla puolella olevaan tyhjään ruutuun (Punaisen pienen kaupungin ja Sinisen suuren kaupungin välissä).",
+   "Jos vastustaja nostaa kaarevan tien, viimeinen laattasi on kaupunki, jossa on tie. Aseta se siihen tyhjään ruutuun: Punaisen kaupunki yhdistyy Sinisen 7 laatan kaupunkiin 11 laatan kaupungiksi, jossa on yksi punainen ja yksi sininen seuraaja. Kun seuraajia on yhtä monta, molemmat saavat täydet pisteet, joten Punainen nousee 4:stä 15:een (+11) ja Sininen 10:stä 15:een (+5). Peli päättyy 90–88 sinulle. Jos vastustaja nostaa kaupungin ja tien, viimeinen kaareva tie ei voi tehdä mitään ja häviät 79–83. Voittomahdollisuutesi on 50 %.",
+   "Muilla siirroilla, jos vastustaja nostaa kaarevan tien, hän asettaa sen oikean vastauksen ruutuun, eikä kaupunki-tie-laatta enää sovi tyhjään ruutuun. Häviät, tuli mikä laatta tahansa."
+  ],
+  "lesson": "Paikka, jossa voit liittyä vastustajan suureen kaupunkiin, on loppupelin käänteen siemen. Tarkista jäljellä olevat laatat ja muotoile tilanne niin, ettei vastustaja voi tukkia sitä.",
+  "notes": [
+   "Kaareva tie ei enää voi täyttää tyhjää ruutua, joten viimeinen laattasi voi yhdistää kaupungit. 50 % voittoon.",
+   "Yksi laatta lisää luostarin ympärille, 1 piste. Yhdistämisen paikka tukkeutuu, ja häviät, tuli mikä laatta tahansa.",
+   "Yksi laatta lisää luostarin ympärille, 1 piste. Yhdistämisen paikka tukkeutuu, ja häviät, tuli mikä laatta tahansa."
+  ]
+ },
+ "eg_1001_g26_p68": {
+  "src": "6c6778dc1f68",
+  "title": "Kokoa ensin kaksi talonpoikaa yhteen",
+  "prompt": "Olet Punainen, eikä kummallakaan pelaajalla ole seuraajia jäljellä. Tilanne on 30–41, ja jos peli päättyisi nyt, se olisi 66–73, joten olet jäljessä. Laattasi on luostari, jossa on tie (sinulla ei ole seuraajaa asetettavaksi). Kaksi laattaa on jäljellä; vastustaja nostaa toisen, ja toinen tulee sinulle viimeisenä laattana.",
+  "explain": [
+   "Oikea vastaus on vasemman yläkulman paikka, joka yhdistää kaksi peltoa, joilla Punaisella on talonpoikia. Yhdistetyllä pellolla on nyt kaksi punaista talonpoikaa. Pisteet eivät vielä muutu.",
+   "Jos vastustaja nostaa kokonaan kaupunkia olevan laatan, viimeinen laattasi on kaareva tie. Aseta se aivan oikean vastauksen vasemmalle puolelle: se yhdistää kahden talonpojan peltosi aivan sen alapuolella olevaan peltoon, jolla Sinisellä on yksi talonpoika (2 valmista kaupunkia, 6 pistettä). Vain se, jolla on enemmän talonpoikia, saa pellon pisteet, joten yhdistetty pelto (3 valmista kaupunkia, 9 pistettä) kuuluu yksin Punaiselle. Punainen saa 3 ja Sininen menettää 6, ja peli päättyy 69–67 sinulle. Jos vastustaja nostaa kaarevan tien, viimeinen kaupunkilaatta ei voi tehdä mitään ja häviät 66–73. Voittomahdollisuutesi on 50 %.",
+   "Muilla siirroilla edes viimeinen kaareva tie ei voi viedä Sinisen peltoa, ja häviät 66–73, tuli mikä laatta tahansa."
+  ],
+  "lesson": "Talonpojat ovat lukumääräpeliä. Vaikka seuraajia ei olisi jäljellä, yhdistä ensin omat talonpoikasi samalle pellolle; sitten viimeinen laatta voi viedä vastustajan pellon.",
+  "notes": [
+   "Yhdistää Punaisen talonpoikien pellot yhdeksi, jolla on 2 talonpoikaa. Viimeinen kaareva tie vie sitten Sinisen pellon. 50 % voittoon.",
+   "Ennuste ei muutu, eikä käännettä voi valmistella.",
+   "Ennuste ei muutu, eikä käännettä voi valmistella."
+  ]
+ },
+ "eg_1002_g11_p67": {
+  "src": "545c84dc32d0",
+  "title": "Viimeinen seuraaja pellon enemmistöön",
+  "prompt": "Olet Sininen, ja sinulla on 1 seuraaja varastossa (Punaisella ei yhtään). Johdat 33–31, mutta jos peli päättyisi nyt, häviäisit 70–78. Suurella pellolla (4 valmista kaupunkia, 12 pistettä) on yksi punainen ja yksi sininen talonpoika. Kaksi laattaa on jäljellä; vastustaja nostaa toisen, ja toinen tulee sinulle viimeisenä laattana.",
+  "explain": [
+   "Oikea vastaus on asettaa kaareva tie vasemmalla olevalle pienelle pellolle ja laittaa viimeinen seuraajasi sinne talonpojaksi. Pelto ei vielä kosketa valmista kaupunkia, joten se on toistaiseksi 0 pisteen arvoinen.",
+   "Jos vastustaja nostaa kapean kaupunkilaatan, viimeinen laattasi on luostari. Aseta se aivan oikean vastauksen yläpuolelle: peltosi yhdistyy suureen peltoon, jolla on nyt 2 sinistä talonpoikaa ja 1 punainen. Sen 12 pistettä menevät yksin Siniselle, Punaisen ennuste putoaa 12:lla, ja peli päättyy 70–66 Siniselle. Jos vastustaja nostaa luostarin, viimeinen kapea kaupunki ei voi tehdä mitään ja häviät 71–79. Voittomahdollisuutesi on 50 %.",
+   "Seuraajan asettaminen tielle lisää ennusteeseesi 4, mutta suuri pelto jää tasan 1–1, ja häviät, tuli mikä laatta tahansa."
+  ],
+  "lesson": "Käytä viimeinen seuraajasi suuren tasapelipellon enemmistön ottamiseen, älä muutamaan tiepisteeseen.",
+  "notes": [
+   "Talonpoika nyt, jotta viimeinen luostari voi yhdistää suureen peltoon. 50 % voittoon.",
+   "Seuraaja tielle, ennuste +4. Pelto jää tasan, ja häviät, tuli mikä laatta tahansa.",
+   "Yksi laatta lisää kummankin luostarin ympärille, +1 kumpikin. Häviät, tuli mikä laatta tahansa."
+  ]
+ },
+ "hg_32fb2c41_p68": {
+  "src": "70640b4291a5",
+  "title": "Viimeinen seuraaja luostariin?",
+  "prompt": "Tämä tehtävä on ihmistä vastaan pelatusta pelistä. Olet Punainen, ja sinulla on 1 seuraaja varastossa (Sinisellä myös 1). Tilanne on 58–53, mutta jos peli päättyisi nyt, häviäisit 93–107. Nostit luostarin ilman tietä. Kaksi laattaa on jäljellä (kaareva tie ja laatta, jossa on yksi kaupungin reuna); vastustaja nostaa toisen, ja toinen tulee sinulle viimeisenä laattana.",
+  "explain": [
+   "Oikea vastaus on asettaa luostari oikean yläkulman tyhjään ruutuun (sen 8 naapurista 4 on jo täytetty) ja laittaa viimeinen seuraajasi siihen munkiksi. Munkki yksin on 5 pisteen arvoinen.",
+   "Avain on kaksi ruutua vasemmalla oleva tyhjä ruutu. Jos kaareva tie tulee viimeisenä ja asetat sen sinne, peltosi yhdistyy ja saa 15 pistettä (Sinisen pelto saa 3). Jos vastustaja nostaa kaupunkilaatan, kaareva tie tulee sinulle. Munkin kanssa peli päättyy 116–110 (116–113, vaikka vastustaja laittaisi viimeisen seuraajansa kaupunkiin) ja nouset voittoon. Jos vastustaja nostaa kaarevan tien, viimeinen kaupunkilaatta ei voi yhdistää peltoa ja häviät 101–107. Voittomahdollisuutesi on 50 %.",
+   "Jos asetat luostarin samaan ruutuun mutta pidät seuraajan, pellon yhdistäminen samalla tavalla päättyy 111–113, kun vastustaja laittaa viimeisen seuraajansa kaupunkiin. Ilman munkin 5 pistettä jäät 2 pistettä vajaaksi ja häviät, tuli mikä laatta tahansa. Oikeassa pelissä pelaaja jatkoi asettamatta seuraajaa tähän."
+  ],
+  "lesson": "Loppupelissä varastoon jäänyt seuraaja tuottaa 0 pistettä. Muutama varmakin piste voi olla käänteen ero.",
+  "notes": [
+   "Munkki, +5. Jos vastustaja nostaa kaupunkilaatan, viimeinen kaareva tie yhdistää peltosi ja voitat. 50 % voittoon.",
+   "Sama ruutu mutta ei seuraajaa. Pellon yhdistäminen jättää sinut 2 pistettä vajaaksi, ja häviät, tuli mikä laatta tahansa.",
+   "Munkki alhaalla olevaan tyhjään ruutuun. Häviät, tuli mikä laatta tahansa (0 % voittoon)."
+  ]
+ },
+ "hg_0165c01d_p70": {
+  "src": "118c1d690aba",
+  "title": "Viimeinen laatta, viimeinen seuraaja",
+  "prompt": "Tämä tehtävä on ihmistä vastaan pelatusta pelistä. Olet Punainen, ja sinulla on 1 seuraaja varastossa (Sinisellä ei yhtään). Tilanne on 59–28, ja jos peli päättyisi nyt, johtaisit 95–84, joten voitto on jo ratkennut. Nostit pelin viimeisen laatan, kaarevan tien.",
+  "explain": [
+   "Oikea vastaus on asettaa kaareva tie oikean yläkulman tyhjään ruutuun ja laittaa viimeinen seuraajasi pellolle talonpojaksi. Pelkkä laatan asettaminen lisää tiehesi 2 ja luostariisi 1. Talonpojan pelto koskettaa yhtä valmista kaupunkia, joten siitä tulee vielä 3. Peli päättyy 101–84, 17 pisteen erolla.",
+   "Viimeisen laatan jälkeen vuoroja ei enää ole. Varastoon jäänyt seuraaja tuottaa 0 pistettä, mutta laudalla oleva seuraaja tuottaa pisteitä pelin lopussa, jos sinulla on siellä enemmistö, myös keskeneräisellä tiellä, kaupungissa tai luostarissa tai pellolla. Jos sille on paikka, asettaminen on parempi.",
+   "Samassa ruudussa ilman seuraajaa peli päättyy 98–84 (14 pistettä). Seuraajan asettaminen tielle vasemman alakulman tyhjässä ruudussa päättyy 99–84 (15 pistettä). Oikeassa pelissä pelaaja lopetti asettamatta seuraajaa."
+  ],
+  "lesson": "Aseta varastosi seuraaja viimeiselläkin laatalla. Lopussa asettamatta jäänyt seuraaja tuottaa 0 pistettä.",
+  "notes": [
+   "Sama ruutu talonpojan kanssa, +3. Päättyy 17 pisteen erolla.",
+   "Sama ruutu, ei seuraajaa. Päättyy 14 pisteen erolla.",
+   "Seuraaja tielle vasemman alakulman tyhjään ruutuun. Päättyy 15 pisteen erolla."
+  ]
+ }
+}

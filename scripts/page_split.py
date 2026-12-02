@@ -55,10 +55,10 @@ a.ucard .g b { color: var(--ink); font-weight: 700; }
 a.ucard .ar { grid-row: span 2; grid-column: 3; grid-row-start: 1; align-self: center; color: var(--field); font-size: 22px; line-height: 1; }
 .crumbs { margin: 18px 0 0; font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
 .crumbs a { color: var(--muted); display: inline-flex; align-items: center; min-height: 32px; }
-.crumbs .pos { margin-left: auto; font-weight: 700; color: var(--field); }
+.crumbs .pos { margin-inline-start: auto; font-weight: 700; color: var(--field); }
 h1.uh1 { font-size: clamp(24px, 5vw, 30px); line-height: 1.35; margin: 6px 0 14px; display: flex; gap: 12px; align-items: baseline; }
 h1.uh1 .no, h1.uh1 .tag { font-family: var(--font-body, inherit); font-size: 13px; font-weight: 700; letter-spacing: .06em; color: var(--paper); background: var(--field); padding: 2px 8px; border-radius: 4px; flex: none; position: relative; top: -3px; }
-.ugist { border-left: 4px solid var(--field); background: var(--paper); border-radius: 0 10px 10px 0; padding: 12px 16px 14px; display: grid; gap: 8px; margin: 0 0 14px; }
+.ugist { border-inline-start: 4px solid var(--field); background: var(--paper); border-start-end-radius: 10px; border-end-end-radius: 10px; padding: 12px 16px 14px; display: grid; gap: 8px; margin: 0 0 14px; }
 .ugist > .k { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: var(--field); }
 .ugist > p.gist { font-size: 17.5px; font-weight: 700; line-height: 1.65; margin: 0; max-width: none; }
 .ugist > p.lead { margin: 0; max-width: none; }
@@ -69,11 +69,14 @@ details.umore > summary { cursor: pointer; list-style: none; min-height: 48px; d
 details.umore > summary::-webkit-details-marker { display: none; }
 details.umore > summary::before { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .15s; flex: none; }
 details.umore[open] > summary::before { transform: rotate(45deg); }
+/* 右から左の言語（ar・fa・ur）: 矢印の向きを左右反転 */
+html[dir="rtl"] details.umore:not([open]) > summary::before { transform: rotate(135deg); }
+html[dir="rtl"] .arw, html[dir="rtl"] a.ucard .ar, html[dir="rtl"] .crumbs > span[aria-hidden] { display: inline-block; transform: scaleX(-1); }
 details.umore > summary:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; border-radius: 10px; }
 details.ufold { margin-top: 8px; }
 details.ufold > summary .h2 { font-size: 18px; color: var(--ink); }
 details.umore > .in { padding: 4px 16px 16px; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); border-top: 1px dashed var(--line); padding-top: 14px; }
-details.umore h3, .ubody h3 { font-size: 15.5px; color: var(--muted); padding-left: 10px; border-left: 3px solid var(--line); margin: 8px 0 0; }
+details.umore h3, .ubody h3 { font-size: 15.5px; color: var(--muted); padding-inline-start: 10px; border-inline-start: 3px solid var(--line); margin: 8px 0 0; }
 .ubody { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
 nav.upager { margin-top: 28px; display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 nav.upager a { display: block; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); text-decoration: none; font-size: 14.5px; line-height: 1.5; min-height: 44px; }
@@ -226,12 +229,12 @@ def _child(html: str, page: str, lang: str, us: list[dict], i: int) -> str:
     if i > 0:
         p = us[i - 1]
         pager.append(
-            f'<a class="pv" href="./{p["id"]}.html"><span class="k">‹ {w["prev"]}</span>{p["title_html"]}</a>'
+            f'<a class="pv" href="./{p["id"]}.html"><span class="k"><span class="arw" aria-hidden="true">‹</span> {w["prev"]}</span>{p["title_html"]}</a>'
         )
     if i + 1 < len(us):
         n = us[i + 1]
         pager.append(
-            f'<a class="nx" href="./{n["id"]}.html"><span class="k">{w["next"]} ›</span>{n["title_html"]}</a>'
+            f'<a class="nx" href="./{n["id"]}.html"><span class="k">{w["next"]} <span class="arw" aria-hidden="true">›</span></span>{n["title_html"]}</a>'
         )
     pager.append(f'<a class="up" href="{hub_href}">≡ {w["back"]}</a>')
     main = (

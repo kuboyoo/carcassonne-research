@@ -1,0 +1,316 @@
+{
+ "s0t48": {
+  "src": "a2ad5aefb9f1",
+  "title": "Închizi orașul sau drumul?",
+  "prompt": "Ești Albastru. Ai tras o plăcuță cu o margine de oraș și o intersecție. Această plăcuță poate termina fie orașul tău, fie drumul tău.",
+  "explain": [
+   "Răspunsul este să închizi orașul în care ai doi omuleți. Cu plăcuța pusă, devine un oraș de 8 plăcuțe cu 2 scuturi, care aduce (8 + 2) × 2 = 20 de puncte în momentul în care e terminat. Și ambii omuleți se întorc.",
+   "Celelalte trei mutări pun plăcuța pe același pătrat, cu alte rotații. Fiecare închide drumul de 3 plăcuțe la 4 plăcuțe, pentru 4 puncte.",
+   "Terminarea orașului îi aduce și fermierului de pe câmpia care îl atinge (aici, Roșu) 3 puncte la final. Chiar scăzând asta, închiderea orașului e mult mai bună."
+  ],
+  "lesson": "Când poți termina mai multe lucruri, compară întâi punctele. Un oraș terminat aduce 2 pe plăcuță (și 2 pe scut); un drum, 1 pe plăcuță.",
+  "notes": [
+   "Orașul de 8 plăcuțe e terminat pentru 20 de puncte. Ambii omuleți se întorc.",
+   "Drumul e terminat pentru 4 puncte. Orașul mare rămâne neterminat.",
+   "Drumul e terminat pentru 4 puncte. Orașul mare rămâne neterminat.",
+   "Drumul e terminat pentru 4 puncte. Orașul mare rămâne neterminat."
+  ]
+ },
+ "s18t15": {
+  "src": "383f41c411b2",
+  "title": "Un oraș al nimănui",
+  "prompt": "Ești Roșu. Pe tablă e o bucată mică de oraș pe care n-a ocupat-o încă nimeni.",
+  "explain": [
+   "Dacă închizi acel oraș cu plăcuța trasă, termini un oraș de 2 plăcuțe. Pune un omuleț pe partea de oraș a plăcuței tale și primești pe loc 4 puncte.",
+   "Un omuleț dintr-un oraș terminat se întoarce imediat, deci folosirea lui nu costă nimic. Ai putea pune plăcuța la fel și să pui în schimb un fermier pe câmpie, dar un fermier nu se întoarce până la finalul jocului.",
+   "Când un oraș neocupat e la o plăcuță de terminare, mutarea de bază este să pui omulețul pe el și să iei punctele."
+  ],
+  "lesson": "Pune un omuleț pe un oraș sau drum chiar când îl termini: punctezi, iar omulețul se întoarce imediat. Punctele sunt practic gratuite.",
+  "notes": [
+   "Orașul mic e terminat pentru 4 puncte. Omulețul se întoarce imediat.",
+   "Un fermier pe câmpie. Valorează 3 puncte deocamdată, iar omulețul nu se mai întoarce.",
+   "Începe un oraș nou. Mai are nevoie de plăcuțe ca să fie terminat.",
+   "Doar pune plăcuța. Niciun punct."
+  ]
+ },
+ "s0t58": {
+  "src": "52c8e2fa0ce8",
+  "title": "Unde construiești mănăstirea?",
+  "prompt": "Ești Albastru, spre finalul jocului. Ai tras o mănăstire cu drum. Ai 2 omuleți în rezervă.",
+  "explain": [
+   "O mănăstire e terminată când toate cele 8 pătrate din jur sunt ocupate și aduce 9 puncte. Dacă rămâne neterminată la final, aduce 1 + numărul plăcuțelor din jur.",
+   "Pe locul corect, 7 dintre pătratele din jur sunt deja ocupate, deci călugărul valorează 8 puncte imediat ce e pus, iar încă o plăcuță o termină. Celălalt candidat are doar 4 vecini ocupați și, atât de târziu în joc, probabil nu se va umple.",
+   "Pusă aici, unește și câmpia cu fermierul tău cu câmpia cu fermierul lui Roșu, iar fermierii devin 1 la 1. La egalitate ambii jucători primesc punctajul întreg, deci primești și câmpia de 6 puncte."
+  ],
+  "lesson": "Construiește mănăstirile unde jurul e deja ocupat. Atunci călugărul aproape sigur va puncta.",
+  "notes": [
+   "Cu călugăr. Valorează 8 puncte acum, iar încă o plăcuță o termină (9).",
+   "Același loc, dar fără călugăr. Câștigi doar câmpia la egalitate.",
+   "Un loc cu doar 4 vecini ocupați. Valorează 5 puncte deocamdată."
+  ]
+ },
+ "s9t30": {
+  "src": "fc97248c6013",
+  "title": "Un singur omuleț rămas",
+  "prompt": "Ești Albastru, cu un singur omuleț în rezervă. Ai tras o plăcuță cu oraș pe o singură margine.",
+  "explain": [
+   "E tentant să începi un oraș nou, dar răspunsul este să nu pui niciun omuleț și să închizi orașul tău de 3 plăcuțe.",
+   "Cu plăcuța pusă, devine un oraș de 4 plăcuțe cu 2 scuturi: (4 + 2) × 2 = 12 puncte. Și omulețul din oraș se întoarce, deci vei avea 2 în rezervă.",
+   "Celelalte mutări îți folosesc ultimul omuleț ca să începi un oraș nou. Asta valorează doar 1 punct deocamdată, iar omulețul rămâne blocat până la terminarea orașului."
+  ],
+  "lesson": "Când ai puțini omuleți, recuperează-i terminând ceva. Punctele și omuleții vin împreună.",
+  "notes": [
+   "Orașul e terminat pentru 12 puncte, iar omulețul se întoarce. Fermierul lui Roșu primește 3, dar tot merită.",
+   "Începe un oraș nou cu ultimul omuleț. Valorează 1 punct deocamdată.",
+   "Începe un oraș nou cu ultimul omuleț. Valorează 1 punct deocamdată.",
+   "Începe un oraș nou cu ultimul omuleț. Valorează 1 punct deocamdată."
+  ]
+ },
+ "s23t43": {
+  "src": "c1da2a605fdd",
+  "title": "Cum folosești o mănăstire cu drum",
+  "prompt": "Ești Roșu. Ai tras o mănăstire cu drum. Drumul tău a crescut la 7 plăcuțe. Ai 1 omuleț în rezervă.",
+  "explain": [
+   "Pe pătratul corect, drumul mănăstirii închide capătul drumului tău de 7 plăcuțe, terminând un drum de 8 plăcuțe pentru 8 puncte.",
+   "În același timp poți pune un călugăr pe mănăstire. 7 pătrate din jurul acestui loc sunt ocupate, deci valorează 8 puncte. Chiar dacă îți folosești ultimul omuleț, omulețul de pe drum se întoarce, deci vei avea tot un omuleț tura următoare.",
+   "Ai putea pune pe pătratul vecin și să iei doar mănăstirea, dar drumul ar rămâne neterminat. Caută locuri în care o singură plăcuță îți aduce două lucruri."
+  ],
+  "lesson": "Un loc în care o plăcuță termină ceva și îți permite să pui un omuleț nou este deosebit de puternic.",
+  "notes": [
+   "Drumul e terminat pentru 8 puncte, iar călugărul mai valorează 8.",
+   "Drumul e terminat pentru 8 puncte. Mănăstirea rămâne liberă.",
+   "Mănăstirea valorează 8 puncte, dar drumul rămâne neterminat."
+  ]
+ },
+ "s29t30": {
+  "src": "18a0e2dd6406",
+  "title": "Un oraș pe care îl poți termina chiar acum",
+  "prompt": "Ești Albastru. Ai tras o plăcuță cu oraș pe o singură margine. În stânga e un oraș cu scut și cu omulețul tău, la o plăcuță de închidere.",
+  "explain": [
+   "Răspunsul este să închizi orașul din stânga. Cu plăcuța pusă, se termină un oraș de 4 plăcuțe cu 1 scut, care aduce imediat (4 + 1) × 2 = 10 puncte.",
+   "Nu aveai omuleți în rezervă, dar omulețul din orașul terminat se întoarce, deci poți pune din nou de tura următoare.",
+   "Celelalte mutări doar măresc un oraș cu o plăcuță și nu aduc nimic în această tură."
+  ],
+  "lesson": "Mai întâi caută ceva ce poți termina chiar acum. Punctezi, iar omulețul se întoarce.",
+  "notes": [
+   "Orașul de 4 plăcuțe cu 1 scut e terminat pentru 10 puncte. Omulețul se întoarce.",
+   "Doar mărește un oraș cu o plăcuță. 0 puncte în această tură.",
+   "Doar mărește un oraș cu o plăcuță. 0 puncte în această tură.",
+   "Doar mărește un oraș cu o plăcuță. 0 puncte în această tură."
+  ]
+ },
+ "s33t32": {
+  "src": "1e2cea964761",
+  "title": "Când nu ai omuleți",
+  "prompt": "Ești Albastru. Ai tras o plăcuță cu o margine de oraș și o intersecție în T. Nici tu, nici adversarul nu aveți omuleți în rezervă.",
+  "explain": [
+   "Răspunsul este să închizi orașul cu scut în care e omulețul tău. Orașul de 3 plăcuțe cu 1 scut e terminat pentru (3 + 1) × 2 = 8 puncte, iar un omuleț se întoarce.",
+   "Fără omuleți nu poți începe orașe sau drumuri noi. Să termini ceva ca să recuperezi unul e soluția cea mai rapidă.",
+   "Dacă pui la capătul drumului adversarului, termini drumul lui Roșu și îi dai 3 puncte."
+  ],
+  "lesson": "Când nu ai omuleți în rezervă, termină o zonă pe care ai un omuleț ca să recuperezi unul.",
+  "notes": [
+   "Orașul de 3 plăcuțe cu 1 scut e terminat pentru 8 puncte. Un omuleț se întoarce.",
+   "Termină doar un drum scurt al nimănui. 0 puncte.",
+   "Termină drumul adversarului și îi dă 3 puncte.",
+   "Nu termină nimic. 0 puncte în această tură."
+  ]
+ },
+ "s44t24": {
+  "src": "9025928713f2",
+  "title": "Termini mănăstirea sau orașul?",
+  "prompt": "Ești Albastru. Ai tras o plăcuță cu o margine de oraș și un drum curbat. 7 din cele 8 pătrate din jurul mănăstirii tale sunt ocupate, iar orașul tău mic poate fi și el închis cu încă o plăcuță.",
+  "explain": [
+   "Răspunsul este să umpli ultimul pătrat din jurul mănăstirii. Mănăstirea e terminată pentru 9 puncte, iar omulețul se întoarce.",
+   "Închiderea orașului mic aduce și ea puncte, dar e un oraș de 2 plăcuțe fără scut, deci 2 × 2 = 4 puncte. Cele 9 puncte ale mănăstirii sunt mai multe.",
+   "Această mutare lasă și un singur pătrat liber în jurul celeilalte mănăstiri a ta, chiar dedesubt."
+  ],
+  "lesson": "Când poți termina două lucruri, compară punctele. O mănăstire terminată valorează 9.",
+  "notes": [
+   "Mănăstirea e terminată pentru 9 puncte. Omulețul se întoarce.",
+   "Orașul de 2 plăcuțe e terminat pentru 4 puncte.",
+   "Doar mărește un oraș. 0 puncte în această tură.",
+   "Doar mărește un drum. 0 puncte în această tură."
+  ]
+ },
+ "s60t17": {
+  "src": "fa7495778ae6",
+  "title": "Fă orașul adversarului imposibil de terminat",
+  "prompt": "Ești Roșu, fără omuleți în rezervă. Spre partea de sus a tablei, Albastru are omuleți în două orașe. Cel din dreapta (2 plăcuțe, 1 scut) mai are nevoie de o singură plăcuță ca să fie terminat.",
+  "explain": [
+   "Răspunsul este să pui plăcuța chiar sub orașul lui Albastru din stânga sus, prelungind acel oraș în pătratul gol din dreapta lui. Acel pătrat va avea atunci nevoie de o plăcuță cu drum sus, oraș în dreapta, câmpie jos și oraș în stânga, iar în pachet nu mai e nicio plăcuță de această formă.",
+   "Acel pătrat era ultima deschidere a orașului lui Albastru din dreapta. Înainte de mutarea ta, 2 plăcuțe din pachet îl puteau umple, iar tragerea uneia i-ar fi permis lui Albastru să termine orașul și să-și recupereze punctele și omulețul. După această mutare, nici orașul din dreapta, nici orașul prelungit din stânga sus nu mai pot fi terminate niciodată. Cei 2 omuleți ai lui Albastru rămân pe tablă până la final.",
+   "Orașul din stânga sus crește cu o plăcuță, dar un oraș neterminat valorează 1 punct pe plăcuță la final, deci prognoza lui Albastru crește doar cu 1. Celelalte variante doar prelungesc cu o plăcuță unul dintre orașele mici ale lui Roșu. Când nu ai omuleți și ai puține căi de a puncta, o plasare care oprește orașele și omuleții adversarului funcționează bine."
+  ],
+  "lesson": "Transformă deschiderea unui oraș al adversarului într-un pătrat pe care nicio plăcuță rămasă nu-l poate umple, iar acel oraș nu va mai fi terminat niciodată. Nici omuleții lui nu se mai întorc.",
+  "notes": [
+   "Niciunul dintre orașele lui Albastru nu mai poate fi terminat. Cei 2 omuleți ai lui Albastru nu se mai întorc.",
+   "Prelungește un oraș al lui Roșu cu o plăcuță (2 margini deschise). Orașul lui Albastru e tot la o plăcuță de terminare.",
+   "Prelungește un oraș al lui Roșu cu o plăcuță (2 margini deschise). Orașul lui Albastru e tot la o plăcuță de terminare.",
+   "Prelungește un oraș al lui Roșu cu o plăcuță (2 margini deschise). Orașul lui Albastru e tot la o plăcuță de terminare."
+  ]
+ },
+ "s93t44": {
+  "src": "25cdb722620d",
+  "title": "Mărește un oraș închizându-i deschiderile",
+  "prompt": "Ești Albastru, fără omuleți în rezervă. Ai tras o plăcuță cu oraș în diagonală și scut. Albastru are omuleți în două orașe: unul în stânga sus (2 plăcuțe, 1 scut) și unul jos (3 plăcuțe, 1 scut).",
+  "explain": [
+   "Răspunsul este să pui plăcuța chiar în stânga orașului din stânga sus. Acel pătrat avea margini de oraș pe două laturi și doar 5 plăcuțe din pachet i se puteau potrivi. Plăcuța trasă este una dintre ele.",
+   "Orașul din stânga sus devine de 4 plăcuțe cu 2 scuturi. Înglobează și o bucată neocupată de oraș de dedesubt, iar marginile lui deschise scad de la 2 la 1. Pachetul conține 13 plăcuțe care se potrivesc ultimei deschideri, deci terminarea se apropie.",
+   "Dacă pui plăcuța la orașul de jos, și acesta devine de 4 plăcuțe cu 2 scuturi, dar păstrează 4 margini deschise și rămâne departe de terminare. Fără omuleți în rezervă, merită să mărești orașul pe care îl poți termina curând și să-ți recuperezi omulețul."
+  ],
+  "lesson": "Când aceeași plăcuță poate prelungi un oraș în mai multe locuri, alege-l pe cel care reduce marginile deschise (umplând golul incomod în care se potrivesc puține plăcuțe). Orașul se apropie de terminare, iar punctele și omulețul revin mai repede.",
+  "notes": [
+   "Orașul din stânga sus devine de 4 plăcuțe, 2 scuturi, cu o singură margine deschisă (se potrivesc 13 plăcuțe).",
+   "Orașul de jos devine de 4 plăcuțe, 2 scuturi, tot cu 4 margini deschise.",
+   "Orașul de jos devine de 4 plăcuțe, 2 scuturi, tot cu 4 margini deschise.",
+   "Orașul de jos devine de 4 plăcuțe, 2 scuturi, tot cu 4 margini deschise."
+  ]
+ },
+ "s81t29": {
+  "src": "ca6b2d02f747",
+  "title": "Același pătrat: cum o rotești?",
+  "prompt": "Ești Roșu, cu un singur omuleț în rezervă. Ai tras o plăcuță cu oraș într-un colț și un drum curbat. În dreapta sus e o bucată de oraș de o plăcuță pe care n-a ocupat-o nimeni.",
+  "explain": [
+   "Răspunsul este să atașezi plăcuța la bucata de oraș din dreapta sus, formând un oraș de 2 plăcuțe, și să-ți pui omulețul în acel oraș. Rotește plăcuța astfel încât deschiderea orașului să dea spre pătratul gol de deasupra, unde nu sunt alte plăcuțe în jur.",
+   "Pătratul de deasupra are o singură condiție, o margine de oraș, deci i se potrivesc 23 de plăcuțe din pachet. Dacă rotești aceeași plăcuță cu deschiderea în jos, pătratul de dedesubt are condiții pe trei laturi (sus, jos și stânga), deci se potrivesc doar 3 plăcuțe. Un omuleț într-un oraș greu de terminat lipsește mult timp din rezervă.",
+   "Ai putea pune plăcuța la fel fără omuleț sau să prelungești cu o plăcuță orașul lui Roșu din stânga sus, dar în ambele cazuri ratezi ocazia de a ocupa un oraș nou cu ultimul omuleț."
+  ],
+  "lesson": "Pe același pătrat, rotația schimbă cât de ușor se termină un oraș. Îndreaptă deschiderea orașului spre spațiul liber cu puține plăcuțe în jur: se vor potrivi mai multe plăcuțe, deci se închide mai ușor.",
+  "notes": [
+   "Omuleț într-un oraș de 2 plăcuțe, cu deschiderea spre pătratul liber de sus (se potrivesc 23 de plăcuțe).",
+   "Aceeași plasare fără omuleț. Orașul rămâne neocupat.",
+   "Prelungește orașul lui Roșu din stânga sus la 2 plăcuțe. Fără omuleț.",
+   "Omuleț într-un oraș de 2 plăcuțe, cu deschiderea spre pătratul de jos (se potrivesc doar 3 plăcuțe)."
+  ]
+ },
+ "s97t53": {
+  "src": "0f471a36e006",
+  "title": "Preia marele oraș comun",
+  "prompt": "Ești Roșu, fără omuleți în rezervă. Marele oraș de jos (9 plăcuțe, 4 scuturi) are un omuleț roșu și unul albastru. Chiar sub el e un oraș mic (2 plăcuțe, 1 scut) cu un omuleț roșu.",
+  "explain": [
+   "Răspunsul este să pui plăcuța între orașul mare și orașul mic al lui Roșu, unindu-le. Se alătură și orașul vecin neocupat de o plăcuță, formând un oraș de 13 plăcuțe cu 5 scuturi.",
+   "Orașul unit are 2 omuleți roșii și 1 albastru. Un oraș e punctat doar de partea cu mai mulți omuleți, deci acum aparține doar lui Roșu. Chiar dacă jocul s-ar termina acum, un oraș neterminat aduce 1 pe plăcuță și 1 pe scut, deci doar Roșu primește 18 puncte, iar Albastru nu primește nimic din el. Înainte de mutare, atât Roșu, cât și Albastru urmau să primească 13 puncte din orașul de 9 plăcuțe cu 4 scuturi.",
+   "Celelalte variante doar prelungesc cu o plăcuță un oraș mic, neocupat, din dreapta."
+  ],
+  "lesson": "Într-un oraș comun, conectează alt oraș care are omulețul tău ca să preiei majoritatea. De la egalitate (ambii punctează întreg) poți reduce partea adversarului la zero.",
+  "notes": [
+   "Formează un oraș de 13 plăcuțe cu 5 scuturi, 2 roșii la 1 albastru, deci doar Roșu îl punctează. Prognoza lui Albastru scade cu 13.",
+   "Doar prelungește un oraș neocupat la 2 plăcuțe.",
+   "Doar prelungește un oraș neocupat la 2 plăcuțe.",
+   "Doar prelungește un oraș neocupat la 2 plăcuțe."
+  ]
+ },
+ "eg_1004_g2_p68": {
+  "src": "36b8f43f66b6",
+  "title": "Blochează locul revenirii",
+  "prompt": "Ești Roșu și niciun jucător nu mai are omuleți. Scorul este 52–39, iar dacă jocul s-ar termina acum ar fi 89–88, deci conduci la doar un punct. Au rămas două plăcuțe (o mănăstire și un oraș cu drum). Adversarul trage una, iar cealaltă îți revine ca ultimă plăcuță.",
+  "explain": [
+   "Răspunsul este să pui drumul curbat pe marginea din dreapta. Punctele nu se schimbă, dar plăcuța cu oraș și drum nu se mai potrivește în pătratul chiar de deasupra.",
+   "La celelalte mutări, dacă adversarul trage orașul cu drum, îl pune în acel pătrat și termină un oraș mic. Acel oraș se învecinează cu o câmpie cu fermierul lui Albastru (3 orașe terminate), deci Albastru câștigă 3 și învinge cu 91–89. Dacă trage mănăstirea, tot câștigi, deci șansa ta este de 50%.",
+   "După răspuns, nu mai rămâne nicio revenire, indiferent ce plăcuță trage adversarul, iar jocul se termină 90–89 pentru tine. Șansa ta de câștig este de 100%."
+  ],
+  "lesson": "Când conduci la final, gândește-te mai puțin la propriile puncte și închide întâi locurile în care plăcuțele rămase ale adversarului ar putea întoarce partida.",
+  "notes": [
+   "Plăcuța cu oraș și drum nu mai poate merge deasupra, deci locul revenirii a dispărut. 100% șanse de câștig.",
+   "Punctele nu se schimbă. Dacă trage orașul cu drum, câmpia lui Albastru câștigă 3 și pierzi. 50% șanse de câștig.",
+   "Punctele nu se schimbă. Dacă trage orașul cu drum, câmpia lui Albastru câștigă 3 și pierzi. 50% șanse de câștig."
+  ]
+ },
+ "eg_1002_g17_p68": {
+  "src": "5d40d46c00e4",
+  "title": "Orașul mic bate orașul mare",
+  "prompt": "Ești Roșu, fără omuleți în rezervă. Scorul este 28–50, iar dacă jocul s-ar termina acum ar fi 68–82, deci ești în urmă. În sac au rămas două plăcuțe (vezi lista de mai jos). Adversarul trage una dintre ele, iar cealaltă îți revine ca ultimă plăcuță.",
+  "explain": [
+   "Răspunsul este să termini orașul mic al lui Roșu de lângă partea de sus (3 plăcuțe, 2 scuturi). Devine un oraș de 4 plăcuțe cu 2 scuturi, care valorează 12 puncte, iar omulețul lui Roșu din el îți revine în rezervă. Drumul de pe plăcuța nouă se prelungește și spre dreapta.",
+   "Dacă adversarul trage orașul în diagonală cu scut, ultima ta plăcuță este drumul curbat. Pune-l la capătul acelui drum (chiar în dreapta răspunsului) și pune omulețul recuperat pe drum: un drum de 5 plăcuțe pentru 5 puncte. Și câmpia mică a fermierului tău se unește cu o câmpie de lângă două orașe terminate, adăugând 3 puncte, deci jocul se termină 83–82 și câștigi. Dacă adversarul trage în schimb drumul curbat, ultimul oraș în diagonală nu-ți aduce nimic și pierzi cu 75–83. Șansa ta de câștig este de 50%.",
+   "Terminarea orașului mare al lui Roșu de pe marginea din stânga (8 plăcuțe, 3 scuturi) aduce imediat 22. Dar acel oraș se învecinează și cu câmpii cu fermierii lui Albastru, deci prognoza lui Albastru crește cu 6. Ultima ta plăcuță nu poate pregăti o revenire și pierzi cu 83–88 indiferent de plăcuță."
+  ],
+  "lesson": "Cea mai mare terminare nu e întotdeauna corectă. La final, ia în calcul calea prin care recuperezi un omuleț pentru ultima plăcuță și punctele pe care o terminare le dă fermierilor adversarului.",
+  "notes": [
+   "Termină un oraș de 4 plăcuțe cu 2 scuturi pentru 12. Omulețul revine pentru ultima plăcuță. 50% șanse de câștig.",
+   "Aduce imediat 22, dar le dă fermierilor lui Albastru 6. Pierzi indiferent de plăcuță.",
+   "Adaugă doar 1 punct la prognoza ta. Nicio cale de a pregăti o revenire."
+  ]
+ },
+ "eg_1001_g35_p68": {
+  "src": "7c1c6c03e484",
+  "title": "Protejează locul de unire",
+  "prompt": "Ești Roșu și niciun jucător nu mai are omuleți. Scorul este 43–57, iar dacă jocul s-ar termina acum ar fi 79–83, deci ești în urmă. Plăcuța ta are oraș pe o singură latură. Au rămas două plăcuțe (un drum curbat și un oraș cu drum); adversarul trage una, iar cealaltă îți revine ca ultimă plăcuță.",
+  "explain": [
+   "Răspunsul este pătratul chiar sub capătul din dreapta al orașului mic al lui Roșu (3 plăcuțe). Punctele nu se schimbă, dar drumul curbat nu se mai potrivește în pătratul gol din stânga lui (între orașul mic al lui Roșu și orașul mare al lui Albastru).",
+   "Dacă adversarul trage drumul curbat, ultima ta plăcuță este orașul cu drum. Pune-l în acel pătrat gol: orașul lui Roșu se unește cu orașul de 7 plăcuțe al lui Albastru într-un oraș de 11 plăcuțe cu un omuleț roșu și unul albastru. Cu omuleți în număr egal, ambii jucători punctează întreg, deci Roșu crește de la 4 la 15 (+11), iar Albastru de la 10 la 15 (+5). Jocul se termină 90–88 pentru tine. Dacă adversarul trage orașul cu drum, ultimul drum curbat nu poate face nimic și pierzi cu 79–83. Șansa ta de câștig este de 50%.",
+   "La celelalte mutări, dacă adversarul trage drumul curbat, îl pune pe pătratul răspunsului, iar orașul cu drum nu se mai potrivește în pătratul gol. Pierzi indiferent de plăcuță."
+  ],
+  "lesson": "Un loc în care te poți alătura orașului mare al adversarului este sămânța unei reveniri la final. Verifică plăcuțele rămase și dă-i o formă pe care adversarul să n-o poată bloca.",
+  "notes": [
+   "Drumul curbat nu mai poate umple pătratul gol, deci ultima ta plăcuță poate uni orașele. 50% șanse de câștig.",
+   "Încă o plăcuță în jurul unei mănăstiri pentru 1 punct. Locul de unire e blocat și pierzi indiferent de plăcuță.",
+   "Încă o plăcuță în jurul unei mănăstiri pentru 1 punct. Locul de unire e blocat și pierzi indiferent de plăcuță."
+  ]
+ },
+ "eg_1001_g26_p68": {
+  "src": "6c6778dc1f68",
+  "title": "Adună întâi doi fermieri",
+  "prompt": "Ești Roșu și niciun jucător nu mai are omuleți. Scorul este 30–41, iar dacă jocul s-ar termina acum ar fi 66–73, deci ești în urmă. Plăcuța ta este o mănăstire cu drum (nu ai omuleț de pus). Au rămas două plăcuțe; adversarul trage una, iar cealaltă îți revine ca ultimă plăcuță.",
+  "explain": [
+   "Răspunsul este locul din stânga sus care unește două câmpii pe care Roșu are fermieri. Câmpia unită are acum doi fermieri roșii. Punctele nu se schimbă deocamdată.",
+   "Dacă adversarul trage plăcuța doar cu oraș, ultima ta plăcuță este drumul curbat. Pune-l chiar în stânga răspunsului: îți unește câmpia cu doi fermieri cu câmpia chiar de dedesubt, unde Albastru are un fermier (2 orașe terminate, 6 puncte). O câmpie e punctată doar de partea cu mai mulți fermieri, deci câmpia unită (3 orașe terminate, 9 puncte) e doar a lui Roșu. Roșu câștigă 3, Albastru pierde 6, iar jocul se termină 69–67 pentru tine. Dacă adversarul trage drumul curbat, ultima plăcuță cu oraș nu poate face nimic și pierzi cu 66–73. Șansa ta de câștig este de 50%.",
+   "La celelalte mutări, nici un drum curbat la final nu poate lua câmpia lui Albastru și pierzi cu 66–73 indiferent de plăcuță."
+  ],
+  "lesson": "Fermierii sunt un joc al numerelor. Chiar fără omuleți rămași, unește-ți întâi fermierii într-o singură câmpie; apoi ultima plăcuță poate lua câmpia adversarului.",
+  "notes": [
+   "Unește câmpiile cu fermierii lui Roșu într-una cu 2 fermieri. Un drum curbat la final ia apoi câmpia lui Albastru. 50% șanse de câștig.",
+   "Nicio schimbare în prognoză și nicio cale de a pregăti o revenire.",
+   "Nicio schimbare în prognoză și nicio cale de a pregăti o revenire."
+  ]
+ },
+ "eg_1002_g11_p67": {
+  "src": "545c84dc32d0",
+  "title": "Ultimul omuleț merge la majoritatea câmpiei",
+  "prompt": "Ești Albastru, cu 1 omuleț în rezervă (Roșu nu are niciunul). Conduci cu 33–31, dar dacă jocul s-ar termina acum ai pierde cu 70–78. Câmpia mare (4 orașe terminate, 12 puncte) are un fermier roșu și unul albastru. Au rămas două plăcuțe; adversarul trage una, iar cealaltă îți revine ca ultimă plăcuță.",
+  "explain": [
+   "Răspunsul este să pui drumul curbat pe câmpia mică din stânga și să-ți pui acolo ultimul omuleț ca fermier. Acea câmpie nu atinge încă niciun oraș terminat, deci deocamdată valorează 0.",
+   "Dacă adversarul trage plăcuța cu oraș îngust, ultima ta plăcuță este mănăstirea. Pune-o chiar deasupra răspunsului: câmpia ta se unește cu câmpia mare, care are acum 2 fermieri albaștri și 1 roșu. Cele 12 puncte ale ei merg doar la Albastru, prognoza lui Roșu scade cu 12, iar jocul se termină 70–66 pentru Albastru. Dacă adversarul trage mănăstirea, ultimul oraș îngust nu poate face nimic și pierzi cu 71–79. Șansa ta de câștig este de 50%.",
+   "Dacă pui omulețul pe drum, prognoza ta crește cu 4, dar câmpia mare rămâne la egalitate 1 la 1 și pierzi indiferent de plăcuță."
+  ],
+  "lesson": "Folosește-ți ultimul omuleț ca să preiei majoritatea unei câmpii mari aflate la egalitate, nu pentru câteva puncte de drum.",
+  "notes": [
+   "Un fermier acum, deci ultima mănăstire poate uni câmpia mare. 50% șanse de câștig.",
+   "Omuleț pe drum, +4 la prognoză. Câmpia rămâne la egalitate și pierzi indiferent de plăcuță.",
+   "Încă o plăcuță în jurul ambelor mănăstiri, +1 fiecare. Pierzi indiferent de plăcuță."
+  ]
+ },
+ "hg_32fb2c41_p68": {
+  "src": "70640b4291a5",
+  "title": "Ultimul omuleț: pe mănăstire?",
+  "prompt": "Această problemă provine dintr-o partidă împotriva unui om. Ești Roșu, cu 1 omuleț în rezervă (și Albastru are 1). Scorul este 58–53, dar dacă jocul s-ar termina acum ai pierde cu 93–107. Ai tras o mănăstire fără drum. Au rămas două plăcuțe (un drum curbat și o plăcuță cu o margine de oraș); adversarul trage una, iar cealaltă îți revine ca ultimă plăcuță.",
+  "explain": [
+   "Răspunsul este să pui mănăstirea pe pătratul gol din dreapta sus (4 dintre cei 8 vecini sunt deja ocupați) și să-ți pui ultimul omuleț pe ea, ca un călugăr. Doar călugărul valorează 5 puncte.",
+   "Cheia este pătratul gol aflat cu două mai la stânga. Dacă la final vine un drum curbat și îl pui acolo, câmpia ta se unește și câștigă 15 puncte (câmpia lui Albastru câștigă 3). Dacă adversarul trage plăcuța cu oraș, drumul curbat îți revine ție. Cu călugărul, jocul se termină 116–110 (116–113 chiar dacă adversarul își pune ultimul omuleț pe un oraș) și revii să câștigi. Dacă adversarul trage drumul curbat, ultima plăcuță cu oraș nu poate uni câmpia și pierzi cu 101–107. Șansa ta de câștig este de 50%.",
+   "Dacă pui mănăstirea pe același pătrat, dar păstrezi omulețul, unirea câmpiei în același fel se termină 111–113 după ce adversarul își pune ultimul omuleț pe un oraș. Fără cele 5 puncte ale călugărului îți lipsesc 2 și pierzi indiferent de plăcuță. În partida reală, jucătorul a continuat fără să pună omulețul aici."
+  ],
+  "lesson": "La final, un omuleț rămas în rezervă aduce 0. Chiar și câteva puncte sigure pot face diferența unei reveniri.",
+  "notes": [
+   "Călugăr, +5. Dacă adversarul trage plăcuța cu oraș, ultimul drum curbat îți unește câmpia și câștigi. 50% șanse de câștig.",
+   "Același pătrat, dar fără omuleț. Unirea câmpiei te lasă cu 2 puncte în minus și pierzi indiferent de plăcuță.",
+   "Călugăr pe pătratul gol de jos. Pierzi indiferent de plăcuță (0% șanse de câștig)."
+  ]
+ },
+ "hg_0165c01d_p70": {
+  "src": "118c1d690aba",
+  "title": "Ultima plăcuță, ultimul omuleț",
+  "prompt": "Această problemă provine dintr-o partidă împotriva unui om. Ești Roșu, cu 1 omuleț în rezervă (Albastru nu are niciunul). Scorul este 59–28, iar dacă jocul s-ar termina acum ai conduce cu 95–84, deci victoria e deja decisă. Ai tras ultima plăcuță a partidei, un drum curbat.",
+  "explain": [
+   "Răspunsul este să pui drumul curbat pe pătratul gol din dreapta sus și să-ți pui ultimul omuleț pe câmpie, ca fermier. Doar punerea plăcuței adaugă 2 la drumul tău și 1 la mănăstirea ta. Câmpia fermierului atinge un oraș terminat, deci încă 3. Jocul se termină 101–84, o diferență de 17 puncte.",
+   "După ultima plăcuță nu mai urmează nicio tură. Un omuleț rămas în rezervă aduce 0, dar un omuleț de pe tablă punctează la finalul jocului dacă ai majoritatea acolo, chiar pe un drum, oraș sau mănăstire neterminată, sau pe o câmpie. Dacă există loc pentru el, e mai bine să-l pui.",
+   "Pe același pătrat fără omuleț, jocul se termină 98–84 (14 puncte). Dacă pui omulețul pe un drum, pe pătratul gol din stânga jos, se termină 99–84 (15 puncte). În partida reală, jucătorul a terminat fără să pună omulețul."
+  ],
+  "lesson": "Chiar și cu ultima plăcuță, pune omulețul din rezervă. Un omuleț nepus la final aduce 0.",
+  "notes": [
+   "Același pătrat cu un fermier, +3. Se termină cu o diferență de 17 puncte.",
+   "Același pătrat, fără omuleț. Se termină cu o diferență de 14 puncte.",
+   "Omuleț pe drum, pe pătratul gol din stânga jos. Se termină cu o diferență de 15 puncte."
+  ]
+ }
+}
