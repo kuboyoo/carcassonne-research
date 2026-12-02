@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>农夫（草地）的基础 | 卡卡颂策略指南</title>
+<meta name="description" content="农民到最后都不会回来。选择挨着许多可能完成的城市的草地，数量要少。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root {
+  --bg: #f1f3ee; --paper: #ffffff; --ink: #1d2620; --muted: #5c6a60; --line: #d5dccf;
+  --field: #2f6b3a; --city: #9a6436; --red: #d64541; --blue: #2f6fd6; --board-bg: #e6e2d6; --warn: #b3261e;
+  --font-display: "Dela Gothic One", "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141a16; --paper: #1c241f; --ink: #e6ece6; --muted: #9aa89d; --line: #2e3a32;
+    --field: #7cc48a; --city: #d9a571; --red: #f06a62; --blue: #6c9cf0; --board-bg: #2a312c; --warn: #f2938c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141a16; --paper: #1c241f; --ink: #e6ece6; --muted: #9aa89d; --line: #2e3a32;
+  --field: #7cc48a; --city: #d9a571; --red: #f06a62; --blue: #6c9cf0; --board-bg: #2a312c; --warn: #f2938c; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.85; padding-inline: 16px; padding-block: 0 64px; }
+.wrap { max-width: 760px; margin: 0 auto; }
+header.hero { padding-block: 40px 20px; display: grid; gap: 12px; }
+.eyebrow { font-size: 13px; letter-spacing: .12em; color: var(--muted); font-weight: 700; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 6vw, 44px); line-height: 1.25; margin: 0; }
+h1 .accent { color: var(--field); }
+.lede { margin: 0; max-width: 36em; }
+.toc { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+.toc a { display: inline-block; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; }
+.toc a:hover, .toc a:focus-visible { border-color: var(--field); outline: none; }
+section { padding-block: 28px 4px; border-top: 1px solid var(--line); margin-top: 20px; display: grid; gap: 14px; }
+h2 { font-family: var(--font-display); font-weight: 400; font-size: 22px; margin: 0; display: flex; gap: 12px; align-items: baseline; }
+h2 .no { font-family: var(--font-body); font-weight: 700; font-size: 12px; letter-spacing: .1em; color: var(--paper); background: var(--field); padding: 2px 8px; border-radius: 3px; }
+h3 { font-size: 18px; margin: 6px 0 0; }
+p { margin: 0; max-width: 38em; }
+.box { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 14px 18px; }
+.box ul, .box ol { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; display: grid; gap: 6px; align-content: start; }
+.card b.t { font-size: 16.5px; }
+.card .when { font-size: 12.5px; color: var(--muted); font-weight: 700; letter-spacing: .06em; }
+.card ul { margin: 0; padding-left: 1.2em; font-size: 15px; display: grid; gap: 4px; }
+.big { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.big div { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; }
+.big b { display: block; font-size: 26px; line-height: 1.2; color: var(--field); }
+.big small { color: var(--muted); font-size: 13px; }
+.gallery { display: flex; flex-wrap: wrap; gap: 8px; }
+.tt { display: inline-grid; justify-items: center; gap: 0; }
+.tt svg { display: block; border-radius: 3px; }
+.tt small { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+figure.hole { margin: 0; display: grid; grid-template-columns: minmax(0, 156px) minmax(0, 1fr); gap: 16px; align-items: start; }
+figure .board { border-radius: 6px; overflow: hidden; border: 1px solid var(--line); background: var(--board-bg); }
+figure .board svg { display: block; width: 100%; height: auto; }
+figcaption { font-size: 14.5px; line-height: 1.75; display: grid; gap: 6px; }
+figcaption .k { display: block; font-size: 12px; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
+figcaption .thumbs { display: flex; flex-wrap: wrap; gap: 6px; }
+@media (max-width: 560px) { figure.hole { grid-template-columns: 1fr; } figure .board { max-width: 180px; } }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 480px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; font-size: 15px; }
+th, td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+@media (max-width: 560px) { table { min-width: 0; font-size: 14px; } th, td { padding: 8px 6px; overflow-wrap: anywhere; hyphens: auto; } }
+thead th { font-size: 13px; color: var(--muted); font-weight: 700; }
+tbody th { color: var(--ink); font-size: 15px; white-space: nowrap; }
+td.n { text-align: right; white-space: nowrap; font-weight: 700; }
+tr.few td.n { color: var(--city); }
+tr.zero td.n { color: var(--warn); }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+dl.terms { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; }
+dl.terms dt { font-weight: 700; }
+dl.terms dd { margin: 0; }
+@media (max-width: 560px) { dl.terms { grid-template-columns: 1fr; } dl.terms dd { margin-bottom: 6px; } }
+.next { display: flex; flex-wrap: wrap; gap: 10px; }
+.next a { display: inline-block; padding: 8px 16px; border-radius: 6px; background: var(--field); color: var(--paper); text-decoration: none; font-weight: 700; }
+.next a.sub { background: var(--paper); color: var(--ink); border: 1px solid var(--line); }
+.note { font-size: 14px; color: var(--muted); }
+a { color: var(--field); }
+:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
+
+nav.site { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+nav.site .home { font-weight: 700; margin-right: 6px; color: var(--ink); text-decoration: none; }
+nav.site .groups { display: contents; }
+nav.site a.p { color: var(--muted); text-decoration: none; padding: 3px 10px; border-radius: 999px; }
+nav.site a.p:hover, nav.site a.p:focus-visible { color: var(--ink); background: var(--paper); outline: none; }
+nav.site a.p[aria-current] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--field); border-radius: 0; }
+nav.site a.play { margin-left: auto; color: var(--paper); background: var(--field); font-weight: 700; text-decoration: none; padding: 3px 14px; border-radius: 999px; }
+nav.site a.play:hover, nav.site a.play:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
+nav.site a.play[aria-current] { outline: 2px solid var(--ink); outline-offset: 2px; }
+nav.site a.lang { border: 1px solid var(--line); border-radius: 999px; }
+nav.site .sub { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px 6px; padding-top: 6px; margin-top: 4px; border-top: 1px dashed var(--line); font-size: 13.5px; }
+nav.site .sub a { color: var(--muted); text-decoration: none; padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
+nav.site .sub a:hover, nav.site .sub a:focus-visible { color: var(--ink); border-color: var(--field); outline: none; }
+nav.site .sub a[aria-current="page"] { color: var(--paper); background: var(--field); border-color: var(--field); }
+@media (pointer: coarse) { nav.site a { min-height: 44px; display: inline-flex; align-items: center; } }
+@media (max-width: 480px) { nav.site { gap: 4px; } nav.site .home { margin-right: 2px; } nav.site a.p { padding-inline: 6px; } nav.site a.play { padding-inline: 10px; } nav.site a.lang { padding-inline: 8px; font-size: 12.5px; } nav.site .sub { gap: 4px; } nav.site .sub a { padding-inline: 9px; } }
+/* 共通: 見出しを語の切れ目で折り返す・開閉の見出しを押しやすく */
+h1, h2, h3 { word-break: auto-phrase; overflow-wrap: anywhere; hyphens: auto; }
+code { overflow-wrap: anywhere; }
+summary { padding-block: 6px; }
+/* 共通: ページ下の支援リンク（Ko-fi）。目立ちすぎないよう枠線だけのボタンにする */
+.support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
+.support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
+.support a.terms { margin-left: auto; color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+
+</style>
+<style id="page-split">
+.hubhint { margin: 22px 0 8px; font-size: 14px; font-weight: 700; letter-spacing: .06em; color: var(--muted); }
+ol.ucards { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { ol.ucards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+ol.ucards > li { display: flex; }
+a.ucard { flex: 1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 12px; align-items: start; padding: 14px 14px 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); text-decoration: none; }
+a.ucard:hover, a.ucard:focus-visible { border-color: var(--field); outline: none; box-shadow: 0 0 0 1px var(--field); }
+a.ucard .n { grid-row: span 2; min-width: 26px; text-align: center; font-weight: 700; font-size: 13px; line-height: 22px; color: var(--paper); background: var(--field); border-radius: 4px; padding: 0 6px; margin-top: 3px; }
+a.ucard .n.dot { background: none; color: var(--field); font-size: 18px; }
+a.ucard .t { font-weight: 700; font-size: 17px; line-height: 1.5; }
+a.ucard .g { grid-column: 2; font-size: 14px; line-height: 1.65; color: var(--muted); }
+a.ucard .g b { color: var(--ink); font-weight: 700; }
+a.ucard .ar { grid-row: span 2; grid-column: 3; grid-row-start: 1; align-self: center; color: var(--field); font-size: 22px; line-height: 1; }
+.crumbs { margin: 18px 0 0; font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
+.crumbs a { color: var(--muted); display: inline-flex; align-items: center; min-height: 32px; }
+.crumbs .pos { margin-left: auto; font-weight: 700; color: var(--field); }
+h1.uh1 { font-size: clamp(24px, 5vw, 30px); line-height: 1.35; margin: 6px 0 14px; display: flex; gap: 12px; align-items: baseline; }
+h1.uh1 .no, h1.uh1 .tag { font-family: var(--font-body, inherit); font-size: 13px; font-weight: 700; letter-spacing: .06em; color: var(--paper); background: var(--field); padding: 2px 8px; border-radius: 4px; flex: none; position: relative; top: -3px; }
+.ugist { border-left: 4px solid var(--field); background: var(--paper); border-radius: 0 10px 10px 0; padding: 12px 16px 14px; display: grid; gap: 8px; margin: 0 0 14px; }
+.ugist > .k { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: var(--field); }
+.ugist > p.gist { font-size: 17.5px; font-weight: 700; line-height: 1.65; margin: 0; max-width: none; }
+.ugist > p.lead { margin: 0; max-width: none; }
+.ugist .box { border: 0; padding: 0; background: none; margin: 0; }
+.ugist .box > .k { display: none; }
+details.umore { border: 1px solid var(--line); border-radius: 10px; background: var(--paper); margin: 0 0 14px; }
+details.umore > summary { cursor: pointer; list-style: none; min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 6px 16px; font-weight: 700; color: var(--field); }
+details.umore > summary::-webkit-details-marker { display: none; }
+details.umore > summary::before { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .15s; flex: none; }
+details.umore[open] > summary::before { transform: rotate(45deg); }
+details.umore > summary:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; border-radius: 10px; }
+details.ufold { margin-top: 8px; }
+details.ufold > summary .h2 { font-size: 18px; color: var(--ink); }
+details.umore > .in { padding: 4px 16px 16px; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); border-top: 1px dashed var(--line); padding-top: 14px; }
+details.umore h3, .ubody h3 { font-size: 15.5px; color: var(--muted); padding-left: 10px; border-left: 3px solid var(--line); margin: 8px 0 0; }
+.ubody { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+nav.upager { margin-top: 28px; display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+nav.upager a { display: block; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); text-decoration: none; font-size: 14.5px; line-height: 1.5; min-height: 44px; }
+nav.upager a .k { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+nav.upager a:hover, nav.upager a:focus-visible { border-color: var(--field); outline: none; }
+nav.upager a.nx { grid-column: 2; text-align: right; border-color: var(--field); }
+nav.upager a.up { grid-column: 1 / -1; text-align: center; font-weight: 700; }
+@media (max-width: 480px) { nav.upager { grid-template-columns: minmax(0, 1fr); } nav.upager a.nx { grid-column: 1; } }
+</style><meta property="og:type" content="website"><meta property="og:site_name" content="卡卡颂入门"><meta property="og:title" content="农夫（草地）的基础 | 卡卡颂策略指南"><meta property="og:description" content="农民到最后都不会回来。选择挨着许多可能完成的城市的草地，数量要少。"><meta property="og:url" content="https://satou-aaaaa.github.io/carcassonne-research/zh-hans/learn/strategy/farm.html"><meta property="og:image" content="https://satou-aaaaa.github.io/carcassonne-research/en/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="zh_CN"><meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ja" href="https://satou-aaaaa.github.io/carcassonne-research/learn/strategy/farm.html"><link rel="alternate" hreflang="en" href="https://satou-aaaaa.github.io/carcassonne-research/en/learn/strategy/farm.html"><link rel="alternate" hreflang="de" href="https://satou-aaaaa.github.io/carcassonne-research/de/learn/strategy/farm.html"><link rel="alternate" hreflang="fr" href="https://satou-aaaaa.github.io/carcassonne-research/fr/learn/strategy/farm.html"><link rel="alternate" hreflang="es" href="https://satou-aaaaa.github.io/carcassonne-research/es/learn/strategy/farm.html"><link rel="alternate" hreflang="it" href="https://satou-aaaaa.github.io/carcassonne-research/it/learn/strategy/farm.html"><link rel="alternate" hreflang="pt" href="https://satou-aaaaa.github.io/carcassonne-research/pt/learn/strategy/farm.html"><link rel="alternate" hreflang="nl" href="https://satou-aaaaa.github.io/carcassonne-research/nl/learn/strategy/farm.html"><link rel="alternate" hreflang="pl" href="https://satou-aaaaa.github.io/carcassonne-research/pl/learn/strategy/farm.html"><link rel="alternate" hreflang="ru" href="https://satou-aaaaa.github.io/carcassonne-research/ru/learn/strategy/farm.html"><link rel="alternate" hreflang="zh-Hans" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hans/learn/strategy/farm.html"><link rel="alternate" hreflang="zh-Hant" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hant/learn/strategy/farm.html"><link rel="alternate" hreflang="ko" href="https://satou-aaaaa.github.io/carcassonne-research/ko/learn/strategy/farm.html"><link rel="alternate" hreflang="x-default" href="https://satou-aaaaa.github.io/carcassonne-research/en/learn/strategy/farm.html">
+<script>(function(){var K="site-lang",cur="zh-Hans",H={"ja": "../../../learn/strategy/farm.html", "en": "../../../en/learn/strategy/farm.html", "de": "../../../de/learn/strategy/farm.html", "fr": "../../../fr/learn/strategy/farm.html", "es": "../../../es/learn/strategy/farm.html", "it": "../../../it/learn/strategy/farm.html", "pt": "../../../pt/learn/strategy/farm.html", "nl": "../../../nl/learn/strategy/farm.html", "pl": "../../../pl/learn/strategy/farm.html", "ru": "../../../ru/learn/strategy/farm.html", "zh-Hant": "../../../zh-hant/learn/strategy/farm.html", "ko": "../../../ko/learn/strategy/farm.html"},s=null;function pick(l){l=(l||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))l='zh-hant';else if(/^zh/.test(l))l='zh-hans';else l=l.split('-')[0];var c=[cur].concat(Object.keys(H));for(var i=0;i<c.length;i++)if(c[i].toLowerCase()===l)return c[i];return null}try{s=localStorage.getItem(K)}catch(e){}if(!/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)){var want=s&&(s===cur||H[s])?s:null;if(!want){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];for(var j=0;j<ls.length&&!want;j++)want=pick(ls[j]);want=want||'en'}if(want!==cur&&H[want]){location.replace(H[want]+location.search+location.hash);return}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(a)try{localStorage.setItem(K,a.getAttribute('data-lang'))}catch(e){}var d=document.querySelectorAll('details.langs[open]');for(var k=0;k<d.length;k++)if(!d[k].contains(e.target))d[k].open=false})})();</script>
+<style id="lang-menu">
+details.langs { position: relative; display: inline-block; }
+details.langs > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 3px 10px; border: 1px solid var(--line, #ccc); border-radius: 999px; color: var(--muted, #555); white-space: nowrap; }
+details.langs > summary::-webkit-details-marker { display: none; }
+details.langs > summary::after { content: "▾"; font-size: .8em; }
+details.langs > summary:hover, details.langs > summary:focus-visible { color: var(--ink, #222); border-color: var(--field, #6a8f3a); outline: none; }
+details.langs .langmenu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 100; display: grid; grid-template-columns: repeat(2, minmax(max-content, 1fr)); gap: 2px; padding: 6px; background: var(--paper, #fff); border: 1px solid var(--line, #ccc); border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.18); max-width: calc(100vw - 32px); }
+details.langs .langmenu a { display: flex; align-items: center; min-height: 36px; padding: 2px 12px; border-radius: 8px; color: var(--ink, #222); text-decoration: none; white-space: nowrap; font-size: 14px; }
+details.langs .langmenu a:hover, details.langs .langmenu a:focus-visible { background: var(--line, #eee); outline: none; }
+details.langs .langmenu a[aria-current] { font-weight: 700; box-shadow: inset 3px 0 0 var(--field, #6a8f3a); }
+@media (pointer: coarse), (max-width: 480px) { details.langs > summary, details.langs .langmenu a { min-height: 44px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="site" aria-label="站内页面"><a class="home" href="../../">卡卡颂入门</a><a class="p" href="../" aria-current="true">课程</a><a class="p" href="../../research/">研究</a><a class="play" href="../../play.html">与AI对战</a><details class="langs p lang"><summary aria-label="语言: 简体中文"><span aria-hidden="true">🌐</span>简体中文</summary><div class="langmenu" role="group" aria-label="语言"><a href="../../../learn/strategy/farm.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../../en/learn/strategy/farm.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/learn/strategy/farm.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../fr/learn/strategy/farm.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../../es/learn/strategy/farm.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../it/learn/strategy/farm.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../../../pt/learn/strategy/farm.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../../../nl/learn/strategy/farm.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../../../pl/learn/strategy/farm.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../../../ru/learn/strategy/farm.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="farm.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans" aria-current="true">简体中文</a><a href="../../../zh-hant/learn/strategy/farm.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="../../../ko/learn/strategy/farm.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a></div></details><div class="sub" role="group" aria-label="本部分的页面"><a href="../">目录</a><a href="../rules.html">1 规则</a><a href="../strategy.html" aria-current="page">2 策略</a><a href="../ai_tips.html">3 AI技巧</a><a href="../quiz.html">4 测验</a></div></nav>
+<p class="crumbs"><a href="../strategy.html">卡卡颂策略指南</a><span aria-hidden="true">›</span><span class="pos">7 / 10</span></p><article class="unit" id="farm"><h1 class="uh1"><span class="no">7</span>农夫（草地）的基础</h1><div class="ugist"><span class="k">要点</span><p class="gist">农民到最后都不会回来。选择挨着许多可能完成的城市的草地，数量要少。</p></div><details class="umore"><summary>查看详情</summary><div class="in"><div class="box"><ul>
+    <li><b>草地被道路和城市分隔。</b>道路两侧是不同的草地。放农夫之前，先确认那片草地延伸到哪里。</li>
+    <li><b>选择与许多可能完成的城市相邻的草地。</b>只有终局时已完成的城市才算分，每座3分。与好几座小城市相邻的草地是好位置。</li>
+    <li><b>草地也按多数决定。</b>和城市一样，在相连的草地中农夫多的玩家得分，数量相同则双方都得满分。也可以从另一片草地插入对手的大草地。</li>
+    <li><b>农夫不会回来。</b>开局放太多，城市用的米宝就会不够。开局1–2个，其余留到终局。</li>
+  </ul></div></div></details></article><nav class="upager" aria-label="话题列表"><a class="pv" href="./attack.html"><span class="k">‹ 上一页</span>插入与防守</a><a class="nx" href="./mistakes.html"><span class="k">下一页 ›</span>常见失误</a><a class="up" href="../strategy.html">≡ 返回列表</a></nav>
+<div class="support">如果本站对你有帮助，欢迎支持作者。<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>在 Ko-fi 上支持</a><a class="terms" href="../../terms.html">使用条款与数据</a></div>
+</div>
+</body>
+</html>

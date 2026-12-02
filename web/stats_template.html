@@ -136,6 +136,7 @@ __NAV__
 
 <section id="first">
   <h2><span class="no">1</span>先手はどれくらい有利？</h2>
+  <p class="gist">先手の勝率は<b class="num">{{fp_score}}</b>。いちばんの理由は、先手が1枚多くタイルを置けることです。</p>
   <p>{{games}}局の結果は、{{fp_record}}でした。先手の勝率は<b class="num">{{fp_score}}</b>（95%の確からしさで{{fp_ci}}の範囲）、先手の平均の点差は<b class="num">{{fp_diff}}</b>点（±{{fp_se}}）です。{{fp_verdict}}</p>
   <div class="chartbox">
     <p class="cap">先手・後手の勝ち負け（{{games}}局）</p>
@@ -151,6 +152,7 @@ __NAV__
 
 <section id="scores">
   <h2><span class="no">2</span>点数と点差</h2>
+  <p class="gist">1人の平均点は<b class="num">{{mean}}</b>点。<b class="num">{{close10}}</b>の対局は10点差以内で決まります。</p>
   <p>1人の平均点は<b class="num">{{mean}}</b>点。勝った側は平均{{win_mean}}点、負けた側は{{lose_mean}}点でした。点差の真ん中の値は{{margin_med}}点で、<b class="num">{{close10}}</b>の対局は10点差以内、{{close5}}は5点差以内で決着しています。</p>
   <div class="chartbox">
     <p class="cap">勝者と敗者の点差の分布（5点刻み）</p>
@@ -161,6 +163,7 @@ __NAV__
 
 <section id="sources">
   <h2><span class="no">3</span>点はどこから来る？</h2>
+  <p class="gist">点の<b class="num">{{city_share}}</b>は都市から。ゲーム終了時に入る点も<b class="num">{{end_share}}</b>あります。</p>
   <p>全得点のうち、都市が<b class="num">{{city_share}}</b>でいちばん多く、草原（農民）は{{field_share}}でした。見落としがちなのは、<b>ゲーム終了時</b>に入る点（未完成の都市・道・修道院と、草原）が全体の<b class="num">{{end_share}}</b>もあることです。</p>
   <div class="chartbox">
     <p class="cap">1人1局あたりの点（得点源ごと）</p>
@@ -180,6 +183,7 @@ __NAV__
 
 <section id="lead">
   <h2><span class="no">4</span>点の推移と逆転</h2>
+  <p class="gist">折り返しでリードしていた側が勝つのは<b class="num">{{lead_half}}</b>。15点以上負けていても<b class="num">{{comeback}}</b>は逆転しています。</p>
   <p>手数ごとの平均の点（完成して確定した点）です。後半ほど点が増えるのは、大きな都市が完成し始めるからです。最後に跳ね上がるのは、終了時の点が入るためです。</p>
   <div class="chartbox">
     <p class="cap">手数ごとの平均得点（<span class="red">先手</span>・<span class="blue">後手</span>）</p>
@@ -195,6 +199,7 @@ __NAV__
 
 <section id="meeple">
   <h2><span class="no">5</span>ミープルの使い方</h2>
+  <p class="gist">強いAIは1局に約<b class="num">{{m_per_game}}</b>回ミープルを置きます。完成させて手元に戻し、何度も使うのがコツです。</p>
   <p>強いAIは1局に1人あたり約<b class="num">{{m_per_game}}</b>回ミープルを置き、手番の<b class="num">{{m_rate}}</b>で置いています。7個しかないのに倍以上置けるのは、完成させて何度も手元に戻しているからです。それでも手番の{{m_empty}}は手持ちが0個でした。</p>
   <div class="chartbox">
     <p class="cap">手持ちのミープルの平均（<span class="red">先手</span>・<span class="blue">後手</span>）</p>
@@ -210,6 +215,7 @@ __NAV__
 
 <section id="tiles">
   <h2><span class="no">6</span>タイルの価値</h2>
+  <p class="gist">引いていちばん得なのは<b>{{top_tiles}}</b>です。</p>
   <p>あるタイルを引いたとき、置いた手で「いま終わったら」の点差が平均でどれだけ自分に有利に動いたかです。いちばん得なのは<b>{{top_tiles}}</b>、いちばん得が小さいのは<b>{{low_tiles}}</b>でした（×の数字は山札の枚数）。</p>
   {{table_tiles}}
   <div class="box learn"><span class="k">学び</span><p>修道院のタイルは、置いた瞬間に周りのタイルの分の点が見込めるので、引いたら大きなチャンスです。数が多い道のタイルは1枚の価値は小さいですが、相手の都市や修道院の周りを埋めない場所に置くなど、使い方で差がつきます。</p></div>
@@ -217,6 +223,7 @@ __NAV__
 
 <section id="luck">
   <h2><span class="no">7</span>運と実力</h2>
+  <p class="gist">同じ山札でも、勝者が同じになるのは<b class="num">{{same_winner}}</b>だけ。それでも何局も遊べば実力どおりの結果になります。</p>
   <p>カルカソンヌの運は「どのタイルをいつ引くか」です。同じ山札（同じ順番のタイル）を2回指して比べました。同じ山札でも、勝者が同じになったのは<b class="num">{{same_winner}}</b>だけでした（山札で結果が決まるなら100%、まったく関係ないなら50%）。点差のばらつきのうち山札で決まる部分は、約{{deck_corr}}と見積もれます。</p>
   <p>強さの違うAIどうしも対戦させました。同じ山札で先手と後手を入れ替えて2局ずつ指しています。「チェスなら」は、その勝率がチェスのレーティング（Elo）で何点差にあたるかです。</p>
   {{table_ladder}}
@@ -225,6 +232,7 @@ __NAV__
 
 <section id="compare">
   <h2><span class="no">8</span>ほかのゲームと比べる</h2>
+  <p class="gist">1手に選べる手は平均約<b class="num">{{legal}}</b>通り。ゲーム木の大きさはチェスと同じくらいです。</p>
   <p>カルカソンヌで1手に選べる手（タイルの置き場所と向き×ミープルの置き方）は平均約<b class="num">{{legal}}</b>通り、多いときは{{legal_max}}通りありました。置き場所と向きだけなら平均{{places}}通りです。1局の手を全部並べた「ゲーム木」の大きさは約10<sup>{{tree}}</sup>で、チェスと同じくらい。引くタイルの分かれ道（平均{{kinds}}種類）も数えると約10<sup>{{tree_chance}}</sup>になります。</p>
   {{table_games}}
   <p class="note">[*] は出典です。1手の選択肢とゲーム木の大きさは Wikipedia「<a href="https://en.wikipedia.org/wiki/Game_complexity">Game complexity</a>」の表（10の何乗かを切り上げた目安）。数え方はゲームごとに違うので、桁の大きさの比較として見てください。チェスの先手の数字は chessgames.com の2015年のデータベース。</p>
@@ -237,6 +245,7 @@ __NAV__
 
 <section id="fair">
   <h2><span class="no">9</span>先手の有利をなくすには</h2>
+  <p class="gist">後手に最初から4点あげるか、山札を1枚減らすと、先手と後手の差はほぼ消えます。</p>
   <p>囲碁では、先に打つ黒の有利を消すために、白に最初から点を足す「コミ」があります。カルカソンヌでも同じことができるか、ルールを変えてAIに実際に{{fair_games}}局以上ずつ指させて確かめました。</p>
   {{table_fair}}
   <p>{{fair_komi}}{{fair_tiles}}</p>
@@ -257,6 +266,7 @@ __NAV__
 
 <section id="endgame">
   <h2><span class="no">10</span>終盤を読み切ると</h2>
+  <p class="gist">最後の4手の<b class="num">{{eg_settled}}</b>の局面は、どこに置いても勝ち負けが変わりません。考える時間は僅差の終盤に使いましょう。</p>
   <p>山札が残り数枚になると、残りのタイルの出方と2人の手をすべて調べて、勝つ確率がいちばん高い手を正確に求められます。ゲーム理論でいう最善手で、ポーカーでは「GTO」と呼ばれる考え方です。カルカソンヌは盤面も残りのタイルの種類と枚数も2人に見えていて、隠れているのは引く順番の運だけです。そのため、ポーカーのように手を確率で混ぜる必要はなく、最善手はいつも決まった手になります。</p>
   <p>AIどうしの{{eg_games}}局から、最後の4手（山札の残り3枚〜0枚の{{eg_positions}}局面）を読み切りました。</p>
   {{table_endgame}}

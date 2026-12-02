@@ -192,5 +192,15 @@
  "1辺の都市＋カーブ道（左）": "Brzeg miasta + zakręt (w lewo)",
  "1辺の都市＋カーブ道（右）": "Brzeg miasta + zakręt (w prawo)",
  "1辺の都市＋まっすぐな道": "Brzeg miasta + prosty trakt",
- "4辺の都市（盾）": "Miasto z czterech stron (herb)"
+ "4辺の都市（盾）": "Miasto z czterech stron (herb)",
+ "先手の勝率は<b class=\"num\">{{fp_score}}</b>。いちばんの理由は、先手が1枚多くタイルを置けることです。": "Pierwszy gracz zdobywa <b class=\"num\">{{fp_score}}</b>. Główny powód: kładzie o jeden kafelek więcej.",
+ "1人の平均点は<b class=\"num\">{{mean}}</b>点。<b class=\"num\">{{close10}}</b>の対局は10点差以内で決まります。": "Średni wynik gracza to <b class=\"num\">{{mean}}</b> pkt. <b class=\"num\">{{close10}}</b> partii rozstrzyga się różnicą najwyżej 10 punktów.",
+ "点の<b class=\"num\">{{city_share}}</b>は都市から。ゲーム終了時に入る点も<b class=\"num\">{{end_share}}</b>あります。": "<b class=\"num\">{{city_share}}</b> punktów pochodzi z miast, a <b class=\"num\">{{end_share}}</b> liczy się dopiero na koniec gry.",
+ "折り返しでリードしていた側が勝つのは<b class=\"num\">{{lead_half}}</b>。15点以上負けていても<b class=\"num\">{{comeback}}</b>は逆転しています。": "Prowadzący w połowie gry wygrywa w <b class=\"num\">{{lead_half}}</b> przypadków. Nawet przy stracie 15+ punktów <b class=\"num\">{{comeback}}</b> odwróciło wynik.",
+ "強いAIは1局に約<b class=\"num\">{{m_per_game}}</b>回ミープルを置きます。完成させて手元に戻し、何度も使うのがコツです。": "Silna SI stawia meepla około <b class=\"num\">{{m_per_game}}</b> razy na partię. Sztuka polega na kończeniu obiektów, odzyskiwaniu meepli i ponownym ich użyciu.",
+ "引いていちばん得なのは<b>{{top_tiles}}</b>です。": "Najcenniejsze kafelki do wylosowania to <b>{{top_tiles}}</b>.",
+ "同じ山札でも、勝者が同じになるのは<b class=\"num\">{{same_winner}}</b>だけ。それでも何局も遊べば実力どおりの結果になります。": "Przy tych samych kafelkach ten sam gracz wygrywa tylko w <b class=\"num\">{{same_winner}}</b> przypadków. Mimo to w wielu partiach decydują umiejętności.",
+ "1手に選べる手は平均約<b class=\"num\">{{legal}}</b>通り。ゲーム木の大きさはチェスと同じくらいです。": "Jeden ruch to średnio około <b class=\"num\">{{legal}}</b> możliwości. Drzewo gry jest mniej więcej tak duże jak w szachach.",
+ "後手に最初から4点あげるか、山札を1枚減らすと、先手と後手の差はほぼ消えます。": "Daj drugiemu graczowi 4 punkty na start albo usuń jeden kafelek ze stosu, a przewaga pierwszego gracza prawie znika.",
+ "最後の4手の<b class=\"num\">{{eg_settled}}</b>の局面は、どこに置いても勝ち負けが変わりません。考える時間は僅差の終盤に使いましょう。": "W <b class=\"num\">{{eg_settled}}</b> pozycji z ostatnich 4 ruchów żadne położenie nie zmienia zwycięzcy. Czas na myślenie zostaw na wyrównane końcówki."
 }

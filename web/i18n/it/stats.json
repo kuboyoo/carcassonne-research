@@ -192,5 +192,15 @@
  "1辺の都市＋カーブ道（左）": "Lato di città + curva (sinistra)",
  "1辺の都市＋カーブ道（右）": "Lato di città + curva (destra)",
  "1辺の都市＋まっすぐな道": "Lato di città + strada dritta",
- "4辺の都市（盾）": "Città su quattro lati (scudo)"
+ "4辺の都市（盾）": "Città su quattro lati (scudo)",
+ "先手の勝率は<b class=\"num\">{{fp_score}}</b>。いちばんの理由は、先手が1枚多くタイルを置けることです。": "Il primo giocatore ottiene <b class=\"num\">{{fp_score}}</b>. Il motivo principale: piazza una tessera in più.",
+ "1人の平均点は<b class=\"num\">{{mean}}</b>点。<b class=\"num\">{{close10}}</b>の対局は10点差以内で決まります。": "Il punteggio medio per giocatore è <b class=\"num\">{{mean}}</b>. Il <b class=\"num\">{{close10}}</b> delle partite si decide con 10 punti o meno.",
+ "点の<b class=\"num\">{{city_share}}</b>は都市から。ゲーム終了時に入る点も<b class=\"num\">{{end_share}}</b>あります。": "Il <b class=\"num\">{{city_share}}</b> dei punti viene dalle città, e il <b class=\"num\">{{end_share}}</b> si segna solo a fine partita.",
+ "折り返しでリードしていた側が勝つのは<b class=\"num\">{{lead_half}}</b>。15点以上負けていても<b class=\"num\">{{comeback}}</b>は逆転しています。": "Chi è in testa a metà partita vince nel <b class=\"num\">{{lead_half}}</b> dei casi. Anche sotto di 15 punti o più, il <b class=\"num\">{{comeback}}</b> ha rimontato.",
+ "強いAIは1局に約<b class=\"num\">{{m_per_game}}</b>回ミープルを置きます。完成させて手元に戻し、何度も使うのがコツです。": "L’IA forte piazza un meeple circa <b class=\"num\">{{m_per_game}}</b> volte a partita. Il trucco è completare le costruzioni, recuperare i meeple e riusarli.",
+ "引いていちばん得なのは<b>{{top_tiles}}</b>です。": "Le tessere più preziose da pescare sono <b>{{top_tiles}}</b>.",
+ "同じ山札でも、勝者が同じになるのは<b class=\"num\">{{same_winner}}</b>だけ。それでも何局も遊べば実力どおりの結果になります。": "Con le stesse tessere, lo stesso giocatore vince solo nel <b class=\"num\">{{same_winner}}</b> dei casi. Ma su molte partite decide l’abilità.",
+ "1手に選べる手は平均約<b class=\"num\">{{legal}}</b>通り。ゲーム木の大きさはチェスと同じくらいです。": "Ogni turno offre in media circa <b class=\"num\">{{legal}}</b> mosse. L’albero di gioco è grande più o meno come quello degli scacchi.",
+ "後手に最初から4点あげるか、山札を1枚減らすと、先手と後手の差はほぼ消えます。": "Dai 4 punti al secondo giocatore all’inizio, oppure togli una tessera dal sacchetto, e il vantaggio del primo giocatore quasi scompare.",
+ "最後の4手の<b class=\"num\">{{eg_settled}}</b>の局面は、どこに置いても勝ち負けが変わりません。考える時間は僅差の終盤に使いましょう。": "Nel <b class=\"num\">{{eg_settled}}</b> delle posizioni delle ultime 4 mosse, nessun piazzamento cambia il vincitore. Usa il tempo di riflessione nei finali equilibrati."
 }

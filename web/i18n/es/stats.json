@@ -192,5 +192,15 @@
  "1辺の都市＋カーブ道（左）": "Borde de ciudad + curva (izquierda)",
  "1辺の都市＋カーブ道（右）": "Borde de ciudad + curva (derecha)",
  "1辺の都市＋まっすぐな道": "Borde de ciudad + camino recto",
- "4辺の都市（盾）": "Ciudad de cuatro lados (escudo)"
+ "4辺の都市（盾）": "Ciudad de cuatro lados (escudo)",
+ "先手の勝率は<b class=\"num\">{{fp_score}}</b>。いちばんの理由は、先手が1枚多くタイルを置けることです。": "El jugador inicial obtiene <b class=\"num\">{{fp_score}}</b>. La razón principal: coloca una loseta más.",
+ "1人の平均点は<b class=\"num\">{{mean}}</b>点。<b class=\"num\">{{close10}}</b>の対局は10点差以内で決まります。": "La puntuación media por jugador es <b class=\"num\">{{mean}}</b>. El <b class=\"num\">{{close10}}</b> de las partidas se decide por 10 puntos o menos.",
+ "点の<b class=\"num\">{{city_share}}</b>は都市から。ゲーム終了時に入る点も<b class=\"num\">{{end_share}}</b>あります。": "El <b class=\"num\">{{city_share}}</b> de los puntos viene de las ciudades, y el <b class=\"num\">{{end_share}}</b> se suma solo al final de la partida.",
+ "折り返しでリードしていた側が勝つのは<b class=\"num\">{{lead_half}}</b>。15点以上負けていても<b class=\"num\">{{comeback}}</b>は逆転しています。": "Quien va ganando a mitad de partida gana el <b class=\"num\">{{lead_half}}</b> de las veces. Incluso con 15 puntos o más de desventaja, el <b class=\"num\">{{comeback}}</b> remontó.",
+ "強いAIは1局に約<b class=\"num\">{{m_per_game}}</b>回ミープルを置きます。完成させて手元に戻し、何度も使うのがコツです。": "La IA fuerte coloca un meeple unas <b class=\"num\">{{m_per_game}}</b> veces por partida. El truco es completar construcciones, recuperar meeples y volver a usarlos.",
+ "引いていちばん得なのは<b>{{top_tiles}}</b>です。": "Las losetas más valiosas al robar son <b>{{top_tiles}}</b>.",
+ "同じ山札でも、勝者が同じになるのは<b class=\"num\">{{same_winner}}</b>だけ。それでも何局も遊べば実力どおりの結果になります。": "Con las mismas losetas, el mismo jugador gana solo el <b class=\"num\">{{same_winner}}</b> de las veces. Aun así, en muchas partidas decide la habilidad.",
+ "1手に選べる手は平均約<b class=\"num\">{{legal}}</b>通り。ゲーム木の大きさはチェスと同じくらいです。": "Cada turno ofrece unas <b class=\"num\">{{legal}}</b> jugadas de media. El árbol de juego es más o menos tan grande como el del ajedrez.",
+ "後手に最初から4点あげるか、山札を1枚減らすと、先手と後手の差はほぼ消えます。": "Da 4 puntos al segundo jugador al empezar o retira una loseta de la bolsa, y la ventaja del jugador inicial casi desaparece.",
+ "最後の4手の<b class=\"num\">{{eg_settled}}</b>の局面は、どこに置いても勝ち負けが変わりません。考える時間は僅差の終盤に使いましょう。": "En el <b class=\"num\">{{eg_settled}}</b> de las posiciones de las 4 últimas jugadas, ninguna colocación cambia el ganador. Reserva tu tiempo para los finales igualados."
 }

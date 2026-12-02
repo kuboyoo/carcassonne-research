@@ -192,5 +192,15 @@
  "1辺の都市＋カーブ道（左）": "Stadsrand + bocht (links)",
  "1辺の都市＋カーブ道（右）": "Stadsrand + bocht (rechts)",
  "1辺の都市＋まっすぐな道": "Stadsrand + rechte weg",
- "4辺の都市（盾）": "Stad aan vier kanten (wapenschild)"
+ "4辺の都市（盾）": "Stad aan vier kanten (wapenschild)",
+ "先手の勝率は<b class=\"num\">{{fp_score}}</b>。いちばんの理由は、先手が1枚多くタイルを置けることです。": "De startspeler scoort <b class=\"num\">{{fp_score}}</b>. De belangrijkste reden: die legt één tegel meer.",
+ "1人の平均点は<b class=\"num\">{{mean}}</b>点。<b class=\"num\">{{close10}}</b>の対局は10点差以内で決まります。": "Gemiddeld scoort elke speler <b class=\"num\">{{mean}}</b> punten. <b class=\"num\">{{close10}}</b> van de partijen wordt beslist met 10 punten of minder.",
+ "点の<b class=\"num\">{{city_share}}</b>は都市から。ゲーム終了時に入る点も<b class=\"num\">{{end_share}}</b>あります。": "<b class=\"num\">{{city_share}}</b> van de punten komt uit steden, en <b class=\"num\">{{end_share}}</b> wordt pas aan het einde van het spel gescoord.",
+ "折り返しでリードしていた側が勝つのは<b class=\"num\">{{lead_half}}</b>。15点以上負けていても<b class=\"num\">{{comeback}}</b>は逆転しています。": "Wie halverwege voorstaat, wint in <b class=\"num\">{{lead_half}}</b> van de gevallen. Zelfs met 15+ punten achterstand kwam <b class=\"num\">{{comeback}}</b> nog terug.",
+ "強いAIは1局に約<b class=\"num\">{{m_per_game}}</b>回ミープルを置きます。完成させて手元に戻し、何度も使うのがコツです。": "De sterke AI zet ongeveer <b class=\"num\">{{m_per_game}}</b> keer per partij een meeple in. De truc: gebieden afmaken, meeples terugkrijgen en opnieuw inzetten.",
+ "引いていちばん得なのは<b>{{top_tiles}}</b>です。": "De waardevolste tegels om te trekken zijn <b>{{top_tiles}}</b>.",
+ "同じ山札でも、勝者が同じになるのは<b class=\"num\">{{same_winner}}</b>だけ。それでも何局も遊べば実力どおりの結果になります。": "Met dezelfde tegels wint dezelfde speler maar in <b class=\"num\">{{same_winner}}</b> van de gevallen. Over veel partijen beslist toch vaardigheid.",
+ "1手に選べる手は平均約<b class=\"num\">{{legal}}</b>通り。ゲーム木の大きさはチェスと同じくらいです。": "Een beurt biedt gemiddeld zo’n <b class=\"num\">{{legal}}</b> zetten. De spelboom is ongeveer even groot als bij schaken.",
+ "後手に最初から4点あげるか、山札を1枚減らすと、先手と後手の差はほぼ消えます。": "Geef de tweede speler aan het begin 4 punten, of haal één tegel uit de zak, en het voordeel van de startspeler verdwijnt bijna.",
+ "最後の4手の<b class=\"num\">{{eg_settled}}</b>の局面は、どこに置いても勝ち負けが変わりません。考える時間は僅差の終盤に使いましょう。": "In <b class=\"num\">{{eg_settled}}</b> van de posities in de laatste 4 zetten verandert geen enkele zet de winnaar. Bewaar je denktijd voor spannende eindspelen."
 }

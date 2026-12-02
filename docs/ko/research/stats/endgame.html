@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>종반을 완전 탐색하면 | 숫자로 보는 카르카손</title>
+<meta name="description" content="마지막 4수 국면의 85%는 어디에 놓아도 승패가 바뀌지 않습니다. 생각할 시간은 접전인 종반에 쓰세요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root {
+  --bg: #f1f3ee; --paper: #ffffff; --ink: #1d2620; --muted: #5c6a60; --line: #d5dccf;
+  --field: #2f6b3a; --city: #9a6436; --red: #d64541; --blue: #2f6fd6; --board-bg: #e6e2d6;
+  --bar: #2f6b3a; --bar2: #a8c9ae; --draw: #b9c0b5;
+  --font-display: "Dela Gothic One", "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+  --font-num: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141a16; --paper: #1c241f; --ink: #e6ece6; --muted: #9aa89d; --line: #2e3a32;
+    --field: #7cc48a; --city: #d9a571; --red: #f06a62; --blue: #6c9cf0; --board-bg: #2a312c;
+    --bar: #6fbf7e; --bar2: #35583d; --draw: #56635a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141a16; --paper: #1c241f; --ink: #e6ece6; --muted: #9aa89d; --line: #2e3a32;
+  --field: #7cc48a; --city: #d9a571; --red: #f06a62; --blue: #6c9cf0; --board-bg: #2a312c;
+  --bar: #6fbf7e; --bar2: #35583d; --draw: #56635a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.85; padding-inline: 16px; padding-block: 0 64px; }
+.wrap { max-width: 760px; margin: 0 auto; }
+header.hero { padding-block: 40px 20px; display: grid; gap: 12px; }
+.eyebrow { font-size: 13px; letter-spacing: .12em; color: var(--muted); font-weight: 700; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 6vw, 44px); line-height: 1.25; margin: 0; }
+h1 .accent { color: var(--field); }
+.lede { margin: 0; max-width: 38em; }
+section { padding-block: 28px 4px; border-top: 1px solid var(--line); margin-top: 20px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+h2 { font-family: var(--font-display); font-weight: 400; font-size: 22px; margin: 0; display: flex; gap: 12px; align-items: baseline; }
+h2 .no { font-family: var(--font-body); font-weight: 700; font-size: 12px; letter-spacing: .1em; color: var(--paper); background: var(--field); padding: 2px 8px; border-radius: 3px; flex: none; }
+h3 { font-size: 17px; margin: 6px 0 0; }
+p { margin: 0; max-width: 38em; }
+.num { font-family: var(--font-num); font-weight: 500; }
+.tiles-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.stat { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; display: grid; gap: 2px; }
+.stat b { font-family: var(--font-num); font-weight: 500; font-size: 26px; line-height: 1.2; }
+.stat span { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.chartbox { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 14px 14px 8px; }
+.chartbox .cap { font-size: 13.5px; color: var(--muted); margin: 0 0 8px; }
+svg.chart { width: 100%; max-width: 620px; height: auto; display: block; }
+svg.chart .grid { stroke: var(--line); stroke-width: 1; }
+svg.chart .tick { fill: var(--muted); font-size: 13px; font-family: var(--font-num); }
+svg.chart .axis { fill: var(--muted); font-size: 13px; }
+svg.chart .leg { fill: var(--muted); font-size: 14px; }
+svg.chart .rowlbl { fill: var(--ink); font-size: 14px; font-weight: 700; }
+svg.chart .val { fill: var(--ink); font-size: 14px; font-family: var(--font-num); }
+svg.chart .ln { stroke-width: 2.5; stroke-linejoin: round; }
+svg.chart .s-first { stroke: var(--red); fill: var(--red); }
+svg.chart polyline.s-first, svg.chart polyline.s-second { fill: none; }
+svg.chart .s-second { stroke: var(--blue); fill: var(--blue); stroke-dasharray: 7 5; }
+svg.chart circle.s-second { stroke-dasharray: none; }
+svg.chart .pt { stroke: var(--paper); stroke-width: 2; }
+svg.chart .b-main { fill: var(--bar); }
+svg.chart .b-end { fill: var(--bar2); }
+svg.chart .b-first { fill: var(--red); }
+svg.chart .b-second { fill: var(--blue); }
+svg.chart .b-draw { fill: var(--draw); }
+@media (max-width: 560px) {
+  .chartbox { padding: 12px 8px 6px; }
+  svg.chart .tick, svg.chart .axis, svg.chart .leg, svg.chart .val { font-size: 16px; }
+  svg.chart .rowlbl { font-size: 17px; }
+}
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; font-size: 14.5px; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+thead th { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+tbody th { color: var(--ink); white-space: nowrap; }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+.wide table { min-width: 720px; }
+table.games tr.me { background: color-mix(in srgb, var(--field) 10%, transparent); }
+table.games td { font-size: 13.5px; line-height: 1.6; }
+a.src { font-size: 12px; text-decoration: none; white-space: nowrap; }
+table.tiles td { vertical-align: middle; padding: 5px 10px; }
+table.tiles td.tile { display: flex; align-items: center; gap: 10px; line-height: 1.35; }
+table.tiles td.tile svg { flex: none; border-radius: 3px; }
+table.tiles td.tile small { color: var(--muted); margin-left: 6px; font-family: var(--font-num); }
+table.tiles td.bar { width: 45%; position: relative; }
+table.tiles .bv { display: inline-block; height: 14px; background: var(--bar); border-radius: 3px; vertical-align: middle; max-width: calc(100% - 52px); }
+table.tiles td.bar b { font-family: var(--font-num); font-weight: 500; margin-left: 8px; font-size: 14px; }
+sup { font-size: max(12px, .75em); }
+/* スマホでは横長の表を, 1行ずつのカードにする（見出しは data-label で各セルに出す） */
+@media (max-width: 560px) {
+  .wide table { min-width: 0; }
+  table.cards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  table.cards, table.cards tbody, table.cards tr, table.cards th, table.cards td { display: block; }
+  table.cards tr { border-bottom: 1px solid var(--line); padding: 8px 4px; }
+  table.cards tr:last-child { border-bottom: 0; }
+  table.cards th, table.cards td { border: 0; padding: 2px 6px; }
+  table.cards tbody th { font-size: 15.5px; white-space: normal; }
+  table.cards td { display: grid; grid-template-columns: 8.5em 1fr; gap: 8px; }
+  table.cards td::before { content: attr(data-label); color: var(--muted); font-size: 12.5px; font-weight: 700; }
+}
+@media (max-width: 560px) { th, td { padding: 7px 6px; } table.tiles td.tile svg { width: 32px; height: 32px; } table.tiles td.bar { width: 40%; } }
+.box { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 14px 18px; }
+.box ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.learn { border-left: 4px solid var(--field); }
+.learn .k { display: block; font-size: 12px; letter-spacing: .1em; color: var(--field); font-weight: 700; margin-bottom: 4px; }
+.note { font-size: 14px; color: var(--muted); }
+.next { display: flex; flex-wrap: wrap; gap: 10px; }
+.next a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 6px; background: var(--field); color: var(--paper); text-decoration: none; font-weight: 700; }
+.next a.sub { background: var(--paper); color: var(--ink); border: 1px solid var(--line); }
+.red { color: var(--red); font-weight: 700; }
+.blue { color: var(--blue); font-weight: 700; }
+a { color: var(--field); }
+:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
+
+nav.site { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+nav.site .home { font-weight: 700; margin-right: 6px; color: var(--ink); text-decoration: none; }
+nav.site .groups { display: contents; }
+nav.site a.p { color: var(--muted); text-decoration: none; padding: 3px 10px; border-radius: 999px; }
+nav.site a.p:hover, nav.site a.p:focus-visible { color: var(--ink); background: var(--paper); outline: none; }
+nav.site a.p[aria-current] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--field); border-radius: 0; }
+nav.site a.play { margin-left: auto; color: var(--paper); background: var(--field); font-weight: 700; text-decoration: none; padding: 3px 14px; border-radius: 999px; }
+nav.site a.play:hover, nav.site a.play:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
+nav.site a.play[aria-current] { outline: 2px solid var(--ink); outline-offset: 2px; }
+nav.site a.lang { border: 1px solid var(--line); border-radius: 999px; }
+nav.site .sub { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px 6px; padding-top: 6px; margin-top: 4px; border-top: 1px dashed var(--line); font-size: 13.5px; }
+nav.site .sub a { color: var(--muted); text-decoration: none; padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
+nav.site .sub a:hover, nav.site .sub a:focus-visible { color: var(--ink); border-color: var(--field); outline: none; }
+nav.site .sub a[aria-current="page"] { color: var(--paper); background: var(--field); border-color: var(--field); }
+@media (pointer: coarse) { nav.site a { min-height: 44px; display: inline-flex; align-items: center; } }
+@media (max-width: 480px) { nav.site { gap: 4px; } nav.site .home { margin-right: 2px; } nav.site a.p { padding-inline: 6px; } nav.site a.play { padding-inline: 10px; } nav.site a.lang { padding-inline: 8px; font-size: 12.5px; } nav.site .sub { gap: 4px; } nav.site .sub a { padding-inline: 9px; } }
+/* 共通: 見出しを語の切れ目で折り返す・開閉の見出しを押しやすく */
+h1, h2, h3 { word-break: auto-phrase; overflow-wrap: anywhere; hyphens: auto; }
+code { overflow-wrap: anywhere; }
+summary { padding-block: 6px; }
+/* 共通: ページ下の支援リンク（Ko-fi）。目立ちすぎないよう枠線だけのボタンにする */
+.support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
+.support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
+.support a.terms { margin-left: auto; color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+
+</style>
+<style id="page-split">
+.hubhint { margin: 22px 0 8px; font-size: 14px; font-weight: 700; letter-spacing: .06em; color: var(--muted); }
+ol.ucards { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { ol.ucards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+ol.ucards > li { display: flex; }
+a.ucard { flex: 1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 12px; align-items: start; padding: 14px 14px 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); text-decoration: none; }
+a.ucard:hover, a.ucard:focus-visible { border-color: var(--field); outline: none; box-shadow: 0 0 0 1px var(--field); }
+a.ucard .n { grid-row: span 2; min-width: 26px; text-align: center; font-weight: 700; font-size: 13px; line-height: 22px; color: var(--paper); background: var(--field); border-radius: 4px; padding: 0 6px; margin-top: 3px; }
+a.ucard .n.dot { background: none; color: var(--field); font-size: 18px; }
+a.ucard .t { font-weight: 700; font-size: 17px; line-height: 1.5; }
+a.ucard .g { grid-column: 2; font-size: 14px; line-height: 1.65; color: var(--muted); }
+a.ucard .g b { color: var(--ink); font-weight: 700; }
+a.ucard .ar { grid-row: span 2; grid-column: 3; grid-row-start: 1; align-self: center; color: var(--field); font-size: 22px; line-height: 1; }
+.crumbs { margin: 18px 0 0; font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
+.crumbs a { color: var(--muted); display: inline-flex; align-items: center; min-height: 32px; }
+.crumbs .pos { margin-left: auto; font-weight: 700; color: var(--field); }
+h1.uh1 { font-size: clamp(24px, 5vw, 30px); line-height: 1.35; margin: 6px 0 14px; display: flex; gap: 12px; align-items: baseline; }
+h1.uh1 .no, h1.uh1 .tag { font-family: var(--font-body, inherit); font-size: 13px; font-weight: 700; letter-spacing: .06em; color: var(--paper); background: var(--field); padding: 2px 8px; border-radius: 4px; flex: none; position: relative; top: -3px; }
+.ugist { border-left: 4px solid var(--field); background: var(--paper); border-radius: 0 10px 10px 0; padding: 12px 16px 14px; display: grid; gap: 8px; margin: 0 0 14px; }
+.ugist > .k { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: var(--field); }
+.ugist > p.gist { font-size: 17.5px; font-weight: 700; line-height: 1.65; margin: 0; max-width: none; }
+.ugist > p.lead { margin: 0; max-width: none; }
+.ugist .box { border: 0; padding: 0; background: none; margin: 0; }
+.ugist .box > .k { display: none; }
+details.umore { border: 1px solid var(--line); border-radius: 10px; background: var(--paper); margin: 0 0 14px; }
+details.umore > summary { cursor: pointer; list-style: none; min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 6px 16px; font-weight: 700; color: var(--field); }
+details.umore > summary::-webkit-details-marker { display: none; }
+details.umore > summary::before { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .15s; flex: none; }
+details.umore[open] > summary::before { transform: rotate(45deg); }
+details.umore > summary:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; border-radius: 10px; }
+details.ufold { margin-top: 8px; }
+details.ufold > summary .h2 { font-size: 18px; color: var(--ink); }
+details.umore > .in { padding: 4px 16px 16px; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); border-top: 1px dashed var(--line); padding-top: 14px; }
+details.umore h3, .ubody h3 { font-size: 15.5px; color: var(--muted); padding-left: 10px; border-left: 3px solid var(--line); margin: 8px 0 0; }
+.ubody { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+nav.upager { margin-top: 28px; display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+nav.upager a { display: block; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); text-decoration: none; font-size: 14.5px; line-height: 1.5; min-height: 44px; }
+nav.upager a .k { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+nav.upager a:hover, nav.upager a:focus-visible { border-color: var(--field); outline: none; }
+nav.upager a.nx { grid-column: 2; text-align: right; border-color: var(--field); }
+nav.upager a.up { grid-column: 1 / -1; text-align: center; font-weight: 700; }
+@media (max-width: 480px) { nav.upager { grid-template-columns: minmax(0, 1fr); } nav.upager a.nx { grid-column: 1; } }
+</style><meta property="og:type" content="website"><meta property="og:site_name" content="카르카손 입문"><meta property="og:title" content="종반을 완전 탐색하면 | 숫자로 보는 카르카손"><meta property="og:description" content="마지막 4수 국면의 85%는 어디에 놓아도 승패가 바뀌지 않습니다. 생각할 시간은 접전인 종반에 쓰세요."><meta property="og:url" content="https://satou-aaaaa.github.io/carcassonne-research/ko/research/stats/endgame.html"><meta property="og:image" content="https://satou-aaaaa.github.io/carcassonne-research/en/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ko_KR"><meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ja" href="https://satou-aaaaa.github.io/carcassonne-research/research/stats/endgame.html"><link rel="alternate" hreflang="en" href="https://satou-aaaaa.github.io/carcassonne-research/en/research/stats/endgame.html"><link rel="alternate" hreflang="de" href="https://satou-aaaaa.github.io/carcassonne-research/de/research/stats/endgame.html"><link rel="alternate" hreflang="fr" href="https://satou-aaaaa.github.io/carcassonne-research/fr/research/stats/endgame.html"><link rel="alternate" hreflang="es" href="https://satou-aaaaa.github.io/carcassonne-research/es/research/stats/endgame.html"><link rel="alternate" hreflang="it" href="https://satou-aaaaa.github.io/carcassonne-research/it/research/stats/endgame.html"><link rel="alternate" hreflang="pt" href="https://satou-aaaaa.github.io/carcassonne-research/pt/research/stats/endgame.html"><link rel="alternate" hreflang="nl" href="https://satou-aaaaa.github.io/carcassonne-research/nl/research/stats/endgame.html"><link rel="alternate" hreflang="pl" href="https://satou-aaaaa.github.io/carcassonne-research/pl/research/stats/endgame.html"><link rel="alternate" hreflang="ru" href="https://satou-aaaaa.github.io/carcassonne-research/ru/research/stats/endgame.html"><link rel="alternate" hreflang="zh-Hans" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hans/research/stats/endgame.html"><link rel="alternate" hreflang="zh-Hant" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hant/research/stats/endgame.html"><link rel="alternate" hreflang="ko" href="https://satou-aaaaa.github.io/carcassonne-research/ko/research/stats/endgame.html"><link rel="alternate" hreflang="x-default" href="https://satou-aaaaa.github.io/carcassonne-research/en/research/stats/endgame.html">
+<script>(function(){var K="site-lang",cur="ko",H={"ja": "../../../research/stats/endgame.html", "en": "../../../en/research/stats/endgame.html", "de": "../../../de/research/stats/endgame.html", "fr": "../../../fr/research/stats/endgame.html", "es": "../../../es/research/stats/endgame.html", "it": "../../../it/research/stats/endgame.html", "pt": "../../../pt/research/stats/endgame.html", "nl": "../../../nl/research/stats/endgame.html", "pl": "../../../pl/research/stats/endgame.html", "ru": "../../../ru/research/stats/endgame.html", "zh-Hans": "../../../zh-hans/research/stats/endgame.html", "zh-Hant": "../../../zh-hant/research/stats/endgame.html"},s=null;function pick(l){l=(l||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))l='zh-hant';else if(/^zh/.test(l))l='zh-hans';else l=l.split('-')[0];var c=[cur].concat(Object.keys(H));for(var i=0;i<c.length;i++)if(c[i].toLowerCase()===l)return c[i];return null}try{s=localStorage.getItem(K)}catch(e){}if(!/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)){var want=s&&(s===cur||H[s])?s:null;if(!want){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];for(var j=0;j<ls.length&&!want;j++)want=pick(ls[j]);want=want||'en'}if(want!==cur&&H[want]){location.replace(H[want]+location.search+location.hash);return}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(a)try{localStorage.setItem(K,a.getAttribute('data-lang'))}catch(e){}var d=document.querySelectorAll('details.langs[open]');for(var k=0;k<d.length;k++)if(!d[k].contains(e.target))d[k].open=false})})();</script>
+<style id="lang-menu">
+details.langs { position: relative; display: inline-block; }
+details.langs > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 3px 10px; border: 1px solid var(--line, #ccc); border-radius: 999px; color: var(--muted, #555); white-space: nowrap; }
+details.langs > summary::-webkit-details-marker { display: none; }
+details.langs > summary::after { content: "▾"; font-size: .8em; }
+details.langs > summary:hover, details.langs > summary:focus-visible { color: var(--ink, #222); border-color: var(--field, #6a8f3a); outline: none; }
+details.langs .langmenu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 100; display: grid; grid-template-columns: repeat(2, minmax(max-content, 1fr)); gap: 2px; padding: 6px; background: var(--paper, #fff); border: 1px solid var(--line, #ccc); border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.18); max-width: calc(100vw - 32px); }
+details.langs .langmenu a { display: flex; align-items: center; min-height: 36px; padding: 2px 12px; border-radius: 8px; color: var(--ink, #222); text-decoration: none; white-space: nowrap; font-size: 14px; }
+details.langs .langmenu a:hover, details.langs .langmenu a:focus-visible { background: var(--line, #eee); outline: none; }
+details.langs .langmenu a[aria-current] { font-weight: 700; box-shadow: inset 3px 0 0 var(--field, #6a8f3a); }
+@media (pointer: coarse), (max-width: 480px) { details.langs > summary, details.langs .langmenu a { min-height: 44px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="site" aria-label="사이트의 페이지"><a class="home" href="../../">카르카손 입문</a><a class="p" href="../../learn/">강좌</a><a class="p" href="../" aria-current="true">연구</a><a class="play" href="../../play.html">AI와 대전</a><details class="langs p lang"><summary aria-label="언어: 한국어"><span aria-hidden="true">🌐</span>한국어</summary><div class="langmenu" role="group" aria-label="언어"><a href="../../../research/stats/endgame.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../../en/research/stats/endgame.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/research/stats/endgame.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../fr/research/stats/endgame.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../../es/research/stats/endgame.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../it/research/stats/endgame.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../../../pt/research/stats/endgame.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../../../nl/research/stats/endgame.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../../../pl/research/stats/endgame.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../../../ru/research/stats/endgame.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../../../zh-hans/research/stats/endgame.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../../../zh-hant/research/stats/endgame.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="endgame.html" hreflang="ko" lang="ko" data-lang="ko" aria-current="true">한국어</a></div></details><div class="sub" role="group" aria-label="이 부의 페이지"><a href="../">목차</a><a href="../stats.html" aria-current="page">데이터로 보기</a><a href="../games.html">모두의 대국</a></div></nav>
+<p class="crumbs"><a href="../stats.html">숫자로 보는 카르카손</a><span aria-hidden="true">›</span><span class="pos">10 / 10</span></p><article class="unit" id="endgame"><h1 class="uh1"><span class="no">10</span>종반을 완전 탐색하면</h1><div class="ugist"><span class="k">요점</span><p class="gist">마지막 4수 국면의 <b class="num">85%</b>는 어디에 놓아도 승패가 바뀌지 않습니다. 생각할 시간은 접전인 종반에 쓰세요.</p><div class="box learn"><span class="k">배울 점</span><ul>
+    <li>종반에 점수 차가 크게 벌어졌다면 승패는 거의 정해져 있습니다. 생각할 시간은 접전인 종반에 씁시다.</li>
+    <li>대부분의 상황에서는 점수를 가장 많이 얻는 수가 이길 확률로도 최선입니다. 다만 접전인 마지막 국면에서는 남은 타일을 세어 “어떤 타일이 나오면 이기고 지는지”까지 생각하면, 점수를 조금 버려도 이길 확률이 오르는 수를 찾을 수 있습니다.</li>
+  </ul></div></div><details class="umore"><summary>자세히 보기</summary><div class="in"><p>타일 더미가 몇 장 남지 않으면 남은 타일이 나오는 방식과 두 사람의 수를 모두 조사해, 이길 확률이 가장 높은 수를 정확히 구할 수 있습니다. 게임 이론에서 말하는 최선수로, 포커에서는 “GTO”라고 부르는 생각입니다. 카르카손은 보드도 남은 타일의 종류와 장수도 두 사람에게 보이며, 숨겨진 것은 뽑는 순서의 운뿐입니다. 그래서 포커처럼 수를 확률로 섞을 필요가 없고, 최선수는 언제나 정해진 수가 됩니다.</p>
+  <p>AI끼리의 400판에서 마지막 4수(타일 더미가 3장~0장 남은 1,600개 상황)를 완전 탐색했습니다.</p>
+  <div class="tablewrap"><table class="cards"><thead><tr><th>남은 타일</th><th>상황</th><th>승패가 움직이는 상황</th><th>AI가 최선수를 고름</th></tr></thead><tbody><tr><th>남은 타일 3장</th><td data-label="상황"><span>400</span></td><td data-label="승패가 움직이는 상황"><span>101(25%)</span></td><td data-label="AI가 최선수를 고름"><span>76%</span></td></tr><tr><th>남은 타일 2장</th><td data-label="상황"><span>400</span></td><td data-label="승패가 움직이는 상황"><span>67(17%)</span></td><td data-label="AI가 최선수를 고름"><span>84%</span></td></tr><tr><th>남은 타일 1장</th><td data-label="상황"><span>400</span></td><td data-label="승패가 움직이는 상황"><span>38(10%)</span></td><td data-label="AI가 최선수를 고름"><span>100%</span></td></tr><tr><th>남은 타일 0장(마지막 1장)</th><td data-label="상황"><span>400</span></td><td data-label="승패가 움직이는 상황"><span>37(9%)</span></td><td data-label="AI가 최선수를 고름"><span>100%</span></td></tr></tbody></table></div>
+  <p>마지막 4수 중 <b class="num">85%</b>의 상황은 어디에 놓아도 이길 확률이 변하지 않았습니다. 승패가 움직이는 상황은 착수 전 점수 차가 20점 이내면 20%, 20점보다 크면 5%입니다. 대전 페이지의 “최강”과 같은 탐색(gen1144)은 승패가 움직이는 상황의 86%에서 최선수를 골랐습니다. 틀린 것은 남은 타일 2~3장의 상황뿐이며, 승률로 치면 1인당 약 1.4%p 분입니다. 지금 대전 페이지의 AI는 타일 더미가 3장 남으면 이 완전 탐색으로 둡니다.</p>
+  <p>점수를 가장 많이 얻는 수와 이길 확률이 가장 높은 수가 갈린 상황은 1,200개 상황 중 5개뿐이었습니다(남은 타일 2장 이하에서 조사한 수).</p>
+  
+  <p class="note">완전 탐색은 남은 타일의 종류마다 뽑힐 확률로 가중치를 두고, 차례인 쪽은 이길 확률(무승부는 0.5승)이 최대인 수를 고른다고 보고 게임 끝까지 조사한 것입니다(기대 미니맥스법. <a href="https://aima.cs.berkeley.edu/4th-ed/pdfs/newchap06.pdf">Russell &amp; Norvig, AIMA 6장</a>). 남은 타일이 3장이면 대개 몇 초 안에 읽습니다(대전 페이지의 AI는 3초에서 끊고, 그때까지 확인한 것 중 최선수를 둡니다). 4장이면 한 상황에 몇 분 걸릴 수 있어 대전 페이지에서는 쓰지 않습니다. 상황은 AI끼리의 대국 기보에서 가져왔고, “최강”의 수는 그 상황에서 다시 탐색하게 했습니다. 프로그램은 <code>src/carcassonne/endgame.py</code>·<code>scripts/gto_endgame.py</code>, 집계 결과는 <code>docs/results/gto_endgame.json</code>.</p></div></details></article><nav class="upager" aria-label="주제 목록"><a class="pv" href="./fair.html"><span class="k">‹ 이전</span>선 플레이어의 이점을 없애려면</a><a class="up" href="../stats.html">≡ 목록으로</a></nav>
+<div class="support">이 사이트가 도움이 되었다면 제작자를 응원할 수 있습니다.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Ko-fi로 응원하기</a><a class="terms" href="../../terms.html">이용 약관·데이터 처리</a></div>
+</div>
+</body>
+</html>

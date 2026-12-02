@@ -28,7 +28,9 @@ PAGES = [
 def test_long_page_has_toc_and_links(page, path):
     html = path.read_text(encoding="utf-8")
     ids = set(re.findall(r'\bid="([^"]+)"', html))
-    if len(page_sections(html)) >= TOC_MIN:
+    if (
+        len(page_sections(html)) >= TOC_MIN and 'class="ucards"' not in html
+    ):  # 分けた一覧はカードが目次
         assert 'id="page-toc"' in html, f"{path.name}: 見出しが多いのに目次がない"
         assert 'class="totop"' in html, f"{path.name}: 「目次へ」ボタンがない"
     for href in re.findall(r'<nav class="pagetoc".*?</nav>', html, re.DOTALL):

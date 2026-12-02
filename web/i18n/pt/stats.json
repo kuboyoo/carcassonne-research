@@ -192,5 +192,15 @@
  "1辺の都市＋カーブ道（左）": "Borda de cidade + curva (esquerda)",
  "1辺の都市＋カーブ道（右）": "Borda de cidade + curva (direita)",
  "1辺の都市＋まっすぐな道": "Borda de cidade + estrada reta",
- "4辺の都市（盾）": "Cidade de quatro lados (brasão)"
+ "4辺の都市（盾）": "Cidade de quatro lados (brasão)",
+ "先手の勝率は<b class=\"num\">{{fp_score}}</b>。いちばんの理由は、先手が1枚多くタイルを置けることです。": "O primeiro jogador marca <b class=\"num\">{{fp_score}}</b>. O principal motivo: ele coloca uma peça a mais.",
+ "1人の平均点は<b class=\"num\">{{mean}}</b>点。<b class=\"num\">{{close10}}</b>の対局は10点差以内で決まります。": "A pontuação média por jogador é <b class=\"num\">{{mean}}</b>. <b class=\"num\">{{close10}}</b> das partidas são decididas por 10 pontos ou menos.",
+ "点の<b class=\"num\">{{city_share}}</b>は都市から。ゲーム終了時に入る点も<b class=\"num\">{{end_share}}</b>あります。": "<b class=\"num\">{{city_share}}</b> dos pontos vêm das cidades, e <b class=\"num\">{{end_share}}</b> só são marcados no fim do jogo.",
+ "折り返しでリードしていた側が勝つのは<b class=\"num\">{{lead_half}}</b>。15点以上負けていても<b class=\"num\">{{comeback}}</b>は逆転しています。": "Quem lidera no meio da partida vence <b class=\"num\">{{lead_half}}</b> das vezes. Mesmo atrás por 15 pontos ou mais, <b class=\"num\">{{comeback}}</b> viraram o jogo.",
+ "強いAIは1局に約<b class=\"num\">{{m_per_game}}</b>回ミープルを置きます。完成させて手元に戻し、何度も使うのがコツです。": "A IA forte coloca um meeple cerca de <b class=\"num\">{{m_per_game}}</b> vezes por partida. O segredo é completar construções, recuperar meeples e reutilizá-los.",
+ "引いていちばん得なのは<b>{{top_tiles}}</b>です。": "As peças mais valiosas de comprar são <b>{{top_tiles}}</b>.",
+ "同じ山札でも、勝者が同じになるのは<b class=\"num\">{{same_winner}}</b>だけ。それでも何局も遊べば実力どおりの結果になります。": "Com as mesmas peças, o mesmo jogador vence só <b class=\"num\">{{same_winner}}</b> das vezes. Ainda assim, em muitas partidas, a habilidade decide.",
+ "1手に選べる手は平均約<b class=\"num\">{{legal}}</b>通り。ゲーム木の大きさはチェスと同じくらいです。": "Cada turno oferece em média cerca de <b class=\"num\">{{legal}}</b> jogadas. A árvore do jogo é mais ou menos do tamanho da do xadrez.",
+ "後手に最初から4点あげるか、山札を1枚減らすと、先手と後手の差はほぼ消えます。": "Dê 4 pontos ao segundo jogador no início, ou tire uma peça do saco, e a vantagem do primeiro jogador quase desaparece.",
+ "最後の4手の<b class=\"num\">{{eg_settled}}</b>の局面は、どこに置いても勝ち負けが変わりません。考える時間は僅差の終盤に使いましょう。": "Em <b class=\"num\">{{eg_settled}}</b> das posições das últimas 4 jogadas, nenhuma colocação muda o vencedor. Guarde seu tempo de reflexão para finais apertados."
 }

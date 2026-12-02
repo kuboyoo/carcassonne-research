@@ -568,6 +568,7 @@ def write_pair(
     """docs/<置き場所>・docs/en/<置き場所>・docs/<言語>/<置き場所> を書き出す（置き場所は out_path）。
 
     英語以外の言語のページは others（{言語: HTML}）で渡すか、name（対訳表の名前）を渡して日本語ページから作る。"""
+    from page_split import SPLIT, child_path, split
     from site_nav import enhance  # 長いページの目次・「目次へ」・「次に読む」（全ページ共通）
 
     if others is None:
@@ -580,15 +581,22 @@ def write_pair(
         raise SystemExit(f"{page}: 言語がそろっていません {sorted(others)} != {sorted(EXTRA)}")
     pages = {"ja": html_ja, "en": html_en, **others}
     for lang, html in pages.items():
-        html = enhance(html, page, lang)
-        if lang != "ja" and leftover(html, "html", lang):
-            raise SystemExit(
-                f"{ldir(lang)}{page} に日本語が残っています: {leftover(html, 'html', lang)[:5]}"
-            )
-        html = relocate(html, page)
-        out = ROOT / "docs" / ldir(lang) / out_path(page)
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(add_head(html, page, lang), encoding="utf-8")
+        # 長いページは一覧ページ＋短い子ページに分ける（page_split.SPLIT のページだけ）
+        hub, kids = split(html, page, lang)
+        for pname, h in [(page, enhance(hub, page, lang)), *kids.items()]:
+            if lang != "ja" and leftover(h, "html", lang):
+                raise SystemExit(
+                    f"{ldir(lang)}{pname} に日本語が残っています: {leftover(h, 'html', lang)[:5]}"
+                )
+            h = relocate(h, pname)
+            out = ROOT / "docs" / ldir(lang) / out_path(pname)
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(add_head(h, pname, lang), encoding="utf-8")
+        if page in SPLIT:  # 話題が減ったときに古い子ページを残さない
+            d = ROOT / "docs" / ldir(lang) / posixpath.dirname(child_path(page, "x"))
+            for f in d.glob("*.html"):
+                if posixpath.join(posixpath.dirname(child_path(page, "x")), f.name) not in kids:
+                    f.unlink()
 
 
 def marks(s: str) -> list:

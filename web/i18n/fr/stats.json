@@ -192,5 +192,15 @@
  "1辺の都市＋カーブ道（左）": "Bord de ville + virage (gauche)",
  "1辺の都市＋カーブ道（右）": "Bord de ville + virage (droite)",
  "1辺の都市＋まっすぐな道": "Bord de ville + route droite",
- "4辺の都市（盾）": "Ville sur quatre côtés (blason)"
+ "4辺の都市（盾）": "Ville sur quatre côtés (blason)",
+ "先手の勝率は<b class=\"num\">{{fp_score}}</b>。いちばんの理由は、先手が1枚多くタイルを置けることです。": "Le premier joueur marque <b class=\"num\">{{fp_score}}</b>. Raison principale : il pose une tuile de plus.",
+ "1人の平均点は<b class=\"num\">{{mean}}</b>点。<b class=\"num\">{{close10}}</b>の対局は10点差以内で決まります。": "Chaque joueur marque en moyenne <b class=\"num\">{{mean}}</b> points. <b class=\"num\">{{close10}}</b> des parties se jouent à 10 points ou moins.",
+ "点の<b class=\"num\">{{city_share}}</b>は都市から。ゲーム終了時に入る点も<b class=\"num\">{{end_share}}</b>あります。": "<b class=\"num\">{{city_share}}</b> des points viennent des villes, et <b class=\"num\">{{end_share}}</b> ne sont marqués qu’en fin de partie.",
+ "折り返しでリードしていた側が勝つのは<b class=\"num\">{{lead_half}}</b>。15点以上負けていても<b class=\"num\">{{comeback}}</b>は逆転しています。": "Le joueur en tête à mi-partie gagne dans <b class=\"num\">{{lead_half}}</b> des cas. Même avec 15 points de retard ou plus, <b class=\"num\">{{comeback}}</b> ont renversé la partie.",
+ "強いAIは1局に約<b class=\"num\">{{m_per_game}}</b>回ミープルを置きます。完成させて手元に戻し、何度も使うのがコツです。": "L’IA forte pose un meeple environ <b class=\"num\">{{m_per_game}}</b> fois par partie. L’astuce : terminer les zones, récupérer ses meeples et les réutiliser.",
+ "引いていちばん得なのは<b>{{top_tiles}}</b>です。": "Les tuiles les plus rentables à piocher sont <b>{{top_tiles}}</b>.",
+ "同じ山札でも、勝者が同じになるのは<b class=\"num\">{{same_winner}}</b>だけ。それでも何局も遊べば実力どおりの結果になります。": "Avec les mêmes tuiles, le même joueur ne gagne que dans <b class=\"num\">{{same_winner}}</b> des cas. Mais sur de nombreuses parties, c’est le niveau qui décide.",
+ "1手に選べる手は平均約<b class=\"num\">{{legal}}</b>通り。ゲーム木の大きさはチェスと同じくらいです。": "Un tour offre en moyenne environ <b class=\"num\">{{legal}}</b> coups. L’arbre de jeu est à peu près aussi grand que celui des échecs.",
+ "後手に最初から4点あげるか、山札を1枚減らすと、先手と後手の差はほぼ消えます。": "Donnez 4 points au second joueur au départ, ou retirez une tuile de la pioche : l’avantage du premier joueur disparaît presque.",
+ "最後の4手の<b class=\"num\">{{eg_settled}}</b>の局面は、どこに置いても勝ち負けが変わりません。考える時間は僅差の終盤に使いましょう。": "Dans <b class=\"num\">{{eg_settled}}</b> des positions des 4 derniers coups, aucune pose ne change le vainqueur. Gardez votre temps de réflexion pour les fins serrées."
 }

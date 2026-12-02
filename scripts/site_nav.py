@@ -303,7 +303,7 @@ def enhance(html: str, page: str, lang: str) -> str:
         has_toc = True
         if "id=" not in m.group(2):
             html = html[: m.end()] + ' id="page-toc"' + html[m.end() :]
-    elif len(secs) >= TOC_MIN:
+    elif len(secs) >= TOC_MIN and 'class="ucards"' not in html:  # 分けた一覧ページはカードが目次
         if html.count("</header>") != 1:
             raise SystemExit(f"{page}: 目次を入れる </header> が1つではありません")
         items = "".join(f'<li><a href="#{sid}">{t}</a></li>' for sid, t in secs)

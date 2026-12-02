@@ -66,8 +66,14 @@ def test_language_folders_are_known():
 
 def test_every_html_file_is_a_page_or_redirect():
     """docs/ の HTML は、LOGICAL のページか、古い置き場所の転送ページのどちらか（入れ忘れを防ぐ）。"""
+    import posixpath
+
+    from page_split import SPLIT, child_path
+
     known = {out_path(p) for p in LOGICAL} | set(MOVED)
-    assert set(_html_files(DOCS)) == known
+    kid_dirs = {posixpath.dirname(child_path(p, "x")) for p in SPLIT}  # 長いページを分けた子ページ
+    files = {f for f in _html_files(DOCS) if posixpath.dirname(f) not in kid_dirs}
+    assert files == known
 
 
 @pytest.mark.parametrize("page", MOVED)

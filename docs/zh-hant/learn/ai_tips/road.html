@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>道路只佔「很快結束的路」 | 向強力AI學習卡卡頌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* 構成: 1段組の読み物。各コツ = 見出し＋本文＋「強力AI／目先の点だけのAI」の数値ペア＋盤面図。
+   色はタイルの絵（草原の緑・都市の土色）と、2人のミープル色（赤・青）から取る。 */
+:root {
+  --bg: #f1f3ee;
+  --paper: #ffffff;
+  --ink: #1d2620;
+  --muted: #5c6a60;
+  --line: #d5dccf;
+  --field: #2f6b3a;
+  --city: #9a6436;
+  --strong: #2f6b3a;
+  --greedy: #a9b3a6;
+  --red: #d64541;
+  --blue: #2f6fd6;
+  --board-bg: #e6e2d6;
+  --font-display: "Dela Gothic One", "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+  --font-num: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141a16; --paper: #1c241f; --ink: #e6ece6; --muted: #9aa89d; --line: #2e3a32;
+    --field: #7cc48a; --city: #d9a571; --strong: #6fbf7e; --greedy: #56635a;
+    --red: #f06a62; --blue: #6c9cf0; --board-bg: #2a312c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141a16; --paper: #1c241f; --ink: #e6ece6; --muted: #9aa89d; --line: #2e3a32;
+  --field: #7cc48a; --city: #d9a571; --strong: #6fbf7e; --greedy: #56635a;
+  --red: #f06a62; --blue: #6c9cf0; --board-bg: #2a312c; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.85;
+  padding-inline: 16px; padding-block: 0 64px;
+}
+.wrap { max-width: 760px; margin: 0 auto; }
+header.hero { padding-block: 48px 28px; display: grid; gap: 14px; }
+.eyebrow { font-size: 13px; letter-spacing: .12em; color: var(--muted); font-weight: 700; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 6vw, 46px); line-height: 1.25; margin: 0; text-wrap: balance; }
+h1 .accent { color: var(--field); }
+.lede { margin: 0; max-width: 36em; color: var(--ink); }
+.method { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--muted); margin: 0; padding: 0; list-style: none; }
+.method b { font-family: var(--font-num); color: var(--ink); font-weight: 500; }
+
+nav.toc { border-block: 1px solid var(--line); padding-block: 14px; margin-block: 8px 8px; }
+nav.toc ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 0 20px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); font-size: 15px; }
+nav.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid transparent; display: inline-block; padding-block: 5px; }
+nav.toc a:hover, nav.toc a:focus-visible { border-bottom-color: var(--field); outline: none; }
+@media (pointer: coarse), (max-width: 760px) { nav.toc a { padding-block: 10px; } }
+nav.toc .grp { font-size: 12px; letter-spacing: .1em; color: var(--muted); font-weight: 700; }
+
+section.group { padding-block: 40px 8px; }
+section.group > h2 {
+  font-family: var(--font-display); font-weight: 400; font-size: 22px; margin: 0 0 6px;
+  display: flex; align-items: baseline; gap: 12px;
+}
+section.group > h2 .tag { font-family: var(--font-body); font-weight: 700; font-size: 12px; letter-spacing: .12em; color: var(--paper); background: var(--field); padding: 2px 8px; border-radius: 3px; }
+section.group > p.intro { color: var(--muted); margin: 0 0 8px; }
+
+article.tip { padding-block: 26px; border-top: 1px solid var(--line); display: grid; gap: 14px; }
+article.tip h3 { font-size: 21px; line-height: 1.45; margin: 0; font-weight: 700; text-wrap: balance; }
+article.tip p { margin: 0; max-width: 38em; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 520px; }
+.pair > div { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; min-width: 0; }
+.pair .who { font-size: 12px; color: var(--muted); letter-spacing: .06em; display: block; }
+.pair .n { font-family: var(--font-num); font-size: 26px; font-variant-numeric: tabular-nums; line-height: 1.3; }
+.pair .n small { font-family: var(--font-body); font-size: 13px; color: var(--muted); margin-left: 3px; }
+.pair .s .n { color: var(--strong); }
+.pair .what { font-size: 13px; color: var(--muted); grid-column: 1 / -1; margin-top: -2px; }
+
+figure { margin: 0; display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 18px; align-items: start; }
+figure .board { border-radius: 6px; overflow: hidden; border: 1px solid var(--line); background: var(--board-bg); }
+figure .board svg { display: block; width: 100%; height: auto; }
+figcaption { font-size: 14.5px; line-height: 1.75; color: var(--ink); min-width: 0; }
+figcaption .k { display: block; font-size: 12px; letter-spacing: .1em; color: var(--muted); font-weight: 700; margin-bottom: 2px; }
+.red { color: var(--red); font-weight: 700; }
+.blue { color: var(--blue); font-weight: 700; }
+@media (max-width: 560px) { figure { grid-template-columns: 1fr; } figure .board { max-width: 300px; } }
+
+.chartbox { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 14px 14px 6px; overflow-x: auto; }
+.chartbox .cap { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+svg.chart { width: 100%; height: auto; display: block; }
+svg.chart .grid { stroke: var(--line); stroke-width: 1; }
+svg.chart .tick { fill: var(--muted); font-size: 12px; font-family: var(--font-num); }
+svg.chart .axis { fill: var(--muted); font-size: 12px; }
+svg.chart .s-strong { stroke: var(--strong); stroke-width: 3; stroke-linejoin: round; }
+svg.chart .s-greedy { stroke: var(--greedy); stroke-width: 3; stroke-dasharray: 6 5; stroke-linejoin: round; }
+svg.chart .lbl { font-size: 13px; font-weight: 700; }
+svg.chart .lbl-strong { fill: var(--strong); }
+svg.chart .lbl-greedy { fill: var(--muted); }
+svg.chart .rowlbl { fill: var(--ink); font-size: 14px; font-weight: 700; }
+svg.chart .b-strong { fill: var(--strong); }
+svg.chart .b-greedy { fill: var(--greedy); }
+svg.chart .val { fill: var(--ink); font-size: 12.5px; font-family: var(--font-num); }
+svg.chart .valname { fill: var(--muted); font-family: var(--font-body); font-size: 11.5px; }
+svg.chart .leg { fill: var(--muted); font-size: 13px; }
+/* スマホでは図が縮むので、図の中の文字を大きく描いて読める大きさ（約11px以上）に保つ */
+@media (max-width: 560px) {
+  .chartbox { padding: 12px 8px 4px; }
+  svg.chart .tick, svg.chart .axis, svg.chart .val, svg.chart .leg { font-size: 22px; }
+  svg.chart .lbl, svg.chart .rowlbl { font-size: 24px; }
+}
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13.5px; color: var(--muted); align-items: center; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin-right: 5px; }
+.legend .sq { border-radius: 2px; border: 3px solid #f5b400; background: transparent; }
+
+aside.note { margin-top: 48px; padding: 18px 20px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; font-size: 14.5px; }
+aside.note h2 { font-size: 16px; margin: 0 0 6px; }
+aside.note ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+aside.note code { font-family: var(--font-num); font-size: 13px; }
+.summary { margin-top: 40px; display: grid; gap: 10px; }
+.summary h2 { font-family: var(--font-display); font-weight: 400; font-size: 22px; margin: 0; }
+.summary ol { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; }
+a { color: var(--field); }
+:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
+.adv { font-size: 12px; letter-spacing: .08em; color: var(--paper); background: var(--muted); padding: 1px 7px; border-radius: 3px; vertical-align: 3px; margin-left: 6px; font-weight: 700; }
+
+nav.site { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+nav.site .home { font-weight: 700; margin-right: 6px; color: var(--ink); text-decoration: none; }
+nav.site .groups { display: contents; }
+nav.site a.p { color: var(--muted); text-decoration: none; padding: 3px 10px; border-radius: 999px; }
+nav.site a.p:hover, nav.site a.p:focus-visible { color: var(--ink); background: var(--paper); outline: none; }
+nav.site a.p[aria-current] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--field); border-radius: 0; }
+nav.site a.play { margin-left: auto; color: var(--paper); background: var(--field); font-weight: 700; text-decoration: none; padding: 3px 14px; border-radius: 999px; }
+nav.site a.play:hover, nav.site a.play:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
+nav.site a.play[aria-current] { outline: 2px solid var(--ink); outline-offset: 2px; }
+nav.site a.lang { border: 1px solid var(--line); border-radius: 999px; }
+nav.site .sub { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px 6px; padding-top: 6px; margin-top: 4px; border-top: 1px dashed var(--line); font-size: 13.5px; }
+nav.site .sub a { color: var(--muted); text-decoration: none; padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
+nav.site .sub a:hover, nav.site .sub a:focus-visible { color: var(--ink); border-color: var(--field); outline: none; }
+nav.site .sub a[aria-current="page"] { color: var(--paper); background: var(--field); border-color: var(--field); }
+@media (pointer: coarse) { nav.site a { min-height: 44px; display: inline-flex; align-items: center; } }
+@media (max-width: 480px) { nav.site { gap: 4px; } nav.site .home { margin-right: 2px; } nav.site a.p { padding-inline: 6px; } nav.site a.play { padding-inline: 10px; } nav.site a.lang { padding-inline: 8px; font-size: 12.5px; } nav.site .sub { gap: 4px; } nav.site .sub a { padding-inline: 9px; } }
+/* 共通: 見出しを語の切れ目で折り返す・開閉の見出しを押しやすく */
+h1, h2, h3 { word-break: auto-phrase; overflow-wrap: anywhere; hyphens: auto; }
+code { overflow-wrap: anywhere; }
+summary { padding-block: 6px; }
+/* 共通: ページ下の支援リンク（Ko-fi）。目立ちすぎないよう枠線だけのボタンにする */
+.support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
+.support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
+.support a.terms { margin-left: auto; color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+
+</style>
+<style id="page-split">
+.hubhint { margin: 22px 0 8px; font-size: 14px; font-weight: 700; letter-spacing: .06em; color: var(--muted); }
+ol.ucards { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { ol.ucards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+ol.ucards > li { display: flex; }
+a.ucard { flex: 1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 12px; align-items: start; padding: 14px 14px 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); text-decoration: none; }
+a.ucard:hover, a.ucard:focus-visible { border-color: var(--field); outline: none; box-shadow: 0 0 0 1px var(--field); }
+a.ucard .n { grid-row: span 2; min-width: 26px; text-align: center; font-weight: 700; font-size: 13px; line-height: 22px; color: var(--paper); background: var(--field); border-radius: 4px; padding: 0 6px; margin-top: 3px; }
+a.ucard .n.dot { background: none; color: var(--field); font-size: 18px; }
+a.ucard .t { font-weight: 700; font-size: 17px; line-height: 1.5; }
+a.ucard .g { grid-column: 2; font-size: 14px; line-height: 1.65; color: var(--muted); }
+a.ucard .g b { color: var(--ink); font-weight: 700; }
+a.ucard .ar { grid-row: span 2; grid-column: 3; grid-row-start: 1; align-self: center; color: var(--field); font-size: 22px; line-height: 1; }
+.crumbs { margin: 18px 0 0; font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
+.crumbs a { color: var(--muted); display: inline-flex; align-items: center; min-height: 32px; }
+.crumbs .pos { margin-left: auto; font-weight: 700; color: var(--field); }
+h1.uh1 { font-size: clamp(24px, 5vw, 30px); line-height: 1.35; margin: 6px 0 14px; display: flex; gap: 12px; align-items: baseline; }
+h1.uh1 .no, h1.uh1 .tag { font-family: var(--font-body, inherit); font-size: 13px; font-weight: 700; letter-spacing: .06em; color: var(--paper); background: var(--field); padding: 2px 8px; border-radius: 4px; flex: none; position: relative; top: -3px; }
+.ugist { border-left: 4px solid var(--field); background: var(--paper); border-radius: 0 10px 10px 0; padding: 12px 16px 14px; display: grid; gap: 8px; margin: 0 0 14px; }
+.ugist > .k { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: var(--field); }
+.ugist > p.gist { font-size: 17.5px; font-weight: 700; line-height: 1.65; margin: 0; max-width: none; }
+.ugist > p.lead { margin: 0; max-width: none; }
+.ugist .box { border: 0; padding: 0; background: none; margin: 0; }
+.ugist .box > .k { display: none; }
+details.umore { border: 1px solid var(--line); border-radius: 10px; background: var(--paper); margin: 0 0 14px; }
+details.umore > summary { cursor: pointer; list-style: none; min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 6px 16px; font-weight: 700; color: var(--field); }
+details.umore > summary::-webkit-details-marker { display: none; }
+details.umore > summary::before { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .15s; flex: none; }
+details.umore[open] > summary::before { transform: rotate(45deg); }
+details.umore > summary:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; border-radius: 10px; }
+details.ufold { margin-top: 8px; }
+details.ufold > summary .h2 { font-size: 18px; color: var(--ink); }
+details.umore > .in { padding: 4px 16px 16px; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); border-top: 1px dashed var(--line); padding-top: 14px; }
+details.umore h3, .ubody h3 { font-size: 15.5px; color: var(--muted); padding-left: 10px; border-left: 3px solid var(--line); margin: 8px 0 0; }
+.ubody { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+nav.upager { margin-top: 28px; display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+nav.upager a { display: block; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); text-decoration: none; font-size: 14.5px; line-height: 1.5; min-height: 44px; }
+nav.upager a .k { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+nav.upager a:hover, nav.upager a:focus-visible { border-color: var(--field); outline: none; }
+nav.upager a.nx { grid-column: 2; text-align: right; border-color: var(--field); }
+nav.upager a.up { grid-column: 1 / -1; text-align: center; font-weight: 700; }
+@media (max-width: 480px) { nav.upager { grid-template-columns: minmax(0, 1fr); } nav.upager a.nx { grid-column: 1; } }
+</style><meta property="og:type" content="website"><meta property="og:site_name" content="卡卡頌入門"><meta property="og:title" content="道路只佔「很快結束的路」 | 向強力AI學習卡卡頌"><meta property="og:url" content="https://satou-aaaaa.github.io/carcassonne-research/zh-hant/learn/ai_tips/road.html"><meta property="og:image" content="https://satou-aaaaa.github.io/carcassonne-research/en/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ja" href="https://satou-aaaaa.github.io/carcassonne-research/learn/ai_tips/road.html"><link rel="alternate" hreflang="en" href="https://satou-aaaaa.github.io/carcassonne-research/en/learn/ai_tips/road.html"><link rel="alternate" hreflang="de" href="https://satou-aaaaa.github.io/carcassonne-research/de/learn/ai_tips/road.html"><link rel="alternate" hreflang="fr" href="https://satou-aaaaa.github.io/carcassonne-research/fr/learn/ai_tips/road.html"><link rel="alternate" hreflang="es" href="https://satou-aaaaa.github.io/carcassonne-research/es/learn/ai_tips/road.html"><link rel="alternate" hreflang="it" href="https://satou-aaaaa.github.io/carcassonne-research/it/learn/ai_tips/road.html"><link rel="alternate" hreflang="pt" href="https://satou-aaaaa.github.io/carcassonne-research/pt/learn/ai_tips/road.html"><link rel="alternate" hreflang="nl" href="https://satou-aaaaa.github.io/carcassonne-research/nl/learn/ai_tips/road.html"><link rel="alternate" hreflang="pl" href="https://satou-aaaaa.github.io/carcassonne-research/pl/learn/ai_tips/road.html"><link rel="alternate" hreflang="ru" href="https://satou-aaaaa.github.io/carcassonne-research/ru/learn/ai_tips/road.html"><link rel="alternate" hreflang="zh-Hans" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hans/learn/ai_tips/road.html"><link rel="alternate" hreflang="zh-Hant" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hant/learn/ai_tips/road.html"><link rel="alternate" hreflang="ko" href="https://satou-aaaaa.github.io/carcassonne-research/ko/learn/ai_tips/road.html"><link rel="alternate" hreflang="x-default" href="https://satou-aaaaa.github.io/carcassonne-research/en/learn/ai_tips/road.html">
+<script>(function(){var K="site-lang",cur="zh-Hant",H={"ja": "../../../learn/ai_tips/road.html", "en": "../../../en/learn/ai_tips/road.html", "de": "../../../de/learn/ai_tips/road.html", "fr": "../../../fr/learn/ai_tips/road.html", "es": "../../../es/learn/ai_tips/road.html", "it": "../../../it/learn/ai_tips/road.html", "pt": "../../../pt/learn/ai_tips/road.html", "nl": "../../../nl/learn/ai_tips/road.html", "pl": "../../../pl/learn/ai_tips/road.html", "ru": "../../../ru/learn/ai_tips/road.html", "zh-Hans": "../../../zh-hans/learn/ai_tips/road.html", "ko": "../../../ko/learn/ai_tips/road.html"},s=null;function pick(l){l=(l||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))l='zh-hant';else if(/^zh/.test(l))l='zh-hans';else l=l.split('-')[0];var c=[cur].concat(Object.keys(H));for(var i=0;i<c.length;i++)if(c[i].toLowerCase()===l)return c[i];return null}try{s=localStorage.getItem(K)}catch(e){}if(!/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)){var want=s&&(s===cur||H[s])?s:null;if(!want){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];for(var j=0;j<ls.length&&!want;j++)want=pick(ls[j]);want=want||'en'}if(want!==cur&&H[want]){location.replace(H[want]+location.search+location.hash);return}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(a)try{localStorage.setItem(K,a.getAttribute('data-lang'))}catch(e){}var d=document.querySelectorAll('details.langs[open]');for(var k=0;k<d.length;k++)if(!d[k].contains(e.target))d[k].open=false})})();</script>
+<style id="lang-menu">
+details.langs { position: relative; display: inline-block; }
+details.langs > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 3px 10px; border: 1px solid var(--line, #ccc); border-radius: 999px; color: var(--muted, #555); white-space: nowrap; }
+details.langs > summary::-webkit-details-marker { display: none; }
+details.langs > summary::after { content: "▾"; font-size: .8em; }
+details.langs > summary:hover, details.langs > summary:focus-visible { color: var(--ink, #222); border-color: var(--field, #6a8f3a); outline: none; }
+details.langs .langmenu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 100; display: grid; grid-template-columns: repeat(2, minmax(max-content, 1fr)); gap: 2px; padding: 6px; background: var(--paper, #fff); border: 1px solid var(--line, #ccc); border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.18); max-width: calc(100vw - 32px); }
+details.langs .langmenu a { display: flex; align-items: center; min-height: 36px; padding: 2px 12px; border-radius: 8px; color: var(--ink, #222); text-decoration: none; white-space: nowrap; font-size: 14px; }
+details.langs .langmenu a:hover, details.langs .langmenu a:focus-visible { background: var(--line, #eee); outline: none; }
+details.langs .langmenu a[aria-current] { font-weight: 700; box-shadow: inset 3px 0 0 var(--field, #6a8f3a); }
+@media (pointer: coarse), (max-width: 480px) { details.langs > summary, details.langs .langmenu a { min-height: 44px; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<nav class="site" aria-label="網站頁面"><a class="home" href="../../">卡卡頌入門</a><a class="p" href="../" aria-current="true">課程</a><a class="p" href="../../research/">研究</a><a class="play" href="../../play.html">與AI對戰</a><details class="langs p lang"><summary aria-label="語言: 繁體中文"><span aria-hidden="true">🌐</span>繁體中文</summary><div class="langmenu" role="group" aria-label="語言"><a href="../../../learn/ai_tips/road.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../../en/learn/ai_tips/road.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/learn/ai_tips/road.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../fr/learn/ai_tips/road.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../../es/learn/ai_tips/road.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../it/learn/ai_tips/road.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../../../pt/learn/ai_tips/road.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../../../nl/learn/ai_tips/road.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../../../pl/learn/ai_tips/road.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../../../ru/learn/ai_tips/road.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../../../zh-hans/learn/ai_tips/road.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="road.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant" aria-current="true">繁體中文</a><a href="../../../ko/learn/ai_tips/road.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a></div></details><div class="sub" role="group" aria-label="本單元的頁面"><a href="../">目錄</a><a href="../rules.html">1 規則</a><a href="../strategy.html">2 策略</a><a href="../ai_tips.html" aria-current="page">3 AI訣竅</a><a href="../quiz.html">4 測驗</a></div></nav>
+<p class="crumbs"><a href="../ai_tips.html">向強力AI學習卡卡頌</a><span aria-hidden="true">›</span><span class="pos">2 / 9</span></p><article class="unit" id="road"><h1 class="uh1"><span class="no">2</span>道路只佔「很快結束的路」</h1><div class="ugist"><span class="k">要點</span><p class="lead">道路每片只有 1 分，兩端沒確定就永遠不會完成。強力AI在道路上放米寶，大多是延長既有道路的時候，放下的米寶很快就會回來。自己開新道路的，只佔道路米寶的 2%。</p></div><details class="umore"><summary>查看詳情</summary><div class="in"><div class="pair">
+      <div class="s"><span class="who">強力AI</span><span class="n">4.8<small>回合</small></span></div>
+      <div><span class="who">只看眼前分數的AI</span><span class="n">14.8<small>回合</small></span></div>
+      <span class="what">道路上的米寶回來前的平均回合數（強力AI的道路米寶有 98% 是放在既有道路上）</span>
+    </div>
+    <div class="chartbox">
+      <p class="cap">從放下米寶到回來的平均回合數（以自己的回合計算）。農夫到終局都不會回來。</p>
+      <svg viewBox="0 0 640 300" class="chart" role="img" aria-label="米寶回來前經過的回合數"><rect x="100" y="6" width="22" height="22" rx="3" class="b-strong"/><text x="130" y="24" class="leg">強力AI</text><rect x="370" y="6" width="22" height="22" rx="3" class="b-greedy"/><text x="400" y="24" class="leg">只看眼前分數的AI</text><text x="88" y="70" text-anchor="end" class="rowlbl">城市</text><rect x="100" y="40" width="112.6" height="22" rx="2" class="b-strong"/><text x="220.6" y="58" class="val">8.1手</text><rect x="100" y="66" width="136.2" height="22" rx="2" class="b-greedy"/><text x="244.2" y="84" class="val">9.8手</text><text x="88" y="134" text-anchor="end" class="rowlbl">道路</text><rect x="100" y="104" width="66.2" height="22" rx="2" class="b-strong"/><text x="174.2" y="122" class="val">4.8手</text><rect x="100" y="130" width="205.3" height="22" rx="2" class="b-greedy"/><text x="313.3" y="148" class="val">14.8手</text><text x="88" y="198" text-anchor="end" class="rowlbl">修道院</text><rect x="100" y="168" width="203.4" height="22" rx="2" class="b-strong"/><text x="311.4" y="186" class="val">14.7手</text><rect x="100" y="194" width="245.5" height="22" rx="2" class="b-greedy"/><text x="353.5" y="212" class="val">17.7手</text><text x="88" y="262" text-anchor="end" class="rowlbl">草原</text><rect x="100" y="232" width="218.7" height="22" rx="2" class="b-strong"/><text x="326.7" y="250" class="val">15.8手</text><rect x="100" y="258" width="320.6" height="22" rx="2" class="b-greedy"/><text x="428.6" y="276" class="val">23.1手</text></svg>
+    </div></div></details></article><nav class="upager" aria-label="話題列表"><a class="pv" href="./keep.html"><span class="k">‹ 上一頁</span>開局別一口氣用光</a><a class="nx" href="./city.html"><span class="k">下一頁 ›</span>城市要自己開新的並養大</a><a class="up" href="../ai_tips.html">≡ 返回列表</a></nav>
+<div class="support">如果這個網站對你有幫助，歡迎支持作者。<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>在 Ko-fi 支持作者</a><a class="terms" href="../../terms.html">使用條款與資料處理</a></div>
+</div>
+</body>
+</html>

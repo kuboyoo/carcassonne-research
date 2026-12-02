@@ -162,5 +162,15 @@
  "<b>クイズの実戦編に進む。</b>迷う局面で、点差で考える練習になります。": "<b>Move on to the advanced quiz problems.</b> They train you to think in point differences in tricky positions.",
  "<a href=\"quiz.html\">次の一手クイズ</a>\n    <a class=\"sub\" href=\"play.html\">AIと対戦</a>\n    <a class=\"sub\" href=\"ai_tips.html\">強いAIに学ぶコツ</a>": "<a href=\"quiz.html\">Next-move quiz</a>\n    <a class=\"sub\" href=\"play.html\">Play the AI</a>\n    <a class=\"sub\" href=\"ai_tips.html\">Lessons from the AI</a>",
  "このページについて": "About this page",
- "基本セット（72枚）の現行ルールで、2人対戦を想定しています。タイルの枚数と「穴に合うタイルの枚数」は、このプロジェクトのタイル定義（data/tiles.json）から数えています。向きを回して辺の種類（都市・道・草原）が合えば「合う」としていて、都市が穴の中でつながるかどうかは区別していません（scripts/build_strategy_page.py）。": "This page uses the current rules of the base game (72 tiles) and assumes two players. Tile counts and \"tiles that fit a hole\" are counted from this project's tile definitions (data/tiles.json). A tile \"fits\" if some rotation matches the edge types (city, road, field); whether the city connects inside the hole is not distinguished (scripts/build_strategy_page.py)."
+ "基本セット（72枚）の現行ルールで、2人対戦を想定しています。タイルの枚数と「穴に合うタイルの枚数」は、このプロジェクトのタイル定義（data/tiles.json）から数えています。向きを回して辺の種類（都市・道・草原）が合えば「合う」としていて、都市が穴の中でつながるかどうかは区別していません（scripts/build_strategy_page.py）。": "This page uses the current rules of the base game (72 tiles) and assumes two players. Tile counts and \"tiles that fit a hole\" are counted from this project's tile definitions (data/tiles.json). A tile \"fits\" if some rotation matches the edge types (city, road, field); whether the city connects inside the hole is not distinguished (scripts/build_strategy_page.py).",
+ "点差で考える、完成させて点を倍にする、ミープルを早く手元に戻す。この3つが土台です。": "Think in point differences, finish features to double their value, and get your meeples back quickly. These three are the foundation.",
+ "小さな都市はすぐ閉じる、道は短いものだけ、修道院は埋まりやすい場所に、ミープルは少し残す、相手の得も見る。この5つです。": "Close small cities right away, use only short roads, put monasteries where they fill up, keep a meeple or two, and check what your opponent gains. That's the five.",
+ "山札の中身は決まっています。どの形があと何枚残っているかを数えると、置き方が変わります。": "The bag's contents are fixed. Counting how many of each shape are left changes where you place.",
+ "まわりにタイルが増えるほど、穴に合うタイルは減ります。合う枚数が少ない穴には、ミープルを置きすぎないようにしましょう。": "The more tiles around a hole, the fewer tiles fit it. Don't commit too many meeples to holes that few tiles can fill.",
+ "序盤は土台を作り、中盤は相手と関わり、終盤は手元のミープルを使い切って点を取り切ります。": "Build a base in the opening, engage your opponent in the middlegame, and in the endgame use up your meeples to cash in every point.",
+ "相手の大きな都市には隣から合流して分け合い、自分の都市は口を少なくして早めに閉じます。": "Join your opponent's big city from next door to share it, and keep your own cities' openings few so you can close them early.",
+ "農民は最後まで戻りません。完成しそうな都市にたくさん接する草原を選び、数は絞りましょう。": "Farmers never come back. Pick fields that touch many cities likely to be finished, and keep their number small.",
+ "序盤にミープルを全部置く、長い道に乗せる、相手の都市を完成させる。よくある失敗と、その直し方です。": "Placing every meeple early, riding long roads, finishing your opponent's city: common mistakes and how to fix them.",
+ "タイル・ミープル・口・多数決など、このサイトで使う言葉の意味です。": "What the words used on this site mean: tile, meeple, opening, majority and more.",
+ "クイズの入門編、AIとの対戦、AIのコツ、クイズの実戦編の順に練習しましょう。": "Practise in this order: the beginner quiz, games against the AI, the AI lessons, then the advanced quiz."
 }
