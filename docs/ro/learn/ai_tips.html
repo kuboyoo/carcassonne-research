@@ -245,11 +245,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <header class="hero">
   <span class="eyebrow">Carcassonne · Jocul de bază · Doi jucători</span>
   <h1>Unde își <span class="accent">pune piesele</span> un AI puternic</h1>
-  <p class="lede">Am pus cel mai puternic AI disponibil azi (Sharakusonne e9-h384-060000, adoptat la 2026-12-01; același AI ca "Cel mai puternic" de pe pagina de joc) să joace 48 partide contra lui însuși și am înregistrat fiecare mutare. Pentru comparație am folosit "un AI care alege pur și simplu mutarea cu cele mai multe puncte în tura respectivă" (mai jos, AI-ul lacom). AI-ul puternic a ales aceeași mutare ca AI-ul lacom doar în 17% din cazuri. Celelalte 83% dintre mutări sunt pline de sfaturi pe care un începător le poate copia.</p>
+  <p class="lede">Am pus cel mai puternic AI disponibil azi (Sharakusonne e9-h384-060000, adoptat la 2026-12-01; același AI ca "Cel mai puternic" de pe pagina de joc) să joace 1191 partide contra lui însuși și am înregistrat fiecare mutare. Pentru comparație am folosit "un AI care alege pur și simplu mutarea cu cele mai multe puncte în tura respectivă" (mai jos, AI-ul lacom). AI-ul puternic a ales aceeași mutare ca AI-ul lacom doar în 16% din cazuri. Celelalte 84% dintre mutări sunt pline de sfaturi pe care un începător le poate copia.</p>
   <ul class="method">
-    <li>AI puternic contra lui însuși: <b>48</b> partide</li>
+    <li>AI puternic contra lui însuși: <b>1191</b> partide</li>
     <li>AI lacom contra lui însuși: <b>200</b> partide</li>
-    <li>Scor mediu pe jucător: <b>92</b> (AI lacom: <b>79</b>)</li>
+    <li>Scor mediu pe jucător: <b>89</b> (AI lacom: <b>79</b>)</li>
   </ul>
 </header>
 <p class="hubhint">Alege un subiect de citit</p>
@@ -263,7 +263,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 
 <section class="group" id="tiles">
   <h2><span class="tag">Plăcuțe</span>Unde să le pui</h2>
-  <p class="intro">AI-ul puternic nu doar își prelungește propriile zone; se implică și în zonele adversarului. A pus o plăcuță care atinge o zonă a adversarului în 13% din ture, față de 11% la AI-ul lacom.</p>
+  <p class="intro">AI-ul puternic nu doar își prelungește propriile zone; se implică și în zonele adversarului. A pus o plăcuță care atinge o zonă a adversarului în 16% din ture, față de 11% la AI-ul lacom.</p>
 
   <ol class="ucards"><li><a class="ucard" href="ai_tips/merge.html"><span class="n">6</span><span class="t">Alătură-te orașului mare al adversarului și împarte-l</span><span class="ar" aria-hidden="true">›</span></a></li><li><a class="ucard" href="ai_tips/block.html"><span class="n">7</span><span class="t">Fă orașul adversarului imposibil de terminat<span class="adv">Avansat</span></span><span class="ar" aria-hidden="true">›</span></a></li><li><a class="ucard" href="ai_tips/monastery.html"><span class="n">8</span><span class="t">Umple singur în jurul mănăstirii și țintește 9</span><span class="ar" aria-hidden="true">›</span></a></li></ol>
 </section>
@@ -288,8 +288,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 </section>
 
 <aside class="note"><details class="umore ufold"><summary><span class="h2">Despre cifrele de pe această pagină</span></summary><div class="in"><ul>
-    <li>AI-ul puternic este același AI ca "Cel mai puternic" de pe pagina de joc (Sharakusonne e9-h384-060000, adoptat la 2026-12-01: un AI cu învățare profundă creat de kuboyoo: o rețea Transformer care produce o politică și o valoare + 3.200 de simulări de căutare, în stil AlphaZero). De fiecare dată când AI-ul devine mai puternic, rejucăm partidele și refacem cifrele și diagramele de pe această pagină. Poate avea obiceiuri diferite de cele ale jucătorilor umani puternici.</li>
-    <li>Cu doar 48 partide ale AI-ului puternic, diferențele de câteva procente intră în marja de eroare. Pagina prezintă doar tendințele cu diferențe mari.</li>
+    <li>AI-ul puternic este același AI ca "Cel mai puternic" de pe pagina de joc (Sharakusonne e9-h384-060000, adoptat la 2026-12-01: un AI cu învățare profundă creat de kuboyoo: o rețea Transformer care produce o politică și o valoare + căutare, în stilul AlphaZero. Înregistrările de aici provin din partidele jucate contra lui însuși pentru reantrenare (800 sau 160 de simulări de căutare pe mutare, cu ceva varietate în primele 12 mutări)). De fiecare dată când AI-ul devine mai puternic, rejucăm partidele și refacem cifrele și diagramele de pe această pagină. Poate avea obiceiuri diferite de cele ale jucătorilor umani puternici.</li>
+    <li>Cu doar 1191 partide ale AI-ului puternic, diferențele de câteva procente intră în marja de eroare. Pagina prezintă doar tendințele cu diferențe mari.</li>
     <li>Reguli: jocul de bază, doi jucători, fermierii primesc 3 puncte pentru fiecare oraș terminat (ediția a 3-a).</li>
     <li>Pentru reproducere: înregistrează cu <code>scripts/record_habits.py</code>, agregă cu <code>scripts/summarize_habits.py</code> și construiește pagina cu <code>scripts/pick_examples.py</code> și <code>scripts/build_tips_page.py</code>.</li>
   </ul></div></details></aside>

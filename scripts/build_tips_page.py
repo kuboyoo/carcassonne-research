@@ -410,9 +410,11 @@ AI_METHOD = {
         "averaged over the tiles that could be drawn",
     },
     "deep": {
-        "ja": "kuboyoo さんが作った深層学習のAI。方策と価値を出す Transformer の網＋探索3200回の AlphaZero 型",
+        "ja": "kuboyoo さんが作った深層学習のAI。方策と価値を出す Transformer の網＋探索の AlphaZero 型。"
+        "ここでは学び直し用の自己対戦の記録を使っています（1手 800回か160回の探索、最初の12手は少しばらつかせる）",
         "en": "a deep-learning AI made by kuboyoo: a Transformer network that outputs a policy and a value "
-        "+ 3,200 search simulations, AlphaZero style",
+        "+ search, AlphaZero style. The records here come from its self-play games for retraining "
+        "(800 or 160 search simulations per move, with some variety in the first 12 moves)",
     },
 }
 

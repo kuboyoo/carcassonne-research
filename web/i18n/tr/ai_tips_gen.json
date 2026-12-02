@@ -24,7 +24,6 @@
  "最強設定のAI": "en güçlü YZ ayarı",
  "シャラクソンヌ": "Sharakusonne",
  "学習した評価関数＋モンテカルロ木探索12000回＋10手の先読み＋自分の次の手まで読む選び直し": "öğrenilmiş bir değerlendirme fonksiyonu + 12.000 Monte Carlo ağaç araması simülasyonu + 10 hamle ileriyi okuma + en iyi adaylar için rakibin en iyi cevabını ve kendi sonraki hamlesini okuyan, çekilebilecek karolar üzerinden ortalaması alınmış son bir kontrol",
- "kuboyoo さんが作った深層学習のAI。方策と価値を出す Transformer の網＋探索3200回の AlphaZero 型": "kuboyoo’nun yaptığı derin öğrenme YZ’si: politika ve değer çıkaran bir Transformer ağı + 3.200 arama simülasyonu, AlphaZero tarzı",
  "手持ちミープル数の推移": "Oyun boyunca eldeki piyonlar",
  "山札の残り枚数（左が序盤）": "Torbada kalan karolar (solda açılış)",
  "強いAI": "Güçlü YZ",
@@ -34,5 +33,6 @@
  "点": "puan",
  "手": "tur",
  "勝った側と負けた側の、得点源ごとの平均点": "Kazanan ve kaybedenin kaynağa göre ortalama puanları",
- "ミープルが戻るまでの手番数": "Piyonun geri dönmesine kadar geçen tur"
+ "ミープルが戻るまでの手番数": "Piyonun geri dönmesine kadar geçen tur",
+ "kuboyoo さんが作った深層学習のAI。方策と価値を出す Transformer の網＋探索の AlphaZero 型。ここでは学び直し用の自己対戦の記録を使っています（1手 800回か160回の探索、最初の12手は少しばらつかせる）": "kuboyoo’nun geliştirdiği derin öğrenmeli bir YZ: politika ve değer çıkaran bir Transformer ağı + arama, AlphaZero tarzı. Buradaki kayıtlar, yeniden eğitim için kendine karşı oynadığı oyunlardan gelir (hamle başına 800 ya da 160 arama simülasyonu, ilk 12 hamlede biraz çeşitlilikle)"
 }

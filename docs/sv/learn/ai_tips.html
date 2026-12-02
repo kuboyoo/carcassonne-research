@@ -245,11 +245,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <header class="hero">
   <span class="eyebrow">Carcassonne · Grundspelet · Två spelare</span>
   <h1>Var en stark AI <span class="accent">placerar sina pjäser</span></h1>
-  <p class="lede">Vi lät den starkaste AI:n som finns i dag (Sharakusonne e9-h384-060000, antagen 2026-12-01; samma AI som "Starkast" på spelsidan) spela 48 partier mot sig själv och spelade in varje drag. Som jämförelse använde vi "en AI som bara väljer draget som ger flest poäng den här turen" (den giriga AI:n nedan). Den starka AI:n valde samma drag som den giriga AI:n bara i 17 % av fallen. De övriga 83 % av dragen är fulla av tips som en nybörjare kan ta efter.</p>
+  <p class="lede">Vi lät den starkaste AI:n som finns i dag (Sharakusonne e9-h384-060000, antagen 2026-12-01; samma AI som "Starkast" på spelsidan) spela 1191 partier mot sig själv och spelade in varje drag. Som jämförelse använde vi "en AI som bara väljer draget som ger flest poäng den här turen" (den giriga AI:n nedan). Den starka AI:n valde samma drag som den giriga AI:n bara i 16 % av fallen. De övriga 84 % av dragen är fulla av tips som en nybörjare kan ta efter.</p>
   <ul class="method">
-    <li>Stark AI mot sig själv: <b>48</b> partier</li>
+    <li>Stark AI mot sig själv: <b>1191</b> partier</li>
     <li>Girig AI mot sig själv: <b>200</b> partier</li>
-    <li>Genomsnittlig poäng per spelare: <b>92</b> (girig AI: <b>79</b>)</li>
+    <li>Genomsnittlig poäng per spelare: <b>89</b> (girig AI: <b>79</b>)</li>
   </ul>
 </header>
 <p class="hubhint">Välj ett ämne att läsa</p>
@@ -263,7 +263,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 
 <section class="group" id="tiles">
   <h2><span class="tag">Brickor</span>Var du lägger dem</h2>
-  <p class="intro">Den starka AI:n bygger inte bara ut sina egna element; den lägger sig också i motståndarens. Den lade en bricka som rörde ett element hos motståndaren på 13 % av turerna, mot 11 % för den giriga AI:n.</p>
+  <p class="intro">Den starka AI:n bygger inte bara ut sina egna element; den lägger sig också i motståndarens. Den lade en bricka som rörde ett element hos motståndaren på 16 % av turerna, mot 11 % för den giriga AI:n.</p>
 
   <ol class="ucards"><li><a class="ucard" href="ai_tips/merge.html"><span class="n">6</span><span class="t">Anslut till motståndarens stora stad och dela den</span><span class="ar" aria-hidden="true">›</span></a></li><li><a class="ucard" href="ai_tips/block.html"><span class="n">7</span><span class="t">Gör motståndarens stad omöjlig att avsluta<span class="adv">Avancerat</span></span><span class="ar" aria-hidden="true">›</span></a></li><li><a class="ucard" href="ai_tips/monastery.html"><span class="n">8</span><span class="t">Fyll runt ditt kloster själv och sikta på 9</span><span class="ar" aria-hidden="true">›</span></a></li></ol>
 </section>
@@ -288,8 +288,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 </section>
 
 <aside class="note"><details class="umore ufold"><summary><span class="h2">Om siffrorna på sidan</span></summary><div class="in"><ul>
-    <li>Den starka AI:n är samma AI som "Starkast" på spelsidan (Sharakusonne e9-h384-060000, antagen 2026-12-01: en djupinlärnings-AI gjord av kuboyoo: ett Transformer-nätverk som ger en policy och ett värde + 3 200 söksimuleringar, i AlphaZero-stil). Varje gång AI:n blir starkare spelar vi om partierna och bygger om siffrorna och bilderna på sidan. Den kan ha vanor som skiljer sig från hur starka mänskliga spelare spelar.</li>
-    <li>Med bara 48 partier med stark AI ligger skillnader på några procent inom felmarginalen. Sidan tar bara upp tendenser med stora skillnader.</li>
+    <li>Den starka AI:n är samma AI som "Starkast" på spelsidan (Sharakusonne e9-h384-060000, antagen 2026-12-01: en djupinlärnings-AI gjord av kuboyoo: ett Transformer-nätverk som ger en policy och ett värde + sökning, i AlphaZero-stil. Protokollen här kommer från dess partier mot sig själv för omträning (800 eller 160 söksimuleringar per drag, med lite variation i de första 12 dragen)). Varje gång AI:n blir starkare spelar vi om partierna och bygger om siffrorna och bilderna på sidan. Den kan ha vanor som skiljer sig från hur starka mänskliga spelare spelar.</li>
+    <li>Med bara 1191 partier med stark AI ligger skillnader på några procent inom felmarginalen. Sidan tar bara upp tendenser med stora skillnader.</li>
     <li>Regler: grundspelet, två spelare, bönder ger 3 poäng per avslutad stad (3:e utgåvan).</li>
     <li>Så återskapar du: spela in med <code>scripts/record_habits.py</code>, sammanställ med <code>scripts/summarize_habits.py</code> och bygg sidan med <code>scripts/pick_examples.py</code> och <code>scripts/build_tips_page.py</code>.</li>
   </ul></div></details></aside>

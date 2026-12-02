@@ -24,7 +24,6 @@
  "最強設定のAI": "le réglage d’IA le plus fort",
  "シャラクソンヌ": "Sharakusonne",
  "学習した評価関数＋モンテカルロ木探索12000回＋10手の先読み＋自分の次の手まで読む選び直し": "une fonction d’évaluation apprise + 12 000 simulations de recherche arborescente Monte-Carlo + anticipation de 10 coups + une vérification finale des meilleurs candidats, qui lit la meilleure réponse adverse et son propre coup suivant, en moyenne sur les tuiles pouvant être piochées",
- "kuboyoo さんが作った深層学習のAI。方策と価値を出す Transformer の網＋探索3200回の AlphaZero 型": "une IA d’apprentissage profond créée par kuboyoo : un réseau Transformer qui produit une politique et une valeur + 3 200 simulations de recherche, à la manière d’AlphaZero",
  "手持ちミープル数の推移": "Meeples en réserve au fil de la partie",
  "山札の残り枚数（左が序盤）": "Tuiles restantes dans la pile (ouverture à gauche)",
  "強いAI": "IA forte",
@@ -34,5 +33,6 @@
  "点": "pts",
  "手": "tours",
  "勝った側と負けた側の、得点源ごとの平均点": "Points moyens par source, gagnant et perdant",
- "ミープルが戻るまでの手番数": "Tours avant le retour d’un meeple"
+ "ミープルが戻るまでの手番数": "Tours avant le retour d’un meeple",
+ "kuboyoo さんが作った深層学習のAI。方策と価値を出す Transformer の網＋探索の AlphaZero 型。ここでは学び直し用の自己対戦の記録を使っています（1手 800回か160回の探索、最初の12手は少しばらつかせる）": "une IA d’apprentissage profond créée par kuboyoo : un réseau Transformer qui produit une politique et une valeur + recherche, dans le style d’AlphaZero. Les données proviennent ici de ses parties en auto-jeu destinées au réentraînement (800 ou 160 simulations de recherche par coup, avec un peu de variété dans les 12 premiers coups)"
 }

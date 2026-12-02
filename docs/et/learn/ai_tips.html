@@ -245,11 +245,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <header class="hero">
   <span class="eyebrow">Carcassonne · Põhimäng · Kaks mängijat</span>
   <h1>Kuhu tugev TI <span class="accent">oma nuppe paneb</span></h1>
-  <p class="lede">Lasime tänase kõige tugevama TI (Sharakusonne e9-h384-060000, kasutusel alates 2026-12-01; sama TI, mis mängulehel valik "Kõige tugevam") mängida 48 mängu iseenda vastu ja salvestasime iga käigu. Võrdluseks kasutasime "TI-d, mis valib lihtsalt käigu, mis annab sel käigul kõige rohkem punkte" (edaspidi ahne TI). Tugev TI valis sama käigu kui ahne TI ainult 17% juhtudest. Ülejäänud 83% käikudes on palju nõuandeid, mida algaja saab järele teha.</p>
+  <p class="lede">Lasime tänase kõige tugevama TI (Sharakusonne e9-h384-060000, kasutusel alates 2026-12-01; sama TI, mis mängulehel valik "Kõige tugevam") mängida 1191 mängu iseenda vastu ja salvestasime iga käigu. Võrdluseks kasutasime "TI-d, mis valib lihtsalt käigu, mis annab sel käigul kõige rohkem punkte" (edaspidi ahne TI). Tugev TI valis sama käigu kui ahne TI ainult 16% juhtudest. Ülejäänud 84% käikudes on palju nõuandeid, mida algaja saab järele teha.</p>
   <ul class="method">
-    <li>Tugev TI iseenda vastu: <b>48</b> mängu</li>
+    <li>Tugev TI iseenda vastu: <b>1191</b> mängu</li>
     <li>Ahne TI iseenda vastu: <b>200</b> mängu</li>
-    <li>Keskmine skoor mängija kohta: <b>92</b> (ahne TI: <b>79</b>)</li>
+    <li>Keskmine skoor mängija kohta: <b>89</b> (ahne TI: <b>79</b>)</li>
   </ul>
 </header>
 <p class="hubhint">Vali teema, mida lugeda</p>
@@ -263,7 +263,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 
 <section class="group" id="tiles">
   <h2><span class="tag">Plaadid</span>Kuhu neid panna</h2>
-  <p class="intro">Tugev TI ei pikenda ainult oma alasid, vaid sekkub ka vastase omadesse. Ta pani vastase ala puudutava plaadi 13% käikudest, ahne TI aga 11%.</p>
+  <p class="intro">Tugev TI ei pikenda ainult oma alasid, vaid sekkub ka vastase omadesse. Ta pani vastase ala puudutava plaadi 16% käikudest, ahne TI aga 11%.</p>
 
   <ol class="ucards"><li><a class="ucard" href="ai_tips/merge.html"><span class="n">6</span><span class="t">Liitu vastase suure linnaga ja jaga seda</span><span class="ar" aria-hidden="true">›</span></a></li><li><a class="ucard" href="ai_tips/block.html"><span class="n">7</span><span class="t">Tee vastase linn lõpetamatuks<span class="adv">Edasijõudnutele</span></span><span class="ar" aria-hidden="true">›</span></a></li><li><a class="ucard" href="ai_tips/monastery.html"><span class="n">8</span><span class="t">Täida kloostri ümbrus ise ja püüa 9 punkti</span><span class="ar" aria-hidden="true">›</span></a></li></ol>
 </section>
@@ -288,8 +288,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 </section>
 
 <aside class="note"><details class="umore ufold"><summary><span class="h2">Selle lehe arvudest</span></summary><div class="in"><ul>
-    <li>Tugev TI on sama TI, mis mängulehel valik "Kõige tugevam" (Sharakusonne e9-h384-060000, kasutusel alates 2026-12-01: kuboyoo loodud süvaõppe TI: Transformer-võrk, mis väljastab poliitika ja väärtuse + 3200 otsingusimulatsiooni, AlphaZero stiilis). Iga kord, kui TI tugevamaks saab, mängime mängud uuesti ja ehitame selle lehe arvud ja joonised uuesti. Tal võib olla harjumusi, mis erinevad tugevate inimmängijate omadest.</li>
-    <li>Kuna tugeva TI mänge on ainult 48, jäävad mõneprotsendised erinevused veapiiridesse. See leht käsitleb ainult suurte erinevustega suundumusi.</li>
+    <li>Tugev TI on sama TI, mis mängulehel valik "Kõige tugevam" (Sharakusonne e9-h384-060000, kasutusel alates 2026-12-01: kuboyoo loodud süvaõppe TI: poliitikat ja väärtust andev Transformer-võrk + otsing AlphaZero stiilis. Siinsed andmed pärinevad selle iseenda vastu mängitud mängudest ümberõppe jaoks (800 või 160 otsingusimulatsiooni käigu kohta, esimeses 12 käigus veidi varieeruvust)). Iga kord, kui TI tugevamaks saab, mängime mängud uuesti ja ehitame selle lehe arvud ja joonised uuesti. Tal võib olla harjumusi, mis erinevad tugevate inimmängijate omadest.</li>
+    <li>Kuna tugeva TI mänge on ainult 1191, jäävad mõneprotsendised erinevused veapiiridesse. See leht käsitleb ainult suurte erinevustega suundumusi.</li>
     <li>Reeglid: põhimäng, kaks mängijat, talupojad saavad 3 punkti iga valmis linna eest (3. väljaanne).</li>
     <li>Kordamiseks: salvesta <code>scripts/record_habits.py</code> abil, koonda <code>scripts/summarize_habits.py</code> abil ning ehita see leht <code>scripts/pick_examples.py</code> ja <code>scripts/build_tips_page.py</code> abil.</li>
   </ul></div></details></aside>

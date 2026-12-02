@@ -245,11 +245,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <header class="hero">
   <span class="eyebrow">Carcassonne · Grunnspillet · To spillere</span>
   <h1>Hvor en sterk KI <span class="accent">setter brikkene sine</span></h1>
-  <p class="lede">Vi lot den sterkeste KI-en vi har i dag (Sharakusonne e9-h384-060000, tatt i bruk 2026-12-01; den samme KI-en som "Sterkest" på spillesiden) spille 48 partier mot seg selv og registrerte hvert trekk. Til sammenligning brukte vi "en KI som bare velger trekket som gir flest poeng denne turen" (den grådige KI-en nedenfor). Den sterke KI-en valgte det samme trekket som den grådige KI-en bare 17 % av gangene. De andre 83 % av trekkene er fulle av tips en nybegynner kan kopiere.</p>
+  <p class="lede">Vi lot den sterkeste KI-en vi har i dag (Sharakusonne e9-h384-060000, tatt i bruk 2026-12-01; den samme KI-en som "Sterkest" på spillesiden) spille 1191 partier mot seg selv og registrerte hvert trekk. Til sammenligning brukte vi "en KI som bare velger trekket som gir flest poeng denne turen" (den grådige KI-en nedenfor). Den sterke KI-en valgte det samme trekket som den grådige KI-en bare 16 % av gangene. De andre 84 % av trekkene er fulle av tips en nybegynner kan kopiere.</p>
   <ul class="method">
-    <li>Sterk KI mot seg selv: <b>48</b> partier</li>
+    <li>Sterk KI mot seg selv: <b>1191</b> partier</li>
     <li>Grådig KI mot seg selv: <b>200</b> partier</li>
-    <li>Gjennomsnittlig poengsum per spiller: <b>92</b> (grådig KI: <b>79</b>)</li>
+    <li>Gjennomsnittlig poengsum per spiller: <b>89</b> (grådig KI: <b>79</b>)</li>
   </ul>
 </header>
 <p class="hubhint">Velg et tema å lese</p>
@@ -263,7 +263,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 
 <section class="group" id="tiles">
   <h2><span class="tag">Brikker</span>Hvor du legger dem</h2>
-  <p class="intro">Den sterke KI-en forlenger ikke bare sine egne områder; den blander seg også inn i motstanderens. Den la en brikke inntil et område hos motstanderen i 13 % av turene, mot 11 % for den grådige KI-en.</p>
+  <p class="intro">Den sterke KI-en forlenger ikke bare sine egne områder; den blander seg også inn i motstanderens. Den la en brikke inntil et område hos motstanderen i 16 % av turene, mot 11 % for den grådige KI-en.</p>
 
   <ol class="ucards"><li><a class="ucard" href="ai_tips/merge.html"><span class="n">6</span><span class="t">Koble deg på motstanderens store by og del den</span><span class="ar" aria-hidden="true">›</span></a></li><li><a class="ucard" href="ai_tips/block.html"><span class="n">7</span><span class="t">Gjør motstanderens by umulig å fullføre<span class="adv">Viderekommen</span></span><span class="ar" aria-hidden="true">›</span></a></li><li><a class="ucard" href="ai_tips/monastery.html"><span class="n">8</span><span class="t">Fyll rundt ditt eget kloster selv og gå for 9</span><span class="ar" aria-hidden="true">›</span></a></li></ol>
 </section>
@@ -288,8 +288,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 </section>
 
 <aside class="note"><details class="umore ufold"><summary><span class="h2">Om tallene på denne siden</span></summary><div class="in"><ul>
-    <li>Den sterke KI-en er den samme KI-en som "Sterkest" på spillesiden (Sharakusonne e9-h384-060000, tatt i bruk 2026-12-01: en dyplærings-KI laget av kuboyoo: et Transformer-nettverk som gir ut en policy og en verdi + 3 200 søkesimuleringer, i AlphaZero-stil). Hver gang KI-en blir sterkere, spiller vi partiene på nytt og lager tallene og figurene på denne siden på nytt. Den kan ha vaner som skiller seg fra hvordan sterke menneskelige spillere spiller.</li>
-    <li>Med bare 48 partier med sterk KI er forskjeller på noen få prosent innenfor feilmarginen. Denne siden tar bare med tendenser med store forskjeller.</li>
+    <li>Den sterke KI-en er den samme KI-en som "Sterkest" på spillesiden (Sharakusonne e9-h384-060000, tatt i bruk 2026-12-01: en dyplærings-KI laget av kuboyoo: et Transformer-nettverk som gir en policy og en verdi + søk, i AlphaZero-stil. Dataene her kommer fra partiene den spilte mot seg selv for ny trening (800 eller 160 søkesimuleringer per trekk, med litt variasjon i de første 12 trekkene)). Hver gang KI-en blir sterkere, spiller vi partiene på nytt og lager tallene og figurene på denne siden på nytt. Den kan ha vaner som skiller seg fra hvordan sterke menneskelige spillere spiller.</li>
+    <li>Med bare 1191 partier med sterk KI er forskjeller på noen få prosent innenfor feilmarginen. Denne siden tar bare med tendenser med store forskjeller.</li>
     <li>Regler: grunnspillet, to spillere, bønder gir 3 poeng per fullført by (3. utgave).</li>
     <li>For å gjenskape: registrer med <code>scripts/record_habits.py</code>, summer med <code>scripts/summarize_habits.py</code>, og bygg denne siden med <code>scripts/pick_examples.py</code> og <code>scripts/build_tips_page.py</code>.</li>
   </ul></div></details></aside>

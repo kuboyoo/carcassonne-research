@@ -245,11 +245,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <header class="hero">
   <span class="eyebrow">Carcassonne · Jogo básico · Dois jogadores</span>
   <h1>Onde uma IA forte <span class="accent">coloca suas figuras</span></h1>
-  <p class="lede">Pusemos a IA mais forte disponível hoje (Sharakusonne e9-h384-060000, adotada em 2026-12-01; a mesma IA "Mais forte" da página de jogo) para jogar 48 partidas contra si mesma e registramos cada jogada. Para comparar, usamos "uma IA que só escolhe a jogada que marca mais pontos neste turno" (a IA gananciosa abaixo). A IA forte escolheu a mesma jogada que a IA gananciosa só 17% das vezes. Os outros 83% das jogadas estão cheios de lições que um iniciante pode copiar.</p>
+  <p class="lede">Pusemos a IA mais forte disponível hoje (Sharakusonne e9-h384-060000, adotada em 2026-12-01; a mesma IA "Mais forte" da página de jogo) para jogar 1191 partidas contra si mesma e registramos cada jogada. Para comparar, usamos "uma IA que só escolhe a jogada que marca mais pontos neste turno" (a IA gananciosa abaixo). A IA forte escolheu a mesma jogada que a IA gananciosa só 16% das vezes. Os outros 84% das jogadas estão cheios de lições que um iniciante pode copiar.</p>
   <ul class="method">
-    <li>IA forte contra si mesma: <b>48</b> partidas</li>
+    <li>IA forte contra si mesma: <b>1191</b> partidas</li>
     <li>IA gananciosa contra si mesma: <b>200</b> partidas</li>
-    <li>Pontuação média por jogador: <b>92</b> (IA gananciosa: <b>79</b>)</li>
+    <li>Pontuação média por jogador: <b>89</b> (IA gananciosa: <b>79</b>)</li>
   </ul>
 </header>
 <p class="hubhint">Escolha um tema</p>
@@ -263,7 +263,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 
 <section class="group" id="tiles">
   <h2><span class="tag">Peças</span>Onde colocá-las</h2>
-  <p class="intro">A IA forte não só prolonga as próprias construções; ela também se envolve nas do adversário. Colocou uma peça encostada numa construção do adversário em 13% dos turnos, contra 11% da IA gananciosa.</p>
+  <p class="intro">A IA forte não só prolonga as próprias construções; ela também se envolve nas do adversário. Colocou uma peça encostada numa construção do adversário em 16% dos turnos, contra 11% da IA gananciosa.</p>
 
   <ol class="ucards"><li><a class="ucard" href="ai_tips/merge.html"><span class="n">6</span><span class="t">Junte-se à cidade grande do adversário e divida-a</span><span class="ar" aria-hidden="true">›</span></a></li><li><a class="ucard" href="ai_tips/block.html"><span class="n">7</span><span class="t">Torne impossível completar a cidade do adversário<span class="adv">Avançado</span></span><span class="ar" aria-hidden="true">›</span></a></li><li><a class="ucard" href="ai_tips/monastery.html"><span class="n">8</span><span class="t">Preencha você mesmo em volta do seu mosteiro e busque os 9</span><span class="ar" aria-hidden="true">›</span></a></li></ol>
 </section>
@@ -288,8 +288,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 </section>
 
 <aside class="note"><details class="umore ufold"><summary><span class="h2">Sobre os números desta página</span></summary><div class="in"><ul>
-    <li>A IA forte é a mesma IA "Mais forte" da página de jogo (Sharakusonne e9-h384-060000, adotada em 2026-12-01: uma IA de aprendizado profundo criada por kuboyoo: uma rede Transformer que produz uma política e um valor + 3.200 simulações de busca, no estilo AlphaZero). Cada vez que a IA fica mais forte, repetimos as partidas e refazemos os números e diagramas desta página. Ela pode ter hábitos diferentes de como jogam pessoas fortes.</li>
-    <li>Com só 48 partidas da IA forte, diferenças de poucos por cento estão dentro da margem de erro. Esta página trata só de tendências com grandes diferenças.</li>
+    <li>A IA forte é a mesma IA "Mais forte" da página de jogo (Sharakusonne e9-h384-060000, adotada em 2026-12-01: uma IA de aprendizado profundo criada por kuboyoo: uma rede Transformer que produz política e valor + busca, no estilo AlphaZero. Os registros aqui vêm das partidas dela contra si mesma para retreinamento (800 ou 160 simulações de busca por jogada, com alguma variedade nas 12 primeiras jogadas)). Cada vez que a IA fica mais forte, repetimos as partidas e refazemos os números e diagramas desta página. Ela pode ter hábitos diferentes de como jogam pessoas fortes.</li>
+    <li>Com só 1191 partidas da IA forte, diferenças de poucos por cento estão dentro da margem de erro. Esta página trata só de tendências com grandes diferenças.</li>
     <li>Regras: jogo básico, dois jogadores, camponeses marcam 3 pontos por cidade completada (3ª edição).</li>
     <li>Para reproduzir: registre com <code>scripts/record_habits.py</code>, agregue com <code>scripts/summarize_habits.py</code> e gere esta página com <code>scripts/pick_examples.py</code> e <code>scripts/build_tips_page.py</code>.</li>
   </ul></div></details></aside>

@@ -24,7 +24,6 @@
  "最強設定のAI": "najsilnejšie nastavenie AI",
  "シャラクソンヌ": "Sharakusonne",
  "学習した評価関数＋モンテカルロ木探索12000回＋10手の先読み＋自分の次の手まで読む選び直し": "naučená hodnotiaca funkcia + 12 000 simulácií prehľadávania stromu Monte Carlo + 10 ťahov dopredu + záverečná kontrola najlepších kandidátov, ktorá skúma najlepšiu odpoveď súpera aj vlastný ďalší ťah, spriemerovaná cez kartičky, ktoré sa môžu potiahnuť",
- "kuboyoo さんが作った深層学習のAI。方策と価値を出す Transformer の網＋探索3200回の AlphaZero 型": "AI s hlbokým učením, ktorú vytvoril kuboyoo: sieť Transformer, ktorá vracia stratégiu a hodnotu + 3 200 simulácií prehľadávania, v štýle AlphaZero",
  "手持ちミープル数の推移": "Figúrky v zásobe počas partie",
  "山札の残り枚数（左が序盤）": "Zvyšné kartičky v kôpke (otvorenie vľavo)",
  "強いAI": "Silná AI",
@@ -34,5 +33,6 @@
  "点": "b.",
  "手": "ťahy",
  "勝った側と負けた側の、得点源ごとの平均点": "Priemerné body podľa zdroja u víťaza a porazeného",
- "ミープルが戻るまでの手番数": "Ťahy do návratu figúrky"
+ "ミープルが戻るまでの手番数": "Ťahy do návratu figúrky",
+ "kuboyoo さんが作った深層学習のAI。方策と価値を出す Transformer の網＋探索の AlphaZero 型。ここでは学び直し用の自己対戦の記録を使っています（1手 800回か160回の探索、最初の12手は少しばらつかせる）": "AI s hlbokým učením, ktorú vytvoril kuboyoo: sieť Transformer, ktorá vracia stratégiu (policy) a hodnotu, + prehľadávanie v štýle AlphaZero. Záznamy tu pochádzajú z jej partií samej so sebou určených na ďalšie učenie (800 alebo 160 simulácií prehľadávania na ťah, prvých 12 ťahov s istou rozmanitosťou)"
 }

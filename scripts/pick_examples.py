@@ -24,7 +24,7 @@ KIND_JA = {"C": "都市", "R": "道", "F": "草原（農民）", "M": "修道院
 
 
 def render_after(game, ply, extra_labels=(), radius=2):
-    deck = State.new_game(game["seed"]).deck
+    deck = game.get("deck") or State.new_game(game["seed"]).deck
     st, meeples = replay(deck, game["history"], ply + 1)
     x, y = game["history"][ply][:2]
     return board_svg(
@@ -34,7 +34,7 @@ def render_after(game, ply, extra_labels=(), radius=2):
 
 def render_ghost(game, ply, radius=2):
     """着手直前の盤面に、AIが置いたタイルを枠付きで重ねて描く（直後に回収されるミープルも見える）。"""
-    deck = State.new_game(game["seed"]).deck
+    deck = game.get("deck") or State.new_game(game["seed"]).deck
     st, meeples = replay(deck, game["history"], ply)
     x, y, _, vi, _ = game["history"][ply]
     return board_svg(
@@ -43,7 +43,7 @@ def render_ghost(game, ply, radius=2):
 
 
 def render_before(game, ply, radius=2):
-    deck = State.new_game(game["seed"]).deck
+    deck = game.get("deck") or State.new_game(game["seed"]).deck
     st, meeples = replay(deck, game["history"], ply)
     x, y = game["history"][ply][:2]
     return st, meeples, (x, y)
@@ -91,7 +91,7 @@ def pick(games):
                 any(b["owner"] == "opp" and b["kind"] == "C" for b in m["newly_blocked"])
                 and 12 < m["left"] < 50
             ):
-                deck = State.new_game(g["seed"]).deck
+                deck = g.get("deck") or State.new_game(g["seed"]).deck
                 st, _ = replay(deck, g["history"], m["ply"] + 1)
                 x, y = g["history"][m["ply"]][:2]
                 holes = [c for c in dead_cells(st) if abs(c[0] - x) + abs(c[1] - y) == 1]
@@ -119,7 +119,7 @@ def pick(games):
                 and m["left"] > 15
             ):
                 continue
-            deck = State.new_game(g["seed"]).deck
+            deck = g.get("deck") or State.new_game(g["seed"]).deck
             st, meeples = replay(deck, g["history"], m["ply"] + 1)
             x, y = g["history"][m["ply"]][:2]
             near = [q for q in meeples if abs(q["x"] - x) <= 2 and abs(q["y"] - y) <= 2]

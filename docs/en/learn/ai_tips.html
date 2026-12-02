@@ -245,11 +245,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <header class="hero">
   <span class="eyebrow">Carcassonne · Base game · Two players</span>
   <h1>Where a strong AI <span class="accent">places its pieces</span></h1>
-  <p class="lede">We had the strongest AI available today (Sharakusonne e9-h384-060000, adopted 2026-12-01; the same AI as "Strongest" on the play page) play 48 games against itself and recorded every move. For comparison we used "an AI that just picks the move scoring the most points this turn" (the greedy AI below). The strong AI chose the same move as the greedy AI only 17% of the time. The other 83% of moves are full of tips a beginner can copy.</p>
+  <p class="lede">We had the strongest AI available today (Sharakusonne e9-h384-060000, adopted 2026-12-01; the same AI as "Strongest" on the play page) play 1191 games against itself and recorded every move. For comparison we used "an AI that just picks the move scoring the most points this turn" (the greedy AI below). The strong AI chose the same move as the greedy AI only 16% of the time. The other 84% of moves are full of tips a beginner can copy.</p>
   <ul class="method">
-    <li>Strong AI vs itself: <b>48</b> games</li>
+    <li>Strong AI vs itself: <b>1191</b> games</li>
     <li>Greedy AI vs itself: <b>200</b> games</li>
-    <li>Average score per player: <b>92</b> (greedy AI: <b>79</b>)</li>
+    <li>Average score per player: <b>89</b> (greedy AI: <b>79</b>)</li>
   </ul>
 </header>
 <p class="hubhint">Pick a topic to read</p>
@@ -263,7 +263,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 
 <section class="group" id="tiles">
   <h2><span class="tag">Tiles</span>Where to place them</h2>
-  <p class="intro">The strong AI doesn't just extend its own features; it also gets involved with its opponent's. It placed a tile touching an opponent's feature on 13% of turns, versus 11% for the greedy AI.</p>
+  <p class="intro">The strong AI doesn't just extend its own features; it also gets involved with its opponent's. It placed a tile touching an opponent's feature on 16% of turns, versus 11% for the greedy AI.</p>
 
   <ol class="ucards"><li><a class="ucard" href="ai_tips/merge.html"><span class="n">6</span><span class="t">Join your opponent's big city and share it</span><span class="ar" aria-hidden="true">›</span></a></li><li><a class="ucard" href="ai_tips/block.html"><span class="n">7</span><span class="t">Make your opponent's city uncompletable<span class="adv">Advanced</span></span><span class="ar" aria-hidden="true">›</span></a></li><li><a class="ucard" href="ai_tips/monastery.html"><span class="n">8</span><span class="t">Fill around your monastery yourself and go for 9</span><span class="ar" aria-hidden="true">›</span></a></li></ol>
 </section>
@@ -288,8 +288,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 </section>
 
 <aside class="note"><details class="umore ufold"><summary><span class="h2">About the numbers on this page</span></summary><div class="in"><ul>
-    <li>The strong AI is the same AI as "Strongest" on the play page (Sharakusonne e9-h384-060000, adopted 2026-12-01: a deep-learning AI made by kuboyoo: a Transformer network that outputs a policy and a value + 3,200 search simulations, AlphaZero style). Each time the AI gets stronger, we replay the games and rebuild the numbers and diagrams on this page. It may have habits that differ from how strong human players play.</li>
-    <li>With only 48 strong-AI games, differences of a few percent are within the margin of error. This page covers only trends with large differences.</li>
+    <li>The strong AI is the same AI as "Strongest" on the play page (Sharakusonne e9-h384-060000, adopted 2026-12-01: a deep-learning AI made by kuboyoo: a Transformer network that outputs a policy and a value + search, AlphaZero style. The records here come from its self-play games for retraining (800 or 160 search simulations per move, with some variety in the first 12 moves)). Each time the AI gets stronger, we replay the games and rebuild the numbers and diagrams on this page. It may have habits that differ from how strong human players play.</li>
+    <li>With only 1191 strong-AI games, differences of a few percent are within the margin of error. This page covers only trends with large differences.</li>
     <li>Rules: base game, two players, farmers score 3 points per completed city (3rd edition).</li>
     <li>To reproduce: record with <code>scripts/record_habits.py</code>, aggregate with <code>scripts/summarize_habits.py</code>, and build this page with <code>scripts/pick_examples.py</code> and <code>scripts/build_tips_page.py</code>.</li>
   </ul></div></details></aside>

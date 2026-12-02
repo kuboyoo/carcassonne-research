@@ -34,7 +34,7 @@ def mean(xs):
 
 def meeple_lives(game: dict) -> list[dict]:
     """棋譜を再生し、置いたミープル1個ごとに (種別, 置いた時の残り枚数, 拘束手数, 得点) を返す。"""
-    st = State(State.new_game(game["seed"]).deck)
+    st = State(game.get("deck") or State.new_game(game["seed"]).deck)
     got: dict[int, list[int]] = {}
     orig = State._award
 
@@ -133,7 +133,7 @@ def last_turns(games: list[dict], lives: list[dict]) -> dict:
         for g in games
         if "history" in g
         for k in final_turn_skips(
-            State(State.new_game(g["seed"]).deck),
+            State(g.get("deck") or State.new_game(g["seed"]).deck),
             [Move(x, y, v, pc) for x, y, _t, v, pc in g["history"]],
         ).values()
     ]

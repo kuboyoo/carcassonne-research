@@ -24,7 +24,6 @@
  "最強設定のAI": "den starkaste AI-inställningen",
  "シャラクソンヌ": "Sharakusonne",
  "学習した評価関数＋モンテカルロ木探索12000回＋10手の先読み＋自分の次の手まで読む選び直し": "en inlärd värderingsfunktion + 12 000 simuleringar med Monte Carlo-trädsökning + 10 drags framförhållning + en slutkontroll av de bästa kandidaterna som läser motståndarens bästa svar och det egna nästa draget, i genomsnitt över de brickor som kan dras",
- "kuboyoo さんが作った深層学習のAI。方策と価値を出す Transformer の網＋探索3200回の AlphaZero 型": "en djupinlärnings-AI gjord av kuboyoo: ett Transformer-nätverk som ger en policy och ett värde + 3 200 söksimuleringar, i AlphaZero-stil",
  "手持ちミープル数の推移": "Meeples i handen under partiet",
  "山札の残り枚数（左が序盤）": "Brickor kvar i påsen (öppningen till vänster)",
  "強いAI": "Stark AI",
@@ -34,5 +33,6 @@
  "点": "p",
  "手": "turer",
  "勝った側と負けた側の、得点源ごとの平均点": "Genomsnittliga poäng per källa för vinnare och förlorare",
- "ミープルが戻るまでの手番数": "Turer tills en meeple kommer tillbaka"
+ "ミープルが戻るまでの手番数": "Turer tills en meeple kommer tillbaka",
+ "kuboyoo さんが作った深層学習のAI。方策と価値を出す Transformer の網＋探索の AlphaZero 型。ここでは学び直し用の自己対戦の記録を使っています（1手 800回か160回の探索、最初の12手は少しばらつかせる）": "en djupinlärnings-AI gjord av kuboyoo: ett Transformer-nätverk som ger en policy och ett värde + sökning, i AlphaZero-stil. Protokollen här kommer från dess partier mot sig själv för omträning (800 eller 160 söksimuleringar per drag, med lite variation i de första 12 dragen)"
 }

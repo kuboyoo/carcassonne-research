@@ -662,15 +662,15 @@ def failed_claims(st: dict) -> list[str]:
     if sg and not sg[0]["upset"] < 0.25:
         bad.append("標準が目先の点だけのAIに負けるのは少しだけ")
     sim = {k["komi"]: k["score"] for k in st["fairness"]["komi_sim"]}
-    if not (sim[3] > 0.51 and sim[5] < 0.49):
-        bad.append("試算で3点では足りず、5点では後手が有利")
+    if not (sim[2] > 0.51 and 0.49 <= sim[3] <= 0.51 and sim[4] < 0.49):
+        bad.append("試算で2点では足りず、3点でほぼ五分、4点では後手が少し有利（9節）")
     tie = {k["komi"]: k["tie_second"] for k in st["fairness"]["komi_sim"]}
     if not (fp["tie_second"] > 0.53 and fp["tie_second_ci"][0] > 0.5):
         bad.append("同点を後手勝ちにしても先手がはっきり有利（9節）")
     if not 0 < fp["score"] - fp["tie_second"] < 0.02:
         bad.append("同点を後手勝ちにしても先手の勝率は約1ポイントしか下がらない（9節）")
-    if not (0.5 < tie[3] < 0.53 and 0.47 < tie[4] < 0.5):
-        bad.append("同点を後手勝ちにしたうえで3〜4点あげるとほぼ五分（9節）")
+    if not (0.5 < tie[2] < 0.53 and 0.47 < tie[3] < 0.5):
+        bad.append("同点を後手勝ちにしたうえで2〜3点あげるとほぼ五分（9節）")
     k4, t70 = fair(st, "komi4"), fair(st, "tiles70")
     if k4 is None or not balanced(k4):
         bad.append("コミ4点で先後の差が誤差の範囲に収まる（9節の「学び」）")
@@ -716,7 +716,9 @@ def texts(st: dict, lang: str) -> dict[str, str]:
         "ai": st["ai"]["name"],
         "date": st["ai"]["date"],
         "games": f"{fp['games']:,}",
-        "decks": f"{dl['pairs']:,}",
+        "legacy_ai": st["legacy"]["ai"]["name"],
+        "legacy_games": f"{st['legacy']['first_player']['games']:,}",
+        "legacy_decks": f"{dl['pairs']:,}",
         "fp_score": pct(fp["score"]),
         "fp_diff": f"{fp['mean_diff']:+.1f}",
         "fp_se": f"{fp['se_diff']:.1f}",
@@ -845,7 +847,7 @@ def texts(st: dict, lang: str) -> dict[str, str]:
     t["tie_fp"] = f"<b>{pct(fp['tie_second'])}</b>"
     t["tie_base"] = pct(fp["score"])
     t["tie_drop"] = f"{(fp['score'] - fp['tie_second']) * 100:.1f}"
-    t["tie_k3"], t["tie_k4"] = pct(tie[3]), pct(tie[4])
+    t["tie_k2"], t["tie_k3"] = pct(tie[2]), pct(tie[3])
     t["fair_games"] = f"{min(r['games'] for r in st['fairness']['played']):,}"
     eg = st["endgame"]
     a, bl = eg["all"], eg["by_lead"]
@@ -874,6 +876,19 @@ def texts(st: dict, lang: str) -> dict[str, str]:
     return t
 
 
+def with_legacy(st: dict) -> dict:
+    """シャラクソンヌの自己対戦で集計したとき（summarize_game_stats.py --deep）、山札の運・強さ別の対戦・
+    ルールを変えた対局は前のAI（線形の評価の「標準」）の測定を使う。"""
+    if "legacy" not in st:
+        return st
+    old = st["legacy"]
+    return st | {
+        "deck_luck": old["deck_luck"],
+        "ladder": old["ladder"],
+        "fairness": {"played": old["fairness"]["played"], "komi_sim": st["fairness"]["komi_sim"]},
+    }
+
+
 def fill(html: str, t: dict) -> str:
     for key, val in t.items():
         html = html.replace("{{" + key + "}}", val)
@@ -886,6 +901,7 @@ def fill(html: str, t: dict) -> str:
 def main() -> None:
     st = json.loads(STATS.read_text(encoding="utf-8"))
     st["endgame"] = json.loads(ENDGAME.read_text(encoding="utf-8"))
+    st = with_legacy(st)
     check_claims(st)
     tpl = (ROOT / "web" / "stats_template.html").read_text(encoding="utf-8")
     base = (

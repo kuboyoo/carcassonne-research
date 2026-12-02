@@ -245,11 +245,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <header class="hero">
   <span class="eyebrow">Carcassonne · Osnovna igra · Dva igralca</span>
   <h1>Kam močna UI <span class="accent">postavlja svoje figure</span></h1>
-  <p class="lede">Najmočnejšo trenutno UI (Sharakusonne e9-h384-060000, sprejeta 2026-12-01; ista UI kot "Najmočnejša" na strani za igro) smo pustili odigrati 48 partij proti sebi in zapisali vsako potezo. Za primerjavo smo uporabili "UI, ki le izbere potezo z največ točkami v tej potezi" (v nadaljevanju požrešna UI). Močna UI je izbrala isto potezo kot požrešna UI le v 17 % primerov. Preostalih 83 % potez je polnih nasvetov, ki jih začetnik lahko posnema.</p>
+  <p class="lede">Najmočnejšo trenutno UI (Sharakusonne e9-h384-060000, sprejeta 2026-12-01; ista UI kot "Najmočnejša" na strani za igro) smo pustili odigrati 1191 partij proti sebi in zapisali vsako potezo. Za primerjavo smo uporabili "UI, ki le izbere potezo z največ točkami v tej potezi" (v nadaljevanju požrešna UI). Močna UI je izbrala isto potezo kot požrešna UI le v 16 % primerov. Preostalih 84 % potez je polnih nasvetov, ki jih začetnik lahko posnema.</p>
   <ul class="method">
-    <li>Močna UI proti sebi: <b>48</b> partij</li>
+    <li>Močna UI proti sebi: <b>1191</b> partij</li>
     <li>Požrešna UI proti sebi: <b>200</b> partij</li>
-    <li>Povprečne točke na igralca: <b>92</b> (požrešna UI: <b>79</b>)</li>
+    <li>Povprečne točke na igralca: <b>89</b> (požrešna UI: <b>79</b>)</li>
   </ul>
 </header>
 <p class="hubhint">Izberite temo</p>
@@ -263,7 +263,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 
 <section class="group" id="tiles">
   <h2><span class="tag">Ploščice</span>Kam jih položiti</h2>
-  <p class="intro">Močna UI ne le podaljšuje svojih elementov, temveč se vmešava tudi v nasprotnikove. Ploščico ob nasprotnikov element je položila v 13 % potez, požrešna UI pa v 11 %.</p>
+  <p class="intro">Močna UI ne le podaljšuje svojih elementov, temveč se vmešava tudi v nasprotnikove. Ploščico ob nasprotnikov element je položila v 16 % potez, požrešna UI pa v 11 %.</p>
 
   <ol class="ucards"><li><a class="ucard" href="ai_tips/merge.html"><span class="n">6</span><span class="t">Pridružite se velikemu nasprotnikovemu mestu in si ga delite</span><span class="ar" aria-hidden="true">›</span></a></li><li><a class="ucard" href="ai_tips/block.html"><span class="n">7</span><span class="t">Naredite nasprotnikovo mesto nedokončljivo<span class="adv">Zahtevno</span></span><span class="ar" aria-hidden="true">›</span></a></li><li><a class="ucard" href="ai_tips/monastery.html"><span class="n">8</span><span class="t">Okolico samostana zapolnite sami in ciljajte na 9</span><span class="ar" aria-hidden="true">›</span></a></li></ol>
 </section>
@@ -288,8 +288,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 </section>
 
 <aside class="note"><details class="umore ufold"><summary><span class="h2">O številkah na tej strani</span></summary><div class="in"><ul>
-    <li>Močna UI je ista UI kot "Najmočnejša" na strani za igro (Sharakusonne e9-h384-060000, sprejeta 2026-12-01: UI z globokim učenjem, ki jo je ustvaril kuboyoo: mreža Transformer, ki vrača politiko in vrednost, + 3.200 simulacij iskanja, v slogu AlphaZero). Vsakič, ko se UI okrepi, partije ponovno odigramo in na novo izdelamo številke in slike na tej strani. Lahko ima navade, ki se razlikujejo od igre močnih človeških igralcev.</li>
-    <li>Ker je partij močne UI le 48, so razlike nekaj odstotkov v mejah napake. Ta stran obravnava le trende z velikimi razlikami.</li>
+    <li>Močna UI je ista UI kot "Najmočnejša" na strani za igro (Sharakusonne e9-h384-060000, sprejeta 2026-12-01: UI z globokim učenjem, ki jo je izdelal kuboyoo: omrežje Transformer, ki da politiko in vrednost, + iskanje, v slogu AlphaZero. Zapisi tukaj izvirajo iz njenih partij proti sebi za ponovno učenje (800 ali 160 simulacij iskanja na potezo, z nekaj raznolikosti v prvih 12 potezah)). Vsakič, ko se UI okrepi, partije ponovno odigramo in na novo izdelamo številke in slike na tej strani. Lahko ima navade, ki se razlikujejo od igre močnih človeških igralcev.</li>
+    <li>Ker je partij močne UI le 1191, so razlike nekaj odstotkov v mejah napake. Ta stran obravnava le trende z velikimi razlikami.</li>
     <li>Pravila: osnovna igra, dva igralca, kmetje dobijo 3 točke za vsako dokončano mesto (3. izdaja).</li>
     <li>Ponovitev: zapis s <code>scripts/record_habits.py</code>, povzemanje s <code>scripts/summarize_habits.py</code>, izdelava te strani s <code>scripts/pick_examples.py</code> in <code>scripts/build_tips_page.py</code>.</li>
   </ul></div></details></aside>

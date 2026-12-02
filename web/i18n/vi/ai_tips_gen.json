@@ -24,7 +24,6 @@
  "最強設定のAI": "thiết lập AI mạnh nhất",
  "シャラクソンヌ": "Sharakusonne",
  "学習した評価関数＋モンテカルロ木探索12000回＋10手の先読み＋自分の次の手まで読む選び直し": "hàm đánh giá đã học + 12.000 lần mô phỏng tìm kiếm cây Monte Carlo + nhìn trước 10 nước + bước kiểm tra cuối các ứng viên hàng đầu, đọc nước đáp tốt nhất của đối thủ và nước tiếp theo của chính mình, lấy trung bình trên các mảnh có thể rút",
- "kuboyoo さんが作った深層学習のAI。方策と価値を出す Transformer の網＋探索3200回の AlphaZero 型": "AI học sâu do kuboyoo tạo: mạng Transformer xuất ra chính sách và giá trị + 3.200 lần mô phỏng tìm kiếm, kiểu AlphaZero",
  "手持ちミープル数の推移": "Số meeple trong tay qua từng giai đoạn",
  "山札の残り枚数（左が序盤）": "Số mảnh còn lại trong túi (khai cuộc ở bên trái)",
  "強いAI": "AI mạnh",
@@ -34,5 +33,6 @@
  "点": "điểm",
  "手": "lượt",
  "勝った側と負けた側の、得点源ごとの平均点": "Điểm trung bình theo nguồn của bên thắng và bên thua",
- "ミープルが戻るまでの手番数": "Số lượt đến khi meeple trở về"
+ "ミープルが戻るまでの手番数": "Số lượt đến khi meeple trở về",
+ "kuboyoo さんが作った深層学習のAI。方策と価値を出す Transformer の網＋探索の AlphaZero 型。ここでは学び直し用の自己対戦の記録を使っています（1手 800回か160回の探索、最初の12手は少しばらつかせる）": "một AI học sâu do kuboyoo tạo: mạng Transformer xuất ra chính sách và giá trị + tìm kiếm, theo kiểu AlphaZero. Các biên bản ở đây lấy từ những ván tự đấu của nó để huấn luyện lại (800 hoặc 160 lần mô phỏng tìm kiếm mỗi nước, có chút đa dạng trong 12 nước đầu)"
 }

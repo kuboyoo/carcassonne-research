@@ -245,11 +245,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <header class="hero">
   <span class="eyebrow">Carcassonne · Základní hra · Dva hráči</span>
   <h1>Kam silná AI <span class="accent">umisťuje své figurky</span></h1>
-  <p class="lede">Nejsilnější dnes dostupnou AI (Sharakusonne e9-h384-060000, nasazeno 2026-12-01; stejnou AI jako "Nejsilnější" na stránce pro hru) jsme nechali sehrát 48 partií proti sobě a zaznamenali každý tah. Pro srovnání jsme použili "AI, která prostě volí tah s nejvíce body v tomto tahu" (níže hladová AI). Silná AI zvolila stejný tah jako hladová AI jen v 17 % případů. Zbylých 83 % tahů je plných tipů, které může začátečník převzít.</p>
+  <p class="lede">Nejsilnější dnes dostupnou AI (Sharakusonne e9-h384-060000, nasazeno 2026-12-01; stejnou AI jako "Nejsilnější" na stránce pro hru) jsme nechali sehrát 1191 partií proti sobě a zaznamenali každý tah. Pro srovnání jsme použili "AI, která prostě volí tah s nejvíce body v tomto tahu" (níže hladová AI). Silná AI zvolila stejný tah jako hladová AI jen v 16 % případů. Zbylých 84 % tahů je plných tipů, které může začátečník převzít.</p>
   <ul class="method">
-    <li>Silná AI proti sobě: <b>48</b> partií</li>
+    <li>Silná AI proti sobě: <b>1191</b> partií</li>
     <li>Hladová AI proti sobě: <b>200</b> partií</li>
-    <li>Průměrné skóre na hráče: <b>92</b> (hladová AI: <b>79</b>)</li>
+    <li>Průměrné skóre na hráče: <b>89</b> (hladová AI: <b>79</b>)</li>
   </ul>
 </header>
 <p class="hubhint">Vyberte téma ke čtení</p>
@@ -263,7 +263,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 
 <section class="group" id="tiles">
   <h2><span class="tag">Karty</span>Kam je pokládat</h2>
-  <p class="intro">Silná AI jen nerozšiřuje své stavby; zapojuje se i do soupeřových. Kartu dotýkající se soupeřovy stavby položila v 13 % tahů, zatímco hladová AI v 11 %.</p>
+  <p class="intro">Silná AI jen nerozšiřuje své stavby; zapojuje se i do soupeřových. Kartu dotýkající se soupeřovy stavby položila v 16 % tahů, zatímco hladová AI v 11 %.</p>
 
   <ol class="ucards"><li><a class="ucard" href="ai_tips/merge.html"><span class="n">6</span><span class="t">Připojte se k velkému soupeřovu městu a dělte se o něj</span><span class="ar" aria-hidden="true">›</span></a></li><li><a class="ucard" href="ai_tips/block.html"><span class="n">7</span><span class="t">Znemožněte uzavření soupeřova města<span class="adv">Pokročilé</span></span><span class="ar" aria-hidden="true">›</span></a></li><li><a class="ucard" href="ai_tips/monastery.html"><span class="n">8</span><span class="t">Zaplňte okolí svého kláštera sami a jděte po 9 bodech</span><span class="ar" aria-hidden="true">›</span></a></li></ol>
 </section>
@@ -288,8 +288,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 </section>
 
 <aside class="note"><details class="umore ufold"><summary><span class="h2">O číslech na této stránce</span></summary><div class="in"><ul>
-    <li>Silná AI je stejná AI jako "Nejsilnější" na stránce pro hru (Sharakusonne e9-h384-060000, nasazeno 2026-12-01: AI s hlubokým učením od autora kuboyoo: síť Transformer, která vrací strategii (policy) a hodnotu, + 3 200 simulací prohledávání, ve stylu AlphaZero). Pokaždé, když AI zesílí, partie znovu odehrajeme a čísla i obrázky na této stránce sestavíme znovu. Může mít zvyky, které se liší od hry silných lidských hráčů.</li>
-    <li>Při pouhých 48 partiích silné AI jsou rozdíly několika procent v rámci statistické chyby. Tato stránka uvádí jen trendy s velkými rozdíly.</li>
+    <li>Silná AI je stejná AI jako "Nejsilnější" na stránce pro hru (Sharakusonne e9-h384-060000, nasazeno 2026-12-01: AI s hlubokým učením, kterou vytvořil kuboyoo: síť Transformer, která vrací strategii (policy) a hodnotu, + prohledávání ve stylu AlphaZero. Záznamy zde pocházejí z jejích partií sama se sebou určených k dalšímu učení (800 nebo 160 simulací prohledávání na tah, prvních 12 tahů s jistou rozmanitostí)). Pokaždé, když AI zesílí, partie znovu odehrajeme a čísla i obrázky na této stránce sestavíme znovu. Může mít zvyky, které se liší od hry silných lidských hráčů.</li>
+    <li>Při pouhých 1191 partiích silné AI jsou rozdíly několika procent v rámci statistické chyby. Tato stránka uvádí jen trendy s velkými rozdíly.</li>
     <li>Pravidla: základní hra, dva hráči, sedláci získávají 3 body za každé uzavřené město (3. vydání).</li>
     <li>Postup pro zopakování: zaznamenat pomocí <code>scripts/record_habits.py</code>, shrnout pomocí <code>scripts/summarize_habits.py</code> a tuto stránku sestavit pomocí <code>scripts/pick_examples.py</code> a <code>scripts/build_tips_page.py</code>.</li>
   </ul></div></details></aside>

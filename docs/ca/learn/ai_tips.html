@@ -245,11 +245,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <header class="hero">
   <span class="eyebrow">Carcassonne · Joc bàsic · Dos jugadors</span>
   <h1>On col·loca <span class="accent">les peces una IA forta</span></h1>
-  <p class="lede">Hem fet jugar la IA més forta disponible avui (Sharakusonne e9-h384-060000, adoptada el 2026-12-01; la mateixa IA que "La més forta" de la pàgina de joc) 48 partides contra ella mateixa i n’hem registrat totes les jugades. Per comparar, hem fet servir "una IA que només tria la jugada que fa més punts aquest torn" (la IA golafre, més avall). La IA forta va triar la mateixa jugada que la IA golafre només el 17% de les vegades. L’altre 83% de jugades és ple de consells que un principiant pot copiar.</p>
+  <p class="lede">Hem fet jugar la IA més forta disponible avui (Sharakusonne e9-h384-060000, adoptada el 2026-12-01; la mateixa IA que "La més forta" de la pàgina de joc) 1191 partides contra ella mateixa i n’hem registrat totes les jugades. Per comparar, hem fet servir "una IA que només tria la jugada que fa més punts aquest torn" (la IA golafre, més avall). La IA forta va triar la mateixa jugada que la IA golafre només el 16% de les vegades. L’altre 84% de jugades és ple de consells que un principiant pot copiar.</p>
   <ul class="method">
-    <li>IA forta contra ella mateixa: <b>48</b> partides</li>
+    <li>IA forta contra ella mateixa: <b>1191</b> partides</li>
     <li>IA golafre contra ella mateixa: <b>200</b> partides</li>
-    <li>Puntuació mitjana per jugador: <b>92</b> (IA golafre: <b>79</b>)</li>
+    <li>Puntuació mitjana per jugador: <b>89</b> (IA golafre: <b>79</b>)</li>
   </ul>
 </header>
 <p class="hubhint">Trieu un tema</p>
@@ -263,7 +263,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 
 <section class="group" id="tiles">
   <h2><span class="tag">Peces</span>On col·locar-les</h2>
-  <p class="intro">La IA forta no només allarga les seves construccions; també es fica en les del rival. Va col·locar una peça tocant una construcció del rival en el 13% dels torns, davant del 11% de la IA golafre.</p>
+  <p class="intro">La IA forta no només allarga les seves construccions; també es fica en les del rival. Va col·locar una peça tocant una construcció del rival en el 16% dels torns, davant del 11% de la IA golafre.</p>
 
   <ol class="ucards"><li><a class="ucard" href="ai_tips/merge.html"><span class="n">6</span><span class="t">Uniu-vos a la ciutat gran del rival i compartiu-la</span><span class="ar" aria-hidden="true">›</span></a></li><li><a class="ucard" href="ai_tips/block.html"><span class="n">7</span><span class="t">Feu que la ciutat del rival no es pugui completar<span class="adv">Avançat</span></span><span class="ar" aria-hidden="true">›</span></a></li><li><a class="ucard" href="ai_tips/monastery.html"><span class="n">8</span><span class="t">Ompliu vosaltres el voltant del monestir i aneu pels 9</span><span class="ar" aria-hidden="true">›</span></a></li></ol>
 </section>
@@ -288,8 +288,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 </section>
 
 <aside class="note"><details class="umore ufold"><summary><span class="h2">Sobre les xifres d’aquesta pàgina</span></summary><div class="in"><ul>
-    <li>La IA forta és la mateixa IA que "La més forta" de la pàgina de joc (Sharakusonne e9-h384-060000, adoptada el 2026-12-01: una IA d’aprenentatge profund feta per kuboyoo: una xarxa Transformer que dona una política i un valor + 3.200 simulacions de cerca, a l’estil AlphaZero). Cada vegada que la IA es fa més forta, tornem a jugar les partides i refem les xifres i els diagrames d’aquesta pàgina. Pot tenir hàbits diferents dels jugadors humans forts.</li>
-    <li>Amb només 48 partides de la IA forta, les diferències de pocs punts percentuals són dins el marge d’error. Aquesta pàgina només tracta tendències amb diferències grans.</li>
+    <li>La IA forta és la mateixa IA que "La més forta" de la pàgina de joc (Sharakusonne e9-h384-060000, adoptada el 2026-12-01: una IA d’aprenentatge profund creada per kuboyoo: una xarxa Transformer que dona una política i un valor + cerca, a l’estil d’AlphaZero. Els registres d’aquí provenen de les seves partides d’autojoc per tornar-la a entrenar (800 o 160 simulacions de cerca per jugada, amb una mica de variació en les primeres 12 jugades)). Cada vegada que la IA es fa més forta, tornem a jugar les partides i refem les xifres i els diagrames d’aquesta pàgina. Pot tenir hàbits diferents dels jugadors humans forts.</li>
+    <li>Amb només 1191 partides de la IA forta, les diferències de pocs punts percentuals són dins el marge d’error. Aquesta pàgina només tracta tendències amb diferències grans.</li>
     <li>Regles: joc bàsic, dos jugadors, els pagesos puntuen 3 punts per ciutat completada (3a edició).</li>
     <li>Per reproduir-ho: registreu amb <code>scripts/record_habits.py</code>, agregueu amb <code>scripts/summarize_habits.py</code> i genereu aquesta pàgina amb <code>scripts/pick_examples.py</code> i <code>scripts/build_tips_page.py</code>.</li>
   </ul></div></details></aside>

@@ -245,11 +245,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <header class="hero">
   <span class="eyebrow">Carcassonne · Peruspeli · Kaksi pelaajaa</span>
   <h1>Mihin vahva tekoäly <span class="accent">asettaa nappulansa</span></h1>
-  <p class="lede">Annoimme tämän hetken vahvimman tekoälyn (Sharakusonne e9-h384-060000, käyttöön 2026-12-01; sama tekoäly kuin pelisivun "Vahvin") pelata 48 peliä itseään vastaan ja tallensimme jokaisen siirron. Vertailukohtana käytimme "tekoälyä, joka valitsee vain tällä vuorolla eniten pisteitä tuottavan siirron" (alla ahne tekoäly). Vahva tekoäly valitsi saman siirron kuin ahne tekoäly vain 17 %:ssa tapauksista. Muut 83 % siirroista ovat täynnä vinkkejä, joita aloittelija voi matkia.</p>
+  <p class="lede">Annoimme tämän hetken vahvimman tekoälyn (Sharakusonne e9-h384-060000, käyttöön 2026-12-01; sama tekoäly kuin pelisivun "Vahvin") pelata 1191 peliä itseään vastaan ja tallensimme jokaisen siirron. Vertailukohtana käytimme "tekoälyä, joka valitsee vain tällä vuorolla eniten pisteitä tuottavan siirron" (alla ahne tekoäly). Vahva tekoäly valitsi saman siirron kuin ahne tekoäly vain 16 %:ssa tapauksista. Muut 84 % siirroista ovat täynnä vinkkejä, joita aloittelija voi matkia.</p>
   <ul class="method">
-    <li>Vahva tekoäly itseään vastaan: <b>48</b> peliä</li>
+    <li>Vahva tekoäly itseään vastaan: <b>1191</b> peliä</li>
     <li>Ahne tekoäly itseään vastaan: <b>200</b> peliä</li>
-    <li>Keskipisteet pelaajaa kohden: <b>92</b> (ahne tekoäly: <b>79</b>)</li>
+    <li>Keskipisteet pelaajaa kohden: <b>89</b> (ahne tekoäly: <b>79</b>)</li>
   </ul>
 </header>
 <p class="hubhint">Valitse luettava aihe</p>
@@ -263,7 +263,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 
 <section class="group" id="tiles">
   <h2><span class="tag">Laatat</span>Mihin ne asetetaan</h2>
-  <p class="intro">Vahva tekoäly ei vain jatka omia alueitaan, vaan sekaantuu myös vastustajan alueisiin. Se asetti laatan vastustajan aluetta koskettamaan 13 %:lla vuoroista, ahne tekoäly 11 %:lla.</p>
+  <p class="intro">Vahva tekoäly ei vain jatka omia alueitaan, vaan sekaantuu myös vastustajan alueisiin. Se asetti laatan vastustajan aluetta koskettamaan 16 %:lla vuoroista, ahne tekoäly 11 %:lla.</p>
 
   <ol class="ucards"><li><a class="ucard" href="ai_tips/merge.html"><span class="n">6</span><span class="t">Liity vastustajan suureen kaupunkiin ja jaa se</span><span class="ar" aria-hidden="true">›</span></a></li><li><a class="ucard" href="ai_tips/block.html"><span class="n">7</span><span class="t">Estä vastustajan kaupungin valmistuminen<span class="adv">Edistynyt</span></span><span class="ar" aria-hidden="true">›</span></a></li><li><a class="ucard" href="ai_tips/monastery.html"><span class="n">8</span><span class="t">Täytä luostarisi ympäristö itse ja tavoittele yhdeksää</span><span class="ar" aria-hidden="true">›</span></a></li></ol>
 </section>
@@ -288,8 +288,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 </section>
 
 <aside class="note"><details class="umore ufold"><summary><span class="h2">Tämän sivun luvuista</span></summary><div class="in"><ul>
-    <li>Vahva tekoäly on sama tekoäly kuin pelisivun "Vahvin" (Sharakusonne e9-h384-060000, käyttöön 2026-12-01: kuboyoon tekemä syväoppiva tekoäly: Transformer-verkko, joka tuottaa toimintapolitiikan ja arvon + 3 200 hakusimulaatiota, AlphaZero-tyyliin). Aina kun tekoäly vahvistuu, pelaamme pelit uudelleen ja rakennamme tämän sivun luvut ja kuvat uudelleen. Sillä voi olla tapoja, jotka poikkeavat vahvojen ihmispelaajien pelityylistä.</li>
-    <li>Vahvan tekoälyn pelejä on vain 48, joten muutaman prosentin erot ovat virhemarginaalin sisällä. Tällä sivulla käsitellään vain trendejä, joissa ero on suuri.</li>
+    <li>Vahva tekoäly on sama tekoäly kuin pelisivun "Vahvin" (Sharakusonne e9-h384-060000, käyttöön 2026-12-01: kuboyoon tekemä syväoppiva tekoäly: politiikan ja arvon antava Transformer-verkko + haku AlphaZero-tyyliin. Tässä käytetään sen uudelleenkoulutusta varten itseään vastaan pelaamien pelien tallenteita (800 tai 160 hakusimulaatiota siirtoa kohden, ensimmäisissä 12 siirrossa hieman vaihtelua)). Aina kun tekoäly vahvistuu, pelaamme pelit uudelleen ja rakennamme tämän sivun luvut ja kuvat uudelleen. Sillä voi olla tapoja, jotka poikkeavat vahvojen ihmispelaajien pelityylistä.</li>
+    <li>Vahvan tekoälyn pelejä on vain 1191, joten muutaman prosentin erot ovat virhemarginaalin sisällä. Tällä sivulla käsitellään vain trendejä, joissa ero on suuri.</li>
     <li>Säännöt: peruspeli, kaksi pelaajaa, talonpojat saavat 3 pistettä jokaisesta valmiista kaupungista (3. painos).</li>
     <li>Toistaminen: tallenna <code>scripts/record_habits.py</code>:llä, kokoa <code>scripts/summarize_habits.py</code>:llä ja rakenna tämä sivu <code>scripts/pick_examples.py</code>:llä ja <code>scripts/build_tips_page.py</code>:llä.</li>
   </ul></div></details></aside>

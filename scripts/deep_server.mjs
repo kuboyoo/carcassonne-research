@@ -6,6 +6,7 @@
 // 網は onnxruntime-node（CPU、外から持ち込むライブラリなので Actions でだけ入れる。
 //   npm i --no-save --ignore-scripts onnxruntime-node@1.22.0）。
 // 引数 '{"fake": true}' なら網の代わりに一様な方策・価値0を使う（テスト用。onnxruntime-node は要らない）。
+import { fileURLToPath } from "node:url";
 import { createInterface } from "node:readline";
 import { createRequire } from "node:module";
 import { loadCcarcassonne } from "../web/deep/ccarcassonne.mjs";
@@ -24,8 +25,8 @@ if (args.fake) {
   infer = (b) => ({ policy: new Float32Array(b.n * b.t * 56), value: new Float32Array(b.n) });
 } else {
   const ort = require("onnxruntime-node");
-  const opts = { executionProviders: ["cpu"], graphOptimizationLevel: "all", intraOpNumThreads: args.threads };
-  const session = await ort.InferenceSession.create(new URL("../docs/deep/model.onnx", import.meta.url).pathname, opts);
+  const opts = { executionProviders: args.ep ? [args.ep, "cpu"] : ["cpu"], graphOptimizationLevel: "all", intraOpNumThreads: args.threads };
+  const session = await ort.InferenceSession.create(fileURLToPath(new URL("../docs/deep/model.onnx", import.meta.url)), opts);
   infer = async (b) => {
     const out = await session.run({
       tokens: new ort.Tensor("float32", b.tokens, [b.n, b.t, 88]), coords: new ort.Tensor("int32", b.coords, [b.n, b.t, 2]),

@@ -245,11 +245,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <header class="hero">
   <span class="eyebrow">カルカソンヌ ・ 基本ルール ・ 2人対戦</span>
   <h1>強いAIは、<span class="accent">どこに置いているか</span></h1>
-  <p class="lede">いま一番強いAI（シャラクソンヌ e9-h384-060000、2026-12-01 採用。対戦ページの「最強」と同じAIです）同士を48局戦わせ、全部の手を記録しました。比べる相手は「その手番で一番点が増える手を選ぶだけのAI」（以下、目先の点だけのAI）です。強いAIがこのAIと同じ手を選んだのは17%だけでした。残りの83%の手に、初心者がまねできるコツが詰まっています。</p>
+  <p class="lede">いま一番強いAI（シャラクソンヌ e9-h384-060000、2026-12-01 採用。対戦ページの「最強」と同じAIです）同士を1191局戦わせ、全部の手を記録しました。比べる相手は「その手番で一番点が増える手を選ぶだけのAI」（以下、目先の点だけのAI）です。強いAIがこのAIと同じ手を選んだのは16%だけでした。残りの84%の手に、初心者がまねできるコツが詰まっています。</p>
   <ul class="method">
-    <li>強いAI同士 <b>48</b>局</li>
+    <li>強いAI同士 <b>1191</b>局</li>
     <li>目先の点だけのAI同士 <b>200</b>局</li>
-    <li>1人あたり平均得点 <b>92</b>点（目先の点だけのAIは<b>79</b>点）</li>
+    <li>1人あたり平均得点 <b>89</b>点（目先の点だけのAIは<b>79</b>点）</li>
   </ul>
 </header>
 <p class="hubhint">読みたい話題を選んでください</p>
@@ -263,7 +263,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 
 <section class="group" id="tiles">
   <h2><span class="tag">タイル</span>どこに置くか</h2>
-  <p class="intro">強いAIは、自分の特徴を伸ばすだけでなく、相手の特徴にも手を出します。相手の特徴に接するタイルを置いた手番は強いAIが13%、目先の点だけのAIが11%でした。</p>
+  <p class="intro">強いAIは、自分の特徴を伸ばすだけでなく、相手の特徴にも手を出します。相手の特徴に接するタイルを置いた手番は強いAIが16%、目先の点だけのAIが11%でした。</p>
 
   <ol class="ucards"><li><a class="ucard" href="ai_tips/merge.html"><span class="n">6</span><span class="t">相手の大きな都市には、合流して分け合う</span><span class="ar" aria-hidden="true">›</span></a></li><li><a class="ucard" href="ai_tips/block.html"><span class="n">7</span><span class="t">相手の都市を「完成しない形」にする<span class="adv">上級</span></span><span class="ar" aria-hidden="true">›</span></a></li><li><a class="ucard" href="ai_tips/monastery.html"><span class="n">8</span><span class="t">修道院は、周りを自分で埋めて9点を取りに行く</span><span class="ar" aria-hidden="true">›</span></a></li></ol>
 </section>
@@ -288,8 +288,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 </section>
 
 <aside class="note"><details class="umore ufold"><summary><span class="h2">このページの数字について</span></summary><div class="in"><ul>
-    <li>強いAIは、対戦ページの「最強」と同じAI（シャラクソンヌ e9-h384-060000、2026-12-01 採用。kuboyoo さんが作った深層学習のAI。方策と価値を出す Transformer の網＋探索3200回の AlphaZero 型）です。AIが強くなるたびに対局を取り直し、このページの数字と図を作り直しています。人間の上級者の打ち方とは違う癖もあり得ます。</li>
-    <li>強いAIは48局と少なめなので、数%の差は誤差の範囲です。このページでは差の大きい傾向だけを取り上げました。</li>
+    <li>強いAIは、対戦ページの「最強」と同じAI（シャラクソンヌ e9-h384-060000、2026-12-01 採用。kuboyoo さんが作った深層学習のAI。方策と価値を出す Transformer の網＋探索の AlphaZero 型。ここでは学び直し用の自己対戦の記録を使っています（1手 800回か160回の探索、最初の12手は少しばらつかせる））です。AIが強くなるたびに対局を取り直し、このページの数字と図を作り直しています。人間の上級者の打ち方とは違う癖もあり得ます。</li>
+    <li>強いAIは1191局と少なめなので、数%の差は誤差の範囲です。このページでは差の大きい傾向だけを取り上げました。</li>
     <li>ルールは基本セット・2人対戦、農民は完成した都市1つにつき3点（第3版）です。</li>
     <li>再現方法: <code>scripts/record_habits.py</code> で記録、<code>scripts/summarize_habits.py</code> で集計、<code>scripts/pick_examples.py</code> と <code>scripts/build_tips_page.py</code> でこのページを作成。</li>
   </ul></div></details></aside>

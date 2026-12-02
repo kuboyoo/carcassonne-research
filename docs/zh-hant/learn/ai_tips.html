@@ -245,11 +245,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <header class="hero">
   <span class="eyebrow">卡卡頌 · 基本規則 · 兩人對戰</span>
   <h1>強力AI<span class="accent">都放在哪裡</span></h1>
-  <p class="lede">我們讓目前最強的AI（Sharakusonne e9-h384-060000，2026-12-01 採用，與對戰頁面的"最強"相同）自我對戰 48 局，記錄了每一手。比較對象是"只選擇該回合得分增加最多之手的AI"（以下稱只看眼前分數的AI）。強力AI選了與它相同之手的比例只有 17%。其餘 83% 的手中，滿是新手可以模仿的訣竅。</p>
+  <p class="lede">我們讓目前最強的AI（Sharakusonne e9-h384-060000，2026-12-01 採用，與對戰頁面的"最強"相同）自我對戰 1191 局，記錄了每一手。比較對象是"只選擇該回合得分增加最多之手的AI"（以下稱只看眼前分數的AI）。強力AI選了與它相同之手的比例只有 16%。其餘 84% 的手中，滿是新手可以模仿的訣竅。</p>
   <ul class="method">
-    <li>強力AI自我對戰 <b>48</b> 局</li>
+    <li>強力AI自我對戰 <b>1191</b> 局</li>
     <li>只看眼前分數的AI自我對戰 <b>200</b> 局</li>
-    <li>每人平均得分 <b>92</b> 分（只看眼前分數的AI為 <b>79</b> 分）</li>
+    <li>每人平均得分 <b>89</b> 分（只看眼前分數的AI為 <b>79</b> 分）</li>
   </ul>
 </header>
 <p class="hubhint">選擇想讀的話題</p>
@@ -263,7 +263,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 
 <section class="group" id="tiles">
   <h2><span class="tag">板塊</span>要放在哪裡</h2>
-  <p class="intro">強力AI不只延伸自己的區域，也會插手對手的區域。放下與對手區域相鄰的板塊的回合，強力AI佔 13%，只看眼前分數的AI佔 11%。</p>
+  <p class="intro">強力AI不只延伸自己的區域，也會插手對手的區域。放下與對手區域相鄰的板塊的回合，強力AI佔 16%，只看眼前分數的AI佔 11%。</p>
 
   <ol class="ucards"><li><a class="ucard" href="ai_tips/merge.html"><span class="n">6</span><span class="t">對手的大城市，就加入一起分</span><span class="ar" aria-hidden="true">›</span></a></li><li><a class="ucard" href="ai_tips/block.html"><span class="n">7</span><span class="t">讓對手的城市「無法完成」<span class="adv">進階</span></span><span class="ar" aria-hidden="true">›</span></a></li><li><a class="ucard" href="ai_tips/monastery.html"><span class="n">8</span><span class="t">修道院要自己填滿周圍，拿下 9 分</span><span class="ar" aria-hidden="true">›</span></a></li></ol>
 </section>
@@ -288,8 +288,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 </section>
 
 <aside class="note"><details class="umore ufold"><summary><span class="h2">關於本頁的數字</span></summary><div class="in"><ul>
-    <li>強力AI與對戰頁面的"最強"是同一個AI（Sharakusonne e9-h384-060000，2026-12-01 採用。kuboyoo 製作的深度學習AI。輸出策略與價值的 Transformer 網路＋3200 次搜尋的 AlphaZero 型）。每當AI變強，我們就重新進行對局，並重新產生本頁的數字與圖例。它可能有與人類高手不同的習慣。</li>
-    <li>強力AI的對局只有 48 局，幾個百分點的差距屬於誤差範圍。本頁只挑出差距大的傾向。</li>
+    <li>強力AI與對戰頁面的"最強"是同一個AI（Sharakusonne e9-h384-060000，2026-12-01 採用。由 kuboyoo 製作的深度學習AI：輸出策略與價值的 Transformer 網路＋搜尋，屬於 AlphaZero 型。這裡使用的是它為了重新學習而進行的自我對戰紀錄（每手搜尋 800 次或 160 次，前 12 手會稍微變化））。每當AI變強，我們就重新進行對局，並重新產生本頁的數字與圖例。它可能有與人類高手不同的習慣。</li>
+    <li>強力AI的對局只有 1191 局，幾個百分點的差距屬於誤差範圍。本頁只挑出差距大的傾向。</li>
     <li>規則為基本版、兩人對戰，農夫每座已完成的城市 3 分（第 3 版）。</li>
     <li>重現方法：用 <code>scripts/record_habits.py</code> 記錄，用 <code>scripts/summarize_habits.py</code> 統計，用 <code>scripts/pick_examples.py</code> 與 <code>scripts/build_tips_page.py</code> 產生本頁。</li>
   </ul></div></details></aside>

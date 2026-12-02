@@ -24,7 +24,6 @@
  "最強設定のAI": "de sterkste AI-instelling",
  "シャラクソンヌ": "Sharakusonne",
  "学習した評価関数＋モンテカルロ木探索12000回＋10手の先読み＋自分の次の手まで読む選び直し": "een aangeleerde evaluatiefunctie + 12.000 Monte-Carlo-boomzoeksimulaties + 10 zetten vooruitkijken + een eindcontrole van de beste kandidaten die het beste antwoord van de tegenstander en de eigen volgende zet leest, gemiddeld over de tegels die getrokken kunnen worden",
- "kuboyoo さんが作った深層学習のAI。方策と価値を出す Transformer の網＋探索3200回の AlphaZero 型": "een deep-learning-AI gemaakt door kuboyoo: een Transformer-netwerk dat een policy en een waarde geeft + 3.200 zoeksimulaties, in AlphaZero-stijl",
  "手持ちミープル数の推移": "Meeples in voorraad tijdens de partij",
  "山札の残り枚数（左が序盤）": "Tegels over in de zak (opening links)",
  "強いAI": "Sterke AI",
@@ -34,5 +33,6 @@
  "点": "ptn",
  "手": "beurten",
  "勝った側と負けた側の、得点源ごとの平均点": "Gemiddelde punten per bron voor winnaar en verliezer",
- "ミープルが戻るまでの手番数": "Beurten tot een meeple terugkomt"
+ "ミープルが戻るまでの手番数": "Beurten tot een meeple terugkomt",
+ "kuboyoo さんが作った深層学習のAI。方策と価値を出す Transformer の網＋探索の AlphaZero 型。ここでは学び直し用の自己対戦の記録を使っています（1手 800回か160回の探索、最初の12手は少しばらつかせる）": "een deep-learning-AI gemaakt door kuboyoo: een Transformer-netwerk dat een policy en een waarde geeft + zoeken, in AlphaZero-stijl. De gegevens hier komen uit de partijen die hij tegen zichzelf speelde om opnieuw te trainen (800 of 160 zoeksimulaties per zet, met wat variatie in de eerste 12 zetten)"
 }

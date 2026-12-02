@@ -24,7 +24,6 @@
  "最強設定のAI": "die stärkste KI-Stufe",
  "シャラクソンヌ": "Sharakusonne",
  "学習した評価関数＋モンテカルロ木探索12000回＋10手の先読み＋自分の次の手まで読む選び直し": "eine gelernte Bewertungsfunktion + 12.000 Simulationen Monte-Carlo-Baumsuche + 10 Züge Vorausschau + eine abschließende Prüfung der besten Kandidaten, die die beste Antwort des Gegners und den eigenen nächsten Zug durchrechnet, gemittelt über die ziehbaren Karten",
- "kuboyoo さんが作った深層学習のAI。方策と価値を出す Transformer の網＋探索3200回の AlphaZero 型": "eine Deep-Learning-KI von kuboyoo: ein Transformer-Netz, das Policy und Value ausgibt + 3.200 Suchsimulationen im AlphaZero-Stil",
  "手持ちミープル数の推移": "Gefolgsleute im Vorrat im Spielverlauf",
  "山札の残り枚数（左が序盤）": "Restliche Karten im Beutel (Eröffnung links)",
  "強いAI": "Starke KI",
@@ -34,5 +33,6 @@
  "点": "Pkt.",
  "手": "Züge",
  "勝った側と負けた側の、得点源ごとの平均点": "Durchschnittliche Punkte nach Quelle für Sieger und Verlierer",
- "ミープルが戻るまでの手番数": "Züge, bis ein Gefolgsmann zurückkommt"
+ "ミープルが戻るまでの手番数": "Züge, bis ein Gefolgsmann zurückkommt",
+ "kuboyoo さんが作った深層学習のAI。方策と価値を出す Transformer の網＋探索の AlphaZero 型。ここでは学び直し用の自己対戦の記録を使っています（1手 800回か160回の探索、最初の12手は少しばらつかせる）": "eine Deep-Learning-KI von kuboyoo: ein Transformer-Netz, das Policy und Wert ausgibt, plus Suche im Stil von AlphaZero. Die Daten hier stammen aus ihren Selbstspiel-Partien zum Nachtrainieren (800 oder 160 Suchdurchläufe pro Zug, mit etwas Abwechslung in den ersten 12 Zügen)"
 }

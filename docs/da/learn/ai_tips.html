@@ -245,11 +245,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <header class="hero">
   <span class="eyebrow">Carcassonne · Grundspil · To spillere</span>
   <h1>Hvor en stærk AI <span class="accent">sætter sine brikker</span></h1>
-  <p class="lede">Vi lod den stærkeste AI, vi har i dag (Sharakusonne e9-h384-060000, taget i brug 2026-12-01; samme AI som "Stærkest" på spillesiden), spille 48 partier mod sig selv og registrerede hvert træk. Til sammenligning brugte vi "en AI, der bare vælger det træk, der giver flest point i denne tur" (den grådige AI nedenfor). Den stærke AI valgte kun det samme træk som den grådige AI i 17 % af tilfældene. De øvrige 83 % af trækkene er fulde af tips, som en begynder kan efterligne.</p>
+  <p class="lede">Vi lod den stærkeste AI, vi har i dag (Sharakusonne e9-h384-060000, taget i brug 2026-12-01; samme AI som "Stærkest" på spillesiden), spille 1191 partier mod sig selv og registrerede hvert træk. Til sammenligning brugte vi "en AI, der bare vælger det træk, der giver flest point i denne tur" (den grådige AI nedenfor). Den stærke AI valgte kun det samme træk som den grådige AI i 16 % af tilfældene. De øvrige 84 % af trækkene er fulde af tips, som en begynder kan efterligne.</p>
   <ul class="method">
-    <li>Stærk AI mod sig selv: <b>48</b> partier</li>
+    <li>Stærk AI mod sig selv: <b>1191</b> partier</li>
     <li>Grådig AI mod sig selv: <b>200</b> partier</li>
-    <li>Gennemsnitlige point pr. spiller: <b>92</b> (grådig AI: <b>79</b>)</li>
+    <li>Gennemsnitlige point pr. spiller: <b>89</b> (grådig AI: <b>79</b>)</li>
   </ul>
 </header>
 <p class="hubhint">Vælg et emne</p>
@@ -263,7 +263,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 
 <section class="group" id="tiles">
   <h2><span class="tag">Brikker</span>Hvor de skal lægges</h2>
-  <p class="intro">Den stærke AI forlænger ikke kun sine egne områder; den blander sig også i modstanderens. Den lagde en brik, der rørte et af modstanderens områder, i 13 % af turene mod 11 % for den grådige AI.</p>
+  <p class="intro">Den stærke AI forlænger ikke kun sine egne områder; den blander sig også i modstanderens. Den lagde en brik, der rørte et af modstanderens områder, i 16 % af turene mod 11 % for den grådige AI.</p>
 
   <ol class="ucards"><li><a class="ucard" href="ai_tips/merge.html"><span class="n">6</span><span class="t">Kobl dig på modstanderens store by, og del den</span><span class="ar" aria-hidden="true">›</span></a></li><li><a class="ucard" href="ai_tips/block.html"><span class="n">7</span><span class="t">Gør modstanderens by umulig at færdiggøre<span class="adv">Øvet</span></span><span class="ar" aria-hidden="true">›</span></a></li><li><a class="ucard" href="ai_tips/monastery.html"><span class="n">8</span><span class="t">Fyld selv rundt om dit kloster, og gå efter 9</span><span class="ar" aria-hidden="true">›</span></a></li></ol>
 </section>
@@ -288,8 +288,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 </section>
 
 <aside class="note"><details class="umore ufold"><summary><span class="h2">Om tallene på denne side</span></summary><div class="in"><ul>
-    <li>Den stærke AI er den samme AI som "Stærkest" på spillesiden (Sharakusonne e9-h384-060000, taget i brug 2026-12-01: en deep learning-AI lavet af kuboyoo: et Transformer-netværk, der giver en policy og en værdi + 3.200 søgesimuleringer i AlphaZero-stil). Hver gang AI’en bliver stærkere, spiller vi partierne igen og genberegner tal og diagrammer på denne side. Den kan have vaner, der afviger fra, hvordan stærke menneskelige spillere spiller.</li>
-    <li>Med kun 48 partier med den stærke AI ligger forskelle på få procent inden for den statistiske usikkerhed. Siden omtaler kun tendenser med store forskelle.</li>
+    <li>Den stærke AI er den samme AI som "Stærkest" på spillesiden (Sharakusonne e9-h384-060000, taget i brug 2026-12-01: en deep learning-AI lavet af kuboyoo: et Transformer-netværk, der giver en policy og en værdi + søgning, i AlphaZero-stil. Protokollerne her stammer fra dens partier mod sig selv til gentræning (800 eller 160 søgesimuleringer pr. træk, med lidt variation i de første 12 træk)). Hver gang AI’en bliver stærkere, spiller vi partierne igen og genberegner tal og diagrammer på denne side. Den kan have vaner, der afviger fra, hvordan stærke menneskelige spillere spiller.</li>
+    <li>Med kun 1191 partier med den stærke AI ligger forskelle på få procent inden for den statistiske usikkerhed. Siden omtaler kun tendenser med store forskelle.</li>
     <li>Regler: grundspil, to spillere, bønder giver 3 point pr. færdig by (3. udgave).</li>
     <li>Sådan genskaber du det: optag med <code>scripts/record_habits.py</code>, opsummer med <code>scripts/summarize_habits.py</code>, og byg siden med <code>scripts/pick_examples.py</code> og <code>scripts/build_tips_page.py</code>.</li>
   </ul></div></details></aside>

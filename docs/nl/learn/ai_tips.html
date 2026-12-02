@@ -245,11 +245,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <header class="hero">
   <span class="eyebrow">Carcassonne · Basisspel · Twee spelers</span>
   <h1>Waar een sterke AI <span class="accent">zijn pionnen zet</span></h1>
-  <p class="lede">We lieten de sterkste AI van dit moment (Sharakusonne e9-h384-060000, in gebruik sinds 2026-12-01; dezelfde AI als "Sterkst" op de speelpagina) 48 partijen tegen zichzelf spelen en legden elke zet vast. Ter vergelijking gebruikten we "een AI die gewoon de zet kiest die deze beurt de meeste punten oplevert" (hierna de hebberige AI). De sterke AI koos maar in 17% van de gevallen dezelfde zet als de hebberige AI. De overige 83% van de zetten zit vol tips die een beginner kan overnemen.</p>
+  <p class="lede">We lieten de sterkste AI van dit moment (Sharakusonne e9-h384-060000, in gebruik sinds 2026-12-01; dezelfde AI als "Sterkst" op de speelpagina) 1191 partijen tegen zichzelf spelen en legden elke zet vast. Ter vergelijking gebruikten we "een AI die gewoon de zet kiest die deze beurt de meeste punten oplevert" (hierna de hebberige AI). De sterke AI koos maar in 16% van de gevallen dezelfde zet als de hebberige AI. De overige 84% van de zetten zit vol tips die een beginner kan overnemen.</p>
   <ul class="method">
-    <li>Sterke AI tegen zichzelf: <b>48</b> partijen</li>
+    <li>Sterke AI tegen zichzelf: <b>1191</b> partijen</li>
     <li>Hebberige AI tegen zichzelf: <b>200</b> partijen</li>
-    <li>Gemiddelde score per speler: <b>92</b> (hebberige AI: <b>79</b>)</li>
+    <li>Gemiddelde score per speler: <b>89</b> (hebberige AI: <b>79</b>)</li>
   </ul>
 </header>
 <p class="hubhint">Kies een onderwerp</p>
@@ -263,7 +263,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 
 <section class="group" id="tiles">
   <h2><span class="tag">Tegels</span>Waar leg je ze</h2>
-  <p class="intro">De sterke AI verlengt niet alleen zijn eigen gebieden; hij bemoeit zich ook met die van zijn tegenstander. Hij legde in 13% van de beurten een tegel tegen een gebied van de tegenstander, tegenover 11% bij de hebberige AI.</p>
+  <p class="intro">De sterke AI verlengt niet alleen zijn eigen gebieden; hij bemoeit zich ook met die van zijn tegenstander. Hij legde in 16% van de beurten een tegel tegen een gebied van de tegenstander, tegenover 11% bij de hebberige AI.</p>
 
   <ol class="ucards"><li><a class="ucard" href="ai_tips/merge.html"><span class="n">6</span><span class="t">Sluit aan bij de grote stad van je tegenstander en deel hem</span><span class="ar" aria-hidden="true">›</span></a></li><li><a class="ucard" href="ai_tips/block.html"><span class="n">7</span><span class="t">Maak de stad van je tegenstander onvoltooibaar<span class="adv">Gevorderd</span></span><span class="ar" aria-hidden="true">›</span></a></li><li><a class="ucard" href="ai_tips/monastery.html"><span class="n">8</span><span class="t">Vul zelf de vakken rond je klooster en ga voor 9</span><span class="ar" aria-hidden="true">›</span></a></li></ol>
 </section>
@@ -288,8 +288,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 </section>
 
 <aside class="note"><details class="umore ufold"><summary><span class="h2">Over de cijfers op deze pagina</span></summary><div class="in"><ul>
-    <li>De sterke AI is dezelfde AI als "Sterkst" op de speelpagina (Sharakusonne e9-h384-060000, in gebruik sinds 2026-12-01: een deep-learning-AI gemaakt door kuboyoo: een Transformer-netwerk dat een policy en een waarde geeft + 3.200 zoeksimulaties, in AlphaZero-stijl). Telkens als de AI sterker wordt, spelen we de partijen opnieuw en bouwen we de cijfers en afbeeldingen op deze pagina opnieuw op. Hij kan gewoonten hebben die afwijken van hoe sterke menselijke spelers spelen.</li>
-    <li>Met maar 48 partijen van de sterke AI vallen verschillen van een paar procent binnen de foutmarge. Deze pagina behandelt alleen trends met grote verschillen.</li>
+    <li>De sterke AI is dezelfde AI als "Sterkst" op de speelpagina (Sharakusonne e9-h384-060000, in gebruik sinds 2026-12-01: een deep-learning-AI gemaakt door kuboyoo: een Transformer-netwerk dat een policy en een waarde geeft + zoeken, in AlphaZero-stijl. De gegevens hier komen uit de partijen die hij tegen zichzelf speelde om opnieuw te trainen (800 of 160 zoeksimulaties per zet, met wat variatie in de eerste 12 zetten)). Telkens als de AI sterker wordt, spelen we de partijen opnieuw en bouwen we de cijfers en afbeeldingen op deze pagina opnieuw op. Hij kan gewoonten hebben die afwijken van hoe sterke menselijke spelers spelen.</li>
+    <li>Met maar 1191 partijen van de sterke AI vallen verschillen van een paar procent binnen de foutmarge. Deze pagina behandelt alleen trends met grote verschillen.</li>
     <li>Regels: basisspel, twee spelers, boeren scoren 3 punten per voltooide stad (3e editie).</li>
     <li>Zelf nadoen: opnemen met <code>scripts/record_habits.py</code>, samenvatten met <code>scripts/summarize_habits.py</code> en deze pagina bouwen met <code>scripts/pick_examples.py</code> en <code>scripts/build_tips_page.py</code>.</li>
   </ul></div></details></aside>

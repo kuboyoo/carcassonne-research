@@ -28,7 +28,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from first_player import binom_two_sided
 
 from carcassonne.arena import wilson
-from carcassonne.webplay import champion_info
+from carcassonne.webplay import champion_info, content_ai
 
 KINDS = ["C", "R", "M", "F"]
 # AIの強さ別の対戦（強い方, 弱い方, ファイル名）。名前はページの表に出すキー
@@ -370,6 +370,12 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("dir", help="runs/stats など")
     ap.add_argument("--out", default=str(ROOT / "docs" / "results" / "game_stats.json"))
+    ap.add_argument(
+        "--deep",
+        action="store_true",
+        help="selfplay.jsonl がシャラクソンヌ同士の自己対戦（scripts/deep_game_stats.py）。"
+        "山札の運・強さ別・ルールを変えた対局は、前の集計（--out の今の中身）の値を前のAIの測定として残す",
+    )
     args = ap.parse_args()
     d = Path(args.dir)
     games = [
@@ -377,6 +383,31 @@ def main() -> None:
         for x in (d / "selfplay.jsonl").read_text(encoding="utf-8").splitlines()
         if x.strip()
     ]
+    if args.deep:
+        prev = json.loads(Path(args.out).read_text(encoding="utf-8"))
+        prev = prev.get("legacy") or {
+            k: prev[k] for k in ("ai", "agent", "deck_luck", "ladder", "fairness", "first_player")
+        }
+        fair = fairness(d, games)
+        stats = {
+            "ai": {k: v for k, v in content_ai().items() if k in ("name", "label", "date", "kind")},
+            "agent": "deep",
+            "first_player": first_player(games),
+            "scores": scores(games),
+            "sources": sources(games),
+            "trajectory": trajectory(games),
+            "meeples": meeples(games),
+            "tiles": tiles(games),
+            "complexity": complexity(games),
+            "fairness": {"komi_sim": fair["komi_sim"]},
+            "legacy": prev,  # 前のAI（線形の評価の「標準」）で測ったもの
+        }
+        Path(args.out).write_text(json.dumps(stats, ensure_ascii=False, indent=1), encoding="utf-8")
+        fp = stats["first_player"]
+        print(
+            f"{fp['games']}局 先手勝率 {fp['score']} {fp['ci']} 平均差 {fp['mean_diff']}±{fp['se_diff']}"
+        )
+        return
     stats = {
         "ai": champion_info(),
         "agent": "standard",

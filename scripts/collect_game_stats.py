@@ -47,6 +47,13 @@ def play(job: tuple) -> dict:
     if komi or tiles < len(st.deck):
         st = State(st.deck[:tiles], komi=komi)
     rngs = [random.Random((seed * 16 + k) * 2 + i) for i in (0, 1)]
+    rec = record_game(st, lambda s: agent.act(s, rngs[s.player]))
+    return {"seed": seed, "play": k, "komi": komi, "tiles": tiles, **rec}
+
+
+def record_game(st: State, choose) -> dict:
+    """st から終局まで choose(st) の手で進め、得点の内訳と1手ごとの様子を記録する。
+    deep_game_stats.py（シャラクソンヌの自己対戦の記録を並べ直す）からも使う。"""
     awards = []
     orig = State._award
 
@@ -75,7 +82,7 @@ def play(job: tuple) -> dict:
             kinds = sum(1 for c in st.remaining_counts() if c > 0)
             ti = st.current
             supply = list(st.supply)
-            mv = agent.act(st, rngs[p])
+            mv = choose(st)
             before = st.projected_scores()
             piece_kind = None
             if mv.piece is not None:
@@ -99,10 +106,6 @@ def play(job: tuple) -> dict:
     finally:
         State._award = orig
     return {
-        "seed": seed,
-        "play": k,
-        "komi": komi,
-        "tiles": tiles,
         "scores": list(st.scores),
         "discarded": len(st.discarded),
         "awards": awards,

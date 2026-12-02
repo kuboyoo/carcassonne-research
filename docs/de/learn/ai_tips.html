@@ -245,11 +245,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <header class="hero">
   <span class="eyebrow">Carcassonne · Grundspiel · Zwei Personen</span>
   <h1>Wo eine starke KI <span class="accent">ihre Figuren setzt</span></h1>
-  <p class="lede">Wir ließen die stärkste derzeit verfügbare KI (Sharakusonne e9-h384-060000, übernommen am 2026-12-01; dieselbe KI wie "Am stärksten" auf der Spielseite) 48 Partien gegen sich selbst spielen und zeichneten jeden Zug auf. Zum Vergleich nutzten wir "eine KI, die einfach den Zug mit den meisten Punkten in diesem Zug wählt" (unten die gierige KI). Die starke KI wählte nur in 17 % der Fälle denselben Zug wie die gierige KI. Die übrigen 83 % der Züge stecken voller Tipps, die Einsteiger übernehmen können.</p>
+  <p class="lede">Wir ließen die stärkste derzeit verfügbare KI (Sharakusonne e9-h384-060000, übernommen am 2026-12-01; dieselbe KI wie "Am stärksten" auf der Spielseite) 1191 Partien gegen sich selbst spielen und zeichneten jeden Zug auf. Zum Vergleich nutzten wir "eine KI, die einfach den Zug mit den meisten Punkten in diesem Zug wählt" (unten die gierige KI). Die starke KI wählte nur in 16 % der Fälle denselben Zug wie die gierige KI. Die übrigen 84 % der Züge stecken voller Tipps, die Einsteiger übernehmen können.</p>
   <ul class="method">
-    <li>Starke KI gegen sich selbst: <b>48</b> Partien</li>
+    <li>Starke KI gegen sich selbst: <b>1191</b> Partien</li>
     <li>Gierige KI gegen sich selbst: <b>200</b> Partien</li>
-    <li>Durchschnittliche Punkte pro Person: <b>92</b> (gierige KI: <b>79</b>)</li>
+    <li>Durchschnittliche Punkte pro Person: <b>89</b> (gierige KI: <b>79</b>)</li>
   </ul>
 </header>
 <p class="hubhint">Wähle ein Thema</p>
@@ -263,7 +263,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 
 <section class="group" id="tiles">
   <h2><span class="tag">Karten</span>Wohin legen</h2>
-  <p class="intro">Die starke KI verlängert nicht nur ihre eigenen Gebiete, sie mischt sich auch in die des Gegners ein. In 13 % der Züge legte sie eine Karte an ein gegnerisches Gebiet an, die gierige KI nur in 11 %.</p>
+  <p class="intro">Die starke KI verlängert nicht nur ihre eigenen Gebiete, sie mischt sich auch in die des Gegners ein. In 16 % der Züge legte sie eine Karte an ein gegnerisches Gebiet an, die gierige KI nur in 11 %.</p>
 
   <ol class="ucards"><li><a class="ucard" href="ai_tips/merge.html"><span class="n">6</span><span class="t">Die große Stadt des Gegners anschließen und teilen</span><span class="ar" aria-hidden="true">›</span></a></li><li><a class="ucard" href="ai_tips/block.html"><span class="n">7</span><span class="t">Die Stadt des Gegners unvollendbar machen<span class="adv">Fortgeschritten</span></span><span class="ar" aria-hidden="true">›</span></a></li><li><a class="ucard" href="ai_tips/monastery.html"><span class="n">8</span><span class="t">Das eigene Kloster selbst umbauen und auf 9 gehen</span><span class="ar" aria-hidden="true">›</span></a></li></ol>
 </section>
@@ -288,8 +288,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 </section>
 
 <aside class="note"><details class="umore ufold"><summary><span class="h2">Zu den Zahlen auf dieser Seite</span></summary><div class="in"><ul>
-    <li>Die starke KI ist dieselbe KI wie "Am stärksten" auf der Spielseite (Sharakusonne e9-h384-060000, übernommen am 2026-12-01: eine Deep-Learning-KI von kuboyoo: ein Transformer-Netz, das Policy und Value ausgibt + 3.200 Suchsimulationen im AlphaZero-Stil). Jedes Mal, wenn die KI stärker wird, spielen wir die Partien neu und erzeugen Zahlen und Abbildungen dieser Seite neu. Sie kann Gewohnheiten haben, die von starken menschlichen Spielern abweichen.</li>
-    <li>Bei nur 48 Partien der starken KI liegen Unterschiede von wenigen Prozent innerhalb der Fehlergrenze. Diese Seite behandelt nur Trends mit großen Unterschieden.</li>
+    <li>Die starke KI ist dieselbe KI wie "Am stärksten" auf der Spielseite (Sharakusonne e9-h384-060000, übernommen am 2026-12-01: eine Deep-Learning-KI von kuboyoo: ein Transformer-Netz, das Policy und Wert ausgibt, plus Suche im Stil von AlphaZero. Die Daten hier stammen aus ihren Selbstspiel-Partien zum Nachtrainieren (800 oder 160 Suchdurchläufe pro Zug, mit etwas Abwechslung in den ersten 12 Zügen)). Jedes Mal, wenn die KI stärker wird, spielen wir die Partien neu und erzeugen Zahlen und Abbildungen dieser Seite neu. Sie kann Gewohnheiten haben, die von starken menschlichen Spielern abweichen.</li>
+    <li>Bei nur 1191 Partien der starken KI liegen Unterschiede von wenigen Prozent innerhalb der Fehlergrenze. Diese Seite behandelt nur Trends mit großen Unterschieden.</li>
     <li>Regeln: Grundspiel, zwei Personen, Bauern bringen 3 Punkte je fertiger Stadt (3. Auflage).</li>
     <li>Nachvollziehen: aufzeichnen mit <code>scripts/record_habits.py</code>, auswerten mit <code>scripts/summarize_habits.py</code> und diese Seite erzeugen mit <code>scripts/pick_examples.py</code> und <code>scripts/build_tips_page.py</code>.</li>
   </ul></div></details></aside>

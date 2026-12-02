@@ -245,11 +245,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <header class="hero">
   <span class="eyebrow">Carcassonne · Bản cơ bản · 2 người chơi</span>
   <h1>AI mạnh <span class="accent">đặt quân ở đâu</span></h1>
-  <p class="lede">Chúng tôi cho AI mạnh nhất hiện có (Sharakusonne e9-h384-060000, áp dụng từ 2026-12-01; cũng là AI "Mạnh nhất" trên trang đấu) tự đấu 48 ván và ghi lại mọi nước đi. Để so sánh, chúng tôi dùng "một AI chỉ chọn nước được nhiều điểm nhất trong lượt đó" (gọi là AI tham lam). AI mạnh chọn giống AI tham lam chỉ 17% số lần. 83% nước còn lại chứa đầy những mẹo người mới có thể bắt chước.</p>
+  <p class="lede">Chúng tôi cho AI mạnh nhất hiện có (Sharakusonne e9-h384-060000, áp dụng từ 2026-12-01; cũng là AI "Mạnh nhất" trên trang đấu) tự đấu 1191 ván và ghi lại mọi nước đi. Để so sánh, chúng tôi dùng "một AI chỉ chọn nước được nhiều điểm nhất trong lượt đó" (gọi là AI tham lam). AI mạnh chọn giống AI tham lam chỉ 16% số lần. 84% nước còn lại chứa đầy những mẹo người mới có thể bắt chước.</p>
   <ul class="method">
-    <li>AI mạnh tự đấu: <b>48</b> ván</li>
+    <li>AI mạnh tự đấu: <b>1191</b> ván</li>
     <li>AI tham lam tự đấu: <b>200</b> ván</li>
-    <li>Điểm trung bình mỗi người: <b>92</b> (AI tham lam: <b>79</b>)</li>
+    <li>Điểm trung bình mỗi người: <b>89</b> (AI tham lam: <b>79</b>)</li>
   </ul>
 </header>
 <p class="hubhint">Chọn chủ đề muốn đọc</p>
@@ -263,7 +263,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 
 <section class="group" id="tiles">
   <h2><span class="tag">Mảnh ghép</span>Đặt ở đâu</h2>
-  <p class="intro">AI mạnh không chỉ mở rộng công trình của mình; nó còn can thiệp vào công trình của đối thủ. Nó đặt mảnh giáp công trình của đối thủ ở 13% số lượt, so với 11% của AI tham lam.</p>
+  <p class="intro">AI mạnh không chỉ mở rộng công trình của mình; nó còn can thiệp vào công trình của đối thủ. Nó đặt mảnh giáp công trình của đối thủ ở 16% số lượt, so với 11% của AI tham lam.</p>
 
   <ol class="ucards"><li><a class="ucard" href="ai_tips/merge.html"><span class="n">6</span><span class="t">Chen vào thành phố lớn của đối thủ và chia điểm</span><span class="ar" aria-hidden="true">›</span></a></li><li><a class="ucard" href="ai_tips/block.html"><span class="n">7</span><span class="t">Khiến thành phố đối thủ không thể hoàn thành<span class="adv">Nâng cao</span></span><span class="ar" aria-hidden="true">›</span></a></li><li><a class="ucard" href="ai_tips/monastery.html"><span class="n">8</span><span class="t">Tự lấp quanh tu viện và nhắm 9 điểm</span><span class="ar" aria-hidden="true">›</span></a></li></ol>
 </section>
@@ -288,8 +288,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 </section>
 
 <aside class="note"><details class="umore ufold"><summary><span class="h2">Về các con số trên trang này</span></summary><div class="in"><ul>
-    <li>AI mạnh chính là AI "Mạnh nhất" trên trang đấu (Sharakusonne e9-h384-060000, áp dụng từ 2026-12-01: AI học sâu do kuboyoo tạo: mạng Transformer xuất ra chính sách và giá trị + 3.200 lần mô phỏng tìm kiếm, kiểu AlphaZero). Mỗi khi AI mạnh lên, chúng tôi chơi lại các ván và làm lại số liệu cùng hình minh họa trên trang này. Nó có thể có những thói quen khác với cách người chơi giỏi chơi.</li>
-    <li>Chỉ có 48 ván của AI mạnh, nên chênh lệch vài phần trăm nằm trong sai số. Trang này chỉ nêu những xu hướng có chênh lệch lớn.</li>
+    <li>AI mạnh chính là AI "Mạnh nhất" trên trang đấu (Sharakusonne e9-h384-060000, áp dụng từ 2026-12-01: một AI học sâu do kuboyoo tạo: mạng Transformer xuất ra chính sách và giá trị + tìm kiếm, theo kiểu AlphaZero. Các biên bản ở đây lấy từ những ván tự đấu của nó để huấn luyện lại (800 hoặc 160 lần mô phỏng tìm kiếm mỗi nước, có chút đa dạng trong 12 nước đầu)). Mỗi khi AI mạnh lên, chúng tôi chơi lại các ván và làm lại số liệu cùng hình minh họa trên trang này. Nó có thể có những thói quen khác với cách người chơi giỏi chơi.</li>
+    <li>Chỉ có 1191 ván của AI mạnh, nên chênh lệch vài phần trăm nằm trong sai số. Trang này chỉ nêu những xu hướng có chênh lệch lớn.</li>
     <li>Luật: bản cơ bản, 2 người chơi, nông dân được 3 điểm mỗi thành phố đã hoàn thành (phiên bản thứ 3).</li>
     <li>Cách tái hiện: ghi lại bằng <code>scripts/record_habits.py</code>, tổng hợp bằng <code>scripts/summarize_habits.py</code>, và tạo trang này bằng <code>scripts/pick_examples.py</code> và <code>scripts/build_tips_page.py</code>.</li>
   </ul></div></details></aside>

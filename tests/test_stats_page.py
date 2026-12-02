@@ -13,7 +13,7 @@ from summarize_game_stats import first_player, sources
 
 
 def test_committed_stats_match_claims():
-    st = json.loads(b.STATS.read_text(encoding="utf-8"))
+    st = b.with_legacy(json.loads(b.STATS.read_text(encoding="utf-8")))
     assert b.failed_claims(st) == []
     assert len(st["tiles"]) == len(b.TILE_NAME)  # 全種類のタイルに名前がある
 

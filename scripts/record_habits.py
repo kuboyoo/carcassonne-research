@@ -215,10 +215,13 @@ def record_move(st: State, move, greedy_move) -> dict:
 
 
 def play(args):
-    level, seed = args
-    agent = make_agent(level)
+    level, seed, *rest = args
+    replay = rest[0] if rest else None  # 自己対戦の記録（deep_selfplay.mjs の1局）をなぞるとき
+    agent = None if replay else make_agent(level)
     greedy = GreedyAgent()
-    st = State.new_game(seed)
+    st = State(replay["deck"]) if replay else State.new_game(seed)
+    script = iter(replay["moves"]) if replay else None
+    values = {t["ply"]: t["value"] for t in replay.get("targets", [])} if replay else {}
     rngs = [random.Random(seed * 2 + i) for i in (0, 1)]
     grng = random.Random(seed)
     awards = []  # 得点の内訳
@@ -249,7 +252,11 @@ def play(args):
     while not st.over:
         p = st.player
         value = None
-        if (
+        if script is not None:
+            x, y, ti, vi, piece = next(script)
+            assert st.current == ti
+            mv, value = Move(x, y, vi, piece), values.get(len(st.history))
+        elif (
             level == "deep"
         ):  # 根の価値（手番側から見た [-1, 1]）も残す（勝つ確率との対応を調べるため）
             res = agent.ask(st, rngs[p].randrange(1 << 30))
@@ -262,11 +269,14 @@ def play(args):
         if value is not None:
             moves[-1]["value"] = value
     State._award = orig_award
+    if replay:
+        assert list(st.scores) == replay["scores"], "自己対戦の記録と点が合わない"
     if hasattr(agent, "close"):
         agent.close()
     return {
         "level": level,
         "seed": seed,
+        **({"deck": list(st.deck)} if replay else {}),
         "scores": list(st.scores),
         "moves": moves,
         "awards": awards,
@@ -282,10 +292,23 @@ def main() -> None:
     ap.add_argument("--start", type=int, default=0)
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--out", required=True)
+    ap.add_argument(
+        "--replay",
+        nargs="+",
+        help="シャラクソンヌ同士の自己対戦の記録（deep_selfplay.mjs）をなぞって記録する",
+    )
     args = ap.parse_args()
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     jobs = [(args.level, s) for s in range(args.start, args.start + args.seeds)]
+    if args.replay:
+        games = [
+            json.loads(x)
+            for f in args.replay
+            for x in Path(f).read_text(encoding="utf-8").splitlines()
+            if x.strip()
+        ]
+        jobs = [(args.level, g["seed"], g) for g in games]
     with out.open("a", encoding="utf-8") as f, ProcessPoolExecutor(args.workers) as ex:
         for i, g in enumerate(ex.map(play, jobs), 1):
             f.write(json.dumps(g, ensure_ascii=False) + "\n")
