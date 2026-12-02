@@ -24,7 +24,9 @@ AIは Python 版（src/carcassonne/fast*.py）を JavaScript に移したもの�
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -264,7 +266,22 @@ def page(lang: str) -> str:
         tr = Translator(lang, "play")
         html = tr.page(html)
         tr.finish()
-    return html.replace("__LANG__", lang_link("play.html", lang, "lang"))
+    html = html.replace("__LANG__", lang_link("play.html", lang, "lang"))
+    return versioned(html, DOCS / ldir(lang))
+
+
+def versioned(html: str, out: Path) -> str:
+    """同じ置き場所のスクリプトに中身のハッシュ（?v=）を付ける。ページだけ新しく、ブラウザに残った古い
+    tile_art.js などで描かれるのを防ぐ（2026-12 紋章の位置を変えても再生で古い絵が出た件）。"""
+
+    def tag(m: re.Match) -> str:
+        f = out / m.group(1)
+        if not f.exists():
+            raise SystemExit(f"{f} がありません（write_scripts の後に page を作る）")
+        h = hashlib.sha256(f.read_bytes()).hexdigest()[:10]
+        return f'<script src="{m.group(1)}?v={h}"></script>'
+
+    return re.sub(r'<script src="([\w.-]+\.js)"></script>', tag, html)
 
 
 def write_deep() -> None:
