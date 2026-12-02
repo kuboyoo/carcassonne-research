@@ -8,7 +8,7 @@
 // 網どうし（R-035 の採用判定）: '{"model":"out/train/model.onnx","opponentModel":"docs/deep/model.onnx","maxSims":800,"maxMs":600000}'
 //   model（既定は docs/deep/model.onnx）が「deep」側、opponentModel を渡すと相手も同じ探索の網になる。探索数をそろえて比べる。
 import { fileURLToPath } from "node:url";
-import { appendFileSync, mkdirSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { createRequire } from "node:module";
 import { loadCcarcassonne } from "../web/deep/ccarcassonne.mjs";
@@ -46,6 +46,8 @@ if (rival) args.opponent = `onnx:${args.opponentModel}`;
 mkdirSync(dirname(args.out), { recursive: true });
 
 for (let k = 0; k < args.games; k++) {
+  // research-run が PR の CI に枠を譲るときに作るファイル。あれば次の局を始めず、ここまでの結果で終わる
+  if (process.env.RESEARCH_YIELD_FILE && existsSync(process.env.RESEARCH_YIELD_FILE)) { console.log(`yield: ${k} games done`); break; }
   const seed = args.seed0 + k, deepSeat = seed % 2 === 0 ? 0 : 1;
   const deck = engine.shuffledDeck(seed), S = engine.newGame(deck), history = [];
   const t0 = Date.now(), moves = [];

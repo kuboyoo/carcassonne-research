@@ -10,7 +10,7 @@
 //   {seed, deck, moves: [[x, y, 種別, 向き, 断片|null]...], scores, model,
 //    targets: [{ply, moves: [packMove...], visits: [...], value}]}（full で読んだ手だけ。moves は ccarcassonne の手の番号）
 import { fileURLToPath } from "node:url";
-import { appendFileSync, mkdirSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { createRequire } from "node:module";
 import { loadCcarcassonne } from "../web/deep/ccarcassonne.mjs";
@@ -76,6 +76,8 @@ async function search(g, sims, seed) {
 
 const t0 = Date.now();
 for (let k = 0; k < args.games; k++) {
+  // research-run が PR の CI に枠を譲るときに作るファイル。あれば次の局を始めず、ここまでの結果で終わる
+  if (process.env.RESEARCH_YIELD_FILE && existsSync(process.env.RESEARCH_YIELD_FILE)) { console.log(`yield: ${k} games done`); break; }
   if (args.minutes && Date.now() - t0 > args.minutes * 60000) break;
   const seed = args.seed0 + k, rand = rng(seed * 7919 + 17);
   const deck = engine.shuffledDeck(seed), S = engine.newGame(deck), history = [], moves = [], targets = [];

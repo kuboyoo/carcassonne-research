@@ -18,15 +18,42 @@ on:
       ref:
         description: "動かすブランチ"
         default: main
+      shards:
+        description: "並べて動かす数（1〜40）。2以上なら名前に -<番号> が付き、コマンドの中では ${RESEARCH_OUT##*-} が番号（0から）"
+        default: "1"
 
 permissions:
   contents: write
+  actions: read  # PR の CI・サイト公開が待っていたら研究の計算が枠を譲る（shared-workflows の research-run.yml）
 
+# 同時に動かすのは12台まで（max-parallel）。Actions の同時実行の枠（無料は20）を使い切ると、
+# サイト公開（pages build）や PR の CI が待ちで止まる（2026-12-02、15本を別々に起こして起きた）。
+# 何台も並べるときは、別々に何回も起こさず、1回の起動で shards を使う。
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      shards: ${{ steps.p.outputs.shards }}
+    steps:
+      - id: p
+        env:
+          N: ${{ inputs.shards }}
+        run: |
+          case "$N" in ''|*[!0-9]*) echo "shards は数で（$N）"; exit 1;; esac
+          if [ "$N" -lt 1 ] || [ "$N" -gt 40 ]; then echo "shards は 1〜40（$N）"; exit 1; fi
+          echo "shards=[$(seq -s, 0 $((N - 1)))]" >> "$GITHUB_OUTPUT"
+
   run:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
     uses: satou-aaaaa/shared-workflows/.github/workflows/research-run.yml@main
     with:
-      name: ${{ inputs.name }}
+      name: ${{ inputs.shards == '1' && inputs.name || format('{0}-{1}', inputs.name, matrix.shard) }}
       command: ${{ inputs.command }}
       minutes: ${{ inputs.minutes }}
       ref: ${{ inputs.ref }}

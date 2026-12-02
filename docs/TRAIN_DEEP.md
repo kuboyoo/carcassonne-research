@@ -12,6 +12,7 @@ AlphaZero / KataGo と同じ流れで、今の網（`docs/deep/model.onnx`）か
 ## どこで動かすか
 
 - **GitHub Actions**（`research-run.yml`）: CPU でも数千局ぶんなら数時間で学べる。外のライブラリ（torch・onnxruntime）はここで入れる。
+  対戦を何台にも分けるときは `shards=15` のように1回で起こす（同時12台まで、番号は `${RESEARCH_OUT##*-}`）。
 - **PC（GTX 1070）**: 夜だけ。作業フォルダは G: に置く（C: は空きがない）。
   ```
   cd /d G:\carcassonne-research
