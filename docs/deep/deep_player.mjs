@@ -34,7 +34,8 @@ export class DeepPlayer {
   }
 
   // 山札と着手列（このサイトの形 [マス, 向きID, 断片]）から、WASM の局面を作る。使い終えたら free() する
-  position(deck, history) {
+  // drawLast が false なら、最後の手のあとのタイルは引かない（次に引くタイルを決める前の局面。readAfter が使う）
+  position(deck, history, { drawLast = true } = {}) {
     const { cc, api, engine, bridge } = this;
     const S = engine.newGame(deck), g = new cc.Game();
     let drawn = 0;
@@ -43,10 +44,11 @@ export class DeepPlayer {
       drawn = S.sc[api.SC_DRAW];
     };
     draw();
-    for (const m of history) {
+    for (let k = 0; k < history.length; k++) {
+      const m = history[k];
       g.apply(bridge.toMove(m));
       engine.applyMove(S, m[0], m[1], m[2]);
-      draw();
+      if (drawLast || k < history.length - 1) draw();
     }
     return g;
   }
@@ -57,8 +59,17 @@ export class DeepPlayer {
   //   score [1,2]（最終得点の予測。自分・相手）か [1]（自分から見た点差）
   // 返り値は手番に依らない「先手・後手」の向き:
   //   { player: 手番, win: 先手の勝率 [0,1], diff: 予測点差（先手 − 後手）| null, score: [先手, 後手] | null,
-  //     owner: [[x, y, 断片, [誰もいない, 先手, 後手, 両方] の確率], ...] | null }。終局した局面は null。
-  async read({ deck, history }) {
+  //     owner: [[x, y, 断片, [誰もいない, 先手, 後手, 両方] の確率], ...] | null }。終局した局面は null
+  //   （after を頼んだときは、終局でも { win: 終局の勝敗, after, over: true } を返す）。
+  // after が true なら、最後の手の直後の先手の勝率（readAfter、次に引くタイルで平均）も after に入れる（無ければ after は null）。
+  async read({ deck, history, after = false }) {
+    const r = await this.readNow({ deck, history });
+    if (!after) return r;
+    const a = await this.readAfter({ deck, history });
+    return r ? { ...r, after: a } : a === null ? null : { player: null, win: a, diff: null, score: null, owner: null, after: a, over: true };
+  }
+
+  async readNow({ deck, history }) {
     const { cc, engine } = this, g = this.position(deck, history), ob = new cc.Observer();
     try {
       const info = g.info();
@@ -94,6 +105,37 @@ export class DeepPlayer {
       return r;
     } finally {
       ob.free();
+      g.free();
+    }
+  }
+
+  // 最後の手を指した直後の先手の勝率を、次に引くタイルの全種類で平均して出す（山札の残り枚数で重みづけ。置けずに捨てる種類は除く）。
+  // 手の良し悪しを「手の前の勝率」と比べるときに、相手が次に引くタイルの運を混ぜないため（チャンス節点の期待値）。
+  // 終局していれば最終得点の勝敗（1・0・0.5）。着手が無ければ null。
+  async readAfter({ deck, history }) {
+    if (!history.length) return null;
+    const { cc } = this, g = this.position(deck, history, { drawLast: false });
+    try {
+      const info = g.info();
+      if (info.phase === 2) return info.scores[0] > info.scores[1] ? 1 : info.scores[0] < info.scores[1] ? 0 : 0.5;
+      let sum = 0, weight = 0;
+      for (let type = 0; type < info.remaining.length; type++) {
+        if (!info.remaining[type]) continue;
+        const c = g.copy(), ob = new cc.Observer();
+        try {
+          if (!c.draw(type)) continue;  // 置けないので捨てる種類（ほぼ無い）
+          const me = c.info().player, v = ob.encode(c, 0, this.tokenMultiple);
+          const out = await this.infer({ n: 1, t: v.t, tokens: v.tokens, coords: v.coords, nTokens: v.nTokens, globals: v.globals });
+          const value = ob.postprocess(out.policy, out.value).values[0];
+          sum += info.remaining[type] * (me === 0 ? (1 + value) / 2 : (1 - value) / 2);
+          weight += info.remaining[type];
+        } finally {
+          ob.free();
+          c.free();
+        }
+      }
+      return weight ? sum / weight : null;
+    } finally {
       g.free();
     }
   }

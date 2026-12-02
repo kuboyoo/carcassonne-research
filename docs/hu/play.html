@@ -171,14 +171,35 @@
   #rpGraphWrap .lead { position:absolute; left:4px; font-size:12px; font-weight:600; line-height:1; pointer-events:none; opacity:.85; }
   #rpGraphWrap .up { top:3px; } #rpGraphWrap .dn { bottom:3px; }
   /* AIの読み（シャラクソンヌの網の予測。「読み」ボタンで出す） */
-  #readSec { font-size:13px; padding:6px 8px; border-left:4px solid var(--coach); background:var(--bg); border-radius:0 8px 8px 0; display:flex; flex-direction:column; gap:4px; }
+  /* 勝率のバー（盤の上。lichess・chess.com の評価バーと同じ役割で、どちらが有利かを一目で。読みを出している間だけ） */
+  #evalBar { flex:none; display:flex; align-items:center; gap:8px; padding:4px 12px; background:var(--panel); border-bottom:1px solid var(--line); font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; }
+  #evalBar[hidden] { display:none; }
+  #evalBar .tr { flex:1; min-width:40px; height:14px; border-radius:7px; position:relative; overflow:hidden; background:var(--ai-c, #2f6fd6); }
+  #ebFill { position:absolute; top:0; bottom:0; inset-inline-start:0; width:50%; background:var(--me-c, #d64541); transition:width .4s; }
+  #evalBar .tr i { position:absolute; inset-inline-start:calc(50% - 1px); top:0; bottom:0; width:2px; background:#fff; }
+  #ebMe { color:var(--me-c); } #ebAi { color:var(--ai-c); }
+  #ebTag:empty { display:none; }
+  .rdTag { display:inline-block; padding:0 6px; border-radius:4px; color:#fff; font-size:12px; font-weight:600; line-height:1.6; white-space:nowrap; }
+  #readSec { font-size:13px; padding:8px 10px; border:1px solid var(--line); background:var(--panel); border-radius:8px; display:flex; flex-direction:column; gap:6px; }
   #readSec[hidden] { display:none; }
   #readLine b { font-size:14px; }
-  #readGraph { width:100%; height:40px; display:block; background:var(--panel); border-radius:4px; }
-  #readGraph:empty { display:none; }
-  #readGraph .zero { stroke:var(--line); stroke-width:1; vector-effect:non-scaling-stroke; }
+  #readLine:empty { display:none; }
+  /* グラフは左が1手目（右から左に書く言語でも盤と同じく左から右）。目盛りの文字もグラフに合わせる */
+  #readGraphWrap, #readAxis { position:relative; direction:ltr; }
+  #readGraphWrap:has(#readGraph:empty), #readAxis.off { display:none; }
+  #readGraphWrap .lead { position:absolute; right:4px; font-size:12px; font-weight:600; line-height:1; pointer-events:none; opacity:.85; }
+  #readGraphWrap .up { top:3px; } #readGraphWrap .dn { bottom:3px; }
+  #readGraph { width:100%; height:72px; display:block; background:var(--bg); border-radius:4px; cursor:pointer; }
+  #readGraph .zero { stroke:var(--muted); stroke-width:1; stroke-dasharray:3 3; vector-effect:non-scaling-stroke; }
   #readGraph .line { fill:none; stroke:var(--ink); stroke-width:1.5; vector-effect:non-scaling-stroke; opacity:.75; }
   #readGraph .cur { stroke:var(--coach); stroke-width:2; vector-effect:non-scaling-stroke; }
+  #readAxis { display:flex; justify-content:space-between; gap:6px; font-size:12px; color:var(--muted); }
+  #readMove { padding:6px 8px; border-radius:6px; background:var(--bg); border-inline-start:4px solid var(--line); line-height:1.5; }
+  #readMove:empty { display:none; }
+  #readSum { display:flex; flex-wrap:wrap; gap:4px 12px; font-size:12px; color:var(--muted); }
+  #readSum:empty { display:none; }
+  #readSum i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-inline-end:3px; vertical-align:-1px; }
+  #log .rdTag { margin-inline-start:6px; font-size:11px; }
   #readKey { display:flex; flex-wrap:wrap; gap:4px 10px; font-size:12px; color:var(--muted); }
   #readKey:empty { display:none; }
   #readKey i { display:inline-block; width:11px; height:11px; border-radius:2px; margin-right:3px; vertical-align:-1px; }
@@ -326,7 +347,8 @@
     #botNav button:disabled b { opacity:.45; }
     aside { padding-bottom:calc(64px + env(safe-area-inset-bottom)); }
     /* 読みの欄は低く（盤を狭くしない） */
-    #readSec { padding:4px 8px; gap:2px; } #readGraph { height:28px; }
+    #readSec { padding:6px 8px; gap:4px; } #readGraph { height:56px; }
+    #evalBar { padding:3px 10px; font-size:12px; gap:6px; } #evalBar .tr { height:10px; }
   }
 </style>
 <meta property="og:type" content="website"><meta property="og:site_name" content="Carcassonne-kalauz"><meta property="og:title" content="Játék az MI ellen | Carcassonne-kalauz"><meta property="og:description" content="Játssz kétszemélyes Carcassonne-t (alapjáték) egy erős MI ellen a böngésződben. Ingyenes, regisztráció nélkül. Kezdő módban az MI minden lépést értékel, a játszma után pedig átnézheted a legdrágább lépéseidet."><meta property="og:url" content="https://satou-aaaaa.github.io/carcassonne-research/hu/play.html"><meta property="og:image" content="https://satou-aaaaa.github.io/carcassonne-research/en/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="hu_HU"><meta name="twitter:card" content="summary_large_image">
@@ -353,6 +375,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnHint" disabled title="Mutasd, hová tenné az MI">Tipp</button>
     <button id="btnBack" disabled title="Az utolsó lépésed és az MI válaszának visszavonása">Visszavonás</button>
   </span><button type="button" id="btnRematchBar" hidden title="Ugyanaz a lapkasorrend: cserélj az MI-vel kezdő és második helyet, és játssz újra"><span aria-hidden="true">🔁</span> Visszavágó, ugyanazok a lapkák, helycsere</button><button type="button" id="btnEndOpen" class="primary" hidden>Eredmény és következő játszma</button></div>
+  <div id="evalBar" hidden title="Nyerési esély Sharakusonne szerint (bal: te, jobb: MI)"><span id="ebMe"></span><span id="ebTag"></span><div class="tr" role="img" id="ebTrack"><div id="ebFill"></div><i></i></div><span id="ebAi"></span></div>
   <canvas id="board" dir="ltr"></canvas>
   <div id="viewBtns">
     <button id="btnZoomIn" title="Nagyítás" aria-label="Nagyítás">+</button>
@@ -399,14 +422,20 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </div>
   </div>
   <div id="readSec" hidden>
+    <div><b>Nyerési esély a játszma során</b> (Sharakusonne értékelése)</div>
     <div id="readLine" aria-live="polite"></div>
-    <svg id="readGraph" viewBox="0 0 300 40" preserveAspectRatio="none" role="img" aria-label="Sharakusonne értékelésének alakulása"></svg>
+    <div id="readGraphWrap"><svg id="readGraph" viewBox="0 0 300 72" preserveAspectRatio="none" role="img" aria-label="Sharakusonne értékelésének alakulása"></svg><span class="lead up" id="readUp"></span><span class="lead dn" id="readDn"></span></div>
+    <div id="readAxis"><span>1. lépés</span><span>pontozott vonal = 50%</span><span id="readAxEnd"></span></div>
+    <div id="readMove" aria-live="polite"></div>
+    <div id="readSum"></div>
     <div id="readKey"></div>
     <details id="readHelp"><summary>Hogyan olvasd</summary>
       <p>Ezt jósolja Sharakusonne (a mélytanulásos MI) első ránézésre a jelenlegi táblából. Nem számol előre, ezért kissé eltérhet attól, ahogyan az MI a ténylegesen játszott lépéseit értékeli.</p>
       <p>A <b>nyerési esély</b> azt mutatja, mennyire valószínű, hogy nyersz, ha innen mindkét fél jól játszik. A <b>várható különbség</b> a játék végére várható pontkülönbség, mint a gó pontszámolása. A grafikon ezek körönkénti alakulását mutatja.</p>
       <p>A <b>tábla színei</b> mutatják, ki szerzi meg várhatóan az egyes városok, utak, mezők és kolostorok pontjait (mint a terület a góban). A te színed vagy az MI színe az adott játékost jelenti, a sárga azt, hogy osztoznak rajta, a színtelen pedig azt, hogy várhatóan senki sem kap érte pontot. A sötétebb nagyobb magabiztosságot jelent. Ha még követő nélküli területen van szín, az MI arra számít, hogy valaki később elfoglalja.</p>
       <p>Vesd össze a saját megítéléseddel. Ahol egyetlen lépés sokat mozdít a színeken vagy a különbségen, az fordulópont volt.</p>
+      <p><b>Az esélysáv</b> (a tábla fölött) bal oldalt a te, jobb oldalt az MI esélyét mutatja.</p>
+      <p><b>A durva hibákat és kétes lépéseket</b> az alapján ítéljük meg, mennyivel csökkentette a lépésed a nyerési esélyedet (ugyanaz az elv, mint a lichess és a chess.com sakkban). A lépés előtti esélyt a lépés utáni esélyhez hasonlítjuk, átlagolva minden lapkára, amelyet az MI következőként húzhat, hogy a húzás szerencséje ne számítson. 15% vagy nagyobb esés durva hiba, 8% vagy nagyobb kétes lépés. Ezek a grafikon piros és narancs pontjai és a lépéslista jelölései. Vond vissza a megjelölt lépést a „Visszavonás” gombbal, és hasonlítsd össze a „Tipp”-pel, hogy lásd, mi volt a gond.</p>
     </details>
   </div>
   <div id="tileSec">
@@ -880,8 +909,8 @@ function setAreas(on) {
   store.set("cc_areas", on ? "1" : "0"); requestDraw();
 }
 // ---------- AIの読み（シャラクソンヌの網が見た局面。web/play_local.js の DEEP_READ、docs/PLAY_DEEP.md「AIの読み」） ----------
-// 勝率・予測点差（囲碁の目数差にあたる）と、地物ごとに最後に誰が点を取りそうか（囲碁の地にあたる）を見せる。
-// 網が予測点差・帰属を出さないときは勝率だけを出す。公開ページだけの機能（ローカルサーバー版には DEEP_READ が無い）
+// 勝率・Várható különbség（囲碁の目数差にあたる）と、地物ごとに最後に誰が点を取りそうか（囲碁の地にあたる）を見せる。
+// 網がVárható különbség・帰属を出さないときは勝率だけを出す。公開ページだけの機能（ローカルサーバー版には DEEP_READ が無い）
 let showRead = false, readNow = null, readKeyNow = null, readCurve = [], readFeat = null;
 const readKeyOf = () => G ? (G.replay ? "r" + G.replay.ply : "p" + G.seed + ":" + G.human_seat + ":" + G.board.length + ":" + G.player) : null;
 // 今の盤面の帰属の読み（x,y,断片 → [誰もいない, 先手, 後手, 両方]）。読みが今の盤面のものでなければ null
@@ -917,7 +946,7 @@ function setRead(on) {
 // 盤面が変わったら読み直す（同じ盤面の読みは play_local.js が覚えている）
 function refreshRead() {
   const sec = $("readSec");
-  if (!showRead || !G || !window.DEEP_READ) { sec.hidden = true; return; }
+  if (!showRead || !G || !window.DEEP_READ) { sec.hidden = true; setBar(false); markLog(null); return; }
   sec.hidden = false;
   const key = readKeyOf();
   if (key === readKeyNow) return renderRead();
@@ -933,42 +962,120 @@ function refreshRead() {
     .catch(err => { if (readKeyNow === key) $("readLine").textContent = "Nem sikerült lekérni az értékelést: " + err.message; });
 }
 function signed(d) { const r = Math.round(d); return (r > 0 ? "+" : r < 0 ? "−" : "±") + Math.abs(r); }
+// 勝率のバーを出す・隠す（盤の高さが変わるので、盤の絵の大きさも合わせ直す）
+function setBar(on) {
+  if ($("evalBar").hidden === !on) return;
+  $("evalBar").hidden = !on;
+  resize();
+}
+// Az ember lépéseの良し悪し（lichess・chess.com のDurva hibaの判定と同じく、勝率の下がり幅で決める）。
+// 手の前の勝率（Emberの番の読み）と、手の直後の勝率（次に引くタイルの全種類で平均した after）を比べる
+const JUDGES = [{min: .15, name: "Durva hiba", color: "#c62828"}, {min: .08, name: "Kétes", color: "#ef6c00"}];
+function readJudges() {
+  const h = G.human_seat, at = new Map(readCurve.map(c => [c.ply, c])), out = new Map();
+  for (const c of readCurve) {
+    const b = at.get(c.ply - 1);
+    if (c.after === null || c.after === undefined || !b) continue;
+    const before = h === 0 ? b.win : 1 - b.win, after = h === 0 ? c.after : 1 - c.after, drop = before - after;
+    out.set(c.ply, {ply: c.ply, before, after, drop, judge: JUDGES.find(j => drop >= j.min) || null});
+  }
+  return out;
+}
+let readPick = null;  // グラフの点を押して選んだ手（手数）。null ならEmberの直前の手
+const pct = v => Math.round(v * 100) + "%";
+const dropPct = j => Math.round(j.before * 100) - Math.round(j.after * 100);  // 表示した2つの%の差（丸めの食い違いを出さない）
 function renderRead() {
   const h = G.human_seat, me = G.replay ? "Ember" : "Te", r = readNow && readNow.key === readKeyOf() ? readNow.read : null;
+  const judges = readJudges(), nowPly = G.replay ? G.replay.ply : G.board.length - 1;
+  // 勝率のバー（読みが届くまでは前の値のまま）
+  const bar = $("evalBar");
+  setBar(true);
+  bar.style.setProperty("--me-c", PCOL[h]); bar.style.setProperty("--ai-c", PCOL[1 - h]);
+  if (r) {
+    const win = h === 0 ? r.win : 1 - r.win;
+    $("ebMe").textContent = `${me} ${pct(win)}`; $("ebAi").textContent = `${pct(1 - win)} ` + $("boxAi").querySelector("small").textContent;  // AIの名前はPontszám欄と同じ（言語ごとの訳）
+    $("ebFill").style.width = (win * 100).toFixed(1) + "%";
+    $("ebTrack").setAttribute("aria-label", `Esély (${me}) ${pct(win)}`);
+  } else if (!$("ebMe").textContent) { $("ebMe").textContent = me + " …"; $("ebAi").textContent = "… " + $("boxAi").querySelector("small").textContent; }
+  // Emberの直前の手（今の局面までに指した最後のAz ember lépése）の判定をバーの横にも出す
+  let last = null;
+  for (const [k, j] of judges) if (k <= nowPly && (!last || k > last.ply)) last = j;
+  const tag = last && last.judge && nowPly - last.ply <= 1 ? last : null;
+  $("ebTag").innerHTML = tag ? `<span class="rdTag" style="background:${tag.judge.color}">−${dropPct(tag)} ${tag.judge.name}</span>` : "";
   if (G.over) $("readLine").textContent = "Vége a játszmának. A grafikon mutatja, hogyan változott az értékelés.";
   else if (r) {
-    const win = h === 0 ? r.win : 1 - r.win;
-    let t = `Sharakusonne értékelése: ${me} nyerési esélye <b>${Math.round(win * 100)}%</b>`;
-    if (r.diff !== null) t += ` · várható különbség <b>${signed(h === 0 ? r.diff : -r.diff)}</b>`;
+    let t = "";
+    if (r.diff !== null) t += `Várható különbség <b>${signed(h === 0 ? r.diff : -r.diff)}</b>`;
     if (r.score) t += ` (${me} ${Math.round(r.score[h])} − MI ${Math.round(r.score[1 - h])})`;
     $("readLine").innerHTML = t;
   }
+  // 選んだ手（無ければEmberの直前の手）の判定と、次にすること
+  const pick = readPick !== null && judges.has(readPick) ? judges.get(readPick) : last;
+  let mv = "";
+  if (pick) {
+    const d = Math.round(pick.after * 100) - Math.round(pick.before * 100), ds = (d > 0 ? "+" : d < 0 ? "−" : "±") + Math.abs(d);
+    mv = (pick.judge ? `<span class="rdTag" style="background:${pick.judge.color}">${pick.judge.name}</span> ` : "") +
+      `${me}, ${pick.ply}. lépés: esély <b>${pct(pick.before)} → ${pct(pick.after)}</b> (${ds}). `;
+    if (!pick.judge) mv += "Nincs nagy veszteség.";
+    else if (G.replay) mv += "Lépj erre a lépésre, és látod, hová tette volna az MI.";
+    else if (!G.over && pick === last && G.can_undo) mv += "Próbáld a „Visszavonás”-t, és vesd össze a „Tipp”-pel.";
+    else if (G.over) mv += "A „Játszma visszajátszása” alatt látod, hová tette volna az MI.";
+  }
+  $("readMove").innerHTML = mv;
+  $("readMove").style.borderInlineStartColor = pick && pick.judge ? pick.judge.color : "";
+  const bad = [...judges.values()].filter(j => j.judge);
+  $("readSum").innerHTML = bad.length ? JUDGES.map(j => `<span><i style="background:${j.color}"></i>${j.name} ${bad.filter(b => b.judge === j).length}</span>`).join("") +
+    `<span>${G.replay ? "Koppints a grafikonra, hogy arra a lépésre ugorj" : "Koppints egy pontra a grafikonon, hogy a táblán lásd a lépést"}</span>` : "";
   $("readKey").innerHTML = readOwner() ? `<span><i style="background:${PCOL[h]}"></i>${me} valószínű</span><span><i style="background:${PCOL[1 - h]}"></i>MI valószínű</span><span><i style="background:#ffd600"></i>Mindkettő</span><span>sötétebb = magabiztosabb</span>` : "";
-  drawReadGraph();
+  $("readUp").textContent = `▲ ${me} vezet`; $("readDn").textContent = "▼ MI vezet";
+  drawReadGraph(judges);
+  markLog(judges);
 }
-// 推移のグラフ: 予測点差（無ければ勝率 − 50%）を、上がEmberのリードになる向きで描く。再生中は押すとその手へ
-function drawReadGraph() {
+// Lépésekの行にDurva hiba・Kétesの印を付ける（行の data-ply は、その手を指したあとの手数）
+function markLog(judges) {
+  for (const d of $("log").querySelectorAll("div[data-ply]")) {
+    const j = showRead && judges ? judges.get(+d.dataset.ply) : null, old = d.querySelector(".rdTag");
+    if (old) old.remove();
+    if (j && j.judge) d.insertAdjacentHTML("beforeend", `<span class="rdTag" style="background:${j.judge.color}">${j.judge.name} −${dropPct(j)}%</span>`);
+  }
+}
+// 推移のグラフ: 勝率（Várható különbségがあればそれ）を、上がEmberの有利になる向きで描く。Durva hiba・Kétesは色の点。押すとその手へ（再生中）か、その手を盤で示す
+let readGraphTotal = 1;
+function drawReadGraph(judges) {
   const h = G.human_seat, useDiff = readCurve.some(c => c.diff !== null);
   const pts = readCurve.map(c => ({ply: c.ply, v: useDiff ? (h === 0 ? c.diff : -c.diff) : ((h === 0 ? c.win : 1 - c.win) - .5) * 100}));
-  if (pts.length < 2) { $("readGraph").innerHTML = ""; return; }
-  const total = G.replay ? G.replay.total : Math.max(...pts.map(p => p.ply), 1), m = Math.max(useDiff ? 10 : 25, ...pts.map(p => Math.abs(p.v)));
-  const X = k => (k / Math.max(1, total)) * 300, Y = v => 20 - (v / m) * 18;
+  if (pts.length < 2) { $("readGraph").innerHTML = ""; $("readAxis").classList.add("off"); return; }
+  $("readAxis").classList.toggle("off", useDiff);
+  const total = readGraphTotal = G.replay ? G.replay.total : Math.max(72, ...pts.map(p => p.ply));
+  const m = useDiff ? Math.max(10, ...pts.map(p => Math.abs(p.v))) : 50;
+  const X = k => (k / Math.max(1, total)) * 300, Y = v => 36 - (v / m) * 34;
   const line = pts.map(p => `${X(p.ply).toFixed(1)},${Y(p.v).toFixed(1)}`).join(" ");
-  const area = `${X(pts[0].ply).toFixed(1)},20 ${line} ${X(pts[pts.length - 1].ply).toFixed(1)},20`;
+  const area = `${X(pts[0].ply).toFixed(1)},36 ${line} ${X(pts[pts.length - 1].ply).toFixed(1)},36`;
   const cur = G.replay ? G.replay.ply : pts[pts.length - 1].ply, cx = X(cur).toFixed(1);
+  const at = new Map(pts.map(p => [p.ply, p]));
+  // 点は長さ0の線に丸い線端を付けて描く（グラフは縦横に伸び縮みするが、non-scaling-stroke なので丸のまま）
+  const dots = [...(judges || new Map()).values()].filter(j => j.judge && at.has(j.ply)).map(j =>
+    `<line class="dot" data-ply="${j.ply}" x1="${X(j.ply).toFixed(1)}" y1="${Y(at.get(j.ply).v).toFixed(1)}" x2="${X(j.ply).toFixed(1)}" y2="${Y(at.get(j.ply).v).toFixed(1)}" stroke="${j.judge.color}" stroke-width="${readPick === j.ply ? 12 : 8}" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`).join("");
   $("readGraph").innerHTML =
-    `<defs><clipPath id="rdUp"><rect x="0" y="0" width="300" height="20"/></clipPath><clipPath id="rdDn"><rect x="0" y="20" width="300" height="20"/></clipPath></defs>` +
+    `<defs><clipPath id="rdUp"><rect x="0" y="0" width="300" height="36"/></clipPath><clipPath id="rdDn"><rect x="0" y="36" width="300" height="36"/></clipPath></defs>` +
     `<polygon points="${area}" fill="${PCOL[h]}" fill-opacity=".28" clip-path="url(#rdUp)"/>` +
     `<polygon points="${area}" fill="${PCOL[1 - h]}" fill-opacity=".28" clip-path="url(#rdDn)"/>` +
-    `<line class="zero" x1="0" y1="20" x2="300" y2="20"/><polyline class="line" points="${line}"/>` +
-    `<line class="cur" x1="${cx}" y1="0" x2="${cx}" y2="40"/>`;
+    `<line class="zero" x1="0" y1="36" x2="300" y2="36"/><polyline class="line" points="${line}"/>` +
+    `<line class="cur" x1="${cx}" y1="0" x2="${cx}" y2="72"/>` + dots;
+  $("readAxEnd").textContent = `${total}. lépés`;
   $("readGraph").setAttribute("aria-label", useDiff ? "Várható különbség a játszma során (fent = az ember vezet)" : "Nyerési esély a játszma során (fent = az ember áll jobban)");
 }
 $("readGraph").addEventListener("click", e => {
-  if (!G || !G.replay) return;
-  rpStop();
-  const b = e.currentTarget.getBoundingClientRect();
-  replayGoto(Math.round((e.clientX - b.left) / b.width * G.replay.total));
+  if (!G) return;
+  const b = e.currentTarget.getBoundingClientRect(), k = Math.round((e.clientX - b.left) / b.width * readGraphTotal);
+  if (G.replay) { rpStop(); replayGoto(Math.min(G.replay.total, Math.max(0, k))); return; }
+  // 対局中: 近いDurva hiba・Kétes（前後3手まで）を選び、その手を盤で示す
+  let best = null;
+  for (const j of readJudges().values()) if (j.judge && Math.abs(j.ply - k) <= 3 && (!best || Math.abs(j.ply - k) < Math.abs(best.ply - k))) best = j;
+  readPick = best ? best.ply : null;
+  const ev = best && G.events.find(v => v.ply === best.ply && v.x !== undefined);
+  if (ev) addAnim({type: "ping", x: ev.x, y: ev.y, dur: 1600});
+  renderRead(); requestDraw();
 });
 function pendingBoard() { return CarcFeatures.build(LIB, boardWith({x: pending.x, y: pending.y, t: G.current, v: pending.v})); }
 function pendingFeature(pi) { return pendingBoard().feature(pending.x, pending.y, pi); }
@@ -1480,6 +1587,7 @@ function refresh() {
     d.className = ev.text.startsWith("Tipp") ? "coach" : ev.player === h ? "p" + h : "p" + a;
     d.textContent = ev.text;
     if (ev.x !== undefined) { d.dataset.x = ev.x; d.dataset.y = ev.y; d.title = "Mutasd a táblán"; }
+    if (ev.ply !== undefined && !ev.text.startsWith("Tipp")) d.dataset.ply = ev.ply;
     log.appendChild(d);
   }
   log.scrollTop = log.scrollHeight;

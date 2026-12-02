@@ -182,7 +182,7 @@
       if (!deepWorker) deepWorker = startDeepWorker(DATA.levels.deep.deep.base);
       const id = ++deepId;
       deepJobs.set(id, { job, retried, resolve, reject });
-      deepWorker.postMessage({ id, kind: job.kind, deck: job.deck, history: job.history, seed: job.seed });
+      deepWorker.postMessage({ id, kind: job.kind, deck: job.deck, history: job.history, seed: job.seed, after: !!job.after });
     });
   }
   function startDeepWorker(base) {
@@ -349,7 +349,7 @@
       const put = piece >= 0 ? `meeple su: ${KIND_JA[this.pieceKind(g, piece)]}` : "nessun meeple";
       let text = `${who}: tessera piazzata, ${put}`;
       if (gain || opp) text += ` / punti ${who} +${gain}` + (opp ? ` avversario +${opp}` : "");
-      this.events.push({ player, text, x, y });
+      this.events.push({ player, text, x, y, ply: this.history.length });  // ply: この手を指したあとの手数（読みの印を棋譜の行に付ける）
     }
 
     record() { return gameRecord(C, eng, DATA, this); }
@@ -530,7 +530,9 @@
     if (!g.reads) g.reads = new Map();
     const hist = histOf(g, ply), sig = sigOf(hist);
     if (!g.reads.has(sig)) {
-      const p = deepCompute({ kind: "read", deck: Array.from(g.deck), history: hist, seed: 0 }), e = { ply, p, r: undefined };
+      // Personaが指した直後の局面は、次に引くタイルで平均した勝率（after）も読む（手の良し悪しの印に使う。docs/PLAY_DEEP.md「AIの読み」）
+      const after = ply > 0 && (ply - 1) % 2 === g.human_seat;
+      const p = deepCompute({ kind: "read", deck: Array.from(g.deck), history: hist, seed: 0, after }), e = { ply, p, r: undefined };
       g.reads.set(sig, e);
       p.then(r => { e.r = r; }, () => g.reads.delete(sig));
     }
@@ -545,9 +547,14 @@
       const g = game;
       if (!g) return null;
       const ply = plyOf(g);
-      return { ply, read: await readAt(g, ply) };
+      // 対局中は、AIの返し手まで済んだ局面が届くので、Personaの直前の手の前後の局面も読んでおく（手の良し悪しの印に要る）
+      const q = ply - ((ply - 1 - g.human_seat) % 2 + 2) % 2;  // Personaが最後に指した手のあとの手数（ply 以下）
+      const now = readAt(g, ply), extra = q > 0 ? [readAt(g, q - 1), readAt(g, q)] : [];  // 今の局面を先に読む
+      const read = await now;
+      await Promise.all(extra);
+      return { ply, read };
     },
-    // 読み終えた手数ごとの { ply, win, diff }（推移のグラフ用）。再生中に onEach を渡すと、全手を順に読み、1手読むごとに onEach を呼ぶ
+    // 読み終えた手数ごとの { ply, win, diff, after }（推移のグラフと手の良し悪しの印用。after はPersonaの手の直後で、次に引くタイルで平均した先手の勝率）。再生中に onEach を渡すと、全手を順に読み、1手読むごとに onEach を呼ぶ
     async curve(onEach) {
       const g = game;
       if (!g) return [];
@@ -562,7 +569,7 @@
     const out = [], cur = sigOf(histOf(g, g instanceof ReplayGame ? g.plays.length : plyOf(g)));
     for (const [sig, { ply, r }] of g.reads || []) {
       if (sig && cur !== sig && !cur.startsWith(sig + ";")) continue;  // 待ったで戻して別の手を指した先の読み
-      if (r) out.push({ ply, win: r.win, diff: r.diff });
+      if (r) out.push({ ply, win: r.win, diff: r.diff, after: r.after === undefined ? null : r.after });
     }
     return out.sort((a, b) => a.ply - b.ply);
   }

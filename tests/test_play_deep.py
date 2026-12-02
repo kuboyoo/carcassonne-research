@@ -132,6 +132,28 @@ def test_read_without_aux_outputs():
     assert 0 < r["win"] < 1
 
 
+def test_read_after_averages_over_the_next_tile():
+    """手の良し悪しの印に使う「手の直後の勝率」（read の after）: 次に引くタイルの種類ごとに網を1回ずつ通して平均し、
+    向きは先手の勝率。終局した局面は最終得点の勝敗。after を頼まない read には付かない。"""
+    res = run_js({"cmd": "after", "seed": 5, "plies": [1, 2, 20]})
+    for c in res["cases"]:
+        r = c["r"]
+        assert not c["plainHasAfter"]
+        if c["over"]:
+            a, b = c["scores"]
+            assert (
+                r["over"]
+                and r["after"] == (1 if a > b else 0 if a < b else 0.5)
+                and c["calls"] == 0
+            )
+            continue
+        # 価値が一定の網: 次の手番（引いた人）から見た勝率が同じなので、平均も同じ（先手の向きへ直した値）
+        assert abs(r["after"] - r["win"]) < 1e-6
+        assert (r["after"] > 0.5) == (c["next"] == 0)
+        # 今の局面の読み 2回（after あり・なし）+ 次に引きうる種類の数（基本セットは24種類まで）
+        assert 3 <= c["calls"] <= 2 + 24
+
+
 def test_analyze_has_the_js_engine_form():
     """おすすめの手（ヒント・採点）用の analyze は、JS エンジンの analyze と同じ形で、先頭は同じ探索の move の手。"""
     search = json.loads((DEEP / "model.json").read_text(encoding="utf-8"))["search"]

@@ -102,6 +102,19 @@ if (args.cmd === "replay") {
     }
     out.reads.push({ plies, player: S.sc[api.SC_PL], r, board, slots: board.map(([, , pi, , ti, vi]) => cc.slotOfPiece(ti, vi, pi)) });
   }
+} else if (args.cmd === "after") {
+  // 手の直後の勝率（readAfter）: 次に引くタイルの種類ごとに網を1回ずつ通し、残り枚数で平均する。終局なら最終得点の勝敗
+  out.cases = [];
+  const { deck, history, S } = randomGame(args.seed, 999);
+  for (const plies of [...args.plies, history.length]) {
+    const S2 = engine.newGame(deck);
+    for (const m of history.slice(0, plies)) engine.applyMove(S2, ...m);
+    let calls = 0;
+    const p = new DeepPlayer({ cc, api, engine, search: {}, infer: (b) => { calls++; return { policy: new Float32Array(b.t * 56), value: Float32Array.of(Math.atanh(0.5)) }; } });
+    const r = await p.read({ deck, history: history.slice(0, plies), after: true });
+    const plain = await p.read({ deck, history: history.slice(0, plies) });
+    out.cases.push({ plies, over: !!S2.sc[api.SC_OVER], scores: [S2.sc[api.SC_S0], S2.sc[api.SC_S0 + 1]], next: S2.sc[api.SC_PL], r, plainHasAfter: !!plain && "after" in plain, calls });
+  }
 }
 if (out.maxRows) out.maxRows = maxRows;
 console.log(JSON.stringify(out));
