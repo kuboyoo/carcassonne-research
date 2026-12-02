@@ -63,7 +63,13 @@ jobs:
           ./actionlint -color .github/workflows/*.yml
 
   # 公開ページの UI 点検（スマホ幅・PC幅。scripts/ui_check.mjs、目で見る手順は .claude/skills/ui-check）
-  ui:
+  ui-part:
+    # 41言語のページを4台に分けて点検する（1台だと約40分かかり、自動マージの検査待ちの上限を超えた。2026-12-02）。
+    # 必須の検査の名前は ui のまま（下の ui ジョブが4台の結果をまとめる）
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
     # ubuntu-latest が 26.04 に変わり、Playwright 1.56.1 が Chromium を入れられなくなった（2026-11-06）。
     # Playwright が対応している版に固定する。Playwright を上げるときは、対応する Ubuntu を確かめてから外す
     runs-on: ubuntu-24.04
@@ -83,4 +89,16 @@ jobs:
           done
           npx playwright install chromium
       - name: "確認: UI 点検（scripts/ui_check.mjs）"
-        run: node scripts/ui_check.mjs
+        run: node scripts/ui_check.mjs --shard ${{ matrix.shard }}/4
+
+  ui:
+    # 必須の検査（Ruleset）の名前。4台の ui-part が全部通ったときだけ通る
+    needs: ui-part
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: "確認: 4台の UI 点検の結果"
+        env:
+          RESULT: ${{ needs.ui-part.result }}
+        run: '[ "$RESULT" = success ] || { echo "::error::UI 点検が通らなかった（$RESULT）"; exit 1; }'

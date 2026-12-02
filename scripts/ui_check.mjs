@@ -708,12 +708,19 @@ async function main() {
   const only = args.filter((a) => a.endsWith(".html"));
   // --langs ja,en: 点検する言語を絞る（tests/test_ui.py は日英だけ。CI の ui ジョブは全言語）
   const langs = args.includes("--langs") ? args[args.indexOf("--langs") + 1].split(",") : null;
-  const pages = only.length
-    ? only
-    : [
-        ...(!langs || langs.includes("ja") ? listPages("") : []),
-        ...LANG_DIRS.filter((d) => !langs || langs.includes(d)).flatMap((d) => listPages(d + "/")),
-      ];
+  // --shard k/n: ページを n 組に分けた k 組目（0 から）だけ点検する。CI の ui ジョブは41言語で1台40分かかり、
+  // 自動マージの検査待ち（merge_via_pr.sh の30分）を超えたので、4台に分けて並べる（2026-12-02）。
+  // 言語の自動切り替えの点検は 0 組目だけで行う。
+  const [shardK, shardN] = args.includes("--shard") ? args[args.indexOf("--shard") + 1].split("/").map(Number) : [0, 1];
+  const firstShard = shardK === 0;
+  const pages = (
+    only.length
+      ? only
+      : [
+          ...(!langs || langs.includes("ja") ? listPages("") : []),
+          ...LANG_DIRS.filter((d) => !langs || langs.includes(d)).flatMap((d) => listPages(d + "/")),
+        ]
+  ).filter((_, i) => i % shardN === shardK);
 
   const { chromium } = loadPlaywright();
   if (args.includes("--probe")) {
@@ -728,7 +735,7 @@ async function main() {
   let failed = 0;
 
   // 言語の自動切り替え（初めて来た人。選んだ言語は localStorage に覚える）
-  for (const [locale, from, to] of [
+  for (const [locale, from, to] of !firstShard ? [] : [
     ["en-US", "", "en/"],
     ["en-US", "learn/rules.html", "en/learn/rules.html"],
     ["ja-JP", "en/learn/quiz.html", "learn/quiz.html"],
