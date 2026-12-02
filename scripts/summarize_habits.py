@@ -33,7 +33,11 @@ def mean(xs):
 
 
 def meeple_lives(game: dict) -> list[dict]:
-    """棋譜を再生し、置いたミープル1個ごとに (種別, 置いた時の残り枚数, 拘束手数, 得点) を返す。"""
+    """棋譜を再生し、置いたミープル1個ごとに (種別, 置いた時の残り枚数, 拘束手数, 得点) を返す。
+
+    得点は、その特徴に入った点を、そこにいた自分のミープルの数で割ったもの。だから全ミープルの得点の合計は、
+    得点源ごとの合計（awards）と一致する（tests/test_habits_points.py が確かめる）。
+    """
     st = State(game.get("deck") or State.new_game(game["seed"]).deck)
     got: dict[int, list[int]] = {}
     orig = State._award
@@ -41,7 +45,9 @@ def meeple_lives(game: dict) -> list[dict]:
     def award(self, root, points):
         m = self.meeples[root]
         top = max(m)
-        got[root] = [points if top > 0 and m[p] == top else 0 for p in (0, 1)]
+        # 同じ特徴に自分のミープルが2個以上あっても、入る点は1回分。個数で割って1個ずつに分ける
+        # （割らないと、自分の農民2個の草原の点を2回数え、1個あたりの点が大きく出る）
+        got[root] = [points / m[p] if top > 0 and m[p] == top else 0 for p in (0, 1)]
         orig(self, root, points)
 
     State._award = award

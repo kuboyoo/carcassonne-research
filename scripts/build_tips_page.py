@@ -302,6 +302,12 @@ def captions(ex: dict, t=lambda s: s) -> dict:
     return out
 
 
+def per_turn(s: dict, kind: str) -> float:
+    """その種類のミープル1個が、盤上にいる1手番あたりに取る点（1個あたりの点 ÷ 盤上にいた手番）。"""
+    life = s["meeple_life"][kind]
+    return life["points"] / max(1.0, life["turns"])
+
+
 def failed_claims(s: dict, g: dict, lead: dict) -> list[str]:
     """テンプレートの言い切りのうち、集計値と合わないもの（無ければ空）。"""
     farm_early = farms_in_phase(s, "序盤")
@@ -325,8 +331,10 @@ def failed_claims(s: dict, g: dict, lead: dict) -> list[str]:
         (farm_early <= 2.2, "#farm: 農民を序盤に置きすぎない"),
         (s["farm_per_player_game"] < g["farm_per_player_game"],
          "#farm: 強いAIの農民は目先の点だけのAIより少ない"),
-        (s["meeple_life"]["F"]["points"] >= max(s["meeple_life"][k]["points"] for k in "CRM"),
-         "#farm: 農民は1個あたりどの置き方より多く稼ぐ"),
+        # 1個あたりの点は、同じ草原の自分の農民を別々に数えると大きく出る（2026-12-02 まで 10.4点と出ていた）。
+        # 入った点を個数で割ると都市とほぼ同じなので、言い切るのは盤上の1手番あたり（全世代で農民が都市より少ない）
+        (per_turn(s, "F") < per_turn(s, "C"),
+         "#farm: 農民は盤上の1手番あたりでは都市のミープルより稼ぎが少ない"),
         (s["blocks_per_game_player"].get("opp_C", 0)
          > 1.3 * g["blocks_per_game_player"].get("opp_C", 0),
          "#block: 強いAIは相手の都市を止める手をよく指す"),
@@ -507,6 +515,9 @@ def main() -> None:
         "city_share_strong": pct(s["meeple_kind_share"]["C"]),
         "city_share_greedy": pct(g["meeple_kind_share"]["C"]),
         "farm_points": f"{s['meeple_life']['F']['points']:.1f}",
+        "city_meeple_points": f"{s['meeple_life']['C']['points']:.1f}",
+        "farm_per_turn": f"{per_turn(s, 'F'):.2f}",
+        "city_per_turn": f"{per_turn(s, 'C'):.2f}",
         "farm_turns": f"{s['meeple_life']['F']['turns']:.0f}",
         "farm_zero": pct(s["meeple_life"]["F"]["zero_points"]),
         "farm_per_player": f"{s['farm_per_player_game']:.1f}",
