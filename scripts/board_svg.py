@@ -306,13 +306,89 @@ def hash_variant(v) -> int:
     return sum((i + 1) * ord(ch) for i, ch in enumerate(key))
 
 
-def meeple_svg(x, y, r, player):
-    head = f'<circle cx="{x:.1f}" cy="{y - r * 0.9:.1f}" r="{r * 0.75:.1f}" fill="{PCOL[player]}" stroke="#fff" stroke-width="1.5"/>'
-    body = (
-        f'<polygon points="{x - r * 1.15:.1f},{y + r * 1.2:.1f} {x:.1f},{y - r * 0.2:.1f} {x + r * 1.15:.1f},{y + r * 1.2:.1f}" '
-        f'fill="{PCOL[player]}" stroke="#fff" stroke-width="1.5"/>'
+# ミープルは web/tile_art.js の meepleSvg と同じ（実物を斜め上から見た絵。tests/test_tile_art.py が文字列で比べる）
+MEEPLE_D = (
+    "M50 4C60 4 66 12 66 21C66 27 63 31 60 34L90 44C97 46 99 52 96 58C93 63 88 63 82 61L68 57L82 92"
+    "C84 97 80 100 75 100L58 100L50 82L42 100L25 100C20 100 16 97 18 92L32 57L18 61C12 63 7 63 4 58"
+    "C1 52 3 46 10 44L40 34C37 31 34 27 34 21C34 12 40 4 50 4Z"
+)
+MEEPLE = {
+    "stand": {"m": (1, 0, 0, 0.9), "depth": (0.11, -0.15), "shadow": (0.06, 0.45, 0.42, 0.1), "light": (10, 0, 90, 100)},
+    "lie": {"m": (0, -0.74, 1, 0), "depth": (0, 0.1), "shadow": (0.02, 0.33, 0.5, 0.11), "light": (95, 10, 5, 100)},
+    "layers": 10,
+    "side": -0.4,
+    "top": (0.3, 0, -0.15),
+    "rim": 0.5,
+}  # fmt: skip
+_meeple_ids = itertools.count()
+
+
+def _num(v):
+    """小数3桁までの短い文字列（tile_art.js の num と同じ）。"""
+    t = f"{v:.3f}".rstrip("0").rstrip(".")
+    return "0" if t in ("-0", "") else t
+
+
+def _js_round(v):
+    return int(v + 0.5) if v >= 0 else -int(-v + 0.5)
+
+
+def mix(col, t):
+    """色を白（t>0）・黒（t<0）へ寄せる（tile_art.js の mix と同じ）。"""
+    h = col.strip().lstrip("#")
+    if len(h) == 3:
+        h = "".join(c + c for c in h)
+    n = int(h, 16)
+    rgb = [n >> 16, (n >> 8) & 255, n & 255]
+    out = [_js_round(v + (255 - v) * t if t >= 0 else v * (1 + t)) for v in rgb]
+    return "#" + "".join(f"{v:02x}" for v in out)
+
+
+def _meeple_geom(x, y, size, lying):
+    P = MEEPLE["lie" if lying else "stand"]
+    k = size / 100
+    a, b, c, d = (v * k for v in P["m"])
+    dx, dy = P["depth"][0] * size, P["depth"][1] * size
+    e = x - dx / 2 - (a * 50 + c * 52)
+    f = y - dy / 2 - (b * 50 + d * 52)
+    det = a * d - b * c
+    return [a, b, c, d, e, f], ((d * dx - c * dy) / det, (a * dy - b * dx) / det), P, k
+
+
+def meeple_svg(x, y, size, player_or_color, lying=False, uid=None):
+    """(x, y) を中心に大きさ size のミープル。草原の農民（lying）は寝かせる。"""
+    col = PCOL[player_or_color] if isinstance(player_or_color, int) else player_or_color
+    uid = next(_meeple_ids) if uid is None else uid
+    m, (ux, uy), P, k = _meeple_geom(x, y, size, lying)
+    n = MEEPLE["layers"]
+    t0, t1, t2 = MEEPLE["top"]
+    sx, sy, rx, ry = P["shadow"]
+    lx1, ly1, lx2, ly2 = P["light"]
+
+    def use(i, attr):
+        tr = f' transform="translate({_num(ux * i / n)} {_num(uy * i / n)})"' if i else ""
+        return f'<use href="#mp{uid}"{tr} {attr}/>'
+
+    edge = (
+        f'fill="none" stroke="#fff" stroke-width="{_num(min(20, 3.2 / k))}" stroke-linejoin="round"'
     )
-    return head + body
+    s = (
+        f'<g class="meeple"><ellipse cx="{_num(x + sx * size)}" cy="{_num(y + sy * size)}" '
+        f'rx="{_num(rx * size)}" ry="{_num(ry * size)}" fill="#000" fill-opacity=".28"/>'
+        f'<g transform="matrix({" ".join(_num(v) for v in m)})">'
+        f'<defs><path id="mp{uid}" d="{MEEPLE_D}"/><linearGradient id="mg{uid}" gradientUnits="userSpaceOnUse" '
+        f'x1="{lx1}" y1="{ly1}" x2="{lx2}" y2="{ly2}">'
+        f'<stop offset="0" stop-color="{mix(col, t0)}"/><stop offset=".55" stop-color="{mix(col, t1)}"/>'
+        f'<stop offset="1" stop-color="{mix(col, t2)}"/></linearGradient></defs>'
+    )
+    s += use(n, edge) + use(0, edge)
+    for i in range(n, 0, -1):
+        s += use(i, f'fill="{mix(col, MEEPLE["side"])}"')
+    s += use(
+        0,
+        f'fill="url(#mg{uid})" stroke="{mix(col, MEEPLE["rim"])}" stroke-opacity=".8" stroke-width="{_num(min(4, 1.1 / k))}"',
+    )
+    return s + "</g></g>"
 
 
 def replay(deck: list[int], history: list, upto: int):
@@ -365,9 +441,13 @@ def board_svg(st: State, meeples, center, radius=2, S=64, highlight=None, ghost=
     for m in meeples:
         if m["x"] in xs and m["y"] in ys:
             ti, vi = st.board[(m["x"], m["y"])]
-            ax, ay = anchors(st.ts.types[ti].variants[vi])[m["piece"]]
+            vr = st.ts.types[ti].variants[vi]
+            ax, ay = anchors(vr)[m["piece"]]
+            lying = vr.pieces[m["piece"]].kind == "F"
             parts.append(
-                meeple_svg(left(m["x"]) + ax * S, top(m["y"]) + ay * S, S * 0.1, m["player"])
+                meeple_svg(
+                    left(m["x"]) + ax * S, top(m["y"]) + ay * S, S * 0.27, m["player"], lying
+                )
             )
     for x, y, col in highlight or []:
         parts.append(

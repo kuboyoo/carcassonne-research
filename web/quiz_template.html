@@ -213,15 +213,8 @@ function tileCanvas(t, v) {
   TileArt.paint(c.getContext("2d"), S, vr);
   tileCache.set(key, c); return c;
 }
-// 草原の農民は横に寝かせて描く（ボードゲームの慣習）
-function meeple(g, x, y, r, col, ghost, lying) {
-  g.save(); if (ghost) g.globalAlpha = .85;
-  if (lying) { g.translate(x, y); g.rotate(-Math.PI / 2); g.translate(-x, -y); }
-  g.fillStyle = col; g.strokeStyle = "#fff"; g.lineWidth = Math.max(1.5, r*.22);
-  g.beginPath(); g.arc(x, y - r*.9, r*.75, 0, 7); g.fill(); g.stroke();
-  g.beginPath(); g.moveTo(x - r*1.15, y + r*1.2); g.lineTo(x, y - r*.2); g.lineTo(x + r*1.15, y + r*1.2); g.closePath(); g.fill(); g.stroke();
-  g.restore();
-}
+// ミープルは対戦ページと同じ立体の絵（tile_art.js）。草原の農民は横に寝かせて描く（ボードゲームの慣習）
+function meeple(g, x, y, r, col, ghost, lying) { TileArt.meeple(g, x, y, r * 2.7, col, lying, ghost ? .85 : 1); }
 // 選択肢のサムネイル（タイル＋ミープル）
 function optThumb(P, o, size) {
   const c = document.createElement("canvas"); c.width = c.height = size * 2;

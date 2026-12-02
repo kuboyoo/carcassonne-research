@@ -374,8 +374,85 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     g.strokeStyle = COL.border; g.lineWidth = S*.016; g.strokeRect(S*.008, S*.008, S*.984, S*.984);
   }
 
+
+  // ---------- ミープル（対戦ページ・クイズ・解説の図・シェア画像で共通） ----------
+  // 形は 100×104 の枠。実物の駒を斜め上から見た絵にする（2026-12 satou「実際のミープルを置いているように、斜めから見た見え方に」）:
+  // - 立っている駒（都市・道・修道院）: 正面の面をそのまま見せ、厚み（頭・腕の上の面と右の側面）を右上の奥へ。
+  // - 寝ている農民（草原）: 頭を左にして地面に横たえ、上の面を手前へ倒して縦につぶし、厚みは下へ見せる。
+  // - 実物の駒は厚みが幅の半分以上あるので、厚みははっきり描く。足もとに地面の影。白い縁は側面ごと外側に。
+  // scripts/board_svg.py の meeple_svg も同じ数値（tests/test_tile_art.py が meepleSvg と文字列で比べる）。
+  const MEEPLE_D = "M50 4C60 4 66 12 66 21C66 27 63 31 60 34L90 44C97 46 99 52 96 58C93 63 88 63 82 61L68 57L82 92C84 97 80 100 75 100L58 100L50 82L42 100L25 100C20 100 16 97 18 92L32 57L18 61C12 63 7 63 4 58C1 52 3 46 10 44L40 34C37 31 34 27 34 21C34 12 40 4 50 4Z";
+  const MEEPLE = {
+    // 枠の座標 (u, v) → 画面 (a u + c v, b u + d v)（size/100 倍）と、厚み（画面上の奥へのずれ、size に対する割合）
+    // shadow: 足もとの影の中心 (x, y) と半径 (rx, ry)。light: 正面の面のグラデーションの向き（枠の座標で、明るい側→暗い側。画面の左上が明るい）
+    stand: { m: [1, 0, 0, .9], depth: [.11, -.15], shadow: [.06, .45, .42, .1], light: [10, 0, 90, 100] },
+    lie: { m: [0, -.74, 1, 0], depth: [0, .1], shadow: [.02, .33, .5, .11], light: [95, 10, 5, 100] },
+    layers: 10,          // 側面を何枚重ねて塗るか
+    side: -.4,           // 側面の暗さ（色を黒へ寄せる割合）
+    top: [.3, 0, -.15],  // 正面（上）の面のグラデーション（左上→右下、白へ+・黒へ-）
+    rim: .5,             // 正面の面のふちの明るさ
+  };
+  // 色を白（t>0）・黒（t<0）へ寄せる。#rgb・#rrggbb 以外はそのまま返す
+  function mix(col, t) {
+    let h = String(col).trim();
+    if (/^#[0-9a-f]{3}$/i.test(h)) h = "#" + h.slice(1).split("").map(c => c + c).join("");
+    if (!/^#[0-9a-f]{6}$/i.test(h)) return col;
+    const n = parseInt(h.slice(1), 16);
+    const o = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(t >= 0 ? v + (255 - v) * t : v * (1 + t)));
+    return "#" + o.map(v => v.toString(16).padStart(2, "0")).join("");
+  }
+  // (x, y) を中心に大きさ size（px）のミープル: 正面の面の変換行列 [a, b, c, d, e, f] と、厚みの枠内でのずれ [ux, uy]
+  function meepleGeom(x, y, size, lying) {
+    const P = lying ? MEEPLE.lie : MEEPLE.stand, k = size / 100, [a, b, c, d] = P.m.map(v => v * k);
+    const dx = P.depth[0] * size, dy = P.depth[1] * size;
+    const e = x - dx / 2 - (a * 50 + c * 52), f = y - dy / 2 - (b * 50 + d * 52);
+    const det = a * d - b * c;
+    return { m: [a, b, c, d, e, f], unit: [(d * dx - c * dy) / det, (a * dy - b * dx) / det], P, k };
+  }
+  let meeplePath = null;
+  // canvas の g に描く
+  function meeple(g, x, y, size, col, lying, alpha = 1) {
+    if (!meeplePath) meeplePath = new Path2D(MEEPLE_D);
+    const G = meepleGeom(x, y, size, lying), [ux, uy] = G.unit, N = MEEPLE.layers, [sx, sy, rx, ry] = G.P.shadow;
+    g.save(); g.globalAlpha *= alpha;
+    const base = g.getTransform();
+    // 地面の影
+    g.fillStyle = "rgba(0,0,0,.28)"; g.beginPath(); g.ellipse(x + sx * size, y + sy * size, rx * size, ry * size, 0, 0, 7); g.fill();
+    g.setTransform(base.multiply(new DOMMatrix(G.m)));
+    const put = i => g.setTransform(base.multiply(new DOMMatrix(G.m)).translate(ux * i / N, uy * i / N));
+    // 白い縁（厚みごと外側に）
+    g.strokeStyle = "#fff"; g.lineJoin = "round"; g.lineWidth = Math.min(20, 3.2 / G.k);
+    put(N); g.stroke(meeplePath); put(0); g.stroke(meeplePath);
+    // 厚み（奥から手前へ重ねる）
+    g.fillStyle = mix(col, MEEPLE.side);
+    for (let i = N; i >= 1; i--) { put(i); g.fill(meeplePath); }
+    // 正面（上）の面
+    put(0);
+    const gr = g.createLinearGradient(...G.P.light), [t0, t1, t2] = MEEPLE.top;
+    gr.addColorStop(0, mix(col, t0)); gr.addColorStop(.55, mix(col, t1)); gr.addColorStop(1, mix(col, t2));
+    g.fillStyle = gr; g.fill(meeplePath);
+    g.strokeStyle = mix(col, MEEPLE.rim); g.lineWidth = Math.min(4, 1.1 / G.k); g.globalAlpha *= .8; g.stroke(meeplePath);
+    g.restore();
+  }
+  // 数を小数3桁までの短い文字列に（Python 側の _num と同じ）
+  const num = v => { const t = v.toFixed(3).replace(/\.?0+$/, ""); return t === "-0" || t === "" ? "0" : t; };
+  // 同じ絵の SVG（<g> 1つ）。解説ページの図（board_svg.py の meeple_svg）と同じ文字列になる。uid はページ内で重ならない番号
+  function meepleSvg(x, y, size, col, lying, uid) {
+    const G = meepleGeom(x, y, size, lying), [ux, uy] = G.unit, N = MEEPLE.layers, [t0, t1, t2] = MEEPLE.top, [sx, sy, rx, ry] = G.P.shadow;
+    const use = (i, attr) => `<use href="#mp${uid}"${i ? ` transform="translate(${num(ux * i / N)} ${num(uy * i / N)})"` : ""} ${attr}/>`;
+    const edge = `fill="none" stroke="#fff" stroke-width="${num(Math.min(20, 3.2 / G.k))}" stroke-linejoin="round"`;
+    let s = `<g class="meeple"><ellipse cx="${num(x + sx * size)}" cy="${num(y + sy * size)}" rx="${num(rx * size)}" ry="${num(ry * size)}" fill="#000" fill-opacity=".28"/>`
+      + `<g transform="matrix(${G.m.map(num).join(" ")})">`
+      + `<defs><path id="mp${uid}" d="${MEEPLE_D}"/><linearGradient id="mg${uid}" gradientUnits="userSpaceOnUse" x1="${G.P.light[0]}" y1="${G.P.light[1]}" x2="${G.P.light[2]}" y2="${G.P.light[3]}">`
+      + `<stop offset="0" stop-color="${mix(col, t0)}"/><stop offset=".55" stop-color="${mix(col, t1)}"/><stop offset="1" stop-color="${mix(col, t2)}"/></linearGradient></defs>`;
+    s += use(N, edge) + use(0, edge);
+    for (let i = N; i >= 1; i--) s += use(i, `fill="${mix(col, MEEPLE.side)}"`);
+    s += use(0, `fill="url(#mg${uid})" stroke="${mix(col, MEEPLE.rim)}" stroke-opacity=".8" stroke-width="${num(Math.min(4, 1.1 / G.k))}"`);
+    return s + "</g></g>";
+  }
+
   const hasRoad = vr => vr.pieces.some(p => p.kind === "R");
-  root.TileArt = { paint, COL, EM, cityShapes, cityAnchor, shieldAnchor, roadLine, hasRoad };
+  root.TileArt = { paint, COL, EM, cityShapes, cityAnchor, shieldAnchor, roadLine, hasRoad, MEEPLE_D, MEEPLE, mix, meeple, meepleSvg };
 })(typeof self !== "undefined" ? self : this);
 </script>
 <script>
@@ -448,15 +525,8 @@ function tileCanvas(t, v) {
   TileArt.paint(c.getContext("2d"), S, vr);
   tileCache.set(key, c); return c;
 }
-// tīrumsの農民は横に寝かせて描く（ボードゲームの慣習）
-function meeple(g, x, y, r, col, ghost, lying) {
-  g.save(); if (ghost) g.globalAlpha = .85;
-  if (lying) { g.translate(x, y); g.rotate(-Math.PI / 2); g.translate(-x, -y); }
-  g.fillStyle = col; g.strokeStyle = "#fff"; g.lineWidth = Math.max(1.5, r*.22);
-  g.beginPath(); g.arc(x, y - r*.9, r*.75, 0, 7); g.fill(); g.stroke();
-  g.beginPath(); g.moveTo(x - r*1.15, y + r*1.2); g.lineTo(x, y - r*.2); g.lineTo(x + r*1.15, y + r*1.2); g.closePath(); g.fill(); g.stroke();
-  g.restore();
-}
+// ミープルは対戦ページと同じ立体の絵（tile_art.js）。tīrumsの農民は横に寝かせて描く（ボードゲームの慣習）
+function meeple(g, x, y, r, col, ghost, lying) { TileArt.meeple(g, x, y, r * 2.7, col, lying, ghost ? .85 : 1); }
 // 選択肢のサムネイル（タイル＋ミープル）
 function optThumb(P, o, size) {
   const c = document.createElement("canvas"); c.width = c.height = size * 2;

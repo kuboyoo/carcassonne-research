@@ -159,3 +159,44 @@ def test_shield_clear_of_meeple():
                         )
                         > 0.12
                     )
+
+
+def test_meeple_svg_matches_js():
+    """ミープルの立体の絵（厚み・光・白い縁）が、対戦ページ・クイズ（tile_art.js）と解説の図（board_svg.py）で同じ。"""
+    from board_svg import meeple_svg
+
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node がない")
+    cases = [
+        [12.5, 30.25, 17.28, "#d64541", False, 3],
+        [100, 7, 13, "#2f6fd6", True, 11],
+        [0.4, 99.9, 43.2, "#ef6a62", False, "a"],
+        [64, 64, 100, "#6c9bf0", True, 0],
+        [5, 5, 12, "#888", False, 2],
+    ]
+    code = (
+        "global.self = global;"
+        f"require({json.dumps(str(ROOT / 'web' / 'tile_art.js'))});"
+        f"const C = {json.dumps(cases)};"
+        "console.log(JSON.stringify(C.map(c => TileArt.meepleSvg(...c))));"
+    )
+    js = json.loads(
+        subprocess.run([node, "-e", code], capture_output=True, text=True, check=True).stdout
+    )
+    for c, want in zip(cases, js):
+        x, y, size, col, lying, uid = c
+        assert meeple_svg(x, y, size, col, lying, uid) == want, c
+
+
+def test_meeple_constants_match_js():
+    from board_svg import MEEPLE, MEEPLE_D
+
+    js = (ROOT / "web" / "tile_art.js").read_text(encoding="utf-8")
+    assert f'const MEEPLE_D = "{MEEPLE_D}"' in js
+    assert f"layers: {MEEPLE['layers']}," in js
+    for pose in ("stand", "lie"):
+        line = next(ln for ln in js.splitlines() if ln.strip().startswith(f"{pose}: {{"))
+        for key in ("m", "depth", "shadow", "light"):
+            want = "[" + ", ".join(f"{v:g}".replace("0.", ".") for v in MEEPLE[pose][key]) + "]"
+            assert f"{key}: {want}" in line, (pose, key, want, line)

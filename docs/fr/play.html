@@ -572,7 +572,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 </dialog>
 
 <script src="play_features.js?v=9902783343"></script>
-<script src="tile_art.js?v=dc1550f760"></script>
+<script src="tile_art.js?v=9f4e9596ad"></script>
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=7829b0d07a"></script>
 <script src="carcassonne_engine.js?v=11fe4fd458"></script>
@@ -865,19 +865,9 @@ function placeTileBar() {
   x = Math.max(4, Math.min(W - bw - 4, x)); y = Math.max(a.top + 4, Math.min(a.bottom - bh - 4, y));
   bar.style.left = (cv.offsetLeft + x) + "px"; bar.style.top = (cv.offsetTop + y) + "px";
 }
-// ミープルの形（100×100 の枠）。Préの農民は実物と同じく寝かせて描き、Ville・Route・Abbayeの駒と見分けやすくする
-const MEEPLE_D = "M50 4C60 4 66 12 66 21C66 27 63 31 60 34L90 44C97 46 99 52 96 58C93 63 88 63 82 61L68 57L82 92C84 97 80 100 75 100L58 100L50 82L42 100L25 100C20 100 16 97 18 92L32 57L18 61C12 63 7 63 4 58C1 52 3 46 10 44L40 34C37 31 34 27 34 21C34 12 40 4 50 4Z";
-const MEEPLE_PATH = new Path2D(MEEPLE_D);
+// ミープル（形・立体の描き方は tile_art.js の TileArt.meeple。Préの農民は寝かせて描く）
 // (x, y) を中心に、大きさ size（px）のミープルを描く。lying なら横に寝かせる
-function meepleGlyph(x, y, size, color, lying, alpha = 1) {
-  ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y);
-  if (lying) { ctx.rotate(-Math.PI / 2); ctx.scale(.82, 1.12); }
-  const k = size / 100; ctx.scale(k, k); ctx.translate(-50, -52);
-  if (alpha >= 1) { ctx.shadowColor = "rgba(0,0,0,.5)"; ctx.shadowBlur = 3; ctx.shadowOffsetY = 1; }
-  ctx.fillStyle = color; ctx.fill(MEEPLE_PATH);
-  ctx.shadowColor = "transparent"; ctx.strokeStyle = "#fff"; ctx.lineWidth = Math.min(10, 1.6 / k); ctx.lineJoin = "round"; ctx.stroke(MEEPLE_PATH);
-  ctx.restore();
-}
+function meepleGlyph(x, y, size, color, lying, alpha = 1) { TileArt.meeple(ctx, x, y, size, color, lying, alpha); }
 const meepleSize = () => Math.max(13, view.s * .27);
 function drawMeeple(left, top, pi, player, b) {
   const [ax, ay] = anchors(b.t, b.v)[pi], s = view.s, p = LIB[b.t].variants[b.v].pieces[pi];
@@ -1570,8 +1560,10 @@ function animateDiff(prev, next, sent) {
 
 // ---------- パネル ----------
 function setHint(t) { $("hint").textContent = t; $("hint").classList.toggle("busy", busy); }
-const MEEPLE_SVG = c => `<svg viewBox="0 0 100 104"><path d="${MEEPLE_D}" fill="${c}"/></svg>`;
-function meepleIcons(n, col) { return MEEPLE_SVG(col).repeat(n) + MEEPLE_SVG("rgba(128,128,128,.3)").repeat(Math.max(0, 7 - n)); }
+// 手持ちのミープル（盤と同じ立体の絵）。使っている分は薄い灰色
+let meepleUid = 0;
+const MEEPLE_SVG = (c, used) => `<svg viewBox="-6 -6 118 122"${used ? ' opacity=".3"' : ""}>${TileArt.meepleSvg(50, 52, 100, c, false, "i" + meepleUid++)}</svg>`;
+function meepleIcons(n, col) { return Array.from({length: 7}, (_, i) => MEEPLE_SVG(i < n ? col : "#808080", i >= n)).join(""); }
 function pieceLabel(pi, all) {
   const k = LIB[G.current].variants[pending.v].pieces[pi].kind;
   const same = all.filter(q => LIB[G.current].variants[pending.v].pieces[q].kind === k);
