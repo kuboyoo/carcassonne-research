@@ -92,24 +92,42 @@ class Dataset:
         )
 
 
-def losses(net, ds, rows, torch, device, amp):
-    x, z, b_idx, flat, target = ds.batch(rows, torch, device)
-    with torch.autocast(device.type, dtype=torch.float16, enabled=amp):
-        pol, val = net(*x)
-    logits = pol.float().flatten(1)[b_idx, flat]  # 合法手の logit を1列に
-    # 局面ごとの log-softmax（合法手だけで）
-    n = len(rows)
+def _legal_logp(pol, b_idx, flat, n, torch, device):
+    """局面ごとの log-softmax（合法手だけで）。合法手を1列に並べた形で返す。"""
+    logits = pol.float().flatten(1)[b_idx, flat]
     mx = torch.full((n,), -1e9, device=device).scatter_reduce(0, b_idx, logits, "amax")
     e = (logits - mx[b_idx]).exp()
     lse = mx + torch.zeros(n, device=device).index_add(0, b_idx, e).log()
-    logp = logits - lse[b_idx]
+    return logits - lse[b_idx]
+
+
+def losses(net, ds, rows, torch, device, amp, teacher=None):
+    """方策の交差エントロピー・価値の二乗誤差・目標のエントロピー・元の網からのずれ（方策の KL・価値の二乗差）。
+
+    teacher（学ぶ前の網、固定）を渡すと、元の網から離れすぎないための項も返す
+    （微調整で使う参照モデルへの KL の罰と同じ考え。teacher が無ければ 0）。"""
+    x, z, b_idx, flat, target = ds.batch(rows, torch, device)
+    with torch.autocast(device.type, dtype=torch.float16, enabled=amp):
+        pol, val = net(*x)
+    n = len(rows)
+    logp = _legal_logp(pol, b_idx, flat, n, torch, device)
     p_loss = -(torch.zeros(n, device=device).index_add(0, b_idx, target * logp)).mean()
     # 目標そのもののエントロピー（ここまでは下がりえない）を引いて見やすく
     ent = -(
         torch.zeros(n, device=device).index_add(0, b_idx, target * target.clamp_min(1e-12).log())
     ).mean()
     v_loss = (val.float().tanh() - z).pow(2).mean()
-    return p_loss, v_loss, ent
+    kl_a = v_a = torch.zeros((), device=device)
+    if teacher is not None:
+        with torch.no_grad(), torch.autocast(device.type, dtype=torch.float16, enabled=amp):
+            tpol, tval = teacher(*x)
+        with torch.no_grad():
+            tlogp = _legal_logp(tpol, b_idx, flat, n, torch, device)
+        kl_a = (
+            torch.zeros(n, device=device).index_add(0, b_idx, tlogp.exp() * (tlogp - logp)).mean()
+        )
+        v_a = (val.float().tanh() - tval.float().tanh()).pow(2).mean()
+    return p_loss, v_loss, ent, kl_a, v_a
 
 
 def batches(ds: Dataset, rows: np.ndarray, size: int, rng: np.random.Generator) -> list[np.ndarray]:
@@ -135,6 +153,9 @@ def main() -> None:
     ap.add_argument("--lr", type=float, default=2e-5)
     ap.add_argument("--wd", type=float, default=1e-4)
     ap.add_argument("--value-weight", type=float, default=1.0)
+    # 元の網から離れすぎないように（R-035 の2回目は価値が悪くなって負けた）。0 なら使わない
+    ap.add_argument("--anchor", type=float, default=0.0, help="元の網の方策との KL の重み")
+    ap.add_argument("--value-anchor", type=float, default=0.0, help="元の網の価値との二乗差の重み")
     ap.add_argument("--val-frac", type=float, default=0.05)
     ap.add_argument("--minutes", type=float, default=660)
     ap.add_argument("--max-steps", type=int, default=0)
@@ -168,6 +189,12 @@ def main() -> None:
 
     net = load_onnx(args.init).to(device)
     net.fused = True
+    teacher = None
+    if args.anchor or args.value_anchor:
+        teacher = load_onnx(args.init).to(device).eval()
+        teacher.fused = True
+        for q in teacher.parameters():
+            q.requires_grad_(False)
     opt = torch.optim.AdamW(net.parameters(), lr=args.lr, weight_decay=args.wd)
     sched = torch.optim.lr_scheduler.LambdaLR(
         opt, lambda s: min(1.0, (s + 1) / 200) * max(0.05, 1 - s / max(1, total))
@@ -186,19 +213,22 @@ def main() -> None:
 
     def evaluate() -> dict:
         net.eval()
-        tot = np.zeros(3)
+        tot = np.zeros(5)
         with torch.no_grad():
             for b in batches(ds, val_rows, args.batch, np.random.default_rng(0)):
-                p, v, e = losses(net, ds, b, torch, device, amp)
-                tot += np.array([float(p), float(v), float(e)]) * len(b)
+                r = losses(net, ds, b, torch, device, amp, teacher)
+                tot += np.array([float(t) for t in r]) * len(b)
         net.train()
-        p, v, e = tot / len(val_rows)
-        return {
+        p, v, e, ka, va = tot / len(val_rows)
+        out = {
             "step": step,
             "policy_ce": round(p, 4),
             "policy_kl": round(p - e, 4),
             "value_mse": round(v, 4),
         }
+        if teacher is not None:
+            out |= {"anchor_kl": round(ka, 4), "anchor_value": round(va, 4)}
+        return out
 
     if not history:
         history.append(evaluate())
@@ -216,8 +246,8 @@ def main() -> None:
         rng = np.random.default_rng(args.seed * 1000 + epoch)
         order = batches(ds, train_rows, args.batch, rng)
         for b in order[step - epoch * steps_per_epoch :]:
-            p, v, _ = losses(net, ds, b, torch, device, amp)
-            loss = p + args.value_weight * v
+            p, v, _, ka, va = losses(net, ds, b, torch, device, amp, teacher)
+            loss = p + args.value_weight * v + args.anchor * ka + args.value_anchor * va
             opt.zero_grad(set_to_none=True)
             scaler.scale(loss).backward()
             scaler.unscale_(opt)
