@@ -59,11 +59,27 @@ summary { padding-block: 6px; }
 .support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
 .support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
-.support a.terms { margin-left: auto; color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+.support .links { margin-left: auto; display: flex; flex-wrap: wrap; gap: 0 14px; }
+.support .links a { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
 """
 
 # 作者の Ko-fi ページ（2026-11-03 satou さん設定）。外部スクリプト・外部画像は読み込まない
 KOFI_URL = "https://ko-fi.com/satouaaaaa"
+
+# ご意見・不具合のお知らせ（2026-12-02）。satou さんのゲーム全部で使う共通の Google フォーム
+# 「ゲームの感想・不具合のお知らせ」。名前・メールは聞かない。「ゲーム」と「付属情報」の欄は事前入力する。
+FEEDBACK_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform"
+FEEDBACK_GAME = ("entry.443796210", "カルカソンヌ")  # 欄「ゲーム」
+FEEDBACK_INFO = "entry.1094269478"
+FEEDBACK_LABEL = "ご意見・不具合を送る（名前・メール不要）"  # web/play.html も同じ文  # 欄「付属情報（自動で入ります。消してもかまいません）」
+
+
+def feedback_url(info: str = "") -> str:
+    """共通フォームへのリンク（ゲーム名と付属情報を入れておく）。"""
+    from urllib.parse import quote
+
+    url = f"{FEEDBACK_FORM}?usp=pp_url&{FEEDBACK_GAME[0]}={quote(FEEDBACK_GAME[1])}"
+    return url + (f"&{FEEDBACK_INFO}={quote(info)}" if info else "")
 
 
 # 上のナビ（2026-11-24 整理）: サイトを「講座」「研究」「対戦」の3部にし、上のナビは
@@ -150,11 +166,20 @@ def support_html(lang: str = "ja") -> str:
     )
     label = _tx(lang, "Ko-fiで応援する", "Support on Ko-fi")
     terms = _tx(lang, "利用規約・データの扱い", "Terms & data policy")
+    # フォームは日本語だけなので、ほかの言語の訳ではそのことも書く（対訳表の値）
+    fb = _tx(
+        lang,
+        FEEDBACK_LABEL,
+        "Send feedback or report a bug (no name or email needed;"
+        " the form is in Japanese, but any language is fine)",
+    )
     return (
         f'<div class="support">{text}'
         f'<a class="kofi" href="{KOFI_URL}" target="_blank" rel="noopener">'
         f'<span aria-hidden="true">☕</span>{label}</a>'
-        f'<a class="terms" href="terms.html">{terms}</a></div>'
+        f'<span class="links"><a class="fb" href="{feedback_url(f"site {lang}").replace("&", "&amp;")}"'
+        f' target="_blank" rel="noopener">{fb}</a>'
+        f'<a class="terms" href="terms.html">{terms}</a></span></div>'
     )
 
 

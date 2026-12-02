@@ -86,7 +86,8 @@ summary { padding-block: 6px; }
 .support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
 .support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
-.support a.terms { margin-left: auto; color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+.support .links { margin-left: auto; display: flex; flex-wrap: wrap; gap: 0 14px; }
+.support .links a { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
 
 </style>
 <style id="page-aids">
@@ -224,7 +225,7 @@ details.langs .langmenu a[aria-current] { font-weight: 700; box-shadow: inset 3p
   <p style="font-size:14.5px;color:var(--muted)">These are the current rules of the base game (72 tiles). Farmers score 3 points per completed city (older editions counted differently). The diagrams are real positions played with this project's rules engine, and the points in the text are checked against the engine's scoring (<code>scripts/build_rules_page.py</code>). The examples assume two players, but 2–5 players use the same rules.</p>
 </section>
 <nav class="nextread" aria-label="Previous and next pages"><a class="next" href="strategy.html"><span class="k">Next</span><span class="t">Strategy</span><span class="d">What to think about: plans for each phase and common mistakes.</span></a></nav>
-<div class="support">If this site helped you, you can support the author.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Support on Ko-fi</a><a class="terms" href="../terms.html">Terms & data policy</a></div>
+<div class="support">If this site helped you, you can support the author.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Support on Ko-fi</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20en" target="_blank" rel="noopener">Send feedback or report a bug (no name or email needed; the form is in Japanese, but any language is fine)</a><a class="terms" href="../terms.html">Terms & data policy</a></span></div>
 </div>
 <a class="totop" href="#page-toc"><span aria-hidden="true">↑</span>Contents</a><script>(function(){var b=document.querySelector('a.totop');if(!b)return;function f(){b.classList.toggle('on',window.scrollY>window.innerHeight)}addEventListener('scroll',f,{passive:true});f()})()</script></body>
 </html>

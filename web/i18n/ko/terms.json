@@ -46,10 +46,11 @@
  "変更後に送られた棋譜には、変更後の規約を適用します。": "변경 후에 보내 주신 기보에는 변경 후의 약관을 적용합니다.",
  "すでに CC BY 4.0 で公開したデータの利用条件は、あとから狭めません（CC のライセンスは取り消せないため）。": "이미 CC BY 4.0으로 공개한 데이터의 이용 조건은 나중에 좁히지 않습니다(CC 라이선스는 철회할 수 없기 때문입니다).",
  "10. 問い合わせ": "10. 문의",
- "この規約やサイトについての問い合わせは、<a href=\"https://github.com/satou-aaaaa/carcassonne-research/issues\">GitHub の Issue</a> でお願いします（GitHub のアカウントが要り、内容は公開されます）。": "이 약관이나 사이트에 대한 문의는 <a href=\"https://github.com/satou-aaaaa/carcassonne-research/issues\">GitHub의 Issue</a>로 부탁드립니다(GitHub 계정이 필요하며, 내용은 공개됩니다).",
  "参考にした説明": "참고한 설명",
  "<a href=\"https://creativecommons.org/licenses/by/4.0/deed.ja\">CC BY 4.0 の概要</a>・<a href=\"https://creativecommons.org/licenses/by/4.0/legalcode.ja\">利用許諾の本文</a>（Creative Commons）": "<a href=\"https://creativecommons.org/licenses/by/4.0/deed.ja\">CC BY 4.0 개요</a>·<a href=\"https://creativecommons.org/licenses/by/4.0/legalcode.ja\">이용 허락 본문</a>(Creative Commons)",
  "<a href=\"https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/\">個人情報の保護に関する法律についてのガイドライン（通則編）</a>（個人情報保護委員会）": "<a href=\"https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/\">개인정보 보호에 관한 법률 가이드라인(통칙편)</a>(일본 개인정보보호위원회, 일본어)",
  "<a href=\"https://www.hans-im-glueck.de/en/about-us/\">Hans im Glück について</a>（販売元）": "<a href=\"https://www.hans-im-glueck.de/en/about-us/\">Hans im Glück 소개</a>(판매사)",
- "このサイトでは、コマを指す一般的な呼び名として「ミープル（meeple）」という言葉を使っています。ゲームやコマの名前・商標は、それぞれの権利者のものです。": "이 사이트에서는 말을 가리키는 일반적인 이름으로 \"미플(meeple)\"이라는 말을 씁니다. 게임과 말의 이름·상표는 각 권리자의 것입니다."
+ "このサイトでは、コマを指す一般的な呼び名として「ミープル（meeple）」という言葉を使っています。ゲームやコマの名前・商標は、それぞれの権利者のものです。": "이 사이트에서는 말을 가리키는 일반적인 이름으로 \"미플(meeple)\"이라는 말을 씁니다. 게임과 말의 이름·상표는 각 권리자의 것입니다.",
+ "この規約やサイトについてのご意見・問い合わせ・不具合のお知らせは、<a href=\"__FEEDBACK__\" target=\"_blank\" rel=\"noopener\">ご意見・不具合のフォーム</a>（Google フォーム）でお願いします。名前やメールアドレスは聞きません。送った内容は、サイトとAIを直すためだけに使い、公開しません。": "이 약관이나 사이트에 대한 의견·문의·버그 신고는 <a href=\"__FEEDBACK__\" target=\"_blank\" rel=\"noopener\">의견 양식</a>(Google 설문지, 일본어지만 어떤 언어로 써도 됩니다)으로 보내 주세요. 이름이나 이메일 주소는 묻지 않습니다. 보내신 내용은 사이트와 AI를 고치는 데에만 쓰고 공개하지 않습니다.",
+ "フォームからは返事ができません。返事が要るときは <a href=\"https://github.com/satou-aaaaa/carcassonne-research/issues\">GitHub の Issue</a> でお願いします（GitHub のアカウントが要り、内容は公開されます）。": "양식으로는 답장을 드릴 수 없습니다. 답장이 필요하면 <a href=\"https://github.com/satou-aaaaa/carcassonne-research/issues\">GitHub Issue</a>를 열어 주세요(GitHub 계정이 필요하고 내용은 공개됩니다)."
 }

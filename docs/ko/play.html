@@ -209,6 +209,8 @@
   #endKofi .kofi { display:flex; align-items:center; gap:8px; padding:6px 6px 6px 10px; background:var(--bg); border-radius:8px; font-size:13px; }
   #endKofi .kofi .txt { flex:1 1 0; min-width:0; color:var(--muted); }
   #endKofi .kofi .btnlike { display:inline-flex; align-items:center; min-height:36px; padding:0 12px; border-radius:6px; background:#ff5e5b; color:#fff; font-weight:600; text-decoration:none; white-space:nowrap; }
+  #endKofi .fbline { margin:6px 0 0; font-size:13px; }
+  #endKofi .fbline a { display:inline-flex; align-items:center; min-height:36px; color:var(--muted); }
   #endKofi .kofi button { min-width:36px; min-height:36px; padding:0; background:transparent; border-color:transparent; color:var(--muted); }
   #btnEndOpen { flex:none; min-height:40px; padding:6px 14px; }
   #btnEndOpen[hidden] { display:none; }
@@ -249,7 +251,7 @@
     summary { padding-block:13px; } /* display を変えると開閉の三角が消えるので、余白で高さを取る */
     label.chk { min-height:44px; }
     label.chk input { width:20px; height:20px; }
-    #home a, #result .brag .btnlike, #endKofi .kofi .btnlike, #endKofi .kofi button, .share button, #endActs button, #btnEndOpen { min-height:44px; }
+    #home a, #result .brag .btnlike, #endKofi .kofi .btnlike, #endKofi .kofi button, #endKofi .fbline a, .share button, #endActs button, #btnEndOpen { min-height:44px; }
     #endKofi .kofi button, #endClose { min-width:44px; }
 
   }
@@ -435,7 +437,7 @@ details.langs .langmenu a[aria-current] { font-weight: 700; box-shadow: inset 3p
     </ul>
   </div>
   <div id="foot">
-    <div id="home" class="local-only"><nav aria-label="사이트의 페이지"><a href="./">← 카르카손 입문</a><a href="learn/">강좌</a><a href="research/">연구</a><a href="research/games.html">모두의 대국</a><details class="langs lang"><summary aria-label="언어: 한국어"><span aria-hidden="true">🌐</span>한국어</summary><div class="langmenu" role="group" aria-label="언어"><a href="../play.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../en/play.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../de/play.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../fr/play.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../es/play.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../it/play.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../pt/play.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../nl/play.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../pl/play.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../ru/play.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../zh-hans/play.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../zh-hant/play.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="play.html" hreflang="ko" lang="ko" data-lang="ko" aria-current="true">한국어</a></div></details></nav>AI는 이 브라우저 안에서 생각합니다.<br><a href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>&nbsp;Ko-fi로 이 사이트 응원하기</a></div>
+    <div id="home" class="local-only"><nav aria-label="사이트의 페이지"><a href="./">← 카르카손 입문</a><a href="learn/">강좌</a><a href="research/">연구</a><a href="research/games.html">모두의 대국</a><details class="langs lang"><summary aria-label="언어: 한국어"><span aria-hidden="true">🌐</span>한국어</summary><div class="langmenu" role="group" aria-label="언어"><a href="../play.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../en/play.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../de/play.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../fr/play.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../es/play.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../it/play.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../pt/play.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../nl/play.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../pl/play.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../ru/play.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../zh-hans/play.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../zh-hant/play.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="play.html" hreflang="ko" lang="ko" data-lang="ko" aria-current="true">한국어</a></div></details></nav>AI는 이 브라우저 안에서 생각합니다.<br><a href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>&nbsp;Ko-fi로 이 사이트 응원하기</a><br><a id="homeFb" href="#" target="_blank" rel="noopener" hidden><span aria-hidden="true">💬</span>&nbsp;의견·버그 보내기 (이름·이메일 불필요, 양식은 일본어지만 어떤 언어로 써도 됩니다)</a></div>
   </div>
 </aside>
 <!-- スマホの下のボタン列（よく使う조작を親指の届く所に。lichess・chess.com のアプリと同じ置き方） -->
@@ -1349,7 +1351,7 @@ function syncEnd() {
   const verdict = d > 0 ? "나의 승리" : d < 0 ? "AI의 승리" : "무승부";
   $("endHead").innerHTML = `<span class="verdict" style="color:${d > 0 ? PCOL[h] : d < 0 ? PCOL[a] : "inherit"}">${verdict}</span>` +
     `<span class="sc">${G.scores[h]} − ${G.scores[a]}</span><span class="sub">AI: ${levelShort(G.record.level)}</span>`;
-  $("endKofi").innerHTML = kofiHtml();
+  $("endKofi").innerHTML = kofiHtml() + feedbackHtml();
 }
 // 閉じたら上の帯に「결과와 다음 대국」を出す（Esc で閉じたときの close は少し遅れて届くので、ボタンではその場で出す）
 function endClosed() { if (G && G.over && !G.replay) $("btnEndOpen").hidden = false; }
@@ -1708,6 +1710,29 @@ function kofiHtml() {
   return `<div class="kofi" id="kofiBox"><span class="txt">재미있으셨다면 사이트 후원도 큰 힘이 됩니다</span>` +
     `<a class="btnlike" id="btnKofi" href="${KOFI_URL}" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>&nbsp;Ko-fi에서 후원하기</a>` +
     `<button type="button" id="btnKofiHide" aria-label="이 안내 닫기" title="이 안내 닫기">✕</button></div>`;
+}
+// ご意見・不具合のお知らせ（全ゲーム共通の Google フォーム。名前・メールは聞かない）。
+// 付属情報の欄に、直すときに要る対局の情報（言語・AI의 강도・点・対局の番号・画面の大きさ）を入れておく
+const FEEDBACK = window.PLAY_DATA ? window.PLAY_DATA.feedback : null;
+function feedbackUrl() {
+  const parts = ["play", document.documentElement.lang];
+  if (G && G.record) {
+    const h = G.human_seat;
+    parts.push(`AI ${G.record.level}`, `${G.scores[h]}-${G.scores[1 - h]}`, `game ${recordId(G.record)}`);
+  }
+  parts.push(`${innerWidth}x${innerHeight}`);
+  return `${FEEDBACK.url}&${FEEDBACK.info}=${encodeURIComponent(parts.join(" / "))}`;
+}
+function feedbackHtml() {
+  const home = $("home");
+  if (!FEEDBACK || !home || getComputedStyle(home).display === "none") return "";
+  return `<p class="fbline"><a id="btnFeedback" href="${feedbackUrl()}" target="_blank" rel="noopener"><span aria-hidden="true">💬</span>&nbsp;의견·버그 보내기 (이름·이메일 불필요, 양식은 일본어지만 어떤 언어로 써도 됩니다)</a></p>`;
+}
+if (FEEDBACK && $("homeFb")) {
+  const a = $("homeFb");
+  a.hidden = false;
+  a.addEventListener("click", () => { a.href = feedbackUrl(); });
+  a.href = feedbackUrl();
 }
 function againHtml() {
   return `<div class="row again"><button type="button" id="btnReplayThis">이 대국 재생</button><button type="button" id="btnLinkThis">재생 링크 복사</button></div>`;

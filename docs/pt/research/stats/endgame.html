@@ -140,7 +140,8 @@ summary { padding-block: 6px; }
 .support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
 .support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
-.support a.terms { margin-left: auto; color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+.support .links { margin-left: auto; display: flex; flex-wrap: wrap; gap: 0 14px; }
+.support .links a { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
 
 </style>
 <style id="page-split">
@@ -214,7 +215,7 @@ details.langs .langmenu a[aria-current] { font-weight: 700; box-shadow: inset 3p
   <p>A jogada que marca mais pontos e a jogada com a maior chance de vitória diferiram em só 5 de 1,200 posições (verificado com 2 peças restantes ou menos).</p>
   
   <p class="note">O resolvedor busca até o fim da partida, ponderando cada tipo de peça restante pela probabilidade de compra e supondo que o jogador da vez escolhe a jogada com a maior chance de vitória (empate vale meia vitória). Este é o método expectiminimax (<a href="https://aima.cs.berkeley.edu/4th-ed/pdfs/newchap06.pdf">Russell &amp; Norvig, AIMA capítulo 6</a>). Com 3 peças restantes ele costuma levar alguns segundos ou menos por jogada (a IA da página de jogo para depois de 3 segundos e joga a melhor jogada verificada até ali). Com 4 peças uma única posição pode levar minutos, então a página de jogo não o usa nesse caso. As posições vêm de registros de partidas IA contra IA, e a jogada do “Mais forte” foi achada buscando cada posição de novo. Código: <code>src/carcassonne/endgame.py</code> e <code>scripts/gto_endgame.py</code>; resultados: <code>docs/results/gto_endgame.json</code>.</p></div></details></article><nav class="upager" aria-label="Temas"><a class="pv" href="./fair.html"><span class="k">‹ Anterior</span>Como eliminar a vantagem do primeiro jogador</a><a class="up" href="../stats.html">≡ Voltar à lista</a></nav>
-<div class="support">Se este site ajudou você, pode apoiar o autor.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Apoiar no Ko-fi</a><a class="terms" href="../../terms.html">Termos e política de dados</a></div>
+<div class="support">Se este site ajudou você, pode apoiar o autor.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Apoiar no Ko-fi</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20pt" target="_blank" rel="noopener">Enviar opinião ou relatar um erro (sem nome nem e-mail; o formulário está em japonês, mas você pode escrever em qualquer idioma)</a><a class="terms" href="../../terms.html">Termos e política de dados</a></span></div>
 </div>
 </body>
 </html>

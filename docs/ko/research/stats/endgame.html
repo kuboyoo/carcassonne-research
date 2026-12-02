@@ -140,7 +140,8 @@ summary { padding-block: 6px; }
 .support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
 .support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
-.support a.terms { margin-left: auto; color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+.support .links { margin-left: auto; display: flex; flex-wrap: wrap; gap: 0 14px; }
+.support .links a { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
 
 </style>
 <style id="page-split">
@@ -214,7 +215,7 @@ details.langs .langmenu a[aria-current] { font-weight: 700; box-shadow: inset 3p
   <p>점수를 가장 많이 얻는 수와 이길 확률이 가장 높은 수가 갈린 상황은 1,200개 상황 중 5개뿐이었습니다(남은 타일 2장 이하에서 조사한 수).</p>
   
   <p class="note">완전 탐색은 남은 타일의 종류마다 뽑힐 확률로 가중치를 두고, 차례인 쪽은 이길 확률(무승부는 0.5승)이 최대인 수를 고른다고 보고 게임 끝까지 조사한 것입니다(기대 미니맥스법. <a href="https://aima.cs.berkeley.edu/4th-ed/pdfs/newchap06.pdf">Russell &amp; Norvig, AIMA 6장</a>). 남은 타일이 3장이면 대개 몇 초 안에 읽습니다(대전 페이지의 AI는 3초에서 끊고, 그때까지 확인한 것 중 최선수를 둡니다). 4장이면 한 상황에 몇 분 걸릴 수 있어 대전 페이지에서는 쓰지 않습니다. 상황은 AI끼리의 대국 기보에서 가져왔고, “최강”의 수는 그 상황에서 다시 탐색하게 했습니다. 프로그램은 <code>src/carcassonne/endgame.py</code>·<code>scripts/gto_endgame.py</code>, 집계 결과는 <code>docs/results/gto_endgame.json</code>.</p></div></details></article><nav class="upager" aria-label="주제 목록"><a class="pv" href="./fair.html"><span class="k">‹ 이전</span>선 플레이어의 이점을 없애려면</a><a class="up" href="../stats.html">≡ 목록으로</a></nav>
-<div class="support">이 사이트가 도움이 되었다면 제작자를 응원할 수 있습니다.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Ko-fi로 응원하기</a><a class="terms" href="../../terms.html">이용 약관·데이터 처리</a></div>
+<div class="support">이 사이트가 도움이 되었다면 제작자를 응원할 수 있습니다.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Ko-fi로 응원하기</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20ko" target="_blank" rel="noopener">의견·버그 보내기 (이름·이메일 불필요, 양식은 일본어지만 어떤 언어로 써도 됩니다)</a><a class="terms" href="../../terms.html">이용 약관·데이터 처리</a></span></div>
 </div>
 </body>
 </html>

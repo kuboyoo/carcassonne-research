@@ -140,7 +140,8 @@ summary { padding-block: 6px; }
 .support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
 .support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
-.support a.terms { margin-left: auto; color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+.support .links { margin-left: auto; display: flex; flex-wrap: wrap; gap: 0 14px; }
+.support .links a { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
 
 </style>
 <style id="page-split">
@@ -214,7 +215,7 @@ details.langs .langmenu a[aria-current] { font-weight: 700; box-shadow: inset 3p
   <p>La jugada que más puntos da y la jugada con más probabilidad de ganar solo difirieron en 5 de 1,200 posiciones (comprobado con 2 losetas o menos restantes).</p>
   
   <p class="note">El resolvedor busca hasta el final de la partida, ponderando cada tipo de loseta restante por su probabilidad de robo y suponiendo que el jugador al que le toca elige la jugada con más probabilidad de ganar (un empate cuenta como media victoria). Es el método expectiminimax (<a href="https://aima.cs.berkeley.edu/4th-ed/pdfs/newchap06.pdf">Russell &amp; Norvig, AIMA capítulo 6</a>). Con 3 losetas restantes suele tardar unos segundos o menos por jugada (la IA de la página de juego para a los 3 segundos y juega la mejor jugada verificada hasta entonces). Con 4 losetas una sola posición puede tardar minutos, así que la página de juego no lo usa ahí. Las posiciones proceden de registros de partidas IA contra IA, y la jugada de “La más fuerte” se halló buscando de nuevo en cada posición. Código: <code>src/carcassonne/endgame.py</code> y <code>scripts/gto_endgame.py</code>; resultados: <code>docs/results/gto_endgame.json</code>.</p></div></details></article><nav class="upager" aria-label="Temas"><a class="pv" href="./fair.html"><span class="k">‹ Anterior</span>Cómo eliminar la ventaja del primer jugador</a><a class="up" href="../stats.html">≡ Volver a la lista</a></nav>
-<div class="support">Si este sitio te ha sido útil, puedes apoyar al autor.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Apoyar en Ko-fi</a><a class="terms" href="../../terms.html">Términos y uso de datos</a></div>
+<div class="support">Si este sitio te ha sido útil, puedes apoyar al autor.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Apoyar en Ko-fi</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20es" target="_blank" rel="noopener">Enviar comentarios o informar de un error (sin nombre ni correo; el formulario está en japonés, pero puedes escribir en cualquier idioma)</a><a class="terms" href="../../terms.html">Términos y uso de datos</a></span></div>
 </div>
 </body>
 </html>

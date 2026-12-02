@@ -46,10 +46,11 @@
  "変更後に送られた棋譜には、変更後の規約を適用します。": "变更后提交的棋谱适用变更后的条款。",
  "すでに CC BY 4.0 で公開したデータの利用条件は、あとから狭めません（CC のライセンスは取り消せないため）。": "已按 CC BY 4.0 公开的数据，其使用条件之后不会收窄（CC 许可不可撤销）。",
  "10. 問い合わせ": "10. 联系方式",
- "この規約やサイトについての問い合わせは、<a href=\"https://github.com/satou-aaaaa/carcassonne-research/issues\">GitHub の Issue</a> でお願いします（GitHub のアカウントが要り、内容は公開されます）。": "关于本条款或本站的问题，请通过 <a href=\"https://github.com/satou-aaaaa/carcassonne-research/issues\">GitHub Issue</a> 联系（需要 GitHub 账号，内容公开）。",
  "参考にした説明": "参考资料",
  "<a href=\"https://creativecommons.org/licenses/by/4.0/deed.ja\">CC BY 4.0 の概要</a>・<a href=\"https://creativecommons.org/licenses/by/4.0/legalcode.ja\">利用許諾の本文</a>（Creative Commons）": "<a href=\"https://creativecommons.org/licenses/by/4.0/deed.ja\">CC BY 4.0 概要</a>与<a href=\"https://creativecommons.org/licenses/by/4.0/legalcode.ja\">法律文本</a>（Creative Commons）",
  "<a href=\"https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/\">個人情報の保護に関する法律についてのガイドライン（通則編）</a>（個人情報保護委員会）": "<a href=\"https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/\">关于个人信息保护法的指南（通则篇）</a>（日本个人信息保护委员会；日文）",
  "<a href=\"https://www.hans-im-glueck.de/en/about-us/\">Hans im Glück について</a>（販売元）": "<a href=\"https://www.hans-im-glueck.de/en/about-us/\">关于 Hans im Glück</a>（发行商）",
- "このサイトでは、コマを指す一般的な呼び名として「ミープル（meeple）」という言葉を使っています。ゲームやコマの名前・商標は、それぞれの権利者のものです。": "本站使用\"米宝（meeple）\"一词作为棋子的通称。游戏和棋子的名称及商标归各自的权利人所有。"
+ "このサイトでは、コマを指す一般的な呼び名として「ミープル（meeple）」という言葉を使っています。ゲームやコマの名前・商標は、それぞれの権利者のものです。": "本站使用\"米宝（meeple）\"一词作为棋子的通称。游戏和棋子的名称及商标归各自的权利人所有。",
+ "この規約やサイトについてのご意見・問い合わせ・不具合のお知らせは、<a href=\"__FEEDBACK__\" target=\"_blank\" rel=\"noopener\">ご意見・不具合のフォーム</a>（Google フォーム）でお願いします。名前やメールアドレスは聞きません。送った内容は、サイトとAIを直すためだけに使い、公開しません。": "关于本条款或网站的意见、咨询和问题报告，请使用<a href=\"__FEEDBACK__\" target=\"_blank\" rel=\"noopener\">意见反馈表单</a>（Google 表单；为日文，但可用任何语言填写）。表单不会询问姓名或邮箱地址。您发送的内容仅用于改进网站和 AI，不会公开。",
+ "フォームからは返事ができません。返事が要るときは <a href=\"https://github.com/satou-aaaaa/carcassonne-research/issues\">GitHub の Issue</a> でお願いします（GitHub のアカウントが要り、内容は公開されます）。": "我们无法通过表单回复。如需回复，请提交 <a href=\"https://github.com/satou-aaaaa/carcassonne-research/issues\">GitHub Issue</a>（需要 GitHub 账号，内容公开）。"
 }

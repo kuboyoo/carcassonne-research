@@ -105,7 +105,8 @@ summary { padding-block: 6px; }
 .support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
 .support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
-.support a.terms { margin-left: auto; color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+.support .links { margin-left: auto; display: flex; flex-wrap: wrap; gap: 0 14px; }
+.support .links a { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
 
 </style>
 <style id="page-aids">
@@ -227,7 +228,7 @@ details.langs .langmenu a[aria-current] { font-weight: 700; box-shadow: inset 3p
   </div>
 </section>
 <nav class="nextread" aria-label="이전·다음 페이지"><a class="next" href="../play.html"><span class="k">다음</span><span class="t">AI와 대전</span><span class="d">브라우저에서 바로 강한 AI와 대전합니다.</span></a></nav>
-<div class="support">이 사이트가 도움이 되었다면 제작자를 응원할 수 있습니다.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Ko-fi로 응원하기</a><a class="terms" href="../terms.html">이용 약관·데이터 처리</a></div>
+<div class="support">이 사이트가 도움이 되었다면 제작자를 응원할 수 있습니다.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Ko-fi로 응원하기</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20ko" target="_blank" rel="noopener">의견·버그 보내기 (이름·이메일 불필요, 양식은 일본어지만 어떤 언어로 써도 됩니다)</a><a class="terms" href="../terms.html">이용 약관·데이터 처리</a></span></div>
 </div>
 <script>
 // 送ってもらった棋譜の一覧（scripts/human_games.py report が docs/human_games/index.json に書く軽い表。1局1行で

@@ -140,7 +140,8 @@ summary { padding-block: 6px; }
 .support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
 .support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
-.support a.terms { margin-left: auto; color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+.support .links { margin-left: auto; display: flex; flex-wrap: wrap; gap: 0 14px; }
+.support .links a { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
 
 </style>
 <style id="page-split">
@@ -214,7 +215,7 @@ details.langs .langmenu a[aria-current] { font-weight: 700; box-shadow: inset 3p
   <p>点をいちばん多く取る手と、勝つ確率がいちばん高い手が分かれた局面は、1,200局面中5局面だけでした（残り2枚以下で調べた数）。</p>
   
   <p class="note">読み切りは、残りのタイルの種類ごとに引く確率で重み付けし、手番の側は勝つ確率（引き分けは0.5勝）が最大の手を選ぶとして終局まで調べたものです（期待ミニマックス法。<a href="https://aima.cs.berkeley.edu/4th-ed/pdfs/newchap06.pdf">Russell &amp; Norvig『AIMA』6章</a>）。残り3枚ならたいてい数秒以内で読めます（対戦ページのAIは3秒で打ち切り、それまでに確かめた中の最善手を指します）。4枚では1局面に数分かかることがあり、対戦ページでは使っていません。局面はAIどうしの対局の棋譜から取り、「最強」の手はその局面から改めて探索させました。プログラムは <code>src/carcassonne/endgame.py</code>・<code>scripts/gto_endgame.py</code>、集計結果は <code>docs/results/gto_endgame.json</code>。</p></div></details></article><nav class="upager" aria-label="話題の一覧"><a class="pv" href="./fair.html"><span class="k">‹ 前へ</span>先手の有利をなくすには</a><a class="up" href="../stats.html">≡ 一覧に戻る</a></nav>
-<div class="support">このサイトが役に立ったら、作者を応援できます。<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Ko-fiで応援する</a><a class="terms" href="../../terms.html">利用規約・データの扱い</a></div>
+<div class="support">このサイトが役に立ったら、作者を応援できます。<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Ko-fiで応援する</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20ja" target="_blank" rel="noopener">ご意見・不具合を送る（名前・メール不要）</a><a class="terms" href="../../terms.html">利用規約・データの扱い</a></span></div>
 </div>
 </body>
 </html>

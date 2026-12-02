@@ -36,6 +36,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from i18n import EXTRA, Translator, lang_link, ldir, leftover, translate, write_pair
 from i18n import T as lang_t
+from site_nav import FEEDBACK_INFO, feedback_url
 
 from carcassonne.fast import build_tables
 from carcassonne.fast_eval import NF, load_eval
@@ -169,6 +170,8 @@ def play_data(lang: str = "ja") -> dict:
         },
         "levels": levels,
         "form": form_info(),
+        # ご意見・不具合の共通フォーム（ゲーム名は入れておき、付属情報の欄はページが入れる）
+        "feedback": {"url": feedback_url(), "info": FEEDBACK_INFO},
     }
 
 

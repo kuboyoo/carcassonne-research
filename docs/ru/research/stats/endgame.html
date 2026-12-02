@@ -140,7 +140,8 @@ summary { padding-block: 6px; }
 .support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
 .support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
-.support a.terms { margin-left: auto; color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+.support .links { margin-left: auto; display: flex; flex-wrap: wrap; gap: 0 14px; }
+.support .links a { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
 
 </style>
 <style id="page-split">
@@ -214,7 +215,7 @@ details.langs .langmenu a[aria-current] { font-weight: 700; box-shadow: inset 3p
   <p>Ход с наибольшими очками и ход с наибольшим шансом на победу различались лишь в 5 из 1,200 позиций (проверено при 2 оставшихся квадратах и меньше).</p>
   
   <p class="note">Решатель перебирает ходы до конца партии, взвешивая каждый вид оставшихся квадратов по вероятности его вытягивания и считая, что ходящий игрок выбирает ход с наибольшим шансом на победу (ничья — половина победы). Это метод expectiminimax (<a href="https://aima.cs.berkeley.edu/4th-ed/pdfs/newchap06.pdf">Russell &amp; Norvig, AIMA, глава 6</a>). При 3 оставшихся квадратах обычно хватает нескольких секунд или меньше на ход (ИИ страницы игры останавливается через 3 секунды и делает лучший проверенный к тому моменту ход). При 4 квадратах одна позиция может занять минуты, поэтому там страница игры его не использует. Позиции взяты из записей партий ИИ против ИИ, а ход «Сильнейшего» найден повторным поиском в каждой позиции. Код: <code>src/carcassonne/endgame.py</code> и <code>scripts/gto_endgame.py</code>; результаты: <code>docs/results/gto_endgame.json</code>.</p></div></details></article><nav class="upager" aria-label="Темы"><a class="pv" href="./fair.html"><span class="k">‹ Назад</span>Как убрать преимущество первого хода</a><a class="up" href="../stats.html">≡ Назад к списку</a></nav>
-<div class="support">Если сайт вам помог, вы можете поддержать автора.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Поддержать на Ko-fi</a><a class="terms" href="../../terms.html">Условия и данные</a></div>
+<div class="support">Если сайт вам помог, вы можете поддержать автора.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Поддержать на Ko-fi</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20ru" target="_blank" rel="noopener">Отзыв или сообщение об ошибке (без имени и почты; форма на японском, но писать можно на любом языке)</a><a class="terms" href="../../terms.html">Условия и данные</a></span></div>
 </div>
 </body>
 </html>
