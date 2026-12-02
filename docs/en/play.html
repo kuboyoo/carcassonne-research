@@ -51,6 +51,13 @@
   .score b { font-size:26px; }
   .score #curBox { position:absolute; right:10px; top:50%; transform:translateY(-50%); }
   #curBox[hidden] { display:none; }
+  /* 先引き: AI's turnの間、Youの札に次のタイル（伏せたつもりで少し薄く、点線の枠） */
+  .score > div:has(#preBox:not([hidden])) { padding-right:96px; }
+  .score #preBox { position:absolute; right:10px; top:50%; transform:translateY(-50%); }
+  #preBox { line-height:0; }
+  #preBox[hidden] { display:none; }
+  #pre { width:60px; height:60px; border-radius:4px; outline:2px dashed var(--line); outline-offset:2px; opacity:.85; }
+  #preBox small { position:absolute; left:50%; top:-15px; transform:translateX(-50%); line-height:1.2; font-size:12px; color:var(--muted); white-space:nowrap; }
   #cur { width:76px !important; height:76px !important; border-radius:4px; box-shadow:0 1px 4px rgba(0,0,0,.25); }
   /* Tile drawnの欄は「山札の残り」と特徴の説明だけ（Actionsは盤の上の帯と、仮置きしたタイルの下のバー） */
   #tileSec, #tileSec[data-who] { border:0 !important; box-shadow:none !important; padding:0 !important; }
@@ -326,6 +333,10 @@
     .score > div { padding:3px 8px; min-height:66px; }
     .score > div:has(#curBox) { padding-right:70px; }
     .score #curBox { right:4px; }
+    .score > div:has(#preBox:not([hidden])) { padding-right:70px; }
+    .score #preBox { right:6px; top:auto; bottom:3px; transform:none; }
+    #pre { width:44px; height:44px; }
+    #preBox small { top:-17px; }
     .score small { display:inline; margin-right:4px; }
     /* スマホは枠を付けない（Actions欄が高くなると盤が狭くなる） */
     #tileSec { border:0; border-radius:0; padding:0; }
@@ -417,7 +428,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div id="scoreSec">
     <h2>Score</h2>
     <div class="score" title="“proj.” = points if the game ended now">
-      <div class="me" id="boxMe"><span class="corner"></span><small id="nameMe">You</small><b id="scMe">0</b><span class="pr" id="prMe"></span><span class="mp" id="spMe"></span></div>
+      <div class="me" id="boxMe"><span class="corner"></span><small id="nameMe">You</small><b id="scMe">0</b><span class="pr" id="prMe"></span><span class="mp" id="spMe"></span><span id="preBox" hidden title="Draw ahead: your next tile, drawn during the AI's turn (the AI cannot see it)"><small>Next</small><canvas id="pre" width="120" height="120" role="img" aria-label="Your next tile (drawn ahead)"></canvas></span></div>
       <div class="ai" id="boxAi"><span class="corner"><span class="think" id="thinkAi" role="status">thinking</span></span><small id="nameAi">AI</small><b id="scAi">0</b><span class="pr" id="prAi"></span><span class="mp" id="spAi"></span></div>
     </div>
   </div>
@@ -476,6 +487,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <li>The side with the most meeples scores (ties: both score in full).</li>
       <li>Meeples on the board: standing ones are on cities, roads and monasteries; lying ones are farmers on fields (as in the real game). The Areas button shades every claimed feature in its owner's colour (yellow when tied).</li>
       <li>A tile that fits nowhere is discarded and redrawn (same player's turn).</li>
+      <li>Draw ahead (a common house rule; the official rules draw at the start of your turn): as soon as you confirm your move you draw your next tile, shown on your card during the AI's turn. The AI does not see it, and the AI likewise holds its next tile face down, so neither side gains an advantage over the official rules. Switch it in the New game window.</li>
       <li>Controls: tap a green square to place the tile → rotate with ⟳ just below the tile or by tapping the tile again (it cycles through legal rotations only) → pick a meeple spot with a circle or button → ✓ Confirm (tapping the chosen circle again also confirms). ✕ cancels the placement.</li>
       <li>“Hint” previews how the AI would place. “Undo” takes back your last move (the local version records how often, and those games are left out of strength statistics).</li>
       <li>“Rematch, same tiles, seats swapped” replays the same tile order with you and the AI swapping first and second player. Choose it from the end-of-game window or the “New game” window. Comparing how the AI used the same tiles helps you improve without the luck of the draw.</li>
@@ -544,6 +556,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <select id="fSeat"><option value="0">First (red)</option><option value="1">Second (blue)</option></select>
     <label>AI strength</label><select id="fLevel"></select>
     <label class="chk"><input type="checkbox" id="fCoach" checked> Beginner mode: after each move, show where the AI would have placed and how many points you lost</label>
+    <label class="chk"><input type="checkbox" id="fPre" checked> Draw ahead: see your next tile as soon as you confirm your move (so you can plan during the AI's turn)</label>
     <details>
       <summary>Advanced settings</summary>
       <label>Tile order seed (same number = same tile order; pair matches play two games with seats swapped)</label>
@@ -578,6 +591,7 @@ let LIB = [], LEVELS = {}, G = null;
 let view = {ox: 0, oy: 0, s: 72};
 let selV = 0, pending = null, hover = null, busy = false, lastForm = null;
 let inspect = null, inflight = null, hoverPiece = null, cellInfo = null;
+let predraw = true;  // 先引きを出すか（New gameの窓の #fPre、cc_predraw に覚える）
 const cache = new Map();
 
 // ---------- タイル描画 ----------
@@ -1144,16 +1158,19 @@ function candidateNear(px, py) {
 // ---------- 空きマスに合うタイル ----------
 const DIRS = [[0, 1], [1, 0], [0, -1], [-1, 0]];
 // (x, y) に置けるタイルの種類と、山札に残る枚数（向きを問わず辺が合うもの）
+// 先引きを出しているときは、そのタイルを山札の残りから除く（Youにはもう見えているタイル）
+function preTile() { return G && G.next !== null && G.next !== undefined && predraw ? G.next : null; }
+function remainCounts() { const r = G.remaining.slice(), p = preTile(); if (p !== null && r[p]) r[p]--; return r; }
 function fitsAt(x, y) {
-  const at = new Map(G.board.map(b => [keyOf(b.x, b.y), b]));
+  const remaining = remainCounts(), at = new Map(G.board.map(b => [keyOf(b.x, b.y), b]));
   if (at.has(keyOf(x, y))) return null;
   const need = DIRS.map(([dx, dy], s) => { const b = at.get(keyOf(x + dx, y + dy)); return b ? LIB[b.t].variants[b.v].edges[(s + 2) % 4] : null; });
   if (need.every(e => e === null)) return null;  // 盤に接していないマス
   const types = [];
   let n = 0;
   LIB.forEach((t, i) => {
-    if (!G.remaining[i]) return;
-    if (t.variants.some(vr => need.every((e, s) => e === null || vr.edges[s] === e))) { types.push(i); n += G.remaining[i]; }
+    if (!remaining[i]) return;
+    if (t.variants.some(vr => need.every((e, s) => e === null || vr.edges[s] === e))) { types.push(i); n += remaining[i]; }
   });
   return {types, n};
 }
@@ -1162,7 +1179,7 @@ function setCellInfo(x, y) {
   if (cellInfo && cellInfo.x === x && cellInfo.y === y) return;
   const f = fitsAt(x, y);
   if (!f) { setCellInfo(null); return; }
-  const total = G.remaining.reduce((a, b) => a + b, 0);
+  const total = remainCounts().reduce((a, b) => a + b, 0);
   const text = f.n ? `${f.n} tiles left in the bag fit this square (of ${total} in all). They are the tiles with an orange frame.`
                    : "No tile left in the bag fits this square. It will stay empty until the end.";
   cellInfo = {x, y, text, types: f.types};
@@ -1584,7 +1601,11 @@ function refresh() {
   $("nameAi").textContent = isAva() ? sideName(a) : NAME_AI;
   $("boxMe").style.borderLeftColor = PCOL[h]; $("boxAi").style.borderLeftColor = PCOL[a];
   $("boxMe").classList.toggle("turn", !G.over && G.player === h); $("boxAi").classList.toggle("turn", !G.over && G.player === a);
-  $("deckLeft").textContent = $("navDeck").textContent = $("tabDeck").textContent = G.deck_left;
+  $("deckLeft").textContent = $("navDeck").textContent = $("tabDeck").textContent = G.deck_left - (preTile() !== null ? 1 : 0);
+  // Your next tile (drawn ahead)（AI's turnの間だけ、Youの札に出す）
+  const pre = preTile();
+  $("preBox").hidden = pre === null;
+  if (pre !== null) { const pc = $("pre").getContext("2d"); pc.clearRect(0, 0, 120, 120); pc.drawImage(tileCanvas(pre, 0), 0, 0, 120, 120); }
   const log = $("log"); log.innerHTML = "";
   for (const ev of G.events) {
     const d = document.createElement("div");
@@ -1643,10 +1664,11 @@ function refresh() {
   $("remainSec").hidden = !!(G.over && !G.replay);
   syncTabs();
   const rem = $("remain"); rem.innerHTML = "";
+  const remN = remainCounts();
   LIB.forEach((t, i) => {
-    const d = document.createElement("div"); if (!G.remaining[i]) d.className = "zero";
+    const d = document.createElement("div"); if (!remN[i]) d.className = "zero";
     const c = document.createElement("canvas"); c.width = c.height = 68; c.getContext("2d").drawImage(tileCanvas(i, 0), 0, 0, 68, 68);
-    d.appendChild(c); d.appendChild(document.createTextNode("×" + G.remaining[i])); rem.appendChild(d);
+    d.appendChild(c); d.appendChild(document.createTextNode("×" + remN[i])); rem.appendChild(d);
   });
   markFits();
   // Hint・結果
@@ -2251,6 +2273,9 @@ async function init() {
   $("btnRead").hidden = !(window.DEEP_READ && LEVELS.deep && !off.deep);
   if (!$("btnRead").hidden && store.get("cc_read") === "1") setRead(true);
   if (store.get("cc_coach") !== null) $("fCoach").checked = store.get("cc_coach") === "1";
+  predraw = $("fPre").checked = store.get("cc_predraw") !== "0";
+  // 見せ方だけの設定なので、対局の途中でもすぐ切り替える
+  $("fPre").addEventListener("change", () => { predraw = $("fPre").checked; store.set("cc_predraw", predraw ? "1" : "0"); if (G) refresh(); });
   $("fName").value = store.get("cc_name") || "";
   $("btnOpenRec").hidden = !window.LOCAL_API;
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;

@@ -329,9 +329,14 @@
         const job = started && started.ply === this.history.length ? started : this.startAiJob();
         started = null;
         const m = await job.promise;
+        const disc = S.sc[C.SC_DISC];
         this.play(m[0], m[1], m[2]);
         const [x, y] = C.xyOf(m[0]);
         this.last_ai = { x, y };
+        // 先引きしたタイルがAIの手のあとで置けなくなったら、捨てて引き直したことを棋譜ログに出す
+        // （AIの手のあとに捨てたタイル＝মানুষの次のタイル。AIのタイルはমানুষの手のあとに引き済み）
+        if (S.sc[C.SC_DISC] > disc && S.sc[C.SC_PL] === this.human_seat)
+          this.events.push({ player: this.human_seat, text: "আগে টানা টাইলটি কোথাও বসানো যায় না, তাই সেটি বাদ দিয়ে নতুন টাইল টানা হয়েছে" });
       }
     }
 
@@ -392,6 +397,9 @@
         supply: [sc[C.SC_SUP0], sc[C.SC_SUP0 + 1]],
         deck_left: C.NT - 1 - sc[C.SC_DRAW],
         current: over ? null : sc[C.SC_CUR],
+        // 先引き（ハウスルール）: AIの番の間、মানুষが次に引くタイル（山札の次の1枚）。AIの番で山札が残っているときだけ。
+        // 相手には見せないので、AIの判断に入る情報は変わらない（AIも自分の次のタイルを伏せて持っているのと同じ）
+        next: !over && sc[C.SC_PL] !== this.human_seat && sc[C.SC_DRAW] < C.NT - 1 ? S.deck[sc[C.SC_DRAW]] : null,
         remaining,
         board,
         meeples: this.meeples,
@@ -471,6 +479,7 @@
       const last = this.ply ? C.xyOf(this.plays[this.ply - 1][0]) : null;
       const a = this.analysis[this.ply] || null;
       // ava: AI同士の棋譜（ai_vs_ai。ページはমানুষ・AIでなく先手・後手と呼ぶ）
+      v.next = null;  // 再生では先引きを出さない
       v.replay = { ply: this.ply, total: this.plays.length, last: last && { x: last[0], y: last[1], p: this.last_who }, curve: this.curve, analysis: a, ava: !!this.rec.ai_vs_ai };
       v.last_coach = a && (a.loss === null || a.loss >= 1) ? { best: a.best, loss: a.loss } : null;
       return v;

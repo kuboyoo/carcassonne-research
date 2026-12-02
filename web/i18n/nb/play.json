@@ -294,5 +294,10 @@
  "先手の勝ち": "Startspilleren vant",
  "後手の勝ち": "Andrespilleren vant",
  "見込みの点差 ${ds}（先手から見て）。": "Forventet margin ${ds} (for startspilleren). ",
- "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Balanse: forventet margin for startspilleren (hvis spillet sluttet nå). Trykk for å hoppe til det trekket"
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Balanse: forventet margin for startspilleren (hvis spillet sluttet nå). Trykk for å hoppe til det trekket",
+ "先引き: AIの番の間に引いておいた、あなたの次のタイル（AIには見えません）": "Trekk på forhånd: din neste brikke, trukket mens KI-en har tur (KI-en ser den ikke)",
+ "<small>次</small>": "<small>Neste</small>",
+ "先引きした次のタイル": "Din neste brikke (trukket på forhånd)",
+ "先引き: 自分の手を確定したらすぐ、次の自分のタイルを見る（AIの番の間に考えられます）": "Trekk på forhånd: se neste brikke med en gang du bekrefter trekket (så du kan tenke mens KI-en har tur)",
+ "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Trekk på forhånd (vanlig husregel; etter de offisielle reglene trekker man ved starten av egen tur): så snart du bekrefter trekket, trekker du neste brikke, som vises på kortet ditt mens KI-en har tur. KI-en ser den ikke og holder også sin neste brikke skjult, så ingen av sidene får en fordel sammenlignet med de offisielle reglene. Slås av og på i vinduet Nytt parti."
 }

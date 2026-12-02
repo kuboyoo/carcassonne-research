@@ -294,5 +294,10 @@
  "先手の勝ち": "First player wins",
  "後手の勝ち": "Second player wins",
  "見込みの点差 ${ds}（先手から見て）。": "Projected margin ${ds} (for the first player). ",
- "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Balance: projected margin for the first player (if the game ended now). Tap to jump to that move"
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Balance: projected margin for the first player (if the game ended now). Tap to jump to that move",
+ "先引き: AIの番の間に引いておいた、あなたの次のタイル（AIには見えません）": "Draw ahead: your next tile, drawn during the AI's turn (the AI cannot see it)",
+ "<small>次</small>": "<small>Next</small>",
+ "先引きした次のタイル": "Your next tile (drawn ahead)",
+ "先引き: 自分の手を確定したらすぐ、次の自分のタイルを見る（AIの番の間に考えられます）": "Draw ahead: see your next tile as soon as you confirm your move (so you can plan during the AI's turn)",
+ "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Draw ahead (a common house rule; the official rules draw at the start of your turn): as soon as you confirm your move you draw your next tile, shown on your card during the AI's turn. The AI does not see it, and the AI likewise holds its next tile face down, so neither side gains an advantage over the official rules. Switch it in the New game window."
 }

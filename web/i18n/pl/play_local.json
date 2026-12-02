@@ -34,5 +34,6 @@
  "（この端末では使えません: WebGPU が必要です）": " (niedostępna na tym urządzeniu: wymaga WebGPU)",
  "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne jest niedostępna na tym urządzeniu (wymaga WebGPU)",
  "先手（赤）": "Pierwszy (czerwony)",
- "後手（青）": "Drugi (niebieski)"
+ "後手（青）": "Drugi (niebieski)",
+ "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Płytki dobranej wcześniej nie da się nigdzie położyć, więc odrzucono ją i dobrano nową"
 }

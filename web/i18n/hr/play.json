@@ -294,5 +294,10 @@
  "先手の勝ち": "Pobjeđuje prvi",
  "後手の勝ち": "Pobjeđuje drugi",
  "見込みの点差 ${ds}（先手から見て）。": "Predviđena razlika ${ds} (za prvog igrača). ",
- "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Stanje: predviđena razlika za prvog igrača (da igra sada završi). Dodirnite za skok na taj potez"
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Stanje: predviđena razlika za prvog igrača (da igra sada završi). Dodirnite za skok na taj potez",
+ "先引き: AIの番の間に引いておいた、あなたの次のタイル（AIには見えません）": "Izvlačenje unaprijed: vaša sljedeća pločica, izvučena dok je AI na redu (AI je ne vidi)",
+ "<small>次</small>": "<small>Sljedeća</small>",
+ "先引きした次のタイル": "Vaša sljedeća pločica (izvučena unaprijed)",
+ "先引き: 自分の手を確定したらすぐ、次の自分のタイルを見る（AIの番の間に考えられます）": "Izvlačenje unaprijed: vidite sljedeću pločicu čim potvrdite potez (možete razmišljati dok je AI na redu)",
+ "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Izvlačenje unaprijed (često kućno pravilo; prema službenim pravilima izvlači se na početku vlastitog poteza): čim potvrdite potez, izvlačite sljedeću pločicu, koja se dok je AI na redu prikazuje na vašoj kartici. AI je ne vidi i svoju sljedeću pločicu također drži skrivenu, pa u odnosu na službena pravila nijedna strana ne dobiva prednost. Uključuje se u prozoru Nova partija."
 }

@@ -13,6 +13,7 @@ def _play(seed: int, seat: int, tmp_path):
     while not g.st.over:
         v = g.view()
         assert v["placements"], "人間の手番なのに合法手がない"
+        assert v["next"] is None  # 先引きのタイルはAIの番だけ（web/play_local.js と同じ）
         p = rng.choice(v["placements"])
         piece = rng.choice(p["pieces"] + [None])
         g.human_move(p["x"], p["y"], p["v"], piece)

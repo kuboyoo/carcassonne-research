@@ -396,6 +396,10 @@ class HumanGame:
             "supply": list(st.supply),
             "deck_left": len(st.deck) - st.draw_pos,
             "current": st.current,
+            # 先引き（ハウスルール）: AIの番の間、人が次に引くタイル（web/play_local.js の view と同じ）
+            "next": st.deck[st.draw_pos]
+            if not st.over and st.player != self.human_seat and st.draw_pos < len(st.deck)
+            else None,
             "remaining": st.remaining_counts(),
             "board": [{"x": x, "y": y, "t": t, "v": v} for (x, y), (t, v) in st.board.items()],
             "meeples": self.meeples,

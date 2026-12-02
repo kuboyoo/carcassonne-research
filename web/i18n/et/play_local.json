@@ -34,5 +34,6 @@
  "（この端末では使えません: WebGPU が必要です）": " (pole selles seadmes saadaval: vajab WebGPU-d)",
  "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne pole selles seadmes saadaval (vajab WebGPU-d)",
  "先手（赤）": "Alustaja (punane)",
- "後手（青）": "Teine (sinine)"
+ "後手（青）": "Teine (sinine)",
+ "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Ette tõmmatud plaat ei sobi kuhugi, nii et see visati ära ja tõmmati uus"
 }

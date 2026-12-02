@@ -294,5 +294,10 @@
  "先手の勝ち": "Guanya el primer",
  "後手の勝ち": "Guanya el segon",
  "見込みの点差 ${ds}（先手から見て）。": "Diferència prevista ${ds} (per al primer jugador). ",
- "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Equilibri: diferència prevista per al primer jugador (si la partida acabés ara). Toqueu per anar a aquella jugada"
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Equilibri: diferència prevista per al primer jugador (si la partida acabés ara). Toqueu per anar a aquella jugada",
+ "先引き: AIの番の間に引いておいた、あなたの次のタイル（AIには見えません）": "Robatori anticipat: la vostra propera peça, robada durant el torn de la IA (la IA no la veu)",
+ "<small>次</small>": "<small>Següent</small>",
+ "先引きした次のタイル": "La vostra propera peça (robada per endavant)",
+ "先引き: 自分の手を確定したらすぐ、次の自分のタイルを見る（AIの番の間に考えられます）": "Robatori anticipat: veure la propera peça tan bon punt confirmeu la jugada (per pensar durant el torn de la IA)",
+ "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Robatori anticipat (regla de casa habitual; segons les regles oficials es roba a l’inici del torn): tan bon punt confirmeu la jugada robeu la propera peça, que es mostra a la vostra fitxa durant el torn de la IA. La IA no la veu i també té la seva propera peça cap per avall, així que cap bàndol guanya avantatge respecte de les regles oficials. Es canvia a la finestra Partida nova."
 }

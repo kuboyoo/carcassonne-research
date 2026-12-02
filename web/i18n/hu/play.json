@@ -294,5 +294,10 @@
  "先手の勝ち": "A kezdő nyert",
  "後手の勝ち": "A második nyert",
  "見込みの点差 ${ds}（先手から見て）。": "Várható különbség ${ds} (a kezdő szemszögéből). ",
- "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Állás: várható különbség a kezdő szemszögéből (ha most érne véget). Koppints az adott lépésre ugráshoz"
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Állás: várható különbség a kezdő szemszögéből (ha most érne véget). Koppints az adott lépésre ugráshoz",
+ "先引き: AIの番の間に引いておいた、あなたの次のタイル（AIには見えません）": "Előre húzás: a következő lapkád, amit az MI köre alatt húztál (az MI nem látja)",
+ "<small>次</small>": "<small>Következő</small>",
+ "先引きした次のタイル": "A következő lapkád (előre húzva)",
+ "先引き: 自分の手を確定したらすぐ、次の自分のタイルを見る（AIの番の間に考えられます）": "Előre húzás: a lépésed megerősítése után azonnal lásd a következő lapkádat (az MI köre alatt gondolkodhatsz)",
+ "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Előre húzás (gyakori házszabály; a hivatalos szabály szerint a saját köröd elején húzol): amint megerősíted a lépésed, húzod a következő lapkádat, amely az MI köre alatt a te kártyádon látszik. Az MI nem látja, és ő is lefordítva tartja a következő lapkáját, így a hivatalos szabályhoz képest egyik fél sem kerül előnybe. Az Új játszma ablakban kapcsolható."
 }

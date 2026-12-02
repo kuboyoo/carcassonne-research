@@ -294,5 +294,10 @@
  "先手の勝ち": "Startspieler gewinnt",
  "後手の勝ち": "Zweiter gewinnt",
  "見込みの点差 ${ds}（先手から見て）。": "Erwarteter Punktabstand ${ds} (für den Startspieler). ",
- "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Verlauf: erwarteter Punktabstand für den Startspieler (wenn das Spiel jetzt enden würde). Tippe, um zu diesem Zug zu springen"
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Verlauf: erwarteter Punktabstand für den Startspieler (wenn das Spiel jetzt enden würde). Tippe, um zu diesem Zug zu springen",
+ "先引き: AIの番の間に引いておいた、あなたの次のタイル（AIには見えません）": "Vorziehen: deine nächste Karte, gezogen während die KI dran ist (die KI sieht sie nicht)",
+ "<small>次</small>": "<small>Nächste</small>",
+ "先引きした次のタイル": "Deine vorgezogene nächste Karte",
+ "先引き: 自分の手を確定したらすぐ、次の自分のタイルを見る（AIの番の間に考えられます）": "Vorziehen: nach dem Bestätigen deines Zugs sofort deine nächste Karte sehen (so kannst du planen, während die KI dran ist)",
+ "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Vorziehen (verbreitete Hausregel; nach der offiziellen Regel zieht man zu Beginn des eigenen Zugs): Sobald du deinen Zug bestätigst, ziehst du deine nächste Karte; sie erscheint während des KI-Zugs auf deinem Feld. Die KI sieht sie nicht und hält ihre nächste Karte ebenso verdeckt, daher hat keine Seite einen Vorteil gegenüber der offiziellen Regel. Umschalten im Fenster „Neue Partie“."
 }

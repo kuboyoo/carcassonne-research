@@ -294,5 +294,10 @@
  "先手の勝ち": "Startspelaren vann",
  "後手の勝ち": "Tvåan vann",
  "見込みの点差 ${ds}（先手から見て）。": "Förväntad marginal ${ds} (för startspelaren). ",
- "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Läge: förväntad marginal för startspelaren (om spelet slutade nu). Tryck för att hoppa till draget"
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Läge: förväntad marginal för startspelaren (om spelet slutade nu). Tryck för att hoppa till draget",
+ "先引き: AIの番の間に引いておいた、あなたの次のタイル（AIには見えません）": "Dra i förväg: din nästa bricka, dragen medan AI:n har tur (AI:n ser den inte)",
+ "<small>次</small>": "<small>Nästa</small>",
+ "先引きした次のタイル": "Din nästa bricka (dragen i förväg)",
+ "先引き: 自分の手を確定したらすぐ、次の自分のタイルを見る（AIの番の間に考えられます）": "Dra i förväg: se din nästa bricka så fort du bekräftar draget (så kan du tänka medan AI:n har tur)",
+ "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Dra i förväg (vanlig husregel; enligt de officiella reglerna drar man i början av sin tur): så fort du bekräftar draget drar du nästa bricka, som visas på ditt kort medan AI:n har tur. AI:n ser den inte och håller också sin nästa bricka dold, så ingen sida får någon fördel jämfört med de officiella reglerna. Ändras i fönstret Nytt parti."
 }

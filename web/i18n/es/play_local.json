@@ -34,5 +34,6 @@
  "（この端末では使えません: WebGPU が必要です）": " (no disponible en este dispositivo: requiere WebGPU)",
  "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne no está disponible en este dispositivo (requiere WebGPU)",
  "先手（赤）": "Primero (rojo)",
- "後手（青）": "Segundo (azul)"
+ "後手（青）": "Segundo (azul)",
+ "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Tu loseta robada por adelantado no cabe en ningún sitio: se descartó y se robó otra"
 }

@@ -294,5 +294,10 @@
  "先手の勝ち": "Câștigă primul",
  "後手の勝ち": "Câștigă al doilea",
  "見込みの点差 ${ds}（先手から見て）。": "Diferență prognozată ${ds} (pentru primul jucător). ",
- "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Balanța: diferența prognozată pentru primul jucător (dacă jocul s-ar termina acum). Atinge ca să sari la acea mutare"
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Balanța: diferența prognozată pentru primul jucător (dacă jocul s-ar termina acum). Atinge ca să sari la acea mutare",
+ "先引き: AIの番の間に引いておいた、あなたの次のタイル（AIには見えません）": "Tragere în avans: următoarea ta plăcuță, trasă în tura AI-ului (AI-ul nu o vede)",
+ "<small>次</small>": "<small>Următoarea</small>",
+ "先引きした次のタイル": "Următoarea ta plăcuță (trasă în avans)",
+ "先引き: 自分の手を確定したらすぐ、次の自分のタイルを見る（AIの番の間に考えられます）": "Tragere în avans: vezi următoarea plăcuță imediat ce confirmi mutarea (poți gândi în tura AI-ului)",
+ "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Tragere în avans (regulă de casă des folosită; după regulile oficiale tragi la începutul turei tale): imediat ce confirmi mutarea tragi următoarea plăcuță, afișată pe fișa ta în tura AI-ului. AI-ul nu o vede și își ține și el următoarea plăcuță cu fața în jos, deci nicio parte nu câștigă avantaj față de regulile oficiale. Se schimbă în fereastra Partidă nouă."
 }

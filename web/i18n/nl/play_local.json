@@ -34,5 +34,6 @@
  "（この端末では使えません: WebGPU が必要です）": " (niet beschikbaar op dit apparaat: WebGPU vereist)",
  "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne is niet beschikbaar op dit apparaat (WebGPU vereist)",
  "先手（赤）": "Eerste (rood)",
- "後手（青）": "Tweede (blauw)"
+ "後手（青）": "Tweede (blauw)",
+ "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Je vooruit getrokken tegel past nergens en is afgelegd; er is een nieuwe getrokken"
 }

@@ -34,5 +34,6 @@
  "（この端末では使えません: WebGPU が必要です）": " (not available on this device: needs WebGPU)",
  "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne is not available on this device (needs WebGPU)",
  "先手（赤）": "First (red)",
- "後手（青）": "Second (blue)"
+ "後手（青）": "Second (blue)",
+ "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Your drawn-ahead tile fits nowhere, so it was discarded and redrawn"
 }

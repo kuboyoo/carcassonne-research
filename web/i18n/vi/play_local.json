@@ -34,5 +34,6 @@
  "（この端末では使えません: WebGPU が必要です）": " (không dùng được trên thiết bị này: cần WebGPU)",
  "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Không dùng được Sharakusonne trên thiết bị này (cần WebGPU)",
  "先手（赤）": "Đi trước (đỏ)",
- "後手（青）": "Đi sau (xanh)"
+ "後手（青）": "Đi sau (xanh)",
+ "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Mảnh rút trước không đặt được ở đâu, nên đã bỏ đi và rút mảnh khác"
 }

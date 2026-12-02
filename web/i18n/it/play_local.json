@@ -34,5 +34,6 @@
  "（この端末では使えません: WebGPU が必要です）": " (non disponibile su questo dispositivo: serve WebGPU)",
  "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne non è disponibile su questo dispositivo (serve WebGPU)",
  "先手（赤）": "Primo (rosso)",
- "後手（青）": "Secondo (blu)"
+ "後手（青）": "Secondo (blu)",
+ "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "La tessera pescata in anticipo non si può piazzare da nessuna parte: è stata scartata e ripescata"
 }

@@ -294,5 +294,10 @@
  "先手の勝ち": "Victoire du premier",
  "後手の勝ち": "Victoire du second",
  "見込みの点差 ${ds}（先手から見て）。": "Écart prévu ${ds} (pour le premier joueur). ",
- "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Rapport de force : écart prévu pour le premier joueur (si la partie s’arrêtait maintenant). Touchez pour aller à ce coup"
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Rapport de force : écart prévu pour le premier joueur (si la partie s’arrêtait maintenant). Touchez pour aller à ce coup",
+ "先引き: AIの番の間に引いておいた、あなたの次のタイル（AIには見えません）": "Pioche anticipée : votre prochaine tuile, piochée pendant le tour de l’IA (l’IA ne la voit pas)",
+ "<small>次</small>": "<small>Suivante</small>",
+ "先引きした次のタイル": "Votre prochaine tuile (piochée d’avance)",
+ "先引き: 自分の手を確定したらすぐ、次の自分のタイルを見る（AIの番の間に考えられます）": "Pioche anticipée : voir votre prochaine tuile dès que vous validez votre coup (pour réfléchir pendant le tour de l’IA)",
+ "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Pioche anticipée (règle maison courante ; la règle officielle fait piocher au début de son tour) : dès que vous validez votre coup, vous piochez votre prochaine tuile, affichée sur votre carte pendant le tour de l’IA. L’IA ne la voit pas et garde elle aussi sa prochaine tuile face cachée, donc aucun camp n’y gagne par rapport à la règle officielle. À changer dans la fenêtre Nouvelle partie."
 }

@@ -294,5 +294,10 @@
  "先手の勝ち": "Bên đi trước thắng",
  "後手の勝ち": "Bên đi sau thắng",
  "見込みの点差 ${ds}（先手から見て）。": "Chênh lệch dự kiến ${ds} (cho bên đi trước). ",
- "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Thế cờ: chênh lệch dự kiến cho bên đi trước (nếu ván kết thúc lúc này). Chạm để nhảy đến nước đó"
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Thế cờ: chênh lệch dự kiến cho bên đi trước (nếu ván kết thúc lúc này). Chạm để nhảy đến nước đó",
+ "先引き: AIの番の間に引いておいた、あなたの次のタイル（AIには見えません）": "Rút trước: mảnh tiếp theo của bạn, rút trong lượt của AI (AI không thấy)",
+ "<small>次</small>": "<small>Tiếp</small>",
+ "先引きした次のタイル": "Mảnh tiếp theo của bạn (rút trước)",
+ "先引き: 自分の手を確定したらすぐ、次の自分のタイルを見る（AIの番の間に考えられます）": "Rút trước: xem mảnh tiếp theo ngay khi bạn xác nhận nước đi (có thể suy nghĩ trong lượt của AI)",
+ "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Rút trước (luật nhà phổ biến; luật chính thức rút vào đầu lượt của mình): ngay khi xác nhận nước đi, bạn rút mảnh tiếp theo, hiện trên thẻ của bạn trong lượt của AI. AI không thấy nó và cũng giữ úp mảnh tiếp theo của mình, nên so với luật chính thức không bên nào có lợi hơn. Đổi trong cửa sổ Ván mới."
 }

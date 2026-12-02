@@ -294,5 +294,10 @@
  "先手の勝ち": "Gana el primero",
  "後手の勝ち": "Gana el segundo",
  "見込みの点差 ${ds}（先手から見て）。": "Margen previsto ${ds} (para el primer jugador). ",
- "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Balance: margen previsto para el primer jugador (si la partida terminara ahora). Toca para saltar a esa jugada"
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Balance: margen previsto para el primer jugador (si la partida terminara ahora). Toca para saltar a esa jugada",
+ "先引き: AIの番の間に引いておいた、あなたの次のタイル（AIには見えません）": "Robo anticipado: tu próxima loseta, robada durante el turno de la IA (la IA no la ve)",
+ "<small>次</small>": "<small>Siguiente</small>",
+ "先引きした次のタイル": "Tu próxima loseta (robada por adelantado)",
+ "先引き: 自分の手を確定したらすぐ、次の自分のタイルを見る（AIの番の間に考えられます）": "Robo anticipado: ver tu próxima loseta en cuanto confirmas tu jugada (para pensar durante el turno de la IA)",
+ "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Robo anticipado (regla de la casa habitual; según las reglas oficiales se roba al empezar tu turno): en cuanto confirmas tu jugada robas tu próxima loseta, que aparece en tu ficha durante el turno de la IA. La IA no la ve y también guarda su próxima loseta boca abajo, así que ningún lado gana ventaja respecto a las reglas oficiales. Se cambia en la ventana Nueva partida."
 }

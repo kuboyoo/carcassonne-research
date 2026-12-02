@@ -294,5 +294,10 @@
  "先手の勝ち": "Pemain pertama menang",
  "後手の勝ち": "Pemain kedua menang",
  "見込みの点差 ${ds}（先手から見て）。": "Prediksi selisih ${ds} (bagi pemain pertama). ",
- "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Keseimbangan: prediksi selisih bagi pemain pertama (jika permainan berakhir sekarang). Ketuk untuk melompat ke langkah itu"
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Keseimbangan: prediksi selisih bagi pemain pertama (jika permainan berakhir sekarang). Ketuk untuk melompat ke langkah itu",
+ "先引き: AIの番の間に引いておいた、あなたの次のタイル（AIには見えません）": "Ambil lebih awal: ubin Anda berikutnya, diambil saat giliran AI (AI tidak bisa melihatnya)",
+ "<small>次</small>": "<small>Berikutnya</small>",
+ "先引きした次のタイル": "Ubin Anda berikutnya (diambil lebih awal)",
+ "先引き: 自分の手を確定したらすぐ、次の自分のタイルを見る（AIの番の間に考えられます）": "Ambil lebih awal: lihat ubin Anda berikutnya begitu Anda mengonfirmasi langkah (bisa berpikir saat giliran AI)",
+ "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Ambil lebih awal (aturan rumah yang umum; aturan resmi mengambil di awal giliran sendiri): begitu Anda mengonfirmasi langkah, Anda mengambil ubin berikutnya, yang tampil di kartu Anda selama giliran AI. AI tidak melihatnya dan juga memegang ubin berikutnya secara tertutup, jadi tidak ada pihak yang diuntungkan dibanding aturan resmi. Ubah di jendela Permainan baru."
 }

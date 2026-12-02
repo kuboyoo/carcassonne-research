@@ -294,5 +294,10 @@
  "先手の勝ち": "Vince il primo",
  "後手の勝ち": "Vince il secondo",
  "見込みの点差 ${ds}（先手から見て）。": "Scarto previsto ${ds} (per il primo giocatore). ",
- "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Andamento: scarto previsto per il primo giocatore (se la partita finisse ora). Tocca per saltare a quella mossa"
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Andamento: scarto previsto per il primo giocatore (se la partita finisse ora). Tocca per saltare a quella mossa",
+ "先引き: AIの番の間に引いておいた、あなたの次のタイル（AIには見えません）": "Pesca anticipata: la tua prossima tessera, pescata durante il turno dell’IA (l’IA non la vede)",
+ "<small>次</small>": "<small>Prossima</small>",
+ "先引きした次のタイル": "La tua prossima tessera (pescata in anticipo)",
+ "先引き: 自分の手を確定したらすぐ、次の自分のタイルを見る（AIの番の間に考えられます）": "Pesca anticipata: vedi la tua prossima tessera appena confermi la mossa (così puoi pensare durante il turno dell’IA)",
+ "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Pesca anticipata (diffusa regola della casa; le regole ufficiali fanno pescare all’inizio del proprio turno): appena confermi la mossa peschi la tua prossima tessera, mostrata sul tuo riquadro durante il turno dell’IA. L’IA non la vede e anch’essa tiene coperta la sua prossima tessera, quindi nessuno ottiene vantaggi rispetto alle regole ufficiali. Si cambia nella finestra Nuova partita."
 }

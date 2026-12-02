@@ -294,5 +294,10 @@
  "先手の勝ち": "Zmaga prvi",
  "後手の勝ち": "Zmaga drugi",
  "見込みの点差 ${ds}（先手から見て）。": "Napovedana razlika ${ds} (za prvega igralca). ",
- "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Stanje: napovedana razlika za prvega igralca (če bi se igra končala zdaj). Tapnite za skok na to potezo"
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Stanje: napovedana razlika za prvega igralca (če bi se igra končala zdaj). Tapnite za skok na to potezo",
+ "先引き: AIの番の間に引いておいた、あなたの次のタイル（AIには見えません）": "Vlečenje vnaprej: vaša naslednja ploščica, izvlečena med potezo UI (UI je ne vidi)",
+ "<small>次</small>": "<small>Naslednja</small>",
+ "先引きした次のタイル": "Vaša naslednja ploščica (izvlečena vnaprej)",
+ "先引き: 自分の手を確定したらすぐ、次の自分のタイルを見る（AIの番の間に考えられます）": "Vlečenje vnaprej: takoj ko potrdite potezo, vidite naslednjo ploščico (razmišljate lahko med potezo UI)",
+ "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Vlečenje vnaprej (pogosto hišno pravilo; po uradnih pravilih se vleče na začetku lastne poteze): takoj ko potrdite potezo, izvlečete naslednjo ploščico, ki je med potezo UI prikazana na vaši kartici. UI je ne vidi in tudi svojo naslednjo ploščico drži skrito, zato glede na uradna pravila nobena stran ne pridobi prednosti. Preklopite v oknu Nova igra."
 }

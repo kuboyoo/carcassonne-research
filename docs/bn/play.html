@@ -51,6 +51,13 @@
   .score b { font-size:26px; }
   .score #curBox { position:absolute; right:10px; top:50%; transform:translateY(-50%); }
   #curBox[hidden] { display:none; }
+  /* 先引き: AI-এর পালাの間、আপনিの札に次のタイル（伏せたつもりで少し薄く、点線の枠） */
+  .score > div:has(#preBox:not([hidden])) { padding-right:96px; }
+  .score #preBox { position:absolute; right:10px; top:50%; transform:translateY(-50%); }
+  #preBox { line-height:0; }
+  #preBox[hidden] { display:none; }
+  #pre { width:60px; height:60px; border-radius:4px; outline:2px dashed var(--line); outline-offset:2px; opacity:.85; }
+  #preBox small { position:absolute; left:50%; top:-15px; transform:translateX(-50%); line-height:1.2; font-size:12px; color:var(--muted); white-space:nowrap; }
   #cur { width:76px !important; height:76px !important; border-radius:4px; box-shadow:0 1px 4px rgba(0,0,0,.25); }
   /* তোলা টাইলの欄は「山札の残り」と特徴の説明だけ（কাজは盤の上の帯と、仮置きしたタイルの下のバー） */
   #tileSec, #tileSec[data-who] { border:0 !important; box-shadow:none !important; padding:0 !important; }
@@ -326,6 +333,10 @@
     .score > div { padding:3px 8px; min-height:66px; }
     .score > div:has(#curBox) { padding-right:70px; }
     .score #curBox { right:4px; }
+    .score > div:has(#preBox:not([hidden])) { padding-right:70px; }
+    .score #preBox { right:6px; top:auto; bottom:3px; transform:none; }
+    #pre { width:44px; height:44px; }
+    #preBox small { top:-17px; }
     .score small { display:inline; margin-right:4px; }
     /* スマホは枠を付けない（কাজ欄が高くなると盤が狭くなる） */
     #tileSec { border:0; border-radius:0; padding:0; }
@@ -417,7 +428,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div id="scoreSec">
     <h2>পয়েন্ট</h2>
     <div class="score" title="“অনুমান” = এখন খেলা শেষ হলে পয়েন্ট">
-      <div class="me" id="boxMe"><span class="corner"></span><small id="nameMe">আপনি</small><b id="scMe">0</b><span class="pr" id="prMe"></span><span class="mp" id="spMe"></span></div>
+      <div class="me" id="boxMe"><span class="corner"></span><small id="nameMe">আপনি</small><b id="scMe">0</b><span class="pr" id="prMe"></span><span class="mp" id="spMe"></span><span id="preBox" hidden title="আগে টানা: AI-এর পালার সময় টেনে রাখা আপনার পরের টাইল (AI এটি দেখতে পায় না)"><small>পরের</small><canvas id="pre" width="120" height="120" role="img" aria-label="আপনার পরের টাইল (আগে টানা)"></canvas></span></div>
       <div class="ai" id="boxAi"><span class="corner"><span class="think" id="thinkAi" role="status">ভাবছে</span></span><small id="nameAi">AI</small><b id="scAi">0</b><span class="pr" id="prAi"></span><span class="mp" id="spAi"></span></div>
     </div>
   </div>
@@ -476,6 +487,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <li>যার মিপল বেশি সে পয়েন্ট পায় (সমান হলে দুজনেই পুরো পয়েন্ট)।</li>
       <li>বোর্ডের মিপল: দাঁড়ানোগুলো শহর, রাস্তা ও মঠে; শোয়াগুলো মাঠের কৃষক (আসল খেলার মতোই)। এলাকা বোতাম দখল করা প্রতিটি অংশ মালিকের রঙে রাঙায় (সমান হলে হলুদ)।</li>
       <li>কোথাও বসে না এমন টাইল বাদ দিয়ে আবার তোলা হয় (একই খেলোয়াড়ের পালা)।</li>
+      <li>আগে টানা (প্রচলিত ঘরোয়া নিয়ম; অফিসিয়াল নিয়মে নিজের পালার শুরুতে টানা হয়): চাল নিশ্চিত করার সঙ্গে সঙ্গে আপনি পরের টাইল টানেন, যা AI-এর পালার সময় আপনার কার্ডে দেখা যায়। AI এটি দেখে না এবং নিজের পরের টাইলও উল্টে রাখে, তাই অফিসিয়াল নিয়মের তুলনায় কোনো পক্ষই সুবিধা পায় না। নতুন খেলা উইন্ডোতে বদলানো যায়।</li>
       <li>নিয়ন্ত্রণ: টাইল বসাতে সবুজ ঘরে চাপুন → টাইলের ঠিক নিচের ⟳ দিয়ে বা টাইলে আবার চেপে ঘোরান (শুধু বৈধ দিকগুলো ঘোরে) → বৃত্ত বা বোতাম দিয়ে মিপলের জায়গা বাছুন → ✓ নিশ্চিত (বাছা বৃত্তে আবার চাপলেও নিশ্চিত হয়)। ✕ বসানো বাতিল করে।</li>
       <li>“ইঙ্গিত” দেখায় AI কীভাবে বসাত। “ফেরান” আপনার শেষ চাল ফিরিয়ে নেয় (লোকাল সংস্করণ কতবার তা রেকর্ড করে, আর সেই খেলাগুলো শক্তির পরিসংখ্যান থেকে বাদ যায়)।</li>
       <li>“আবার খেলা: একই টাইল, আসন বদল” টাইলের একই ক্রম আবার খেলে, যেখানে আপনি ও AI প্রথম ও দ্বিতীয় খেলোয়াড় বদল করেন। খেলা শেষের জানালা বা “নতুন খেলা” জানালা থেকে এটি বেছে নিন। AI একই টাইল কীভাবে ব্যবহার করেছে তা তুলনা করলে ভাগ্য ছাড়াই উন্নতি হয়।</li>
@@ -544,6 +556,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <select id="fSeat"><option value="0">প্রথম (লাল)</option><option value="1">দ্বিতীয় (নীল)</option></select>
     <label>AI-এর শক্তি</label><select id="fLevel"></select>
     <label class="chk"><input type="checkbox" id="fCoach" checked> নতুনদের মোড: প্রতিটি চালের পরে দেখায় AI কোথায় বসাত আর আপনি কত পয়েন্ট হারালেন</label>
+    <label class="chk"><input type="checkbox" id="fPre" checked> আগে টানা: চাল নিশ্চিত করার সঙ্গে সঙ্গে নিজের পরের টাইল দেখুন (AI-এর পালার সময় ভাবতে পারবেন)</label>
     <details>
       <summary>উন্নত সেটিংস</summary>
       <label>টাইলের ক্রমের সিড (একই সংখ্যা = একই টাইলের ক্রম; জোড়া খেলায় আসন বদলে দুটি খেলা হয়)</label>
@@ -578,6 +591,7 @@ let LIB = [], LEVELS = {}, G = null;
 let view = {ox: 0, oy: 0, s: 72};
 let selV = 0, pending = null, hover = null, busy = false, lastForm = null;
 let inspect = null, inflight = null, hoverPiece = null, cellInfo = null;
+let predraw = true;  // 先引きを出すか（নতুন খেলাの窓の #fPre、cc_predraw に覚える）
 const cache = new Map();
 
 // ---------- タイル描画 ----------
@@ -1144,16 +1158,19 @@ function candidateNear(px, py) {
 // ---------- 空きマスに合うタイル ----------
 const DIRS = [[0, 1], [1, 0], [0, -1], [-1, 0]];
 // (x, y) に置けるタイルの種類と、山札に残る枚数（向きを問わず辺が合うもの）
+// 先引きを出しているときは、そのタイルを山札の残りから除く（আপনিにはもう見えているタイル）
+function preTile() { return G && G.next !== null && G.next !== undefined && predraw ? G.next : null; }
+function remainCounts() { const r = G.remaining.slice(), p = preTile(); if (p !== null && r[p]) r[p]--; return r; }
 function fitsAt(x, y) {
-  const at = new Map(G.board.map(b => [keyOf(b.x, b.y), b]));
+  const remaining = remainCounts(), at = new Map(G.board.map(b => [keyOf(b.x, b.y), b]));
   if (at.has(keyOf(x, y))) return null;
   const need = DIRS.map(([dx, dy], s) => { const b = at.get(keyOf(x + dx, y + dy)); return b ? LIB[b.t].variants[b.v].edges[(s + 2) % 4] : null; });
   if (need.every(e => e === null)) return null;  // 盤に接していないマス
   const types = [];
   let n = 0;
   LIB.forEach((t, i) => {
-    if (!G.remaining[i]) return;
-    if (t.variants.some(vr => need.every((e, s) => e === null || vr.edges[s] === e))) { types.push(i); n += G.remaining[i]; }
+    if (!remaining[i]) return;
+    if (t.variants.some(vr => need.every((e, s) => e === null || vr.edges[s] === e))) { types.push(i); n += remaining[i]; }
   });
   return {types, n};
 }
@@ -1162,7 +1179,7 @@ function setCellInfo(x, y) {
   if (cellInfo && cellInfo.x === x && cellInfo.y === y) return;
   const f = fitsAt(x, y);
   if (!f) { setCellInfo(null); return; }
-  const total = G.remaining.reduce((a, b) => a + b, 0);
+  const total = remainCounts().reduce((a, b) => a + b, 0);
   const text = f.n ? `থলির বাকি ${f.n}টি টাইল এই ঘরে বসে (মোট ${total}টির মধ্যে)। সেগুলো কমলা ফ্রেমের টাইল।`
                    : "থলির কোনো বাকি টাইল এই ঘরে বসে না। শেষ পর্যন্ত এটি ফাঁকা থাকবে।";
   cellInfo = {x, y, text, types: f.types};
@@ -1584,7 +1601,11 @@ function refresh() {
   $("nameAi").textContent = isAva() ? sideName(a) : NAME_AI;
   $("boxMe").style.borderLeftColor = PCOL[h]; $("boxAi").style.borderLeftColor = PCOL[a];
   $("boxMe").classList.toggle("turn", !G.over && G.player === h); $("boxAi").classList.toggle("turn", !G.over && G.player === a);
-  $("deckLeft").textContent = $("navDeck").textContent = $("tabDeck").textContent = G.deck_left;
+  $("deckLeft").textContent = $("navDeck").textContent = $("tabDeck").textContent = G.deck_left - (preTile() !== null ? 1 : 0);
+  // আপনার পরের টাইল (আগে টানা)（AI-এর পালাの間だけ、আপনিの札に出す）
+  const pre = preTile();
+  $("preBox").hidden = pre === null;
+  if (pre !== null) { const pc = $("pre").getContext("2d"); pc.clearRect(0, 0, 120, 120); pc.drawImage(tileCanvas(pre, 0), 0, 0, 120, 120); }
   const log = $("log"); log.innerHTML = "";
   for (const ev of G.events) {
     const d = document.createElement("div");
@@ -1643,10 +1664,11 @@ function refresh() {
   $("remainSec").hidden = !!(G.over && !G.replay);
   syncTabs();
   const rem = $("remain"); rem.innerHTML = "";
+  const remN = remainCounts();
   LIB.forEach((t, i) => {
-    const d = document.createElement("div"); if (!G.remaining[i]) d.className = "zero";
+    const d = document.createElement("div"); if (!remN[i]) d.className = "zero";
     const c = document.createElement("canvas"); c.width = c.height = 68; c.getContext("2d").drawImage(tileCanvas(i, 0), 0, 0, 68, 68);
-    d.appendChild(c); d.appendChild(document.createTextNode("×" + G.remaining[i])); rem.appendChild(d);
+    d.appendChild(c); d.appendChild(document.createTextNode("×" + remN[i])); rem.appendChild(d);
   });
   markFits();
   // ইঙ্গিত・結果
@@ -2251,6 +2273,9 @@ async function init() {
   $("btnRead").hidden = !(window.DEEP_READ && LEVELS.deep && !off.deep);
   if (!$("btnRead").hidden && store.get("cc_read") === "1") setRead(true);
   if (store.get("cc_coach") !== null) $("fCoach").checked = store.get("cc_coach") === "1";
+  predraw = $("fPre").checked = store.get("cc_predraw") !== "0";
+  // 見せ方だけの設定なので、対局の途中でもすぐ切り替える
+  $("fPre").addEventListener("change", () => { predraw = $("fPre").checked; store.set("cc_predraw", predraw ? "1" : "0"); if (G) refresh(); });
   $("fName").value = store.get("cc_name") || "";
   $("btnOpenRec").hidden = !window.LOCAL_API;
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;

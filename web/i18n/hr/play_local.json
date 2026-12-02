@@ -34,5 +34,6 @@
  "（この端末では使えません: WebGPU が必要です）": " (nije dostupno na ovom uređaju: treba WebGPU)",
  "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne nije dostupan na ovom uređaju (treba WebGPU)",
  "先手（赤）": "Prvi (crveni)",
- "後手（青）": "Drugi (plavi)"
+ "後手（青）": "Drugi (plavi)",
+ "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Unaprijed izvučena pločica ne pristaje nigdje, pa je odbačena i izvučena je nova"
 }

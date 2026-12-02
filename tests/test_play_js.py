@@ -276,3 +276,20 @@ def test_levels_use_same_reselect_as_python():
         from carcassonne.nnue import MODE
 
         assert (agent.eval_mode == MODE) == (level == "standard") == bool(lv.get("nn"))
+
+
+def test_predraw_shows_the_tile_you_will_get():
+    """先引き（docs/play.html）: 自分の手の直後（AIの番）に出す次のタイルは、AIが指したあとに実際に配られる
+    自分のタイルと同じ（置けずに引き直したときだけ違い、棋譜ログに注意が出る）。自分の番には出さない。"""
+    for seed, seat in ((3, 0), (8, 1)):
+        steps = run_js({"cmd": "predraw", "seed": seed, "seat": seat})["steps"]
+        assert len(steps) > 30
+        for s in steps:
+            assert s["afterNext"] is None  # 自分の番（と終局）には出さない
+            if s["next"] is None:
+                continue
+            # 山札の残り（公開情報）にまだ数えられている（画面側で1枚引く）
+            assert s["nextRem"] >= 1
+            if not s["over"] and s["cur"] is not None:
+                assert s["cur"] == s["next"] or s["discardNote"]
+        assert sum(s["next"] is not None for s in steps) >= len(steps) - 2

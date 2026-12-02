@@ -34,5 +34,6 @@
  "（この端末では使えません: WebGPU が必要です）": " (inte tillgänglig på den här enheten: kräver WebGPU)",
  "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne är inte tillgänglig på den här enheten (kräver WebGPU)",
  "先手（赤）": "Först (röd)",
- "後手（青）": "Tvåa (blå)"
+ "後手（青）": "Tvåa (blå)",
+ "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Brickan du drog i förväg passar ingenstans, så den kastades och en ny drogs"
 }

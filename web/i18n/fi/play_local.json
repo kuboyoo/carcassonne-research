@@ -34,5 +34,6 @@
  "（この端末では使えません: WebGPU が必要です）": " (ei käytettävissä tällä laitteella: vaatii WebGPU:n)",
  "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne ei ole käytettävissä tällä laitteella (vaatii WebGPU:n)",
  "先手（赤）": "Aloittaja (punainen)",
- "後手（青）": "Toinen (sininen)"
+ "後手（青）": "Toinen (sininen)",
+ "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Etukäteen nostettua laattaa ei voi asettaa mihinkään, joten se hylättiin ja nostettiin uusi"
 }

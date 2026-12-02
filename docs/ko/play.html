@@ -51,6 +51,13 @@
   .score b { font-size:26px; }
   .score #curBox { position:absolute; right:10px; top:50%; transform:translateY(-50%); }
   #curBox[hidden] { display:none; }
+  /* 先引き: AI 차례の間、나の札に次のタイル（伏せたつもりで少し薄く、点線の枠） */
+  .score > div:has(#preBox:not([hidden])) { padding-right:96px; }
+  .score #preBox { position:absolute; right:10px; top:50%; transform:translateY(-50%); }
+  #preBox { line-height:0; }
+  #preBox[hidden] { display:none; }
+  #pre { width:60px; height:60px; border-radius:4px; outline:2px dashed var(--line); outline-offset:2px; opacity:.85; }
+  #preBox small { position:absolute; left:50%; top:-15px; transform:translateX(-50%); line-height:1.2; font-size:12px; color:var(--muted); white-space:nowrap; }
   #cur { width:76px !important; height:76px !important; border-radius:4px; box-shadow:0 1px 4px rgba(0,0,0,.25); }
   /* 뽑은 타일の欄は「山札の残り」と特徴の説明だけ（조작は盤の上の帯と、仮置きしたタイルの下のバー） */
   #tileSec, #tileSec[data-who] { border:0 !important; box-shadow:none !important; padding:0 !important; }
@@ -326,6 +333,10 @@
     .score > div { padding:3px 8px; min-height:66px; }
     .score > div:has(#curBox) { padding-right:70px; }
     .score #curBox { right:4px; }
+    .score > div:has(#preBox:not([hidden])) { padding-right:70px; }
+    .score #preBox { right:6px; top:auto; bottom:3px; transform:none; }
+    #pre { width:44px; height:44px; }
+    #preBox small { top:-17px; }
     .score small { display:inline; margin-right:4px; }
     /* スマホは枠を付けない（조작欄が高くなると盤が狭くなる） */
     #tileSec { border:0; border-radius:0; padding:0; }
@@ -417,7 +428,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div id="scoreSec">
     <h2>점수</h2>
     <div class="score" title="“예상”은 지금 게임이 끝날 경우의 점수">
-      <div class="me" id="boxMe"><span class="corner"></span><small id="nameMe">나</small><b id="scMe">0</b><span class="pr" id="prMe"></span><span class="mp" id="spMe"></span></div>
+      <div class="me" id="boxMe"><span class="corner"></span><small id="nameMe">나</small><b id="scMe">0</b><span class="pr" id="prMe"></span><span class="mp" id="spMe"></span><span id="preBox" hidden title="미리 뽑기: AI 차례 동안 뽑아 둔 내 다음 타일 (AI에게는 보이지 않음)"><small>다음</small><canvas id="pre" width="120" height="120" role="img" aria-label="미리 뽑은 다음 타일"></canvas></span></div>
       <div class="ai" id="boxAi"><span class="corner"><span class="think" id="thinkAi" role="status">생각 중</span></span><small id="nameAi">AI</small><b id="scAi">0</b><span class="pr" id="prAi"></span><span class="mp" id="spAi"></span></div>
     </div>
   </div>
@@ -476,6 +487,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <li>미플이 가장 많은 쪽이 득점(같은 수면 양쪽 모두 점수 전부).</li>
       <li>보드의 미플: 서 있는 것은 도시·길·수도원, 누운 것은 들판의 농부(실제 게임과 같은 방식). “영역” 버튼으로 미플이 올라간 범위를 주인의 색(같은 수는 노랑)으로 칠해 구분합니다.</li>
       <li>놓을 수 없는 타일은 버리고 다시 뽑기(차례는 바뀌지 않음).</li>
+      <li>미리 뽑기(흔히 쓰는 하우스 룰. 공식 규칙에서는 자기 차례가 시작될 때 뽑습니다): 내 수를 확정하면 바로 다음 타일을 뽑아 AI 차례 동안 내 정보 칸에 표시합니다. AI에게는 보이지 않고 AI도 자기 다음 타일을 엎어서 들고 있는 것과 같으므로, 공식 규칙과 유불리는 달라지지 않습니다. 새 대국 창에서 바꿀 수 있습니다.</li>
       <li>조작: 초록 칸을 눌러 타일을 임시로 놓기 → 타일 바로 아래의 ⟳ 또는 타일을 한 번 더 눌러 방향 바꾸기(놓을 수 있는 방향만 차례로 돎) → 미플을 원이나 버튼으로 고르기 → ✓확정(고른 원을 한 번 더 눌러도 확정). ✕로 임시 놓기를 취소합니다.</li>
       <li>“힌트”로 AI라면 어떻게 놓을지 임시로 놓아 볼 수 있습니다. “무르기”로 직전의 내 수를 취소할 수 있습니다(로컬판 기록에는 횟수가 남고, 강도 집계에서는 제외됩니다).</li>
       <li>“같은 타일 더미로 자리 바꿔 재대전”는 타일이 나오는 순서를 그대로 두고 AI와 선·후를 바꿔 한 번 더 둡니다. 종국 창과 “새 대국” 창에서 고를 수 있습니다. 같은 타일을 AI라면 어떻게 썼는지 비교하면 운에 좌우되지 않고 실력이 늡니다.</li>
@@ -544,6 +556,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <select id="fSeat"><option value="0">선(빨강)</option><option value="1">후(파랑)</option></select>
     <label>AI의 강도</label><select id="fLevel"></select>
     <label class="chk"><input type="checkbox" id="fCoach" checked> 초보자 모드: 내 수 다음에 AI라면 어디에 놓았을지와 몇 점 손해였는지를 표시</label>
+    <label class="chk"><input type="checkbox" id="fPre" checked> 미리 뽑기: 내 수를 확정하면 바로 다음 내 타일을 보기 (AI 차례 동안 생각할 수 있음)</label>
     <details>
       <summary>상세 설정</summary>
       <label>타일 더미 시드(같은 숫자면 같은 타일 순서. 페어 대전은 선후를 바꿔 2판)</label>
@@ -578,6 +591,7 @@ let LIB = [], LEVELS = {}, G = null;
 let view = {ox: 0, oy: 0, s: 72};
 let selV = 0, pending = null, hover = null, busy = false, lastForm = null;
 let inspect = null, inflight = null, hoverPiece = null, cellInfo = null;
+let predraw = true;  // 先引きを出すか（새 대국の窓の #fPre、cc_predraw に覚える）
 const cache = new Map();
 
 // ---------- タイル描画 ----------
@@ -1144,16 +1158,19 @@ function candidateNear(px, py) {
 // ---------- 空きマスに合うタイル ----------
 const DIRS = [[0, 1], [1, 0], [0, -1], [-1, 0]];
 // (x, y) に置けるタイルの種類と、山札に残る枚数（向きを問わず辺が合うもの）
+// 先引きを出しているときは、そのタイルを山札の残りから除く（나にはもう見えているタイル）
+function preTile() { return G && G.next !== null && G.next !== undefined && predraw ? G.next : null; }
+function remainCounts() { const r = G.remaining.slice(), p = preTile(); if (p !== null && r[p]) r[p]--; return r; }
 function fitsAt(x, y) {
-  const at = new Map(G.board.map(b => [keyOf(b.x, b.y), b]));
+  const remaining = remainCounts(), at = new Map(G.board.map(b => [keyOf(b.x, b.y), b]));
   if (at.has(keyOf(x, y))) return null;
   const need = DIRS.map(([dx, dy], s) => { const b = at.get(keyOf(x + dx, y + dy)); return b ? LIB[b.t].variants[b.v].edges[(s + 2) % 4] : null; });
   if (need.every(e => e === null)) return null;  // 盤に接していないマス
   const types = [];
   let n = 0;
   LIB.forEach((t, i) => {
-    if (!G.remaining[i]) return;
-    if (t.variants.some(vr => need.every((e, s) => e === null || vr.edges[s] === e))) { types.push(i); n += G.remaining[i]; }
+    if (!remaining[i]) return;
+    if (t.variants.some(vr => need.every((e, s) => e === null || vr.edges[s] === e))) { types.push(i); n += remaining[i]; }
   });
   return {types, n};
 }
@@ -1162,7 +1179,7 @@ function setCellInfo(x, y) {
   if (cellInfo && cellInfo.x === x && cellInfo.y === y) return;
   const f = fitsAt(x, y);
   if (!f) { setCellInfo(null); return; }
-  const total = G.remaining.reduce((a, b) => a + b, 0);
+  const total = remainCounts().reduce((a, b) => a + b, 0);
   const text = f.n ? `이 빈칸에 맞는 타일은 타일 더미에 ${f.n}장 남았습니다(전체 ${total}장 중). 주황색 테두리의 타일입니다.`
                    : "이 빈칸에 맞는 타일은 더 이상 타일 더미에 없습니다. 이곳은 끝까지 채워지지 않습니다.";
   cellInfo = {x, y, text, types: f.types};
@@ -1584,7 +1601,11 @@ function refresh() {
   $("nameAi").textContent = isAva() ? sideName(a) : NAME_AI;
   $("boxMe").style.borderLeftColor = PCOL[h]; $("boxAi").style.borderLeftColor = PCOL[a];
   $("boxMe").classList.toggle("turn", !G.over && G.player === h); $("boxAi").classList.toggle("turn", !G.over && G.player === a);
-  $("deckLeft").textContent = $("navDeck").textContent = $("tabDeck").textContent = G.deck_left;
+  $("deckLeft").textContent = $("navDeck").textContent = $("tabDeck").textContent = G.deck_left - (preTile() !== null ? 1 : 0);
+  // 미리 뽑은 다음 타일（AI 차례の間だけ、나の札に出す）
+  const pre = preTile();
+  $("preBox").hidden = pre === null;
+  if (pre !== null) { const pc = $("pre").getContext("2d"); pc.clearRect(0, 0, 120, 120); pc.drawImage(tileCanvas(pre, 0), 0, 0, 120, 120); }
   const log = $("log"); log.innerHTML = "";
   for (const ev of G.events) {
     const d = document.createElement("div");
@@ -1643,10 +1664,11 @@ function refresh() {
   $("remainSec").hidden = !!(G.over && !G.replay);
   syncTabs();
   const rem = $("remain"); rem.innerHTML = "";
+  const remN = remainCounts();
   LIB.forEach((t, i) => {
-    const d = document.createElement("div"); if (!G.remaining[i]) d.className = "zero";
+    const d = document.createElement("div"); if (!remN[i]) d.className = "zero";
     const c = document.createElement("canvas"); c.width = c.height = 68; c.getContext("2d").drawImage(tileCanvas(i, 0), 0, 0, 68, 68);
-    d.appendChild(c); d.appendChild(document.createTextNode("×" + G.remaining[i])); rem.appendChild(d);
+    d.appendChild(c); d.appendChild(document.createTextNode("×" + remN[i])); rem.appendChild(d);
   });
   markFits();
   // 힌트・結果
@@ -2251,6 +2273,9 @@ async function init() {
   $("btnRead").hidden = !(window.DEEP_READ && LEVELS.deep && !off.deep);
   if (!$("btnRead").hidden && store.get("cc_read") === "1") setRead(true);
   if (store.get("cc_coach") !== null) $("fCoach").checked = store.get("cc_coach") === "1";
+  predraw = $("fPre").checked = store.get("cc_predraw") !== "0";
+  // 見せ方だけの設定なので、対局の途中でもすぐ切り替える
+  $("fPre").addEventListener("change", () => { predraw = $("fPre").checked; store.set("cc_predraw", predraw ? "1" : "0"); if (G) refresh(); });
   $("fName").value = store.get("cc_name") || "";
   $("btnOpenRec").hidden = !window.LOCAL_API;
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;

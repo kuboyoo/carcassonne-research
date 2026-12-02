@@ -294,5 +294,10 @@
  "先手の勝ち": "Eerste speler wint",
  "後手の勝ち": "Tweede speler wint",
  "見込みの点差 ${ds}（先手から見て）。": "Verwacht verschil ${ds} (voor de eerste speler). ",
- "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Balans: verwacht verschil voor de eerste speler (als het spel nu zou eindigen). Tik om naar die zet te gaan"
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Balans: verwacht verschil voor de eerste speler (als het spel nu zou eindigen). Tik om naar die zet te gaan",
+ "先引き: AIの番の間に引いておいた、あなたの次のタイル（AIには見えません）": "Vooruit trekken: je volgende tegel, getrokken terwijl de AI aan zet is (de AI ziet hem niet)",
+ "<small>次</small>": "<small>Volgende</small>",
+ "先引きした次のタイル": "Je volgende tegel (vooruit getrokken)",
+ "先引き: 自分の手を確定したらすぐ、次の自分のタイルを見る（AIの番の間に考えられます）": "Vooruit trekken: zie je volgende tegel zodra je je zet bevestigt (zo kun je nadenken terwijl de AI aan zet is)",
+ "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Vooruit trekken (gangbare huisregel; volgens de officiële regels trek je aan het begin van je beurt): zodra je je zet bevestigt, trek je je volgende tegel; die staat op je kaart terwijl de AI aan zet is. De AI ziet hem niet en houdt zijn volgende tegel ook gesloten, dus geen van beiden heeft voordeel ten opzichte van de officiële regels. Te wisselen in het venster Nieuwe partij."
 }

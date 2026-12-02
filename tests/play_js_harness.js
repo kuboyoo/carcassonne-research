@@ -120,6 +120,29 @@ if (args.cmd === "games") {
     }
     console.log(JSON.stringify({ review: v.review, who, human_seat: v.human_seat }));
   })();
+} else if (args.cmd === "predraw") {
+  // predraw: やさしいAIと終局まで指し、自分の手の直後（AIの番）の view.next と、AIの手のあとに配られた自分のタイルを集める
+  const vm = require("vm"), fs = require("fs");
+  const box = { Carcassonne: C, PLAY_DATA: DATA, document: {}, console, setTimeout };
+  box.self = box;
+  vm.runInNewContext(fs.readFileSync(path.join(DOCS, "play_local.js"), "utf8"), box);
+  const LOCAL_API = box.LOCAL_API;
+  const steps = [];
+  let interim = null;
+  box.onInterimState = v => { interim = v; };
+  (async () => {
+    let v = await LOCAL_API("/api/new", { seed: args.seed, human_seat: args.seat, level: "greedy", name: "", coach: false });
+    let k = 0;
+    while (!v.over) {
+      const p = v.placements[(k * 5) % v.placements.length];
+      interim = null;
+      v = await LOCAL_API("/api/move", { x: p.x, y: p.y, variant: p.v, piece: null });
+      steps.push({ next: interim && interim.next, nextRem: interim && interim.next !== null ? interim.remaining[interim.next] : null,
+        cur: v.current, over: v.over, discardNote: v.events.some(e => e.text.startsWith("先引きしたタイル")), afterNext: v.next });
+      k++;
+    }
+    console.log(JSON.stringify({ steps }));
+  })();
 } else if (args.cmd === "ntv") {
   const out = [];
   const w = Float64Array.from(DATA.eval.w);
