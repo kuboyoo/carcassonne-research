@@ -127,9 +127,11 @@ def _inside(poly, x, y):
 def test_shield_clear_of_meeple():
     """盾はミープルと重ならない角寄りの位置で、都市の外（草原・城壁・タイルのふち）にはみ出さない
     （2026-12 satou「ミープルが乗ると盾が付いているか分からない」）。全タイル・全向きで確かめる。"""
+    from board_svg import SHIELD_R
+
     from carcassonne.tiles import load_tileset
 
-    r = 0.085  # tile_art.js の盾の大きさ（S*.085）
+    r = SHIELD_R  # tile_art.js の盾の大きさ（S*SHIELD_R）
     for t in load_tileset().types:
         for v in t.variants:
             wr = any(p.kind == "R" for p in v.pieces)
@@ -195,6 +197,9 @@ def test_meeple_constants_match_js():
     js = (ROOT / "web" / "tile_art.js").read_text(encoding="utf-8")
     assert f'const MEEPLE_D = "{MEEPLE_D}"' in js
     assert f"layers: {MEEPLE['layers']}," in js
+    from board_svg import SHIELD_R
+
+    assert f"const SHIELD_R = {SHIELD_R:g};".replace("0.", ".") in js
     for pose in ("stand", "lie"):
         line = next(ln for ln in js.splitlines() if ln.strip().startswith(f"{pose}: {{"))
         for key in ("m", "depth", "shadow", "light"):

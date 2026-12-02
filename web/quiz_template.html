@@ -220,7 +220,7 @@ function optThumb(P, o, size) {
   const c = document.createElement("canvas"); c.width = c.height = size * 2;
   const g = c.getContext("2d"), [, , v, piece] = o.move;
   g.drawImage(tileCanvas(P.current, v), 0, 0, size*2, size*2);
-  if (piece !== null) { const [ax, ay] = anchors(P.current, v)[piece]; meeple(g, ax*size*2, ay*size*2, size*.2, seatColor(P.player), false, isField(P.current, v, piece)); }
+  if (piece !== null) { const [ax, ay] = anchors(P.current, v)[piece]; meeple(g, ax*size*2, ay*size*2, size*.2, seatColor(P.player), false, isField(P.current, v, piece)); TileArt.shields(g, 0, 0, size*2, LIB[P.current].variants[v]); }
   return c;
 }
 const isField = (t, v, pi) => LIB[t].variants[v].pieces[pi].kind === "F";
@@ -257,6 +257,7 @@ function draw() {
   for (const m of P.meeples) {
     const b = P.board.find(q => q.x === m.x && q.y === m.y), [ax, ay] = anchors(b.t, b.v)[m.piece];
     meeple(ctx, L(m.x) + ax*s, T(m.y) + ay*s, s*.1, seatColor(m.player), false, isField(b.t, b.v, m.piece));
+    TileArt.shields(ctx, L(m.x), T(m.y), s, LIB[b.t].variants[b.v]);  // 盾は駒の上にもう一度（隠れても見える）
   }
   const done = answers[P.id] !== undefined;
   const cur = peek !== null ? peek : sel, show = cur !== null ? P.options[cur] : null;
@@ -277,7 +278,7 @@ function draw() {
     const [x, y, v, piece] = show.move;
     ctx.drawImage(tileCanvas(P.current, v), L(x), T(y), s, s);
     ctx.strokeStyle = css("--gold"); ctx.lineWidth = 3; ctx.strokeRect(L(x)+1.5, T(y)+1.5, s-3, s-3);
-    if (piece !== null) { const [ax, ay] = anchors(P.current, v)[piece]; meeple(ctx, L(x) + ax*s, T(y) + ay*s, s*.11, seatColor(P.player), true, isField(P.current, v, piece)); }
+    if (piece !== null) { const [ax, ay] = anchors(P.current, v)[piece]; meeple(ctx, L(x) + ax*s, T(y) + ay*s, s*.11, seatColor(P.player), true, isField(P.current, v, piece)); TileArt.shields(ctx, L(x), T(y), s, LIB[P.current].variants[v]); }
   }
   $("legend").textContent = show ? `${LETTERS[cur]} を表示中` : "点線のマスが選択肢";
 }

@@ -572,7 +572,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 </dialog>
 
 <script src="play_features.js?v=9902783343"></script>
-<script src="tile_art.js?v=9f4e9596ad"></script>
+<script src="tile_art.js?v=436151d265"></script>
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=ab56a5a4f7"></script>
 <script src="carcassonne_engine.js?v=11fe4fd458"></script>
@@ -872,6 +872,7 @@ const meepleSize = () => Math.max(13, view.s * .27);
 function drawMeeple(left, top, pi, player, b) {
   const [ax, ay] = anchors(b.t, b.v)[pi], s = view.s, p = LIB[b.t].variants[b.v].pieces[pi];
   meepleGlyph(left + ax*s, top + ay*s, meepleSize(), PCOL[player], p.kind === "F");
+  TileArt.shields(ctx, left, top, s, LIB[b.t].variants[b.v]);  // 盾は駒の上にもう一度（隠れても見える）
 }
 
 // ---------- 特徴の範囲と点数 ----------
@@ -1808,6 +1809,7 @@ function bragCanvas() {
       const b = G.board.find(q => q.x === m.x && q.y === m.y); if (!b) continue;
       const [ax, ay] = anchors(b.t, b.v)[m.piece];
       meepleGlyph(ox + (m.x - x0 + ax) * S, oy + (y1 - m.y + ay) * S, Math.max(12, S * .3), PCOL[m.player], LIB[b.t].variants[b.v].pieces[m.piece].kind === "F");
+      TileArt.shields(g, ox + (m.x - x0) * S, oy + (y1 - m.y) * S, S, LIB[b.t].variants[b.v]);
     }
   } finally { ctx = keep; }
   g.fillStyle = "#666"; g.font = font(18, ""); g.fillText(SITE_PLAY.replace("https://", ""), pad, H - 18);

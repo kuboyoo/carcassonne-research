@@ -124,6 +124,7 @@ for (const c of combos) {
             if (!b) continue;
             const [ax, ay] = anchors(b.t, b.v)[m.piece];
             meepleGlyph(ox + (m.x - x0 + ax) * S, oy + (y1 - m.y + ay) * S, Math.max(12, S * 0.3), PCOL[m.player], LIB[b.t].variants[b.v].pieces[m.piece].kind === "F");
+            TileArt.shields(g, ox + (m.x - x0) * S, oy + (y1 - m.y) * S, S, LIB[b.t].variants[b.v]);
           }
         } finally { ctx = keep; }
         // 右: 題・結果・相手の強さ・誘い

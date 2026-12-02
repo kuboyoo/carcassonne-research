@@ -75,7 +75,7 @@
     if (n >= 4) return corner(CORNER[0]);
     if (n === 3) { const miss = [0,1,2,3].find(c => !sides.includes(c)); return corner(CORNER[(miss + 2) % 4]); }
     if (n === 2 && Math.abs(sides[0] - sides[1]) !== 2) return corner(CORNER[[0,1,2,3].find(c => sides.includes(c) && sides.includes((c + 3) % 4))]);
-    if (n === 2) { const e = EM[sides[0]]; return [.5 + (e[0] - .5)*.74, .5 + (e[1] - .5)*.74]; }
+    if (n === 2) { const e = EM[sides[0]]; return [.5 + (e[0] - .5)*.7, .5 + (e[1] - .5)*.7]; }
     return cityAnchor(sides, withRoad);
   }
 
@@ -96,6 +96,13 @@
   // ---------- 絵 ----------
   function line(g, pts, S, close) { pts.forEach((q, i) => i ? g.lineTo(q[0]*S, q[1]*S) : g.moveTo(q[0]*S, q[1]*S)); if (close) g.closePath(); }
 
+  // 盾の大きさ（タイルの一辺に対する割合）。2026-12 satou「紋章が見やすいように大きく」で .085 → .1
+  const SHIELD_R = .1;
+  // タイル（左上 x0, y0・一辺 S）の盾をすべて描く。盤ではミープルを置いたタイルだけ、ミープルの上にもう一度描く（駒に隠れても盾が見える）
+  function shields(g, x0, y0, S, vr) {
+    const withRoad = vr.pieces.some(p => p.kind === "R");
+    for (const ct of vr.pieces) if (ct.kind === "C" && ct.pennant) { const [ax, ay] = shieldAnchor(ct.sides, withRoad); shield(g, x0 + ax*S, y0 + ay*S, S*SHIELD_R); }
+  }
   function shield(g, ax, ay, r) {
     g.beginPath(); g.moveTo(ax - r, ay - r*1.1); g.lineTo(ax + r, ay - r*1.1); g.lineTo(ax + r, ay + .2*r);
     g.quadraticCurveTo(ax + r, ay + r*.9, ax, ay + r*1.35); g.quadraticCurveTo(ax - r, ay + r*.9, ax - r, ay + .2*r); g.closePath();
@@ -140,8 +147,8 @@
         }
         g.setLineDash([]);
       }
-      if (ct.pennant) { const [ax, ay] = shieldAnchor(ct.sides, roads.length > 0); shield(g, ax*S, ay*S, S*.085); }
     }
+    shields(g, 0, 0, S, vr);
 
     // 修道院: 明るい庭＋白い礼拝堂（赤い屋根・十字・扉）。小さい画面でも分かるよう大きめ
     if (vr.pieces.some(p => p.kind === "M")) {
@@ -238,5 +245,5 @@
   }
 
   const hasRoad = vr => vr.pieces.some(p => p.kind === "R");
-  root.TileArt = { paint, COL, EM, cityShapes, cityAnchor, shieldAnchor, roadLine, hasRoad, MEEPLE_D, MEEPLE, mix, meeple, meepleSvg };
+  root.TileArt = { paint, COL, EM, cityShapes, cityAnchor, shieldAnchor, roadLine, hasRoad, SHIELD_R, shields, MEEPLE_D, MEEPLE, mix, meeple, meepleSvg };
 })(typeof self !== "undefined" ? self : this);

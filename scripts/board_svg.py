@@ -100,7 +100,7 @@ def shield_anchor(sides, with_road=False):
         return corner(CORNER[next(c for c in range(4) if c in sides and (c + 3) % 4 in sides)])
     if n == 2:
         e = EM[sides[0]]
-        return (0.5 + (e[0] - 0.5) * 0.74, 0.5 + (e[1] - 0.5) * 0.74)
+        return (0.5 + (e[0] - 0.5) * 0.7, 0.5 + (e[1] - 0.5) * 0.7)
     return city_anchor(sides, with_road)
 
 
@@ -184,6 +184,20 @@ COL = {
 _ids = itertools.count()
 
 
+SHIELD_R = 0.1  # 盾の大きさ（tile_art.js の SHIELD_R と同じ）
+
+
+def shields_svg(v, x0, y0, S):
+    """タイル（左上 x0, y0・一辺 S）の盾。ミープルを置いたタイルはミープルの上にもう一度描く（tile_art.js の shields）。"""
+    wr = any(p.kind == "R" for p in v.pieces)
+    out = []
+    for c in v.pieces:
+        if c.kind == "C" and c.pennant:
+            ax, ay = shield_anchor(list(c.sides), wr)
+            out.append(_shield(x0 + ax * S, y0 + ay * S, S * SHIELD_R))
+    return "".join(out)
+
+
 def _shield(ax, ay, r):
     d = (
         f"M{ax - r:.1f},{ay - r * 1.1:.1f} L{ax + r:.1f},{ay - r * 1.1:.1f} L{ax + r:.1f},{ay + 0.2 * r:.1f} "
@@ -260,7 +274,7 @@ def _tile_unit(v):
             )
         if c.pennant:
             ax, ay = shield_anchor(list(c.sides), bool(roads))
-            out.append(_shield(ax * S, ay * S, S * 0.085))
+            out.append(_shield(ax * S, ay * S, S * SHIELD_R))
     if any(p.kind == "M" for p in v.pieces):
         k = 1.3
 
