@@ -38,6 +38,7 @@ description: このリポジトリでPRを作る・直す・CIを通す・マー
 - 共通の手順（`routines/pr.md`）どおり、CI が緑で未解決のレビューが無ければ squash マージしてよい（satou さん 2026-10-10 にマージを任されている）。
 - PR を出したら squash の auto-merge を予約する（`routines/pr.md`「GitHub の auto-merge を予約する」。`gh api -X PUT repos/satou-aaaaa/carcassonne-research/pulls/<番号>/ccr/auto_merge -f merge_method=squash`）。
   main の Ruleset の必須チェックは test・data・actionlint・ui・scan / scan（CodeQL は自動の PR で回らないので入れない）。チェックの名前を変えたら Ruleset も直す（直さないと永久に待つ）。
+  自動の PR（auto/*）の検査は workflow_dispatch で回すので必須チェックに数えられない（GitHub Docs「Troubleshooting required status checks」）。Ruleset の Bypass list に GitHub Actions（For pull requests only）が要る。無いと `merge_via_pr.sh` が検査の前に止まる（2026-12-02 Issue #362）。
 
 ## 公開
 - GitHub Pages は `main` の `/docs` を公開する設定（Settings → Pages）。マージすれば反映される。

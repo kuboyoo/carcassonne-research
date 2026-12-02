@@ -50,6 +50,20 @@ if [ -n "$other" ]; then
   exit 1
 fi
 
+# main の Ruleset に必須チェックがあり、この鍵（GITHUB_TOKEN）が例外（bypass）に入っていなければ、マージは必ず断られる。
+# 下で回す workflow_dispatch の検査は、必須チェックに数えられない（GitHub Docs「Troubleshooting required status checks」:
+# workflow_dispatch で起きた実行の検査は "do not satisfy a required status check in a branch ruleset"）。
+# 2026-12-02 必須チェックを足したあと、Human games が検査を全部通したのに "base branch policy prohibits the merge" で
+# 3回落ちた（Issue #362）。検査を回す前に見て、何をすれば直るかを出して止める。読めなければ（権限など）先へ進む。
+for rid in $(ghr gh api "repos/${GITHUB_REPOSITORY}/rules/branches/main" \
+  --jq '[.[] | select(.type == "required_status_checks") | .ruleset_id] | unique | .[]' 2>/dev/null || true); do
+  can=$(ghr gh api "repos/${GITHUB_REPOSITORY}/rulesets/${rid}" --jq .current_user_can_bypass 2>/dev/null || true)
+  if [ "$can" = never ]; then
+    echo "::error title=自動の PR は必須チェックでマージできません::main の Ruleset（id ${rid}）に必須チェックがあり、GitHub Actions が例外（Bypass list）に入っていません。workflow_dispatch の検査は必須チェックに数えられないので、Settings → Rules → Rulesets で GitHub Actions を「For pull requests only」で例外に足してください（Issue #362）"
+    exit 1
+  fi
+done
+
 # PR の pull_request で承認待ちの実行を作らせない（検査は下で workflow_dispatch で回す）
 git commit -q --amend -m "$(git log -1 --format=%B)" -m "[skip ci] 検査は scripts/merge_via_pr.sh が workflow_dispatch で回す"
 branch="auto/${prefix}-$(date -u +%Y%m%d-%H%M%S)"

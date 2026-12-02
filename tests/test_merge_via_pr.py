@@ -67,6 +67,8 @@ case "$1 $2" in
   "pr merge") once pr_merge; true ;;
   "pr view") echo MERGED ;;
   "api -X") echo queued ;;
+  "api repos/o/r/rules/branches/main") [ -n "${FAKE_RULESET:-}" ] && echo 7; true ;;
+  "api repos/o/r/rulesets/7") echo "${FAKE_RULESET:-always}" ;;
   *) echo "知らない gh の呼び方: $*" >&2; exit 2 ;;
 esac
 """
@@ -210,3 +212,28 @@ def test_a_check_running_too_long_stops(tmp_path):
     assert r.returncode == 1
     assert "(時間切れ)" in r.stdout
     assert not any(c.startswith("gh pr create") for c in calls(tmp_path))
+
+
+def test_stops_early_when_required_checks_cannot_be_met(tmp_path):
+    """main の Ruleset に必須チェックがあり GitHub Actions が例外に無いと、workflow_dispatch の検査は数えられず
+    マージが必ず断られる（2026-12-02 Issue #362。検査を全部通してから "base branch policy prohibits the merge"）。
+    検査を回す前に止め、直し方を出す。"""
+    origin, work = new_change(tmp_path)
+
+    r = run(work, tmp_path, FAKE_RULESET="never")
+
+    assert r.returncode == 1
+    assert "Bypass list" in r.stdout
+    assert not any("workflow run" in c for c in calls(tmp_path)), (
+        "止まるのが分かっているのに検査を起こした"
+    )
+    assert git(origin, "for-each-ref", "refs/heads/auto/") == "", "ブランチを残した"
+
+
+def test_goes_on_when_actions_can_bypass_required_checks(tmp_path):
+    _origin, work = new_change(tmp_path)
+
+    r = run(work, tmp_path, FAKE_RULESET="pull_requests_only")
+
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert any("pr merge" in c for c in calls(tmp_path))
