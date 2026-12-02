@@ -92,5 +92,6 @@
  "送る前に <a href=\"terms.html\">利用規約・データの扱い</a> を読んでください。送った棋譜は公開され、あとから消すことはできません。": "Læs <a href=\"terms.html\">Vilkår for brug og data</a>, før du sender. Partier, du sender, offentliggøres og kan ikke fjernes senere.",
  "届いた対局の人の手を、1手ずつ対戦ページの「強い」AIで採点しています（「ヒント」と同じ採点）。AIの見積もりで<span class=\"num\">3</span>点以上損した手を「悪手」と数え、どんな場面で損しやすいかをまとめます。新しい対局が届くたびに自動で数え直します。AIの見積もりにも誤差があるので、1手ごとの点数は目安です。": "Hvert menneskeligt træk i de modtagne partier vurderes af AI’en \"Stærk\" på spillesiden, på samme måde som dens tips. Et træk, der ifølge AI’ens skøn taber <span class=\"num\">3</span> point eller mere, tæller som en fejl, og noterne nedenfor viser, hvor pointene typisk glider væk. De tælles automatisk op igen, hver gang et nyt parti kommer. AI’ens skøn er heller ikke præcise, så se pointene for et enkelt træk som en grov rettesnor.",
  "強い": "Stærk",
- "再生の画面の「🔁 この山札で対局する」で、その対局と同じタイルの順番で自分もAIと指せます。ほかの人がどう指したか、自分ならどうするかを、運の差なしで比べられます。": "Med “🔁 Spil med denne bunke” på afspilningsskærmen kan du selv spille mod AI’en med samme brikrækkefølge som det parti. Sammenlign, hvordan den anden spillede, med hvad du ville gøre, uden trækheld."
+ "再生の画面の「🔁 この山札で対局する」で、その対局と同じタイルの順番で自分もAIと指せます。ほかの人がどう指したか、自分ならどうするかを、運の差なしで比べられます。": "Med “🔁 Spil med denne bunke” på afspilningsskærmen kan du selv spille mod AI’en med samme brikrækkefølge som det parti. Sammenlign, hvordan den anden spillede, med hvad du ville gøre, uden trækheld.",
+ "引き分け（同点のため後手の勝ち）": "Uafgjort (spiller 2 vinder)"
 }

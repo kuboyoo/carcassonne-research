@@ -88,7 +88,6 @@
  "終局時: 草原（農民）": "Final: prats (pagesos)",
  "あなたの勝ち": "Guanyeu",
  "AIの勝ち": "Guanya la IA",
- "引き分け": "Empat",
  "終局: ${G.scores[h]} − ${G.scores[a]}（${verdict}）": "Final: ${G.scores[h]} − ${G.scores[a]} (${verdict})",
  "合計": "Total",
  "記録を保存しました。": "Partida desada.",
@@ -189,7 +188,6 @@
  "AIの手": "Jugada de la IA",
  "カルカソンヌのAI（${lv}）に ${me} − ${ai} で勝ちました！あなたも挑戦してみませんか？": "He guanyat la IA de Carcassonne (${lv}) ${me} − ${ai}! Tu també la pots guanyar?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai}、${ai - me}点差で負けました…あなたも挑戦してみませんか？": "He perdut contra la IA de Carcassonne (${lv}) ${me} − ${ai}, per ${ai - me} punts… Ho pots fer millor?",
- "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} で引き分けでした！あなたも挑戦してみませんか？": "He empatat amb la IA de Carcassonne (${lv}) ${me} − ${ai}! La pots guanyar?",
  "\"カルカソンヌ\"": "\"Carcassonne\"",
  "ほかのアプリで共有": "Comparteix amb una app",
  "結果をシェアする": "Comparteix el resultat",
@@ -299,5 +297,9 @@
  "<small>次</small>": "<small>Següent</small>",
  "先引きした次のタイル": "La vostra propera peça (robada per endavant)",
  "先引き: 自分の手を確定したらすぐ、次の自分のタイルを見る（AIの番の間に考えられます）": "Robatori anticipat: veure la propera peça tan bon punt confirmeu la jugada (per pensar durant el torn de la IA)",
- "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Robatori anticipat (regla de casa habitual; segons les regles oficials es roba a l’inici del torn): tan bon punt confirmeu la jugada robeu la propera peça, que es mostra a la vostra fitxa durant el torn de la IA. La IA no la veu i també té la seva propera peça cap per avall, així que cap bàndol guanya avantatge respecte de les regles oficials. Es canvia a la finestra Partida nova."
+ "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Robatori anticipat (regla de casa habitual; segons les regles oficials es roba a l’inici del torn): tan bon punt confirmeu la jugada robeu la propera peça, que es mostra a la vostra fitxa durant el torn de la IA. La IA no la veu i també té la seva propera peça cap per avall, així que cap bàndol guanya avantatge respecte de les regles oficials. Es canvia a la finestra Partida nova.",
+ "合計点が同じなら引き分けですが、日本選手権などの大会と同じく、後手（2番目に置く人）の勝ちとします（公式ルールでは勝ちを分け合います）。": "Si els totals són iguals és un empat, però, com als tornejos com el Campionat del Japó, guanya el segon jugador (qui col·loca en segon lloc). (Segons les regles oficials, els empatats comparteixen la victòria.)",
+ "引き分け（同点のため後手の勝ち）": "Empat (guanya el segon jugador)",
+ "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "He empatat amb la IA de Carcassonne (${lv}) ${me} − ${ai} i he guanyat com a segon jugador! La pots guanyar?",
+ "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "He empatat amb la IA de Carcassonne (${lv}) ${me} − ${ai}, així que la IA ha guanyat com a segon jugador… La pots guanyar?"
 }

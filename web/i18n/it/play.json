@@ -88,7 +88,6 @@
  "終局時: 草原（農民）": "Fine: campi (contadini)",
  "あなたの勝ち": "Hai vinto",
  "AIの勝ち": "Vince l’IA",
- "引き分け": "Pareggio",
  "終局: ${G.scores[h]} − ${G.scores[a]}（${verdict}）": "Finale: ${G.scores[h]} − ${G.scores[a]} (${verdict})",
  "合計": "Totale",
  "記録を保存しました。": "Partita salvata.",
@@ -189,7 +188,6 @@
  "AIの手": "Mossa dell’IA",
  "カルカソンヌのAI（${lv}）に ${me} − ${ai} で勝ちました！あなたも挑戦してみませんか？": "Ho battuto l’IA di Carcassonne (${lv}) ${me} − ${ai}! Riesci a batterla anche tu?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai}、${ai - me}点差で負けました…あなたも挑戦してみませんか？": "Ho perso contro l’IA di Carcassonne (${lv}) ${me} − ${ai}, di ${ai - me} punti… Sai fare di meglio?",
- "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} で引き分けでした！あなたも挑戦してみませんか？": "Ho pareggiato con l’IA di Carcassonne (${lv}) ${me} − ${ai}! Riesci a batterla?",
  "\"カルカソンヌ\"": "\"Carcassonne\"",
  "ほかのアプリで共有": "Condividi con un’app",
  "結果をシェアする": "Condividi il risultato",
@@ -299,5 +297,9 @@
  "<small>次</small>": "<small>Prossima</small>",
  "先引きした次のタイル": "La tua prossima tessera (pescata in anticipo)",
  "先引き: 自分の手を確定したらすぐ、次の自分のタイルを見る（AIの番の間に考えられます）": "Pesca anticipata: vedi la tua prossima tessera appena confermi la mossa (così puoi pensare durante il turno dell’IA)",
- "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Pesca anticipata (diffusa regola della casa; le regole ufficiali fanno pescare all’inizio del proprio turno): appena confermi la mossa peschi la tua prossima tessera, mostrata sul tuo riquadro durante il turno dell’IA. L’IA non la vede e anch’essa tiene coperta la sua prossima tessera, quindi nessuno ottiene vantaggi rispetto alle regole ufficiali. Si cambia nella finestra Nuova partita."
+ "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Pesca anticipata (diffusa regola della casa; le regole ufficiali fanno pescare all’inizio del proprio turno): appena confermi la mossa peschi la tua prossima tessera, mostrata sul tuo riquadro durante il turno dell’IA. L’IA non la vede e anch’essa tiene coperta la sua prossima tessera, quindi nessuno ottiene vantaggi rispetto alle regole ufficiali. Si cambia nella finestra Nuova partita.",
+ "合計点が同じなら引き分けですが、日本選手権などの大会と同じく、後手（2番目に置く人）の勝ちとします（公式ルールでは勝ちを分け合います）。": "Se i punteggi totali sono uguali è un pareggio, ma, come nei tornei quali il Campionato giapponese, vince il secondo giocatore (chi piazza per secondo). (Secondo le regole ufficiali, i giocatori a pari punti condividono la vittoria.)",
+ "引き分け（同点のため後手の勝ち）": "Pareggio (vince il secondo giocatore)",
+ "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "Ho pareggiato con l’IA di Carcassonne (${lv}) ${me} − ${ai} e ho vinto come secondo giocatore! Riesci a batterla?",
+ "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "Ho pareggiato con l’IA di Carcassonne (${lv}) ${me} − ${ai}, quindi ha vinto l’IA come secondo giocatore… Riesci a batterla?"
 }

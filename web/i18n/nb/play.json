@@ -88,7 +88,6 @@
  "終局時: 草原（農民）": "Slutt: enger (bønder)",
  "あなたの勝ち": "Du vant",
  "AIの勝ち": "KI-en vant",
- "引き分け": "Uavgjort",
  "終局: ${G.scores[h]} − ${G.scores[a]}（${verdict}）": "Slutt: ${G.scores[h]} − ${G.scores[a]} (${verdict})",
  "合計": "Totalt",
  "記録を保存しました。": "Partiet er lagret.",
@@ -189,7 +188,6 @@
  "AIの手": "KI-ens trekk",
  "カルカソンヌのAI（${lv}）に ${me} − ${ai} で勝ちました！あなたも挑戦してみませんか？": "Jeg slo Carcassonne-KI-en (${lv}) ${me} − ${ai}! Klarer du det også?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai}、${ai - me}点差で負けました…あなたも挑戦してみませんか？": "Jeg tapte mot Carcassonne-KI-en (${lv}) ${me} − ${ai}, med ${ai - me} poeng … Klarer du det bedre?",
- "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} で引き分けでした！あなたも挑戦してみませんか？": "Jeg spilte uavgjort mot Carcassonne-KI-en (${lv}) ${me} − ${ai}! Klarer du å slå den?",
  "\"カルカソンヌ\"": "\"Carcassonne\"",
  "ほかのアプリで共有": "Del via app",
  "結果をシェアする": "Del resultatet ditt",
@@ -299,5 +297,9 @@
  "<small>次</small>": "<small>Neste</small>",
  "先引きした次のタイル": "Din neste brikke (trukket på forhånd)",
  "先引き: 自分の手を確定したらすぐ、次の自分のタイルを見る（AIの番の間に考えられます）": "Trekk på forhånd: se neste brikke med en gang du bekrefter trekket (så du kan tenke mens KI-en har tur)",
- "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Trekk på forhånd (vanlig husregel; etter de offisielle reglene trekker man ved starten av egen tur): så snart du bekrefter trekket, trekker du neste brikke, som vises på kortet ditt mens KI-en har tur. KI-en ser den ikke og holder også sin neste brikke skjult, så ingen av sidene får en fordel sammenlignet med de offisielle reglene. Slås av og på i vinduet Nytt parti."
+ "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Trekk på forhånd (vanlig husregel; etter de offisielle reglene trekker man ved starten av egen tur): så snart du bekrefter trekket, trekker du neste brikke, som vises på kortet ditt mens KI-en har tur. KI-en ser den ikke og holder også sin neste brikke skjult, så ingen av sidene får en fordel sammenlignet med de offisielle reglene. Slås av og på i vinduet Nytt parti.",
+ "合計点が同じなら引き分けですが、日本選手権などの大会と同じく、後手（2番目に置く人）の勝ちとします（公式ルールでは勝ちを分け合います）。": "Er summene like, blir det uavgjort, men som i turneringer som det japanske mesterskapet vinner andrespilleren (den som legger som nummer to). (Etter de offisielle reglene deler spillerne seieren.)",
+ "引き分け（同点のため後手の勝ち）": "Uavgjort (andrespilleren vinner)",
+ "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "Jeg spilte uavgjort mot Carcassonne-KI-en (${lv}) ${me} − ${ai} og vant som andrespiller! Klarer du å slå den?",
+ "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "Jeg spilte uavgjort mot Carcassonne-KI-en (${lv}) ${me} − ${ai}, så KI-en vant som andrespiller… Klarer du å slå den?"
 }

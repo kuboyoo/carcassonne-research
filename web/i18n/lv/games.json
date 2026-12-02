@@ -92,5 +92,6 @@
  "送る前に <a href=\"terms.html\">利用規約・データの扱い</a> を読んでください。送った棋譜は公開され、あとから消すことはできません。": "Pirms sūtīšanas, lūdzu, izlasi <a href=\"terms.html\">Lietošanas noteikumi un dati</a>. Nosūtītās spēles tiek publicētas, un vēlāk tās nevar izdzēst.",
  "届いた対局の人の手を、1手ずつ対戦ページの「強い」AIで採点しています（「ヒント」と同じ採点）。AIの見積もりで<span class=\"num\">3</span>点以上損した手を「悪手」と数え、どんな場面で損しやすいかをまとめます。新しい対局が届くたびに自動で数え直します。AIの見積もりにも誤差があるので、1手ごとの点数は目安です。": "Katru cilvēka gājienu saņemtajās spēlēs novērtē spēļu lapas \"Spēcīgs\" MI, tāpat kā padomos. Gājiens, kas pēc MI aplēses zaudē <span class=\"num\">3</span> vai vairāk punktus, tiek skaitīts kā kļūda, un zemāk esošās piezīmes rāda, kur punkti mēdz aizslīdēt. Tās tiek pārrēķinātas automātiski ik reizi, kad pienāk jauna spēle. Arī MI aplēses nav precīzas, tāpēc viena gājiena punktus uztver kā aptuvenu norādi.",
  "強い": "Spēcīgs",
- "再生の画面の「🔁 この山札で対局する」で、その対局と同じタイルの順番で自分もAIと指せます。ほかの人がどう指したか、自分ならどうするかを、運の差なしで比べられます。": "Atkārtojuma ekrānā ar “🔁 Spēlēt ar šo kavu” tu pats spēlē pret MI ar to pašu lauciņu secību kā tajā spēlē. Salīdzini, kā spēlēja otrs, ar to, ko darītu tu, bez vilkšanas veiksmes."
+ "再生の画面の「🔁 この山札で対局する」で、その対局と同じタイルの順番で自分もAIと指せます。ほかの人がどう指したか、自分ならどうするかを、運の差なしで比べられます。": "Atkārtojuma ekrānā ar “🔁 Spēlēt ar šo kavu” tu pats spēlē pret MI ar to pašu lauciņu secību kā tajā spēlē. Salīdzini, kā spēlēja otrs, ar to, ko darītu tu, bez vilkšanas veiksmes.",
+ "引き分け（同点のため後手の勝ち）": "Neizšķirts (uzvar otrais spēlētājs)"
 }

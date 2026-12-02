@@ -234,6 +234,7 @@
   #endHead .verdict { display:block; font-size:24px; font-weight:700; }
   #endHead .sc { font-size:30px; font-weight:700; margin-right:8px; }
   #endHead .sub { color:var(--muted); font-size:13px; }
+  #endHead .tie, #result .tie { display:block; font-size:14px; font-weight:700; color:var(--muted); }
   /* আসনを入れ替えて同じ山札で再戦するボタン（2026-12 satou の依頼で目立たせた）: খেলা শেষの窓では「次の対局」のすぐ下に説明の1行つき */
   #rematchBox { display:flex; flex-direction:column; gap:4px; }
   #rematchBox[hidden] { display:none; }
@@ -485,6 +486,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <li>সম্পূর্ণ হলে: শহর = টাইল × 2 + ঢাল × 2, রাস্তা = টাইল, মঠ = 9।</li>
       <li>খেলাশেষে: অসম্পূর্ণ শহর ও রাস্তা প্রতি টাইলে 1 (শহরের প্রতি ঢালে 1), মঠ 1 + ভরা প্রতিবেশী ঘর, কৃষক পাশের প্রতিটি সম্পূর্ণ শহরে 3।</li>
       <li>যার মিপল বেশি সে পয়েন্ট পায় (সমান হলে দুজনেই পুরো পয়েন্ট)।</li>
+      <li>মোট পয়েন্ট সমান হলে খেলা ড্র, তবে জাপান চ্যাম্পিয়নশিপের মতো টুর্নামেন্টের মতোই দ্বিতীয় খেলোয়াড় (যে দ্বিতীয়তে বসায়) জেতে। (দাপ্তরিক নিয়মে সমান খেলোয়াড়েরা জয় ভাগ করে নেয়।)</li>
       <li>বোর্ডের মিপল: দাঁড়ানোগুলো শহর, রাস্তা ও মঠে; শোয়াগুলো মাঠের কৃষক (আসল খেলার মতোই)। এলাকা বোতাম দখল করা প্রতিটি অংশ মালিকের রঙে রাঙায় (সমান হলে হলুদ)।</li>
       <li>কোথাও বসে না এমন টাইল বাদ দিয়ে আবার তোলা হয় (একই খেলোয়াড়ের পালা)।</li>
       <li>আগে টানা (প্রচলিত ঘরোয়া নিয়ম; অফিসিয়াল নিয়মে নিজের পালার শুরুতে টানা হয়): চাল নিশ্চিত করার সঙ্গে সঙ্গে আপনি পরের টাইল টানেন, যা AI-এর পালার সময় আপনার কার্ডে দেখা যায়। AI এটি দেখে না এবং নিজের পরের টাইলও উল্টে রাখে, তাই অফিসিয়াল নিয়মের তুলনায় কোনো পক্ষই সুবিধা পায় না। নতুন খেলা উইন্ডোতে বদলানো যায়।</li>
@@ -1498,12 +1500,16 @@ function showEnd(delay = 700) {
     $("btnNext").focus();
   }, delay);
 }
+// 勝ったほうのআসন。同点は引き分けだが、日本選手権・ドイツ選手権の大会নিয়মと同じく後手（আসন1）の勝ちとする
+// （http://carcassonne.jp/rule.html 、https://carcassonne-meisterschaft.de/en/tournamentrules.htm 。統計ページの先手有利の節にも同じ出典）
+function winnerSeat(sc) { return sc[0] > sc[1] ? 0 : 1; }
+const TIE_NOTE = "ড্র (দ্বিতীয় খেলোয়াড় জেতে)";
 function syncEnd() {
   if (!G || !G.over || !G.record) return;
-  const h = G.human_seat, a = 1 - h, d = G.scores[h] - G.scores[a];
-  const verdict = d > 0 ? "আপনি জিতেছেন" : d < 0 ? "AI জিতেছে" : "ড্র";
-  $("endHead").innerHTML = `<span class="verdict" style="color:${d > 0 ? PCOL[h] : d < 0 ? PCOL[a] : "inherit"}">${verdict}</span>` +
-    `<span class="sc">${G.scores[h]} − ${G.scores[a]}</span><span class="sub">AI: ${levelShort(G.record.level)}</span>`;
+  const h = G.human_seat, w = winnerSeat(G.scores), tie = G.scores[0] === G.scores[1];
+  const verdict = w === h ? "আপনি জিতেছেন" : "AI জিতেছে";
+  $("endHead").innerHTML = (tie ? `<span class="tie">${TIE_NOTE}</span>` : "") + `<span class="verdict" style="color:${PCOL[w]}">${verdict}</span>` +
+    `<span class="sc">${G.scores[h]} − ${G.scores[1 - h]}</span><span class="sub">AI: ${levelShort(G.record.level)}</span>`;
   $("endKofi").innerHTML = kofiHtml() + feedbackHtml();
   $("pairSum").textContent = pairText();
 }
@@ -1737,9 +1743,11 @@ function resultHtml() {
     ["শেষে: মাঠ (কৃষক)", p => E.kinds[p].F],
   ];
   const tr = (label, f, cls) => `<tr${cls ? ` class="${cls}"` : ""}><td>${label}</td><td>${f(h)}</td><td>${f(a)}</td></tr>`;
-  const verdict = isAva() && d !== 0 ? ((d > 0 ? h : a) === 0 ? "প্রথম খেলোয়াড় জিতেছে" : "দ্বিতীয় খেলোয়াড় জিতেছে")
-    : d > 0 ? (G.replay ? "মানুষ জিতেছে" : "আপনি জিতেছেন") : d < 0 ? "AI জিতেছে" : "ড্র";
+  const w = winnerSeat(G.scores), tie = d === 0;
+  const verdict = isAva() ? (w === 0 ? "প্রথম খেলোয়াড় জিতেছে" : "দ্বিতীয় খেলোয়াড় জিতেছে")
+    : w === h ? (G.replay ? "মানুষ জিতেছে" : "আপনি জিতেছেন") : "AI জিতেছে";
   return `<div class="title">ফল: ${G.scores[h]} − ${G.scores[a]} (${verdict})</div>` +
+    (tie ? `<div class="tie">${TIE_NOTE}</div>` : "") +
     `<table><tr><th></th><th style="color:${PCOL[h]}">${sideName(h)}</th><th style="color:${PCOL[a]}">${sideName(a)}</th></tr>` +
     rows.map(([l, f]) => tr(l, f)).join("") + tr("মোট", p => G.scores[p], "sum") + "</table>" +
     (G.saved === false ? "" : `<div style="font-size:12px;color:var(--muted);margin-top:4px">রেকর্ড সংরক্ষিত হয়েছে।</div>`) +
@@ -1755,7 +1763,9 @@ function bragText() {
   const r = G.record, h = r.human_seat, me = r.scores[h], ai = r.scores[1 - h], lv = levelShort(r.level);
   if (me > ai) return `আমি কারকাসোন AI (${lv})-কে ${me} − ${ai}-এ হারিয়েছি! আপনিও পারবেন?`;
   if (me < ai) return `কারকাসোন AI (${lv})-এর কাছে ${me} − ${ai}-এ, ${ai - me} পয়েন্টে হেরেছি… আপনি আরও ভালো পারবেন?`;
-  return `কারকাসোন AI (${lv})-এর সঙ্গে ${me} − ${ai}-এ ড্র করেছি! আপনি জিততে পারবেন?`;
+  // 同点はদ্বিতীয় খেলোয়াড় জিতেছে（winnerSeat）
+  if (h === 1) return `কারকাসোন AI (${lv})-এর সঙ্গে ${me} − ${ai}-এ সমান হয়েছি, আর দ্বিতীয় খেলোয়াড় হিসেবে আমি জিতেছি! আপনি জিততে পারবেন?`;
+  return `কারকাসোন AI (${lv})-এর সঙ্গে ${me} − ${ai}-এ সমান হয়েছি, তাই দ্বিতীয় খেলোয়াড় হিসেবে AI জিতেছে… আপনি জিততে পারবেন?`;
 }
 const BRAG_TAG = "Carcassonne";
 // 貼るリンク: 結果（点差）×AI-এর শক্তিごとに別の画像のカードが出るページ（docs/share/<結果>-<強さ>.html）。
@@ -1764,15 +1774,15 @@ const BRAG_TAG = "Carcassonne";
 // 開いたমানুষはすぐ対戦ページへ移る。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
 const SHARE_CLOSE = 5, SHARE_BIG = 25;
 const SHARE_LEVELS = ["deep","strong","standard","greedy"];
-function shareResult(d) {
-  if (d === 0) return "draw";
-  const side = d > 0 ? "win" : "lose", a = Math.abs(d);
+// d はমানুষから見た点差。同点はদ্বিতীয় খেলোয়াড় জিতেছে（winnerSeat）なので、মানুষが後手なら競り勝ち、先手なら惜敗のカード
+function shareResult(d, humanSeat) {
+  const side = d > 0 || (d === 0 && humanSeat === 1) ? "win" : "lose", a = Math.abs(d);
   return a <= SHARE_CLOSE ? side + "-close" : a >= SHARE_BIG ? side + "-big" : side;
 }
 function bragUrl() {
   const r = G.record, h = r.human_seat;
   if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY;
-  return SITE_PLAY.replace(/play\.html$/, "share/" + shareResult(r.scores[h] - r.scores[1 - h]) + "-" + r.level + ".html");
+  return SITE_PLAY.replace(/play\.html$/, "share/" + shareResult(r.scores[h] - r.scores[1 - h], h) + "-" + r.level + ".html");
 }
 function bragXUrl() {
   return `https://x.com/intent/tweet?text=${encodeURIComponent(bragText())}&url=${encodeURIComponent(bragUrl())}&hashtags=${encodeURIComponent(BRAG_TAG)}`;
@@ -1791,7 +1801,7 @@ function bragCanvas() {
   g.fillStyle = "#f4efe4"; g.fillRect(0, 0, W, H);
   g.fillStyle = "#444"; g.font = font(24); g.textBaseline = "alphabetic";
   g.fillText(`কারকাসোন বনাম AI (AI: ${levelShort(r.level)})`, pad, 42);
-  const verdict = me > ai ? "আপনি জিতেছেন" : me < ai ? "AI জিতেছে" : "ড্র";
+  const verdict = winnerSeat(r.scores) === h ? "আপনি জিতেছেন" : "AI জিতেছে";
   let x = pad;
   const put = (t, col, px) => { g.font = font(px); g.fillStyle = col; g.fillText(t, x, 92); x += g.measureText(t).width; };
   put("আপনি ", PCOL[h], 30); put(String(me), PCOL[h], 44); put(" − ", "#444", 44); put(String(ai), PCOL[1 - h], 44); put(" AI", PCOL[1 - h], 30);

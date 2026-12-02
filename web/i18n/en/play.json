@@ -88,7 +88,6 @@
  "終局時: 草原（農民）": "End: fields (farmers)",
  "あなたの勝ち": "You win",
  "AIの勝ち": "AI wins",
- "引き分け": "Draw",
  "終局: ${G.scores[h]} − ${G.scores[a]}（${verdict}）": "Final: ${G.scores[h]} − ${G.scores[a]} (${verdict})",
  "合計": "Total",
  "記録を保存しました。": "Record saved.",
@@ -189,7 +188,6 @@
  "AIの手": "AI's move",
  "カルカソンヌのAI（${lv}）に ${me} − ${ai} で勝ちました！あなたも挑戦してみませんか？": "I beat the Carcassonne AI (${lv}) ${me} − ${ai}! Can you beat it too?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai}、${ai - me}点差で負けました…あなたも挑戦してみませんか？": "I lost to the Carcassonne AI (${lv}) ${me} − ${ai}, by ${ai - me} points… Can you do better?",
- "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} で引き分けでした！あなたも挑戦してみませんか？": "I drew with the Carcassonne AI (${lv}) ${me} − ${ai}! Can you beat it?",
  "\"カルカソンヌ\"": "\"Carcassonne\"",
  "ほかのアプリで共有": "Share via app",
  "結果をシェアする": "Share your result",
@@ -299,5 +297,9 @@
  "<small>次</small>": "<small>Next</small>",
  "先引きした次のタイル": "Your next tile (drawn ahead)",
  "先引き: 自分の手を確定したらすぐ、次の自分のタイルを見る（AIの番の間に考えられます）": "Draw ahead: see your next tile as soon as you confirm your move (so you can plan during the AI's turn)",
- "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Draw ahead (a common house rule; the official rules draw at the start of your turn): as soon as you confirm your move you draw your next tile, shown on your card during the AI's turn. The AI does not see it, and the AI likewise holds its next tile face down, so neither side gains an advantage over the official rules. Switch it in the New game window."
+ "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Draw ahead (a common house rule; the official rules draw at the start of your turn): as soon as you confirm your move you draw your next tile, shown on your card during the AI's turn. The AI does not see it, and the AI likewise holds its next tile face down, so neither side gains an advantage over the official rules. Switch it in the New game window.",
+ "合計点が同じなら引き分けですが、日本選手権などの大会と同じく、後手（2番目に置く人）の勝ちとします（公式ルールでは勝ちを分け合います）。": "If the totals are equal the game is a draw, but as at tournaments such as the Japanese Championship, the second player (who places second) wins. (Under the standard rules, tied players share the victory.)",
+ "引き分け（同点のため後手の勝ち）": "Draw (ties go to the second player)",
+ "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "I tied the Carcassonne AI (${lv}) ${me} − ${ai}, and won as the second player! Can you beat it?",
+ "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "I tied the Carcassonne AI (${lv}) ${me} − ${ai}, so the AI won as the second player… Can you beat it?"
 }

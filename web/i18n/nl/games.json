@@ -92,5 +92,6 @@
  "送る前に <a href=\"terms.html\">利用規約・データの扱い</a> を読んでください。送った棋譜は公開され、あとから消すことはできません。": "Lees de <a href=\"terms.html\">gebruiksvoorwaarden en data</a> voordat je iets instuurt. Ingestuurde partijen worden gepubliceerd en kunnen later niet worden verwijderd.",
  "届いた対局の人の手を、1手ずつ対戦ページの「強い」AIで採点しています（「ヒント」と同じ採点）。AIの見積もりで<span class=\"num\">3</span>点以上損した手を「悪手」と数え、どんな場面で損しやすいかをまとめます。新しい対局が届くたびに自動で数え直します。AIの見積もりにも誤差があるので、1手ごとの点数は目安です。": "Elke menselijke zet in de ontvangen partijen wordt beoordeeld door de AI \"Sterk\" van de speelpagina, op dezelfde manier als bij de hints. Een zet die volgens de AI <span class=\"num\">3</span> of meer punten kost, telt als fout, en de notities hieronder laten zien waar punten vaak weglekken. Ze worden automatisch opnieuw geteld als er een nieuwe partij binnenkomt. Ook de inschattingen van de AI zijn niet exact, dus zie de punten voor één zet als ruwe richtlijn.",
  "強い": "Sterk",
- "再生の画面の「🔁 この山札で対局する」で、その対局と同じタイルの順番で自分もAIと指せます。ほかの人がどう指したか、自分ならどうするかを、運の差なしで比べられます。": "Met “🔁 Speel met deze stapel” in het terugkijkscherm speel je zelf tegen de AI met dezelfde tegelvolgorde als die partij. Vergelijk hoe de ander speelde met wat jij zou doen, zonder trekgeluk."
+ "再生の画面の「🔁 この山札で対局する」で、その対局と同じタイルの順番で自分もAIと指せます。ほかの人がどう指したか、自分ならどうするかを、運の差なしで比べられます。": "Met “🔁 Speel met deze stapel” in het terugkijkscherm speel je zelf tegen de AI met dezelfde tegelvolgorde als die partij. Vergelijk hoe de ander speelde met wat jij zou doen, zonder trekgeluk.",
+ "引き分け（同点のため後手の勝ち）": "Gelijkspel (de tweede speler wint)"
 }

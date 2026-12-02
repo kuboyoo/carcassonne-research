@@ -92,5 +92,6 @@
  "送る前に <a href=\"terms.html\">利用規約・データの扱い</a> を読んでください。送った棋譜は公開され、あとから消すことはできません。": "Göndermeden önce lütfen <a href=\"terms.html\">Kullanım Koşulları ve Veriler</a> sayfasını okuyun. Gönderdiğiniz oyunlar yayımlanır ve sonradan kaldırılamaz.",
  "届いた対局の人の手を、1手ずつ対戦ページの「強い」AIで採点しています（「ヒント」と同じ採点）。AIの見積もりで<span class=\"num\">3</span>点以上損した手を「悪手」と数え、どんな場面で損しやすいかをまとめます。新しい対局が届くたびに自動で数え直します。AIの見積もりにも誤差があるので、1手ごとの点数は目安です。": "Gelen oyunlardaki her insan hamlesi, oyun sayfasındaki \"Güçlü\" YZ tarafından ipuçlarındaki gibi puanlanır. YZ’nin tahminine göre <span class=\"num\">3</span> veya daha fazla puan kaybettiren hamle hata sayılır; aşağıdaki notlar puanların nerede kaçtığını gösterir. Yeni bir oyun geldiğinde otomatik olarak yeniden sayılır. YZ’nin tahminleri de kesin değildir, bu yüzden tek bir hamlenin puanlarını kaba bir rehber olarak görün.",
  "強い": "Güçlü",
- "再生の画面の「🔁 この山札で対局する」で、その対局と同じタイルの順番で自分もAIと指せます。ほかの人がどう指したか、自分ならどうするかを、運の差なしで比べられます。": "Tekrar ekranındaki “🔁 Bu desteyle oyna” ile o oyundaki karo sırasıyla YZ’ye karşı kendiniz oynarsınız. Diğer kişinin nasıl oynadığını kendi yapacağınızla, çekiliş şansı olmadan karşılaştırın."
+ "再生の画面の「🔁 この山札で対局する」で、その対局と同じタイルの順番で自分もAIと指せます。ほかの人がどう指したか、自分ならどうするかを、運の差なしで比べられます。": "Tekrar ekranındaki “🔁 Bu desteyle oyna” ile o oyundaki karo sırasıyla YZ’ye karşı kendiniz oynarsınız. Diğer kişinin nasıl oynadığını kendi yapacağınızla, çekiliş şansı olmadan karşılaştırın.",
+ "引き分け（同点のため後手の勝ち）": "Berabere (ikinci oyuncu kazanır)"
 }

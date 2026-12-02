@@ -13,6 +13,7 @@ from __future__ import annotations
 
 from collections import Counter
 
+from .human_games import human_won
 from .state import Move, State
 from .tiles import TileSet, load_tileset
 
@@ -93,7 +94,7 @@ def summarize(
     all_moves = [dict(m, game=gi) for gi, ms in enumerate(moves) for m in ms]
     scored = [m for m in all_moves if m["loss"] is not None]
     bad = [m for m in all_moves if m["loss"] is None or m["loss"] >= BAD]
-    wins = sum(r["scores"][r["human_seat"]] > r["scores"][1 - r["human_seat"]] for r in games)
+    wins = sum(human_won(r["scores"], r["human_seat"]) for r in games)
     by_cat = Counter(m["cat"] for m in bad)
     by_phase = Counter(phase(m["ply"]) for m in bad)
     moves_by_phase = Counter(phase(m["ply"]) for m in all_moves)

@@ -88,7 +88,6 @@
  "終局時: 草原（農民）": "Cuối ván: cánh đồng (nông dân)",
  "あなたの勝ち": "Bạn thắng",
  "AIの勝ち": "AI thắng",
- "引き分け": "Hòa",
  "終局: ${G.scores[h]} − ${G.scores[a]}（${verdict}）": "Kết quả: ${G.scores[h]} − ${G.scores[a]} (${verdict})",
  "合計": "Tổng",
  "記録を保存しました。": "Đã lưu biên bản.",
@@ -189,7 +188,6 @@
  "AIの手": "Nước của AI",
  "カルカソンヌのAI（${lv}）に ${me} − ${ai} で勝ちました！あなたも挑戦してみませんか？": "Tôi đã thắng AI Carcassonne (${lv}) ${me} − ${ai}! Bạn có thắng được không?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai}、${ai - me}点差で負けました…あなたも挑戦してみませんか？": "Tôi đã thua AI Carcassonne (${lv}) ${me} − ${ai}, kém ${ai - me} điểm… Bạn có làm tốt hơn không?",
- "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} で引き分けでした！あなたも挑戦してみませんか？": "Tôi đã hòa AI Carcassonne (${lv}) ${me} − ${ai}! Bạn có thắng được không?",
  "\"カルカソンヌ\"": "\"Carcassonne\"",
  "ほかのアプリで共有": "Chia sẻ qua ứng dụng",
  "結果をシェアする": "Chia sẻ kết quả",
@@ -299,5 +297,9 @@
  "<small>次</small>": "<small>Tiếp</small>",
  "先引きした次のタイル": "Mảnh tiếp theo của bạn (rút trước)",
  "先引き: 自分の手を確定したらすぐ、次の自分のタイルを見る（AIの番の間に考えられます）": "Rút trước: xem mảnh tiếp theo ngay khi bạn xác nhận nước đi (có thể suy nghĩ trong lượt của AI)",
- "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Rút trước (luật nhà phổ biến; luật chính thức rút vào đầu lượt của mình): ngay khi xác nhận nước đi, bạn rút mảnh tiếp theo, hiện trên thẻ của bạn trong lượt của AI. AI không thấy nó và cũng giữ úp mảnh tiếp theo của mình, nên so với luật chính thức không bên nào có lợi hơn. Đổi trong cửa sổ Ván mới."
+ "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Rút trước (luật nhà phổ biến; luật chính thức rút vào đầu lượt của mình): ngay khi xác nhận nước đi, bạn rút mảnh tiếp theo, hiện trên thẻ của bạn trong lượt của AI. AI không thấy nó và cũng giữ úp mảnh tiếp theo của mình, nên so với luật chính thức không bên nào có lợi hơn. Đổi trong cửa sổ Ván mới.",
+ "合計点が同じなら引き分けですが、日本選手権などの大会と同じく、後手（2番目に置く人）の勝ちとします（公式ルールでは勝ちを分け合います）。": "Nếu tổng điểm bằng nhau thì là hòa, nhưng giống các giải đấu như Giải vô địch Nhật Bản, bên đi sau (người đặt thứ hai) thắng. (Theo luật chính thức, những người hòa cùng chia chiến thắng.)",
+ "引き分け（同点のため後手の勝ち）": "Hòa (bên đi sau thắng)",
+ "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "Tôi hòa AI Carcassonne (${lv}) ${me} − ${ai} và thắng vì là bên đi sau! Bạn có thắng được không?",
+ "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "Tôi hòa AI Carcassonne (${lv}) ${me} − ${ai}, nên AI thắng vì là bên đi sau… Bạn có thắng được không?"
 }

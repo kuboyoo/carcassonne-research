@@ -88,7 +88,6 @@
  "終局時: 草原（農民）": "Konec: travniki (kmetje)",
  "あなたの勝ち": "Zmagali ste",
  "AIの勝ち": "Zmaga UI",
- "引き分け": "Neodločeno",
  "終局: ${G.scores[h]} − ${G.scores[a]}（${verdict}）": "Konec: ${G.scores[h]} − ${G.scores[a]} (${verdict})",
  "合計": "Skupaj",
  "記録を保存しました。": "Zapis shranjen.",
@@ -189,7 +188,6 @@
  "AIの手": "Poteza UI",
  "カルカソンヌのAI（${lv}）に ${me} − ${ai} で勝ちました！あなたも挑戦してみませんか？": "Premagal sem UI za Carcassonne (${lv}) ${me} − ${ai}! Jo lahko premagate tudi vi?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai}、${ai - me}点差で負けました…あなたも挑戦してみませんか？": "Izgubil sem proti UI za Carcassonne (${lv}) ${me} − ${ai}, za ${ai - me} točk … Vam bo šlo bolje?",
- "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} で引き分けでした！あなたも挑戦してみませんか？": "Z UI za Carcassonne (${lv}) sem igral neodločeno ${me} − ${ai}! Jo lahko premagate?",
  "\"カルカソンヌ\"": "\"Carcassonne\"",
  "ほかのアプリで共有": "Deli prek aplikacije",
  "結果をシェアする": "Delite svoj rezultat",
@@ -299,5 +297,9 @@
  "<small>次</small>": "<small>Naslednja</small>",
  "先引きした次のタイル": "Vaša naslednja ploščica (izvlečena vnaprej)",
  "先引き: 自分の手を確定したらすぐ、次の自分のタイルを見る（AIの番の間に考えられます）": "Vlečenje vnaprej: takoj ko potrdite potezo, vidite naslednjo ploščico (razmišljate lahko med potezo UI)",
- "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Vlečenje vnaprej (pogosto hišno pravilo; po uradnih pravilih se vleče na začetku lastne poteze): takoj ko potrdite potezo, izvlečete naslednjo ploščico, ki je med potezo UI prikazana na vaši kartici. UI je ne vidi in tudi svojo naslednjo ploščico drži skrito, zato glede na uradna pravila nobena stran ne pridobi prednosti. Preklopite v oknu Nova igra."
+ "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Vlečenje vnaprej (pogosto hišno pravilo; po uradnih pravilih se vleče na začetku lastne poteze): takoj ko potrdite potezo, izvlečete naslednjo ploščico, ki je med potezo UI prikazana na vaši kartici. UI je ne vidi in tudi svojo naslednjo ploščico drži skrito, zato glede na uradna pravila nobena stran ne pridobi prednosti. Preklopite v oknu Nova igra.",
+ "合計点が同じなら引き分けですが、日本選手権などの大会と同じく、後手（2番目に置く人）の勝ちとします（公式ルールでは勝ちを分け合います）。": "Če sta seštevka enaka, je rezultat neodločen, vendar kot na turnirjih, na primer japonskem prvenstvu, zmaga drugi igralec (kdor polaga drugi). (Po uradnih pravilih si igralca zmago delita.)",
+ "引き分け（同点のため後手の勝ち）": "Neodločeno (zmaga drugi igralec)",
+ "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "Z UI za Carcassonne (${lv}) sem igral neodločeno ${me} − ${ai} in kot drugi igralec zmagal! Jo lahko premagate?",
+ "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "Z UI za Carcassonne (${lv}) sem igral neodločeno ${me} − ${ai}, zato je kot drugi igralec zmagala UI … Jo lahko premagate?"
 }

@@ -246,13 +246,16 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   const fmt = n => n.toLocaleString((document.documentElement.lang === "en" ? "en-US" : document.documentElement.lang) + "-u-nu-latn");
   let games = [], page = 0;
   const diff = r => r[2] - r[3];
-  const resOf = r => diff(r) > 0 ? "win" : diff(r) < 0 ? "loss" : "draw";
+  // 同点はबराबरीだが、大会ルールと同じく後手の勝ち（対戦ページの winnerSeat と同じ）。r[1] は人の席
+  const humanWon = r => diff(r) > 0 || (diff(r) === 0 && r[1] === 1);
+  const resOf = r => humanWon(r) ? "win" : "loss";
+  const fits = (r, rs) => !rs || (rs === "draw" ? diff(r) === 0 : resOf(r) === rs);
   function draw(keepPage) {
     const lv = $("fLevel").value, rs = $("fRes").value, sort = $("fSort").value;
     let list = [];
     for (let i = 0; i < games.length; i++) {
       const r = games[i];
-      if ((!lv || r[0] === lv) && (!rs || resOf(r) === rs)) list.push(i);
+      if ((!lv || r[0] === lv) && fits(r, rs)) list.push(i);
     }
     if (sort === "new") list.reverse();
     else if (sort === "diff") list.sort((a, b) => diff(games[b]) - diff(games[a]) || b - a);
@@ -263,12 +266,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const html = [];
     for (const i of shown) {
       const r = games[i], d = diff(r);
-      const res = d > 0 ? "इंसान जीता" : d < 0 ? "AI जीता" : "बराबरी";
+      const res = humanWon(r) ? "इंसान जीता" : "AI जीता";
+      const tie = d === 0 ? "<br>" + "बराबरी (दूसरा खिलाड़ी जीता)" : "";  // नतीजाの欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
       const seat = r[1] === 0 ? "इंसान पहले" : "इंसान दूसरे";
       html.push(`<li><a href="../play.html#replay=${i + 1}"><span class="no">#${i + 1}</span>` +
         `<span class="sc"><span class="h">इंसान ${r[2]}</span> − <span class="a">AI ${r[3]}</span></span>` +
-        `<span class="res${d > 0 ? " win" : ""}">${res}</span>` +
-        `<span class="meta">AI: ${LEVELS[r[0]] || r[0]} · ${seat} · ${r[4]} चालें <span class="go">▶ रीप्ले</span></span></a></li>`);
+        `<span class="res${humanWon(r) ? " win" : ""}">${res}</span>` +
+        `<span class="meta">AI: ${LEVELS[r[0]] || r[0]} · ${seat} · ${r[4]} चालें${tie} <span class="go">▶ रीप्ले</span></span></a></li>`);
     }
     $("games").innerHTML = html.join("");
     $("count").textContent = !games.length ? "" : !list.length ? "इन फ़िल्टरों से कोई खेल मेल नहीं खाता।" :
@@ -293,7 +297,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   $("jumpNo").oninput = e => e.target.setCustomValidity("");
   function summary() {
     const n = games.length;
-    const win = games.filter(r => diff(r) > 0).length;
+    const win = games.filter(humanWon).length;
     const avg = n ? games.reduce((s, r) => s + diff(r), 0) / n : 0;
     $("stats").innerHTML = stat(fmt(n), "आए हुए खेल") + stat(n ? Math.round(100 * win / n) + "%" : "−", "इंसान की जीत दर") +
       stat(n ? (avg > 0 ? "+" : "") + avg.toFixed(1) : "−", "इंसान के लिए औसत अंतर");

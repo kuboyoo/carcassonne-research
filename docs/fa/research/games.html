@@ -246,13 +246,16 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   const fmt = n => n.toLocaleString((document.documentElement.lang === "en" ? "en-US" : document.documentElement.lang) + "-u-nu-latn");
   let games = [], page = 0;
   const diff = r => r[2] - r[3];
-  const resOf = r => diff(r) > 0 ? "win" : diff(r) < 0 ? "loss" : "draw";
+  // 同点はمساویだが、大会ルールと同じく後手の勝ち（対戦ページの winnerSeat と同じ）。r[1] は人の席
+  const humanWon = r => diff(r) > 0 || (diff(r) === 0 && r[1] === 1);
+  const resOf = r => humanWon(r) ? "win" : "loss";
+  const fits = (r, rs) => !rs || (rs === "draw" ? diff(r) === 0 : resOf(r) === rs);
   function draw(keepPage) {
     const lv = $("fLevel").value, rs = $("fRes").value, sort = $("fSort").value;
     let list = [];
     for (let i = 0; i < games.length; i++) {
       const r = games[i];
-      if ((!lv || r[0] === lv) && (!rs || resOf(r) === rs)) list.push(i);
+      if ((!lv || r[0] === lv) && fits(r, rs)) list.push(i);
     }
     if (sort === "new") list.reverse();
     else if (sort === "diff") list.sort((a, b) => diff(games[b]) - diff(games[a]) || b - a);
@@ -263,12 +266,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const html = [];
     for (const i of shown) {
       const r = games[i], d = diff(r);
-      const res = d > 0 ? "بُرد انسان" : d < 0 ? "بُرد هوش مصنوعی" : "مساوی";
+      const res = humanWon(r) ? "بُرد انسان" : "بُرد هوش مصنوعی";
+      const tie = d === 0 ? "<br>" + "مساوی (بازیکن دوم برنده است)" : "";  // نتیجهの欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
       const seat = r[1] === 0 ? "انسان نفر اول" : "انسان نفر دوم";
       html.push(`<li><a href="../play.html#replay=${i + 1}"><span class="no">#${i + 1}</span>` +
         `<span class="sc"><span class="h">انسان ${r[2]}</span> − <span class="a">AI ${r[3]}</span></span>` +
-        `<span class="res${d > 0 ? " win" : ""}">${res}</span>` +
-        `<span class="meta">هوش مصنوعی: ${LEVELS[r[0]] || r[0]} · ${seat} · ${r[4]} حرکت <span class="go">▶ بازپخش</span></span></a></li>`);
+        `<span class="res${humanWon(r) ? " win" : ""}">${res}</span>` +
+        `<span class="meta">هوش مصنوعی: ${LEVELS[r[0]] || r[0]} · ${seat} · ${r[4]} حرکت${tie} <span class="go">▶ بازپخش</span></span></a></li>`);
     }
     $("games").innerHTML = html.join("");
     $("count").textContent = !games.length ? "" : !list.length ? "هیچ بازی‌ای با این فیلترها جور نیست." :
@@ -293,7 +297,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   $("jumpNo").oninput = e => e.target.setCustomValidity("");
   function summary() {
     const n = games.length;
-    const win = games.filter(r => diff(r) > 0).length;
+    const win = games.filter(humanWon).length;
     const avg = n ? games.reduce((s, r) => s + diff(r), 0) / n : 0;
     $("stats").innerHTML = stat(fmt(n), "بازی‌های دریافتی") + stat(n ? Math.round(100 * win / n) + "%" : "−", "درصد بُرد انسان") +
       stat(n ? (avg > 0 ? "+" : "") + avg.toFixed(1) : "−", "میانگین اختلاف به نفع انسان");

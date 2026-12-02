@@ -234,6 +234,7 @@
   #endHead .verdict { display:block; font-size:24px; font-weight:700; }
   #endHead .sc { font-size:30px; font-weight:700; margin-right:8px; }
   #endHead .sub { color:var(--muted); font-size:13px; }
+  #endHead .tie, #result .tie { display:block; font-size:14px; font-weight:700; color:var(--muted); }
   /* Poradieを入れ替えて同じ山札で再戦するボタン（2026-12 satou の依頼で目立たせた）: Koniec hryの窓では「次の対局」のすぐ下に説明の1行つき */
   #rematchBox { display:flex; flex-direction:column; gap:4px; }
   #rematchBox[hidden] { display:none; }
@@ -485,6 +486,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <li>Dokončené: mesto = kartičky × 2 + erby × 2, cesta = kartičky, kláštor = 9.</li>
       <li>Koniec hry: nedokončené mestá a cesty 1 za kartičku (erby v meste po 1), kláštory 1 + zaplnené susedné polia, sedliaci 3 za každé susedné dokončené mesto.</li>
       <li>Body získa strana s najviac figúrkami (pri rovnosti obe naplno).</li>
+      <li>Pri rovnakom súčte bodov je to remíza, ale rovnako ako na turnajoch, napr. majstrovstvách Japonska, vyhráva druhý hráč (kto kladie ako druhý). (Podľa oficiálnych pravidiel sa hráči o víťazstvo delia.)</li>
       <li>Figúrky na ploche: stojace sú na mestách, cestách a kláštoroch, ležiace sú sedliaci na lúkach (ako v skutočnej hre). Tlačidlo Oblasti vyfarbí každý obsadený objekt farbou vlastníka (pri rovnosti žltou).</li>
       <li>Kartička, ktorá sa nikam nehodí, sa odloží a ťahá sa nová (ťah toho istého hráča).</li>
       <li>Ťahanie vopred (bežné domáce pravidlo; podľa oficiálnych pravidiel sa ťahá na začiatku vlastného ťahu): hneď po potvrdení ťahu si potiahnete ďalšiu kartičku, ktorá sa počas ťahu AI zobrazí na vašom paneli. AI ju nevidí a svoju ďalšiu kartičku tiež drží skrytú, takže oproti oficiálnym pravidlám nezíska výhodu žiadna strana. Prepína sa v okne Nová hra.</li>
@@ -1498,12 +1500,16 @@ function showEnd(delay = 700) {
     $("btnNext").focus();
   }, delay);
 }
+// 勝ったほうのPoradie。同点は引き分けだが、日本選手権・ドイツ選手権の大会Pravidláと同じく後手（Poradie1）の勝ちとする
+// （http://carcassonne.jp/rule.html 、https://carcassonne-meisterschaft.de/en/tournamentrules.htm 。統計ページの先手有利の節にも同じ出典）
+function winnerSeat(sc) { return sc[0] > sc[1] ? 0 : 1; }
+const TIE_NOTE = "Remíza (vyhráva druhý hráč)";
 function syncEnd() {
   if (!G || !G.over || !G.record) return;
-  const h = G.human_seat, a = 1 - h, d = G.scores[h] - G.scores[a];
-  const verdict = d > 0 ? "Vyhrali ste" : d < 0 ? "Vyhrala AI" : "Remíza";
-  $("endHead").innerHTML = `<span class="verdict" style="color:${d > 0 ? PCOL[h] : d < 0 ? PCOL[a] : "inherit"}">${verdict}</span>` +
-    `<span class="sc">${G.scores[h]} − ${G.scores[a]}</span><span class="sub">AI: ${levelShort(G.record.level)}</span>`;
+  const h = G.human_seat, w = winnerSeat(G.scores), tie = G.scores[0] === G.scores[1];
+  const verdict = w === h ? "Vyhrali ste" : "Vyhrala AI";
+  $("endHead").innerHTML = (tie ? `<span class="tie">${TIE_NOTE}</span>` : "") + `<span class="verdict" style="color:${PCOL[w]}">${verdict}</span>` +
+    `<span class="sc">${G.scores[h]} − ${G.scores[1 - h]}</span><span class="sub">AI: ${levelShort(G.record.level)}</span>`;
   $("endKofi").innerHTML = kofiHtml() + feedbackHtml();
   $("pairSum").textContent = pairText();
 }
@@ -1737,9 +1743,11 @@ function resultHtml() {
     ["Koniec: lúky (sedliaci)", p => E.kinds[p].F],
   ];
   const tr = (label, f, cls) => `<tr${cls ? ` class="${cls}"` : ""}><td>${label}</td><td>${f(h)}</td><td>${f(a)}</td></tr>`;
-  const verdict = isAva() && d !== 0 ? ((d > 0 ? h : a) === 0 ? "Vyhral prvý" : "Vyhral druhý")
-    : d > 0 ? (G.replay ? "Vyhral človek" : "Vyhrali ste") : d < 0 ? "Vyhrala AI" : "Remíza";
+  const w = winnerSeat(G.scores), tie = d === 0;
+  const verdict = isAva() ? (w === 0 ? "Vyhral prvý" : "Vyhral druhý")
+    : w === h ? (G.replay ? "Vyhral človek" : "Vyhrali ste") : "Vyhrala AI";
   return `<div class="title">Konečný stav: ${G.scores[h]} − ${G.scores[a]} (${verdict})</div>` +
+    (tie ? `<div class="tie">${TIE_NOTE}</div>` : "") +
     `<table><tr><th></th><th style="color:${PCOL[h]}">${sideName(h)}</th><th style="color:${PCOL[a]}">${sideName(a)}</th></tr>` +
     rows.map(([l, f]) => tr(l, f)).join("") + tr("Spolu", p => G.scores[p], "sum") + "</table>" +
     (G.saved === false ? "" : `<div style="font-size:12px;color:var(--muted);margin-top:4px">Záznam uložený.</div>`) +
@@ -1755,7 +1763,9 @@ function bragText() {
   const r = G.record, h = r.human_seat, me = r.scores[h], ai = r.scores[1 - h], lv = levelShort(r.level);
   if (me > ai) return `Porazil som AI v Carcassonne (${lv}) ${me} − ${ai}! Dokážeš ju poraziť aj ty?`;
   if (me < ai) return `Prehral som s AI v Carcassonne (${lv}) ${me} − ${ai}, o ${ai - me} bodov… Dokážeš to lepšie?`;
-  return `Remizoval som s AI v Carcassonne (${lv}) ${me} − ${ai}! Dokážeš ju poraziť?`;
+  // 同点はVyhral druhý（winnerSeat）
+  if (h === 1) return `Remíza s AI v Carcassonne (${lv}) ${me} − ${ai} – ako druhý hráč som vyhral! Dokážeš ju poraziť?`;
+  return `Remíza s AI v Carcassonne (${lv}) ${me} − ${ai} – AI vyhrala ako druhý hráč… Dokážeš ju poraziť?`;
 }
 const BRAG_TAG = "Carcassonne";
 // 貼るリンク: 結果（点差）×Sila AIごとに別の画像のカードが出るページ（docs/share/<結果>-<強さ>.html）。
@@ -1764,15 +1774,15 @@ const BRAG_TAG = "Carcassonne";
 // 開いたČlovekはすぐ対戦ページへ移る。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
 const SHARE_CLOSE = 5, SHARE_BIG = 25;
 const SHARE_LEVELS = ["deep","strong","standard","greedy"];
-function shareResult(d) {
-  if (d === 0) return "draw";
-  const side = d > 0 ? "win" : "lose", a = Math.abs(d);
+// d はČlovekから見た点差。同点はVyhral druhý（winnerSeat）なので、Človekが後手なら競り勝ち、先手なら惜敗のカード
+function shareResult(d, humanSeat) {
+  const side = d > 0 || (d === 0 && humanSeat === 1) ? "win" : "lose", a = Math.abs(d);
   return a <= SHARE_CLOSE ? side + "-close" : a >= SHARE_BIG ? side + "-big" : side;
 }
 function bragUrl() {
   const r = G.record, h = r.human_seat;
   if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY;
-  return SITE_PLAY.replace(/play\.html$/, "share/" + shareResult(r.scores[h] - r.scores[1 - h]) + "-" + r.level + ".html");
+  return SITE_PLAY.replace(/play\.html$/, "share/" + shareResult(r.scores[h] - r.scores[1 - h], h) + "-" + r.level + ".html");
 }
 function bragXUrl() {
   return `https://x.com/intent/tweet?text=${encodeURIComponent(bragText())}&url=${encodeURIComponent(bragUrl())}&hashtags=${encodeURIComponent(BRAG_TAG)}`;
@@ -1791,7 +1801,7 @@ function bragCanvas() {
   g.fillStyle = "#f4efe4"; g.fillRect(0, 0, W, H);
   g.fillStyle = "#444"; g.font = font(24); g.textBaseline = "alphabetic";
   g.fillText(`Carcassonne proti AI (AI: ${levelShort(r.level)})`, pad, 42);
-  const verdict = me > ai ? "Vyhrali ste" : me < ai ? "Vyhrala AI" : "Remíza";
+  const verdict = winnerSeat(r.scores) === h ? "Vyhrali ste" : "Vyhrala AI";
   let x = pad;
   const put = (t, col, px) => { g.font = font(px); g.fillStyle = col; g.fillText(t, x, 92); x += g.measureText(t).width; };
   put("Vy ", PCOL[h], 30); put(String(me), PCOL[h], 44); put(" − ", "#444", 44); put(String(ai), PCOL[1 - h], 44); put(" AI", PCOL[1 - h], 30);

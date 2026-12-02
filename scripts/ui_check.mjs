@@ -464,7 +464,7 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
     if (u.origin !== "https://x.com" || u.pathname !== "/intent/tweet") problems.push(`シェアの行き先が X の投稿画面でない（${u.href.slice(0, 60)}）`);
     // リンクは結果×強さで画像が違うカードのページ（docs/share/、scripts/build_share_pages.py）。中身と画像があるかも確かめる
     const su = u.searchParams.get("url") || "";
-    const want = await page.evaluate(() => `share/${shareResult(G.record.scores[G.record.human_seat] - G.record.scores[1 - G.record.human_seat])}-${G.record.level}.html`);
+    const want = await page.evaluate(() => `share/${shareResult(G.record.scores[G.record.human_seat] - G.record.scores[1 - G.record.human_seat], G.record.human_seat)}-${G.record.level}.html`);
     const sm = su.match(/^https:\/\/satou-aaaaa\.github\.io\/carcassonne-research\/((?:[a-z-]+\/)?share\/[a-z-]+\.html)$/);
     if (!sm || !sm[1].endsWith(want)) problems.push(`シェアのリンクが結果に合うカードのページでない（${su}、${want} のはず）`);
     else {

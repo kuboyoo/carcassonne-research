@@ -36,6 +36,17 @@ from .tiles import TileSet, load_tileset
 VERSION = 1
 MARK = "carcassonne-game-record"  # Issue の本文に入れる目印（ワークフローはこれで棋譜の Issue を見分ける）
 LEVELS = ("strong", "standard", "greedy", "deep")
+
+
+def human_won(scores: list[int], seat: int) -> bool:
+    """人の勝ちか。同点は引き分けだが、大会ルール（日本選手権・ドイツ選手権）と同じく後手（席1）の勝ちとする。
+
+    対戦ページ（web/play.html の winnerSeat）・みんなの対局（web/games_template.html）と同じ数え方。
+    """
+    d = scores[seat] - scores[1 - seat]
+    return d > 0 or (d == 0 and seat == 1)
+
+
 KEEP = ("v", "deck", "moves", "human_seat", "level", "ai", "coach", "hints", "undos", "scores")
 MAX_BODY = 20000  # Issue 本文の上限（これより長いものは読まない）
 
@@ -262,7 +273,7 @@ def summary(games: list[dict]) -> dict:
         h = rec["human_seat"]
         d = rec["scores"][h] - rec["scores"][1 - h]
         r["games"] += 1
-        r["human_wins"] += d > 0
+        r["human_wins"] += human_won(rec["scores"], h)
         r["draws"] += d == 0
         r["diff"] += d
         r["assisted"] += assisted
@@ -299,7 +310,7 @@ def report_md(fast: Fast, games: list[dict], w: np.ndarray, sw: list[dict] | Non
     if not games:
         return "\n".join(lines + ["まだ棋譜がありません。"]) + "\n"
     lines += [
-        "| AIの強さ | 局数 | 人の勝ち | 引き分け | 人から見た平均得点差 | うちヒント等あり |",
+        "| AIの強さ | 局数 | 人の勝ち（同点は後手の勝ち） | うち同点 | 人から見た平均得点差 | うちヒント等あり |",
         "|---|---:|---:|---:|---:|---:|",
     ]
     for lv, r in sorted(summary(games).items(), key=lambda kv: LEVELS.index(kv[0])):

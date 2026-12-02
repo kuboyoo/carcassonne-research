@@ -88,7 +88,6 @@
  "終局時: 草原（農民）": "Akhir: padang (petani)",
  "あなたの勝ち": "Anda menang",
  "AIの勝ち": "AI menang",
- "引き分け": "Seri",
  "終局: ${G.scores[h]} − ${G.scores[a]}（${verdict}）": "Akhir: ${G.scores[h]} − ${G.scores[a]} (${verdict})",
  "合計": "Jumlah",
  "記録を保存しました。": "Rekod disimpan.",
@@ -189,7 +188,6 @@
  "AIの手": "Langkah AI",
  "カルカソンヌのAI（${lv}）に ${me} − ${ai} で勝ちました！あなたも挑戦してみませんか？": "Saya menewaskan AI Carcassonne (${lv}) ${me} − ${ai}! Bolehkah anda juga menewaskannya?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai}、${ai - me}点差で負けました…あなたも挑戦してみませんか？": "Saya kalah kepada AI Carcassonne (${lv}) ${me} − ${ai}, dengan beza ${ai - me} mata… Bolehkah anda buat lebih baik?",
- "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} で引き分けでした！あなたも挑戦してみませんか？": "Saya seri dengan AI Carcassonne (${lv}) ${me} − ${ai}! Bolehkah anda menewaskannya?",
  "\"カルカソンヌ\"": "\"Carcassonne\"",
  "ほかのアプリで共有": "Kongsi melalui aplikasi",
  "結果をシェアする": "Kongsi keputusan anda",
@@ -299,5 +297,9 @@
  "<small>次</small>": "<small>Seterusnya</small>",
  "先引きした次のタイル": "Jubin anda yang seterusnya (diambil awal)",
  "先引き: 自分の手を確定したらすぐ、次の自分のタイルを見る（AIの番の間に考えられます）": "Ambil awal: lihat jubin anda yang seterusnya sebaik sahaja anda mengesahkan langkah (boleh berfikir semasa giliran AI)",
- "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Ambil awal (peraturan rumah yang biasa; peraturan rasmi mengambil pada awal giliran sendiri): sebaik sahaja anda mengesahkan langkah, anda mengambil jubin seterusnya, yang dipaparkan pada kad anda semasa giliran AI. AI tidak melihatnya dan juga memegang jubin seterusnya secara tertutup, jadi tiada pihak yang mendapat kelebihan berbanding peraturan rasmi. Tukar dalam tetingkap Permainan baharu."
+ "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Ambil awal (peraturan rumah yang biasa; peraturan rasmi mengambil pada awal giliran sendiri): sebaik sahaja anda mengesahkan langkah, anda mengambil jubin seterusnya, yang dipaparkan pada kad anda semasa giliran AI. AI tidak melihatnya dan juga memegang jubin seterusnya secara tertutup, jadi tiada pihak yang mendapat kelebihan berbanding peraturan rasmi. Tukar dalam tetingkap Permainan baharu.",
+ "合計点が同じなら引き分けですが、日本選手権などの大会と同じく、後手（2番目に置く人）の勝ちとします（公式ルールでは勝ちを分け合います）。": "Jika jumlah mata sama, permainan seri, tetapi seperti dalam kejohanan seperti Kejohanan Jepun, pemain kedua (yang meletakkan kedua) menang. (Mengikut peraturan rasmi, pemain yang seri berkongsi kemenangan.)",
+ "引き分け（同点のため後手の勝ち）": "Seri (pemain kedua menang)",
+ "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "Saya seri dengan AI Carcassonne (${lv}) ${me} − ${ai} dan menang sebagai pemain kedua! Bolehkah anda menewaskannya?",
+ "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "Saya seri dengan AI Carcassonne (${lv}) ${me} − ${ai}, jadi AI menang sebagai pemain kedua… Bolehkah anda menewaskannya?"
 }

@@ -88,7 +88,6 @@
  "終局時: 草原（農民）": "Fim: campos (camponeses)",
  "あなたの勝ち": "Você venceu",
  "AIの勝ち": "A IA venceu",
- "引き分け": "Empate",
  "終局: ${G.scores[h]} − ${G.scores[a]}（${verdict}）": "Final: ${G.scores[h]} − ${G.scores[a]} (${verdict})",
  "合計": "Total",
  "記録を保存しました。": "Registro salvo.",
@@ -189,7 +188,6 @@
  "AIの手": "Jogada da IA",
  "カルカソンヌのAI（${lv}）に ${me} − ${ai} で勝ちました！あなたも挑戦してみませんか？": "Venci a IA de Carcassonne (${lv}) por ${me} − ${ai}! Você também consegue?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai}、${ai - me}点差で負けました…あなたも挑戦してみませんか？": "Perdi para a IA de Carcassonne (${lv}) por ${me} − ${ai}, ${ai - me} pontos de diferença… Você consegue fazer melhor?",
- "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} で引き分けでした！あなたも挑戦してみませんか？": "Empatei com a IA de Carcassonne (${lv}) em ${me} − ${ai}! Você consegue vencê-la?",
  "\"カルカソンヌ\"": "\"Carcassonne\"",
  "ほかのアプリで共有": "Compartilhar por app",
  "結果をシェアする": "Compartilhe seu resultado",
@@ -299,5 +297,9 @@
  "<small>次</small>": "<small>Próxima</small>",
  "先引きした次のタイル": "Sua próxima peça (comprada antes)",
  "先引き: 自分の手を確定したらすぐ、次の自分のタイルを見る（AIの番の間に考えられます）": "Compra antecipada: ver sua próxima peça assim que confirmar a jogada (para pensar durante a vez da IA)",
- "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Compra antecipada (regra da casa comum; nas regras oficiais compra-se no início da sua vez): assim que você confirma a jogada, compra sua próxima peça, que aparece no seu quadro durante a vez da IA. A IA não a vê e também guarda a próxima peça virada para baixo, então nenhum lado ganha vantagem em relação às regras oficiais. Troque na janela Nova partida."
+ "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Compra antecipada (regra da casa comum; nas regras oficiais compra-se no início da sua vez): assim que você confirma a jogada, compra sua próxima peça, que aparece no seu quadro durante a vez da IA. A IA não a vê e também guarda a próxima peça virada para baixo, então nenhum lado ganha vantagem em relação às regras oficiais. Troque na janela Nova partida.",
+ "合計点が同じなら引き分けですが、日本選手権などの大会と同じく、後手（2番目に置く人）の勝ちとします（公式ルールでは勝ちを分け合います）。": "Se os totais forem iguais, é empate, mas, como em torneios como o Campeonato Japonês, vence o segundo jogador (quem coloca em segundo). (Pelas regras oficiais, os empatados dividem a vitória.)",
+ "引き分け（同点のため後手の勝ち）": "Empate (vence o segundo jogador)",
+ "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "Empatei com a IA de Carcassonne (${lv}) em ${me} − ${ai} e venci como segundo jogador! Você consegue vencê-la?",
+ "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "Empatei com a IA de Carcassonne (${lv}) em ${me} − ${ai}, então a IA venceu como segundo jogador… Você consegue vencê-la?"
 }

@@ -88,7 +88,6 @@
  "終局時: 草原（農民）": "Son: tarlalar (çiftçiler)",
  "あなたの勝ち": "Siz kazandınız",
  "AIの勝ち": "YZ kazandı",
- "引き分け": "Berabere",
  "終局: ${G.scores[h]} − ${G.scores[a]}（${verdict}）": "Son: ${G.scores[h]} − ${G.scores[a]} (${verdict})",
  "合計": "Toplam",
  "記録を保存しました。": "Kayıt saklandı.",
@@ -189,7 +188,6 @@
  "AIの手": "YZ’nin hamlesi",
  "カルカソンヌのAI（${lv}）に ${me} − ${ai} で勝ちました！あなたも挑戦してみませんか？": "Carcassonne YZ’sini (${lv}) ${me} − ${ai} yendim! Sen de yenebilir misin?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai}、${ai - me}点差で負けました…あなたも挑戦してみませんか？": "Carcassonne YZ’sine (${lv}) ${me} − ${ai}, ${ai - me} puan farkla kaybettim… Sen daha iyisini yapabilir misin?",
- "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} で引き分けでした！あなたも挑戦してみませんか？": "Carcassonne YZ’siyle (${lv}) ${me} − ${ai} berabere kaldım! Sen yenebilir misin?",
  "\"カルカソンヌ\"": "\"Carcassonne\"",
  "ほかのアプリで共有": "Uygulamayla paylaş",
  "結果をシェアする": "Sonucunu paylaş",
@@ -299,5 +297,9 @@
  "<small>次</small>": "<small>Sonraki</small>",
  "先引きした次のタイル": "Önceden çekilen sonraki karonuz",
  "先引き: 自分の手を確定したらすぐ、次の自分のタイルを見る（AIの番の間に考えられます）": "Önceden çekme: hamlenizi onaylar onaylamaz sonraki karonuzu görün (YZ’nin sırası sırasında düşünebilirsiniz)",
- "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Önceden çekme (yaygın bir ev kuralı; resmî kurallarda kendi sıranızın başında çekilir): hamlenizi onaylar onaylamaz sonraki karonuzu çekersiniz; YZ’nin sırası boyunca kartınızda görünür. YZ onu görmez ve kendi sonraki karosunu da kapalı tutar, bu yüzden resmî kurallara göre hiçbir taraf avantaj kazanmaz. Yeni oyun penceresinden değiştirilir."
+ "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Önceden çekme (yaygın bir ev kuralı; resmî kurallarda kendi sıranızın başında çekilir): hamlenizi onaylar onaylamaz sonraki karonuzu çekersiniz; YZ’nin sırası boyunca kartınızda görünür. YZ onu görmez ve kendi sonraki karosunu da kapalı tutar, bu yüzden resmî kurallara göre hiçbir taraf avantaj kazanmaz. Yeni oyun penceresinden değiştirilir.",
+ "合計点が同じなら引き分けですが、日本選手権などの大会と同じく、後手（2番目に置く人）の勝ちとします（公式ルールでは勝ちを分け合います）。": "Toplam puanlar eşitse oyun berabere biter, ama Japonya Şampiyonası gibi turnuvalarda olduğu gibi ikinci oyuncu (ikinci yerleştiren) kazanır. (Resmî kurallarda berabere kalanlar zaferi paylaşır.)",
+ "引き分け（同点のため後手の勝ち）": "Berabere (ikinci oyuncu kazanır)",
+ "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "Carcassonne YZ’siyle (${lv}) ${me} − ${ai} berabere kaldım ve ikinci oyuncu olarak kazandım! Sen yenebilir misin?",
+ "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "Carcassonne YZ’siyle (${lv}) ${me} − ${ai} berabere kaldım, yani ikinci oyuncu olarak YZ kazandı… Sen yenebilir misin?"
 }

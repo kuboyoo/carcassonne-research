@@ -88,7 +88,6 @@
  "終局時: 草原（農民）": "Pabaiga: laukai (valstiečiai)",
  "あなたの勝ち": "Jūs laimėjote",
  "AIの勝ち": "Laimėjo DI",
- "引き分け": "Lygiosios",
  "終局: ${G.scores[h]} − ${G.scores[a]}（${verdict}）": "Rezultatas: ${G.scores[h]} − ${G.scores[a]} (${verdict})",
  "合計": "Iš viso",
  "記録を保存しました。": "Įrašas išsaugotas.",
@@ -189,7 +188,6 @@
  "AIの手": "DI ėjimas",
  "カルカソンヌのAI（${lv}）に ${me} − ${ai} で勝ちました！あなたも挑戦してみませんか？": "Įveikiau Carcassonne DI (${lv}) ${me} − ${ai}! Ar ir jūs įveiksite?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai}、${ai - me}点差で負けました…あなたも挑戦してみませんか？": "Pralaimėjau Carcassonne DI (${lv}) ${me} − ${ai}, ${ai - me} taškais… Ar jums seksis geriau?",
- "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} で引き分けでした！あなたも挑戦してみませんか？": "Sužaidžiau lygiosiomis su Carcassonne DI (${lv}) ${me} − ${ai}! Ar jūs jį įveiksite?",
  "\"カルカソンヌ\"": "\"Carcassonne\"",
  "ほかのアプリで共有": "Dalintis per programėlę",
  "結果をシェアする": "Pasidalykite rezultatu",
@@ -299,5 +297,9 @@
  "<small>次</small>": "<small>Kita</small>",
  "先引きした次のタイル": "Jūsų kita plytelė (ištraukta iš anksto)",
  "先引き: 自分の手を確定したらすぐ、次の自分のタイルを見る（AIの番の間に考えられます）": "Traukimas iš anksto: matyti kitą plytelę iškart patvirtinus ėjimą (galite galvoti per DI ėjimą)",
- "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Traukimas iš anksto (paplitusi namų taisyklė; pagal oficialias taisykles traukiama savo ėjimo pradžioje): vos patvirtinę ėjimą ištraukiate kitą plytelę, kuri per DI ėjimą rodoma jūsų kortelėje. DI jos nemato ir savo kitą plytelę taip pat laiko paslėptą, todėl, palyginti su oficialiomis taisyklėmis, nė viena pusė neįgyja pranašumo. Perjungiama lange „Nauja partija“."
+ "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Traukimas iš anksto (paplitusi namų taisyklė; pagal oficialias taisykles traukiama savo ėjimo pradžioje): vos patvirtinę ėjimą ištraukiate kitą plytelę, kuri per DI ėjimą rodoma jūsų kortelėje. DI jos nemato ir savo kitą plytelę taip pat laiko paslėptą, todėl, palyginti su oficialiomis taisyklėmis, nė viena pusė neįgyja pranašumo. Perjungiama lange „Nauja partija“.",
+ "合計点が同じなら引き分けですが、日本選手権などの大会と同じく、後手（2番目に置く人）の勝ちとします（公式ルールでは勝ちを分け合います）。": "Jei taškų sumos lygios, tai lygiosios, tačiau kaip turnyruose, pavyzdžiui, Japonijos čempionate, laimi antrasis žaidėjas (kuris deda antras). (Pagal oficialias taisykles žaidėjai pasidalija pergalę.)",
+ "引き分け（同点のため後手の勝ち）": "Lygiosios (laimi antrasis žaidėjas)",
+ "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "Sužaidžiau lygiosiomis su Carcassonne DI (${lv}) ${me} − ${ai} ir laimėjau kaip antrasis žaidėjas! Ar jūs jį įveiksite?",
+ "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "Sužaidžiau lygiosiomis su Carcassonne DI (${lv}) ${me} − ${ai}, todėl DI laimėjo kaip antrasis žaidėjas… Ar jūs jį įveiksite?"
 }

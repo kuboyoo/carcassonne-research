@@ -88,7 +88,6 @@
  "終局時: 草原（農民）": "Slut: fält (bönder)",
  "あなたの勝ち": "Du vann",
  "AIの勝ち": "AI:n vann",
- "引き分け": "Oavgjort",
  "終局: ${G.scores[h]} − ${G.scores[a]}（${verdict}）": "Slutresultat: ${G.scores[h]} − ${G.scores[a]} (${verdict})",
  "合計": "Summa",
  "記録を保存しました。": "Protokollet sparat.",
@@ -189,7 +188,6 @@
  "AIの手": "AI:ns drag",
  "カルカソンヌのAI（${lv}）に ${me} − ${ai} で勝ちました！あなたも挑戦してみませんか？": "Jag slog Carcassonne-AI:n (${lv}) med ${me} − ${ai}! Klarar du det också?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai}、${ai - me}点差で負けました…あなたも挑戦してみませんか？": "Jag förlorade mot Carcassonne-AI:n (${lv}) med ${me} − ${ai}, ${ai - me} poäng efter… Kan du göra bättre?",
- "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} で引き分けでした！あなたも挑戦してみませんか？": "Jag spelade oavgjort mot Carcassonne-AI:n (${lv}) ${me} − ${ai}! Kan du slå den?",
  "\"カルカソンヌ\"": "\"Carcassonne\"",
  "ほかのアプリで共有": "Dela via app",
  "結果をシェアする": "Dela ditt resultat",
@@ -299,5 +297,9 @@
  "<small>次</small>": "<small>Nästa</small>",
  "先引きした次のタイル": "Din nästa bricka (dragen i förväg)",
  "先引き: 自分の手を確定したらすぐ、次の自分のタイルを見る（AIの番の間に考えられます）": "Dra i förväg: se din nästa bricka så fort du bekräftar draget (så kan du tänka medan AI:n har tur)",
- "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Dra i förväg (vanlig husregel; enligt de officiella reglerna drar man i början av sin tur): så fort du bekräftar draget drar du nästa bricka, som visas på ditt kort medan AI:n har tur. AI:n ser den inte och håller också sin nästa bricka dold, så ingen sida får någon fördel jämfört med de officiella reglerna. Ändras i fönstret Nytt parti."
+ "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Dra i förväg (vanlig husregel; enligt de officiella reglerna drar man i början av sin tur): så fort du bekräftar draget drar du nästa bricka, som visas på ditt kort medan AI:n har tur. AI:n ser den inte och håller också sin nästa bricka dold, så ingen sida får någon fördel jämfört med de officiella reglerna. Ändras i fönstret Nytt parti.",
+ "合計点が同じなら引き分けですが、日本選手権などの大会と同じく、後手（2番目に置く人）の勝ちとします（公式ルールでは勝ちを分け合います）。": "Om summorna är lika blir det oavgjort, men precis som i turneringar som det japanska mästerskapet vinner andre spelaren (den som lägger som tvåa). (Enligt de officiella reglerna delar spelarna på segern.)",
+ "引き分け（同点のため後手の勝ち）": "Oavgjort (andre spelaren vinner)",
+ "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "Jag spelade oavgjort mot Carcassonne-AI:n (${lv}) ${me} − ${ai} och vann som andre spelare! Kan du slå den?",
+ "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "Jag spelade oavgjort mot Carcassonne-AI:n (${lv}) ${me} − ${ai}, så AI:n vann som andre spelare… Kan du slå den?"
 }

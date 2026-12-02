@@ -54,16 +54,23 @@ def test_cards_differ():
         assert len(blobs) == len(NAMES)
 
 
+def play_result_of(d: int, seat: int) -> str:
+    """対戦ページが貼るカード。同点は後手の勝ち（後手の人は競り勝ち、先手の人は惜敗）。"""
+    if d == 0:
+        return "win-close" if seat == 1 else "lose-close"
+    return result_of(d)
+
+
 @pytest.mark.skipif(shutil.which("node") is None, reason="node が無い")
 def test_play_page_picks_same_result():
-    """web/play.html の shareResult が、カードを作る側と同じ点差の区切りで結果を選ぶ。"""
+    """web/play.html の shareResult が、カードを作る側と同じ点差の区切りで結果を選び、同点は後手の勝ちにする。"""
     src = (ROOT / "web" / "play.html").read_text(encoding="utf-8")
     consts = re.search(r"const SHARE_CLOSE = .*?;", src).group(0)
-    fn = re.search(r"function shareResult\(d\) \{.*?\n\}", src, re.DOTALL).group(0)
+    fn = re.search(r"function shareResult\(d, humanSeat\) \{.*?\n\}", src, re.DOTALL).group(0)
     js = (
         consts
         + fn
-        + "console.log(JSON.stringify(Array.from({length: 121}, (_, i) => shareResult(i - 60))));"
+        + "console.log(JSON.stringify([0, 1].map(s => Array.from({length: 121}, (_, i) => shareResult(i - 60, s)))));"
     )
     out = subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout
-    assert json.loads(out) == [result_of(d) for d in range(-60, 61)]
+    assert json.loads(out) == [[play_result_of(d, s) for d in range(-60, 61)] for s in (0, 1)]

@@ -88,7 +88,6 @@
  "終局時: 草原（農民）": "Einde: weilanden (boeren)",
  "あなたの勝ち": "Jij wint",
  "AIの勝ち": "AI wint",
- "引き分け": "Gelijkspel",
  "終局: ${G.scores[h]} − ${G.scores[a]}（${verdict}）": "Eindstand: ${G.scores[h]} − ${G.scores[a]} (${verdict})",
  "合計": "Totaal",
  "記録を保存しました。": "Verslag opgeslagen.",
@@ -189,7 +188,6 @@
  "AIの手": "Zet van de AI",
  "カルカソンヌのAI（${lv}）に ${me} − ${ai} で勝ちました！あなたも挑戦してみませんか？": "Ik heb de Carcassonne-AI (${lv}) verslagen met ${me} − ${ai}! Lukt het jou ook?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai}、${ai - me}点差で負けました…あなたも挑戦してみませんか？": "Ik verloor van de Carcassonne-AI (${lv}) met ${me} − ${ai}, ${ai - me} punten verschil… Kun jij het beter?",
- "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} で引き分けでした！あなたも挑戦してみませんか？": "Gelijkspel tegen de Carcassonne-AI (${lv}): ${me} − ${ai}! Kun jij hem verslaan?",
  "\"カルカソンヌ\"": "\"Carcassonne\"",
  "ほかのアプリで共有": "Delen via app",
  "結果をシェアする": "Deel je uitslag",
@@ -299,5 +297,9 @@
  "<small>次</small>": "<small>Volgende</small>",
  "先引きした次のタイル": "Je volgende tegel (vooruit getrokken)",
  "先引き: 自分の手を確定したらすぐ、次の自分のタイルを見る（AIの番の間に考えられます）": "Vooruit trekken: zie je volgende tegel zodra je je zet bevestigt (zo kun je nadenken terwijl de AI aan zet is)",
- "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Vooruit trekken (gangbare huisregel; volgens de officiële regels trek je aan het begin van je beurt): zodra je je zet bevestigt, trek je je volgende tegel; die staat op je kaart terwijl de AI aan zet is. De AI ziet hem niet en houdt zijn volgende tegel ook gesloten, dus geen van beiden heeft voordeel ten opzichte van de officiële regels. Te wisselen in het venster Nieuwe partij."
+ "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Vooruit trekken (gangbare huisregel; volgens de officiële regels trek je aan het begin van je beurt): zodra je je zet bevestigt, trek je je volgende tegel; die staat op je kaart terwijl de AI aan zet is. De AI ziet hem niet en houdt zijn volgende tegel ook gesloten, dus geen van beiden heeft voordeel ten opzichte van de officiële regels. Te wisselen in het venster Nieuwe partij.",
+ "合計点が同じなら引き分けですが、日本選手権などの大会と同じく、後手（2番目に置く人）の勝ちとします（公式ルールでは勝ちを分け合います）。": "Bij een gelijke totaalscore is het gelijkspel, maar net als op toernooien zoals het Japanse kampioenschap wint de tweede speler (wie als tweede legt). (Volgens de officiële regels delen de spelers de overwinning.)",
+ "引き分け（同点のため後手の勝ち）": "Gelijkspel (de tweede speler wint)",
+ "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "Gelijkspel tegen de Carcassonne-AI (${lv}): ${me} − ${ai}, en als tweede speler heb ik gewonnen! Kun jij hem verslaan?",
+ "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "Gelijkspel tegen de Carcassonne-AI (${lv}): ${me} − ${ai}, dus de AI won als tweede speler… Kun jij hem verslaan?"
 }

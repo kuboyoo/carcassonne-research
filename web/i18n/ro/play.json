@@ -88,7 +88,6 @@
  "終局時: 草原（農民）": "Final: câmpii (fermieri)",
  "あなたの勝ち": "Ai câștigat",
  "AIの勝ち": "Câștigă AI-ul",
- "引き分け": "Egal",
  "終局: ${G.scores[h]} − ${G.scores[a]}（${verdict}）": "Final: ${G.scores[h]} − ${G.scores[a]} (${verdict})",
  "合計": "Total",
  "記録を保存しました。": "Înregistrare salvată.",
@@ -189,7 +188,6 @@
  "AIの手": "Mutarea AI-ului",
  "カルカソンヌのAI（${lv}）に ${me} − ${ai} で勝ちました！あなたも挑戦してみませんか？": "Am învins AI-ul de Carcassonne (${lv}) ${me} − ${ai}! Poți și tu?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai}、${ai - me}点差で負けました…あなたも挑戦してみませんか？": "Am pierdut cu AI-ul de Carcassonne (${lv}) ${me} − ${ai}, la ${ai - me} puncte… Poți mai bine?",
- "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} で引き分けでした！あなたも挑戦してみませんか？": "Am terminat la egalitate cu AI-ul de Carcassonne (${lv}) ${me} − ${ai}! Îl poți învinge?",
  "\"カルカソンヌ\"": "\"Carcassonne\"",
  "ほかのアプリで共有": "Distribuie prin aplicație",
  "結果をシェアする": "Distribuie rezultatul",
@@ -299,5 +297,9 @@
  "<small>次</small>": "<small>Următoarea</small>",
  "先引きした次のタイル": "Următoarea ta plăcuță (trasă în avans)",
  "先引き: 自分の手を確定したらすぐ、次の自分のタイルを見る（AIの番の間に考えられます）": "Tragere în avans: vezi următoarea plăcuță imediat ce confirmi mutarea (poți gândi în tura AI-ului)",
- "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Tragere în avans (regulă de casă des folosită; după regulile oficiale tragi la începutul turei tale): imediat ce confirmi mutarea tragi următoarea plăcuță, afișată pe fișa ta în tura AI-ului. AI-ul nu o vede și își ține și el următoarea plăcuță cu fața în jos, deci nicio parte nu câștigă avantaj față de regulile oficiale. Se schimbă în fereastra Partidă nouă."
+ "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Tragere în avans (regulă de casă des folosită; după regulile oficiale tragi la începutul turei tale): imediat ce confirmi mutarea tragi următoarea plăcuță, afișată pe fișa ta în tura AI-ului. AI-ul nu o vede și își ține și el următoarea plăcuță cu fața în jos, deci nicio parte nu câștigă avantaj față de regulile oficiale. Se schimbă în fereastra Partidă nouă.",
+ "合計点が同じなら引き分けですが、日本選手権などの大会と同じく、後手（2番目に置く人）の勝ちとします（公式ルールでは勝ちを分け合います）。": "Dacă totalurile sunt egale, este egalitate, dar, ca la turnee precum Campionatul Japoniei, câștigă al doilea jucător (cel care pune al doilea). (După regulile oficiale, jucătorii la egalitate împart victoria.)",
+ "引き分け（同点のため後手の勝ち）": "Egalitate (câștigă al doilea jucător)",
+ "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "Egalitate cu AI-ul de Carcassonne (${lv}) ${me} − ${ai}, iar eu am câștigat ca al doilea jucător! Îl poți învinge?",
+ "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "Egalitate cu AI-ul de Carcassonne (${lv}) ${me} − ${ai}, așa că AI-ul a câștigat ca al doilea jucător… Îl poți învinge?"
 }

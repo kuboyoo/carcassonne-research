@@ -49,7 +49,8 @@ function serve() {
   return new Promise((ok) => server.listen(0, "127.0.0.1", () => ok(server)));
 }
 
-// 点差 → 結果の id（web/play.html の shareResult と同じ決め方）
+// 点差 → 結果の id（web/play.html の shareResult と同じ区切り）。対戦ページは同点を後手の勝ちとして
+// 競り勝ち・惜敗のカードを貼るので draw のカードは新しくは貼られないが、前に貼られたリンクのために残す
 function resultOf(d) {
   const a = Math.abs(d);
   if (d === 0) return "draw";

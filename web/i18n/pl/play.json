@@ -88,7 +88,6 @@
  "終局時: 草原（農民）": "Koniec: pola (chłopi)",
  "あなたの勝ち": "Wygrywasz",
  "AIの勝ち": "Wygrywa SI",
- "引き分け": "Remis",
  "終局: ${G.scores[h]} − ${G.scores[a]}（${verdict}）": "Wynik: ${G.scores[h]} − ${G.scores[a]} (${verdict})",
  "合計": "Suma",
  "記録を保存しました。": "Zapis zachowany.",
@@ -189,7 +188,6 @@
  "AIの手": "Ruch SI",
  "カルカソンヌのAI（${lv}）に ${me} − ${ai} で勝ちました！あなたも挑戦してみませんか？": "Pokonałem SI w Carcassonne (${lv}) ${me} − ${ai}! A ty dasz radę?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai}、${ai - me}点差で負けました…あなたも挑戦してみませんか？": "Przegrałem z SI w Carcassonne (${lv}) ${me} − ${ai}, różnicą ${ai - me} pkt… A ty poradzisz sobie lepiej?",
- "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} で引き分けでした！あなたも挑戦してみませんか？": "Zremisowałem z SI w Carcassonne (${lv}) ${me} − ${ai}! A ty ją pokonasz?",
  "\"カルカソンヌ\"": "\"Carcassonne\"",
  "ほかのアプリで共有": "Udostępnij przez aplikację",
  "結果をシェアする": "Udostępnij wynik",
@@ -299,5 +297,9 @@
  "<small>次</small>": "<small>Następna</small>",
  "先引きした次のタイル": "Twoja następna płytka (dobrana wcześniej)",
  "先引き: 自分の手を確定したらすぐ、次の自分のタイルを見る（AIの番の間に考えられます）": "Dobieranie z wyprzedzeniem: zobacz następną płytkę zaraz po zatwierdzeniu ruchu (możesz planować w czasie ruchu SI)",
- "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Dobieranie z wyprzedzeniem (popularna zasada domowa; według oficjalnych zasad dobiera się na początku swojej tury): zaraz po zatwierdzeniu ruchu dobierasz następną płytkę, widoczną na twojej karcie w czasie ruchu SI. SI jej nie widzi i też trzyma swoją następną płytkę zakrytą, więc żadna strona nie zyskuje przewagi względem oficjalnych zasad. Przełącza się w oknie Nowa partia."
+ "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Dobieranie z wyprzedzeniem (popularna zasada domowa; według oficjalnych zasad dobiera się na początku swojej tury): zaraz po zatwierdzeniu ruchu dobierasz następną płytkę, widoczną na twojej karcie w czasie ruchu SI. SI jej nie widzi i też trzyma swoją następną płytkę zakrytą, więc żadna strona nie zyskuje przewagi względem oficjalnych zasad. Przełącza się w oknie Nowa partia.",
+ "合計点が同じなら引き分けですが、日本選手権などの大会と同じく、後手（2番目に置く人）の勝ちとします（公式ルールでは勝ちを分け合います）。": "Przy równej liczbie punktów jest remis, ale tak jak na turniejach, np. mistrzostwach Japonii, wygrywa drugi gracz (ten, kto kładzie jako drugi). (Według oficjalnych zasad remisujący dzielą się zwycięstwem.)",
+ "引き分け（同点のため後手の勝ち）": "Remis (wygrywa drugi gracz)",
+ "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "Remis z SI w Carcassonne (${lv}) ${me} − ${ai} – jako drugi gracz wygrałem! A ty ją pokonasz?",
+ "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "Remis z SI w Carcassonne (${lv}) ${me} − ${ai} – SI wygrała jako drugi gracz… A ty ją pokonasz?"
 }

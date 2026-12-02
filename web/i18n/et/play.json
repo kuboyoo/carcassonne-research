@@ -88,7 +88,6 @@
  "終局時: 草原（農民）": "Lõpp: põllud (talupojad)",
  "あなたの勝ち": "Sina võitsid",
  "AIの勝ち": "TI võitis",
- "引き分け": "Viik",
  "終局: ${G.scores[h]} − ${G.scores[a]}（${verdict}）": "Lõpptulemus: ${G.scores[h]} − ${G.scores[a]} (${verdict})",
  "合計": "Kokku",
  "記録を保存しました。": "Salvestis salvestatud.",
@@ -189,7 +188,6 @@
  "AIの手": "TI käik",
  "カルカソンヌのAI（${lv}）に ${me} − ${ai} で勝ちました！あなたも挑戦してみませんか？": "Võitsin Carcassonne’i TI-d (${lv}) ${me} − ${ai}! Kas sina ka suudad?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai}、${ai - me}点差で負けました…あなたも挑戦してみませんか？": "Kaotasin Carcassonne’i TI-le (${lv}) ${me} − ${ai}, ${ai - me} punktiga… Kas sina suudad paremini?",
- "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} で引き分けでした！あなたも挑戦してみませんか？": "Mängisin Carcassonne’i TI-ga (${lv}) viiki ${me} − ${ai}! Kas sina suudad võita?",
  "\"カルカソンヌ\"": "\"Carcassonne\"",
  "ほかのアプリで共有": "Jaga rakenduse kaudu",
  "結果をシェアする": "Jaga oma tulemust",
@@ -299,5 +297,9 @@
  "<small>次</small>": "<small>Järgmine</small>",
  "先引きした次のタイル": "Sinu järgmine plaat (ette tõmmatud)",
  "先引き: 自分の手を確定したらすぐ、次の自分のタイルを見る（AIの番の間に考えられます）": "Ette tõmbamine: näe oma järgmist plaati kohe pärast käigu kinnitamist (saad TI käigu ajal mõelda)",
- "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Ette tõmbamine (levinud koduriegel; ametlike reeglite järgi tõmmatakse oma käigu alguses): kohe pärast käigu kinnitamist tõmbad järgmise plaadi, mis on TI käigu ajal sinu kaardil näha. TI seda ei näe ja hoiab ka oma järgmist plaati varjatult, nii et ametlike reeglitega võrreldes ei saa kumbki pool eelist. Lülita aknas Uus mäng."
+ "先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。": "Ette tõmbamine (levinud koduriegel; ametlike reeglite järgi tõmmatakse oma käigu alguses): kohe pärast käigu kinnitamist tõmbad järgmise plaadi, mis on TI käigu ajal sinu kaardil näha. TI seda ei näe ja hoiab ka oma järgmist plaati varjatult, nii et ametlike reeglitega võrreldes ei saa kumbki pool eelist. Lülita aknas Uus mäng.",
+ "合計点が同じなら引き分けですが、日本選手権などの大会と同じく、後手（2番目に置く人）の勝ちとします（公式ルールでは勝ちを分け合います）。": "Kui punktisummad on võrdsed, on viik, kuid nagu turniiridel, näiteks Jaapani meistrivõistlustel, võidab teine mängija (kes asetab teisena). (Ametlike reeglite järgi jagavad mängijad võitu.)",
+ "引き分け（同点のため後手の勝ち）": "Viik (võidab teine mängija)",
+ "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "Mängisin Carcassonne’i TI-ga (${lv}) viiki ${me} − ${ai} ja võitsin teise mängijana! Kas sina suudad võita?",
+ "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "Mängisin Carcassonne’i TI-ga (${lv}) viiki ${me} − ${ai}, nii et TI võitis teise mängijana… Kas sina suudad võita?"
 }

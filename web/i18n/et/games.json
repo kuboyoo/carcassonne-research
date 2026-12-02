@@ -92,5 +92,6 @@
  "送る前に <a href=\"terms.html\">利用規約・データの扱い</a> を読んでください。送った棋譜は公開され、あとから消すことはできません。": "Enne saatmist loe <a href=\"terms.html\">kasutus- ja andmetingimusi</a>. Saadetud mängud avaldatakse ja neid ei saa hiljem eemaldada.",
  "届いた対局の人の手を、1手ずつ対戦ページの「強い」AIで採点しています（「ヒント」と同じ採点）。AIの見積もりで<span class=\"num\">3</span>点以上損した手を「悪手」と数え、どんな場面で損しやすいかをまとめます。新しい対局が届くたびに自動で数え直します。AIの見積もりにも誤差があるので、1手ごとの点数は目安です。": "Iga inimese käik saabunud mängudes hinnatakse mängulehe TI-ga \"Tugev\", samamoodi nagu selle vihjed. Käik, mis TI hinnangul kaotab <span class=\"num\">3</span> või rohkem punkti, loetakse veaks ja allpool olevad märkmed näitavad, kus punktid kipuvad käest libisema. Need arvutatakse automaatselt uuesti iga uue mängu saabumisel. Ka TI hinnangud pole täpsed, nii et võta ühe käigu punkte umbkaudse juhisena.",
  "強い": "Tugev",
- "再生の画面の「🔁 この山札で対局する」で、その対局と同じタイルの順番で自分もAIと指せます。ほかの人がどう指したか、自分ならどうするかを、運の差なしで比べられます。": "Taasesituse vaates „🔁 Mängi selle pakiga“ abil mängid ise TI vastu sama plaatide järjekorraga nagu selles mängus. Võrdle, kuidas teine mängis, sellega, mida sina teeksid – ilma tõmbeõnneta."
+ "再生の画面の「🔁 この山札で対局する」で、その対局と同じタイルの順番で自分もAIと指せます。ほかの人がどう指したか、自分ならどうするかを、運の差なしで比べられます。": "Taasesituse vaates „🔁 Mängi selle pakiga“ abil mängid ise TI vastu sama plaatide järjekorraga nagu selles mängus. Võrdle, kuidas teine mängis, sellega, mida sina teeksid – ilma tõmbeõnneta.",
+ "引き分け（同点のため後手の勝ち）": "Viik (võidab teine mängija)"
 }
