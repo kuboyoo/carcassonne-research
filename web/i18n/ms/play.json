@@ -106,7 +106,7 @@
  "[棋譜] ${r.scores[h]} − ${r.scores[a]}（AI: ${r.level}）": "[Rekod permainan] ${r.scores[h]} − ${r.scores[a]} (AI: ${r.level})",
  "規約に同意して送る（アカウント不要）": "Setuju dengan syarat dan hantar (tiada akaun diperlukan)",
  "規約に同意してGitHubで送る": "Setuju dengan syarat dan hantar melalui GitHub",
- "送るのは山札・指し手・得点・AIの強さだけで、名前は入りません。開いた画面で内容を確かめ、送信ボタンを押すと届きます。": "Hanya susunan jubin, langkah, mata dan tahap AI dihantar; nama anda tidak disertakan. Semak kandungan di halaman yang dibuka, kemudian tekan butang hantarnya.",
+ "送るのは山札・指し手・得点・AIの強さと、入れたときだけハンドルネームです。開いた画面で内容を確かめ、送信ボタンを押すと届きます。": "Hanya susunan jubin, langkah, mata dan tahap AI dihantar, serta nama samaran jika anda memasukkannya. Semak kandungan di halaman yang dibuka, kemudian tekan butang hantar di situ.",
  "「規約に同意して送る」は Google フォームで、アカウントもメールアドレスも要りません。": " “Setuju dengan syarat dan hantar” menggunakan Google Form: tiada akaun atau alamat e-mel diperlukan.",
  "GitHub で送ると、棋譜とアカウント名が公開されます。ファイルは送らずに手元に残せます。": " Menghantar melalui GitHub menjadikan rekod permainan dan nama akaun anda awam. Menyimpan sebagai fail menyimpannya pada peranti anda tanpa menghantar apa-apa.",
  "終わった対局や保存した棋譜を、一手ずつ再生する": "Main semula permainan yang tamat atau rekod tersimpan langkah demi langkah",
@@ -142,7 +142,7 @@
  "\\n対戦ページで指した対局の棋譜です。AIの学習と弱点探しに使ってください。\\n送った棋譜は「みんなの対局」ページ（https://satou-aaaaa.github.io/carcassonne-research/research/games.html）で公開され、CC BY 4.0 で誰でも使えるデータになります。利用規約（https://satou-aaaaa.github.io/carcassonne-research/terms.html）に同意して送ります。\\n\\n": "\\nRekod permainan dari halaman permainan, untuk melatih AI dan mencari kelemahannya.\\nRekod yang dihantar diterbitkan di halaman Permainan Komuniti (https://satou-aaaaa.github.io/carcassonne-research/ms/research/games.html) sebagai data yang boleh digunakan sesiapa di bawah CC BY 4.0. Saya menghantar rekod ini dan bersetuju dengan syarat penggunaan (https://satou-aaaaa.github.io/carcassonne-research/ms/terms.html).\\n\\n",
  "送った棋譜は": "Permainan yang anda hantar diterbitkan di halaman",
  "みんなの対局": "Permainan Komuniti",
- "のページで公開され、誰でも見て使えるデータ（CC BY 4.0）になります。名前は出ませんが、あとから消すことはできません。送る前に": "dan menjadi data yang boleh dilihat dan digunakan sesiapa (CC BY 4.0). Tiada nama ditunjukkan, tetapi permainan tidak boleh dipadam kemudian. Sebelum menghantar, sila baca",
+ "のページで公開され、誰でも見て使えるデータ（CC BY 4.0）になります。棋譜はあとから消せません。送る前に": "dan menjadi data yang boleh dilihat dan digunakan sesiapa (CC BY 4.0). Permainan tidak boleh dipadam kemudian. Sebelum menghantar, sila baca",
  "利用規約・データの扱い": "Syarat Penggunaan dan Data",
  "を読んでください。": ".",
  "形勢: 人から見た見込みの点差（今終わったら）。押すとその手へ": "Imbangan: beza mata unjuran bagi manusia (jika permainan tamat sekarang). Ketik untuk melompat ke langkah itu",
@@ -307,5 +307,10 @@
  "ミープルを置かずに手番を終える（Enter）": "Tamatkan giliran tanpa meeple (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Ketik bulatan tempat anda mahu meeple. Tanpa meeple: “Tiada”",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Tiada, Esc: kembali)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Putar dengan ⟳ atau mengetik jubin, kemudian ✓ Sahkan${keys}"
+ "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Putar dengan ⟳ atau mengetik jubin, kemudian ✓ Sahkan${keys}",
+ "ハンドルネーム（任意）": "Nama samaran (pilihan)",
+ "空欄なら匿名": "Kosongkan untuk tanpa nama",
+ "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "Nama yang anda masukkan diterbitkan di Permainan Komuniti dan dalam ulang tayang. Jangan masukkan nama sebenar, alamat e-mel atau ID media sosial.",
+ "メールアドレス・URL・電話番号・@ を含む名前は使えません。このままだと匿名で送ります。": "Nama yang mengandungi alamat e-mel, URL, nombor telefon atau @ tidak boleh digunakan. Begini, permainan akan dihantar tanpa nama.",
+ "この名前は使えません。このままだと匿名で送ります。": "Nama ini tidak boleh digunakan. Begini, permainan akan dihantar tanpa nama."
 }

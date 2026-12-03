@@ -215,12 +215,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <a class="sub" href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/data/human_games.jsonl">原始文件（GitHub，每行一局）</a>
   </div>
   <p class="note">单局格式：<code>v</code> 版本（1），<code>deck</code> 牌堆顺序（基础版除起始板块外的71块板块，以板块类型编号表示），<code>moves</code> 着法 [x, y, 朝向, 米宝位置（−1 表示不放）]，<code>human_seat</code> 玩家座位（0 先手，1 后手），<code>level</code> AI强度，<code>ai</code> AI版本，<code>coach</code> 新手模式，<code>hints</code> 提示次数，<code>undos</code> 悔棋次数，<code>scores</code> 终局得分 [先手, 后手]。板块类型编号按 <a href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/data/tiles.json">data/tiles.json</a> 中的顺序（从0开始）。棋谱永不删除，并且每周在别处（GitHub Release）保存一份备份。</p>
-  <p class="note">提交前请阅读<a href="../terms.html">使用条款与数据</a>。提交的棋谱会公开，之后无法删除。</p>
+  <p class="note">提交前请阅读<a href="../terms.html">使用条款与数据</a>。提交的棋谱会公开，之后无法删除。只有昵称可以应要求删除。</p>
 </section>
 
 <section id="how">
   <h2>提交对局与回放自己的对局</h2>
-  <p>在对战页下完一局后，结果栏会出现提交棋谱的按钮（无需账号）。收到的棋谱会先核对是否符合规则，每天早上加入此列表。提交的只有牌堆、着法、得分和AI强度，不含姓名。</p>
+  <p>在对战页下完一局后，结果栏会出现提交棋谱的按钮（无需账号）。收到的棋谱会先核对是否符合规则，每天早上加入此列表。提交的只有牌堆、着法、得分和AI强度，以及填写时的昵称。留空则匿名；只有填写了昵称的对局会在此列表和回放中显示名字。</p>
   <p>提交与否完全由你决定。即使不提交，也可以照常对战和回放自己的对局。</p>
   <p>自己的对局不提交也能回放：在对战页点"回放棋谱"（本浏览器会保存最近20局）。点"复制回放链接"还能分享给朋友。</p>
   <p>在回放画面点“🔁 用这个牌堆对局”，就能按那局相同的板块顺序亲自与AI对局。不受运气影响地比较别人怎么下、自己会怎么下。</p>

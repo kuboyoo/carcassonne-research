@@ -215,12 +215,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <a class="sub" href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/data/human_games.jsonl">Forrásfájl (GitHub, soronként egy játszma)</a>
   </div>
   <p class="note">Egy játszma formátuma: <code>v</code> verzió (1), <code>deck</code> a pakli sorrendje (az alapjáték kezdőlapkán kívüli 71 lapkája, lapkatípus-számokként), <code>moves</code> lépések [x, y, forgatás, követő helye (−1, ha nincs)], <code>human_seat</code> az ember helye (0 kezdő, 1 második), <code>level</code> MI-szint, <code>ai</code> MI-verzió, <code>coach</code> kezdő mód, <code>hints</code> tippek száma, <code>undos</code> visszavonások száma, <code>scores</code> végeredmény [kezdő, második]. A lapkatípus-számok a <a href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/data/tiles.json">data/tiles.json</a> sorrendjét követik (0-tól). A lejegyzéseket sosem töröljük, és hetente biztonsági mentés is készül máshová (GitHub Release).</p>
-  <p class="note">Beküldés előtt olvasd el a <a href="../terms.html">Felhasználási feltételek és adatok</a> oldalt. A beküldött játszmák nyilvánosak, és később nem törölhetők.</p>
+  <p class="note">Beküldés előtt olvasd el a <a href="../terms.html">Felhasználási feltételek és adatok</a> oldalt. A beküldött játszmák nyilvánosak, és később nem törölhetők. Kérésre csak a becenév törölhető.</p>
 </section>
 
 <section id="how">
   <h2>Játszma beküldése és a saját játszmák visszajátszása</h2>
-  <p>Ha befejezel egy játszmát a játékoldalon, az eredménypanelen megjelenik egy gomb a lejegyzés beküldéséhez (fiók nem kell). A lejegyzéseket a szabályok alapján ellenőrizzük, és minden reggel hozzáadjuk ehhez a listához. Csak a pakli, a lépések, a pontok és az MI szintje kerül beküldésre; nevek nem.</p>
+  <p>Ha befejezel egy játszmát a játékoldalon, az eredménypanelen megjelenik egy gomb a lejegyzés beküldéséhez (fiók nem kell). A lejegyzéseket a szabályok alapján ellenőrizzük, és minden reggel hozzáadjuk ehhez a listához. Csak a pakli, a lépések, a pontok és az MI szintje kerül beküldésre, valamint becenév, csak ha megadod. Üresen hagyva a játszma névtelen; csak a becenévvel küldött játszmáknál látszik a név ebben a listában és a visszajátszásban.</p>
   <p>A beküldés teljesen rajtad múlik. Beküldés nélkül is ugyanúgy játszhatsz és visszajátszhatod a saját játszmáidat.</p>
   <p>A saját játszmáidat beküldés nélkül is visszajátszhatod a játékoldal "Játszma visszajátszása" pontjából (ez a böngésző az utolsó 20 játszmádat őrzi meg). A "Visszajátszási link másolása" gombbal megmutathatsz egy játszmát egy barátodnak.</p>
   <p>A visszajátszás képernyőjén a „🔁 Játék ezzel a paklival” gombbal te magad játszhatsz az MI ellen ugyanazzal a lapkasorrenddel, mint abban a játszmában. Vesd össze, hogyan játszott a másik, azzal, amit te tennél – húzási szerencse nélkül.</p>

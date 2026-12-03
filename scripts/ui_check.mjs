@@ -548,6 +548,24 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
   if (await page.locator("#btnEndOpen").isVisible()) await page.locator("#btnEndOpen").click();
   else problems.push("再生を終えて戻ったあと、「結果と次の対局」が出ない");
   const sendBtn = (await page.locator("#btnFormRec").count()) ? "#btnFormRec" : "#btnSendRec";
+  // 任意のハンドルネーム（2026-12-03）: 欄が見えて打てる、打っている途中で欄が作り直されない、
+  // メールのような名前は注意が出て匿名で送る、使える名前は送る棋譜に入る
+  const nameBox = page.locator("#recPop #recName").or(page.locator("#result #recName")).first();
+  if (!(await nameBox.isVisible())) problems.push("棋譜を送る欄にハンドルネームの欄が出ない");
+  else {
+    const bb = await nameBox.boundingBox();
+    if (bb && bb.height < 36) problems.push(`ハンドルネームの欄が小さすぎる（高さ ${Math.round(bb.height)}px）`);
+    await nameBox.fill("a@b.com");
+    if (!(await page.locator("#recNameNote.bad").isVisible())) problems.push("メールアドレスのようなハンドルネームに注意が出ない");
+    if (await page.evaluate(() => "name" in JSON.parse(recordJson()))) problems.push("使えないハンドルネームが送る棋譜に入る");
+    await nameBox.fill("");
+    await nameBox.pressSequentially("てすと太郎", { delay: 20 });
+    await page.evaluate(() => refresh());  // 打っている途中に画面が更新されても、欄と文字が消えない
+    if ((await nameBox.inputValue()) !== "てすと太郎") problems.push("ハンドルネームを打っている途中で欄が消える・作り直される");
+    if (await page.evaluate(() => JSON.parse(recordJson()).name !== "てすと太郎")) problems.push("ハンドルネームが送る棋譜に入らない");
+    if (await page.locator("#recNameNote.bad").count()) problems.push("使える名前に注意が出たまま");
+    if (!(await page.locator("#recNameNote").isVisible())) problems.push("ハンドルネームを入れても「公開されます」の注意が出ない");
+  }
   await page.locator(sendBtn).click();
   if (!(await page.locator("#sentNote").isVisible())) problems.push("棋譜を送る画面を開いても「送信済み」と出ない");
   if (await page.locator("#recPop .share .primary, #result .share .primary").count()) problems.push("送信済みの対局に、目立つ「送る」ボタンが残る");

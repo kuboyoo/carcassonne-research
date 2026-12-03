@@ -28,7 +28,7 @@ title=${2:?PRのタイトル}
 body_file=${3:-}
 
 # 自動で入れてよいのは生成物だけ（重み・公開ページ・クイズ・コツ集の保留メモ・人から受け取った棋譜）
-AUTO_PATHS=${AUTO_PATHS:-'^(docs/|models/eval_champion\.(npy|json)$|data/puzzles\.json$|data/tips_blocked\.json$|data/human_games\.jsonl$)'}
+AUTO_PATHS=${AUTO_PATHS:-'^(docs/|models/eval_champion\.(npy|json)$|data/puzzles\.json$|data/tips_blocked\.json$|data/human_games\.jsonl$|data/human_game_names\.json$)'}
 CHECK_WORKFLOWS=${CHECK_WORKFLOWS:-"test.yml secret-scan.yml"}
 # 検査を待つ上限（秒）。空き待ち（queued）と、動き出してから（in_progress）を分けて数える。
 # 前は合わせて40分で、Actions の枠が詰まった夜に検査が44分空きを待ち、通る検査を時間切れにした（2026-11-30 Issue #311）。

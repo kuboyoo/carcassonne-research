@@ -6,6 +6,7 @@
     py scripts/human_games.py ingest-form --result 結果.json
                                                         # Google フォームの回答（公開 CSV）を取り込む（human-games.yml から毎朝）
     py scripts/human_games.py report                    # human_games.md・公開する棋譜 docs/human_games/・研究ノートの集計 human_findings.json を作り直す
+    py scripts/human_games.py hide-name --number 12 [--name 名前]  # ハンドルネームを消す（棋譜は残す。頼まれたとき）
     py scripts/human_games.py x-draft --title 題.txt --body 本文.md  # 10局ごとの X 投稿の下書き（human-games.yml が Issue に）
 
 棋譜は data/human_games.jsonl に1局1行でためる（形と検査は src/carcassonne/human_games.py）。
@@ -54,7 +55,10 @@ def cmd_add(a) -> int:
             print(f"{f}: 受け取れません: {e}")
             bad += 1
             continue
-        print(f"{f}: {'足しました' if hg.add(a.games, rec) else '同じ対局がもうあります'}")
+        added = hg.add(a.games, rec)
+        if added:
+            hg.set_name(a.games, rec, json.loads(text).get("name"))
+        print(f"{f}: {'足しました' if added else '同じ対局がもうあります'}")
     return 1 if bad else 0
 
 
@@ -104,7 +108,7 @@ def cmd_report(a) -> int:
     fast = Fast()
     sw = hg.swings(fast, games, w, top=20)
     text = hg.report_md(fast, games, w, sw)
-    write_public(games)
+    write_public(games, names=hg.load_names(a.games)["names"])
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(text, encoding="utf-8")
     print(f"{a.out} を書きました")
@@ -112,18 +116,24 @@ def cmd_report(a) -> int:
     return 0
 
 
-def write_public(games: list[dict], out: Path | None = None, download: Path | None = None) -> None:
+def write_public(
+    games: list[dict],
+    out: Path | None = None,
+    download: Path | None = None,
+    names: dict | None = None,
+) -> None:
     """公開する棋譜を、一覧と100局ずつのファイルに分けて書く（中身が同じファイルは書き換えない）。
 
-    全局を1つにまとめたダウンロード用のファイルも書く。
+    全局を1つにまとめたダウンロード用のファイルも書く（こちらはハンドルネームを入れない、匿名のデータ）。
+    一覧と再生用のファイルには、送った人が入れたハンドルネーム（names = {key: 名前}）を入れる。
     """
     out = out or PUBLIC
     download = download or DOWNLOAD
     rows = [json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in games]
     download.write_text("[" + ",\n".join(rows) + "]\n", encoding="utf-8")
     out.mkdir(parents=True, exist_ok=True)
-    files = {"index.json": hg.public_index(games)}
-    files.update({f"{i}.json": c for i, c in enumerate(hg.public_chunks(games))})
+    files = {"index.json": hg.public_index(games, names)}
+    files.update({f"{i}.json": c for i, c in enumerate(hg.public_chunks(games, names=names))})
     for name, data in files.items():
         text = json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
         f = out / name
@@ -192,6 +202,15 @@ def write_findings(games: list[dict], sw: list[dict], max_score: int = MAX_SCORE
     print(f"{FINDINGS} を書きました（採点待ち {s['pending']} 局）")
 
 
+def cmd_hide_name(a) -> int:
+    """ハンドルネームを消してほしいと頼まれたとき（棋譜は残し、名前だけ消す。公開ファイルも書き直す）。"""
+    games = hg.load(a.games)
+    done = hg.hide_names(a.games, games, set(a.number or ()), a.name)
+    write_public(games, names=hg.load_names(a.games)["names"])
+    print(f"名前を消した局: {done or 'なし'}")
+    return 0 if done else 1
+
+
 def cmd_x_draft(a) -> int:
     """区切り（10局ごと）の X 下書き。区切りに届いていなければ何も書かない（題も空）。"""
     from carcassonne import human_findings as hf
@@ -220,6 +239,10 @@ def main() -> int:
         "--result", required=True, help="結果（added・duplicate・invalid の数）を書く JSON"
     )
     p.set_defaults(func=cmd_ingest_form)
+    p = sub.add_parser("hide-name", help="ハンドルネームを消す（棋譜は残す）")
+    p.add_argument("--number", type=int, action="append", help="みんなの対局の番号（何度でも）")
+    p.add_argument("--name", help="この名前の局をすべて")
+    p.set_defaults(func=cmd_hide_name)
     p = sub.add_parser("x-draft")
     p.add_argument("--title", required=True, help="Issue の題を書くファイル（区切り前なら空）")
     p.add_argument("--body", required=True, help="Issue の本文を書くファイル")

@@ -276,6 +276,15 @@
   .share .pubnote { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
   .share .row { margin:6px 0 4px; flex-wrap:wrap; }
   .share button { min-height:36px; }
+  /* スマホの終局の窓では使い道路の説明を省き、ハンドルネームの欄を足しても「送る」ボタンをスクロールなしで見せる
+     （見出しの「任意」と公開・規約の注意は残す。PC 幅では今までどおり出す。2026-12-03 CI の英語版で送るボタンが画面外に） */
+  @media (max-width: 760px) { #recPop .share .intro { display:none; } }
+  .share .hrow { display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; }
+  .share label.handle { color:var(--ink); font-weight:600; }
+  .share #recName { flex:1 1 9em; min-width:0; max-width:16em; box-sizing:border-box; min-height:40px; font-size:16px; }
+  .share .hnote { display:block; margin-top:2px; font-size:12px; }
+  .share .hnote[hidden] { display:none; }
+  .share .hnote.bad { color:#b3261e; font-weight:600; }
   .share .sent { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
   /* 規則・サイト内リンクは右の欄の一番下にまとめる（PCでも得分・抽到的板塊を欄の上に出す） */
   #foot { order:10; margin-top:auto; padding-top:8px; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:4px; }
@@ -577,7 +586,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=50ca6aea55"></script>
 <script src="carcassonne_engine.js?v=11fe4fd458"></script>
-<script src="play_local.js?v=c9c125b5e1"></script>
+<script src="play_local.js?v=11fb0a4909"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -1659,7 +1668,7 @@ function refresh() {
   $("spMe").innerHTML = meepleIcons(G.supply[h], PCOL[h]); $("spAi").innerHTML = meepleIcons(G.supply[a], PCOL[a]);
   $("spMe").title = `米寶 ${G.supply[h]}`; $("spAi").title = `米寶 ${G.supply[a]}`;
   const mob = matchMedia("(max-width: 760px)").matches;
-  $("nameMe").textContent = isAva() ? sideName(h) : mob ? (G.replay ? "玩家" : G.name || "你") : `${G.replay ? "玩家" : G.name || "你"}（${h === 0 ? "先手、紅" : "後手、藍"}）`;
+  $("nameMe").textContent = isAva() ? sideName(h) : mob ? (G.replay ? G.name || "玩家" : G.name || "你") : `${G.replay ? G.name || "玩家" : G.name || "你"}（${h === 0 ? "先手、紅" : "後手、藍"}）`;
   $("nameAi").textContent = isAva() ? sideName(a) : NAME_AI;
   $("boxMe").style.borderLeftColor = PCOL[h]; $("boxAi").style.borderLeftColor = PCOL[a];
   $("boxMe").classList.toggle("turn", !G.over && G.player === h); $("boxAi").classList.toggle("turn", !G.over && G.player === a);
@@ -1955,10 +1964,51 @@ let recSeen = null;  // ふわっと出す動きは対局ごとに1回だけ
 function syncRecPop() {
   const box = $("recPop");
   const id = G && G.over && G.record && !G.replay ? recordId(G.record) : null;
-  if (!id) { box.hidden = true; box.innerHTML = ""; return; }
+  if (!id) { box.hidden = true; box.innerHTML = ""; recPopSig = null; return; }
   box.className = recSeen !== id ? "fresh" : ""; recSeen = id;
-  box.innerHTML = shareHtml(); box.hidden = false;
+  // 同じ対局・同じ送信状態なら書き直さない（ハンドルネームを打っている途中で欄が消えないように）
+  const sig = id + (sentVia(G.record) ? ":sent" : "");
+  if (sig === recPopSig && !box.hidden) return;
+  recPopSig = sig; box.innerHTML = shareHtml(); box.hidden = false; showHandleNote();
 }
+let recPopSig = null;
+// 任意のハンドルネーム（2026-12-03 satou「入れられると見返したとき面白い」）。空欄なら今までどおり匿名。
+// 入れた名前は「大家的對局」と再生に公開される。決まりは src/carcassonne/human_games.py の clean_name と同じで、
+// 受け取る側でも同じ検査をする（使えない名前の局は匿名で受け取る）。このブラウザに覚えて次の対局でも使う
+const HANDLE_KEY = "cc_handle", HANDLE_MAX = 16;
+const NG_EN = ["fuck", "fucker", "fucking", "shit", "bitch", "cunt", "nigger", "nigga", "faggot", "porn", "rape", "hitler", "nazi"];
+const NG_JA = ["\u6b7b\u306d", "\u6bba\u3059", "\u3061\u3093\u3053", "\u3061\u3093\u307d", "\u307e\u3093\u3053", "\u30bb\u30c3\u30af\u30b9", "\u30ec\u30a4\u30d7", "\u304d\u3061\u304c\u3044", "\u30ad\u30c1\u30ac\u30a4"];  // 訳すときに置き換わらないよう \u で書く（src/carcassonne/human_games.py の NG_JA と同じ）
+function cleanHandle(raw) {
+  let s = String(raw || "").normalize("NFKC").replace(/[\p{C}]/gu, c => /[ \t\n]/.test(c) ? c : "");
+  s = s.replace(/[<>&"'`]/g, "").replace(/\s+/g, " ").trim();
+  return Array.from(s).slice(0, HANDLE_MAX).join("").trim();
+}
+// 使えない名前なら理由の種類（"pii" メール・URL・電話番号・@、"ng" 不適切な言葉）、使えれば ""
+function handleProblem(s) {
+  if (!s) return "";
+  if (s.includes("@") || /(https?:|www\.|\.(com|net|org|jp|io|me|co|info|xyz)\b|:\/\/)/i.test(s) || /\d[\d\- ]{6,}\d/.test(s)) return "pii";
+  const words = s.toLowerCase().match(/[a-z]+/g) || [];
+  if (words.some(w => NG_EN.includes(w)) || NG_JA.some(w => s.includes(w))) return "ng";
+  return "";
+}
+function handleNow() { const s = cleanHandle(store.get(HANDLE_KEY)); return handleProblem(s) ? "" : s; }
+function showHandleNote() {
+  const inp = $("recName"), note = $("recNameNote");
+  if (!inp || !note) return;
+  const bad = handleProblem(cleanHandle(inp.value));
+  // 注意は名前を打ち始めたら（欄に入ったら）出す。空欄のままなら匿名なので、終局の窓を短く保つ
+  note.hidden = !inp.value.trim() && document.activeElement !== inp;
+  note.classList.toggle("bad", !!bad);
+  note.textContent = bad === "pii" ? "含有電子郵件、網址、電話號碼或 @ 的名稱無法使用。照目前內容將以匿名寄送。"
+    : bad === "ng" ? "這個名稱無法使用。照目前內容將以匿名寄送。"
+    : "填寫的暱稱會在「大家的對局」和棋譜重播中公開。請勿填寫真實姓名、電子郵件或社群帳號ID。";
+}
+document.addEventListener("focusin", e => { if (e.target.id === "recName") showHandleNote(); });
+document.addEventListener("input", e => {
+  if (e.target.id !== "recName") return;
+  store.set(HANDLE_KEY, e.target.value.slice(0, HANDLE_MAX * 2));
+  showHandleNote();
+});
 // 応援（Ko-fi）は終局の窓の下に控えめな1行。公開ページ（#home が出る版）だけ。✕ でその対局のあいだは關閉
 const KOFI_URL = "https://ko-fi.com/satouaaaaa";
 let kofiClosed = null;
@@ -2005,10 +2055,13 @@ function shareHtml(sent = sentVia(G && G.record)) {
       `只有在沒按送出就關閉時，才需要再開一次。不小心寄了兩次也沒關係，同一局只會算一局。</div>`;
   }
   const form = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">同意條款並寄送（不需帳號）</button>` : "";
-  return `<div class="share"><b>願意的話，請讓我們把棋譜用於研究（自由選擇）</b><br>我們會從人機對局中找出AI的弱點，用於訓練。不寄送也能照常對戰與重播。` +
-    `<p class="pubnote">寄送的棋譜會在 <a href="research/games.html" target="_blank" rel="noopener">大家的對局</a> 頁面公開，成為任何人都能觀看與使用的資料（CC BY 4.0）。不會顯示姓名，但之後無法刪除。寄送前請閱讀 <a href="terms.html" target="_blank" rel="noopener">使用條款與資料處理</a>。</p>` +
+  return `<div class="share"><b>願意的話，請讓我們把棋譜用於研究（自由選擇）</b><span class="intro"><br>我們會從人機對局中找出AI的弱點，用於訓練。不寄送也能照常對戰與重播。</span>` +
+    `<p class="pubnote">寄送的棋譜會在 <a href="research/games.html" target="_blank" rel="noopener">大家的對局</a> 頁面公開，成為任何人都能觀看與使用的資料（CC BY 4.0）。對局之後無法刪除。寄送前請閱讀 <a href="terms.html" target="_blank" rel="noopener">使用條款與資料處理</a>。</p>` +
+    `<div class="hrow"><label class="handle" for="recName">暱稱（選填）</label>` +
+    `<input id="recName" type="text" maxlength="${HANDLE_MAX}" autocomplete="nickname" placeholder="留空即匿名" value="${cleanHandle(store.get(HANDLE_KEY))}"></div>` +
+    `<span class="hnote" id="recNameNote" aria-live="polite" hidden></span>` +
     `<div class="row">${form}<button type="button" id="btnSendRec">同意條款並透過 GitHub 寄送</button><button type="button" id="btnSaveRec">存成檔案</button></div>` +
-    `<details class="fine"><summary>寄送內容與方式</summary>寄送的只有牌堆順序、每一手、得分與AI強度，不含你的名字。請在開啟的畫面確認內容，再按送出按鈕。` +
+    `<details class="fine"><summary>寄送內容與方式</summary>寄送的只有牌堆順序、每一手、得分與AI強度，以及有填寫時的暱稱。請在開啟的頁面確認內容，再按寄送按鈕。` +
     (REC_FORM ? `「同意條款並寄送」使用 Google 表單，不需要帳號，也不需要電子郵件地址。` : "") +
     `透過 GitHub 寄送時，棋譜與你的帳號名稱會公開。存成檔案則不會寄出，只留在你的裝置上。</details></div>`;
 }
@@ -2016,7 +2069,8 @@ const REC_FORM = window.PLAY_DATA ? window.PLAY_DATA.form : null;
 function recordFormUrl() { return `${REC_FORM.url}?usp=pp_url&${REC_FORM.entry}=${encodeURIComponent(recordJson())}`; }
 // 棋譜の送り先（Issue の画面を内容入りで開く。受け取りは .github/workflows/human-games.yml）
 const REC_REPO = "https://github.com/satou-aaaaa/carcassonne-research";
-function recordJson() { return JSON.stringify(G.record); }
+// 送る棋譜。ハンドルネームを入れていれば "name" を足す（受け取る側は棋譜と別のファイルに置く）
+function recordJson() { const name = handleNow(); return JSON.stringify(name ? {...G.record, name} : G.record); }
 function recordIssueUrl() {
   const r = G.record, h = r.human_seat, a = 1 - h;
   const title = `[棋譜] ${r.scores[h]} − ${r.scores[a]}（AI：${r.level}）`;
@@ -2186,7 +2240,7 @@ async function replayOpen(record, ply) {
 function isAva() { return !!(G && G.replay && G.replay.ava); }
 function sideName(p) {
   if (isAva()) return p === 0 ? "先手（紅）" : "後手（藍）";
-  return p === G.human_seat ? (G.replay ? "玩家" : "你") : "AI";
+  return p === G.human_seat ? (G.replay ? G.name || "玩家" : "你") : "AI";
 }
 // 強さの名前の短い形（「最強（…）」の括弧の中を省く）
 function levelShort(k) { return String(LEVELS[k] || k).split(/[\uFF08(]/)[0].trim(); }

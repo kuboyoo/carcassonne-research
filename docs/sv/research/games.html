@@ -215,12 +215,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <a class="sub" href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/data/human_games.jsonl">Källfil (GitHub, ett parti per rad)</a>
   </div>
   <p class="note">Format för ett parti: <code>v</code> version (1), <code>deck</code> brickordning (grundspelets 71 brickor utom startbrickan, som brickans typnummer), <code>moves</code> drag [x, y, vridning, meepleplats (−1 för ingen)], <code>human_seat</code> människans plats (0 först, 1 tvåa), <code>level</code> AI-nivå, <code>ai</code> AI-version, <code>coach</code> nybörjarläge, <code>hints</code> antal tips, <code>undos</code> antal ångringar, <code>scores</code> slutpoäng [första, andra]. Brickornas typnummer följer ordningen i <a href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/data/tiles.json">data/tiles.json</a> (från 0). Protokoll raderas aldrig, och en veckovis säkerhetskopia sparas också på annat håll (en GitHub Release).</p>
-  <p class="note">Läs <a href="../terms.html">Användarvillkor och data</a> innan du skickar. Partier du skickar publiceras och kan inte tas bort i efterhand.</p>
+  <p class="note">Läs <a href="../terms.html">Användarvillkor och data</a> innan du skickar. Partier du skickar publiceras och kan inte tas bort i efterhand. Bara ett smeknamn kan tas bort på begäran.</p>
 </section>
 
 <section id="how">
   <h2>Skicka ett parti och spela upp dina egna</h2>
-  <p>När du spelat klart ett parti på spelsidan visar resultatpanelen en knapp för att skicka partiprotokollet (inget konto behövs). Protokollen kontrolleras mot reglerna och läggs till i listan varje morgon. Bara brickordningen, dragen, poängen och AI-nivån skickas; inga namn.</p>
+  <p>När du spelat klart ett parti på spelsidan visar resultatpanelen en knapp för att skicka partiprotokollet (inget konto behövs). Protokollen kontrolleras mot reglerna och läggs till i listan varje morgon. Bara brickordningen, dragen, poängen och AI-nivån skickas, plus ett smeknamn bara om du skriver ett. Tomt betyder anonymt; bara partier med smeknamn visar det i listan och i uppspelningar.</p>
   <p>Att skicka är helt frivilligt. Utan att skicka något kan du ändå spela och spela upp dina egna partier som förut.</p>
   <p>Du kan spela upp dina egna partier utan att skicka dem, via "Spela upp ett parti" på spelsidan (webbläsaren sparar dina 20 senaste partier). Använd "Kopiera uppspelningslänk" för att visa ett parti för en vän.</p>
   <p>Med ”🔁 Spela med denna hög” på uppspelningsskärmen spelar du själv mot AI:n med samma brickordning som i det partiet. Jämför hur den andra spelade med vad du skulle göra, utan dragtur.</p>

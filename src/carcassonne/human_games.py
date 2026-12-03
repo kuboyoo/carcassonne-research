@@ -9,7 +9,9 @@ Issue の画面が開き、本人が見てから送信する）。Issue は .git
     {"v": 1, "deck": [71枚の種別index], "moves": [[x, y, 向き, 断片(-1=なし)], ...],
      "human_seat": 0|1, "level": "strong"|"standard"|"greedy"|"deep", "ai": "gen1144",
      "coach": bool, "hints": int, "undos": int, "scores": [先手, 後手]}
-名前などの個人情報は入れない（受け取っても捨てる）。山札は乱数の種ではなく並びそのものを持つ
+名前などの個人情報は棋譜には入れない（受け取っても捨てる）。任意のハンドルネーム（"name"）だけは、
+`clean_name` で検査してから棋譜とは別のファイル（data/human_game_names.json、`names_path`）に置き、
+「みんなの対局」と再生で見せる（2026-12-03 satou「ハンドルネームを入れられると見返したとき面白い」）。山札は乱数の種ではなく並びそのものを持つ
 （ブラウザ版と Python 版では山札の混ぜ方が違うため）。
 
 使い道:
@@ -23,6 +25,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import unicodedata
 from collections import Counter
 from pathlib import Path
 
@@ -36,6 +39,105 @@ from .tiles import TileSet, load_tileset
 VERSION = 1
 MARK = "carcassonne-game-record"  # Issue の本文に入れる目印（ワークフローはこれで棋譜の Issue を見分ける）
 LEVELS = ("strong", "standard", "greedy", "deep")
+
+
+NAME_MAX = 16  # ハンドルネームの長さの上限（文字数）。web/play.html の HANDLE_MAX と同じ
+# ハンドルネームに使わせない言葉。英語は単語として（Yoshitaka の shit などを誤って止めない）、日本語は部分一致で見る。
+# 漏れは頼まれたら hide_names で消す（web/play.html の NG_EN・NG_JA と同じ）
+NG_EN = (
+    "fuck",
+    "fucker",
+    "fucking",
+    "shit",
+    "bitch",
+    "cunt",
+    "nigger",
+    "nigga",
+    "faggot",
+    "porn",
+    "rape",
+    "hitler",
+    "nazi",
+)
+NG_JA = ("死ね", "殺す", "ちんこ", "ちんぽ", "まんこ", "セックス", "レイプ", "きちがい", "キチガイ")
+_EMAIL = re.compile(r"[^\s@]+@[^\s@]+\.[^\s@]+")
+_URL = re.compile(r"(https?:|www\.|\.(com|net|org|jp|io|me|co|info|xyz)\b|://)", re.IGNORECASE)
+_PHONE = re.compile(r"\d[\d\- ]{6,}\d")
+
+
+def clean_name(raw) -> str | None:
+    """任意のハンドルネームを整える。空・使えない名前は None（その局は今までどおり匿名で受け取る）。
+
+    NFKC にそろえ、制御文字・見えない文字（ゼロ幅・左右の向きを変える文字）を除き、空白を1つにまとめる。
+    メールアドレス・URL・電話番号・@ を含むもの（個人情報や SNS の ID を出さないため）、不適切な言葉は使わせない。
+    長さは NAME_MAX 文字まで（それより長ければ切る）。web/play.html の handleProblem と同じ決まり。
+    """
+    if not isinstance(raw, str):
+        return None
+    s = unicodedata.normalize("NFKC", raw)
+    s = "".join(c for c in s if unicodedata.category(c)[0] != "C" or c in " \t\n")
+    s = re.sub(
+        r"[<>&\"'`]", "", s
+    )  # 表示では必ずエスケープするが、念のため HTML に効く記号は落とす
+    s = re.sub(r"\s+", " ", s).strip()[:NAME_MAX].strip()
+    if not s or "@" in s or _EMAIL.search(s) or _URL.search(s) or _PHONE.search(s):
+        return None
+    if set(re.findall(r"[a-z]+", s.lower())) & set(NG_EN) or any(w in s for w in NG_JA):
+        return None
+    return s
+
+
+def names_path(games_path: str | Path) -> Path:
+    """ハンドルネームの置き場所（棋譜のファイルと同じフォルダの human_game_names.json）。"""
+    return Path(games_path).with_name("human_game_names.json")
+
+
+def load_names(games_path: str | Path) -> dict:
+    """{"names": {key: ハンドルネーム}, "hidden": [名前を消した key]} を読む。"""
+    p = names_path(games_path)
+    d = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    return {"names": dict(d.get("names") or {}), "hidden": list(d.get("hidden") or [])}
+
+
+def save_names(games_path: str | Path, d: dict) -> None:
+    p = names_path(games_path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    out = {"names": dict(sorted(d["names"].items())), "hidden": sorted(set(d["hidden"]))}
+    p.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def set_name(games_path: str | Path, rec: dict, raw) -> str | None:
+    """受け取った局にハンドルネームを付ける（検査を通ったときだけ。名前を消した局には付け直さない）。"""
+    name = clean_name(raw)
+    if not name:
+        return None
+    d = load_names(games_path)
+    k = key(rec)
+    if k in d["hidden"]:
+        return None
+    d["names"][k] = name
+    save_names(games_path, d)
+    return name
+
+
+def hide_names(
+    games_path: str | Path, games: list[dict], numbers=(), name: str | None = None
+) -> list[int]:
+    """ハンドルネームを消す（棋譜は残す）。numbers は「みんなの対局」の番号（1始まり）、name はその名前の局すべて。
+
+    消した局の key は hidden に残し、同じ局が送り直されても名前を付け直さない。消した局の番号を返す。
+    """
+    d = load_names(games_path)
+    target = clean_name(name) if name else None
+    done = []
+    for i, r in enumerate(games, start=1):
+        k = key(r)
+        if i in numbers or (target and d["names"].get(k) == target):
+            d["names"].pop(k, None)
+            d["hidden"].append(k)
+            done.append(i)
+    save_names(games_path, d)
+    return done
 
 
 def human_won(scores: list[int], seat: int) -> bool:
@@ -130,30 +232,37 @@ def _raw_key(obj) -> str | None:
         return None
 
 
-def public_index(games: list[dict]) -> list[list]:
+def public_index(games: list[dict], names: dict | None = None) -> list[list]:
     """「みんなの対局」の一覧に要る分だけの軽い表（1局1行）。棋譜の本体は `public_chunks` に分けて置く。
 
     1行は [強さ, 人の席, 人の得点, AIの得点, 手数, 初心者モード・ヒント・待ったの有無(0/1)]。
+    ハンドルネームのある局だけ、7つ目にその名前を足す（names は {key: 名前}）。
     """
+    names = names or {}
     out = []
     for r in games:
         h = r["human_seat"]
         assisted = r["coach"] or r["hints"] > 0 or r["undos"] > 0
-        out.append(
-            [r["level"], h, r["scores"][h], r["scores"][1 - h], len(r["moves"]), int(assisted)]
-        )
+        row = [r["level"], h, r["scores"][h], r["scores"][1 - h], len(r["moves"]), int(assisted)]
+        name = names.get(key(r))
+        out.append(row + [name] if name else row)
     return out
 
 
 CHUNK = 100  # 公開する棋譜を何局ずつのファイルに分けるか（再生は1ファイルだけ読む）
 
 
-def public_chunks(games: list[dict], size: int = CHUNK) -> list[list[dict]]:
+def public_chunks(
+    games: list[dict], size: int = CHUNK, names: dict | None = None
+) -> list[list[dict]]:
     """棋譜を size 局ずつに分ける。n 局目（1始まり）は (n-1)//size 番目のファイルの (n-1)%size 番目。
 
     局は後ろに足されるだけなので、新しい局が届いても書き換わるのは最後のファイルだけ。
+    ハンドルネームのある局には "name" を足す（再生でその名前を見せる）。
     """
-    return [games[i : i + size] for i in range(0, len(games), size)]
+    names = names or {}
+    out = [{**r, "name": names[key(r)]} if key(r) in names else r for r in games]
+    return [out[i : i + size] for i in range(0, len(out), size)]
 
 
 def from_issue_body(body: str) -> dict:
@@ -369,7 +478,12 @@ def ingest_rows(texts, path: str | Path, ts: TileSet | None = None) -> dict:
             out["invalid"] += 1
             out["errors"].append(f"{row}件目: {e}"[:200])  # 黙って捨てない（ジョブの要約に出す）
             continue
-        out["added" if add(path, rec, known) else "duplicate"] += 1
+        if add(path, rec, known):
+            out["added"] += 1
+            if set_name(path, rec, obj.get("name")):
+                out["named"] = out.get("named", 0) + 1
+        else:
+            out["duplicate"] += 1
     return out
 
 
@@ -432,11 +546,13 @@ def late_rows(
 def ingest_issue(body: str, path: str | Path, ts: TileSet | None = None) -> tuple[str, str]:
     """Issue の本文の棋譜を検査して足す。(結果, 知らせる文) を返す。結果は added / duplicate / invalid。"""
     try:
-        rec = normalize(from_issue_body(body), ts)
+        obj = from_issue_body(body)
+        rec = normalize(obj, ts)
     except RecordError as e:
         return "invalid", f"棋譜として受け取れませんでした: {e}"
     if not add(path, rec):
         return "duplicate", "同じ対局の棋譜はもう受け取っています。ありがとうございます。"
+    set_name(path, rec, obj.get("name"))
     h = rec["human_seat"]
     d = rec["scores"][h] - rec["scores"][1 - h]
     return "added", (

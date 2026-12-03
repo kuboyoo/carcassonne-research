@@ -215,12 +215,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <a class="sub" href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/data/human_games.jsonl">Kildefil (GitHub, ett parti per linje)</a>
   </div>
   <p class="note">Formatet for ett parti: <code>v</code> versjon (1), <code>deck</code> brikkerekkefølge (de 71 brikkene i grunnspillet utenom startbrikken, som brikketypenumre), <code>moves</code> trekk [x, y, rotasjon, følgesvennplass (−1 for ingen)], <code>human_seat</code> menneskets plass (0 først, 1 som nr. 2), <code>level</code> KI-nivå, <code>ai</code> KI-versjon, <code>coach</code> nybegynnermodus, <code>hints</code> antall tips, <code>undos</code> antall angringer, <code>scores</code> sluttpoeng [startspiller, andrespiller]. Brikketypenumrene følger rekkefølgen i <a href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/data/tiles.json">data/tiles.json</a> (fra 0). Partier slettes aldri, og en ukentlig sikkerhetskopi lagres også et annet sted (en GitHub Release).</p>
-  <p class="note">Les <a href="../terms.html">Vilkår for bruk og data</a> før du sender inn. Partier du sender inn, blir publisert og kan ikke fjernes senere.</p>
+  <p class="note">Les <a href="../terms.html">Vilkår for bruk og data</a> før du sender inn. Partier du sender inn, blir publisert og kan ikke fjernes senere. Bare et kallenavn kan fjernes på forespørsel.</p>
 </section>
 
 <section id="how">
   <h2>Sende inn et parti og spille av dine egne</h2>
-  <p>Når du er ferdig med et parti på spillesiden, viser resultatpanelet en knapp for å sende inn partiet (ingen konto nødvendig). Partiene kontrolleres mot reglene og legges til i denne listen hver morgen. Bare brikkerekkefølgen, trekkene, poengene og KI-nivået sendes; ingen navn.</p>
+  <p>Når du er ferdig med et parti på spillesiden, viser resultatpanelet en knapp for å sende inn partiet (ingen konto nødvendig). Partiene kontrolleres mot reglene og legges til i denne listen hver morgen. Bare brikkerekkefølgen, trekkene, poengene og KI-nivået sendes, pluss et kallenavn bare hvis du skriver et. Tomt betyr anonymt; bare partier med kallenavn viser det i denne listen og i avspillinger.</p>
   <p>Innsending er helt frivillig. Uten å sende noe kan du fortsatt spille og spille av dine egne partier som før.</p>
   <p>Du kan spille av dine egne partier uten å sende dem inn, fra "Spill av et parti" på spillesiden (denne nettleseren tar vare på de 20 siste partiene dine). Bruk "Kopier avspillingslenke" for å vise et parti til en venn.</p>
   <p>Med «🔁 Spill med denne bunken» på avspillingsskjermen spiller du selv mot KI-en med samme brikkerekkefølge som det partiet. Sammenlign hvordan den andre spilte med hva du ville gjort, uten trekkflaks.</p>

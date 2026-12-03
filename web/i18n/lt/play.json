@@ -106,7 +106,7 @@
  "[棋譜] ${r.scores[h]} − ${r.scores[a]}（AI: ${r.level}）": "[Partijos įrašas] ${r.scores[h]} − ${r.scores[a]} (DI: ${r.level})",
  "規約に同意して送る（アカウント不要）": "Sutikti su sąlygomis ir siųsti (paskyros nereikia)",
  "規約に同意してGitHubで送る": "Sutikti su sąlygomis ir siųsti per GitHub",
- "送るのは山札・指し手・得点・AIの強さだけで、名前は入りません。開いた画面で内容を確かめ、送信ボタンを押すと届きます。": "Siunčiama tik plytelių tvarka, ėjimai, taškai ir DI lygis; jūsų vardas neįtraukiamas. Patikrinkite turinį atsivėrusiame puslapyje ir paspauskite jo pateikimo mygtuką.",
+ "送るのは山札・指し手・得点・AIの強さと、入れたときだけハンドルネームです。開いた画面で内容を確かめ、送信ボタンを押すと届きます。": "Siunčiama tik plytelių tvarka, ėjimai, taškai ir DI lygis, taip pat slapyvardis, jei jį įvedate. Patikrinkite turinį atsivėrusiame puslapyje ir ten paspauskite siuntimo mygtuką.",
  "「規約に同意して送る」は Google フォームで、アカウントもメールアドレスも要りません。": " „Sutikti su sąlygomis ir siųsti“ naudoja Google Form: paskyros ar el. pašto adreso nereikia.",
  "GitHub で送ると、棋譜とアカウント名が公開されます。ファイルは送らずに手元に残せます。": " Siunčiant per GitHub partijos įrašas ir jūsų paskyros vardas tampa vieši. Išsaugojus kaip failą, jis lieka jūsų įrenginyje ir niekas nesiunčiama.",
  "終わった対局や保存した棋譜を、一手ずつ再生する": "Peržiūrėti baigtą partiją ar išsaugotą įrašą ėjimas po ėjimo",
@@ -142,7 +142,7 @@
  "\\n対戦ページで指した対局の棋譜です。AIの学習と弱点探しに使ってください。\\n送った棋譜は「みんなの対局」ページ（https://satou-aaaaa.github.io/carcassonne-research/research/games.html）で公開され、CC BY 4.0 で誰でも使えるデータになります。利用規約（https://satou-aaaaa.github.io/carcassonne-research/terms.html）に同意して送ります。\\n\\n": "\\nPartijos įrašas iš žaidimo puslapio, skirtas DI mokymui ir jo silpnųjų vietų paieškai.\\nAtsiųsti įrašai skelbiami puslapyje „Žaidėjų partijos“ (https://satou-aaaaa.github.io/carcassonne-research/lt/research/games.html) kaip duomenys, kuriuos kiekvienas gali naudoti pagal CC BY 4.0. Siunčiu šį įrašą sutikdamas su sąlygomis (https://satou-aaaaa.github.io/carcassonne-research/lt/terms.html).\\n\\n",
  "送った棋譜は": "Atsiųstos partijos skelbiamos puslapyje",
  "みんなの対局": "Žaidėjų partijos",
- "のページで公開され、誰でも見て使えるデータ（CC BY 4.0）になります。名前は出ませんが、あとから消すことはできません。送る前に": "ir tampa duomenimis, kuriuos kiekvienas gali matyti ir naudoti (CC BY 4.0). Vardai nerodomi, bet partijų vėliau pašalinti negalima. Prieš siųsdami perskaitykite",
+ "のページで公開され、誰でも見て使えるデータ（CC BY 4.0）になります。棋譜はあとから消せません。送る前に": "ir tampa duomenimis, kuriuos kiekvienas gali matyti ir naudoti (CC BY 4.0). Partijų vėliau pašalinti negalima. Prieš siųsdami perskaitykite",
  "利用規約・データの扱い": "naudojimo sąlygas ir duomenų politiką",
  "を読んでください。": ".",
  "形勢: 人から見た見込みの点差（今終わったら）。押すとその手へ": "Balansas: numatomas žmogaus skirtumas (jei partija baigtųsi dabar). Bakstelėkite, kad pereitumėte prie to ėjimo",
@@ -307,5 +307,10 @@
  "ミープルを置かずに手番を終える（Enter）": "Baigti ėjimą be žmogeliuko (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Bakstelėkite apskritimą, kur norite žmogeliuko. Be žmogeliuko: „Nėra“",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Nėra, Esc: atgal)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Pasukite ⟳ mygtuku arba bakstelėdami plytelę, tada ✓ Patvirtinti${keys}"
+ "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Pasukite ⟳ mygtuku arba bakstelėdami plytelę, tada ✓ Patvirtinti${keys}",
+ "ハンドルネーム（任意）": "Slapyvardis (nebūtina)",
+ "空欄なら匿名": "Tuščia – anonimiškai",
+ "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "Įvestas vardas skelbiamas „Žaidėjų partijose“ ir peržiūrose. Neįveskite tikrojo vardo, el. pašto ar socialinių tinklų ID.",
+ "メールアドレス・URL・電話番号・@ を含む名前は使えません。このままだと匿名で送ります。": "Vardo su el. pašto adresu, URL, telefono numeriu ar @ naudoti negalima. Tokiu atveju partija bus išsiųsta anonimiškai.",
+ "この名前は使えません。このままだと匿名で送ります。": "Šio vardo naudoti negalima. Tokiu atveju partija bus išsiųsta anonimiškai."
 }

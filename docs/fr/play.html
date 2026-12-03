@@ -276,6 +276,15 @@
   .share .pubnote { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
   .share .row { margin:6px 0 4px; flex-wrap:wrap; }
   .share button { min-height:36px; }
+  /* スマホのFin de partieの窓では使いRouteの説明を省き、ハンドルネームの欄を足しても「送る」ボタンをスクロールなしで見せる
+     （見出しの「任意」と公開・規約の注意は残す。PC 幅では今までどおり出す。2026-12-03 CI の英語版で送るボタンが画面外に） */
+  @media (max-width: 760px) { #recPop .share .intro { display:none; } }
+  .share .hrow { display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; }
+  .share label.handle { color:var(--ink); font-weight:600; }
+  .share #recName { flex:1 1 9em; min-width:0; max-width:16em; box-sizing:border-box; min-height:40px; font-size:16px; }
+  .share .hnote { display:block; margin-top:2px; font-size:12px; }
+  .share .hnote[hidden] { display:none; }
+  .share .hnote.bad { color:#b3261e; font-weight:600; }
   .share .sent { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
   /* Règles・サイト内リンクは右の欄の一番下にまとめる（PCでもScore・Tuile piochéeを欄の上に出す） */
   #foot { order:10; margin-top:auto; padding-top:8px; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:4px; }
@@ -577,7 +586,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=7829b0d07a"></script>
 <script src="carcassonne_engine.js?v=11fe4fd458"></script>
-<script src="play_local.js?v=ef10070396"></script>
+<script src="play_local.js?v=32501a1b13"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -1659,7 +1668,7 @@ function refresh() {
   $("spMe").innerHTML = meepleIcons(G.supply[h], PCOL[h]); $("spAi").innerHTML = meepleIcons(G.supply[a], PCOL[a]);
   $("spMe").title = `meeples ${G.supply[h]}`; $("spAi").title = `meeples ${G.supply[a]}`;
   const mob = matchMedia("(max-width: 760px)").matches;
-  $("nameMe").textContent = isAva() ? sideName(h) : mob ? (G.replay ? "Humain" : G.name || "Vous") : `${G.replay ? "Humain" : G.name || "Vous"} (${h === 0 ? "premier, rouge" : "second, bleu"})`;
+  $("nameMe").textContent = isAva() ? sideName(h) : mob ? (G.replay ? G.name || "Humain" : G.name || "Vous") : `${G.replay ? G.name || "Humain" : G.name || "Vous"} (${h === 0 ? "premier, rouge" : "second, bleu"})`;
   $("nameAi").textContent = isAva() ? sideName(a) : NAME_AI;
   $("boxMe").style.borderLeftColor = PCOL[h]; $("boxAi").style.borderLeftColor = PCOL[a];
   $("boxMe").classList.toggle("turn", !G.over && G.player === h); $("boxAi").classList.toggle("turn", !G.over && G.player === a);
@@ -1955,10 +1964,51 @@ let recSeen = null;  // ふわっと出す動きは対局ごとに1回だけ
 function syncRecPop() {
   const box = $("recPop");
   const id = G && G.over && G.record && !G.replay ? recordId(G.record) : null;
-  if (!id) { box.hidden = true; box.innerHTML = ""; return; }
+  if (!id) { box.hidden = true; box.innerHTML = ""; recPopSig = null; return; }
   box.className = recSeen !== id ? "fresh" : ""; recSeen = id;
-  box.innerHTML = shareHtml(); box.hidden = false;
+  // 同じ対局・同じ送信状態なら書き直さない（ハンドルネームを打っている途中で欄が消えないように）
+  const sig = id + (sentVia(G.record) ? ":sent" : "");
+  if (sig === recPopSig && !box.hidden) return;
+  recPopSig = sig; box.innerHTML = shareHtml(); box.hidden = false; showHandleNote();
 }
+let recPopSig = null;
+// 任意のハンドルネーム（2026-12-03 satou「入れられると見返したとき面白い」）。空欄なら今までどおり匿名。
+// 入れた名前は「Parties des joueurs」と再生に公開される。決まりは src/carcassonne/human_games.py の clean_name と同じで、
+// 受け取る側でも同じ検査をする（使えない名前の局は匿名で受け取る）。このブラウザに覚えて次の対局でも使う
+const HANDLE_KEY = "cc_handle", HANDLE_MAX = 16;
+const NG_EN = ["fuck", "fucker", "fucking", "shit", "bitch", "cunt", "nigger", "nigga", "faggot", "porn", "rape", "hitler", "nazi"];
+const NG_JA = ["\u6b7b\u306d", "\u6bba\u3059", "\u3061\u3093\u3053", "\u3061\u3093\u307d", "\u307e\u3093\u3053", "\u30bb\u30c3\u30af\u30b9", "\u30ec\u30a4\u30d7", "\u304d\u3061\u304c\u3044", "\u30ad\u30c1\u30ac\u30a4"];  // 訳すときに置き換わらないよう \u で書く（src/carcassonne/human_games.py の NG_JA と同じ）
+function cleanHandle(raw) {
+  let s = String(raw || "").normalize("NFKC").replace(/[\p{C}]/gu, c => /[ \t\n]/.test(c) ? c : "");
+  s = s.replace(/[<>&"'`]/g, "").replace(/\s+/g, " ").trim();
+  return Array.from(s).slice(0, HANDLE_MAX).join("").trim();
+}
+// 使えない名前なら理由の種類（"pii" メール・URL・電話番号・@、"ng" 不適切な言葉）、使えれば ""
+function handleProblem(s) {
+  if (!s) return "";
+  if (s.includes("@") || /(https?:|www\.|\.(com|net|org|jp|io|me|co|info|xyz)\b|:\/\/)/i.test(s) || /\d[\d\- ]{6,}\d/.test(s)) return "pii";
+  const words = s.toLowerCase().match(/[a-z]+/g) || [];
+  if (words.some(w => NG_EN.includes(w)) || NG_JA.some(w => s.includes(w))) return "ng";
+  return "";
+}
+function handleNow() { const s = cleanHandle(store.get(HANDLE_KEY)); return handleProblem(s) ? "" : s; }
+function showHandleNote() {
+  const inp = $("recName"), note = $("recNameNote");
+  if (!inp || !note) return;
+  const bad = handleProblem(cleanHandle(inp.value));
+  // 注意は名前を打ち始めたら（欄に入ったら）出す。空欄のままなら匿名なので、Fin de partieの窓を短く保つ
+  note.hidden = !inp.value.trim() && document.activeElement !== inp;
+  note.classList.toggle("bad", !!bad);
+  note.textContent = bad === "pii" ? "Un nom contenant une adresse e-mail, une URL, un numéro de téléphone ou @ n’est pas accepté. En l’état, la partie sera envoyée anonymement."
+    : bad === "ng" ? "Ce nom n’est pas accepté. En l’état, la partie sera envoyée anonymement."
+    : "Le nom saisi est publié dans « Parties des joueurs » et dans les relectures. N’indiquez pas votre vrai nom, votre e-mail ni un identifiant de réseau social.";
+}
+document.addEventListener("focusin", e => { if (e.target.id === "recName") showHandleNote(); });
+document.addEventListener("input", e => {
+  if (e.target.id !== "recName") return;
+  store.set(HANDLE_KEY, e.target.value.slice(0, HANDLE_MAX * 2));
+  showHandleNote();
+});
 // 応援（Ko-fi）はFin de partieの窓の下に控えめな1行。公開ページ（#home が出る版）だけ。✕ でその対局のあいだはFermer
 const KOFI_URL = "https://ko-fi.com/satouaaaaa";
 let kofiClosed = null;
@@ -2005,10 +2055,13 @@ function shareHtml(sent = sentVia(G && G.record)) {
       `Ne la rouvrez que si vous l’avez fermée sans envoyer. Si vous l’envoyez deux fois par erreur, pas de souci : la même partie n’est comptée qu’une fois.</div>`;
   }
   const form = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">Accepter les conditions et envoyer (sans compte)</button>` : "";
-  return `<div class="share"><b>Si vous le voulez bien, laissez-nous utiliser votre partie pour la recherche (facultatif)</b><br>Les parties contre des humains nous aident à trouver les faiblesses de l’IA et à l’entraîner. Sans rien envoyer, vous pouvez toujours jouer et revoir vos parties comme avant.` +
-    `<p class="pubnote">Les parties envoyées sont publiées sur la page <a href="research/games.html" target="_blank" rel="noopener">Parties des joueurs</a> et deviennent des données que tout le monde peut voir et utiliser (CC BY 4.0). Aucun nom n’apparaît, mais une partie ne peut pas être retirée ensuite. Avant d’envoyer, merci de lire les <a href="terms.html" target="_blank" rel="noopener">Conditions d’utilisation et données</a>.</p>` +
+  return `<div class="share"><b>Si vous le voulez bien, laissez-nous utiliser votre partie pour la recherche (facultatif)</b><span class="intro"><br>Les parties contre des humains nous aident à trouver les faiblesses de l’IA et à l’entraîner. Sans rien envoyer, vous pouvez toujours jouer et revoir vos parties comme avant.</span>` +
+    `<p class="pubnote">Les parties envoyées sont publiées sur la page <a href="research/games.html" target="_blank" rel="noopener">Parties des joueurs</a> et deviennent des données que tout le monde peut voir et utiliser (CC BY 4.0). Une partie ne peut pas être retirée ensuite. Avant d’envoyer, merci de lire les <a href="terms.html" target="_blank" rel="noopener">Conditions d’utilisation et données</a>.</p>` +
+    `<div class="hrow"><label class="handle" for="recName">Pseudo (facultatif)</label>` +
+    `<input id="recName" type="text" maxlength="${HANDLE_MAX}" autocomplete="nickname" placeholder="Vide = anonyme" value="${cleanHandle(store.get(HANDLE_KEY))}"></div>` +
+    `<span class="hnote" id="recNameNote" aria-live="polite" hidden></span>` +
     `<div class="row">${form}<button type="button" id="btnSendRec">Accepter les conditions et envoyer via GitHub</button><button type="button" id="btnSaveRec">Enregistrer dans un fichier</button></div>` +
-    `<details class="fine"><summary>Ce qui est envoyé, et comment</summary>Seuls l’ordre des tuiles, les coups, les scores et le niveau de l’IA sont envoyés ; votre nom n’est pas inclus. Vérifiez le contenu sur la page qui s’ouvre, puis appuyez sur son bouton d’envoi.` +
+    `<details class="fine"><summary>Ce qui est envoyé, et comment</summary>Seuls l’ordre des tuiles, les coups, les scores et le niveau de l’IA sont envoyés, plus un pseudo si vous en saisissez un. Vérifiez le contenu sur la page qui s’ouvre, puis appuyez sur son bouton d’envoi.` +
     (REC_FORM ? ` « Accepter les conditions et envoyer » utilise un formulaire Google : ni compte ni adresse e-mail nécessaires.` : "") +
     ` L’envoi via GitHub rend publics l’enregistrement et le nom de votre compte. L’enregistrement dans un fichier le garde sur votre appareil sans rien envoyer.</details></div>`;
 }
@@ -2016,7 +2069,8 @@ const REC_FORM = window.PLAY_DATA ? window.PLAY_DATA.form : null;
 function recordFormUrl() { return `${REC_FORM.url}?usp=pp_url&${REC_FORM.entry}=${encodeURIComponent(recordJson())}`; }
 // Coupsの送り先（Issue の画面を内容入りで開く。受け取りは .github/workflows/human-games.yml）
 const REC_REPO = "https://github.com/satou-aaaaa/carcassonne-research";
-function recordJson() { return JSON.stringify(G.record); }
+// 送るCoups。ハンドルネームを入れていれば "name" を足す（受け取る側はCoupsと別のファイルに置く）
+function recordJson() { const name = handleNow(); return JSON.stringify(name ? {...G.record, name} : G.record); }
 function recordIssueUrl() {
   const r = G.record, h = r.human_seat, a = 1 - h;
   const title = `[Partie] ${r.scores[h]} − ${r.scores[a]} (IA : ${r.level})`;
@@ -2186,7 +2240,7 @@ async function replayOpen(record, ply) {
 function isAva() { return !!(G && G.replay && G.replay.ava); }
 function sideName(p) {
   if (isAva()) return p === 0 ? "Premier (rouge)" : "Second (bleu)";
-  return p === G.human_seat ? (G.replay ? "Humain" : "Vous") : "AI";
+  return p === G.human_seat ? (G.replay ? G.name || "Humain" : "Vous") : "AI";
 }
 // 強さの名前の短い形（「最強（…）」の括弧の中を省く）
 function levelShort(k) { return String(LEVELS[k] || k).split(/[\uFF08(]/)[0].trim(); }

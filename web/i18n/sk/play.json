@@ -106,7 +106,7 @@
  "[棋譜] ${r.scores[h]} − ${r.scores[a]}（AI: ${r.level}）": "[Záznam partie] ${r.scores[h]} − ${r.scores[a]} (AI: ${r.level})",
  "規約に同意して送る（アカウント不要）": "Súhlasiť s podmienkami a odoslať (bez účtu)",
  "規約に同意してGitHubで送る": "Súhlasiť s podmienkami a odoslať cez GitHub",
- "送るのは山札・指し手・得点・AIの強さだけで、名前は入りません。開いた画面で内容を確かめ、送信ボタンを押すと届きます。": "Odošle sa iba poradie kartičiek, ťahy, skóre a úroveň AI; vaše meno nie. Na stránke, ktorá sa otvorí, skontrolujte obsah a stlačte tlačidlo na odoslanie.",
+ "送るのは山札・指し手・得点・AIの強さと、入れたときだけハンドルネームです。開いた画面で内容を確かめ、送信ボタンを押すと届きます。": "Odošle sa iba poradie kartičiek, ťahy, skóre a úroveň AI a prezývka, ak ju zadáte. Skontrolujte obsah na otvorenej stránke a stlačte tam tlačidlo odoslania.",
  "「規約に同意して送る」は Google フォームで、アカウントもメールアドレスも要りません。": " „Súhlasiť s podmienkami a odoslať“ používa Formulár Google: netreba účet ani e-mailovú adresu.",
  "GitHub で送ると、棋譜とアカウント名が公開されます。ファイルは送らずに手元に残せます。": " Pri odoslaní cez GitHub sa zverejní záznam partie aj názov vášho účtu. Uložením do súboru si ho necháte v zariadení a nič sa neodošle.",
  "終わった対局や保存した棋譜を、一手ずつ再生する": "Prehrať dohranú partiu alebo uložený záznam ťah po ťahu",
@@ -142,7 +142,7 @@
  "\\n対戦ページで指した対局の棋譜です。AIの学習と弱点探しに使ってください。\\n送った棋譜は「みんなの対局」ページ（https://satou-aaaaa.github.io/carcassonne-research/research/games.html）で公開され、CC BY 4.0 で誰でも使えるデータになります。利用規約（https://satou-aaaaa.github.io/carcassonne-research/terms.html）に同意して送ります。\\n\\n": "\\nZáznam partie zo stránky na hranie, na trénovanie AI a hľadanie jej slabín.\\nOdoslané záznamy sa zverejňujú na stránke Partie komunity (https://satou-aaaaa.github.io/carcassonne-research/sk/research/games.html) ako údaje, ktoré môže ktokoľvek použiť podľa CC BY 4.0. Tento záznam posielam so súhlasom s podmienkami (https://satou-aaaaa.github.io/carcassonne-research/sk/terms.html).\\n\\n",
  "送った棋譜は": "Odoslané partie sa zverejňujú na stránke",
  "みんなの対局": "Partie komunity",
- "のページで公開され、誰でも見て使えるデータ（CC BY 4.0）になります。名前は出ませんが、あとから消すことはできません。送る前に": "a stávajú sa údajmi, ktoré môže ktokoľvek vidieť a používať (CC BY 4.0). Mená sa nezobrazujú, ale partie neskôr nemožno odstrániť. Pred odoslaním si prečítajte",
+ "のページで公開され、誰でも見て使えるデータ（CC BY 4.0）になります。棋譜はあとから消せません。送る前に": "a stávajú sa údajmi, ktoré môže ktokoľvek vidieť a používať (CC BY 4.0). Partie neskôr nemožno odstrániť. Pred odoslaním si prečítajte",
  "利用規約・データの扱い": "Podmienky používania a údaje",
  "を読んでください。": ".",
  "形勢: 人から見た見込みの点差（今終わったら）。押すとその手へ": "Vývoj: odhadovaný rozdiel bodov pre človeka (ak by hra skončila teraz). Ťuknutím prejdete na daný ťah",
@@ -307,5 +307,10 @@
  "ミープルを置かずに手番を終える（Enter）": "Ukončiť ťah bez figúrky (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Ťuknite na krúžok, kam chcete figúrku. Bez figúrky: „Nič“",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Nič, Esc: späť)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Otočte tlačidlom ⟳ alebo ťuknutím na kartičku, potom ✓ Potvrdiť${keys}"
+ "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Otočte tlačidlom ⟳ alebo ťuknutím na kartičku, potom ✓ Potvrdiť${keys}",
+ "ハンドルネーム（任意）": "Prezývka (nepovinné)",
+ "空欄なら匿名": "Prázdne = anonymne",
+ "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "Zadaná prezývka sa zverejní v „Partiách komunity“ a pri prehrávaní. Nezadávajte skutočné meno, e-mail ani ID zo sociálnych sietí.",
+ "メールアドレス・URL・電話番号・@ を含む名前は使えません。このままだと匿名で送ります。": "Meno s e-mailom, URL, telefónnym číslom alebo @ nemožno použiť. Takto sa partia odošle anonymne.",
+ "この名前は使えません。このままだと匿名で送ります。": "Toto meno nemožno použiť. Takto sa partia odošle anonymne."
 }

@@ -215,12 +215,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <a class="sub" href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/data/human_games.jsonl">Source file (GitHub, one game per line)</a>
   </div>
   <p class="note">Format of one game: <code>v</code> version (1), <code>deck</code> deck order (the 71 tiles of the base game other than the start tile, as tile type numbers), <code>moves</code> moves [x, y, rotation, meeple spot (−1 for none)], <code>human_seat</code> the human's seat (0 first, 1 second), <code>level</code> AI level, <code>ai</code> AI version, <code>coach</code> beginner mode, <code>hints</code> number of hints, <code>undos</code> number of undos, <code>scores</code> final scores [first, second]. Tile type numbers follow the order in <a href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/data/tiles.json">data/tiles.json</a> (from 0). Records are never deleted, and a weekly backup is also kept elsewhere (a GitHub Release).</p>
-  <p class="note">Please read the <a href="../terms.html">Terms of Use and Data</a> before sending. Games you send are published and cannot be removed later.</p>
+  <p class="note">Please read the <a href="../terms.html">Terms of Use and Data</a> before sending. Games you send are published and cannot be removed later. Only a handle name can be removed on request.</p>
 </section>
 
 <section id="how">
   <h2>Sending a game, and replaying your own</h2>
-  <p>When you finish a game on the play page, the result panel shows a button to send the game record (no account needed). Records are checked against the rules and added to this list every morning. Only the deck, the moves, the scores and the AI level are sent; no names.</p>
+  <p>When you finish a game on the play page, the result panel shows a button to send the game record (no account needed). Records are checked against the rules and added to this list every morning. Only the deck, the moves, the scores and the AI level are sent, plus a handle name only if you enter one. Leave it blank to stay anonymous; only games with a handle show that name in this list and in replays.</p>
   <p>Sending is entirely up to you. Without sending anything, you can still play and replay your own games as before.</p>
   <p>You can replay your own games without sending them, from "Replay a game" on the play page (this browser keeps your last 20 games). Use "Copy replay link" to show a game to a friend.</p>
   <p>With “🔁 Play this draw pile” on the replay screen, you can play the AI yourself with the same tile order as that game. Compare how the other player played with what you would do, without the luck of the draw.</p>

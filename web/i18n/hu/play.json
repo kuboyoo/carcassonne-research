@@ -106,7 +106,7 @@
  "[棋譜] ${r.scores[h]} − ${r.scores[a]}（AI: ${r.level}）": "[Játszmalejegyzés] ${r.scores[h]} − ${r.scores[a]} (MI: ${r.level})",
  "規約に同意して送る（アカウント不要）": "Elfogadom a feltételeket és beküldöm (fiók nélkül)",
  "規約に同意してGitHubで送る": "Elfogadom a feltételeket és beküldöm GitHubon",
- "送るのは山札・指し手・得点・AIの強さだけで、名前は入りません。開いた画面で内容を確かめ、送信ボタンを押すと届きます。": "Csak a lapkasorrend, a lépések, a pontok és az MI szintje kerül beküldésre; a neved nem. Ellenőrizd a tartalmat a megnyíló oldalon, majd nyomd meg a küldés gombot.",
+ "送るのは山札・指し手・得点・AIの強さと、入れたときだけハンドルネームです。開いた画面で内容を確かめ、送信ボタンを押すと届きます。": "Csak a lapkák sorrendje, a lépések, a pontok és az MI szintje kerül beküldésre, valamint a becenév, ha megadod. Ellenőrizd a tartalmat a megnyíló oldalon, majd nyomd meg ott a küldés gombot.",
  "「規約に同意して送る」は Google フォームで、アカウントもメールアドレスも要りません。": " Az „Elfogadom a feltételeket és beküldöm” Google-űrlapot használ: nem kell fiók és e-mail-cím.",
  "GitHub で送ると、棋譜とアカウント名が公開されます。ファイルは送らずに手元に残せます。": " A GitHubon való beküldéssel a lejegyzés és a felhasználóneved nyilvános lesz. A fájlba mentés az eszközödön tartja, beküldés nélkül.",
  "終わった対局や保存した棋譜を、一手ずつ再生する": "Befejezett játszma vagy mentett lejegyzés visszajátszása lépésről lépésre",
@@ -142,7 +142,7 @@
  "\\n対戦ページで指した対局の棋譜です。AIの学習と弱点探しに使ってください。\\n送った棋譜は「みんなの対局」ページ（https://satou-aaaaa.github.io/carcassonne-research/research/games.html）で公開され、CC BY 4.0 で誰でも使えるデータになります。利用規約（https://satou-aaaaa.github.io/carcassonne-research/terms.html）に同意して送ります。\\n\\n": "\\nJátszmalejegyzés a játékoldalról, az MI tanításához és gyenge pontjainak kereséséhez.\\nA beküldött lejegyzések a Közösségi játszmák oldalon (https://satou-aaaaa.github.io/carcassonne-research/hu/research/games.html) jelennek meg, CC BY 4.0 alatt bárki által felhasználható adatként. A lejegyzést a felhasználási feltételek (https://satou-aaaaa.github.io/carcassonne-research/hu/terms.html) elfogadásával küldöm be.\\n\\n",
  "送った棋譜は": "A beküldött játszmák a",
  "みんなの対局": "Közösségi játszmák",
- "のページで公開され、誰でも見て使えるデータ（CC BY 4.0）になります。名前は出ませんが、あとから消すことはできません。送る前に": "oldalon nyilvánosak lesznek, és bárki által megtekinthető és felhasználható adattá válnak (CC BY 4.0). Nevek nem jelennek meg, de a játszmák később nem törölhetők. Beküldés előtt olvasd el a",
+ "のページで公開され、誰でも見て使えるデータ（CC BY 4.0）になります。棋譜はあとから消せません。送る前に": "oldalon nyilvánosak lesznek, és bárki által megtekinthető és felhasználható adattá válnak (CC BY 4.0). A játszmák később nem törölhetők. Beküldés előtt olvasd el a",
  "利用規約・データの扱い": "Felhasználási feltételek és adatok",
  "を読んでください。": "oldalt.",
  "形勢: 人から見た見込みの点差（今終わったら）。押すとその手へ": "Állás: várható különbség az ember szemszögéből (ha most érne véget). Koppints az adott lépésre ugráshoz",
@@ -307,5 +307,10 @@
  "ミープルを置かずに手番を終える（Enter）": "Kör befejezése követő nélkül (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Koppints arra a körre, ahová követőt szeretnél. Követő nélkül: „Nincs”",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Nincs, Esc: vissza)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Forgass a ⟳ gombbal vagy a lapkára koppintva, majd ✓ Megerősítés${keys}"
+ "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Forgass a ⟳ gombbal vagy a lapkára koppintva, majd ✓ Megerősítés${keys}",
+ "ハンドルネーム（任意）": "Becenév (nem kötelező)",
+ "空欄なら匿名": "Üresen = névtelenül",
+ "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "A beírt név megjelenik a „Közösségi játszmák” oldalon és a visszajátszásban. Ne írd be a valódi neved, e-mail-címed vagy közösségimédia-azonosítód.",
+ "メールアドレス・URL・電話番号・@ を含む名前は使えません。このままだと匿名で送ります。": "E-mail-címet, URL-t, telefonszámot vagy @ jelet tartalmazó név nem használható. Így a játszma névtelenül megy el.",
+ "この名前は使えません。このままだと匿名で送ります。": "Ez a név nem használható. Így a játszma névtelenül megy el."
 }

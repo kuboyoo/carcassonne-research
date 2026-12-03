@@ -215,12 +215,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <a class="sub" href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/data/human_games.jsonl">Izvorna datoteka (GitHub, jedna partija po retku)</a>
   </div>
   <p class="note">Oblik jedne partije: <code>v</code> inačica (1), <code>deck</code> redoslijed pločica (71 pločica osnovne igre bez početne pločice, kao brojevi vrsta pločica), <code>moves</code> potezi [x, y, okret, mjesto sljedbenika (−1 ako ga nema)], <code>human_seat</code> mjesto čovjeka (0 prvi, 1 drugi), <code>level</code> razina AI-ja, <code>ai</code> inačica AI-ja, <code>coach</code> način za početnike, <code>hints</code> broj savjeta, <code>undos</code> broj vraćanja, <code>scores</code> konačni bodovi [prvi, drugi]. Brojevi vrsta pločica slijede redoslijed u <a href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/data/tiles.json">data/tiles.json</a> (od 0). Zapisi se nikad ne brišu, a tjedna sigurnosna kopija čuva se i drugdje (GitHub Release).</p>
-  <p class="note">Prije slanja pročitajte <a href="../terms.html">Uvjete korištenja i podatke</a>. Poslane partije se objavljuju i kasnije se ne mogu ukloniti.</p>
+  <p class="note">Prije slanja pročitajte <a href="../terms.html">Uvjete korištenja i podatke</a>. Poslane partije se objavljuju i kasnije se ne mogu ukloniti. Na zahtjev se može izbrisati samo nadimak.</p>
 </section>
 
 <section id="how">
   <h2>Slanje partije i pregled vlastitih</h2>
-  <p>Kad završite partiju na stranici za igru, u okviru s rezultatom pojavljuje se gumb za slanje zapisa partije (bez računa). Zapisi se provjeravaju prema pravilima i svako jutro dodaju na ovaj popis. Šalju se samo pločice, potezi, bodovi i razina AI-ja; bez imena.</p>
+  <p>Kad završite partiju na stranici za igru, u okviru s rezultatom pojavljuje se gumb za slanje zapisa partije (bez računa). Zapisi se provjeravaju prema pravilima i svako jutro dodaju na ovaj popis. Šalju se samo pločice, potezi, bodovi i razina AI-ja te nadimak samo ako ga upišete. Prazno znači anonimno; samo partije s nadimkom prikazuju ga na ovom popisu i pri reprodukciji.</p>
   <p>Slanje ovisi isključivo o vama. I bez slanja možete igrati i pregledavati vlastite partije kao i dosad.</p>
   <p>Vlastite partije možete pregledati i bez slanja, putem "Pregledaj partiju" na stranici za igru (ovaj preglednik čuva vaših posljednjih 20 partija). Pomoću "Kopiraj poveznicu za pregled" možete partiju pokazati prijatelju.</p>
   <p>Gumbom „🔁 Igraj s ovom hrpom“ na zaslonu pregleda igrate sami protiv AI-ja s istim redoslijedom pločica kao u toj partiji. Usporedite kako je igrao drugi s onim što biste vi učinili, bez sreće u izvlačenju.</p>

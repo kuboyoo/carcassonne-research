@@ -106,7 +106,7 @@
  "[棋譜] ${r.scores[h]} − ${r.scores[a]}（AI: ${r.level}）": "[Partita] ${r.scores[h]} − ${r.scores[a]} (IA: ${r.level})",
  "規約に同意して送る（アカウント不要）": "Accetto i termini e invio (senza account)",
  "規約に同意してGitHubで送る": "Accetto i termini e invio tramite GitHub",
- "送るのは山札・指し手・得点・AIの強さだけで、名前は入りません。開いた画面で内容を確かめ、送信ボタンを押すと届きます。": "Vengono inviati solo l’ordine delle tessere, le mosse, i punteggi e il livello dell’IA; il tuo nome non è incluso. Controlla il contenuto nella pagina che si apre, poi premi il suo pulsante di invio.",
+ "送るのは山札・指し手・得点・AIの強さと、入れたときだけハンドルネームです。開いた画面で内容を確かめ、送信ボタンを押すと届きます。": "Vengono inviati solo l’ordine delle tessere, le mosse, i punteggi e il livello dell’IA, più un nickname se ne inserisci uno. Controlla il contenuto nella pagina che si apre, poi premi il suo pulsante di invio.",
  "「規約に同意して送る」は Google フォームで、アカウントもメールアドレスも要りません。": " “Accetto i termini e invio” usa un modulo Google: non servono account né indirizzo email.",
  "GitHub で送ると、棋譜とアカウント名が公開されます。ファイルは送らずに手元に残せます。": " Inviare tramite GitHub rende pubblici la partita e il nome del tuo account. Salvare come file la tiene sul tuo dispositivo senza inviare nulla.",
  "終わった対局や保存した棋譜を、一手ずつ再生する": "Rivedi mossa per mossa una partita finita o una registrazione salvata",
@@ -142,7 +142,7 @@
  "\\n対戦ページで指した対局の棋譜です。AIの学習と弱点探しに使ってください。\\n送った棋譜は「みんなの対局」ページ（https://satou-aaaaa.github.io/carcassonne-research/research/games.html）で公開され、CC BY 4.0 で誰でも使えるデータになります。利用規約（https://satou-aaaaa.github.io/carcassonne-research/terms.html）に同意して送ります。\\n\\n": "\\nUna partita registrata dalla pagina di gioco, per addestrare l’IA e trovarne i punti deboli.\\nLe partite inviate sono pubblicate nella pagina Partite della community (https://satou-aaaaa.github.io/carcassonne-research/it/research/games.html) come dati utilizzabili da chiunque con licenza CC BY 4.0. Invio questa partita accettando i termini (https://satou-aaaaa.github.io/carcassonne-research/it/terms.html).\\n\\n",
  "送った棋譜は": "Le partite inviate vengono pubblicate nella pagina",
  "みんなの対局": "Partite della community",
- "のページで公開され、誰でも見て使えるデータ（CC BY 4.0）になります。名前は出ませんが、あとから消すことはできません。送る前に": "e diventano dati che chiunque può vedere e usare (CC BY 4.0). Non vengono mostrati nomi, ma le partite non possono essere rimosse in seguito. Prima di inviare, leggi i",
+ "のページで公開され、誰でも見て使えるデータ（CC BY 4.0）になります。棋譜はあとから消せません。送る前に": "e diventano dati che chiunque può vedere e usare (CC BY 4.0). Le partite non possono essere rimosse in seguito. Prima di inviare, leggi i",
  "利用規約・データの扱い": "Termini d’uso e dati",
  "を読んでください。": ".",
  "形勢: 人から見た見込みの点差（今終わったら）。押すとその手へ": "Andamento: scarto previsto per la persona (se la partita finisse ora). Tocca per saltare a quella mossa",
@@ -307,5 +307,10 @@
  "ミープルを置かずに手番を終える（Enter）": "Finisci il turno senza meeple (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Tocca il cerchio dove vuoi un meeple. Per non piazzarlo, tocca «Nessuno»",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Nessuno, Esc: indietro)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Ruota con ⟳ o toccando la tessera, poi ✓ Conferma${keys}"
+ "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Ruota con ⟳ o toccando la tessera, poi ✓ Conferma${keys}",
+ "ハンドルネーム（任意）": "Nickname (facoltativo)",
+ "空欄なら匿名": "Vuoto = anonimo",
+ "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "Il nome inserito viene pubblicato in «Partite della community» e nei replay. Non inserire il tuo vero nome, l’email o un ID social.",
+ "メールアドレス・URL・電話番号・@ を含む名前は使えません。このままだと匿名で送ります。": "Non si possono usare nomi con un’email, un URL, un numero di telefono o @. Così la partita verrà inviata in forma anonima.",
+ "この名前は使えません。このままだと匿名で送ります。": "Questo nome non si può usare. Così la partita verrà inviata in forma anonima."
 }

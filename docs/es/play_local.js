@@ -420,7 +420,9 @@
   // ---- 棋譜の再生（送ってもらった棋譜を一手ずつ見る。手は指せない） ----------------
   class ReplayGame extends LocalGame {
     constructor(rec) {
-      super(0, rec.human_seat === 1 ? 1 : 0, rec.level || "strong", "", false);
+      // 送ったHumanoが入れたハンドルネーム（あれば）。再生リンクの棋譜は誰でも作れるので、HTML に効く記号・制御文字を落とし16文字まで
+      const nm = rec && typeof rec.name === "string" ? Array.from(rec.name.replace(/[<>&"'`\p{C}]/gu, "").trim()).slice(0, 16).join("") : "";
+      super(0, rec.human_seat === 1 ? 1 : 0, rec.level || "strong", nm, false);
       if (!rec || !Array.isArray(rec.deck) || !Array.isArray(rec.moves)) throw new Error("El registro de la partida no tiene el formato correcto");
       this.rec = rec;
       this.deck = checkDeck(rec.deck);

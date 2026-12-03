@@ -106,7 +106,7 @@
  "[棋譜] ${r.scores[h]} − ${r.scores[a]}（AI: ${r.level}）": "[Parti] ${r.scores[h]} − ${r.scores[a]} (KI: ${r.level})",
  "規約に同意して送る（アカウント不要）": "Godta vilkårene og send (ingen konto nødvendig)",
  "規約に同意してGitHubで送る": "Godta vilkårene og send via GitHub",
- "送るのは山札・指し手・得点・AIの強さだけで、名前は入りません。開いた画面で内容を確かめ、送信ボタンを押すと届きます。": "Bare brikkerekkefølgen, trekkene, poengene og KI-nivået sendes; navnet ditt er ikke med. Sjekk innholdet på siden som åpnes, og trykk så på send-knappen der.",
+ "送るのは山札・指し手・得点・AIの強さと、入れたときだけハンドルネームです。開いた画面で内容を確かめ、送信ボタンを押すと届きます。": "Bare brikkerekkefølgen, trekkene, poengene og KI-nivået sendes, pluss et kallenavn hvis du skriver et. Sjekk innholdet på siden som åpnes, og trykk på send-knappen der.",
  "「規約に同意して送る」は Google フォームで、アカウントもメールアドレスも要りません。": " «Godta vilkårene og send» bruker et Google-skjema: ingen konto eller e-postadresse nødvendig.",
  "GitHub で送ると、棋譜とアカウント名が公開されます。ファイルは送らずに手元に残せます。": " Sender du via GitHub, blir partiet og kontonavnet ditt offentlig. Lagre som fil beholder det på enheten din uten å sende noe.",
  "終わった対局や保存した棋譜を、一手ずつ再生する": "Spill av et ferdig parti eller et lagret parti trekk for trekk",
@@ -142,7 +142,7 @@
  "\\n対戦ページで指した対局の棋譜です。AIの学習と弱点探しに使ってください。\\n送った棋譜は「みんなの対局」ページ（https://satou-aaaaa.github.io/carcassonne-research/research/games.html）で公開され、CC BY 4.0 で誰でも使えるデータになります。利用規約（https://satou-aaaaa.github.io/carcassonne-research/terms.html）に同意して送ります。\\n\\n": "\\\\nEt parti fra spillesiden, til trening av KI-en og for å finne dens svake punkter.\\\\nPartier du sender inn, publiseres på siden Andres partier (https://satou-aaaaa.github.io/carcassonne-research/nb/research/games.html) som data alle kan bruke under CC BY 4.0. Jeg sender dette partiet og godtar vilkårene (https://satou-aaaaa.github.io/carcassonne-research/nb/terms.html).\\\\n\\\\n",
  "送った棋譜は": "Partier du sender inn, publiseres på siden",
  "みんなの対局": "Andres partier",
- "のページで公開され、誰でも見て使えるデータ（CC BY 4.0）になります。名前は出ませんが、あとから消すことはできません。送る前に": "og blir data alle kan se og bruke (CC BY 4.0). Ingen navn vises, men partier kan ikke fjernes senere. Før du sender, les",
+ "のページで公開され、誰でも見て使えるデータ（CC BY 4.0）になります。棋譜はあとから消せません。送る前に": "og blir data alle kan se og bruke (CC BY 4.0). Partier kan ikke fjernes senere. Før du sender, les",
  "利用規約・データの扱い": "Vilkår for bruk og data",
  "を読んでください。": ".",
  "形勢: 人から見た見込みの点差（今終わったら）。押すとその手へ": "Balanse: forventet margin for mennesket (hvis spillet sluttet nå). Trykk for å hoppe til det trekket",
@@ -307,5 +307,10 @@
  "ミープルを置かずに手番を終える（Enter）": "Avslutt turen uten følgesvenn (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Trykk på sirkelen der du vil ha en følgesvenn. Uten følgesvenn: «Ingen»",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Ingen, Esc: tilbake)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Snu med ⟳ eller ved å trykke på brikken, så ✓ Bekreft${keys}"
+ "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Snu med ⟳ eller ved å trykke på brikken, så ✓ Bekreft${keys}",
+ "ハンドルネーム（任意）": "Kallenavn (valgfritt)",
+ "空欄なら匿名": "Tomt = anonymt",
+ "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "Navnet du skriver, publiseres i «Andres partier» og i avspillinger. Ikke skriv ditt virkelige navn, e-postadresse eller ID fra sosiale medier.",
+ "メールアドレス・URL・電話番号・@ を含む名前は使えません。このままだと匿名で送ります。": "Navn med e-postadresse, URL, telefonnummer eller @ kan ikke brukes. Slik det er nå, sendes partiet anonymt.",
+ "この名前は使えません。このままだと匿名で送ります。": "Dette navnet kan ikke brukes. Slik det er nå, sendes partiet anonymt."
 }
