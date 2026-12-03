@@ -137,6 +137,14 @@ figure { margin: 0; display: grid; grid-template-columns: minmax(0, 240px) minma
 figure .board { border-radius: 6px; overflow: hidden; border: 1px solid var(--line); background: var(--board-bg); }
 figure .board svg { display: block; width: 100%; height: auto; }
 figcaption { font-size: 14.5px; line-height: 1.75; }
+/* 点の数え方の例は畳む（要点は上の表。2026-12-03 スマホで縦に長かった） */
+details.ex { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding-inline: 14px; }
+details.ex > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+details.ex > summary::-webkit-details-marker { display: none; }
+details.ex > summary::after { content: "＋"; color: var(--field); font-weight: 700; }
+details.ex[open] > summary::after { content: "－"; }
+details.ex > summary h3 { margin: 0; }
+details.ex > figure { padding-block: 4px 14px; }
 figcaption .k { display: block; font-size: 12px; letter-spacing: .1em; color: var(--muted); font-weight: 700; }
 @media (max-width: 560px) { figure { grid-template-columns: 1fr; } figure .board { max-width: 280px; } }
 .red { color: var(--red); font-weight: 700; }
@@ -209,29 +217,33 @@ __NAV__
     </tbody>
   </table></div>
 
-  <h3>都市</h3>
+  <details class="ex"><summary><h3>都市</h3></summary>
   <figure>
     <div class="board">__FIG_city__</div>
     <figcaption><span class="k">例</span><span class="red">赤</span>は盾のある都市にミープルを置いています。<span class="gold">黄色の枠</span>に都市のタイルを置くと、3枚の都市が閉じて完成します。3枚×2点＋盾1つ×2点で<b>8点</b>。ミープルは手元に戻ります。</figcaption>
   </figure>
+  </details>
 
-  <h3>道</h3>
+  <details class="ex"><summary><h3>道</h3></summary>
   <figure>
     <div class="board">__FIG_road__</div>
     <figcaption><span class="k">例</span>道は、十字路・修道院・都市などで両端が止まると完成です。<span class="red">赤</span>の道は左端が十字路で止まっていて、<span class="gold">黄色の枠</span>にもう1つ十字路を置くと完成。3枚で<b>3点</b>です。</figcaption>
   </figure>
+  </details>
 
-  <h3>修道院</h3>
+  <details class="ex"><summary><h3>修道院</h3></summary>
   <figure>
     <div class="board">__FIG_monastery__</div>
     <figcaption><span class="k">例</span><span class="red">赤</span>の修道院（<span class="gold">黄色の枠</span>）の周りの8マスのうち、5マスが埋まっています。全部埋まれば9点ですが、このまま終わると修道院の1点＋5マスで<b>6点</b>です。</figcaption>
   </figure>
+  </details>
 
-  <h3>草原（農民）</h3>
+  <details class="ex"><summary><h3>草原（農民）</h3></summary>
   <figure>
     <div class="board">__FIG_farm__</div>
     <figcaption><span class="k">例</span><span class="blue">青</span>は<span class="gold">黄色の枠</span>のタイルの上側の草原にミープルを置いています（草原のミープルを農民と呼びます）。この草原は、さっき完成した都市に接しているので、終了時に<b>3点</b>入ります。都市が完成していなければ0点です。</figcaption>
   </figure>
+  </details>
 </section>
 
 <section id="end">

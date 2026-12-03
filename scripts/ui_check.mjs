@@ -905,6 +905,9 @@ async function main() {
       for (const w of res.warns.filter((w) => w.startsWith("12px 未満"))) problems.push(w);
       // 縦に長すぎるページは △ で知らせる（2026-12-03「みんなの対局」がスマホで約11画面になっていた）。
       // 8画面を超えたら、一覧＋子ページ・要点が先・詳しくは折りたたみ（page_split.py の作り）を考える
+      // hidden 属性なのに見えている部品は ✗（2026-12-03 CSS の display が hidden に勝ち、名前のない間も「名前で探す」が出ていた）
+      for (const h of await page.evaluate(() => [...document.querySelectorAll("[hidden]")].filter((e) => e.getClientRects().length).map((e) => e.id || e.className || e.tagName)))
+        problems.push(`hidden なのに見えている: ${h}（CSS の display が hidden 属性に勝っている）`);
       if (vp.isMobile) {
         const H = await page.evaluate(() => document.documentElement.scrollHeight);
         if (H > 8 * vp.height) res.warns.push(`縦に長い: ${(H / vp.height).toFixed(1)}画面（8画面まで。分ける・畳むを考える）`);
