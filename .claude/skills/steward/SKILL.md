@@ -40,5 +40,10 @@ description: このリポジトリでPRを作る・直す・CIを通す・マー
   main の Ruleset の必須チェックは test・data・actionlint・ui・scan / scan（CodeQL は自動の PR で回らないので入れない）。チェックの名前を変えたら Ruleset も直す（直さないと永久に待つ）。
   自動の PR（auto/*）は Secret `AUTO_PR_TOKEN`（このリポジトリだけ・Contents と Pull requests を読み書きする細かい権限の鍵、satou さんが作る）で作ってマージする。人の鍵の PR なので pull_request の検査が必須チェックに数えられる（GITHUB_TOKEN の PR の workflow_dispatch の検査は数えられない。GitHub Docs「Troubleshooting required status checks」）。鍵が無い・期限切れだと `merge_via_pr.sh` が検査の前に止まる・PR を作れないで知らせる（2026-12-02 Issue #362）。
 
+## X で告知（画面の大きめの変更）
+- 対戦ページなど画面の大きめの変更（操作の流れ・見た目が目に見えて変わる・新しい機能）をマージしたら、その日のうちに X（小江戸カルカソンヌ部 @coedocarcasson）の告知の下書きを作り、satou さんにカードで「18〜19時に投稿してよいか」を聞く（2026-12-03 satou さんの依頼）。文言の直し・小さな不具合直し・研究だけの変更は告知しない。
+- 同じ日に複数あれば1本の箇条書きにまとめる（リプライに分けない）。下書きと画像は `/mnt/project-files/x-posts/<日付>/`、口調・280字の数え方は前回の下書きに合わせる。画像は変わった画面のスクショ（`docs/` をローカルで開いて撮る）。
+- 投稿は satou さんの OK のあとだけ（自動投稿しない）。
+
 ## 公開
 - GitHub Pages は `main` の `/docs` を公開する設定（Settings → Pages）。マージすれば反映される。
