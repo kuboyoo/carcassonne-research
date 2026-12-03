@@ -263,7 +263,6 @@
   #recPop[hidden] { display:none; }
   #recPop.fresh { animation:popIn .6s ease-out .2s both; }
   #recPop .share { margin:0; padding:0; border:0; }
-  #recPop .share > b:first-child { font-size:15px; }
   @keyframes popIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:none; } }
   @media (prefers-reduced-motion: reduce) { #recPop.fresh { animation:none; } }
   #result details.fine, #recPop details.fine { margin-top:4px; font-size:12.5px; }
@@ -274,12 +273,19 @@
   #result .brag .btnlike { display:inline-flex; align-items:center; padding:0 14px; border-radius:6px; background:#000; color:#fff; font-weight:bold; text-decoration:none; }
   .share { margin-top:8px; padding-top:8px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted); line-height:1.5; }
   .share b { color:var(--ink); }
-  .share .pubnote { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
   .share .row { margin:6px 0 4px; flex-wrap:wrap; }
   .share button { min-height:36px; }
-  /* スマホの终局の窓では使い道路の説明を省き、ハンドルネームの欄を足しても「送る」ボタンをスクロールなしで見せる
-     （見出しの「任意」と公開・規約の注意は残す。PC 幅では今までどおり出す。2026-12-03 CI の英語版で送るボタンが画面外に） */
-  @media (max-width: 760px) { #recPop .share .intro { display:none; } }
+  .share b.ttl { display:block; }
+  #recPop .share > b.ttl { font-size:15px; }
+  .share ul.keys { list-style:none; margin:4px 0 0; padding:0; color:var(--ink); font-size:13.5px; }
+  .share ul.keys li { display:flex; gap:6px; align-items:baseline; padding:1px 0; }
+  .share ul.keys .ic { flex:none; width:1.4em; text-align:center; }
+  .share .row .primary { font-size:15px; padding-inline:16px; }
+  .share p.alt { margin:2px 0 0; display:flex; flex-wrap:wrap; align-items:center; column-gap:16px; }
+  .share p.alt a, .share button.link { color:var(--accent); }
+  .share p.alt a, .share p.alt button.link { display:inline-flex; align-items:center; min-height:32px; }
+  .share button.link { background:none; border:0; padding:0 2px; font:inherit; text-decoration:underline; cursor:pointer; }
+  .share details.fine p { margin:4px 0; }
   .share .hrow { display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; }
   .share label.handle { color:var(--ink); font-weight:600; }
   .share #recName { flex:1 1 9em; min-width:0; max-width:16em; box-sizing:border-box; min-height:40px; font-size:16px; }
@@ -305,7 +311,7 @@
     summary { padding-block:13px; } /* display を変えると開閉の三角が消えるので、余白で高さを取る */
     label.chk { min-height:44px; }
     label.chk input { width:20px; height:20px; }
-    #home a, #result .brag .btnlike, #endKofi .kofi .btnlike, #endKofi .kofi button, #endKofi .fbline a, .share button, #endActs button, #btnEndOpen { min-height:44px; }
+    #home a, #result .brag .btnlike, #endKofi .kofi .btnlike, #endKofi .kofi button, #endKofi .fbline a, .share button, .share p.alt a, .share p.alt button.link, #endActs button, #btnEndOpen { min-height:44px; }
     #endKofi .kofi button, #endClose { min-width:44px; }
 
   }
@@ -2077,16 +2083,26 @@ function shareHtml(sent = sentVia(G && G.record)) {
       `<div class="row">${reopen}<button type="button" id="btnSaveRec">保存为文件</button></div>` +
       `只有在没有提交就关闭时才需要再次打开。即使不小心提交了两次也没关系，同一局只算一次。</div>`;
   }
-  const form = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">同意条款并提交（无需账号）</button>` : "";
-  return `<div class="share"><b>如果愿意，请允许我们把你的棋谱用于研究（自愿）</b><span class="intro"><br>与人的对局能帮助我们找到AI的弱点并训练AI。即使不提交，也可以照常对战和回放。</span>` +
-    `<p class="pubnote">提交的棋谱会在 <a href="research/games.html" target="_blank" rel="noopener">大家的对局</a> 页面公开，成为任何人都能查看和使用的数据（CC BY 4.0）。对局之后无法删除。提交前请阅读 <a href="terms.html" target="_blank" rel="noopener">使用条款与数据</a>。</p>` +
+  // 案B（2026-12-03）: 玩家は上から読むので、要点3つ（使い道路・公開・消せない）を先に出し、送るボタンは1つだけ目立たせる。
+  // 長い説明は「くわしく」に畳む（層にした通知: UK ICO の layered approach）。消せないことと規約はボタンより上に見せる
+  const main = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">同意条款并提交（无需账号）</button>`
+    : `<button type="button" class="primary" id="btnSendRec">同意条款并通过 GitHub 提交</button>`;
+  const alt = (REC_FORM ? `<button type="button" class="link" id="btnSendRec">通过 GitHub 发送</button>` : "") +
+    `<button type="button" class="link" id="btnSaveRec">保存为文件</button>`;
+  return `<div class="share"><b class="ttl">要把这局棋谱送去做研究吗？（可选）</b>` +
+    `<ul class="keys"><li><span class="ic" aria-hidden="true">🔍</span>用于寻找AI的弱点</li>` +
+    `<li><span class="ic" aria-hidden="true">🌐</span><span>公开于：<a href="research/games.html" target="_blank" rel="noopener">大家的对局</a>（CC BY 4.0）</span></li>` +
+    `<li><span class="ic" aria-hidden="true">⚠️</span>发送后无法删除</li></ul>` +
     `<div class="hrow"><label class="handle" for="recName">昵称（可选）</label>` +
     `<input id="recName" type="text" maxlength="${HANDLE_MAX}" autocomplete="nickname" placeholder="留空则匿名" value="${cleanHandle(store.get(HANDLE_KEY))}"></div>` +
     `<span class="hnote" id="recNameNote" aria-live="polite" hidden></span>` +
-    `<div class="row">${form}<button type="button" id="btnSendRec">同意条款并通过 GitHub 提交</button><button type="button" id="btnSaveRec">保存为文件</button></div>` +
-    `<details class="fine"><summary>提交的内容与方式</summary>提交的只有牌堆顺序、着法、得分和AI强度，以及填写时的昵称。请在打开的页面确认内容，再按提交按钮。` +
+    `<div class="row">${main}</div>` +
+    `<p class="alt"><a class="terms" href="terms.html" target="_blank" rel="noopener">使用条款与数据</a>${alt}</p>` +
+    `<details class="fine"><summary>发送内容与用途详情</summary><p>与人的对局能帮助我们找到AI的弱点并训练AI。即使不提交，也可以照常对战和回放。</p>` +
+    `<p>提交的棋谱会在 <a href="research/games.html" target="_blank" rel="noopener">大家的对局</a> 页面公开，成为任何人都能查看和使用的数据（CC BY 4.0）。对局之后无法删除。提交前请阅读 <a href="terms.html" target="_blank" rel="noopener">使用条款与数据</a>。</p>` +
+    `<p>提交的只有牌堆顺序、着法、得分和AI强度，以及填写时的昵称。请在打开的页面确认内容，再按提交按钮。` +
     (REC_FORM ? `“同意条款并提交”使用 Google 表单，不需要账号或电子邮箱。` : "") +
-    `通过 GitHub 提交，棋谱和你的账号名会公开。保存为文件则只留在你的设备上，不会提交。</details></div>`;
+    `通过 GitHub 提交，棋谱和你的账号名会公开。保存为文件则只留在你的设备上，不会提交。</p></details></div>`;
 }
 const REC_FORM = window.PLAY_DATA ? window.PLAY_DATA.form : null;
 function recordFormUrl() { return `${REC_FORM.url}?usp=pp_url&${REC_FORM.entry}=${encodeURIComponent(recordJson())}`; }

@@ -263,7 +263,6 @@
   #recPop[hidden] { display:none; }
   #recPop.fresh { animation:popIn .6s ease-out .2s both; }
   #recPop .share { margin:0; padding:0; border:0; }
-  #recPop .share > b:first-child { font-size:15px; }
   @keyframes popIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:none; } }
   @media (prefers-reduced-motion: reduce) { #recPop.fresh { animation:none; } }
   #result details.fine, #recPop details.fine { margin-top:4px; font-size:12.5px; }
@@ -274,12 +273,19 @@
   #result .brag .btnlike { display:inline-flex; align-items:center; padding:0 14px; border-radius:6px; background:#000; color:#fff; font-weight:bold; text-decoration:none; }
   .share { margin-top:8px; padding-top:8px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted); line-height:1.5; }
   .share b { color:var(--ink); }
-  .share .pubnote { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
   .share .row { margin:6px 0 4px; flex-wrap:wrap; }
   .share button { min-height:36px; }
-  /* スマホのVégeの窓では使いÚtの説明を省き、ハンドルネームの欄を足しても「送る」ボタンをスクロールなしで見せる
-     （見出しの「任意」と公開・規約の注意は残す。PC 幅では今までどおり出す。2026-12-03 CI の英語版で送るボタンが画面外に） */
-  @media (max-width: 760px) { #recPop .share .intro { display:none; } }
+  .share b.ttl { display:block; }
+  #recPop .share > b.ttl { font-size:15px; }
+  .share ul.keys { list-style:none; margin:4px 0 0; padding:0; color:var(--ink); font-size:13.5px; }
+  .share ul.keys li { display:flex; gap:6px; align-items:baseline; padding:1px 0; }
+  .share ul.keys .ic { flex:none; width:1.4em; text-align:center; }
+  .share .row .primary { font-size:15px; padding-inline:16px; }
+  .share p.alt { margin:2px 0 0; display:flex; flex-wrap:wrap; align-items:center; column-gap:16px; }
+  .share p.alt a, .share button.link { color:var(--accent); }
+  .share p.alt a, .share p.alt button.link { display:inline-flex; align-items:center; min-height:32px; }
+  .share button.link { background:none; border:0; padding:0 2px; font:inherit; text-decoration:underline; cursor:pointer; }
+  .share details.fine p { margin:4px 0; }
   .share .hrow { display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; }
   .share label.handle { color:var(--ink); font-weight:600; }
   .share #recName { flex:1 1 9em; min-width:0; max-width:16em; box-sizing:border-box; min-height:40px; font-size:16px; }
@@ -305,7 +311,7 @@
     summary { padding-block:13px; } /* display を変えると開閉の三角が消えるので、余白で高さを取る */
     label.chk { min-height:44px; }
     label.chk input { width:20px; height:20px; }
-    #home a, #result .brag .btnlike, #endKofi .kofi .btnlike, #endKofi .kofi button, #endKofi .fbline a, .share button, #endActs button, #btnEndOpen { min-height:44px; }
+    #home a, #result .brag .btnlike, #endKofi .kofi .btnlike, #endKofi .kofi button, #endKofi .fbline a, .share button, .share p.alt a, .share p.alt button.link, #endActs button, #btnEndOpen { min-height:44px; }
     #endKofi .kofi button, #endClose { min-width:44px; }
 
   }
@@ -2077,16 +2083,26 @@ function shareHtml(sent = sentVia(G && G.record)) {
       `<div class="row">${reopen}<button type="button" id="btnSaveRec">Mentés fájlba</button></div>` +
       `Csak akkor nyisd meg újra, ha küldés nélkül zártad be. Ha véletlenül kétszer küldöd be, nem gond: ugyanaz a játszma csak egyszer számít.</div>`;
   }
-  const form = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">Elfogadom a feltételeket és beküldöm (fiók nélkül)</button>` : "";
-  return `<div class="share"><b>Ha szeretnéd, engedd meg, hogy a játszmádat kutatásra használjuk (önkéntes)</b><span class="intro"><br>Az emberek elleni játszmák segítenek megtalálni az MI gyenge pontjait és tanítani. Beküldés nélkül is ugyanúgy játszhatsz és visszajátszhatsz.</span>` +
-    `<p class="pubnote">A beküldött játszmák a <a href="research/games.html" target="_blank" rel="noopener">Közösségi játszmák</a> oldalon nyilvánosak lesznek, és bárki által megtekinthető és felhasználható adattá válnak (CC BY 4.0). A játszmák később nem törölhetők. Beküldés előtt olvasd el a <a href="terms.html" target="_blank" rel="noopener">Felhasználási feltételek és adatok</a>oldalt.</p>` +
+  // 案B（2026-12-03）: Emberは上から読むので、要点3つ（使いÚt・公開・消せない）を先に出し、送るボタンは1つだけ目立たせる。
+  // 長い説明は「くわしく」に畳む（層にした通知: UK ICO の layered approach）。消せないことと規約はボタンより上に見せる
+  const main = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">Elfogadom a feltételeket és beküldöm (fiók nélkül)</button>`
+    : `<button type="button" class="primary" id="btnSendRec">Elfogadom a feltételeket és beküldöm GitHubon</button>`;
+  const alt = (REC_FORM ? `<button type="button" class="link" id="btnSendRec">Küldés GitHubon</button>` : "") +
+    `<button type="button" class="link" id="btnSaveRec">Mentés fájlba</button>`;
+  return `<div class="share"><b class="ttl">Beküldöd ezt a játszmát kutatásra? (nem kötelező)</b>` +
+    `<ul class="keys"><li><span class="ic" aria-hidden="true">🔍</span>Segít megtalálni az MI gyenge pontjait</li>` +
+    `<li><span class="ic" aria-hidden="true">🌐</span><span>Közzététel helye: <a href="research/games.html" target="_blank" rel="noopener">Közösségi játszmák</a> (CC BY 4.0)</span></li>` +
+    `<li><span class="ic" aria-hidden="true">⚠️</span>Beküldés után nem törölhető</li></ul>` +
     `<div class="hrow"><label class="handle" for="recName">Becenév (nem kötelező)</label>` +
     `<input id="recName" type="text" maxlength="${HANDLE_MAX}" autocomplete="nickname" placeholder="Üresen = névtelenül" value="${cleanHandle(store.get(HANDLE_KEY))}"></div>` +
     `<span class="hnote" id="recNameNote" aria-live="polite" hidden></span>` +
-    `<div class="row">${form}<button type="button" id="btnSendRec">Elfogadom a feltételeket és beküldöm GitHubon</button><button type="button" id="btnSaveRec">Mentés fájlba</button></div>` +
-    `<details class="fine"><summary>Mit küldünk és hogyan</summary>Csak a lapkák sorrendje, a lépések, a pontok és az MI szintje kerül beküldésre, valamint a becenév, ha megadod. Ellenőrizd a tartalmat a megnyíló oldalon, majd nyomd meg ott a küldés gombot.` +
+    `<div class="row">${main}</div>` +
+    `<p class="alt"><a class="terms" href="terms.html" target="_blank" rel="noopener">Felhasználási feltételek és adatok</a>${alt}</p>` +
+    `<details class="fine"><summary>Mit küldünk és mire használjuk</summary><p>Az emberek elleni játszmák segítenek megtalálni az MI gyenge pontjait és tanítani. Beküldés nélkül is ugyanúgy játszhatsz és visszajátszhatsz.</p>` +
+    `<p>A beküldött játszmák a <a href="research/games.html" target="_blank" rel="noopener">Közösségi játszmák</a> oldalon nyilvánosak lesznek, és bárki által megtekinthető és felhasználható adattá válnak (CC BY 4.0). A játszmák később nem törölhetők. Beküldés előtt olvasd el a <a href="terms.html" target="_blank" rel="noopener">Felhasználási feltételek és adatok</a>oldalt.</p>` +
+    `<p>Csak a lapkák sorrendje, a lépések, a pontok és az MI szintje kerül beküldésre, valamint a becenév, ha megadod. Ellenőrizd a tartalmat a megnyíló oldalon, majd nyomd meg ott a küldés gombot.` +
     (REC_FORM ? ` Az „Elfogadom a feltételeket és beküldöm” Google-űrlapot használ: nem kell fiók és e-mail-cím.` : "") +
-    ` A GitHubon való beküldéssel a lejegyzés és a felhasználóneved nyilvános lesz. A fájlba mentés az eszközödön tartja, beküldés nélkül.</details></div>`;
+    ` A GitHubon való beküldéssel a lejegyzés és a felhasználóneved nyilvános lesz. A fájlba mentés az eszközödön tartja, beküldés nélkül.</p></details></div>`;
 }
 const REC_FORM = window.PLAY_DATA ? window.PLAY_DATA.form : null;
 function recordFormUrl() { return `${REC_FORM.url}?usp=pp_url&${REC_FORM.entry}=${encodeURIComponent(recordJson())}`; }

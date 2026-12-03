@@ -263,7 +263,6 @@
   #recPop[hidden] { display:none; }
   #recPop.fresh { animation:popIn .6s ease-out .2s both; }
   #recPop .share { margin:0; padding:0; border:0; }
-  #recPop .share > b:first-child { font-size:15px; }
   @keyframes popIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:none; } }
   @media (prefers-reduced-motion: reduce) { #recPop.fresh { animation:none; } }
   #result details.fine, #recPop details.fine { margin-top:4px; font-size:12.5px; }
@@ -274,12 +273,19 @@
   #result .brag .btnlike { display:inline-flex; align-items:center; padding:0 14px; border-radius:6px; background:#000; color:#fff; font-weight:bold; text-decoration:none; }
   .share { margin-top:8px; padding-top:8px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted); line-height:1.5; }
   .share b { color:var(--ink); }
-  .share .pubnote { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
   .share .row { margin:6px 0 4px; flex-wrap:wrap; }
   .share button { min-height:36px; }
-  /* スマホのPartiet er slutの窓では使いVejの説明を省き、ハンドルネームの欄を足しても「送る」ボタンをスクロールなしで見せる
-     （見出しの「任意」と公開・規約の注意は残す。PC 幅では今までどおり出す。2026-12-03 CI の英語版で送るボタンが画面外に） */
-  @media (max-width: 760px) { #recPop .share .intro { display:none; } }
+  .share b.ttl { display:block; }
+  #recPop .share > b.ttl { font-size:15px; }
+  .share ul.keys { list-style:none; margin:4px 0 0; padding:0; color:var(--ink); font-size:13.5px; }
+  .share ul.keys li { display:flex; gap:6px; align-items:baseline; padding:1px 0; }
+  .share ul.keys .ic { flex:none; width:1.4em; text-align:center; }
+  .share .row .primary { font-size:15px; padding-inline:16px; }
+  .share p.alt { margin:2px 0 0; display:flex; flex-wrap:wrap; align-items:center; column-gap:16px; }
+  .share p.alt a, .share button.link { color:var(--accent); }
+  .share p.alt a, .share p.alt button.link { display:inline-flex; align-items:center; min-height:32px; }
+  .share button.link { background:none; border:0; padding:0 2px; font:inherit; text-decoration:underline; cursor:pointer; }
+  .share details.fine p { margin:4px 0; }
   .share .hrow { display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; }
   .share label.handle { color:var(--ink); font-weight:600; }
   .share #recName { flex:1 1 9em; min-width:0; max-width:16em; box-sizing:border-box; min-height:40px; font-size:16px; }
@@ -305,7 +311,7 @@
     summary { padding-block:13px; } /* display を変えると開閉の三角が消えるので、余白で高さを取る */
     label.chk { min-height:44px; }
     label.chk input { width:20px; height:20px; }
-    #home a, #result .brag .btnlike, #endKofi .kofi .btnlike, #endKofi .kofi button, #endKofi .fbline a, .share button, #endActs button, #btnEndOpen { min-height:44px; }
+    #home a, #result .brag .btnlike, #endKofi .kofi .btnlike, #endKofi .kofi button, #endKofi .fbline a, .share button, .share p.alt a, .share p.alt button.link, #endActs button, #btnEndOpen { min-height:44px; }
     #endKofi .kofi button, #endClose { min-width:44px; }
 
   }
@@ -2077,16 +2083,26 @@ function shareHtml(sent = sentVia(G && G.record)) {
       `<div class="row">${reopen}<button type="button" id="btnSaveRec">Gem som fil</button></div>` +
       `Åbn den kun igen, hvis du lukkede den uden at sende. Sender du ved et uheld to gange, er det ikke noget problem: det samme parti tælles kun én gang.</div>`;
   }
-  const form = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">Accepter vilkårene og send (ingen konto nødvendig)</button>` : "";
-  return `<div class="share"><b>Hvis du vil, må vi gerne bruge dit parti til forskning (valgfrit)</b><span class="intro"><br>Partier mod mennesker hjælper os med at finde AI’ens svagheder og træne den. Uden at sende kan du stadig spille og genafspille som før.</span>` +
-    `<p class="pubnote">Partier, du sender, offentliggøres på siden <a href="research/games.html" target="_blank" rel="noopener">Spillernes partier</a> og bliver data, som alle kan se og bruge (CC BY 4.0). Partier kan ikke fjernes senere. Læs før afsendelse <a href="terms.html" target="_blank" rel="noopener">Vilkår for brug og data</a>.</p>` +
+  // 案B（2026-12-03）: Menneskeは上から読むので、要点3つ（使いVej・公開・消せない）を先に出し、送るボタンは1つだけ目立たせる。
+  // 長い説明は「くわしく」に畳む（層にした通知: UK ICO の layered approach）。消せないことと規約はボタンより上に見せる
+  const main = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">Accepter vilkårene og send (ingen konto nødvendig)</button>`
+    : `<button type="button" class="primary" id="btnSendRec">Accepter vilkårene og send via GitHub</button>`;
+  const alt = (REC_FORM ? `<button type="button" class="link" id="btnSendRec">Send via GitHub</button>` : "") +
+    `<button type="button" class="link" id="btnSaveRec">Gem som fil</button>`;
+  return `<div class="share"><b class="ttl">Send dette parti til forskning? (valgfrit)</b>` +
+    `<ul class="keys"><li><span class="ic" aria-hidden="true">🔍</span>Hjælper med at finde AI’ens svagheder</li>` +
+    `<li><span class="ic" aria-hidden="true">🌐</span><span>Offentliggøres på: <a href="research/games.html" target="_blank" rel="noopener">Spillernes partier</a> (CC BY 4.0)</span></li>` +
+    `<li><span class="ic" aria-hidden="true">⚠️</span>Kan ikke fjernes efter afsendelse</li></ul>` +
     `<div class="hrow"><label class="handle" for="recName">Kaldenavn (valgfrit)</label>` +
     `<input id="recName" type="text" maxlength="${HANDLE_MAX}" autocomplete="nickname" placeholder="Tomt = anonymt" value="${cleanHandle(store.get(HANDLE_KEY))}"></div>` +
     `<span class="hnote" id="recNameNote" aria-live="polite" hidden></span>` +
-    `<div class="row">${form}<button type="button" id="btnSendRec">Accepter vilkårene og send via GitHub</button><button type="button" id="btnSaveRec">Gem som fil</button></div>` +
-    `<details class="fine"><summary>Hvad der sendes, og hvordan</summary>Kun brikkernes rækkefølge, trækkene, pointene og AI-niveauet sendes, plus et kaldenavn, hvis du skriver et. Tjek indholdet på siden, der åbner, og tryk på send-knappen der.` +
+    `<div class="row">${main}</div>` +
+    `<p class="alt"><a class="terms" href="terms.html" target="_blank" rel="noopener">Vilkår for brug og data</a>${alt}</p>` +
+    `<details class="fine"><summary>Hvad der sendes, og hvad det bruges til</summary><p>Partier mod mennesker hjælper os med at finde AI’ens svagheder og træne den. Uden at sende kan du stadig spille og genafspille som før.</p>` +
+    `<p>Partier, du sender, offentliggøres på siden <a href="research/games.html" target="_blank" rel="noopener">Spillernes partier</a> og bliver data, som alle kan se og bruge (CC BY 4.0). Partier kan ikke fjernes senere. Læs før afsendelse <a href="terms.html" target="_blank" rel="noopener">Vilkår for brug og data</a>.</p>` +
+    `<p>Kun brikkernes rækkefølge, trækkene, pointene og AI-niveauet sendes, plus et kaldenavn, hvis du skriver et. Tjek indholdet på siden, der åbner, og tryk på send-knappen der.` +
     (REC_FORM ? ` „Accepter vilkårene og send“ bruger en Google-formular: ingen konto eller e-mailadresse nødvendig.` : "") +
-    ` Sender du via GitHub, bliver partiprotokollen og dit kontonavn offentlige. Gemmer du som fil, bliver den på din enhed, uden at noget sendes.</details></div>`;
+    ` Sender du via GitHub, bliver partiprotokollen og dit kontonavn offentlige. Gemmer du som fil, bliver den på din enhed, uden at noget sendes.</p></details></div>`;
 }
 const REC_FORM = window.PLAY_DATA ? window.PLAY_DATA.form : null;
 function recordFormUrl() { return `${REC_FORM.url}?usp=pp_url&${REC_FORM.entry}=${encodeURIComponent(recordJson())}`; }

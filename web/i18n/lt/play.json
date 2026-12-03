@@ -100,7 +100,6 @@
  "ミープルが乗っている都市・道・草原などを持ち主の色で塗る": "Nuspalvinti kiekvieną miestą, kelią, lauką ar vienuolyną su žmogeliukais savininko spalva",
  "陣地": "Sritys",
  "盤のミープル: 立っているのは都市・道・修道院、寝ているのは草原の農民（実物のゲームと同じ置き方）。「陣地」ボタンで、ミープルが乗っている範囲を持ち主の色（同数は黄色）で塗り分けます。": "Žmogeliukai lentoje: stovintys – ant miestų, kelių ir vienuolynų; gulintys – valstiečiai laukuose (kaip tikrame žaidime). Mygtukas „Sritys“ nuspalvina kiekvieną užimtą objektą savininko spalva (geltonai, kai lygiosios).",
- "よければ、棋譜を研究に使わせてください（任意）": "Jei norite, leiskite panaudoti jūsų partiją tyrimams (neprivaloma)",
  "人との対局から、AIの弱点を探して学習に使います。送らなくても、対戦や再生はこれまでどおり使えます。": "Partijos su žmonėmis padeda mums rasti DI silpnąsias vietas ir jį mokyti. Ir nesiųsdami galite žaisti bei peržiūrėti kaip anksčiau.",
  "ファイルに保存": "Išsaugoti kaip failą",
  "[棋譜] ${r.scores[h]} − ${r.scores[a]}（AI: ${r.level}）": "[Partijos įrašas] ${r.scores[h]} − ${r.scores[a]} (DI: ${r.level})",
@@ -196,7 +195,6 @@
  "棋譜ログ": "Ėjimų žurnalas",
  "行を押すと盤上の場所を示します": "Bakstelėkite eilutę, kad ji būtų parodyta lentoje",
  "投稿される内容": "Kas bus paskelbta",
- "送る内容と送り方": "Kas ir kaip siunčiama",
  "待った": "Atšaukti ėjimą",
  "シャラクソンヌ（深層学習のAI）の読み: 勝率・予測点差と、都市・道・草原・修道院を最後に誰が取りそうか": "Sharakusonne (giliojo mokymosi DI) įvertinimas: pergalės tikimybė, numatomas taškų skirtumas ir kas tikėtina gaus taškus už kiekvieną miestą, kelią, lauką ir vienuolyną",
  ">読み<": ">Įvertinimas<",
@@ -317,5 +315,12 @@
  "小江戸くん": "Koedo-kun",
  "シャラクソンヌ・小江戸くんとは？": "Kas yra Sharakusonne ir Koedo-kun?",
  "<b>シャラクソンヌ</b>: 深層強化学習で学んだAI（ニューラルネットワークと先読みの探索）。このサイトでいちばん強いAIで、おすすめの手は1手あたり最大3200通りを読んで決めます。WebGPU が使えるブラウザで動きます。": "<b>Sharakusonne</b>: giliuoju skatinamuoju mokymu išmokytas DI (neuroninis tinklas ir paieška į priekį). Tai stipriausias svetainės DI; pasiūlymui jis peržiūri iki 3200 variantų per ėjimą. Veikia naršyklėse su WebGPU.",
- "<b>小江戸くん</b>: このサイトで作った、自己対戦で学んだ線形評価のAI（強さの「強い」と同じ）。シャラクソンヌを動かせない端末や、計算に失敗したときに、代わりにおすすめを出します。": "<b>Koedo-kun</b>: svetainės DI su tiesiniu įvertinimu, išmoktu žaidžiant prieš save (tas pats kaip lygis „Stiprus“). Jis pateikia pasiūlymus, kai Sharakusonne įrenginyje neveikia arba skaičiavimas nepavyksta."
+ "<b>小江戸くん</b>: このサイトで作った、自己対戦で学んだ線形評価のAI（強さの「強い」と同じ）。シャラクソンヌを動かせない端末や、計算に失敗したときに、代わりにおすすめを出します。": "<b>Koedo-kun</b>: svetainės DI su tiesiniu įvertinimu, išmoktu žaidžiant prieš save (tas pats kaip lygis „Stiprus“). Jis pateikia pasiūlymus, kai Sharakusonne įrenginyje neveikia arba skaičiavimas nepavyksta.",
+ "GitHubで送る": "Siųsti per GitHub",
+ "この対局を研究に送りませんか？（任意）": "Siųsti šią partiją tyrimams? (nebūtina)",
+ "AIの弱点探しに使います": "Padeda rasti DI silpnąsias vietas",
+ "公開先：": "Skelbiama puslapyje: ",
+ "（CC BY 4.0）": " (CC BY 4.0)",
+ "送ったあとは消せません": "Išsiuntus ištrinti nebegalima",
+ "送る内容・使い道をくわしく": "Kas siunčiama ir kam naudojama"
 }

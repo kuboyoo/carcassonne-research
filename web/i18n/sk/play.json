@@ -100,7 +100,6 @@
  "ミープルが乗っている都市・道・草原などを持ち主の色で塗る": "Vyfarbiť každé mesto, cestu, lúku či kláštor s figúrkami farbou vlastníka",
  "陣地": "Oblasti",
  "盤のミープル: 立っているのは都市・道・修道院、寝ているのは草原の農民（実物のゲームと同じ置き方）。「陣地」ボタンで、ミープルが乗っている範囲を持ち主の色（同数は黄色）で塗り分けます。": "Figúrky na ploche: stojace sú na mestách, cestách a kláštoroch, ležiace sú sedliaci na lúkach (ako v skutočnej hre). Tlačidlo Oblasti vyfarbí každý obsadený objekt farbou vlastníka (pri rovnosti žltou).",
- "よければ、棋譜を研究に使わせてください（任意）": "Ak chcete, dovoľte nám použiť vašu partiu na výskum (dobrovoľné)",
  "人との対局から、AIの弱点を探して学習に使います。送らなくても、対戦や再生はこれまでどおり使えます。": "Partie proti ľuďom nám pomáhajú hľadať slabiny AI a trénovať ju. Aj bez odoslania môžete hrať a prehrávať partie ako doteraz.",
  "ファイルに保存": "Uložiť ako súbor",
  "[棋譜] ${r.scores[h]} − ${r.scores[a]}（AI: ${r.level}）": "[Záznam partie] ${r.scores[h]} − ${r.scores[a]} (AI: ${r.level})",
@@ -196,7 +195,6 @@
  "棋譜ログ": "Záznam ťahov",
  "行を押すと盤上の場所を示します": "Ťuknutím na riadok ho zobrazíte na ploche",
  "投稿される内容": "Čo sa zverejní",
- "送る内容と送り方": "Čo sa odosiela a ako",
  "待った": "Späť",
  "シャラクソンヌ（深層学習のAI）の読み: 勝率・予測点差と、都市・道・草原・修道院を最後に誰が取りそうか": "Odhad Sharakusonne (AI s hlbokým učením): šanca na výhru, predpokladaný rozdiel bodov a kto pravdepodobne získa body za každé mesto, cestu, lúku a kláštor",
  ">読み<": ">Odhad<",
@@ -317,5 +315,12 @@
  "小江戸くん": "Koedo-kun",
  "シャラクソンヌ・小江戸くんとは？": "Čo sú Sharakusonne a Koedo-kun?",
  "<b>シャラクソンヌ</b>: 深層強化学習で学んだAI（ニューラルネットワークと先読みの探索）。このサイトでいちばん強いAIで、おすすめの手は1手あたり最大3200通りを読んで決めます。WebGPU が使えるブラウザで動きます。": "<b>Sharakusonne</b>: AI naučená hlbokým posilňovaným učením (neurónová sieť a prehľadávanie dopredu). Je to najsilnejšia AI webu a pre odporúčanie prejde až 3200 variantov na ťah. Beží v prehliadačoch s WebGPU.",
- "<b>小江戸くん</b>: このサイトで作った、自己対戦で学んだ線形評価のAI（強さの「強い」と同じ）。シャラクソンヌを動かせない端末や、計算に失敗したときに、代わりにおすすめを出します。": "<b>Koedo-kun</b>: vlastná AI webu s lineárnym hodnotením naučeným hrou samej proti sebe (rovnaká ako úroveň „Silná“). Dáva odporúčania, keď Sharakusonne na zariadení nefunguje alebo výpočet zlyhá."
+ "<b>小江戸くん</b>: このサイトで作った、自己対戦で学んだ線形評価のAI（強さの「強い」と同じ）。シャラクソンヌを動かせない端末や、計算に失敗したときに、代わりにおすすめを出します。": "<b>Koedo-kun</b>: vlastná AI webu s lineárnym hodnotením naučeným hrou samej proti sebe (rovnaká ako úroveň „Silná“). Dáva odporúčania, keď Sharakusonne na zariadení nefunguje alebo výpočet zlyhá.",
+ "GitHubで送る": "Odoslať cez GitHub",
+ "この対局を研究に送りませんか？（任意）": "Poslať túto partiu na výskum? (nepovinné)",
+ "AIの弱点探しに使います": "Pomáha nájsť slabiny AI",
+ "公開先：": "Zverejnené na: ",
+ "（CC BY 4.0）": " (CC BY 4.0)",
+ "送ったあとは消せません": "Po odoslaní ju nemožno vymazať",
+ "送る内容・使い道をくわしく": "Čo sa odosiela a na čo"
 }

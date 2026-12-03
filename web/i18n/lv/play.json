@@ -100,7 +100,6 @@
  "ミープルが乗っている都市・道・草原などを持ち主の色で塗る": "Iekrāsot katru pilsētu, ceļu, tīrumu vai klosteri ar sekotājiem tā īpašnieka krāsā",
  "陣地": "Zonas",
  "盤のミープル: 立っているのは都市・道・修道院、寝ているのは草原の農民（実物のゲームと同じ置き方）。「陣地」ボタンで、ミープルが乗っている範囲を持ち主の色（同数は黄色）で塗り分けます。": "Sekotāji uz laukuma: stāvošie ir pilsētās, uz ceļiem un klosteros; guļošie ir zemnieki tīrumos (kā īstajā spēlē). Poga „Zonas” iekrāso katru aizņemto objektu tā īpašnieka krāsā (dzeltenā, ja neizšķirts).",
- "よければ、棋譜を研究に使わせてください（任意）": "Ja vēlies, ļauj izmantot savu spēli pētījumiem (nav obligāti)",
  "人との対局から、AIの弱点を探して学習に使います。送らなくても、対戦や再生はこれまでどおり使えます。": "Spēles pret cilvēkiem palīdz atrast MI vājās vietas un to apmācīt. Arī nesūtot vari spēlēt un skatīt atkārtojumus kā līdz šim.",
  "ファイルに保存": "Saglabāt failā",
  "[棋譜] ${r.scores[h]} − ${r.scores[a]}（AI: ${r.level}）": "[Spēles ieraksts] ${r.scores[h]} − ${r.scores[a]} (MI: ${r.level})",
@@ -196,7 +195,6 @@
  "棋譜ログ": "Gājienu žurnāls",
  "行を押すと盤上の場所を示します": "Pieskaries rindai, lai to parādītu uz laukuma",
  "投稿される内容": "Kas tiks publicēts",
- "送る内容と送り方": "Kas tiek sūtīts un kā",
  "待った": "Atsaukt",
  "シャラクソンヌ（深層学習のAI）の読み: 勝率・予測点差と、都市・道・草原・修道院を最後に誰が取りそうか": "Sharakusonne (dziļās mācīšanās MI) vērtējums: uzvaras izredzes, prognozētā punktu starpība un kurš, visticamāk, iegūs punktus par katru pilsētu, ceļu, tīrumu un klosteri",
  ">読み<": ">Vērtējums<",
@@ -317,5 +315,12 @@
  "小江戸くん": "Koedo-kun",
  "シャラクソンヌ・小江戸くんとは？": "Kas ir Sharakusonne un Koedo-kun?",
  "<b>シャラクソンヌ</b>: 深層強化学習で学んだAI（ニューラルネットワークと先読みの探索）。このサイトでいちばん強いAIで、おすすめの手は1手あたり最大3200通りを読んで決めます。WebGPU が使えるブラウザで動きます。": "<b>Sharakusonne</b>: ar dziļo stimulētās mācīšanās metodi apmācīts MI (neironu tīkls un meklēšana uz priekšu). Tas ir vietnes spēcīgākais MI, un ieteikumam tas izskata līdz 3200 variantiem gājienā. Darbojas pārlūkos ar WebGPU.",
- "<b>小江戸くん</b>: このサイトで作った、自己対戦で学んだ線形評価のAI（強さの「強い」と同じ）。シャラクソンヌを動かせない端末や、計算に失敗したときに、代わりにおすすめを出します。": "<b>Koedo-kun</b>: vietnes MI ar lineāru novērtējumu, kas apgūts, spēlējot pret sevi (tas pats, kas līmenis “Spēcīgs”). Tas sniedz ieteikumus, ja Sharakusonne ierīcē nedarbojas vai aprēķins neizdodas."
+ "<b>小江戸くん</b>: このサイトで作った、自己対戦で学んだ線形評価のAI（強さの「強い」と同じ）。シャラクソンヌを動かせない端末や、計算に失敗したときに、代わりにおすすめを出します。": "<b>Koedo-kun</b>: vietnes MI ar lineāru novērtējumu, kas apgūts, spēlējot pret sevi (tas pats, kas līmenis “Spēcīgs”). Tas sniedz ieteikumus, ja Sharakusonne ierīcē nedarbojas vai aprēķins neizdodas.",
+ "GitHubで送る": "Sūtīt caur GitHub",
+ "この対局を研究に送りませんか？（任意）": "Nosūtīt šo spēli pētniecībai? (pēc izvēles)",
+ "AIの弱点探しに使います": "Palīdz atrast MI vājās vietas",
+ "公開先：": "Publicē lapā: ",
+ "（CC BY 4.0）": " (CC BY 4.0)",
+ "送ったあとは消せません": "Pēc nosūtīšanas nevar izdzēst",
+ "送る内容・使い道をくわしく": "Ko sūta un kam to izmanto"
 }

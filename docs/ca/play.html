@@ -263,7 +263,6 @@
   #recPop[hidden] { display:none; }
   #recPop.fresh { animation:popIn .6s ease-out .2s both; }
   #recPop .share { margin:0; padding:0; border:0; }
-  #recPop .share > b:first-child { font-size:15px; }
   @keyframes popIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:none; } }
   @media (prefers-reduced-motion: reduce) { #recPop.fresh { animation:none; } }
   #result details.fine, #recPop details.fine { margin-top:4px; font-size:12.5px; }
@@ -274,12 +273,19 @@
   #result .brag .btnlike { display:inline-flex; align-items:center; padding:0 14px; border-radius:6px; background:#000; color:#fff; font-weight:bold; text-decoration:none; }
   .share { margin-top:8px; padding-top:8px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted); line-height:1.5; }
   .share b { color:var(--ink); }
-  .share .pubnote { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
   .share .row { margin:6px 0 4px; flex-wrap:wrap; }
   .share button { min-height:36px; }
-  /* スマホのPartida acabadaの窓では使いCamíの説明を省き、ハンドルネームの欄を足しても「送る」ボタンをスクロールなしで見せる
-     （見出しの「任意」と公開・規約の注意は残す。PC 幅では今までどおり出す。2026-12-03 CI の英語版で送るボタンが画面外に） */
-  @media (max-width: 760px) { #recPop .share .intro { display:none; } }
+  .share b.ttl { display:block; }
+  #recPop .share > b.ttl { font-size:15px; }
+  .share ul.keys { list-style:none; margin:4px 0 0; padding:0; color:var(--ink); font-size:13.5px; }
+  .share ul.keys li { display:flex; gap:6px; align-items:baseline; padding:1px 0; }
+  .share ul.keys .ic { flex:none; width:1.4em; text-align:center; }
+  .share .row .primary { font-size:15px; padding-inline:16px; }
+  .share p.alt { margin:2px 0 0; display:flex; flex-wrap:wrap; align-items:center; column-gap:16px; }
+  .share p.alt a, .share button.link { color:var(--accent); }
+  .share p.alt a, .share p.alt button.link { display:inline-flex; align-items:center; min-height:32px; }
+  .share button.link { background:none; border:0; padding:0 2px; font:inherit; text-decoration:underline; cursor:pointer; }
+  .share details.fine p { margin:4px 0; }
   .share .hrow { display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; }
   .share label.handle { color:var(--ink); font-weight:600; }
   .share #recName { flex:1 1 9em; min-width:0; max-width:16em; box-sizing:border-box; min-height:40px; font-size:16px; }
@@ -305,7 +311,7 @@
     summary { padding-block:13px; } /* display を変えると開閉の三角が消えるので、余白で高さを取る */
     label.chk { min-height:44px; }
     label.chk input { width:20px; height:20px; }
-    #home a, #result .brag .btnlike, #endKofi .kofi .btnlike, #endKofi .kofi button, #endKofi .fbline a, .share button, #endActs button, #btnEndOpen { min-height:44px; }
+    #home a, #result .brag .btnlike, #endKofi .kofi .btnlike, #endKofi .kofi button, #endKofi .fbline a, .share button, .share p.alt a, .share p.alt button.link, #endActs button, #btnEndOpen { min-height:44px; }
     #endKofi .kofi button, #endClose { min-width:44px; }
 
   }
@@ -2077,16 +2083,26 @@ function shareHtml(sent = sentVia(G && G.record)) {
       `<div class="row">${reopen}<button type="button" id="btnSaveRec">Desa com a fitxer</button></div>` +
       `Torneu-la a obrir només si la vau tancar sense enviar. Si l’envieu dos cops per error, cap problema: la mateixa partida només es compta una vegada.</div>`;
   }
-  const form = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">Accepto les condicions i envio (sense compte)</button>` : "";
-  return `<div class="share"><b>Si voleu, deixeu-nos fer servir la partida per a la recerca (opcional)</b><span class="intro"><br>Les partides contra persones ens ajuden a trobar els punts febles de la IA i a entrenar-la. Sense enviar, podeu continuar jugant i reproduint com sempre.</span>` +
-    `<p class="pubnote">Les partides que envieu es publiquen a la pàgina <a href="research/games.html" target="_blank" rel="noopener">Partides de la comunitat</a> i esdevenen dades que tothom pot veure i usar (CC BY 4.0). Les partides no es poden retirar després. Abans d’enviar, llegiu les <a href="terms.html" target="_blank" rel="noopener">Condicions d’ús i dades</a>.</p>` +
+  // 案B（2026-12-03）: Humàは上から読むので、要点3つ（使いCamí・公開・消せない）を先に出し、送るボタンは1つだけ目立たせる。
+  // 長い説明は「くわしく」に畳む（層にした通知: UK ICO の layered approach）。消せないことと規約はボタンより上に見せる
+  const main = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">Accepto les condicions i envio (sense compte)</button>`
+    : `<button type="button" class="primary" id="btnSendRec">Accepto les condicions i envio via GitHub</button>`;
+  const alt = (REC_FORM ? `<button type="button" class="link" id="btnSendRec">Envia per GitHub</button>` : "") +
+    `<button type="button" class="link" id="btnSaveRec">Desa com a fitxer</button>`;
+  return `<div class="share"><b class="ttl">Vols enviar aquesta partida per a la recerca? (opcional)</b>` +
+    `<ul class="keys"><li><span class="ic" aria-hidden="true">🔍</span>Serveix per trobar els punts febles de la IA</li>` +
+    `<li><span class="ic" aria-hidden="true">🌐</span><span>Es publica a: <a href="research/games.html" target="_blank" rel="noopener">Partides de la comunitat</a> (CC BY 4.0)</span></li>` +
+    `<li><span class="ic" aria-hidden="true">⚠️</span>No es pot esborrar després d’enviar-la</li></ul>` +
     `<div class="hrow"><label class="handle" for="recName">Àlies (opcional)</label>` +
     `<input id="recName" type="text" maxlength="${HANDLE_MAX}" autocomplete="nickname" placeholder="Buit = anònim" value="${cleanHandle(store.get(HANDLE_KEY))}"></div>` +
     `<span class="hnote" id="recNameNote" aria-live="polite" hidden></span>` +
-    `<div class="row">${form}<button type="button" id="btnSendRec">Accepto les condicions i envio via GitHub</button><button type="button" id="btnSaveRec">Desa com a fitxer</button></div>` +
-    `<details class="fine"><summary>Què s’envia i com</summary>Només s’envien l’ordre de les peces, les jugades, les puntuacions i el nivell de la IA, i un àlies si n’escriviu un. Reviseu el contingut a la pàgina que s’obre i premeu-hi el botó d’enviar.` +
+    `<div class="row">${main}</div>` +
+    `<p class="alt"><a class="terms" href="terms.html" target="_blank" rel="noopener">Condicions d’ús i dades</a>${alt}</p>` +
+    `<details class="fine"><summary>Què s’envia i per a què serveix</summary><p>Les partides contra persones ens ajuden a trobar els punts febles de la IA i a entrenar-la. Sense enviar, podeu continuar jugant i reproduint com sempre.</p>` +
+    `<p>Les partides que envieu es publiquen a la pàgina <a href="research/games.html" target="_blank" rel="noopener">Partides de la comunitat</a> i esdevenen dades que tothom pot veure i usar (CC BY 4.0). Les partides no es poden retirar després. Abans d’enviar, llegiu les <a href="terms.html" target="_blank" rel="noopener">Condicions d’ús i dades</a>.</p>` +
+    `<p>Només s’envien l’ordre de les peces, les jugades, les puntuacions i el nivell de la IA, i un àlies si n’escriviu un. Reviseu el contingut a la pàgina que s’obre i premeu-hi el botó d’enviar.` +
     (REC_FORM ? ` «Accepto les condicions i envio» fa servir un formulari de Google: no cal compte ni adreça electrònica.` : "") +
-    ` Enviar via GitHub fa públics la partida i el nom del vostre compte. Desar com a fitxer la guarda al dispositiu sense enviar res.</details></div>`;
+    ` Enviar via GitHub fa públics la partida i el nom del vostre compte. Desar com a fitxer la guarda al dispositiu sense enviar res.</p></details></div>`;
 }
 const REC_FORM = window.PLAY_DATA ? window.PLAY_DATA.form : null;
 function recordFormUrl() { return `${REC_FORM.url}?usp=pp_url&${REC_FORM.entry}=${encodeURIComponent(recordJson())}`; }

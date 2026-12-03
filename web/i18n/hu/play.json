@@ -100,7 +100,6 @@
  "ミープルが乗っている都市・道・草原などを持ち主の色で塗る": "Minden követővel foglalt város, út, mező vagy kolostor színezése a tulajdonos színével",
  "陣地": "Területek",
  "盤のミープル: 立っているのは都市・道・修道院、寝ているのは草原の農民（実物のゲームと同じ置き方）。「陣地」ボタンで、ミープルが乗っている範囲を持ち主の色（同数は黄色）で塗り分けます。": "Követők a táblán: az állók városon, úton és kolostorban vannak; a fekvők földművesek a mezőn (mint a valódi játékban). A Területek gomb minden foglalt területet a tulajdonos színével színez (döntetlennél sárgával).",
- "よければ、棋譜を研究に使わせてください（任意）": "Ha szeretnéd, engedd meg, hogy a játszmádat kutatásra használjuk (önkéntes)",
  "人との対局から、AIの弱点を探して学習に使います。送らなくても、対戦や再生はこれまでどおり使えます。": "Az emberek elleni játszmák segítenek megtalálni az MI gyenge pontjait és tanítani. Beküldés nélkül is ugyanúgy játszhatsz és visszajátszhatsz.",
  "ファイルに保存": "Mentés fájlba",
  "[棋譜] ${r.scores[h]} − ${r.scores[a]}（AI: ${r.level}）": "[Játszmalejegyzés] ${r.scores[h]} − ${r.scores[a]} (MI: ${r.level})",
@@ -196,7 +195,6 @@
  "棋譜ログ": "Lépésnapló",
  "行を押すと盤上の場所を示します": "Koppints egy sorra, hogy a táblán lásd",
  "投稿される内容": "Mi kerül közzétételre",
- "送る内容と送り方": "Mit küldünk és hogyan",
  "待った": "Visszavonás",
  "シャラクソンヌ（深層学習のAI）の読み: 勝率・予測点差と、都市・道・草原・修道院を最後に誰が取りそうか": "Sharakusonne (mélytanulásos MI) értékelése: nyerési esély, várható pontkülönbség, és hogy várhatóan ki szerzi meg az egyes városokat, utakat, mezőket és kolostorokat",
  ">読み<": ">Értékelés<",
@@ -317,5 +315,12 @@
  "小江戸くん": "Koedo-kun",
  "シャラクソンヌ・小江戸くんとは？": "Mi a Sharakusonne és a Koedo-kun?",
  "<b>シャラクソンヌ</b>: 深層強化学習で学んだAI（ニューラルネットワークと先読みの探索）。このサイトでいちばん強いAIで、おすすめの手は1手あたり最大3200通りを読んで決めます。WebGPU が使えるブラウザで動きます。": "<b>Sharakusonne</b>: mély megerősítéses tanulással tanított MI (neurális háló és előretekintő keresés). Az oldal legerősebb MI-je; a javaslathoz lépésenként legfeljebb 3200 változatot néz meg. WebGPU-t támogató böngészőben fut.",
- "<b>小江戸くん</b>: このサイトで作った、自己対戦で学んだ線形評価のAI（強さの「強い」と同じ）。シャラクソンヌを動かせない端末や、計算に失敗したときに、代わりにおすすめを出します。": "<b>Koedo-kun</b>: az oldal saját MI-je, önmaga ellen játszva tanult lineáris értékeléssel (ugyanaz, mint az „Erős” szint). Ő ad javaslatot, ha a Sharakusonne nem fut az eszközön, vagy a számítás nem sikerül."
+ "<b>小江戸くん</b>: このサイトで作った、自己対戦で学んだ線形評価のAI（強さの「強い」と同じ）。シャラクソンヌを動かせない端末や、計算に失敗したときに、代わりにおすすめを出します。": "<b>Koedo-kun</b>: az oldal saját MI-je, önmaga ellen játszva tanult lineáris értékeléssel (ugyanaz, mint az „Erős” szint). Ő ad javaslatot, ha a Sharakusonne nem fut az eszközön, vagy a számítás nem sikerül.",
+ "GitHubで送る": "Küldés GitHubon",
+ "この対局を研究に送りませんか？（任意）": "Beküldöd ezt a játszmát kutatásra? (nem kötelező)",
+ "AIの弱点探しに使います": "Segít megtalálni az MI gyenge pontjait",
+ "公開先：": "Közzététel helye: ",
+ "（CC BY 4.0）": " (CC BY 4.0)",
+ "送ったあとは消せません": "Beküldés után nem törölhető",
+ "送る内容・使い道をくわしく": "Mit küldünk és mire használjuk"
 }

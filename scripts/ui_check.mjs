@@ -436,7 +436,7 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
     if (!inView($("btnNext"))) return "next";
     const k = document.querySelector("#recPop #btnFormRec") || document.querySelector("#recPop #btnSendRec");
     if (!k || !k.offsetParent) return "rec";
-    if (!document.querySelector('#recPop .pubnote a[href*="terms"]')) return "terms";
+    if (!document.querySelector('#recPop .alt a[href*="terms"]')) return "terms";
     if (innerHeight >= 700 && !inView(k)) return "recout";
     if (d.scrollWidth > d.clientWidth + 1) return "wide";
     return "ok";

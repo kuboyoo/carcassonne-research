@@ -100,7 +100,6 @@
  "ミープルが乗っている都市・道・草原などを持ち主の色で塗る": "Kleur elke stad, weg, weiland of klooster met meeples in de kleur van de eigenaar",
  "陣地": "Gebieden",
  "盤のミープル: 立っているのは都市・道・修道院、寝ているのは草原の農民（実物のゲームと同じ置き方）。「陣地」ボタンで、ミープルが乗っている範囲を持ち主の色（同数は黄色）で塗り分けます。": "Meeples op het bord: staande staan op steden, wegen en kloosters; liggende zijn boeren in weilanden (zoals in het echte spel). De knop Gebieden kleurt elk bezet gebied in de kleur van de eigenaar (geel bij gelijkspel).",
- "よければ、棋譜を研究に使わせてください（任意）": "Wil je, laat ons je partij dan gebruiken voor onderzoek (vrijwillig)",
  "人との対局から、AIの弱点を探して学習に使います。送らなくても、対戦や再生はこれまでどおり使えます。": "Partijen tegen mensen helpen ons de zwakke plekken van de AI te vinden en hem te trainen. Ook zonder insturen kun je net als eerder spelen en terugkijken.",
  "ファイルに保存": "Opslaan als bestand",
  "[棋譜] ${r.scores[h]} − ${r.scores[a]}（AI: ${r.level}）": "[Spelverslag] ${r.scores[h]} − ${r.scores[a]} (AI: ${r.level})",
@@ -196,7 +195,6 @@
  "棋譜ログ": "Zettenlijst",
  "行を押すと盤上の場所を示します": "Tik op een regel om hem op het bord te tonen",
  "投稿される内容": "Wat er geplaatst wordt",
- "送る内容と送り方": "Wat er verstuurd wordt en hoe",
  "待った": "Ongedaan maken",
  "シャラクソンヌ（深層学習のAI）の読み: 勝率・予測点差と、都市・道・草原・修道院を最後に誰が取りそうか": "Analyse van Sharakusonne (deep-learning-AI): winkans, voorspeld puntverschil en wie waarschijnlijk elke stad, weg, weiland en klooster gaat scoren",
  ">読み<": ">Analyse<",
@@ -317,5 +315,12 @@
  "小江戸くん": "Koedo-kun",
  "シャラクソンヌ・小江戸くんとは？": "Wat zijn Sharakusonne en Koedo-kun?",
  "<b>シャラクソンヌ</b>: 深層強化学習で学んだAI（ニューラルネットワークと先読みの探索）。このサイトでいちばん強いAIで、おすすめの手は1手あたり最大3200通りを読んで決めます。WebGPU が使えるブラウザで動きます。": "<b>Sharakusonne</b>: een AI getraind met diep versterkend leren (neuraal netwerk plus vooruitrekenen). Het is de sterkste AI van deze site en bekijkt tot 3200 varianten per zet voor zijn voorstel. Werkt in browsers met WebGPU.",
- "<b>小江戸くん</b>: このサイトで作った、自己対戦で学んだ線形評価のAI（強さの「強い」と同じ）。シャラクソンヌを動かせない端末や、計算に失敗したときに、代わりにおすすめを出します。": "<b>Koedo-kun</b>: de eigen AI van deze site, met een lineaire evaluatie geleerd door tegen zichzelf te spelen (het niveau ‘Sterk’). Geeft de voorstellen als Sharakusonne niet op het apparaat werkt of de berekening mislukt."
+ "<b>小江戸くん</b>: このサイトで作った、自己対戦で学んだ線形評価のAI（強さの「強い」と同じ）。シャラクソンヌを動かせない端末や、計算に失敗したときに、代わりにおすすめを出します。": "<b>Koedo-kun</b>: de eigen AI van deze site, met een lineaire evaluatie geleerd door tegen zichzelf te spelen (het niveau ‘Sterk’). Geeft de voorstellen als Sharakusonne niet op het apparaat werkt of de berekening mislukt.",
+ "GitHubで送る": "Via GitHub sturen",
+ "この対局を研究に送りませんか？（任意）": "Deze partij insturen voor onderzoek? (optioneel)",
+ "AIの弱点探しに使います": "Helpt de zwakke plekken van de AI te vinden",
+ "公開先：": "Gepubliceerd op: ",
+ "（CC BY 4.0）": " (CC BY 4.0)",
+ "送ったあとは消せません": "Na het insturen niet te verwijderen",
+ "送る内容・使い道をくわしく": "Wat er wordt verstuurd en waarvoor"
 }

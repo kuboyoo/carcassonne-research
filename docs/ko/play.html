@@ -263,7 +263,6 @@
   #recPop[hidden] { display:none; }
   #recPop.fresh { animation:popIn .6s ease-out .2s both; }
   #recPop .share { margin:0; padding:0; border:0; }
-  #recPop .share > b:first-child { font-size:15px; }
   @keyframes popIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:none; } }
   @media (prefers-reduced-motion: reduce) { #recPop.fresh { animation:none; } }
   #result details.fine, #recPop details.fine { margin-top:4px; font-size:12.5px; }
@@ -274,12 +273,19 @@
   #result .brag .btnlike { display:inline-flex; align-items:center; padding:0 14px; border-radius:6px; background:#000; color:#fff; font-weight:bold; text-decoration:none; }
   .share { margin-top:8px; padding-top:8px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted); line-height:1.5; }
   .share b { color:var(--ink); }
-  .share .pubnote { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
   .share .row { margin:6px 0 4px; flex-wrap:wrap; }
   .share button { min-height:36px; }
-  /* スマホの종국の窓では使い길の説明を省き、ハンドルネームの欄を足しても「送る」ボタンをスクロールなしで見せる
-     （見出しの「任意」と公開・規約の注意は残す。PC 幅では今までどおり出す。2026-12-03 CI の英語版で送るボタンが画面外に） */
-  @media (max-width: 760px) { #recPop .share .intro { display:none; } }
+  .share b.ttl { display:block; }
+  #recPop .share > b.ttl { font-size:15px; }
+  .share ul.keys { list-style:none; margin:4px 0 0; padding:0; color:var(--ink); font-size:13.5px; }
+  .share ul.keys li { display:flex; gap:6px; align-items:baseline; padding:1px 0; }
+  .share ul.keys .ic { flex:none; width:1.4em; text-align:center; }
+  .share .row .primary { font-size:15px; padding-inline:16px; }
+  .share p.alt { margin:2px 0 0; display:flex; flex-wrap:wrap; align-items:center; column-gap:16px; }
+  .share p.alt a, .share button.link { color:var(--accent); }
+  .share p.alt a, .share p.alt button.link { display:inline-flex; align-items:center; min-height:32px; }
+  .share button.link { background:none; border:0; padding:0 2px; font:inherit; text-decoration:underline; cursor:pointer; }
+  .share details.fine p { margin:4px 0; }
   .share .hrow { display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; }
   .share label.handle { color:var(--ink); font-weight:600; }
   .share #recName { flex:1 1 9em; min-width:0; max-width:16em; box-sizing:border-box; min-height:40px; font-size:16px; }
@@ -305,7 +311,7 @@
     summary { padding-block:13px; } /* display を変えると開閉の三角が消えるので、余白で高さを取る */
     label.chk { min-height:44px; }
     label.chk input { width:20px; height:20px; }
-    #home a, #result .brag .btnlike, #endKofi .kofi .btnlike, #endKofi .kofi button, #endKofi .fbline a, .share button, #endActs button, #btnEndOpen { min-height:44px; }
+    #home a, #result .brag .btnlike, #endKofi .kofi .btnlike, #endKofi .kofi button, #endKofi .fbline a, .share button, .share p.alt a, .share p.alt button.link, #endActs button, #btnEndOpen { min-height:44px; }
     #endKofi .kofi button, #endClose { min-width:44px; }
 
   }
@@ -2077,16 +2083,26 @@ function shareHtml(sent = sentVia(G && G.record)) {
       `<div class="row">${reopen}<button type="button" id="btnSaveRec">파일로 저장</button></div>` +
       `전송을 누르지 않고 닫았을 때만 다시 열어 주세요. 실수로 두 번 보내도 같은 대국은 한 판으로 세므로 괜찮습니다.</div>`;
   }
-  const form = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">약관에 동의하고 보내기(계정 불필요)</button>` : "";
-  return `<div class="share"><b>괜찮다면 기보를 연구에 쓰게 해 주세요(선택)</b><span class="intro"><br>사람과의 대국에서 AI의 약점을 찾아 학습에 씁니다. 보내지 않아도 대전과 재생은 지금처럼 쓸 수 있습니다.</span>` +
-    `<p class="pubnote">보낸 기보는 <a href="research/games.html" target="_blank" rel="noopener">모두의 대국</a> 페이지에 공개되며, 누구나 보고 쓸 수 있는 데이터(CC BY 4.0)가 됩니다. 기보는 나중에 지울 수 없습니다. 보내기 전에 <a href="terms.html" target="_blank" rel="noopener">이용 약관·데이터 처리</a>를 읽어 주세요.</p>` +
+  // 案B（2026-12-03）: 사람は上から読むので、要点3つ（使い길・公開・消せない）を先に出し、送るボタンは1つだけ目立たせる。
+  // 長い説明は「くわしく」に畳む（層にした通知: UK ICO の layered approach）。消せないことと規約はボタンより上に見せる
+  const main = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">약관에 동의하고 보내기(계정 불필요)</button>`
+    : `<button type="button" class="primary" id="btnSendRec">약관에 동의하고 GitHub로 보내기</button>`;
+  const alt = (REC_FORM ? `<button type="button" class="link" id="btnSendRec">GitHub로 보내기</button>` : "") +
+    `<button type="button" class="link" id="btnSaveRec">파일로 저장</button>`;
+  return `<div class="share"><b class="ttl">이 대국을 연구용으로 보내시겠어요? (선택)</b>` +
+    `<ul class="keys"><li><span class="ic" aria-hidden="true">🔍</span>AI의 약점을 찾는 데 씁니다</li>` +
+    `<li><span class="ic" aria-hidden="true">🌐</span><span>공개 위치: <a href="research/games.html" target="_blank" rel="noopener">모두의 대국</a> (CC BY 4.0)</span></li>` +
+    `<li><span class="ic" aria-hidden="true">⚠️</span>보낸 뒤에는 지울 수 없습니다</li></ul>` +
     `<div class="hrow"><label class="handle" for="recName">닉네임(선택)</label>` +
     `<input id="recName" type="text" maxlength="${HANDLE_MAX}" autocomplete="nickname" placeholder="비워 두면 익명" value="${cleanHandle(store.get(HANDLE_KEY))}"></div>` +
     `<span class="hnote" id="recNameNote" aria-live="polite" hidden></span>` +
-    `<div class="row">${form}<button type="button" id="btnSendRec">약관에 동의하고 GitHub로 보내기</button><button type="button" id="btnSaveRec">파일로 저장</button></div>` +
-    `<details class="fine"><summary>보내는 내용과 방법</summary>보내는 것은 타일 더미·둔 수·점수·AI의 강도, 그리고 입력했을 때만 닉네임입니다. 열린 화면에서 내용을 확인하고 보내기 버튼을 누르면 도착합니다.` +
+    `<div class="row">${main}</div>` +
+    `<p class="alt"><a class="terms" href="terms.html" target="_blank" rel="noopener">이용 약관·데이터 처리</a>${alt}</p>` +
+    `<details class="fine"><summary>보내는 내용과 용도 자세히</summary><p>사람과의 대국에서 AI의 약점을 찾아 학습에 씁니다. 보내지 않아도 대전과 재생은 지금처럼 쓸 수 있습니다.</p>` +
+    `<p>보낸 기보는 <a href="research/games.html" target="_blank" rel="noopener">모두의 대국</a> 페이지에 공개되며, 누구나 보고 쓸 수 있는 데이터(CC BY 4.0)가 됩니다. 기보는 나중에 지울 수 없습니다. 보내기 전에 <a href="terms.html" target="_blank" rel="noopener">이용 약관·데이터 처리</a>를 읽어 주세요.</p>` +
+    `<p>보내는 것은 타일 더미·둔 수·점수·AI의 강도, 그리고 입력했을 때만 닉네임입니다. 열린 화면에서 내용을 확인하고 보내기 버튼을 누르면 도착합니다.` +
     (REC_FORM ? ` “약관에 동의하고 보내기”는 Google 설문지로, 계정도 이메일 주소도 필요 없습니다.` : "") +
-    ` GitHub로 보내면 기보와 계정 이름이 공개됩니다. 파일로 저장하면 보내지 않고 내 기기에 남길 수 있습니다.</details></div>`;
+    ` GitHub로 보내면 기보와 계정 이름이 공개됩니다. 파일로 저장하면 보내지 않고 내 기기에 남길 수 있습니다.</p></details></div>`;
 }
 const REC_FORM = window.PLAY_DATA ? window.PLAY_DATA.form : null;
 function recordFormUrl() { return `${REC_FORM.url}?usp=pp_url&${REC_FORM.entry}=${encodeURIComponent(recordJson())}`; }
