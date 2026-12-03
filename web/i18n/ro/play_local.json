@@ -35,5 +35,7 @@
  "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne nu este disponibil pe acest dispozitiv (necesită WebGPU)",
  "先手（赤）": "Primul (roșu)",
  "後手（青）": "Al doilea (albastru)",
- "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Plăcuța trasă în avans nu se potrivește nicăieri, așa că a fost aruncată și s-a tras alta"
+ "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Plăcuța trasă în avans nu se potrivește nicăieri, așa că a fost aruncată și s-a tras alta",
+ "（おすすめ: シャラクソンヌ）": " (sugestia lui Sharakusonne)",
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (sugestia lui Koedo-kun, deoarece Sharakusonne nu rulează pe acest dispozitiv)"
 }

@@ -138,6 +138,7 @@
   dialog::backdrop { background:rgba(0,0,0,.4); }
   dialog details { margin-top:10px; }
   details { font-size:12.5px; color:var(--muted); }
+  #aboutAi { font-size:12.5px; color:var(--ink); } #aboutAi summary { cursor:pointer; color:var(--coach); } #aboutAi p { margin:4px 0; }
   #coachBox { font-size:13px; padding:6px 10px; border-left:4px solid var(--coach); background:var(--bg); color:var(--ink); border-radius:0 8px 8px 0; }
   /* hidden 属性の部品は必ず隠す（label.chk などに display を付けると hidden が効かなくなった、2026-12。ui_check.mjs も確かめる） */
   [hidden] { display:none !important; }
@@ -178,7 +179,7 @@
   #rpGraphWrap { position:relative; }
   #rpGraphWrap .lead { position:absolute; left:4px; font-size:12px; font-weight:600; line-height:1; pointer-events:none; opacity:.85; }
   #rpGraphWrap .up { top:3px; } #rpGraphWrap .dn { bottom:3px; }
-  /* AIの読み（シャラクソンヌの網の予測。「読み」ボタンで出す） */
+  /* AIの読み（Sharakusonneの網の予測。「読み」ボタンで出す） */
   /* 勝率のバー（盤の上。lichess・chess.com の評価バーと同じ役割で、どちらが有利かを一目で。読みを出している間だけ） */
   #evalBar { flex:none; display:flex; align-items:center; gap:8px; padding:4px 12px; background:var(--panel); border-bottom:1px solid var(--line); font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; }
   #evalBar[hidden] { display:none; }
@@ -476,6 +477,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="featInfo"></div>
   </div>
   <div id="coachBox" hidden></div>
+  <!-- rekomenduojama・Užuominaを出すAIの紹介（札の名前を見て気になったときに開く。2026-12 satou） -->
+  <details id="aboutAi" hidden>
+    <summary>Kas yra Sharakusonne ir Koedo-kun?</summary>
+    <p><b>Sharakusonne</b>: giliuoju skatinamuoju mokymu išmokytas DI (neuroninis tinklas ir paieška į priekį). Tai stipriausias svetainės DI; pasiūlymui jis peržiūri iki 3200 variantų per ėjimą. Veikia naršyklėse su WebGPU.</p>
+    <p><b>Koedo-kun</b>: svetainės DI su tiesiniu įvertinimu, išmoktu žaidžiant prieš save (tas pats kaip lygis „Stiprus“). Jis pateikia pasiūlymus, kai Sharakusonne įrenginyje neveikia arba skaičiavimas nepavyksta.</p>
+  </details>
   <div id="infoTabs" role="tablist">
     <button type="button" role="tab" id="tabLog" data-tab="log">Ėjimai</button>
     <button type="button" role="tab" id="tabRemain" data-tab="remain">Liko plytelių <span id="tabDeck"></span></button>
@@ -586,7 +593,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=ba562e0045"></script>
 <script src="carcassonne_engine.js?v=11fe4fd458"></script>
-<script src="play_local.js?v=b8501e5788"></script>
+<script src="play_local.js?v=280505e90f"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -723,12 +730,18 @@ function lastMark() {
   if (G.replay) return G.replay.last && G.replay.last.p !== undefined ? G.replay.last : null;
   return G.last_ai ? {x: G.last_ai.x, y: G.last_ai.y, p: 1 - G.human_seat} : null;
 }
-function tag(x, y, text, color) {
-  const L = cellLeft(x) + 3, T = cellTop(y) + 3;
+function tag(x, y, text, color, row = 0) {
+  const L = cellLeft(x) + 3, T = cellTop(y) + 3 + row * 18;
   ctx.font = "bold 11px system-ui, sans-serif";
   const w = ctx.measureText(text).width + 8;
   ctx.fillStyle = color; ctx.fillRect(L, T, w, 16);
   ctx.fillStyle = "#fff"; ctx.fillText(text, L + 4, T + 12);
+}
+
+// rekomenduojama・Užuominaを出したAIの名前を札の下に出す（画面を見ただけでどのDI ėjimasか分かるように。2026-12 satou）
+function coachByTag(c) {
+  if (c.by === "deep") tag(c.x, c.y, "Sharakusonne", COACH, 1);
+  else if (c.by === "js") tag(c.x, c.y, "Koedo-kun", COACH, 1);
 }
 
 function draw() {
@@ -825,11 +838,20 @@ function draw() {
   if (G.hint && myTurn()) {
     const c = G.hint;
     ctx.strokeStyle = COACH; ctx.lineWidth = 4; ctx.setLineDash([7, 5]); ctx.strokeRect(cellLeft(c.x)+2, cellTop(c.y)+2, s-4, s-4); ctx.setLineDash([]);
-    if (s >= 40) tag(c.x, c.y, "Užuomina", COACH);
+    if (s >= 40) { tag(c.x, c.y, "Užuomina", COACH); coachByTag(c); }
   } else if (G.last_coach && (G.last_coach.loss === null || G.last_coach.loss >= 1) && (!G.over || G.replay) && !pending) {
     const c = G.last_coach.best;
+    // rekomenduojamaの置き方（向き・ミープル）もうすく描く。マスの点線だけでは、どう置く手か盤から分からなかった（2026-12 X で指摘）
+    if (c.t !== undefined && c.t !== null && LIB[c.t] && !G.board.some(b => b.x === c.x && b.y === c.y)) {
+      const L = cellLeft(c.x), T = cellTop(c.y);
+      ctx.globalAlpha = .55; ctx.drawImage(tileCanvas(c.t, c.v), L, T, s, s); ctx.globalAlpha = 1;
+      if (c.piece !== null && c.piece !== undefined) {
+        const an = anchors(c.t, c.v)[c.piece];
+        if (an) meepleGlyph(L + an[0]*s, T + an[1]*s, s * .19, PCOL[G.human_seat], LIB[c.t].variants[c.v].pieces[c.piece].kind === "F", .8);
+      }
+    }
     ctx.strokeStyle = COACH; ctx.lineWidth = 4; ctx.setLineDash([7, 5]); ctx.strokeRect(cellLeft(c.x)+2, cellTop(c.y)+2, s-4, s-4); ctx.setLineDash([]);
-    if (s >= 40) tag(c.x, c.y, "rekomenduojama", COACH);
+    if (s >= 40) { tag(c.x, c.y, "rekomenduojama", COACH); coachByTag(c); }
   }
   // Taškaiの浮き上がり・Ėjimų žurnalasから示したマス
   for (const a of anims) {
@@ -956,7 +978,7 @@ function setAreas(on) {
   showAreas = on; $("btnAreas").setAttribute("aria-pressed", on ? "true" : "false");
   store.set("cc_areas", on ? "1" : "0"); requestDraw();
 }
-// ---------- AIの読み（シャラクソンヌの網が見た局面。web/play_local.js の DEEP_READ、docs/PLAY_DEEP.md「AIの読み」） ----------
+// ---------- AIの読み（Sharakusonneの網が見た局面。web/play_local.js の DEEP_READ、docs/PLAY_DEEP.md「AIの読み」） ----------
 // 勝率・Numatomas skirtumas（囲碁の目数差にあたる）と、地物ごとに最後に誰が点を取りそうか（囲碁の地にあたる）を見せる。
 // 網がNumatomas skirtumas・帰属を出さないときは勝率だけを出す。公開ページだけの機能（ローカルサーバー版には DEEP_READ が無い）
 let showRead = false, readNow = null, readKeyNow = null, readCurve = [], readFeat = null;
@@ -1523,7 +1545,7 @@ function stopThinking() {
   thinkT0 = 0; clearInterval(thinkTimer); thinkTimer = null;
   $("boxAi").classList.remove("thinking");
 }
-// 公開ページの「シャラクソンヌ」の読み込み中の案内（web/play_local.js が知らせる。null で元の案内にAtgal）
+// 公開ページの「Sharakusonne」の読み込み中の案内（web/play_local.js が知らせる。null で元の案内にAtgal）
 let localStatus = null;
 window.onLocalStatus = t => {
   localStatus = t; if (busy) setHint(t || thinkingText());
@@ -1791,6 +1813,7 @@ function refresh() {
   const cb = $("coachBox");
   cb.hidden = !G.last_coach || !!G.replay;
   if (G.last_coach) cb.textContent = lastCoachText();
+  $("aboutAi").hidden = !((G.last_coach && G.last_coach.best && G.last_coach.best.by) || (G.hint && G.hint.by));
   $("rpDeck").hidden = !(window.LOCAL_API && G.replay);
   $("btnRematch").hidden = $("btnRematchBar").hidden = $("rematchBox").hidden = !G.over || !!G.replay || !lastForm;
   const nb = $("nextBox"), showNext = !!(G.over && !G.replay);
@@ -2236,7 +2259,7 @@ async function replayOpen(record, ply) {
   catch (err) { alert("Nepavyko atidaryti partijos įrašo: " + err.message); if (keep) setState(keep); }
   busy = false; refresh();
 }
-// AI同士のĖjimai（Ėjimaiの ai_vs_ai。シャラクソンヌ同士の解説動画など）の再生では、Žmogus・AIでなく先手・後手と呼ぶ
+// AI同士のĖjimai（Ėjimaiの ai_vs_ai。Sharakusonne同士の解説動画など）の再生では、Žmogus・AIでなく先手・後手と呼ぶ
 function isAva() { return !!(G && G.replay && G.replay.ava); }
 function sideName(p) {
   if (isAva()) return p === 0 ? "Pirmas (raudonas)" : "Antras (mėlynas)";
@@ -2292,11 +2315,12 @@ function replayNote(r) {
   const who = isAva() ? ((a.human ? G.human_seat : 1 - G.human_seat) === 0 ? "pirmas, raudonas" : "antras, mėlynas") : a.human ? "Žmogus" : "AI", b = a.best;
   const put = b.kind ? `žmogeliukas: ${b.kind}` : "be žmogeliuko";
   const ai = `DI dėtų į violetiniu punktyru pažymėtą langelį, ${put}`;
-  if (a.loss === null) return now + `Šis ėjimas (${who}): DI jo beveik nesvarstė; ${ai}.`;
-  if (a.loss < 1) return now + `Šis ėjimas (${who}): beveik toks pat geras kaip geriausias DI ėjimas. Puiku.`;
-  return now + `Šis ėjimas (${who}): DI vertinimu, maždaug ${a.loss.toFixed(0)} taškų blogesnis už geriausią; ${ai}.`;
+  const by = window.COACH_BY ? window.COACH_BY(b) : "";
+  if (a.loss === null) return now + `Šis ėjimas (${who}): DI jo beveik nesvarstė; ${ai}.` + by;
+  if (a.loss < 1) return now + `Šis ėjimas (${who}): beveik toks pat geras kaip geriausias DI ėjimas. Puiku.` + by;
+  return now + `Šis ėjimas (${who}): DI vertinimu, maždaug ${a.loss.toFixed(0)} taškų blogesnis už geriausią; ${ai}.` + by;
 }
-// 今の手の採点を頼む（シャラクソンヌで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
+// 今の手の採点を頼む（Sharakusonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
 async function replayAnalyze() {
   if (!G || !G.replay || !G.replay.ply || G.replay.analysis || !$("rpEval").checked) return;
   const ply = G.replay.ply;
@@ -2400,7 +2424,7 @@ async function init() {
   const lv = store.get("cc_level");
   $("fLevel").value = lv && LEVELS[lv] && !off[lv] ? lv : (LEVELS.greedy ? "greedy" : Object.keys(LEVELS)[0]);
   setAreas(store.get("cc_areas") === "1");
-  // 「読み」はシャラクソンヌを動かせる端末だけ（押したときに網を読み込む）
+  // 「読み」はSharakusonneを動かせる端末だけ（押したときに網を読み込む）
   $("btnRead").hidden = !(window.DEEP_READ && LEVELS.deep && !off.deep);
   if (!$("btnRead").hidden && store.get("cc_read") === "1") setRead(true);
   if (store.get("cc_coach") !== null) $("fCoach").checked = store.get("cc_coach") === "1";

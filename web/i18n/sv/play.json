@@ -312,5 +312,10 @@
  "空欄なら匿名": "Tomt = anonymt",
  "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "Namnet du skriver publiceras i ”Spelarnas partier” och i uppspelningar. Skriv inte ditt riktiga namn, e-postadress eller ID från sociala medier.",
  "メールアドレス・URL・電話番号・@ を含む名前は使えません。このままだと匿名で送ります。": "Namn med e-postadress, URL, telefonnummer eller @ kan inte användas. Som det är nu skickas partiet anonymt.",
- "この名前は使えません。このままだと匿名で送ります。": "Det här namnet kan inte användas. Som det är nu skickas partiet anonymt."
+ "この名前は使えません。このままだと匿名で送ります。": "Det här namnet kan inte användas. Som det är nu skickas partiet anonymt.",
+ "シャラクソンヌ": "Sharakusonne",
+ "小江戸くん": "Koedo-kun",
+ "シャラクソンヌ・小江戸くんとは？": "Vad är Sharakusonne och Koedo-kun?",
+ "<b>シャラクソンヌ</b>: 深層強化学習で学んだAI（ニューラルネットワークと先読みの探索）。このサイトでいちばん強いAIで、おすすめの手は1手あたり最大3200通りを読んで決めます。WebGPU が使えるブラウザで動きます。": "<b>Sharakusonne</b>: en AI tränad med djup förstärkningsinlärning (neuralt nätverk och framåtsökning). Den är sajtens starkaste AI och går igenom upp till 3200 varianter per drag för sitt förslag. Körs i webbläsare med WebGPU.",
+ "<b>小江戸くん</b>: このサイトで作った、自己対戦で学んだ線形評価のAI（強さの「強い」と同じ）。シャラクソンヌを動かせない端末や、計算に失敗したときに、代わりにおすすめを出します。": "<b>Koedo-kun</b>: sajtens egen AI med en linjär värdering inlärd genom självspel (samma som nivån ”Stark”). Den ger förslagen när Sharakusonne inte kan köras på enheten eller beräkningen misslyckas."
 }

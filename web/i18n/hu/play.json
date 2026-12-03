@@ -312,5 +312,10 @@
  "空欄なら匿名": "Üresen = névtelenül",
  "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "A beírt név megjelenik a „Közösségi játszmák” oldalon és a visszajátszásban. Ne írd be a valódi neved, e-mail-címed vagy közösségimédia-azonosítód.",
  "メールアドレス・URL・電話番号・@ を含む名前は使えません。このままだと匿名で送ります。": "E-mail-címet, URL-t, telefonszámot vagy @ jelet tartalmazó név nem használható. Így a játszma névtelenül megy el.",
- "この名前は使えません。このままだと匿名で送ります。": "Ez a név nem használható. Így a játszma névtelenül megy el."
+ "この名前は使えません。このままだと匿名で送ります。": "Ez a név nem használható. Így a játszma névtelenül megy el.",
+ "シャラクソンヌ": "Sharakusonne",
+ "小江戸くん": "Koedo-kun",
+ "シャラクソンヌ・小江戸くんとは？": "Mi a Sharakusonne és a Koedo-kun?",
+ "<b>シャラクソンヌ</b>: 深層強化学習で学んだAI（ニューラルネットワークと先読みの探索）。このサイトでいちばん強いAIで、おすすめの手は1手あたり最大3200通りを読んで決めます。WebGPU が使えるブラウザで動きます。": "<b>Sharakusonne</b>: mély megerősítéses tanulással tanított MI (neurális háló és előretekintő keresés). Az oldal legerősebb MI-je; a javaslathoz lépésenként legfeljebb 3200 változatot néz meg. WebGPU-t támogató böngészőben fut.",
+ "<b>小江戸くん</b>: このサイトで作った、自己対戦で学んだ線形評価のAI（強さの「強い」と同じ）。シャラクソンヌを動かせない端末や、計算に失敗したときに、代わりにおすすめを出します。": "<b>Koedo-kun</b>: az oldal saját MI-je, önmaga ellen játszva tanult lineáris értékeléssel (ugyanaz, mint az „Erős” szint). Ő ad javaslatot, ha a Sharakusonne nem fut az eszközön, vagy a számítás nem sikerül."
 }

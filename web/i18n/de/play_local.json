@@ -35,5 +35,7 @@
  "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne ist auf diesem Gerät nicht verfügbar (braucht WebGPU)",
  "先手（赤）": "Startspieler (Rot)",
  "後手（青）": "Zweiter (Blau)",
- "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Deine vorgezogene Karte passt nirgends, sie wurde abgelegt und neu gezogen"
+ "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Deine vorgezogene Karte passt nirgends, sie wurde abgelegt und neu gezogen",
+ "（おすすめ: シャラクソンヌ）": " (Vorschlag von Sharakusonne)",
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (Vorschlag von Koedo-kun, weil Sharakusonne auf diesem Gerät nicht läuft)"
 }

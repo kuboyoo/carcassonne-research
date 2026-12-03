@@ -312,5 +312,10 @@
  "空欄なら匿名": "Để trống = ẩn danh",
  "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "Tên bạn nhập sẽ được công khai ở Ván của mọi người và khi xem lại. Đừng nhập tên thật, email hay ID mạng xã hội.",
  "メールアドレス・URL・電話番号・@ を含む名前は使えません。このままだと匿名で送ります。": "Không dùng được tên có địa chỉ email, URL, số điện thoại hoặc @. Như vậy, ván sẽ được gửi ẩn danh.",
- "この名前は使えません。このままだと匿名で送ります。": "Không dùng được tên này. Như vậy, ván sẽ được gửi ẩn danh."
+ "この名前は使えません。このままだと匿名で送ります。": "Không dùng được tên này. Như vậy, ván sẽ được gửi ẩn danh.",
+ "シャラクソンヌ": "Sharakusonne",
+ "小江戸くん": "Koedo-kun",
+ "シャラクソンヌ・小江戸くんとは？": "Sharakusonne và Koedo-kun là gì?",
+ "<b>シャラクソンヌ</b>: 深層強化学習で学んだAI（ニューラルネットワークと先読みの探索）。このサイトでいちばん強いAIで、おすすめの手は1手あたり最大3200通りを読んで決めます。WebGPU が使えるブラウザで動きます。": "<b>Sharakusonne</b>: AI được huấn luyện bằng học tăng cường sâu (mạng nơ-ron và tìm kiếm trước). Đây là AI mạnh nhất của trang, xét tới 3200 biến mỗi nước để đưa ra gợi ý. Chạy trên trình duyệt có WebGPU.",
+ "<b>小江戸くん</b>: このサイトで作った、自己対戦で学んだ線形評価のAI（強さの「強い」と同じ）。シャラクソンヌを動かせない端末や、計算に失敗したときに、代わりにおすすめを出します。": "<b>Koedo-kun</b>: AI riêng của trang, với hàm đánh giá tuyến tính học qua tự đấu (giống mức “Mạnh”). AI này đưa ra gợi ý khi Sharakusonne không chạy được trên thiết bị hoặc tính toán thất bại."
 }

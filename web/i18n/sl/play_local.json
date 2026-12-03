@@ -35,5 +35,7 @@
  "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne na tej napravi ni na voljo (potrebuje WebGPU)",
  "先手（赤）": "Prvi (rdeči)",
  "後手（青）": "Drugi (modri)",
- "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Vnaprej izvlečene ploščice ni mogoče nikamor položiti, zato je bila zavržena in izvlečena nova"
+ "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Vnaprej izvlečene ploščice ni mogoče nikamor položiti, zato je bila zavržena in izvlečena nova",
+ "（おすすめ: シャラクソンヌ）": " (predlog Sharakusonne)",
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (predlog Koedo-kun, ker Sharakusonne na tej napravi ne deluje)"
 }

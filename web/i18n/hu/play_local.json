@@ -35,5 +35,7 @@
  "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne ezen az eszközön nem érhető el (WebGPU kell)",
  "先手（赤）": "Kezdő (piros)",
  "後手（青）": "Második (kék)",
- "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Az előre húzott lapka sehová sem illik, ezért eldobtuk és újat húztunk"
+ "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Az előre húzott lapka sehová sem illik, ezért eldobtuk és újat húztunk",
+ "（おすすめ: シャラクソンヌ）": " (Sharakusonne javaslata)",
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (Koedo-kun javaslata, mert a Sharakusonne nem fut ezen az eszközön)"
 }

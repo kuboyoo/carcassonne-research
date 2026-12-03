@@ -35,5 +35,7 @@
  "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne n’est pas disponible sur cet appareil (WebGPU requis)",
  "先手（赤）": "Premier (rouge)",
  "後手（青）": "Second (bleu)",
- "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Votre tuile piochée d’avance ne peut être posée nulle part : elle a été défaussée et repiochée"
+ "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Votre tuile piochée d’avance ne peut être posée nulle part : elle a été défaussée et repiochée",
+ "（おすすめ: シャラクソンヌ）": " (suggestion de Sharakusonne)",
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (suggestion de Koedo-kun, car Sharakusonne ne fonctionne pas sur cet appareil)"
 }

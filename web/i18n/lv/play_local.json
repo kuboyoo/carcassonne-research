@@ -35,5 +35,7 @@
  "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne šajā ierīcē nav pieejams (vajag WebGPU)",
  "先手（赤）": "Pirmais (sarkanais)",
  "後手（青）": "Otrais (zilais)",
- "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Iepriekš izvilkto lauciņu nekur nevar novietot, tāpēc tas izmests un izvilkts jauns"
+ "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Iepriekš izvilkto lauciņu nekur nevar novietot, tāpēc tas izmests un izvilkts jauns",
+ "（おすすめ: シャラクソンヌ）": " (iesaka Sharakusonne)",
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (iesaka Koedo-kun, jo Sharakusonne šajā ierīcē nedarbojas)"
 }

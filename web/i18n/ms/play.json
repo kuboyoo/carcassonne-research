@@ -312,5 +312,10 @@
  "空欄なら匿名": "Kosongkan untuk tanpa nama",
  "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "Nama yang anda masukkan diterbitkan di Permainan Komuniti dan dalam ulang tayang. Jangan masukkan nama sebenar, alamat e-mel atau ID media sosial.",
  "メールアドレス・URL・電話番号・@ を含む名前は使えません。このままだと匿名で送ります。": "Nama yang mengandungi alamat e-mel, URL, nombor telefon atau @ tidak boleh digunakan. Begini, permainan akan dihantar tanpa nama.",
- "この名前は使えません。このままだと匿名で送ります。": "Nama ini tidak boleh digunakan. Begini, permainan akan dihantar tanpa nama."
+ "この名前は使えません。このままだと匿名で送ります。": "Nama ini tidak boleh digunakan. Begini, permainan akan dihantar tanpa nama.",
+ "シャラクソンヌ": "Sharakusonne",
+ "小江戸くん": "Koedo-kun",
+ "シャラクソンヌ・小江戸くんとは？": "Apakah Sharakusonne dan Koedo-kun?",
+ "<b>シャラクソンヌ</b>: 深層強化学習で学んだAI（ニューラルネットワークと先読みの探索）。このサイトでいちばん強いAIで、おすすめの手は1手あたり最大3200通りを読んで決めます。WebGPU が使えるブラウザで動きます。": "<b>Sharakusonne</b>: AI yang dilatih dengan pembelajaran pengukuhan mendalam (rangkaian neural dan carian ke hadapan). Ia AI terkuat di laman ini dan menyemak sehingga 3200 variasi setiap langkah untuk cadangannya. Berjalan dalam pelayar dengan WebGPU.",
+ "<b>小江戸くん</b>: このサイトで作った、自己対戦で学んだ線形評価のAI（強さの「強い」と同じ）。シャラクソンヌを動かせない端末や、計算に失敗したときに、代わりにおすすめを出します。": "<b>Koedo-kun</b>: AI laman ini sendiri dengan penilaian linear yang dipelajari melalui bermain menentang diri sendiri (sama dengan tahap “Kuat”). Ia memberi cadangan apabila Sharakusonne tidak boleh dijalankan pada peranti atau pengiraan gagal."
 }

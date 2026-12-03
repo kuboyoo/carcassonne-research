@@ -35,5 +35,7 @@
  "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne non è disponibile su questo dispositivo (serve WebGPU)",
  "先手（赤）": "Primo (rosso)",
  "後手（青）": "Secondo (blu)",
- "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "La tessera pescata in anticipo non si può piazzare da nessuna parte: è stata scartata e ripescata"
+ "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "La tessera pescata in anticipo non si può piazzare da nessuna parte: è stata scartata e ripescata",
+ "（おすすめ: シャラクソンヌ）": " (suggerimento di Sharakusonne)",
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (suggerimento di Koedo-kun, perché Sharakusonne non funziona su questo dispositivo)"
 }

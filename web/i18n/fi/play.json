@@ -312,5 +312,10 @@
  "空欄なら匿名": "Tyhjä = nimettömänä",
  "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "Kirjoittamasi nimi julkaistaan Yhteisön pelit -sivulla ja toistossa. Älä kirjoita oikeaa nimeäsi, sähköpostiosoitetta tai somen tunnusta.",
  "メールアドレス・URL・電話番号・@ を含む名前は使えません。このままだと匿名で送ります。": "Nimeä, jossa on sähköpostiosoite, URL, puhelinnumero tai @, ei voi käyttää. Näin peli lähetetään nimettömänä.",
- "この名前は使えません。このままだと匿名で送ります。": "Tätä nimeä ei voi käyttää. Näin peli lähetetään nimettömänä."
+ "この名前は使えません。このままだと匿名で送ります。": "Tätä nimeä ei voi käyttää. Näin peli lähetetään nimettömänä.",
+ "シャラクソンヌ": "Sharakusonne",
+ "小江戸くん": "Koedo-kun",
+ "シャラクソンヌ・小江戸くんとは？": "Mitä ovat Sharakusonne ja Koedo-kun?",
+ "<b>シャラクソンヌ</b>: 深層強化学習で学んだAI（ニューラルネットワークと先読みの探索）。このサイトでいちばん強いAIで、おすすめの手は1手あたり最大3200通りを読んで決めます。WebGPU が使えるブラウザで動きます。": "<b>Sharakusonne</b>: syvällä vahvistusoppimisella koulutettu tekoäly (neuroverkko ja ennakoiva haku). Se on sivuston vahvin tekoäly ja käy ehdotusta varten läpi enintään 3200 vaihtoehtoa siirtoa kohden. Toimii selaimissa, joissa on WebGPU.",
+ "<b>小江戸くん</b>: このサイトで作った、自己対戦で学んだ線形評価のAI（強さの「強い」と同じ）。シャラクソンヌを動かせない端末や、計算に失敗したときに、代わりにおすすめを出します。": "<b>Koedo-kun</b>: sivuston oma tekoäly, jonka lineaarinen arvio on opittu pelaamalla itseään vastaan (sama kuin taso ”Vahva”). Se antaa ehdotukset, kun Sharakusonne ei toimi laitteella tai laskenta epäonnistuu."
 }

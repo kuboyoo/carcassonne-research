@@ -312,5 +312,10 @@
  "空欄なら匿名": "Puste = anonimowo",
  "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "Wpisany pseudonim zostanie opublikowany w „Partiach graczy” i w odtwarzaniu. Nie wpisuj prawdziwego imienia i nazwiska, e-maila ani identyfikatora z mediów społecznościowych.",
  "メールアドレス・URL・電話番号・@ を含む名前は使えません。このままだと匿名で送ります。": "Nie można użyć nazwy z adresem e-mail, URL, numerem telefonu lub znakiem @. W tej postaci partia zostanie wysłana anonimowo.",
- "この名前は使えません。このままだと匿名で送ります。": "Tej nazwy nie można użyć. W tej postaci partia zostanie wysłana anonimowo."
+ "この名前は使えません。このままだと匿名で送ります。": "Tej nazwy nie można użyć. W tej postaci partia zostanie wysłana anonimowo.",
+ "シャラクソンヌ": "Sharakusonne",
+ "小江戸くん": "Koedo-kun",
+ "シャラクソンヌ・小江戸くんとは？": "Czym są Sharakusonne i Koedo-kun?",
+ "<b>シャラクソンヌ</b>: 深層強化学習で学んだAI（ニューラルネットワークと先読みの探索）。このサイトでいちばん強いAIで、おすすめの手は1手あたり最大3200通りを読んで決めます。WebGPU が使えるブラウザで動きます。": "<b>Sharakusonne</b>: SI wytrenowana głębokim uczeniem ze wzmocnieniem (sieć neuronowa i przeszukiwanie w przód). To najsilniejsza SI na stronie; do propozycji sprawdza do 3200 wariantów na ruch. Działa w przeglądarkach z WebGPU.",
+ "<b>小江戸くん</b>: このサイトで作った、自己対戦で学んだ線形評価のAI（強さの「強い」と同じ）。シャラクソンヌを動かせない端末や、計算に失敗したときに、代わりにおすすめを出します。": "<b>Koedo-kun</b>: własna SI strony z liniową oceną wyuczoną w grze z samą sobą (to samo co poziom „Silna”). Podaje propozycje, gdy Sharakusonne nie działa na urządzeniu lub obliczenie się nie uda."
 }

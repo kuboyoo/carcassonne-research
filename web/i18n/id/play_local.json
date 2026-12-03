@@ -35,5 +35,7 @@
  "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne tidak tersedia di perangkat ini (perlu WebGPU)",
  "先手（赤）": "Pertama (merah)",
  "後手（青）": "Kedua (biru)",
- "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Ubin yang diambil lebih awal tidak muat di mana pun, jadi dibuang dan diambil yang baru"
+ "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Ubin yang diambil lebih awal tidak muat di mana pun, jadi dibuang dan diambil yang baru",
+ "（おすすめ: シャラクソンヌ）": " (saran Sharakusonne)",
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (saran Koedo-kun, karena Sharakusonne tidak bisa berjalan di perangkat ini)"
 }

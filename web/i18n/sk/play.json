@@ -312,5 +312,10 @@
  "空欄なら匿名": "Prázdne = anonymne",
  "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "Zadaná prezývka sa zverejní v „Partiách komunity“ a pri prehrávaní. Nezadávajte skutočné meno, e-mail ani ID zo sociálnych sietí.",
  "メールアドレス・URL・電話番号・@ を含む名前は使えません。このままだと匿名で送ります。": "Meno s e-mailom, URL, telefónnym číslom alebo @ nemožno použiť. Takto sa partia odošle anonymne.",
- "この名前は使えません。このままだと匿名で送ります。": "Toto meno nemožno použiť. Takto sa partia odošle anonymne."
+ "この名前は使えません。このままだと匿名で送ります。": "Toto meno nemožno použiť. Takto sa partia odošle anonymne.",
+ "シャラクソンヌ": "Sharakusonne",
+ "小江戸くん": "Koedo-kun",
+ "シャラクソンヌ・小江戸くんとは？": "Čo sú Sharakusonne a Koedo-kun?",
+ "<b>シャラクソンヌ</b>: 深層強化学習で学んだAI（ニューラルネットワークと先読みの探索）。このサイトでいちばん強いAIで、おすすめの手は1手あたり最大3200通りを読んで決めます。WebGPU が使えるブラウザで動きます。": "<b>Sharakusonne</b>: AI naučená hlbokým posilňovaným učením (neurónová sieť a prehľadávanie dopredu). Je to najsilnejšia AI webu a pre odporúčanie prejde až 3200 variantov na ťah. Beží v prehliadačoch s WebGPU.",
+ "<b>小江戸くん</b>: このサイトで作った、自己対戦で学んだ線形評価のAI（強さの「強い」と同じ）。シャラクソンヌを動かせない端末や、計算に失敗したときに、代わりにおすすめを出します。": "<b>Koedo-kun</b>: vlastná AI webu s lineárnym hodnotením naučeným hrou samej proti sebe (rovnaká ako úroveň „Silná“). Dáva odporúčania, keď Sharakusonne na zariadení nefunguje alebo výpočet zlyhá."
 }

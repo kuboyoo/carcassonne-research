@@ -35,5 +35,7 @@
  "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "A Sharakusonne não está disponível neste aparelho (precisa de WebGPU)",
  "先手（赤）": "Primeiro (vermelho)",
  "後手（青）": "Segundo (azul)",
- "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Sua peça comprada antes não cabe em lugar nenhum, então foi descartada e outra foi comprada"
+ "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Sua peça comprada antes não cabe em lugar nenhum, então foi descartada e outra foi comprada",
+ "（おすすめ: シャラクソンヌ）": " (sugestão da Sharakusonne)",
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (sugestão de Koedo-kun, porque a Sharakusonne não funciona neste dispositivo)"
 }

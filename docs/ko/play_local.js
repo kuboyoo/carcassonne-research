@@ -139,7 +139,7 @@
     if (job.kind === "move" && DATA.levels[job.level].deep) return deepCompute(job).then(r => r.move);
     // おすすめの手（ヒント・初心者モードの採点・再生の採点）は、いちばん強いシャラクソンヌが出す。
     // 動かせない端末（WebGPU が無い）や計算に失敗したときは、JS エンジンの最強設定で出す
-    if (job.kind === "analyze" && DATA.levels.deep) return deepAnalyze(job);
+    if (job.kind === "analyze") return (DATA.levels.deep ? deepAnalyze(job) : computeJs(job).then(r => byAi(r, "js")));
     return computeJs(job);
   }
   function computeJs(job) {
@@ -151,9 +151,15 @@
   }
   async function deepAnalyze(job) {
     if (await deepSupport()) {
-      try { return await deepCompute(job); } catch (err) { /* 下の JS エンジンで出す */ }
+      try { return byAi(await deepCompute(job), "deep"); } catch (err) { /* 下の JS エンジンで出す */ }
     }
-    return computeJs(job);
+    return byAi(await computeJs(job), "js");
+  }
+  // おすすめの手を出したAI（"deep" シャラクソンヌ／"js" 小江戸くん＝JS エンジンの「強い」）を候補手ごとに書く。画面にどちらのAIの手かを出すため
+  // （2026-12 X で「おすすめが悪手では」と聞かれたとき、どちらのAIの手か画面から分からなかった）
+  function byAi(opts, by) {
+    if (Array.isArray(opts)) for (const o of opts) o.by = by;
+    return opts;
   }
 
   // ---- シャラクソンヌ（docs/PLAY_DEEP.md） ---------------------------------------
@@ -212,7 +218,16 @@
     return w;
   }
 
+  // おすすめの手を出したAIの名前（候補手の by。古い保存の手には無いので空）
+  function byText(b) {
+    if (b.by === "deep") return " (Sharakusonne 추천)";
+    if (b.by === "js") return " (코에도 군 추천. 이 기기에서는 Sharakusonne를 쓸 수 없음)";
+    return "";
+  }
   function coachText(c) {
+    return coachBody(c) + byText(c.best);
+  }
+  function coachBody(c) {
     const b = c.best;
     const ai = `AI라면 보라색 점선 칸에 놓고, ${b.kind ? "미플: " + b.kind + "" : "미플은 놓지 않음"}`;
     if (c.loss === null) return `힌트: AI가 거의 고려하지 않은 수입니다. ${ai}.`;
@@ -223,7 +238,7 @@
   // 解析結果の手を画面用の dict にする（webplay._best_dict と同じ）
   function bestDict(pieceKind, o) {
     const [x, y] = C.xyOf(o.cell);
-    return { x, y, v: eng.gVi[o.g], piece: o.piece < 0 ? null : o.piece, kind: o.piece < 0 ? null : KIND_JA[pieceKind(o.g, o.piece)] };
+    return { x, y, t: eng.gTi[o.g], v: eng.gVi[o.g], piece: o.piece < 0 ? null : o.piece, kind: o.piece < 0 ? null : KIND_JA[pieceKind(o.g, o.piece)], by: o.by || null };
   }
 
   // ---- 対局（webplay.HumanGame と同じ） ------------------------------------
@@ -590,6 +605,7 @@
 
   // ---- web/play.html からの問い合わせ（scripts/play_human.py の API と同じ形） ----
   let game = null, live = null;  // live: 再生を開く前の対局（再生を終えたら戻す）
+  root.COACH_BY = byText;  // 再生の採点の説明（web/play.html の replayNote）も同じ言い方にする
   root.LOCAL_API = async function (path, body) {
     if (path === "/api/tiles") {
       const levels = {};

@@ -35,5 +35,7 @@
  "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne er ikke tilgængelig på denne enhed (kræver WebGPU)",
  "先手（赤）": "Først (rød)",
  "後手（青）": "Som nr. 2 (blå)",
- "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Brikken, du trak på forhånd, passer ingen steder, så den blev kasseret, og en ny blev trukket"
+ "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Brikken, du trak på forhånd, passer ingen steder, så den blev kasseret, og en ny blev trukket",
+ "（おすすめ: シャラクソンヌ）": " (foreslået af Sharakusonne)",
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (foreslået af Koedo-kun, fordi Sharakusonne ikke kan køre på denne enhed)"
 }
