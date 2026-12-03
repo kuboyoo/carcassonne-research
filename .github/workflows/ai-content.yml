@@ -59,6 +59,7 @@ jobs:
         if: steps.stale.outputs.run == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          AUTO_PR_TOKEN: ${{ secrets.AUTO_PR_TOKEN }} # 自動の PR を作ってマージする鍵（必須チェックを pull_request で満たす。Issue #362）
         run: |
           name=$(python -c "import json;print(json.load(open('models/eval_champion.json'))['name'])")
           git config user.name "github-actions[bot]"

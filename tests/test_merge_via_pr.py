@@ -49,6 +49,7 @@ def setup(tmp_path):
 FAKE_GH = r"""#!/usr/bin/env bash
 # にせものの gh。呼ばれた引数を GH_LOG に書き、FAKE_* の設定どおりに答える
 echo "gh $*" >> "$GH_LOG"
+echo "${GH_TOKEN:-} $1 $2" >> "$GH_LOG.token"
 once() {  # FAKE_FAIL_ONCE に書いたコマンドは、1回目だけ 504 で失敗する
   local key=$1 mark="$GH_LOG.$1"
   if [[ " ${FAKE_FAIL_ONCE:-} " == *" $key "* ]] && [ ! -e "$mark" ]; then
@@ -62,6 +63,7 @@ case "$1 $2" in
     read -r -a states <<<"${FAKE_STATES:-}"
     if [ "$n" -lt "${#states[@]}" ]; then echo "${states[$n]}  $(git rev-parse HEAD)"
     else echo "completed ${FAKE_CONCLUSION:-success} $(git rev-parse HEAD)"; fi ;;
+  "run list") echo 4242 ;;  # pull_request で起きた実行
   "pr list") [ -e "$GH_LOG.pr" ] && echo "https://github.com/o/r/pull/1"; true ;;
   "pr create") touch "$GH_LOG.pr"; once pr_create; echo "https://github.com/o/r/pull/1" ;;
   "pr merge") once pr_merge; true ;;
@@ -223,7 +225,7 @@ def test_stops_early_when_required_checks_cannot_be_met(tmp_path):
     r = run(work, tmp_path, FAKE_RULESET="never")
 
     assert r.returncode == 1
-    assert "Bypass list" in r.stdout
+    assert "AUTO_PR_TOKEN" in r.stdout
     assert not any("workflow run" in c for c in calls(tmp_path)), (
         "止まるのが分かっているのに検査を起こした"
     )
@@ -237,3 +239,35 @@ def test_goes_on_when_actions_can_bypass_required_checks(tmp_path):
 
     assert r.returncode == 0, r.stdout + r.stderr
     assert any("pr merge" in c for c in calls(tmp_path))
+
+
+def test_with_token_the_pr_checks_count_as_required_checks(tmp_path):
+    """鍵 AUTO_PR_TOKEN があれば、その鍵で PR を作り、pull_request の検査を待ってからマージする。
+    workflow_dispatch の検査は必須チェックに数えられないため（2026-12-03 Issue #362、satou 案「自動PR用の鍵を作る」）。"""
+    origin, work = new_change(tmp_path)
+
+    r = run(work, tmp_path, AUTO_PR_TOKEN="tok", FAKE_RULESET="never")
+
+    assert r.returncode == 0, r.stdout + r.stderr
+    log = calls(tmp_path)
+    order = [c.split()[1] + " " + c.split()[2] for c in log]
+    assert "workflow run" not in order, "鍵があるのに workflow_dispatch で検査を起こした"
+    assert order.index("pr create") < order.index("run list") < order.index("pr merge")
+    pushed = git(origin, "for-each-ref", "--format=%(refname)", "refs/heads/auto/").split()
+    assert len(pushed) == 1
+    assert "[skip ci]" not in git(origin, "log", "-1", "--format=%B", pushed[0]), (
+        "[skip ci] だと PR の検査が動かない"
+    )
+    tokens = (tmp_path / "gh.log.token").read_text().splitlines()
+    assert "tok pr create" in tokens and "tok pr merge" in tokens, "PR を鍵で作り・マージしていない"
+
+
+def test_with_token_a_failed_check_keeps_it_out_of_main(tmp_path):
+    origin, work = new_change(tmp_path)
+
+    r = run(work, tmp_path, AUTO_PR_TOKEN="tok", FAKE_CONCLUSION="failure")
+
+    assert r.returncode == 1
+    assert "検査が通らなかった" in r.stdout
+    assert not any(c.startswith("gh pr merge") for c in calls(tmp_path))
+    assert git(origin, "for-each-ref", "refs/heads/auto/") == "", "通らなかったブランチを残した"

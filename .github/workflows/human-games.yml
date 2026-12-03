@@ -71,6 +71,7 @@ jobs:
       - name: PR で main へ入れる
         env:
           GH_TOKEN: ${{ github.token }}
+          AUTO_PR_TOKEN: ${{ secrets.AUTO_PR_TOKEN }} # 自動の PR を作ってマージする鍵（必須チェックを pull_request で満たす。Issue #362）
         run: |
           status=$(python -c "import json;print(json.load(open('result.json'))['status'])")
           [ "$status" = "added" ] || exit 0
@@ -123,6 +124,7 @@ jobs:
       - name: PR で main へ入れる
         env:
           GH_TOKEN: ${{ github.token }}
+          AUTO_PR_TOKEN: ${{ secrets.AUTO_PR_TOKEN }} # 自動の PR を作ってマージする鍵（必須チェックを pull_request で満たす。Issue #362）
         run: |
           added=$(python -c "import json;print(json.load(open('result.json'))['added'])")
           [ "$added" -gt 0 ] || exit 0

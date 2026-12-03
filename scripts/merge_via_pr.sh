@@ -4,20 +4,23 @@
 #   bash scripts/merge_via_pr.sh <ブランチ名の頭> <PRのタイトル> [本文ファイル]
 #
 # main は Ruleset で「PR 必須」なので、直接 push すると断られる（2026-10-21〜22 の selfplay の失敗、Issue #66）。
-# 流れ:
+# 流れ（鍵 AUTO_PR_TOKEN があるとき。2026-12-03〜）:
 #   1. 今の HEAD のコミットを auto/<頭>-<日時> に push する。中身は生成物（AUTO_PATHS）だけに限る。
-#   2. そのブランチで検査（CHECK_WORKFLOWS: test.yml・secret-scan.yml）を workflow_dispatch で起こし、終わるまで待つ。
-#      どれかが成功でなければ、PR を作らずにブランチを消して終了コード 1（ci-failure-issue.yml が Issue で知らせる）。
-#   3. PR を作ってすぐ squash マージし、ブランチを消す。GitHub Pages の公開を起こす（要 pages: write）。
+#   2. その鍵で PR を作る。人の鍵の PR なので、pull_request の検査（CHECK_WORKFLOWS: test.yml・secret-scan.yml）がふつうに動き、
+#      main の Ruleset の必須チェックに数えられる。終わるまで待ち、どれかが成功でなければブランチを消して（PR は閉じる）終了コード 1
+#      （ci-failure-issue.yml が Issue で知らせる）。
+#   3. その鍵で squash マージし、ブランチを消す。GitHub Pages の公開を起こす（要 pages: write）。
 #
-# なぜ自分で検査を起こすか: GITHUB_TOKEN で作った PR の pull_request の実行は「承認待ち」になり、動かない
+# 鍵が無いとき（前からの流れ）: コミットに [skip ci] を付けて push し、検査を workflow_dispatch で起こして待ち、通れば
+# GITHUB_TOKEN で PR を作ってマージする。GITHUB_TOKEN で作った PR の pull_request の実行は「承認待ち」になり、動かない
 # （GitHub Docs「Triggering a workflow」）。すぐマージしてブランチを消すと、承認待ちの実行がジョブ0件の
-# failure として残る（2026-10-25〜11-03 に auto/* の test・CodeQL・Secret scan で計45回）。そこで、
-# コミットに [skip ci] を付けてその承認待ちの実行を作らせず（GitHub Docs「Skipping workflow runs」）、
-# 代わりに GITHUB_TOKEN でも動く workflow_dispatch で同じ検査を回し、その結果でマージを決める。
-# CodeQL（python・actions を調べる）は、生成物だけのこの変更には調べる対象が無いので回さない（AUTO_PATHS で保証）。
+# failure として残った（2026-10-25〜11-03 に auto/* の test・CodeQL・Secret scan で計45回）ので [skip ci] で作らせない。
+# ただし workflow_dispatch の検査は必須チェックに数えられないので、2026-12-02 に必須チェックを足してからはマージできない
+# （Issue #362）。その場合は検査を回す前に止めて、鍵の入れ方を出す。
+# CodeQL（python・actions を調べる）は、生成物だけのこの変更には調べる対象が無いので必須にしていない（AUTO_PATHS で保証）。
 #
-# 呼ぶワークフローには actions: write（検査を起こす）・contents: write・pull-requests: write・pages: write が要る。
+# 呼ぶワークフローには actions: write（鍵が無いとき検査を起こす）・contents: write・pull-requests: write・pages: write と、
+# ステップの env に AUTO_PR_TOKEN: ${{ secrets.AUTO_PR_TOKEN }} が要る。
 set -euo pipefail
 
 prefix=${1:?ブランチ名の頭}
@@ -50,26 +53,67 @@ if [ -n "$other" ]; then
   exit 1
 fi
 
-# main の Ruleset に必須チェックがあり、この鍵（GITHUB_TOKEN）が例外（bypass）に入っていなければ、マージは必ず断られる。
-# 下で回す workflow_dispatch の検査は、必須チェックに数えられない（GitHub Docs「Troubleshooting required status checks」:
-# workflow_dispatch で起きた実行の検査は "do not satisfy a required status check in a branch ruleset"）。
-# 2026-12-02 必須チェックを足したあと、Human games が検査を全部通したのに "base branch policy prohibits the merge" で
-# 3回落ちた（Issue #362）。検査を回す前に見て、何をすれば直るかを出して止める。読めなければ（権限など）先へ進む。
-for rid in $(ghr gh api "repos/${GITHUB_REPOSITORY}/rules/branches/main" \
-  --jq '[.[] | select(.type == "required_status_checks") | .ruleset_id] | unique | .[]' 2>/dev/null || true); do
-  can=$(ghr gh api "repos/${GITHUB_REPOSITORY}/rulesets/${rid}" --jq .current_user_can_bypass 2>/dev/null || true)
-  if [ "$can" = never ]; then
-    echo "::error title=自動の PR は必須チェックでマージできません::main の Ruleset（id ${rid}）に必須チェックがあり、GitHub Actions が例外（Bypass list）に入っていません。workflow_dispatch の検査は必須チェックに数えられないので、Settings → Rules → Rulesets で GitHub Actions を「For pull requests only」で例外に足してください（Issue #362）"
-    exit 1
-  fi
-done
+# AUTO_PR_TOKEN（このリポジトリだけの細かい権限の鍵。Contents・Pull requests を読み書き）があれば、PR をその鍵で作る。
+# 人の鍵で作った PR では pull_request の検査がふつうに動き、必須チェックに数えられる（GITHUB_TOKEN の PR だと承認待ちになり、
+# 代わりに回す workflow_dispatch の検査は必須チェックに数えられない。GitHub Docs「Triggering a workflow」
+# 「Troubleshooting required status checks」）。2026-12-03 satou 案「自動PR用の鍵を作る」（Issue #362）。
+use_token=""
+[ -n "${AUTO_PR_TOKEN:-}" ] && use_token=1
+# PR を作る・マージする gh。鍵があればその鍵で（無ければ GITHUB_TOKEN）
+prgh() {
+  if [ -n "$use_token" ]; then GH_TOKEN="$AUTO_PR_TOKEN" "$@"; else "$@"; fi
+}
 
-# PR の pull_request で承認待ちの実行を作らせない（検査は下で workflow_dispatch で回す）
-git commit -q --amend -m "$(git log -1 --format=%B)" -m "[skip ci] 検査は scripts/merge_via_pr.sh が workflow_dispatch で回す"
+if [ -z "$use_token" ]; then
+  # main の Ruleset に必須チェックがあり、この鍵（GITHUB_TOKEN）が例外（bypass）に入っていなければ、マージは必ず断られる。
+  # 下で回す workflow_dispatch の検査は、必須チェックに数えられない（GitHub Docs「Troubleshooting required status checks」:
+  # workflow_dispatch で起きた実行の検査は "do not satisfy a required status check in a branch ruleset"）。
+  # 2026-12-02 必須チェックを足したあと、Human games が検査を全部通したのに "base branch policy prohibits the merge" で
+  # 3回落ちた（Issue #362）。検査を回す前に見て、何をすれば直るかを出して止める。読めなければ（権限など）先へ進む。
+  for rid in $(ghr gh api "repos/${GITHUB_REPOSITORY}/rules/branches/main" \
+    --jq '[.[] | select(.type == "required_status_checks") | .ruleset_id] | unique | .[]' 2>/dev/null || true); do
+    can=$(ghr gh api "repos/${GITHUB_REPOSITORY}/rulesets/${rid}" --jq .current_user_can_bypass 2>/dev/null || true)
+    if [ "$can" = never ]; then
+      echo "::error title=自動の PR は必須チェックでマージできません::main の Ruleset（id ${rid}）に必須チェックがあり、GITHUB_TOKEN の PR では検査が数えられません。リポジトリの Secret AUTO_PR_TOKEN（このリポジトリだけ・Contents と Pull requests を読み書きできる細かい権限の鍵）を入れ、呼ぶステップの env に渡してください（Issue #362）"
+      exit 1
+    fi
+  done
+  # PR の pull_request で承認待ちの実行を作らせない（検査は下で workflow_dispatch で回す）
+  git commit -q --amend -m "$(git log -1 --format=%B)" -m "[skip ci] 検査は scripts/merge_via_pr.sh が workflow_dispatch で回す"
+fi
 branch="auto/${prefix}-$(date -u +%Y%m%d-%H%M%S)"
 git push -q origin "HEAD:refs/heads/${branch}"
 sha=$(git rev-parse HEAD)
 cleanup() { git push -q origin --delete "$branch" || true; }
+
+if [ -z "$body_file" ]; then
+  body_file=$(mktemp)
+  echo "CI が自動で作った変更です（${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY:-}/actions/runs/${GITHUB_RUN_ID:-}）。" > "$body_file"
+fi
+
+# PR を作る。作る要求が一時的な失敗で返っても作れていることがあるので、やり直す前にそのブランチの PR を探す
+create_pr() {
+  local i errf
+  url=""
+  python3 "$(dirname "$0")/cap_body.py" "$body_file"  # 本文の上限（65536 文字）に収める（#110）
+  errf=$(mktemp)
+  for ((i = 1; i <= GH_RETRY_TRIES; i++)); do
+    url=$(prgh gh pr list --head "$branch" --state open --json url --jq '.[0].url // empty' 2>/dev/null || true)
+    [ -n "$url" ] && break
+    if url=$(prgh gh pr create --base main --head "$branch" --title "$title" --body-file "$body_file" 2>"$errf"); then break; fi
+    url=""
+    cat "$errf" >&2
+    gh_transient "$(cat "$errf")" || break
+    sleep "$GH_RETRY_WAIT"
+  done
+  rm -f "$errf"
+  if [ -z "$url" ]; then
+    echo "::error title=PRを作れませんでした::上の gh のメッセージを見る。よくある原因は、鍵 AUTO_PR_TOKEN に Pull requests: Read and write が無い・期限切れ、または Settings → Actions → General の「Allow GitHub Actions to create and approve pull requests」が切れている"
+    cleanup
+    exit 1
+  fi
+  echo "PR: $url"
+}
 
 # 検査を起こす。gh は起こした実行の URL を出す。出なければ一覧から探す
 dispatch() {
@@ -86,15 +130,43 @@ dispatch() {
   echo "$id"
 }
 
+# PR を作ったときに pull_request で起きた検査の実行を探す（起きるまで少しかかる）
+find_pr_run() {
+  local wf=$1 id="" i=0
+  while :; do
+    id=$(ghr gh run list --workflow "$wf" --commit "$sha" --event pull_request --limit 1 \
+      --json databaseId --jq '.[0].databaseId // empty' || true)
+    [ -n "$id" ] && break
+    i=$((i + 1))
+    [ "$i" -lt 30 ] || { echo "$wf の pull_request の実行が見つかりません" >&2; return 1; }
+    sleep "$CHECK_POLL"
+  done
+  echo "$id"
+}
+
 declare -A runs=()
-for wf in $CHECK_WORKFLOWS; do
-  if ! runs[$wf]=$(dispatch "$wf"); then
-    echo "::error title=検査を起こせませんでした::$wf（ワークフローに workflow_dispatch と、呼ぶ側に actions: write が要る）"
-    cleanup
-    exit 1
-  fi
-  echo "検査 $wf: ${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY:-}/actions/runs/${runs[$wf]}"
-done
+if [ -n "$use_token" ]; then
+  create_pr
+  how="PR の pull_request で実行"
+  for wf in $CHECK_WORKFLOWS; do
+    if ! runs[$wf]=$(find_pr_run "$wf"); then
+      echo "::error title=検査が起きませんでした::$wf（鍵 AUTO_PR_TOKEN で作った PR なのに pull_request の実行が無い。ワークフローに pull_request が要る）"
+      cleanup
+      exit 1
+    fi
+    echo "検査 $wf: ${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY:-}/actions/runs/${runs[$wf]}"
+  done
+else
+  how="workflow_dispatch で実行"
+  for wf in $CHECK_WORKFLOWS; do
+    if ! runs[$wf]=$(dispatch "$wf"); then
+      echo "::error title=検査を起こせませんでした::$wf（ワークフローに workflow_dispatch と、呼ぶ側に actions: write が要る）"
+      cleanup
+      exit 1
+    fi
+    echo "検査 $wf: ${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY:-}/actions/runs/${runs[$wf]}"
+  done
+fi
 
 queue_deadline=$(($(date +%s) + CHECK_QUEUE_TIMEOUT))
 failed=""
@@ -124,41 +196,22 @@ for wf in $CHECK_WORKFLOWS; do
   done
 done
 if [ -n "$failed" ]; then
+  # ブランチを消すと、作った PR は閉じる（記録として残る）
   echo "::error title=検査が通らなかったので main に入れません::${failed# }（実行の URL は上に出しています。ブランチは消します）"
   cleanup
   exit 1
 fi
 echo "検査はすべて成功しました: $CHECK_WORKFLOWS"
 
-if [ -z "$body_file" ]; then
-  body_file=$(mktemp)
-  echo "CI が自動で作った変更です（${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY:-}/actions/runs/${GITHUB_RUN_ID:-}）。" > "$body_file"
+if [ -z "$use_token" ]; then
+  { echo; echo "検査（${how}し、すべて成功）:"; for wf in $CHECK_WORKFLOWS; do echo "- $wf: ${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY:-}/actions/runs/${runs[$wf]}"; done; } >> "$body_file"
+  create_pr
 fi
-{ echo; echo "検査（workflow_dispatch で実行し、すべて成功）:"; for wf in $CHECK_WORKFLOWS; do echo "- $wf: ${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY:-}/actions/runs/${runs[$wf]}"; done; } >> "$body_file"
 
-python3 "$(dirname "$0")/cap_body.py" "$body_file"  # 本文の上限（65536 文字）に収める（#110）
-# 作る要求が一時的な失敗で返っても作れていることがあるので、やり直す前にそのブランチの PR を探す
-url=""
-errf=$(mktemp)
-for ((i = 1; i <= GH_RETRY_TRIES; i++)); do
-  url=$(gh pr list --head "$branch" --state open --json url --jq '.[0].url // empty' 2>/dev/null || true)
-  [ -n "$url" ] && break
-  if url=$(gh pr create --base main --head "$branch" --title "$title" --body-file "$body_file" 2>"$errf"); then break; fi
-  url=""
-  cat "$errf" >&2
-  gh_transient "$(cat "$errf")" || break
-  sleep "$GH_RETRY_WAIT"
-done
-rm -f "$errf"
-if [ -z "$url" ]; then
-  echo "::error title=PRを作れませんでした::上の gh のメッセージを見る。よくある原因は Settings → Actions → General の「Allow GitHub Actions to create and approve pull requests」が切れていると作れません"
-  cleanup
-  exit 1
-fi
-merged() { [ "$(ghr gh pr view "$url" --json state --jq .state || true)" = MERGED ]; }
+merged() { [ "$(prgh ghr gh pr view "$url" --json state --jq .state || true)" = MERGED ]; }
 for i in 1 2 3; do
   # 一時的な失敗で返っても、マージは済んでいることがある
-  if ghr gh pr merge "$url" --squash --delete-branch --body "CI が自動で作り、検査（$CHECK_WORKFLOWS）を通した変更です。" || merged; then
+  if prgh ghr gh pr merge "$url" --squash --delete-branch --body "CI が自動で作り、検査（$CHECK_WORKFLOWS、${how}）を通した変更です。" || merged; then
     echo "マージしました: $url"
     # 公開を起こせなければ、ページが古いままなのでジョブを失敗にして知らせる
     for j in 1 2 3; do
@@ -170,5 +223,5 @@ for i in 1 2 3; do
   fi
   sleep 10
 done
-echo "::error title=PRをマージできませんでした::$url"
+echo "::error title=PRをマージできませんでした::$url（必須チェックが揃っていない・鍵 AUTO_PR_TOKEN の権限や期限を見る）"
 exit 1

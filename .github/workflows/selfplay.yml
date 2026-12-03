@@ -87,6 +87,7 @@ jobs:
         if: steps.state.outputs.exists == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          AUTO_PR_TOKEN: ${{ secrets.AUTO_PR_TOKEN }} # 自動の PR を作ってマージする鍵（必須チェックを pull_request で満たす。Issue #362）
         run: |
           result=$(python scripts/update_champion.py state/loop)
           echo "対戦ページのAI: $result"
