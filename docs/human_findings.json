@@ -1,31 +1,31 @@
 {
- "games": 81,
- "human_moves": 2891,
+ "games": 84,
+ "human_moves": 2998,
  "human_wins": 37,
  "mean_loss": 1.0,
  "loss_bad_per_game": 17.7,
- "loss_small_per_game": 19.4,
- "bad_moves": 286,
+ "loss_small_per_game": 19.3,
+ "bad_moves": 295,
  "bad_per_game": 3.5,
  "by_cat": {
-  "no_meeple": 152,
-  "extra_meeple": 19,
-  "other_feature": 50,
-  "placement": 65,
+  "no_meeple": 154,
+  "extra_meeple": 22,
+  "other_feature": 52,
+  "placement": 67,
   "unexplored": 0
  },
  "by_phase": {
   "early": {
    "bad": 18,
-   "moves": 972
+   "moves": 1008
   },
   "middle": {
-   "bad": 92,
-   "moves": 972
+   "bad": 93,
+   "moves": 1008
   },
   "late": {
-   "bad": 176,
-   "moves": 947
+   "bad": 184,
+   "moves": 982
   }
  },
  "worst": [
@@ -54,20 +54,20 @@
    "best": "R"
   },
   {
+   "game": 83,
+   "ply": 63,
+   "loss": 19.0,
+   "cat": "placement",
+   "mine": null,
+   "best": null
+  },
+  {
    "game": 33,
    "ply": 65,
    "loss": 18.5,
    "cat": "other_feature",
    "mine": "F",
    "best": "R"
-  },
-  {
-   "game": 11,
-   "ply": 65,
-   "loss": 18.0,
-   "cat": "no_meeple",
-   "mine": null,
-   "best": "C"
   }
  ],
  "ai_misreads": [
