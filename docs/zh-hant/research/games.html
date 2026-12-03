@@ -42,6 +42,9 @@ h2 { font-family: var(--font-display); font-weight: 400; font-size: 22px; margin
 p { margin: 0; max-width: 38em; }
 .num { font-family: var(--font-num); font-weight: 500; }
 .tiles-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+#stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+#stats .stat b { font-size: 21px; }
+#stats .stat span { font-size: 12.5px; }
 .stat { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; display: grid; gap: 2px; }
 .stat b { font-family: var(--font-num); font-weight: 500; font-size: 26px; line-height: 1.2; }
 .stat span { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
@@ -79,7 +82,56 @@ h3 { font-size: 17px; margin: 8px 0 0; }
 .bar .fill { display: block; height: 100%; background: var(--bar); border-radius: 999px; }
 .bar .v { font-family: var(--font-num); font-size: 14px; min-width: 4.5em; text-align: right; }
 .lead { font-weight: 700; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#summary { border-top: 0; margin-top: 0; padding-top: 4px; }
 @media (max-width: 520px) { .bar { grid-template-columns: 1fr auto; } .bar .track { grid-column: 1 / -1; grid-row: 2; } }
+/* 一覧は1局1行（勝敗の札・#番号と名前・点数・▶）。研究ノートなどは要点つきの折りたたみ（PC は右の列） */
+ol.rows { list-style: none; margin: 0; padding: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+ol.rows li + li { border-top: 1px solid var(--line); }
+ol.rows a { display: grid; grid-template-columns: 3.6em minmax(0, 1fr) 36px; gap: 10px; align-items: center; padding: 7px 10px; min-height: 56px; color: var(--ink); text-decoration: none; line-height: 1.45; }
+ol.rows a:hover, ol.rows a:focus-visible { background: color-mix(in srgb, var(--field) 8%, var(--paper)); outline: none; }
+ol.rows .res { font-size: 12px; font-weight: 700; text-align: center; border-radius: 6px; padding: 4px 2px; line-height: 1.35; color: var(--red); background: color-mix(in srgb, var(--red) 12%, var(--paper)); }
+ol.rows .res.win { color: var(--field); background: color-mix(in srgb, var(--field) 14%, var(--paper)); }
+ol.rows .top { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+ol.rows .who { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; font-size: 15px; }
+ol.rows .no { font-family: var(--font-num); font-weight: 500; color: var(--muted); font-size: 13.5px; margin-inline-end: 6px; }
+ol.rows .anon { font-weight: 400; color: var(--muted); font-size: 13.5px; }
+ol.rows .sc { font-family: var(--font-num); font-weight: 500; font-size: 15px; white-space: nowrap; }
+ol.rows .sc .h { color: var(--red); }
+ol.rows .sc .a { color: var(--blue); }
+ol.rows .meta { display: block; font-size: 12.5px; color: var(--muted); }
+ol.rows .play { width: 36px; height: 36px; border-radius: 50%; background: var(--field); color: var(--paper); display: grid; place-items: center; font-size: 13px; }
+.tools input[type="search"] { width: 10em; }
+details.fold { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding-inline: 14px; }
+details.fold > summary { list-style: none; cursor: pointer; padding-block: 12px; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: start; min-height: 44px; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::after { content: "＋"; color: var(--field); font-weight: 700; grid-column: 2; grid-row: 1; }
+details.fold[open] > summary::after { content: "－"; }
+details.fold > summary h2 { font-size: 17px; line-height: 1.5; grid-column: 1; }
+details.fold > summary .lead { font-size: 13.5px; font-weight: 400; color: var(--muted); grid-column: 1 / -1; }
+details.fold[open] > summary .lead { font-weight: 700; color: var(--ink); font-size: 15px; }
+details.fold > .body { display: grid; gap: 14px; padding-block: 4px 18px; }
+.side { display: grid; gap: 10px; align-content: start; }
+.side > section { border-top: 0; margin: 0; padding: 0; display: block; }
+.cols { margin-top: 20px; }
+.cols > #list { border-top: 0; margin-top: 0; padding-top: 0; }
+@media (max-width: 599px) {
+  /* スマホ: 点数は2段（人／AI）にして名前の幅を空け、絞り込みは3つ横に並べる */
+  ol.rows .sc { display: grid; text-align: end; font-size: 13.5px; line-height: 1.2; }
+  ol.rows .sc .dash { display: none; }
+  ol.rows .top { align-items: center; }
+  #filt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  #filt label { display: grid; gap: 2px; font-size: 12.5px; }
+  #filt select { width: 100%; min-width: 0; }
+  #filt #nameBox { grid-column: 1 / -1; display: flex; }
+  #filt #nameBox[hidden] { display: none; }
+  #filt #nameBox input { flex: 1; }
+}
+@media (min-width: 1000px) {
+  .cols { width: min(1140px, calc(100vw - 48px)); margin-inline-start: calc((min(760px, 100vw - 32px) - min(1140px, 100vw - 48px)) / 2); display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; }
+  .cols .side { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; }
+}
+@media (max-width: 999px) { .side { margin-top: 24px; } }
 
 nav.site { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
 nav.site .home { font-weight: 700; margin-inline-end: 6px; color: var(--ink); text-decoration: none; }
@@ -155,18 +207,42 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p class="lede">這些是在對戰頁面下棋的玩家，為了研究而寄來的與AI的對局。點選後會開啟對戰頁面，可用 ◀ ▶ 一手一手重播盤面，或按「⏵ 自動」連續播放。不含姓名等個人資訊。</p>
   <p class="thanks">感謝每一位寄來棋譜、協助研究的玩家。</p>
 </header>
-<nav class="pagetoc" id="page-toc" aria-labelledby="page-toc-h"><p class="h" id="page-toc-h">本頁目錄</p><ol><li><a href="#summary">摘要</a></li><li><a href="#findings">研究筆記：從人機對局中發現的事</a></li><li><a href="#list">對局一覽</a></li><li><a href="#use">寄來的棋譜如何使用</a></li><li><a href="#data">下載並使用資料</a></li><li><a href="#how">如何寄送對局、如何觀看自己的對局</a></li></ol></nav>
 
-<section id="summary">
-  <h2>摘要</h2>
+<section id="summary" aria-labelledby="sumH">
+  <h2 id="sumH" class="vh">摘要</h2>
   <div class="tiles-row" id="stats"></div>
 </section>
 
+
+
+
+
+<div class="cols">
+<section id="list">
+  <h2>對局一覽</h2>
+  <div class="tools" id="filt">
+    <label>AI強度 <select id="fLevel"><option value="">全部</option></select></label>
+    <label>結果 <select id="fRes"><option value="">全部</option><option value="win">玩家勝</option><option value="loss">AI勝</option><option value="draw">平手</option></select></label>
+    <label>排序 <select id="fSort"><option value="new">最新優先</option><option value="old">最舊優先</option><option value="diff">玩家分差大者優先</option></select></label>
+    <label id="nameBox" hidden>依名字搜尋 <input id="fName" type="search" maxlength="16" autocomplete="off"></label>
+  </div>
+  <form class="tools" id="jump"><label>依編號開啟 # <input id="jumpNo" type="number" min="1" inputmode="numeric"></label><button type="submit">重播</button></form>
+  <p class="note" id="count" aria-live="polite"></p>
+  <ol class="rows" id="games"></ol>
+  <nav class="pager" id="pager" aria-label="對局一覽的頁碼" hidden>
+    <button type="button" id="pgPrev">← 前 30 局</button>
+    <span class="num" id="pgNow"></span>
+    <button type="button" id="pgNext">後 30 局 →</button>
+  </nav>
+  <p class="empty" id="empty" hidden>目前還沒有收到對局。請在對戰頁面下完一局後，從"寄送棋譜"寄出。</p>
+  <p class="note" id="loadErr" hidden>無法載入對局一覽。請稍後再重新開啟。</p>
+</section>
+<div class="side">
 <section id="findings">
-  <h2>研究筆記：從人機對局中發現的事</h2>
+<details class="fold"><summary><h2>研究筆記：從人機對局中發現的事</h2><p class="lead" id="fLead"></p></summary>
+<div class="body">
   <p>收到的對局中，玩家的每一手都由對戰頁面的"強"AI評分（與提示相同的評分方式）。依AI估計損失 <span class="num">3</span> 分以上的手算作「失誤」，並整理出容易在哪些場面失分。每收到新的對局就會自動重新統計。AI的估計也有誤差，單一手的分數僅供參考。</p>
   <p class="note" id="fNote"></p>
-  <p class="lead" id="fLead"></p>
   <div class="tiles-row" id="fStats"></div>
   <div id="fBody">
   <h3>失誤的種類（與AI最佳手的差異）</h3>
@@ -180,35 +256,20 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <ol class="games" id="fMis"></ol>
   </div>
   <p class="note" id="fMeta"></p>
+</div>
+</details>
 </section>
-
-<section id="list">
-  <h2>對局一覽</h2>
-  <div class="tools">
-    <label>AI強度 <select id="fLevel"><option value="">全部</option></select></label>
-    <label>結果 <select id="fRes"><option value="">全部</option><option value="win">玩家勝</option><option value="loss">AI勝</option><option value="draw">平手</option></select></label>
-    <label>排序 <select id="fSort"><option value="new">最新優先</option><option value="old">最舊優先</option><option value="diff">玩家分差大者優先</option></select></label>
-  </div>
-  <form class="tools" id="jump"><label>依編號開啟 # <input id="jumpNo" type="number" min="1" inputmode="numeric"></label><button type="submit">重播</button></form>
-  <p class="note" id="count" aria-live="polite"></p>
-  <ol class="games" id="games"></ol>
-  <nav class="pager" id="pager" aria-label="對局一覽的頁碼" hidden>
-    <button type="button" id="pgPrev">← 前 30 局</button>
-    <span class="num" id="pgNow"></span>
-    <button type="button" id="pgNext">後 30 局 →</button>
-  </nav>
-  <p class="empty" id="empty" hidden>目前還沒有收到對局。請在對戰頁面下完一局後，從"寄送棋譜"寄出。</p>
-  <p class="note" id="loadErr" hidden>無法載入對局一覽。請稍後再重新開啟。</p>
-</section>
-
 <section id="use">
-  <h2>寄來的棋譜如何使用</h2>
+<details class="fold"><summary><h2>寄來的棋譜如何使用</h2></summary>
+<div class="body">
   <div class="tiles-row" id="useStats"></div>
   <p>玩家的下法與AI不同，能讓AI看到還沒學過的局面。收到的棋譜局面，每次都會混入自我對弈的訓練中。玩家下完後AI估值大幅下降的場面（AI沒料到的手），整理在<a href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/docs/results/human_games.md">弱點報告</a>（GitHub，日文）中，作為改進AI的線索。</p>
+</div>
+</details>
 </section>
-
 <section id="data">
-  <h2>下載並使用資料</h2>
+<details class="fold"><summary><h2>下載並使用資料</h2></summary>
+<div class="body">
   <p>蒐集到的棋譜任何人都能下載，用於研究或學習。授權為 <a href="https://creativecommons.org/licenses/by/4.0/deed.en">CC BY 4.0</a>（只要標示出處，可商用，也可改作。標示範例："carcassonne-research 玩家對局資料（CC BY 4.0）"並附上本網站的連結）。</p>
   <div class="next">
     <a href="../../human_games.json" download>下載全部對局（JSON）</a>
@@ -216,10 +277,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   </div>
   <p class="note">一局的格式：<code>v</code> 版本（1）、<code>deck</code> 牌堆順序（基本版中除起始板塊外的 71 片，以板塊種類編號表示）、<code>moves</code> 每一手 [x, y, 方向, 米寶的位置（−1 表示不放）]、<code>human_seat</code> 玩家的座位（0 先手、1 後手）、<code>level</code> AI強度、<code>ai</code> AI版本、<code>coach</code> 新手模式、<code>hints</code> 提示次數、<code>undos</code> 悔棋次數、<code>scores</code> 終局得分 [先手, 後手]。板塊種類編號依 <a href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/data/tiles.json">data/tiles.json</a> 中的順序（從 0 開始）。棋譜不會刪除，每週也會在別處（GitHub 的 Release）留存備份。</p>
   <p class="note">寄送前請閱讀<a href="../terms.html">使用條款與資料處理</a>。寄送的棋譜會公開，之後無法刪除。只有暱稱可以依要求刪除。</p>
+</div>
+</details>
 </section>
-
 <section id="how">
-  <h2>如何寄送對局、如何觀看自己的對局</h2>
+<details class="fold"><summary><h2>如何寄送對局、如何觀看自己的對局</h2></summary>
+<div class="body">
   <p>在對戰頁面下完一局後，結果欄會出現「同意條款並寄送（不需帳號）」。收到的棋譜確認符合規則後，每天早上加入這個一覽。寄送的只有牌堆、每一手、得分與AI強度，以及有填寫時的暱稱。留空即匿名；只有填寫暱稱的對局會在這個一覽和重播中顯示名稱。</p>
   <p>是否寄送由你決定。不寄送也能照常對戰與重播自己的對局。</p>
   <p>自己的對局不寄送也能從對戰頁面的"重播棋譜"觀看（這個瀏覽器會保留最近 20 局）。用"複製重播連結"也能分享給朋友看。</p>
@@ -228,7 +291,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <a href="../play.html">與AI對戰</a>
     <a class="sub" href="../learn/ai_tips.html">向強力AI學習的訣竅</a>
   </div>
+</div>
+</details>
 </section>
+</div>
+</div>
 <nav class="nextread" aria-label="前後頁面"><a class="next" href="../play.html"><span class="k">下一頁</span><span class="t">與AI對戰</span><span class="d">直接在瀏覽器裡與強力AI對戰。</span></a></nav>
 <div class="support">如果這個網站對你有幫助，歡迎支持作者。<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>在 Ko-fi 支持作者</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20zh-Hant" target="_blank" rel="noopener">傳送意見或回報問題（無需姓名與電子郵件；表單為日文，但可用任何語言填寫）</a><a class="terms" href="../terms.html">使用條款與資料處理</a></span></div>
 </div>
@@ -246,16 +313,19 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   const fmt = n => n.toLocaleString((document.documentElement.lang === "en" ? "en-US" : document.documentElement.lang) + "-u-nu-latn");
   let games = [], page = 0;
   const diff = r => r[2] - r[3];
+  // r[6] は送った人が付けた任意のハンドルネーム（無い局は6要素のまま）。人が書いた文字なので必ずエスケープする
+  const esc = t => String(t).replace(/[&<>"'`]/g, c => "&#" + c.charCodeAt(0) + ";");
   // 同点は平手だが、大会ルールと同じく後手の勝ち（対戦ページの winnerSeat と同じ）。r[1] は人の席
   const humanWon = r => diff(r) > 0 || (diff(r) === 0 && r[1] === 1);
   const resOf = r => humanWon(r) ? "win" : "loss";
   const fits = (r, rs) => !rs || (rs === "draw" ? diff(r) === 0 : resOf(r) === rs);
   function draw(keepPage) {
     const lv = $("fLevel").value, rs = $("fRes").value, sort = $("fSort").value;
+    const q = $("fName").value.trim().normalize("NFKC").toLowerCase();
     let list = [];
     for (let i = 0; i < games.length; i++) {
       const r = games[i];
-      if ((!lv || r[0] === lv) && fits(r, rs)) list.push(i);
+      if ((!lv || r[0] === lv) && fits(r, rs) && (!q || (r[6] || "").normalize("NFKC").toLowerCase().includes(q))) list.push(i);
     }
     if (sort === "new") list.reverse();
     else if (sort === "diff") list.sort((a, b) => diff(games[b]) - diff(games[a]) || b - a);
@@ -269,10 +339,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       const res = humanWon(r) ? "玩家勝" : "AI勝";
       const tie = d === 0 ? "<br>" + "平手（同分判後手勝）" : "";  // 結果の欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
       const seat = r[1] === 0 ? "玩家先手" : "玩家後手";
-      html.push(`<li><a href="../play.html#replay=${i + 1}"><span class="no">#${i + 1}</span>` +
-        `<span class="sc"><span class="h">玩家 ${r[2]}</span> − <span class="a">AI ${r[3]}</span></span>` +
+      const nm = r[6] ? `<b>${esc(r[6])}</b>` : `<span class="anon">${"無名字"}</span>`;
+      html.push(`<li><a href="../play.html#replay=${i + 1}">` +
         `<span class="res${humanWon(r) ? " win" : ""}">${res}</span>` +
-        `<span class="meta">AI：${LEVELS[r[0]] || r[0]} · ${seat} · ${r[4]} 手${tie} <span class="go">▶ 重播</span></span></a></li>`);
+        `<span><span class="top"><span class="who"><span class="no">#${i + 1}</span>${nm}</span>` +
+        `<span class="sc"><span class="h">玩家 ${r[2]}</span><span class="dash"> − </span><span class="a">AI ${r[3]}</span></span></span>` +
+        `<span class="meta">AI：${LEVELS[r[0]] || r[0]} · ${seat} · ${r[4]} 手${tie}</span></span>` +
+        `<span class="play" aria-hidden="true">▶</span></a></li>`);
     }
     $("games").innerHTML = html.join("");
     $("count").textContent = !games.length ? "" : !list.length ? "沒有符合條件的對局。" :
@@ -304,11 +377,15 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const pos = games.reduce((s, r) => s + r[4], 0);
     $("useStats").innerHTML = stat(fmt(pos), "混入訓練的局面") + stat(fmt(n), "用於尋找弱點的對局");
     $("jumpNo").max = n;
+    $("nameBox").hidden = !games.some(r => r[6]);
     for (const k of Object.keys(LEVELS)) if (games.some(r => r[0] === k)) {
       const o = document.createElement("option"); o.value = k; o.textContent = LEVELS[k]; $("fLevel").appendChild(o);
     }
   }
-  $("fLevel").onchange = $("fRes").onchange = $("fSort").onchange = () => draw();
+  $("fLevel").onchange = $("fRes").onchange = $("fSort").onchange = $("fName").oninput = () => draw();
+  // 折りたたんだ節へのリンク（#findings など）で開いたときは、その節を開いて見せる
+  const openHash = () => { const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); const d = el && el.querySelector("details.fold"); if (d) { d.open = true; el.scrollIntoView({block: "start"}); } };
+  addEventListener("hashchange", openHash); if (location.hash) openHash();
   // 研究ノート: scripts/human_games.py report が docs/human_findings.json に書く集計（src/carcassonne/human_findings.py）
   const KIND = {C: "城市", R: "道路", F: "草原", M: "修道院"};
   const CAT = {
@@ -352,5 +429,5 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     .catch(() => { $("loadErr").hidden = false; summary(); });
 })();
 </script>
-<a class="totop" href="#page-toc"><span aria-hidden="true">↑</span>回到目錄</a><script>(function(){var b=document.querySelector('a.totop');if(!b)return;function f(){b.classList.toggle('on',window.scrollY>window.innerHeight)}addEventListener('scroll',f,{passive:true});f()})()</script></body>
+</body>
 </html>

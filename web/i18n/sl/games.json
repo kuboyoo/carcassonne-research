@@ -93,5 +93,7 @@
  "届いた対局の人の手を、1手ずつ対戦ページの「強い」AIで採点しています（「ヒント」と同じ採点）。AIの見積もりで<span class=\"num\">3</span>点以上損した手を「悪手」と数え、どんな場面で損しやすいかをまとめます。新しい対局が届くたびに自動で数え直します。AIの見積もりにも誤差があるので、1手ごとの点数は目安です。": "Vsako človeško potezo v prejetih partijah oceni UI \"Močna\" s strani za igro, enako kot pri namigih. Poteza, ki po oceni UI izgubi <span class=\"num\">3</span> ali več točk, šteje kot napaka; spodnji zapiski kažejo, kje točke najpogosteje uidejo. Ob vsaki novi partiji se samodejno preštejejo. Tudi ocene UI niso natančne, zato točke posamezne poteze jemljite kot okvirne.",
  "強い": "Močna",
  "再生の画面の「🔁 この山札で対局する」で、その対局と同じタイルの順番で自分もAIと指せます。ほかの人がどう指したか、自分ならどうするかを、運の差なしで比べられます。": "Z gumbom „🔁 Igraj s tem kupom“ na zaslonu predvajanja sami igrate proti UI z enakim vrstnim redom ploščic kot v tisti igri. Primerjajte, kako je igral drugi, s tem, kar bi storili vi – brez sreče pri vlečenju.",
- "引き分け（同点のため後手の勝ち）": "Neodločeno (zmaga drugi igralec)"
+ "引き分け（同点のため後手の勝ち）": "Neodločeno (zmaga drugi igralec)",
+ "名前で探す": "Išči po imenu",
+ "名前なし": "Brez imena"
 }

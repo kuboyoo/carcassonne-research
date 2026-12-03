@@ -42,6 +42,9 @@ h2 { font-family: var(--font-display); font-weight: 400; font-size: 22px; margin
 p { margin: 0; max-width: 38em; }
 .num { font-family: var(--font-num); font-weight: 500; }
 .tiles-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+#stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+#stats .stat b { font-size: 21px; }
+#stats .stat span { font-size: 12.5px; }
 .stat { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; display: grid; gap: 2px; }
 .stat b { font-family: var(--font-num); font-weight: 500; font-size: 26px; line-height: 1.2; }
 .stat span { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
@@ -79,7 +82,56 @@ h3 { font-size: 17px; margin: 8px 0 0; }
 .bar .fill { display: block; height: 100%; background: var(--bar); border-radius: 999px; }
 .bar .v { font-family: var(--font-num); font-size: 14px; min-width: 4.5em; text-align: right; }
 .lead { font-weight: 700; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#summary { border-top: 0; margin-top: 0; padding-top: 4px; }
 @media (max-width: 520px) { .bar { grid-template-columns: 1fr auto; } .bar .track { grid-column: 1 / -1; grid-row: 2; } }
+/* 一覧は1局1行（勝敗の札・#番号と名前・点数・▶）。研究ノートなどは要点つきの折りたたみ（PC は右の列） */
+ol.rows { list-style: none; margin: 0; padding: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+ol.rows li + li { border-top: 1px solid var(--line); }
+ol.rows a { display: grid; grid-template-columns: 3.6em minmax(0, 1fr) 36px; gap: 10px; align-items: center; padding: 7px 10px; min-height: 56px; color: var(--ink); text-decoration: none; line-height: 1.45; }
+ol.rows a:hover, ol.rows a:focus-visible { background: color-mix(in srgb, var(--field) 8%, var(--paper)); outline: none; }
+ol.rows .res { font-size: 12px; font-weight: 700; text-align: center; border-radius: 6px; padding: 4px 2px; line-height: 1.35; color: var(--red); background: color-mix(in srgb, var(--red) 12%, var(--paper)); }
+ol.rows .res.win { color: var(--field); background: color-mix(in srgb, var(--field) 14%, var(--paper)); }
+ol.rows .top { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+ol.rows .who { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; font-size: 15px; }
+ol.rows .no { font-family: var(--font-num); font-weight: 500; color: var(--muted); font-size: 13.5px; margin-inline-end: 6px; }
+ol.rows .anon { font-weight: 400; color: var(--muted); font-size: 13.5px; }
+ol.rows .sc { font-family: var(--font-num); font-weight: 500; font-size: 15px; white-space: nowrap; }
+ol.rows .sc .h { color: var(--red); }
+ol.rows .sc .a { color: var(--blue); }
+ol.rows .meta { display: block; font-size: 12.5px; color: var(--muted); }
+ol.rows .play { width: 36px; height: 36px; border-radius: 50%; background: var(--field); color: var(--paper); display: grid; place-items: center; font-size: 13px; }
+.tools input[type="search"] { width: 10em; }
+details.fold { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding-inline: 14px; }
+details.fold > summary { list-style: none; cursor: pointer; padding-block: 12px; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: start; min-height: 44px; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::after { content: "＋"; color: var(--field); font-weight: 700; grid-column: 2; grid-row: 1; }
+details.fold[open] > summary::after { content: "－"; }
+details.fold > summary h2 { font-size: 17px; line-height: 1.5; grid-column: 1; }
+details.fold > summary .lead { font-size: 13.5px; font-weight: 400; color: var(--muted); grid-column: 1 / -1; }
+details.fold[open] > summary .lead { font-weight: 700; color: var(--ink); font-size: 15px; }
+details.fold > .body { display: grid; gap: 14px; padding-block: 4px 18px; }
+.side { display: grid; gap: 10px; align-content: start; }
+.side > section { border-top: 0; margin: 0; padding: 0; display: block; }
+.cols { margin-top: 20px; }
+.cols > #list { border-top: 0; margin-top: 0; padding-top: 0; }
+@media (max-width: 599px) {
+  /* スマホ: 点数は2段（人／AI）にして名前の幅を空け、絞り込みは3つ横に並べる */
+  ol.rows .sc { display: grid; text-align: end; font-size: 13.5px; line-height: 1.2; }
+  ol.rows .sc .dash { display: none; }
+  ol.rows .top { align-items: center; }
+  #filt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  #filt label { display: grid; gap: 2px; font-size: 12.5px; }
+  #filt select { width: 100%; min-width: 0; }
+  #filt #nameBox { grid-column: 1 / -1; display: flex; }
+  #filt #nameBox[hidden] { display: none; }
+  #filt #nameBox input { flex: 1; }
+}
+@media (min-width: 1000px) {
+  .cols { width: min(1140px, calc(100vw - 48px)); margin-inline-start: calc((min(760px, 100vw - 32px) - min(1140px, 100vw - 48px)) / 2); display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; }
+  .cols .side { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; }
+}
+@media (max-width: 999px) { .side { margin-top: 24px; } }
 
 nav.site { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
 nav.site .home { font-weight: 700; margin-inline-end: 6px; color: var(--ink); text-decoration: none; }
@@ -155,18 +207,42 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p class="lede">खिलाड़ियों द्वारा शोध के लिए भेजे गए AI के विरुद्ध खेल। किसी एक को दबाकर खेल पेज पर खोलें और ◀ ▶ से बोर्ड पर चाल-दर-चाल चलें, या “⏵ ऑटो” दबाकर पूरा चलाएँ। इनमें नाम या कोई और निजी जानकारी नहीं है।</p>
   <p class="thanks">अपने खेल भेजने वाले सभी लोगों का शोध में मदद के लिए धन्यवाद।</p>
 </header>
-<nav class="pagetoc" id="page-toc" aria-labelledby="page-toc-h"><p class="h" id="page-toc-h">इस पेज पर</p><ol><li><a href="#summary">सारांश</a></li><li><a href="#findings">शोध नोट्स: खेलों से अब तक क्या पता चला</a></li><li><a href="#list">सभी खेल</a></li><li><a href="#use">आपके खेल कैसे इस्तेमाल होते हैं</a></li><li><a href="#data">डेटा डाउनलोड करें और इस्तेमाल करें</a></li><li><a href="#how">खेल भेजना, और अपने खेल का रीप्ले</a></li></ol></nav>
 
-<section id="summary">
-  <h2>सारांश</h2>
+<section id="summary" aria-labelledby="sumH">
+  <h2 id="sumH" class="vh">सारांश</h2>
   <div class="tiles-row" id="stats"></div>
 </section>
 
+
+
+
+
+<div class="cols">
+<section id="list">
+  <h2>सभी खेल</h2>
+  <div class="tools" id="filt">
+    <label>AI का स्तर <select id="fLevel"><option value="">सभी</option></select></label>
+    <label>नतीजा <select id="fRes"><option value="">सभी</option><option value="win">इंसान जीता</option><option value="loss">AI जीता</option><option value="draw">बराबरी</option></select></label>
+    <label>क्रम <select id="fSort"><option value="new">नए पहले</option><option value="old">पुराने पहले</option><option value="diff">इंसान के लिए सबसे अच्छे पहले</option></select></label>
+    <label id="nameBox" hidden>नाम से खोजें <input id="fName" type="search" maxlength="16" autocomplete="off"></label>
+  </div>
+  <form class="tools" id="jump"><label>खेल खोलें # <input id="jumpNo" type="number" min="1" inputmode="numeric"></label><button type="submit">रीप्ले</button></form>
+  <p class="note" id="count" aria-live="polite"></p>
+  <ol class="rows" id="games"></ol>
+  <nav class="pager" id="pager" aria-label="खेल सूची के पेज" hidden>
+    <button type="button" id="pgPrev">← पिछले 30</button>
+    <span class="num" id="pgNow"></span>
+    <button type="button" id="pgNext">अगले 30 →</button>
+  </nav>
+  <p class="empty" id="empty" hidden>अभी तक कोई खेल नहीं आया। खेल पेज पर एक खेल खेलें और खत्म होने पर "खेल रिकॉर्ड भेजें" से भेजें।</p>
+  <p class="note" id="loadErr" hidden>खेलों की सूची लोड नहीं हो सकी। कृपया बाद में फिर कोशिश करें।</p>
+</section>
+<div class="side">
 <section id="findings">
-  <h2>शोध नोट्स: खेलों से अब तक क्या पता चला</h2>
+<details class="fold"><summary><h2>शोध नोट्स: खेलों से अब तक क्या पता चला</h2><p class="lead" id="fLead"></p></summary>
+<div class="body">
   <p>आए हुए खेलों की हर इंसानी चाल को खेल पेज का "मज़बूत" AI आँकता है, ठीक संकेतों की तरह। AI के अनुमान से <span class="num">3</span> या ज़्यादा अंक गँवाने वाली चाल गलती गिनी जाती है, और नीचे के नोट्स दिखाते हैं कि अंक अक्सर कहाँ फिसलते हैं। हर नया खेल आने पर ये अपने-आप दोबारा गिने जाते हैं। AI के अनुमान भी बिलकुल सटीक नहीं हैं, इसलिए एक चाल के अंकों को मोटा अंदाज़ा मानें।</p>
   <p class="note" id="fNote"></p>
-  <p class="lead" id="fLead"></p>
   <div class="tiles-row" id="fStats"></div>
   <div id="fBody">
   <h3>गलतियों के प्रकार (चाल AI की सबसे अच्छी चाल से कैसे अलग थी)</h3>
@@ -180,35 +256,20 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <ol class="games" id="fMis"></ol>
   </div>
   <p class="note" id="fMeta"></p>
+</div>
+</details>
 </section>
-
-<section id="list">
-  <h2>सभी खेल</h2>
-  <div class="tools">
-    <label>AI का स्तर <select id="fLevel"><option value="">सभी</option></select></label>
-    <label>नतीजा <select id="fRes"><option value="">सभी</option><option value="win">इंसान जीता</option><option value="loss">AI जीता</option><option value="draw">बराबरी</option></select></label>
-    <label>क्रम <select id="fSort"><option value="new">नए पहले</option><option value="old">पुराने पहले</option><option value="diff">इंसान के लिए सबसे अच्छे पहले</option></select></label>
-  </div>
-  <form class="tools" id="jump"><label>खेल खोलें # <input id="jumpNo" type="number" min="1" inputmode="numeric"></label><button type="submit">रीप्ले</button></form>
-  <p class="note" id="count" aria-live="polite"></p>
-  <ol class="games" id="games"></ol>
-  <nav class="pager" id="pager" aria-label="खेल सूची के पेज" hidden>
-    <button type="button" id="pgPrev">← पिछले 30</button>
-    <span class="num" id="pgNow"></span>
-    <button type="button" id="pgNext">अगले 30 →</button>
-  </nav>
-  <p class="empty" id="empty" hidden>अभी तक कोई खेल नहीं आया। खेल पेज पर एक खेल खेलें और खत्म होने पर "खेल रिकॉर्ड भेजें" से भेजें।</p>
-  <p class="note" id="loadErr" hidden>खेलों की सूची लोड नहीं हो सकी। कृपया बाद में फिर कोशिश करें।</p>
-</section>
-
 <section id="use">
-  <h2>आपके खेल कैसे इस्तेमाल होते हैं</h2>
+<details class="fold"><summary><h2>आपके खेल कैसे इस्तेमाल होते हैं</h2></summary>
+<div class="body">
   <div class="tiles-row" id="useStats"></div>
   <p>लोग AI से अलग तरह से खेलते हैं, इसलिए उनके खेल AI को ऐसी स्थितियाँ दिखाते हैं जो उसने अभी नहीं सीखीं। हर आए खेल की स्थितियाँ सेल्फ़-प्ले ट्रेनिंग के हर दौर में मिलाई जाती हैं। जिन चालों के बाद AI का अपना अनुमान तेज़ी से गिरा (जिन चालों का उसे अंदाज़ा नहीं था), वे <a href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/docs/results/human_games.md">कमज़ोरी रिपोर्ट</a> (GitHub, जापानी में) में इकट्ठी की जाती हैं और AI को सुधारने के सुराग बनती हैं।</p>
+</div>
+</details>
 </section>
-
 <section id="data">
-  <h2>डेटा डाउनलोड करें और इस्तेमाल करें</h2>
+<details class="fold"><summary><h2>डेटा डाउनलोड करें और इस्तेमाल करें</h2></summary>
+<div class="body">
   <p>कोई भी इकट्ठे किए गए खेल रिकॉर्ड डाउनलोड करके शोध या सीखने में इस्तेमाल कर सकता है। लाइसेंस <a href="https://creativecommons.org/licenses/by/4.0/deed.en">CC BY 4.0</a> है (स्रोत का उल्लेख करके आप इन्हें व्यावसायिक रूप से भी इस्तेमाल कर सकते हैं और बदल सकते हैं; उदाहरण: "carcassonne-research इंसान बनाम AI खेल डेटा (CC BY 4.0)" और इस साइट का लिंक)।</p>
   <div class="next">
     <a href="../../human_games.json" download>सभी खेल डाउनलोड करें (JSON)</a>
@@ -216,10 +277,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   </div>
   <p class="note">एक खेल का फ़ॉर्मेट: <code>v</code> संस्करण (1), <code>deck</code> टाइलों का क्रम (शुरुआती टाइल के अलावा बेस गेम की 71 टाइलें, टाइल-प्रकार की संख्याओं के रूप में), <code>moves</code> चालें [x, y, घुमाव, मीपल की जगह (−1 यानी कोई नहीं)], <code>human_seat</code> इंसान की सीट (0 पहला, 1 दूसरा), <code>level</code> AI का स्तर, <code>ai</code> AI संस्करण, <code>coach</code> शुरुआती मोड, <code>hints</code> संकेतों की संख्या, <code>undos</code> वापस ली गई चालों की संख्या, <code>scores</code> अंतिम अंक [पहला, दूसरा]। टाइल-प्रकार की संख्याएँ <a href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/data/tiles.json">data/tiles.json</a> के क्रम में हैं (0 से)। रिकॉर्ड कभी मिटाए नहीं जाते, और हर हफ़्ते एक बैकअप कहीं और (GitHub Release में) भी रखा जाता है।</p>
   <p class="note">भेजने से पहले <a href="../terms.html">उपयोग की शर्तें और डेटा</a> पढ़ें। भेजे गए खेल प्रकाशित होते हैं और बाद में हटाए नहीं जा सकते। अनुरोध पर सिर्फ़ उपनाम हटाया जा सकता है।</p>
+</div>
+</details>
 </section>
-
 <section id="how">
-  <h2>खेल भेजना, और अपने खेल का रीप्ले</h2>
+<details class="fold"><summary><h2>खेल भेजना, और अपने खेल का रीप्ले</h2></summary>
+<div class="body">
   <p>खेल पेज पर खेल पूरा करने पर नतीजे वाले हिस्से में खेल रिकॉर्ड भेजने का बटन दिखता है (खाता ज़रूरी नहीं)। रिकॉर्ड नियमों के हिसाब से जाँचे जाते हैं और हर सुबह इस सूची में जुड़ते हैं। सिर्फ़ टाइलों का क्रम, चालें, अंक और AI का स्तर भेजा जाता है, और उपनाम सिर्फ़ तब जब आप लिखें। खाली छोड़ने पर खेल गुमनाम रहता है; सिर्फ़ उपनाम वाले खेलों में इस सूची और रीप्ले में नाम दिखता है।</p>
   <p>भेजना पूरी तरह आपकी मर्ज़ी है। कुछ भी भेजे बिना आप पहले की तरह खेल सकते हैं और अपने खेलों का रीप्ले देख सकते हैं।</p>
   <p>आप अपने खेल बिना भेजे भी खेल पेज पर "खेल का रीप्ले" से देख सकते हैं (यह ब्राउज़र आपके आखिरी 20 खेल रखता है)। किसी दोस्त को खेल दिखाने के लिए "रीप्ले लिंक कॉपी करें" इस्तेमाल करें।</p>
@@ -228,7 +291,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <a href="../play.html">AI से खेलें</a>
     <a class="sub" href="../learn/ai_tips.html">AI से सबक</a>
   </div>
+</div>
+</details>
 </section>
+</div>
+</div>
 <nav class="nextread" aria-label="पिछला और अगला पेज"><a class="next" href="../play.html"><span class="k">अगला</span><span class="t">AI से खेलें</span><span class="d">सीधे अपने ब्राउज़र में मज़बूत AI से खेलें।</span></a></nav>
 <div class="support">अगर यह साइट आपके काम आई, तो आप लेखक का साथ दे सकते हैं।<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Ko-fi पर सहयोग करें</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20hi" target="_blank" rel="noopener">राय भेजें या गड़बड़ी बताएँ (नाम या ईमेल ज़रूरी नहीं; फ़ॉर्म जापानी में है, पर आप किसी भी भाषा में लिख सकते हैं)</a><a class="terms" href="../terms.html">शर्तें और डेटा नीति</a></span></div>
 </div>
@@ -246,16 +313,19 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   const fmt = n => n.toLocaleString((document.documentElement.lang === "en" ? "en-US" : document.documentElement.lang) + "-u-nu-latn");
   let games = [], page = 0;
   const diff = r => r[2] - r[3];
+  // r[6] は送った人が付けた任意のハンドルネーム（無い局は6要素のまま）。人が書いた文字なので必ずエスケープする
+  const esc = t => String(t).replace(/[&<>"'`]/g, c => "&#" + c.charCodeAt(0) + ";");
   // 同点はबराबरीだが、大会ルールと同じく後手の勝ち（対戦ページの winnerSeat と同じ）。r[1] は人の席
   const humanWon = r => diff(r) > 0 || (diff(r) === 0 && r[1] === 1);
   const resOf = r => humanWon(r) ? "win" : "loss";
   const fits = (r, rs) => !rs || (rs === "draw" ? diff(r) === 0 : resOf(r) === rs);
   function draw(keepPage) {
     const lv = $("fLevel").value, rs = $("fRes").value, sort = $("fSort").value;
+    const q = $("fName").value.trim().normalize("NFKC").toLowerCase();
     let list = [];
     for (let i = 0; i < games.length; i++) {
       const r = games[i];
-      if ((!lv || r[0] === lv) && fits(r, rs)) list.push(i);
+      if ((!lv || r[0] === lv) && fits(r, rs) && (!q || (r[6] || "").normalize("NFKC").toLowerCase().includes(q))) list.push(i);
     }
     if (sort === "new") list.reverse();
     else if (sort === "diff") list.sort((a, b) => diff(games[b]) - diff(games[a]) || b - a);
@@ -269,10 +339,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       const res = humanWon(r) ? "इंसान जीता" : "AI जीता";
       const tie = d === 0 ? "<br>" + "बराबरी (दूसरा खिलाड़ी जीता)" : "";  // नतीजाの欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
       const seat = r[1] === 0 ? "इंसान पहले" : "इंसान दूसरे";
-      html.push(`<li><a href="../play.html#replay=${i + 1}"><span class="no">#${i + 1}</span>` +
-        `<span class="sc"><span class="h">इंसान ${r[2]}</span> − <span class="a">AI ${r[3]}</span></span>` +
+      const nm = r[6] ? `<b>${esc(r[6])}</b>` : `<span class="anon">${"कोई नाम नहीं"}</span>`;
+      html.push(`<li><a href="../play.html#replay=${i + 1}">` +
         `<span class="res${humanWon(r) ? " win" : ""}">${res}</span>` +
-        `<span class="meta">AI: ${LEVELS[r[0]] || r[0]} · ${seat} · ${r[4]} चालें${tie} <span class="go">▶ रीप्ले</span></span></a></li>`);
+        `<span><span class="top"><span class="who"><span class="no">#${i + 1}</span>${nm}</span>` +
+        `<span class="sc"><span class="h">इंसान ${r[2]}</span><span class="dash"> − </span><span class="a">AI ${r[3]}</span></span></span>` +
+        `<span class="meta">AI: ${LEVELS[r[0]] || r[0]} · ${seat} · ${r[4]} चालें${tie}</span></span>` +
+        `<span class="play" aria-hidden="true">▶</span></a></li>`);
     }
     $("games").innerHTML = html.join("");
     $("count").textContent = !games.length ? "" : !list.length ? "इन फ़िल्टरों से कोई खेल मेल नहीं खाता।" :
@@ -304,11 +377,15 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const pos = games.reduce((s, r) => s + r[4], 0);
     $("useStats").innerHTML = stat(fmt(pos), "ट्रेनिंग में इस्तेमाल स्थितियाँ") + stat(fmt(n), "कमज़ोरियाँ खोजने में इस्तेमाल खेल");
     $("jumpNo").max = n;
+    $("nameBox").hidden = !games.some(r => r[6]);
     for (const k of Object.keys(LEVELS)) if (games.some(r => r[0] === k)) {
       const o = document.createElement("option"); o.value = k; o.textContent = LEVELS[k]; $("fLevel").appendChild(o);
     }
   }
-  $("fLevel").onchange = $("fRes").onchange = $("fSort").onchange = () => draw();
+  $("fLevel").onchange = $("fRes").onchange = $("fSort").onchange = $("fName").oninput = () => draw();
+  // 折りたたんだ節へのリンク（#findings など）で開いたときは、その節を開いて見せる
+  const openHash = () => { const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); const d = el && el.querySelector("details.fold"); if (d) { d.open = true; el.scrollIntoView({block: "start"}); } };
+  addEventListener("hashchange", openHash); if (location.hash) openHash();
   // 研究ノート: scripts/human_games.py report が docs/human_findings.json に書く集計（src/carcassonne/human_findings.py）
   const KIND = {C: "शहर", R: "सड़क", F: "मैदान", M: "मठ"};
   const CAT = {
@@ -352,5 +429,5 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     .catch(() => { $("loadErr").hidden = false; summary(); });
 })();
 </script>
-<a class="totop" href="#page-toc"><span aria-hidden="true">↑</span>सूची</a><script>(function(){var b=document.querySelector('a.totop');if(!b)return;function f(){b.classList.toggle('on',window.scrollY>window.innerHeight)}addEventListener('scroll',f,{passive:true});f()})()</script></body>
+</body>
 </html>

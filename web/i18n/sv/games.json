@@ -93,5 +93,7 @@
  "届いた対局の人の手を、1手ずつ対戦ページの「強い」AIで採点しています（「ヒント」と同じ採点）。AIの見積もりで<span class=\"num\">3</span>点以上損した手を「悪手」と数え、どんな場面で損しやすいかをまとめます。新しい対局が届くたびに自動で数え直します。AIの見積もりにも誤差があるので、1手ごとの点数は目安です。": "Varje mänskligt drag i de mottagna partierna bedöms av AI:n \"Stark\" på spelsidan, på samma sätt som dess tips. Ett drag som enligt AI:n förlorar <span class=\"num\">3</span> poäng eller mer räknas som ett misstag, och anteckningarna nedan visar var poängen brukar glida iväg. De räknas om automatiskt när ett nytt parti kommer in. AI:ns bedömningar är inte heller exakta, så se poängen för ett enskilt drag som en grov fingervisning.",
  "強い": "Stark",
  "再生の画面の「🔁 この山札で対局する」で、その対局と同じタイルの順番で自分もAIと指せます。ほかの人がどう指したか、自分ならどうするかを、運の差なしで比べられます。": "Med ”🔁 Spela med denna hög” på uppspelningsskärmen spelar du själv mot AI:n med samma brickordning som i det partiet. Jämför hur den andra spelade med vad du skulle göra, utan dragtur.",
- "引き分け（同点のため後手の勝ち）": "Oavgjort (andre spelaren vinner)"
+ "引き分け（同点のため後手の勝ち）": "Oavgjort (andre spelaren vinner)",
+ "名前で探す": "Sök på namn",
+ "名前なし": "Inget namn"
 }

@@ -93,5 +93,7 @@
  "届いた対局の人の手を、1手ずつ対戦ページの「強い」AIで採点しています（「ヒント」と同じ採点）。AIの見積もりで<span class=\"num\">3</span>点以上損した手を「悪手」と数え、どんな場面で損しやすいかをまとめます。新しい対局が届くたびに自動で数え直します。AIの見積もりにも誤差があるので、1手ごとの点数は目安です。": "Chaque coup humain des parties reçues est évalué par l’IA \"Fort\" de la page de jeu, de la même façon que ses indices. Un coup qui perd <span class=\"num\">3</span> points ou plus selon l’estimation de l’IA compte comme une erreur, et les notes ci-dessous montrent où les points ont tendance à s’échapper. Elles sont recalculées automatiquement à chaque nouvelle partie. Les estimations de l’IA ne sont pas exactes non plus : prenez les points d’un coup isolé comme un ordre de grandeur.",
  "強い": "Fort",
  "再生の画面の「🔁 この山札で対局する」で、その対局と同じタイルの順番で自分もAIと指せます。ほかの人がどう指したか、自分ならどうするかを、運の差なしで比べられます。": "Avec « 🔁 Jouer avec cette pioche » dans l’écran de rediffusion, vous pouvez affronter l’IA avec le même ordre de tuiles que cette partie. Comparez le jeu de l’autre joueur avec ce que vous feriez, sans l’effet du hasard.",
- "引き分け（同点のため後手の勝ち）": "Égalité (victoire au second joueur)"
+ "引き分け（同点のため後手の勝ち）": "Égalité (victoire au second joueur)",
+ "名前で探す": "Chercher par nom",
+ "名前なし": "Sans nom"
 }

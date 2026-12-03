@@ -93,5 +93,7 @@
  "届いた対局の人の手を、1手ずつ対戦ページの「強い」AIで採点しています（「ヒント」と同じ採点）。AIの見積もりで<span class=\"num\">3</span>点以上損した手を「悪手」と数え、どんな場面で損しやすいかをまとめます。新しい対局が届くたびに自動で数え直します。AIの見積もりにも誤差があるので、1手ごとの点数は目安です。": "Svaki ljudski potez u primljenim partijama ocjenjuje AI \"Jak\" sa stranice za igru, na isti način kao i njegove savjete. Potez koji prema procjeni AI-ja gubi <span class=\"num\">3</span> ili više bodova računa se kao pogreška, a bilješke ispod pokazuju gdje se bodovi najčešće gube. Ponovno se izračunavaju automatski kad god stigne nova partija. Ni procjene AI-ja nisu točne, pa bodove za pojedini potez shvatite kao okvirne.",
  "強い": "Jak",
  "再生の画面の「🔁 この山札で対局する」で、その対局と同じタイルの順番で自分もAIと指せます。ほかの人がどう指したか、自分ならどうするかを、運の差なしで比べられます。": "Gumbom „🔁 Igraj s ovom hrpom“ na zaslonu pregleda igrate sami protiv AI-ja s istim redoslijedom pločica kao u toj partiji. Usporedite kako je igrao drugi s onim što biste vi učinili, bez sreće u izvlačenju.",
- "引き分け（同点のため後手の勝ち）": "Neriješeno (pobjeđuje drugi igrač)"
+ "引き分け（同点のため後手の勝ち）": "Neriješeno (pobjeđuje drugi igrač)",
+ "名前で探す": "Traži po imenu",
+ "名前なし": "Bez imena"
 }

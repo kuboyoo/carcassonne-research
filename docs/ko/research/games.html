@@ -42,6 +42,9 @@ h2 { font-family: var(--font-display); font-weight: 400; font-size: 22px; margin
 p { margin: 0; max-width: 38em; }
 .num { font-family: var(--font-num); font-weight: 500; }
 .tiles-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+#stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+#stats .stat b { font-size: 21px; }
+#stats .stat span { font-size: 12.5px; }
 .stat { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; display: grid; gap: 2px; }
 .stat b { font-family: var(--font-num); font-weight: 500; font-size: 26px; line-height: 1.2; }
 .stat span { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
@@ -79,7 +82,56 @@ h3 { font-size: 17px; margin: 8px 0 0; }
 .bar .fill { display: block; height: 100%; background: var(--bar); border-radius: 999px; }
 .bar .v { font-family: var(--font-num); font-size: 14px; min-width: 4.5em; text-align: right; }
 .lead { font-weight: 700; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#summary { border-top: 0; margin-top: 0; padding-top: 4px; }
 @media (max-width: 520px) { .bar { grid-template-columns: 1fr auto; } .bar .track { grid-column: 1 / -1; grid-row: 2; } }
+/* 一覧は1局1行（勝敗の札・#番号と名前・点数・▶）。研究ノートなどは要点つきの折りたたみ（PC は右の列） */
+ol.rows { list-style: none; margin: 0; padding: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+ol.rows li + li { border-top: 1px solid var(--line); }
+ol.rows a { display: grid; grid-template-columns: 3.6em minmax(0, 1fr) 36px; gap: 10px; align-items: center; padding: 7px 10px; min-height: 56px; color: var(--ink); text-decoration: none; line-height: 1.45; }
+ol.rows a:hover, ol.rows a:focus-visible { background: color-mix(in srgb, var(--field) 8%, var(--paper)); outline: none; }
+ol.rows .res { font-size: 12px; font-weight: 700; text-align: center; border-radius: 6px; padding: 4px 2px; line-height: 1.35; color: var(--red); background: color-mix(in srgb, var(--red) 12%, var(--paper)); }
+ol.rows .res.win { color: var(--field); background: color-mix(in srgb, var(--field) 14%, var(--paper)); }
+ol.rows .top { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+ol.rows .who { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; font-size: 15px; }
+ol.rows .no { font-family: var(--font-num); font-weight: 500; color: var(--muted); font-size: 13.5px; margin-inline-end: 6px; }
+ol.rows .anon { font-weight: 400; color: var(--muted); font-size: 13.5px; }
+ol.rows .sc { font-family: var(--font-num); font-weight: 500; font-size: 15px; white-space: nowrap; }
+ol.rows .sc .h { color: var(--red); }
+ol.rows .sc .a { color: var(--blue); }
+ol.rows .meta { display: block; font-size: 12.5px; color: var(--muted); }
+ol.rows .play { width: 36px; height: 36px; border-radius: 50%; background: var(--field); color: var(--paper); display: grid; place-items: center; font-size: 13px; }
+.tools input[type="search"] { width: 10em; }
+details.fold { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding-inline: 14px; }
+details.fold > summary { list-style: none; cursor: pointer; padding-block: 12px; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: start; min-height: 44px; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::after { content: "＋"; color: var(--field); font-weight: 700; grid-column: 2; grid-row: 1; }
+details.fold[open] > summary::after { content: "－"; }
+details.fold > summary h2 { font-size: 17px; line-height: 1.5; grid-column: 1; }
+details.fold > summary .lead { font-size: 13.5px; font-weight: 400; color: var(--muted); grid-column: 1 / -1; }
+details.fold[open] > summary .lead { font-weight: 700; color: var(--ink); font-size: 15px; }
+details.fold > .body { display: grid; gap: 14px; padding-block: 4px 18px; }
+.side { display: grid; gap: 10px; align-content: start; }
+.side > section { border-top: 0; margin: 0; padding: 0; display: block; }
+.cols { margin-top: 20px; }
+.cols > #list { border-top: 0; margin-top: 0; padding-top: 0; }
+@media (max-width: 599px) {
+  /* スマホ: 点数は2段（人／AI）にして名前の幅を空け、絞り込みは3つ横に並べる */
+  ol.rows .sc { display: grid; text-align: end; font-size: 13.5px; line-height: 1.2; }
+  ol.rows .sc .dash { display: none; }
+  ol.rows .top { align-items: center; }
+  #filt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  #filt label { display: grid; gap: 2px; font-size: 12.5px; }
+  #filt select { width: 100%; min-width: 0; }
+  #filt #nameBox { grid-column: 1 / -1; display: flex; }
+  #filt #nameBox[hidden] { display: none; }
+  #filt #nameBox input { flex: 1; }
+}
+@media (min-width: 1000px) {
+  .cols { width: min(1140px, calc(100vw - 48px)); margin-inline-start: calc((min(760px, 100vw - 32px) - min(1140px, 100vw - 48px)) / 2); display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; }
+  .cols .side { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; }
+}
+@media (max-width: 999px) { .side { margin-top: 24px; } }
 
 nav.site { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
 nav.site .home { font-weight: 700; margin-inline-end: 6px; color: var(--ink); text-decoration: none; }
@@ -155,18 +207,42 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p class="lede">대전 페이지에서 플레이한 분들이 연구용으로 보내 주신 AI와의 대국입니다. 누르면 대전 페이지가 열리고, 보드를 ◀ ▶로 한 수씩, 또는 “⏵ 자동”으로 이어서 재생할 수 있습니다. 이름 등 개인 정보는 들어 있지 않습니다.</p>
   <p class="thanks">기보를 보내 주신 모든 분께, 연구에 협력해 주셔서 감사합니다.</p>
 </header>
-<nav class="pagetoc" id="page-toc" aria-labelledby="page-toc-h"><p class="h" id="page-toc-h">이 페이지의 목차</p><ol><li><a href="#summary">요약</a></li><li><a href="#findings">연구 노트: 사람과의 대국에서 알게 된 것</a></li><li><a href="#list">대국 목록</a></li><li><a href="#use">보내 주신 기보의 쓰임</a></li><li><a href="#data">데이터를 내려받아 쓰기</a></li><li><a href="#how">대국을 보내려면·내 대국을 보려면</a></li></ol></nav>
 
-<section id="summary">
-  <h2>요약</h2>
+<section id="summary" aria-labelledby="sumH">
+  <h2 id="sumH" class="vh">요약</h2>
   <div class="tiles-row" id="stats"></div>
 </section>
 
+
+
+
+
+<div class="cols">
+<section id="list">
+  <h2>대국 목록</h2>
+  <div class="tools" id="filt">
+    <label>AI의 강도 <select id="fLevel"><option value="">전체</option></select></label>
+    <label>결과 <select id="fRes"><option value="">전체</option><option value="win">사람 승리</option><option value="loss">AI 승리</option><option value="draw">무승부</option></select></label>
+    <label>정렬 <select id="fSort"><option value="new">최신순</option><option value="old">오래된 순</option><option value="diff">사람의 점수 차가 큰 순</option></select></label>
+    <label id="nameBox" hidden>이름으로 찾기 <input id="fName" type="search" maxlength="16" autocomplete="off"></label>
+  </div>
+  <form class="tools" id="jump"><label>번호로 열기 # <input id="jumpNo" type="number" min="1" inputmode="numeric"></label><button type="submit">재생</button></form>
+  <p class="note" id="count" aria-live="polite"></p>
+  <ol class="rows" id="games"></ol>
+  <nav class="pager" id="pager" aria-label="대국 목록 페이지" hidden>
+    <button type="button" id="pgPrev">← 이전 30국</button>
+    <span class="num" id="pgNow"></span>
+    <button type="button" id="pgNext">다음 30국 →</button>
+  </nav>
+  <p class="empty" id="empty" hidden>아직 도착한 대국이 없습니다. 대전 페이지에서 한 판 둔 뒤, 게임이 끝나고 "기보 보내기"로 보내 주세요.</p>
+  <p class="note" id="loadErr" hidden>대국 목록을 불러오지 못했습니다. 잠시 후 다시 열어 주세요.</p>
+</section>
+<div class="side">
 <section id="findings">
-  <h2>연구 노트: 사람과의 대국에서 알게 된 것</h2>
+<details class="fold"><summary><h2>연구 노트: 사람과의 대국에서 알게 된 것</h2><p class="lead" id="fLead"></p></summary>
+<div class="body">
   <p>도착한 대국의 사람의 수를 한 수씩 대전 페이지의 “강함” AI로 채점하고 있습니다(“힌트”와 같은 채점). AI의 추정으로 <span class="num">3</span>점 이상 손해 본 수를 "실수"로 세어, 어떤 장면에서 손해 보기 쉬운지 정리합니다. 새 대국이 도착할 때마다 자동으로 다시 셉니다. AI의 추정에도 오차가 있으므로, 한 수마다의 점수는 참고치입니다.</p>
   <p class="note" id="fNote"></p>
-  <p class="lead" id="fLead"></p>
   <div class="tiles-row" id="fStats"></div>
   <div id="fBody">
   <h3>실수의 종류(AI의 최선수와의 차이)</h3>
@@ -180,35 +256,20 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <ol class="games" id="fMis"></ol>
   </div>
   <p class="note" id="fMeta"></p>
+</div>
+</details>
 </section>
-
-<section id="list">
-  <h2>대국 목록</h2>
-  <div class="tools">
-    <label>AI의 강도 <select id="fLevel"><option value="">전체</option></select></label>
-    <label>결과 <select id="fRes"><option value="">전체</option><option value="win">사람 승리</option><option value="loss">AI 승리</option><option value="draw">무승부</option></select></label>
-    <label>정렬 <select id="fSort"><option value="new">최신순</option><option value="old">오래된 순</option><option value="diff">사람의 점수 차가 큰 순</option></select></label>
-  </div>
-  <form class="tools" id="jump"><label>번호로 열기 # <input id="jumpNo" type="number" min="1" inputmode="numeric"></label><button type="submit">재생</button></form>
-  <p class="note" id="count" aria-live="polite"></p>
-  <ol class="games" id="games"></ol>
-  <nav class="pager" id="pager" aria-label="대국 목록 페이지" hidden>
-    <button type="button" id="pgPrev">← 이전 30국</button>
-    <span class="num" id="pgNow"></span>
-    <button type="button" id="pgNext">다음 30국 →</button>
-  </nav>
-  <p class="empty" id="empty" hidden>아직 도착한 대국이 없습니다. 대전 페이지에서 한 판 둔 뒤, 게임이 끝나고 "기보 보내기"로 보내 주세요.</p>
-  <p class="note" id="loadErr" hidden>대국 목록을 불러오지 못했습니다. 잠시 후 다시 열어 주세요.</p>
-</section>
-
 <section id="use">
-  <h2>보내 주신 기보의 쓰임</h2>
+<details class="fold"><summary><h2>보내 주신 기보의 쓰임</h2></summary>
+<div class="body">
   <div class="tiles-row" id="useStats"></div>
   <p>사람의 수는 AI의 수와 두는 방식이 달라서, AI가 아직 모르는 상황을 알려 줍니다. 도착한 기보의 상황은 매번 자기 대국 학습에 섞고 있습니다. 사람의 수 다음에 AI의 추정이 크게 떨어진 장면(AI가 읽지 못한 수)은 <a href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/docs/results/human_games.md">약점 보고서</a>(GitHub, 일본어)에 정리해 AI를 고치는 단서로 삼고 있습니다.</p>
+</div>
+</details>
 </section>
-
 <section id="data">
-  <h2>데이터를 내려받아 쓰기</h2>
+<details class="fold"><summary><h2>데이터를 내려받아 쓰기</h2></summary>
+<div class="body">
   <p>모은 기보는 누구나 내려받아 연구나 학습에 쓸 수 있습니다. 라이선스는 <a href="https://creativecommons.org/licenses/by/4.0/deed.en">CC BY 4.0</a>입니다(출처를 밝히면 영리 목적이나 가공해서도 쓸 수 있습니다. 표시 예: "carcassonne-research 사람과의 대국 데이터(CC BY 4.0)"와 이 사이트로의 링크).</p>
   <div class="next">
     <a href="../../human_games.json" download>전체 대국 내려받기(JSON)</a>
@@ -216,10 +277,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   </div>
   <p class="note">한 판의 형식: <code>v</code> 버전(1), <code>deck</code> 타일 더미의 순서(기본판에서 시작 타일을 뺀 71장, 타일 종류 번호), <code>moves</code> 둔 수 [x, y, 방향, 미플을 놓은 곳(−1은 놓지 않음)], <code>human_seat</code> 사람의 자리(0 선, 1 후), <code>level</code> AI의 강도, <code>ai</code> AI의 버전, <code>coach</code> 초보자 모드, <code>hints</code> 힌트 횟수, <code>undos</code> 무르기 횟수, <code>scores</code> 최종 점수 [선, 후]. 타일 종류 번호는 <a href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/data/tiles.json">data/tiles.json</a>의 순서(0부터)입니다. 기보는 지우지 않고 남기며, 일주일에 한 번 다른 곳(GitHub의 Release)에도 백업합니다.</p>
   <p class="note">보내기 전에 <a href="../terms.html">이용 약관·데이터 처리</a>를 읽어 주세요. 보낸 기보는 공개되며, 나중에 지울 수 없습니다. 닉네임만은 요청하면 지울 수 있습니다.</p>
+</div>
+</details>
 </section>
-
 <section id="how">
-  <h2>대국을 보내려면·내 대국을 보려면</h2>
+<details class="fold"><summary><h2>대국을 보내려면·내 대국을 보려면</h2></summary>
+<div class="body">
   <p>대전 페이지에서 한 판을 마치면 결과 칸에 “약관에 동의하고 보내기(계정 불필요)”가 나옵니다. 도착한 기보는 규칙대로인지 확인한 뒤 매일 아침 이 목록에 추가합니다. 보내는 것은 타일 더미·둔 수·점수·AI의 강도, 그리고 입력했을 때만 닉네임입니다. 비워 두면 익명이며, 닉네임을 넣은 대국만 이 목록과 재생에 이름이 나옵니다.</p>
   <p>보낼지는 자유입니다. 보내지 않아도 대전과 내 대국 재생은 지금처럼 쓸 수 있습니다.</p>
   <p>내 대국은 보내지 않아도 대전 페이지의 "기보 재생"에서 볼 수 있습니다(이 브라우저에 최근 20국이 남습니다). "재생 링크 복사"로 친구에게 보여 줄 수도 있습니다.</p>
@@ -228,7 +291,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <a href="../play.html">AI와 대전하기</a>
     <a class="sub" href="../learn/ai_tips.html">강한 AI에게 배우는 요령</a>
   </div>
+</div>
+</details>
 </section>
+</div>
+</div>
 <nav class="nextread" aria-label="이전·다음 페이지"><a class="next" href="../play.html"><span class="k">다음</span><span class="t">AI와 대전</span><span class="d">브라우저에서 바로 강한 AI와 대전합니다.</span></a></nav>
 <div class="support">이 사이트가 도움이 되었다면 제작자를 응원할 수 있습니다.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Ko-fi로 응원하기</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20ko" target="_blank" rel="noopener">의견·버그 보내기 (이름·이메일 불필요, 양식은 일본어지만 어떤 언어로 써도 됩니다)</a><a class="terms" href="../terms.html">이용 약관·데이터 처리</a></span></div>
 </div>
@@ -246,16 +313,19 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   const fmt = n => n.toLocaleString((document.documentElement.lang === "en" ? "en-US" : document.documentElement.lang) + "-u-nu-latn");
   let games = [], page = 0;
   const diff = r => r[2] - r[3];
+  // r[6] は送った人が付けた任意のハンドルネーム（無い局は6要素のまま）。人が書いた文字なので必ずエスケープする
+  const esc = t => String(t).replace(/[&<>"'`]/g, c => "&#" + c.charCodeAt(0) + ";");
   // 同点は무승부だが、大会ルールと同じく後手の勝ち（対戦ページの winnerSeat と同じ）。r[1] は人の席
   const humanWon = r => diff(r) > 0 || (diff(r) === 0 && r[1] === 1);
   const resOf = r => humanWon(r) ? "win" : "loss";
   const fits = (r, rs) => !rs || (rs === "draw" ? diff(r) === 0 : resOf(r) === rs);
   function draw(keepPage) {
     const lv = $("fLevel").value, rs = $("fRes").value, sort = $("fSort").value;
+    const q = $("fName").value.trim().normalize("NFKC").toLowerCase();
     let list = [];
     for (let i = 0; i < games.length; i++) {
       const r = games[i];
-      if ((!lv || r[0] === lv) && fits(r, rs)) list.push(i);
+      if ((!lv || r[0] === lv) && fits(r, rs) && (!q || (r[6] || "").normalize("NFKC").toLowerCase().includes(q))) list.push(i);
     }
     if (sort === "new") list.reverse();
     else if (sort === "diff") list.sort((a, b) => diff(games[b]) - diff(games[a]) || b - a);
@@ -269,10 +339,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       const res = humanWon(r) ? "사람 승리" : "AI 승리";
       const tie = d === 0 ? "<br>" + "무승부 (동점이라 후 플레이어 승리)" : "";  // 결과の欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
       const seat = r[1] === 0 ? "사람이 선" : "사람이 후";
-      html.push(`<li><a href="../play.html#replay=${i + 1}"><span class="no">#${i + 1}</span>` +
-        `<span class="sc"><span class="h">사람 ${r[2]}</span> − <span class="a">AI ${r[3]}</span></span>` +
+      const nm = r[6] ? `<b>${esc(r[6])}</b>` : `<span class="anon">${"이름 없음"}</span>`;
+      html.push(`<li><a href="../play.html#replay=${i + 1}">` +
         `<span class="res${humanWon(r) ? " win" : ""}">${res}</span>` +
-        `<span class="meta">AI: ${LEVELS[r[0]] || r[0]} · ${seat} · ${r[4]}수${tie} <span class="go">▶ 재생</span></span></a></li>`);
+        `<span><span class="top"><span class="who"><span class="no">#${i + 1}</span>${nm}</span>` +
+        `<span class="sc"><span class="h">사람 ${r[2]}</span><span class="dash"> − </span><span class="a">AI ${r[3]}</span></span></span>` +
+        `<span class="meta">AI: ${LEVELS[r[0]] || r[0]} · ${seat} · ${r[4]}수${tie}</span></span>` +
+        `<span class="play" aria-hidden="true">▶</span></a></li>`);
     }
     $("games").innerHTML = html.join("");
     $("count").textContent = !games.length ? "" : !list.length ? "조건에 맞는 대국이 없습니다." :
@@ -304,11 +377,15 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const pos = games.reduce((s, r) => s + r[4], 0);
     $("useStats").innerHTML = stat(fmt(pos), "학습에 섞은 상황") + stat(fmt(n), "약점 찾기에 쓴 대국");
     $("jumpNo").max = n;
+    $("nameBox").hidden = !games.some(r => r[6]);
     for (const k of Object.keys(LEVELS)) if (games.some(r => r[0] === k)) {
       const o = document.createElement("option"); o.value = k; o.textContent = LEVELS[k]; $("fLevel").appendChild(o);
     }
   }
-  $("fLevel").onchange = $("fRes").onchange = $("fSort").onchange = () => draw();
+  $("fLevel").onchange = $("fRes").onchange = $("fSort").onchange = $("fName").oninput = () => draw();
+  // 折りたたんだ節へのリンク（#findings など）で開いたときは、その節を開いて見せる
+  const openHash = () => { const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); const d = el && el.querySelector("details.fold"); if (d) { d.open = true; el.scrollIntoView({block: "start"}); } };
+  addEventListener("hashchange", openHash); if (location.hash) openHash();
   // 研究ノート: scripts/human_games.py report が docs/human_findings.json に書く集計（src/carcassonne/human_findings.py）
   const KIND = {C: "도시", R: "길", F: "들판", M: "수도원"};
   const CAT = {
@@ -352,5 +429,5 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     .catch(() => { $("loadErr").hidden = false; summary(); });
 })();
 </script>
-<a class="totop" href="#page-toc"><span aria-hidden="true">↑</span>목차로</a><script>(function(){var b=document.querySelector('a.totop');if(!b)return;function f(){b.classList.toggle('on',window.scrollY>window.innerHeight)}addEventListener('scroll',f,{passive:true});f()})()</script></body>
+</body>
 </html>

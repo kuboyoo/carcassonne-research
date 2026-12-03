@@ -42,6 +42,9 @@ h2 { font-family: var(--font-display); font-weight: 400; font-size: 22px; margin
 p { margin: 0; max-width: 38em; }
 .num { font-family: var(--font-num); font-weight: 500; }
 .tiles-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+#stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+#stats .stat b { font-size: 21px; }
+#stats .stat span { font-size: 12.5px; }
 .stat { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; display: grid; gap: 2px; }
 .stat b { font-family: var(--font-num); font-weight: 500; font-size: 26px; line-height: 1.2; }
 .stat span { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
@@ -79,7 +82,56 @@ h3 { font-size: 17px; margin: 8px 0 0; }
 .bar .fill { display: block; height: 100%; background: var(--bar); border-radius: 999px; }
 .bar .v { font-family: var(--font-num); font-size: 14px; min-width: 4.5em; text-align: right; }
 .lead { font-weight: 700; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#summary { border-top: 0; margin-top: 0; padding-top: 4px; }
 @media (max-width: 520px) { .bar { grid-template-columns: 1fr auto; } .bar .track { grid-column: 1 / -1; grid-row: 2; } }
+/* 一覧は1局1行（勝敗の札・#番号と名前・点数・▶）。研究ノートなどは要点つきの折りたたみ（PC は右の列） */
+ol.rows { list-style: none; margin: 0; padding: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+ol.rows li + li { border-top: 1px solid var(--line); }
+ol.rows a { display: grid; grid-template-columns: 3.6em minmax(0, 1fr) 36px; gap: 10px; align-items: center; padding: 7px 10px; min-height: 56px; color: var(--ink); text-decoration: none; line-height: 1.45; }
+ol.rows a:hover, ol.rows a:focus-visible { background: color-mix(in srgb, var(--field) 8%, var(--paper)); outline: none; }
+ol.rows .res { font-size: 12px; font-weight: 700; text-align: center; border-radius: 6px; padding: 4px 2px; line-height: 1.35; color: var(--red); background: color-mix(in srgb, var(--red) 12%, var(--paper)); }
+ol.rows .res.win { color: var(--field); background: color-mix(in srgb, var(--field) 14%, var(--paper)); }
+ol.rows .top { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+ol.rows .who { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; font-size: 15px; }
+ol.rows .no { font-family: var(--font-num); font-weight: 500; color: var(--muted); font-size: 13.5px; margin-inline-end: 6px; }
+ol.rows .anon { font-weight: 400; color: var(--muted); font-size: 13.5px; }
+ol.rows .sc { font-family: var(--font-num); font-weight: 500; font-size: 15px; white-space: nowrap; }
+ol.rows .sc .h { color: var(--red); }
+ol.rows .sc .a { color: var(--blue); }
+ol.rows .meta { display: block; font-size: 12.5px; color: var(--muted); }
+ol.rows .play { width: 36px; height: 36px; border-radius: 50%; background: var(--field); color: var(--paper); display: grid; place-items: center; font-size: 13px; }
+.tools input[type="search"] { width: 10em; }
+details.fold { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding-inline: 14px; }
+details.fold > summary { list-style: none; cursor: pointer; padding-block: 12px; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: start; min-height: 44px; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::after { content: "＋"; color: var(--field); font-weight: 700; grid-column: 2; grid-row: 1; }
+details.fold[open] > summary::after { content: "－"; }
+details.fold > summary h2 { font-size: 17px; line-height: 1.5; grid-column: 1; }
+details.fold > summary .lead { font-size: 13.5px; font-weight: 400; color: var(--muted); grid-column: 1 / -1; }
+details.fold[open] > summary .lead { font-weight: 700; color: var(--ink); font-size: 15px; }
+details.fold > .body { display: grid; gap: 14px; padding-block: 4px 18px; }
+.side { display: grid; gap: 10px; align-content: start; }
+.side > section { border-top: 0; margin: 0; padding: 0; display: block; }
+.cols { margin-top: 20px; }
+.cols > #list { border-top: 0; margin-top: 0; padding-top: 0; }
+@media (max-width: 599px) {
+  /* スマホ: 点数は2段（人／AI）にして名前の幅を空け、絞り込みは3つ横に並べる */
+  ol.rows .sc { display: grid; text-align: end; font-size: 13.5px; line-height: 1.2; }
+  ol.rows .sc .dash { display: none; }
+  ol.rows .top { align-items: center; }
+  #filt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  #filt label { display: grid; gap: 2px; font-size: 12.5px; }
+  #filt select { width: 100%; min-width: 0; }
+  #filt #nameBox { grid-column: 1 / -1; display: flex; }
+  #filt #nameBox[hidden] { display: none; }
+  #filt #nameBox input { flex: 1; }
+}
+@media (min-width: 1000px) {
+  .cols { width: min(1140px, calc(100vw - 48px)); margin-inline-start: calc((min(760px, 100vw - 32px) - min(1140px, 100vw - 48px)) / 2); display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; }
+  .cols .side { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; }
+}
+@media (max-width: 999px) { .side { margin-top: 24px; } }
 
 nav.site { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
 nav.site .home { font-weight: 700; margin-inline-end: 6px; color: var(--ink); text-decoration: none; }
@@ -155,18 +207,42 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p class="lede">Des parties contre l’IA envoyées par des joueurs pour la recherche. Touchez-en une pour l’ouvrir sur la page de jeu et parcourir le plateau avec ◀ ▶, ou appuyez sur « ⏵ Auto » pour la dérouler. Aucun nom ni autre information personnelle n’est inclus.</p>
   <p class="thanks">À tous ceux qui ont envoyé leurs parties : merci d’aider la recherche.</p>
 </header>
-<nav class="pagetoc" id="page-toc" aria-labelledby="page-toc-h"><p class="h" id="page-toc-h">Sur cette page</p><ol><li><a href="#summary">Résumé</a></li><li><a href="#findings">Notes de recherche : ce que les parties ont montré jusqu’ici</a></li><li><a href="#list">Toutes les parties</a></li><li><a href="#use">À quoi servent vos parties</a></li><li><a href="#data">Télécharger et utiliser les données</a></li><li><a href="#how">Envoyer une partie et rejouer les vôtres</a></li></ol></nav>
 
-<section id="summary">
-  <h2>Résumé</h2>
+<section id="summary" aria-labelledby="sumH">
+  <h2 id="sumH" class="vh">Résumé</h2>
   <div class="tiles-row" id="stats"></div>
 </section>
 
+
+
+
+
+<div class="cols">
+<section id="list">
+  <h2>Toutes les parties</h2>
+  <div class="tools" id="filt">
+    <label>Niveau de l’IA <select id="fLevel"><option value="">Tous</option></select></label>
+    <label>Résultat <select id="fRes"><option value="">Tous</option><option value="win">Victoire humaine</option><option value="loss">Victoire de l’IA</option><option value="draw">Égalité</option></select></label>
+    <label>Tri <select id="fSort"><option value="new">Plus récentes d’abord</option><option value="old">Plus anciennes d’abord</option><option value="diff">Meilleures pour l’humain d’abord</option></select></label>
+    <label id="nameBox" hidden>Chercher par nom <input id="fName" type="search" maxlength="16" autocomplete="off"></label>
+  </div>
+  <form class="tools" id="jump"><label>Ouvrir la partie n° <input id="jumpNo" type="number" min="1" inputmode="numeric"></label><button type="submit">Revoir</button></form>
+  <p class="note" id="count" aria-live="polite"></p>
+  <ol class="rows" id="games"></ol>
+  <nav class="pager" id="pager" aria-label="Pages de la liste des parties" hidden>
+    <button type="button" id="pgPrev">← 30 précédentes</button>
+    <span class="num" id="pgNow"></span>
+    <button type="button" id="pgNext">30 suivantes →</button>
+  </nav>
+  <p class="empty" id="empty" hidden>Aucune partie reçue pour l’instant. Jouez une partie sur la page de jeu et envoyez-la avec "Envoyer la partie" à la fin.</p>
+  <p class="note" id="loadErr" hidden>Impossible de charger la liste des parties. Réessayez plus tard.</p>
+</section>
+<div class="side">
 <section id="findings">
-  <h2>Notes de recherche : ce que les parties ont montré jusqu’ici</h2>
+<details class="fold"><summary><h2>Notes de recherche : ce que les parties ont montré jusqu’ici</h2><p class="lead" id="fLead"></p></summary>
+<div class="body">
   <p>Chaque coup humain des parties reçues est évalué par l’IA "Fort" de la page de jeu, de la même façon que ses indices. Un coup qui perd <span class="num">3</span> points ou plus selon l’estimation de l’IA compte comme une erreur, et les notes ci-dessous montrent où les points ont tendance à s’échapper. Elles sont recalculées automatiquement à chaque nouvelle partie. Les estimations de l’IA ne sont pas exactes non plus : prenez les points d’un coup isolé comme un ordre de grandeur.</p>
   <p class="note" id="fNote"></p>
-  <p class="lead" id="fLead"></p>
   <div class="tiles-row" id="fStats"></div>
   <div id="fBody">
   <h3>Types d’erreurs (en quoi le coup différait du meilleur coup de l’IA)</h3>
@@ -180,35 +256,20 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <ol class="games" id="fMis"></ol>
   </div>
   <p class="note" id="fMeta"></p>
+</div>
+</details>
 </section>
-
-<section id="list">
-  <h2>Toutes les parties</h2>
-  <div class="tools">
-    <label>Niveau de l’IA <select id="fLevel"><option value="">Tous</option></select></label>
-    <label>Résultat <select id="fRes"><option value="">Tous</option><option value="win">Victoire humaine</option><option value="loss">Victoire de l’IA</option><option value="draw">Égalité</option></select></label>
-    <label>Tri <select id="fSort"><option value="new">Plus récentes d’abord</option><option value="old">Plus anciennes d’abord</option><option value="diff">Meilleures pour l’humain d’abord</option></select></label>
-  </div>
-  <form class="tools" id="jump"><label>Ouvrir la partie n° <input id="jumpNo" type="number" min="1" inputmode="numeric"></label><button type="submit">Revoir</button></form>
-  <p class="note" id="count" aria-live="polite"></p>
-  <ol class="games" id="games"></ol>
-  <nav class="pager" id="pager" aria-label="Pages de la liste des parties" hidden>
-    <button type="button" id="pgPrev">← 30 précédentes</button>
-    <span class="num" id="pgNow"></span>
-    <button type="button" id="pgNext">30 suivantes →</button>
-  </nav>
-  <p class="empty" id="empty" hidden>Aucune partie reçue pour l’instant. Jouez une partie sur la page de jeu et envoyez-la avec "Envoyer la partie" à la fin.</p>
-  <p class="note" id="loadErr" hidden>Impossible de charger la liste des parties. Réessayez plus tard.</p>
-</section>
-
 <section id="use">
-  <h2>À quoi servent vos parties</h2>
+<details class="fold"><summary><h2>À quoi servent vos parties</h2></summary>
+<div class="body">
   <div class="tiles-row" id="useStats"></div>
   <p>Les humains jouent autrement que l’IA : leurs parties lui montrent des positions qu’elle n’a pas encore apprises. Les positions de toutes les parties reçues sont mêlées à chaque cycle d’entraînement par auto-jeu. Les coups après lesquels l’estimation de l’IA a chuté brutalement (des coups qu’elle n’avait pas vus venir) sont rassemblés dans le <a href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/docs/results/human_games.md">rapport des faiblesses</a> (GitHub, en japonais) et servent de pistes pour l’améliorer.</p>
+</div>
+</details>
 </section>
-
 <section id="data">
-  <h2>Télécharger et utiliser les données</h2>
+<details class="fold"><summary><h2>Télécharger et utiliser les données</h2></summary>
+<div class="body">
   <p>Chacun peut télécharger les enregistrements de parties collectés et les utiliser pour la recherche ou l’apprentissage. La licence est <a href="https://creativecommons.org/licenses/by/4.0/deed.en">CC BY 4.0</a> (usage commercial et adaptation autorisés à condition de citer la source ; par exemple "données de parties humain contre IA de carcassonne-research (CC BY 4.0)" avec un lien vers ce site).</p>
   <div class="next">
     <a href="../../human_games.json" download>Télécharger toutes les parties (JSON)</a>
@@ -216,10 +277,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   </div>
   <p class="note">Format d’une partie : <code>v</code> version (1), <code>deck</code> ordre de la pioche (les 71 tuiles du jeu de base hors tuile de départ, en numéros de type de tuile), <code>moves</code> coups [x, y, rotation, emplacement du meeple (−1 si aucun)], <code>human_seat</code> place de l’humain (0 premier, 1 second), <code>level</code> niveau de l’IA, <code>ai</code> version de l’IA, <code>coach</code> mode débutant, <code>hints</code> nombre d’indices, <code>undos</code> nombre d’annulations, <code>scores</code> scores finaux [premier, second]. Les numéros de type suivent l’ordre de <a href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/data/tiles.json">data/tiles.json</a> (à partir de 0). Les enregistrements ne sont jamais supprimés, et une sauvegarde hebdomadaire est aussi conservée ailleurs (une Release GitHub).</p>
   <p class="note">Merci de lire les <a href="../terms.html">Conditions d’utilisation et données</a> avant d’envoyer. Les parties envoyées sont publiées et ne peuvent pas être retirées ensuite. Seul un pseudo peut être retiré sur demande.</p>
+</div>
+</details>
 </section>
-
 <section id="how">
-  <h2>Envoyer une partie et rejouer les vôtres</h2>
+<details class="fold"><summary><h2>Envoyer une partie et rejouer les vôtres</h2></summary>
+<div class="body">
   <p>À la fin d’une partie sur la page de jeu, le panneau de résultat affiche un bouton pour envoyer l’enregistrement (sans compte). Les enregistrements sont vérifiés selon les règles et ajoutés à cette liste chaque matin. Seuls la pioche, les coups, les scores et le niveau de l’IA sont envoyés, plus un pseudo seulement si vous en saisissez un. Laissé vide, la partie reste anonyme ; seules les parties avec pseudo l’affichent dans cette liste et les relectures.</p>
   <p>L’envoi est entièrement libre. Sans rien envoyer, vous pouvez toujours jouer et revoir vos propres parties comme avant.</p>
   <p>Vous pouvez rejouer vos propres parties sans les envoyer, via "Revoir une partie" sur la page de jeu (ce navigateur garde vos 20 dernières parties). Utilisez "Copier le lien de rediffusion" pour montrer une partie à un ami.</p>
@@ -228,7 +291,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <a href="../play.html">Jouer contre l’IA</a>
     <a class="sub" href="../learn/ai_tips.html">Leçons de l’IA</a>
   </div>
+</div>
+</details>
 </section>
+</div>
+</div>
 <nav class="nextread" aria-label="Pages précédente et suivante"><a class="next" href="../play.html"><span class="k">Suivant</span><span class="t">Jouer contre l’IA</span><span class="d">Affrontez l’IA forte directement dans votre navigateur.</span></a></nav>
 <div class="support">Si ce site vous a aidé, vous pouvez soutenir son auteur.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Soutenir sur Ko-fi</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20fr" target="_blank" rel="noopener">Envoyer un avis ou signaler un bug (sans nom ni e-mail ; le formulaire est en japonais, mais vous pouvez écrire dans n’importe quelle langue)</a><a class="terms" href="../terms.html">Conditions et données</a></span></div>
 </div>
@@ -246,16 +313,19 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   const fmt = n => n.toLocaleString((document.documentElement.lang === "en" ? "en-US" : document.documentElement.lang) + "-u-nu-latn");
   let games = [], page = 0;
   const diff = r => r[2] - r[3];
+  // r[6] は送った人が付けた任意のハンドルネーム（無い局は6要素のまま）。人が書いた文字なので必ずエスケープする
+  const esc = t => String(t).replace(/[&<>"'`]/g, c => "&#" + c.charCodeAt(0) + ";");
   // 同点はÉgalitéだが、大会ルールと同じく後手の勝ち（対戦ページの winnerSeat と同じ）。r[1] は人の席
   const humanWon = r => diff(r) > 0 || (diff(r) === 0 && r[1] === 1);
   const resOf = r => humanWon(r) ? "win" : "loss";
   const fits = (r, rs) => !rs || (rs === "draw" ? diff(r) === 0 : resOf(r) === rs);
   function draw(keepPage) {
     const lv = $("fLevel").value, rs = $("fRes").value, sort = $("fSort").value;
+    const q = $("fName").value.trim().normalize("NFKC").toLowerCase();
     let list = [];
     for (let i = 0; i < games.length; i++) {
       const r = games[i];
-      if ((!lv || r[0] === lv) && fits(r, rs)) list.push(i);
+      if ((!lv || r[0] === lv) && fits(r, rs) && (!q || (r[6] || "").normalize("NFKC").toLowerCase().includes(q))) list.push(i);
     }
     if (sort === "new") list.reverse();
     else if (sort === "diff") list.sort((a, b) => diff(games[b]) - diff(games[a]) || b - a);
@@ -269,10 +339,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       const res = humanWon(r) ? "Victoire humaine" : "Victoire de l’IA";
       const tie = d === 0 ? "<br>" + "Égalité (victoire au second joueur)" : "";  // Résultatの欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
       const seat = r[1] === 0 ? "humain premier" : "humain second";
-      html.push(`<li><a href="../play.html#replay=${i + 1}"><span class="no">#${i + 1}</span>` +
-        `<span class="sc"><span class="h">Humain ${r[2]}</span> − <span class="a">AI ${r[3]}</span></span>` +
+      const nm = r[6] ? `<b>${esc(r[6])}</b>` : `<span class="anon">${"Sans nom"}</span>`;
+      html.push(`<li><a href="../play.html#replay=${i + 1}">` +
         `<span class="res${humanWon(r) ? " win" : ""}">${res}</span>` +
-        `<span class="meta">IA : ${LEVELS[r[0]] || r[0]} · ${seat} · ${r[4]} coups${tie} <span class="go">▶ Revoir</span></span></a></li>`);
+        `<span><span class="top"><span class="who"><span class="no">#${i + 1}</span>${nm}</span>` +
+        `<span class="sc"><span class="h">Humain ${r[2]}</span><span class="dash"> − </span><span class="a">AI ${r[3]}</span></span></span>` +
+        `<span class="meta">IA : ${LEVELS[r[0]] || r[0]} · ${seat} · ${r[4]} coups${tie}</span></span>` +
+        `<span class="play" aria-hidden="true">▶</span></a></li>`);
     }
     $("games").innerHTML = html.join("");
     $("count").textContent = !games.length ? "" : !list.length ? "Aucune partie ne correspond à ces filtres." :
@@ -304,11 +377,15 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const pos = games.reduce((s, r) => s + r[4], 0);
     $("useStats").innerHTML = stat(fmt(pos), "Positions utilisées à l’entraînement") + stat(fmt(n), "Parties utilisées pour trouver les faiblesses");
     $("jumpNo").max = n;
+    $("nameBox").hidden = !games.some(r => r[6]);
     for (const k of Object.keys(LEVELS)) if (games.some(r => r[0] === k)) {
       const o = document.createElement("option"); o.value = k; o.textContent = LEVELS[k]; $("fLevel").appendChild(o);
     }
   }
-  $("fLevel").onchange = $("fRes").onchange = $("fSort").onchange = () => draw();
+  $("fLevel").onchange = $("fRes").onchange = $("fSort").onchange = $("fName").oninput = () => draw();
+  // 折りたたんだ節へのリンク（#findings など）で開いたときは、その節を開いて見せる
+  const openHash = () => { const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); const d = el && el.querySelector("details.fold"); if (d) { d.open = true; el.scrollIntoView({block: "start"}); } };
+  addEventListener("hashchange", openHash); if (location.hash) openHash();
   // 研究ノート: scripts/human_games.py report が docs/human_findings.json に書く集計（src/carcassonne/human_findings.py）
   const KIND = {C: "ville", R: "route", F: "pré", M: "abbaye"};
   const CAT = {
@@ -352,5 +429,5 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     .catch(() => { $("loadErr").hidden = false; summary(); });
 })();
 </script>
-<a class="totop" href="#page-toc"><span aria-hidden="true">↑</span>Sommaire</a><script>(function(){var b=document.querySelector('a.totop');if(!b)return;function f(){b.classList.toggle('on',window.scrollY>window.innerHeight)}addEventListener('scroll',f,{passive:true});f()})()</script></body>
+</body>
 </html>

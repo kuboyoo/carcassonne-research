@@ -93,5 +93,7 @@
  "届いた対局の人の手を、1手ずつ対戦ページの「強い」AIで採点しています（「ヒント」と同じ採点）。AIの見積もりで<span class=\"num\">3</span>点以上損した手を「悪手」と数え、どんな場面で損しやすいかをまとめます。新しい対局が届くたびに自動で数え直します。AIの見積もりにも誤差があるので、1手ごとの点数は目安です。": "Mỗi nước đi của người trong các ván đã nhận được AI \"Mạnh\" của trang đấu chấm điểm, giống như cách nó đưa gợi ý. Nước nào mất từ <span class=\"num\">3</span> điểm trở lên theo ước tính của AI được tính là lỗi, và ghi chép bên dưới cho thấy điểm hay bị rơi rớt ở đâu. Số liệu tự động được tính lại mỗi khi có ván mới. Ước tính của AI cũng không hoàn toàn chính xác, nên điểm của từng nước chỉ là con số tham khảo.",
  "強い": "Mạnh",
  "再生の画面の「🔁 この山札で対局する」で、その対局と同じタイルの順番で自分もAIと指せます。ほかの人がどう指したか、自分ならどうするかを、運の差なしで比べられます。": "Với “🔁 Chơi với chồng mảnh này” ở màn hình xem lại, bạn tự đấu với AI bằng cùng thứ tự mảnh như ván đó. Hãy so cách người kia chơi với cách bạn sẽ chơi, không phụ thuộc may rủi.",
- "引き分け（同点のため後手の勝ち）": "Hòa (bên đi sau thắng)"
+ "引き分け（同点のため後手の勝ち）": "Hòa (bên đi sau thắng)",
+ "名前で探す": "Tìm theo tên",
+ "名前なし": "Không tên"
 }

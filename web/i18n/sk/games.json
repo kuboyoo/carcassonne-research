@@ -93,5 +93,7 @@
  "届いた対局の人の手を、1手ずつ対戦ページの「強い」AIで採点しています（「ヒント」と同じ採点）。AIの見積もりで<span class=\"num\">3</span>点以上損した手を「悪手」と数え、どんな場面で損しやすいかをまとめます。新しい対局が届くたびに自動で数え直します。AIの見積もりにも誤差があるので、1手ごとの点数は目安です。": "Každý ťah človeka v prijatých partiách hodnotí AI \"Silná\" zo stránky na hranie, rovnako ako pri nápovedách. Ťah, ktorý podľa odhadu AI stratí <span class=\"num\">3</span> alebo viac bodov, sa počíta ako chyba a poznámky nižšie ukazujú, kde body zvyčajne unikajú. Prepočítavajú sa automaticky pri každej novej partii. Ani odhady AI nie sú presné, takže body za jednotlivý ťah berte ako hrubé vodítko.",
  "強い": "Silná",
  "再生の画面の「🔁 この山札で対局する」で、その対局と同じタイルの順番で自分もAIと指せます。ほかの人がどう指したか、自分ならどうするかを、運の差なしで比べられます。": "Tlačidlom „🔁 Hrať s týmto balíčkom“ na obrazovke prehrávania si zahráte proti AI s rovnakým poradím kartičiek ako v tej hre. Porovnajte, ako hral druhý hráč, s tým, čo by ste urobili vy – bez šťastia pri ťahaní.",
- "引き分け（同点のため後手の勝ち）": "Remíza (vyhráva druhý hráč)"
+ "引き分け（同点のため後手の勝ち）": "Remíza (vyhráva druhý hráč)",
+ "名前で探す": "Hľadať podľa mena",
+ "名前なし": "Bez mena"
 }

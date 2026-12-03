@@ -93,5 +93,7 @@
  "届いた対局の人の手を、1手ずつ対戦ページの「強い」AIで採点しています（「ヒント」と同じ採点）。AIの見積もりで<span class=\"num\">3</span>点以上損した手を「悪手」と数え、どんな場面で損しやすいかをまとめます。新しい対局が届くたびに自動で数え直します。AIの見積もりにも誤差があるので、1手ごとの点数は目安です。": "Cada jugada humana de les partides rebudes l’avalua la IA \"Forta\" de la pàgina de joc, igual que les pistes. Una jugada que perd <span class=\"num\">3</span> punts o més segons l’estimació de la IA compta com a error, i les notes següents mostren on s’escapen els punts. Es recompten automàticament cada vegada que arriba una partida nova. Les estimacions de la IA tampoc no són exactes, així que preneu els punts d’una sola jugada com a orientació.",
  "強い": "Forta",
  "再生の画面の「🔁 この山札で対局する」で、その対局と同じタイルの順番で自分もAIと指せます。ほかの人がどう指したか、自分ならどうするかを、運の差なしで比べられます。": "Amb «🔁 Juga amb aquesta pila» a la pantalla de reproducció, podeu jugar contra la IA amb el mateix ordre de peces que aquella partida. Compareu com va jugar l’altra persona amb el que faríeu vós, sense l’atzar.",
- "引き分け（同点のため後手の勝ち）": "Empat (guanya el segon jugador)"
+ "引き分け（同点のため後手の勝ち）": "Empat (guanya el segon jugador)",
+ "名前で探す": "Cerca per nom",
+ "名前なし": "Sense nom"
 }

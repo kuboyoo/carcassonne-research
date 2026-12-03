@@ -93,5 +93,7 @@
  "届いた対局の人の手を、1手ずつ対戦ページの「強い」AIで採点しています（「ヒント」と同じ採点）。AIの見積もりで<span class=\"num\">3</span>点以上損した手を「悪手」と数え、どんな場面で損しやすいかをまとめます。新しい対局が届くたびに自動で数え直します。AIの見積もりにも誤差があるので、1手ごとの点数は目安です。": "Every human move in the games received is scored by the \"Strong\" AI on the play page, the same way as its hints. A move that loses <span class=\"num\">3</span> or more points by the AI's estimate counts as a mistake, and the notes below show where points tend to slip away. They are recounted automatically whenever a new game arrives. The AI's estimates are not exact either, so treat the points for a single move as a rough guide.",
  "強い": "Strong",
  "再生の画面の「🔁 この山札で対局する」で、その対局と同じタイルの順番で自分もAIと指せます。ほかの人がどう指したか、自分ならどうするかを、運の差なしで比べられます。": "With “🔁 Play this draw pile” on the replay screen, you can play the AI yourself with the same tile order as that game. Compare how the other player played with what you would do, without the luck of the draw.",
- "引き分け（同点のため後手の勝ち）": "Draw (ties go to the second player)"
+ "引き分け（同点のため後手の勝ち）": "Draw (ties go to the second player)",
+ "名前で探す": "Search by name",
+ "名前なし": "No name"
 }

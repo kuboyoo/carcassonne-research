@@ -93,5 +93,7 @@
  "届いた対局の人の手を、1手ずつ対戦ページの「強い」AIで採点しています（「ヒント」と同じ採点）。AIの見積もりで<span class=\"num\">3</span>点以上損した手を「悪手」と数え、どんな場面で損しやすいかをまとめます。新しい対局が届くたびに自動で数え直します。AIの見積もりにも誤差があるので、1手ごとの点数は目安です。": "Setiap langkah manusia dalam permainan yang diterima dinilai oleh AI \"Kuat\" di halaman bermain, dengan cara yang sama seperti petunjuknya. Langkah yang rugi <span class=\"num\">3</span> poin atau lebih menurut perkiraan AI dihitung sebagai kesalahan, dan catatan di bawah menunjukkan di mana poin cenderung hilang. Angka dihitung ulang otomatis setiap kali permainan baru masuk. Perkiraan AI juga tidak pasti, jadi anggap poin untuk satu langkah sebagai panduan kasar.",
  "強い": "Kuat",
  "再生の画面の「🔁 この山札で対局する」で、その対局と同じタイルの順番で自分もAIと指せます。ほかの人がどう指したか、自分ならどうするかを、運の差なしで比べられます。": "Dengan “🔁 Main dengan tumpukan ini” di layar putar ulang, Anda melawan AI sendiri dengan urutan ubin yang sama seperti permainan itu. Bandingkan cara orang lain bermain dengan yang akan Anda lakukan, tanpa faktor keberuntungan.",
- "引き分け（同点のため後手の勝ち）": "Seri (pemain kedua menang)"
+ "引き分け（同点のため後手の勝ち）": "Seri (pemain kedua menang)",
+ "名前で探す": "Cari berdasarkan nama",
+ "名前なし": "Tanpa nama"
 }

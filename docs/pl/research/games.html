@@ -42,6 +42,9 @@ h2 { font-family: var(--font-display); font-weight: 400; font-size: 22px; margin
 p { margin: 0; max-width: 38em; }
 .num { font-family: var(--font-num); font-weight: 500; }
 .tiles-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+#stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+#stats .stat b { font-size: 21px; }
+#stats .stat span { font-size: 12.5px; }
 .stat { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; display: grid; gap: 2px; }
 .stat b { font-family: var(--font-num); font-weight: 500; font-size: 26px; line-height: 1.2; }
 .stat span { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
@@ -79,7 +82,56 @@ h3 { font-size: 17px; margin: 8px 0 0; }
 .bar .fill { display: block; height: 100%; background: var(--bar); border-radius: 999px; }
 .bar .v { font-family: var(--font-num); font-size: 14px; min-width: 4.5em; text-align: right; }
 .lead { font-weight: 700; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#summary { border-top: 0; margin-top: 0; padding-top: 4px; }
 @media (max-width: 520px) { .bar { grid-template-columns: 1fr auto; } .bar .track { grid-column: 1 / -1; grid-row: 2; } }
+/* 一覧は1局1行（勝敗の札・#番号と名前・点数・▶）。研究ノートなどは要点つきの折りたたみ（PC は右の列） */
+ol.rows { list-style: none; margin: 0; padding: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+ol.rows li + li { border-top: 1px solid var(--line); }
+ol.rows a { display: grid; grid-template-columns: 3.6em minmax(0, 1fr) 36px; gap: 10px; align-items: center; padding: 7px 10px; min-height: 56px; color: var(--ink); text-decoration: none; line-height: 1.45; }
+ol.rows a:hover, ol.rows a:focus-visible { background: color-mix(in srgb, var(--field) 8%, var(--paper)); outline: none; }
+ol.rows .res { font-size: 12px; font-weight: 700; text-align: center; border-radius: 6px; padding: 4px 2px; line-height: 1.35; color: var(--red); background: color-mix(in srgb, var(--red) 12%, var(--paper)); }
+ol.rows .res.win { color: var(--field); background: color-mix(in srgb, var(--field) 14%, var(--paper)); }
+ol.rows .top { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+ol.rows .who { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; font-size: 15px; }
+ol.rows .no { font-family: var(--font-num); font-weight: 500; color: var(--muted); font-size: 13.5px; margin-inline-end: 6px; }
+ol.rows .anon { font-weight: 400; color: var(--muted); font-size: 13.5px; }
+ol.rows .sc { font-family: var(--font-num); font-weight: 500; font-size: 15px; white-space: nowrap; }
+ol.rows .sc .h { color: var(--red); }
+ol.rows .sc .a { color: var(--blue); }
+ol.rows .meta { display: block; font-size: 12.5px; color: var(--muted); }
+ol.rows .play { width: 36px; height: 36px; border-radius: 50%; background: var(--field); color: var(--paper); display: grid; place-items: center; font-size: 13px; }
+.tools input[type="search"] { width: 10em; }
+details.fold { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding-inline: 14px; }
+details.fold > summary { list-style: none; cursor: pointer; padding-block: 12px; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: start; min-height: 44px; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::after { content: "＋"; color: var(--field); font-weight: 700; grid-column: 2; grid-row: 1; }
+details.fold[open] > summary::after { content: "－"; }
+details.fold > summary h2 { font-size: 17px; line-height: 1.5; grid-column: 1; }
+details.fold > summary .lead { font-size: 13.5px; font-weight: 400; color: var(--muted); grid-column: 1 / -1; }
+details.fold[open] > summary .lead { font-weight: 700; color: var(--ink); font-size: 15px; }
+details.fold > .body { display: grid; gap: 14px; padding-block: 4px 18px; }
+.side { display: grid; gap: 10px; align-content: start; }
+.side > section { border-top: 0; margin: 0; padding: 0; display: block; }
+.cols { margin-top: 20px; }
+.cols > #list { border-top: 0; margin-top: 0; padding-top: 0; }
+@media (max-width: 599px) {
+  /* スマホ: 点数は2段（人／AI）にして名前の幅を空け、絞り込みは3つ横に並べる */
+  ol.rows .sc { display: grid; text-align: end; font-size: 13.5px; line-height: 1.2; }
+  ol.rows .sc .dash { display: none; }
+  ol.rows .top { align-items: center; }
+  #filt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  #filt label { display: grid; gap: 2px; font-size: 12.5px; }
+  #filt select { width: 100%; min-width: 0; }
+  #filt #nameBox { grid-column: 1 / -1; display: flex; }
+  #filt #nameBox[hidden] { display: none; }
+  #filt #nameBox input { flex: 1; }
+}
+@media (min-width: 1000px) {
+  .cols { width: min(1140px, calc(100vw - 48px)); margin-inline-start: calc((min(760px, 100vw - 32px) - min(1140px, 100vw - 48px)) / 2); display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; }
+  .cols .side { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; }
+}
+@media (max-width: 999px) { .side { margin-top: 24px; } }
 
 nav.site { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
 nav.site .home { font-weight: 700; margin-inline-end: 6px; color: var(--ink); text-decoration: none; }
@@ -155,18 +207,42 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p class="lede">Partie z SI przesłane przez graczy do badań. Dotknij jednej, aby otworzyć ją na stronie gry i przechodzić po planszy przyciskami ◀ ▶, albo naciśnij „⏵ Auto”, aby odtworzyć ją w całości. Nie zawierają imion ani innych danych osobowych.</p>
   <p class="thanks">Wszystkim, którzy przesłali swoje partie: dziękujemy za pomoc w badaniach.</p>
 </header>
-<nav class="pagetoc" id="page-toc" aria-labelledby="page-toc-h"><p class="h" id="page-toc-h">Na tej stronie</p><ol><li><a href="#summary">Podsumowanie</a></li><li><a href="#findings">Notatki badawcze: czego dotąd nauczyły nas partie</a></li><li><a href="#list">Wszystkie partie</a></li><li><a href="#use">Jak wykorzystujemy twoje partie</a></li><li><a href="#data">Pobierz i wykorzystaj dane</a></li><li><a href="#how">Przesyłanie partii i odtwarzanie własnych</a></li></ol></nav>
 
-<section id="summary">
-  <h2>Podsumowanie</h2>
+<section id="summary" aria-labelledby="sumH">
+  <h2 id="sumH" class="vh">Podsumowanie</h2>
   <div class="tiles-row" id="stats"></div>
 </section>
 
+
+
+
+
+<div class="cols">
+<section id="list">
+  <h2>Wszystkie partie</h2>
+  <div class="tools" id="filt">
+    <label>Poziom SI <select id="fLevel"><option value="">Wszystkie</option></select></label>
+    <label>Wynik <select id="fRes"><option value="">Wszystkie</option><option value="win">Wygrywa człowiek</option><option value="loss">Wygrywa SI</option><option value="draw">Remis</option></select></label>
+    <label>Sortuj <select id="fSort"><option value="new">Najnowsze</option><option value="old">Najstarsze</option><option value="diff">Najlepsze dla człowieka</option></select></label>
+    <label id="nameBox" hidden>Szukaj po nazwie <input id="fName" type="search" maxlength="16" autocomplete="off"></label>
+  </div>
+  <form class="tools" id="jump"><label>Otwórz partię nr <input id="jumpNo" type="number" min="1" inputmode="numeric"></label><button type="submit">Odtwórz</button></form>
+  <p class="note" id="count" aria-live="polite"></p>
+  <ol class="rows" id="games"></ol>
+  <nav class="pager" id="pager" aria-label="Strony listy partii" hidden>
+    <button type="button" id="pgPrev">← Poprzednie 30</button>
+    <span class="num" id="pgNow"></span>
+    <button type="button" id="pgNext">Następne 30 →</button>
+  </nav>
+  <p class="empty" id="empty" hidden>Nie dotarły jeszcze żadne partie. Zagraj partię na stronie gry i po jej zakończeniu prześlij ją przyciskiem "Prześlij zapis partii".</p>
+  <p class="note" id="loadErr" hidden>Nie udało się wczytać listy partii. Spróbuj ponownie później.</p>
+</section>
+<div class="side">
 <section id="findings">
-  <h2>Notatki badawcze: czego dotąd nauczyły nas partie</h2>
+<details class="fold"><summary><h2>Notatki badawcze: czego dotąd nauczyły nas partie</h2><p class="lead" id="fLead"></p></summary>
+<div class="body">
   <p>Każdy ruch człowieka w otrzymanych partiach jest oceniany przez SI "Silna" ze strony gry, tak samo jak w podpowiedziach. Ruch, który według SI traci <span class="num">3</span> lub więcej punktów, liczymy jako błąd, a poniższe notatki pokazują, gdzie punkty najczęściej uciekają. Są przeliczane automatycznie po nadejściu każdej nowej partii. Oceny SI też nie są dokładne, więc punkty za pojedynczy ruch traktuj orientacyjnie.</p>
   <p class="note" id="fNote"></p>
-  <p class="lead" id="fLead"></p>
   <div class="tiles-row" id="fStats"></div>
   <div id="fBody">
   <h3>Rodzaje błędów (czym ruch różnił się od najlepszego ruchu SI)</h3>
@@ -180,35 +256,20 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <ol class="games" id="fMis"></ol>
   </div>
   <p class="note" id="fMeta"></p>
+</div>
+</details>
 </section>
-
-<section id="list">
-  <h2>Wszystkie partie</h2>
-  <div class="tools">
-    <label>Poziom SI <select id="fLevel"><option value="">Wszystkie</option></select></label>
-    <label>Wynik <select id="fRes"><option value="">Wszystkie</option><option value="win">Wygrywa człowiek</option><option value="loss">Wygrywa SI</option><option value="draw">Remis</option></select></label>
-    <label>Sortuj <select id="fSort"><option value="new">Najnowsze</option><option value="old">Najstarsze</option><option value="diff">Najlepsze dla człowieka</option></select></label>
-  </div>
-  <form class="tools" id="jump"><label>Otwórz partię nr <input id="jumpNo" type="number" min="1" inputmode="numeric"></label><button type="submit">Odtwórz</button></form>
-  <p class="note" id="count" aria-live="polite"></p>
-  <ol class="games" id="games"></ol>
-  <nav class="pager" id="pager" aria-label="Strony listy partii" hidden>
-    <button type="button" id="pgPrev">← Poprzednie 30</button>
-    <span class="num" id="pgNow"></span>
-    <button type="button" id="pgNext">Następne 30 →</button>
-  </nav>
-  <p class="empty" id="empty" hidden>Nie dotarły jeszcze żadne partie. Zagraj partię na stronie gry i po jej zakończeniu prześlij ją przyciskiem "Prześlij zapis partii".</p>
-  <p class="note" id="loadErr" hidden>Nie udało się wczytać listy partii. Spróbuj ponownie później.</p>
-</section>
-
 <section id="use">
-  <h2>Jak wykorzystujemy twoje partie</h2>
+<details class="fold"><summary><h2>Jak wykorzystujemy twoje partie</h2></summary>
+<div class="body">
   <div class="tiles-row" id="useStats"></div>
   <p>Ludzie grają inaczej niż SI, więc ich partie pokazują jej sytuacje, których jeszcze się nie nauczyła. Sytuacje z każdej otrzymanej partii są dołączane do każdej rundy treningu przez grę ze sobą. Ruchy, po których własna ocena SI gwałtownie spadła (ruchy, których się nie spodziewała), zbieramy w <a href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/docs/results/human_games.md">raporcie o słabościach</a> (GitHub, po japońsku) i wykorzystujemy jako wskazówki do jej ulepszania.</p>
+</div>
+</details>
 </section>
-
 <section id="data">
-  <h2>Pobierz i wykorzystaj dane</h2>
+<details class="fold"><summary><h2>Pobierz i wykorzystaj dane</h2></summary>
+<div class="body">
   <p>Każdy może pobrać zebrane zapisy partii i wykorzystać je do badań lub nauki. Licencja to <a href="https://creativecommons.org/licenses/by/4.0/deed.en">CC BY 4.0</a> (możesz je wykorzystywać komercyjnie i przetwarzać, pod warunkiem podania źródła, np. "carcassonne-research – dane partii ludzi z SI (CC BY 4.0)" wraz z odnośnikiem do tego serwisu).</p>
   <div class="next">
     <a href="../../human_games.json" download>Pobierz wszystkie partie (JSON)</a>
@@ -216,10 +277,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   </div>
   <p class="note">Format jednej partii: <code>v</code> wersja (1), <code>deck</code> kolejność stosu (71 płytek gry podstawowej bez płytki startowej, jako numery rodzajów płytek), <code>moves</code> ruchy [x, y, obrót, miejsce podwładnego (−1 gdy brak)], <code>human_seat</code> miejsce człowieka (0 pierwszy, 1 drugi), <code>level</code> poziom SI, <code>ai</code> wersja SI, <code>coach</code> tryb dla początkujących, <code>hints</code> liczba podpowiedzi, <code>undos</code> liczba cofnięć, <code>scores</code> wyniki końcowe [pierwszy, drugi]. Numery rodzajów płytek odpowiadają kolejności w <a href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/data/tiles.json">data/tiles.json</a> (od 0). Zapisy nigdy nie są usuwane, a co tydzień kopia zapasowa trafia też w inne miejsce (GitHub Release).</p>
   <p class="note">Przed przesłaniem przeczytaj <a href="../terms.html">Regulamin i dane</a>. Przesłane partie są publikowane i nie można ich później usunąć. Na prośbę można usunąć tylko pseudonim.</p>
+</div>
+</details>
 </section>
-
 <section id="how">
-  <h2>Przesyłanie partii i odtwarzanie własnych</h2>
+<details class="fold"><summary><h2>Przesyłanie partii i odtwarzanie własnych</h2></summary>
+<div class="body">
   <p>Po zakończeniu partii na stronie gry w panelu wyniku pojawi się przycisk do przesłania zapisu (bez konta). Zapisy są sprawdzane pod kątem zasad i co rano dodawane do tej listy. Przesyłany jest tylko stos, ruchy, wyniki i poziom SI oraz pseudonim, tylko jeśli go wpiszesz. Bez pseudonimu partia jest anonimowa; tylko partie z pseudonimem pokazują go na tej liście i w odtwarzaniu.</p>
   <p>Przesyłanie zależy wyłącznie od ciebie. Bez przesyłania nadal możesz grać i odtwarzać własne partie tak jak dotąd.</p>
   <p>Własne partie możesz odtwarzać bez przesyłania – przyciskiem "Odtwórz partię" na stronie gry (ta przeglądarka przechowuje 20 ostatnich partii). Użyj "Kopiuj link do odtworzenia", aby pokazać partię znajomemu.</p>
@@ -228,7 +291,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <a href="../play.html">Zagraj z SI</a>
     <a class="sub" href="../learn/ai_tips.html">Lekcje od SI</a>
   </div>
+</div>
+</details>
 </section>
+</div>
+</div>
 <nav class="nextread" aria-label="Poprzednia i następna strona"><a class="next" href="../play.html"><span class="k">Dalej</span><span class="t">Zagraj z SI</span><span class="d">Zagraj z silną SI prosto w przeglądarce.</span></a></nav>
 <div class="support">Jeśli ta strona ci pomogła, możesz wesprzeć autora.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Wesprzyj na Ko-fi</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20pl" target="_blank" rel="noopener">Wyślij opinię lub zgłoś błąd (bez imienia i e-maila; formularz jest po japońsku, ale możesz pisać w dowolnym języku)</a><a class="terms" href="../terms.html">Regulamin i dane</a></span></div>
 </div>
@@ -246,16 +313,19 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   const fmt = n => n.toLocaleString((document.documentElement.lang === "en" ? "en-US" : document.documentElement.lang) + "-u-nu-latn");
   let games = [], page = 0;
   const diff = r => r[2] - r[3];
+  // r[6] は送った人が付けた任意のハンドルネーム（無い局は6要素のまま）。人が書いた文字なので必ずエスケープする
+  const esc = t => String(t).replace(/[&<>"'`]/g, c => "&#" + c.charCodeAt(0) + ";");
   // 同点はRemisだが、大会ルールと同じく後手の勝ち（対戦ページの winnerSeat と同じ）。r[1] は人の席
   const humanWon = r => diff(r) > 0 || (diff(r) === 0 && r[1] === 1);
   const resOf = r => humanWon(r) ? "win" : "loss";
   const fits = (r, rs) => !rs || (rs === "draw" ? diff(r) === 0 : resOf(r) === rs);
   function draw(keepPage) {
     const lv = $("fLevel").value, rs = $("fRes").value, sort = $("fSort").value;
+    const q = $("fName").value.trim().normalize("NFKC").toLowerCase();
     let list = [];
     for (let i = 0; i < games.length; i++) {
       const r = games[i];
-      if ((!lv || r[0] === lv) && fits(r, rs)) list.push(i);
+      if ((!lv || r[0] === lv) && fits(r, rs) && (!q || (r[6] || "").normalize("NFKC").toLowerCase().includes(q))) list.push(i);
     }
     if (sort === "new") list.reverse();
     else if (sort === "diff") list.sort((a, b) => diff(games[b]) - diff(games[a]) || b - a);
@@ -269,10 +339,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       const res = humanWon(r) ? "Wygrywa człowiek" : "Wygrywa SI";
       const tie = d === 0 ? "<br>" + "Remis (wygrywa drugi gracz)" : "";  // Wynikの欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
       const seat = r[1] === 0 ? "człowiek pierwszy" : "człowiek drugi";
-      html.push(`<li><a href="../play.html#replay=${i + 1}"><span class="no">#${i + 1}</span>` +
-        `<span class="sc"><span class="h">Człowiek ${r[2]}</span> − <span class="a">AI ${r[3]}</span></span>` +
+      const nm = r[6] ? `<b>${esc(r[6])}</b>` : `<span class="anon">${"Bez nazwy"}</span>`;
+      html.push(`<li><a href="../play.html#replay=${i + 1}">` +
         `<span class="res${humanWon(r) ? " win" : ""}">${res}</span>` +
-        `<span class="meta">SI: ${LEVELS[r[0]] || r[0]} · ${seat} · ruchy: ${r[4]}${tie} <span class="go">▶ Odtwórz</span></span></a></li>`);
+        `<span><span class="top"><span class="who"><span class="no">#${i + 1}</span>${nm}</span>` +
+        `<span class="sc"><span class="h">Człowiek ${r[2]}</span><span class="dash"> − </span><span class="a">AI ${r[3]}</span></span></span>` +
+        `<span class="meta">SI: ${LEVELS[r[0]] || r[0]} · ${seat} · ruchy: ${r[4]}${tie}</span></span>` +
+        `<span class="play" aria-hidden="true">▶</span></a></li>`);
     }
     $("games").innerHTML = html.join("");
     $("count").textContent = !games.length ? "" : !list.length ? "Żadna partia nie pasuje do tych filtrów." :
@@ -304,11 +377,15 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const pos = games.reduce((s, r) => s + r[4], 0);
     $("useStats").innerHTML = stat(fmt(pos), "Sytuacje użyte w treningu") + stat(fmt(n), "Partie użyte do szukania słabości");
     $("jumpNo").max = n;
+    $("nameBox").hidden = !games.some(r => r[6]);
     for (const k of Object.keys(LEVELS)) if (games.some(r => r[0] === k)) {
       const o = document.createElement("option"); o.value = k; o.textContent = LEVELS[k]; $("fLevel").appendChild(o);
     }
   }
-  $("fLevel").onchange = $("fRes").onchange = $("fSort").onchange = () => draw();
+  $("fLevel").onchange = $("fRes").onchange = $("fSort").onchange = $("fName").oninput = () => draw();
+  // 折りたたんだ節へのリンク（#findings など）で開いたときは、その節を開いて見せる
+  const openHash = () => { const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); const d = el && el.querySelector("details.fold"); if (d) { d.open = true; el.scrollIntoView({block: "start"}); } };
+  addEventListener("hashchange", openHash); if (location.hash) openHash();
   // 研究ノート: scripts/human_games.py report が docs/human_findings.json に書く集計（src/carcassonne/human_findings.py）
   const KIND = {C: "miasto", R: "trakt", F: "pole", M: "klasztor"};
   const CAT = {
@@ -352,5 +429,5 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     .catch(() => { $("loadErr").hidden = false; summary(); });
 })();
 </script>
-<a class="totop" href="#page-toc"><span aria-hidden="true">↑</span>Spis treści</a><script>(function(){var b=document.querySelector('a.totop');if(!b)return;function f(){b.classList.toggle('on',window.scrollY>window.innerHeight)}addEventListener('scroll',f,{passive:true});f()})()</script></body>
+</body>
 </html>

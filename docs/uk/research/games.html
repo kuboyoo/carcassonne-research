@@ -42,6 +42,9 @@ h2 { font-family: var(--font-display); font-weight: 400; font-size: 22px; margin
 p { margin: 0; max-width: 38em; }
 .num { font-family: var(--font-num); font-weight: 500; }
 .tiles-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+#stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+#stats .stat b { font-size: 21px; }
+#stats .stat span { font-size: 12.5px; }
 .stat { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; display: grid; gap: 2px; }
 .stat b { font-family: var(--font-num); font-weight: 500; font-size: 26px; line-height: 1.2; }
 .stat span { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
@@ -79,7 +82,56 @@ h3 { font-size: 17px; margin: 8px 0 0; }
 .bar .fill { display: block; height: 100%; background: var(--bar); border-radius: 999px; }
 .bar .v { font-family: var(--font-num); font-size: 14px; min-width: 4.5em; text-align: right; }
 .lead { font-weight: 700; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#summary { border-top: 0; margin-top: 0; padding-top: 4px; }
 @media (max-width: 520px) { .bar { grid-template-columns: 1fr auto; } .bar .track { grid-column: 1 / -1; grid-row: 2; } }
+/* 一覧は1局1行（勝敗の札・#番号と名前・点数・▶）。研究ノートなどは要点つきの折りたたみ（PC は右の列） */
+ol.rows { list-style: none; margin: 0; padding: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+ol.rows li + li { border-top: 1px solid var(--line); }
+ol.rows a { display: grid; grid-template-columns: 3.6em minmax(0, 1fr) 36px; gap: 10px; align-items: center; padding: 7px 10px; min-height: 56px; color: var(--ink); text-decoration: none; line-height: 1.45; }
+ol.rows a:hover, ol.rows a:focus-visible { background: color-mix(in srgb, var(--field) 8%, var(--paper)); outline: none; }
+ol.rows .res { font-size: 12px; font-weight: 700; text-align: center; border-radius: 6px; padding: 4px 2px; line-height: 1.35; color: var(--red); background: color-mix(in srgb, var(--red) 12%, var(--paper)); }
+ol.rows .res.win { color: var(--field); background: color-mix(in srgb, var(--field) 14%, var(--paper)); }
+ol.rows .top { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+ol.rows .who { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; font-size: 15px; }
+ol.rows .no { font-family: var(--font-num); font-weight: 500; color: var(--muted); font-size: 13.5px; margin-inline-end: 6px; }
+ol.rows .anon { font-weight: 400; color: var(--muted); font-size: 13.5px; }
+ol.rows .sc { font-family: var(--font-num); font-weight: 500; font-size: 15px; white-space: nowrap; }
+ol.rows .sc .h { color: var(--red); }
+ol.rows .sc .a { color: var(--blue); }
+ol.rows .meta { display: block; font-size: 12.5px; color: var(--muted); }
+ol.rows .play { width: 36px; height: 36px; border-radius: 50%; background: var(--field); color: var(--paper); display: grid; place-items: center; font-size: 13px; }
+.tools input[type="search"] { width: 10em; }
+details.fold { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding-inline: 14px; }
+details.fold > summary { list-style: none; cursor: pointer; padding-block: 12px; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: start; min-height: 44px; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::after { content: "＋"; color: var(--field); font-weight: 700; grid-column: 2; grid-row: 1; }
+details.fold[open] > summary::after { content: "－"; }
+details.fold > summary h2 { font-size: 17px; line-height: 1.5; grid-column: 1; }
+details.fold > summary .lead { font-size: 13.5px; font-weight: 400; color: var(--muted); grid-column: 1 / -1; }
+details.fold[open] > summary .lead { font-weight: 700; color: var(--ink); font-size: 15px; }
+details.fold > .body { display: grid; gap: 14px; padding-block: 4px 18px; }
+.side { display: grid; gap: 10px; align-content: start; }
+.side > section { border-top: 0; margin: 0; padding: 0; display: block; }
+.cols { margin-top: 20px; }
+.cols > #list { border-top: 0; margin-top: 0; padding-top: 0; }
+@media (max-width: 599px) {
+  /* スマホ: 点数は2段（人／AI）にして名前の幅を空け、絞り込みは3つ横に並べる */
+  ol.rows .sc { display: grid; text-align: end; font-size: 13.5px; line-height: 1.2; }
+  ol.rows .sc .dash { display: none; }
+  ol.rows .top { align-items: center; }
+  #filt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  #filt label { display: grid; gap: 2px; font-size: 12.5px; }
+  #filt select { width: 100%; min-width: 0; }
+  #filt #nameBox { grid-column: 1 / -1; display: flex; }
+  #filt #nameBox[hidden] { display: none; }
+  #filt #nameBox input { flex: 1; }
+}
+@media (min-width: 1000px) {
+  .cols { width: min(1140px, calc(100vw - 48px)); margin-inline-start: calc((min(760px, 100vw - 32px) - min(1140px, 100vw - 48px)) / 2); display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; }
+  .cols .side { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; }
+}
+@media (max-width: 999px) { .side { margin-top: 24px; } }
 
 nav.site { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
 nav.site .home { font-weight: 700; margin-inline-end: 6px; color: var(--ink); text-decoration: none; }
@@ -155,18 +207,42 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p class="lede">Партії проти ШІ, надіслані гравцями для дослідження. Натисніть на партію, щоб відкрити її на сторінці гри й гортати ходи кнопками ◀ ▶ або натиснути «⏵ Авто» для автоматичного перегляду. Імен та інших особистих даних у записах немає.</p>
   <p class="thanks">Усім, хто надіслав свої партії: дякуємо за допомогу дослідженню!</p>
 </header>
-<nav class="pagetoc" id="page-toc" aria-labelledby="page-toc-h"><p class="h" id="page-toc-h">На цій сторінці</p><ol><li><a href="#summary">Підсумки</a></li><li><a href="#findings">Нотатки дослідження: що показали партії</a></li><li><a href="#list">Усі партії</a></li><li><a href="#use">Як використовуються ваші партії</a></li><li><a href="#data">Завантажити й використовувати дані</a></li><li><a href="#how">Як надіслати партію та переглянути свої</a></li></ol></nav>
 
-<section id="summary">
-  <h2>Підсумки</h2>
+<section id="summary" aria-labelledby="sumH">
+  <h2 id="sumH" class="vh">Підсумки</h2>
   <div class="tiles-row" id="stats"></div>
 </section>
 
+
+
+
+
+<div class="cols">
+<section id="list">
+  <h2>Усі партії</h2>
+  <div class="tools" id="filt">
+    <label>Сила ШІ <select id="fLevel"><option value="">Усі</option></select></label>
+    <label>Результат <select id="fRes"><option value="">Усі</option><option value="win">Перемога людини</option><option value="loss">Перемога ШІ</option><option value="draw">Нічия</option></select></label>
+    <label>Сортування <select id="fSort"><option value="new">Спочатку нові</option><option value="old">Спочатку старі</option><option value="diff">Спочатку найкращі для людини</option></select></label>
+    <label id="nameBox" hidden>Пошук за іменем <input id="fName" type="search" maxlength="16" autocomplete="off"></label>
+  </div>
+  <form class="tools" id="jump"><label>Відкрити партію № <input id="jumpNo" type="number" min="1" inputmode="numeric"></label><button type="submit">Перегляд</button></form>
+  <p class="note" id="count" aria-live="polite"></p>
+  <ol class="rows" id="games"></ol>
+  <nav class="pager" id="pager" aria-label="Сторінки списку партій" hidden>
+    <button type="button" id="pgPrev">← Попередні 30</button>
+    <span class="num" id="pgNow"></span>
+    <button type="button" id="pgNext">Наступні 30 →</button>
+  </nav>
+  <p class="empty" id="empty" hidden>Партій поки немає. Зіграйте партію на сторінці гри й після її завершення надішліть кнопкою "Надіслати запис партії".</p>
+  <p class="note" id="loadErr" hidden>Не вдалося завантажити список партій. Спробуйте пізніше.</p>
+</section>
+<div class="side">
 <section id="findings">
-  <h2>Нотатки дослідження: що показали партії</h2>
+<details class="fold"><summary><h2>Нотатки дослідження: що показали партії</h2><p class="lead" id="fLead"></p></summary>
+<div class="body">
   <p>Кожен хід людини в отриманих партіях оцінює ШІ рівня "Сильний" зі сторінки гри — так само, як у підказках. Хід, що втрачає за оцінкою ШІ <span class="num">3</span> очки або більше, вважається помилкою, а нотатки нижче показують, де найчастіше втрачаються очки. Їх перераховують автоматично з кожною новою партією. Оцінки ШІ теж неточні, тож очки за окремий хід — лише орієнтир.</p>
   <p class="note" id="fNote"></p>
-  <p class="lead" id="fLead"></p>
   <div class="tiles-row" id="fStats"></div>
   <div id="fBody">
   <h3>Види помилок (чим хід відрізнявся від найкращого ходу ШІ)</h3>
@@ -180,35 +256,20 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <ol class="games" id="fMis"></ol>
   </div>
   <p class="note" id="fMeta"></p>
+</div>
+</details>
 </section>
-
-<section id="list">
-  <h2>Усі партії</h2>
-  <div class="tools">
-    <label>Сила ШІ <select id="fLevel"><option value="">Усі</option></select></label>
-    <label>Результат <select id="fRes"><option value="">Усі</option><option value="win">Перемога людини</option><option value="loss">Перемога ШІ</option><option value="draw">Нічия</option></select></label>
-    <label>Сортування <select id="fSort"><option value="new">Спочатку нові</option><option value="old">Спочатку старі</option><option value="diff">Спочатку найкращі для людини</option></select></label>
-  </div>
-  <form class="tools" id="jump"><label>Відкрити партію № <input id="jumpNo" type="number" min="1" inputmode="numeric"></label><button type="submit">Перегляд</button></form>
-  <p class="note" id="count" aria-live="polite"></p>
-  <ol class="games" id="games"></ol>
-  <nav class="pager" id="pager" aria-label="Сторінки списку партій" hidden>
-    <button type="button" id="pgPrev">← Попередні 30</button>
-    <span class="num" id="pgNow"></span>
-    <button type="button" id="pgNext">Наступні 30 →</button>
-  </nav>
-  <p class="empty" id="empty" hidden>Партій поки немає. Зіграйте партію на сторінці гри й після її завершення надішліть кнопкою "Надіслати запис партії".</p>
-  <p class="note" id="loadErr" hidden>Не вдалося завантажити список партій. Спробуйте пізніше.</p>
-</section>
-
 <section id="use">
-  <h2>Як використовуються ваші партії</h2>
+<details class="fold"><summary><h2>Як використовуються ваші партії</h2></summary>
+<div class="body">
   <div class="tiles-row" id="useStats"></div>
   <p>Люди грають інакше, ніж ШІ, тож їхні партії показують йому ще не вивчені позиції. Позиції з усіх отриманих партій додаються до кожного раунду навчання грою із собою. Ходи, після яких власна оцінка ШІ різко падала (ходи, яких він не передбачав), зібрано у <a href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/docs/results/human_games.md">звіті про слабкі місця</a> (GitHub, японською), і вони слугують підказками для його вдосконалення.</p>
+</div>
+</details>
 </section>
-
 <section id="data">
-  <h2>Завантажити й використовувати дані</h2>
+<details class="fold"><summary><h2>Завантажити й використовувати дані</h2></summary>
+<div class="body">
   <p>Будь-хто може завантажити зібрані записи партій і використовувати їх для досліджень чи навчання. Ліцензія — <a href="https://creativecommons.org/licenses/by/4.0/deed.en">CC BY 4.0</a> (можна використовувати з комерційною метою та змінювати за умови зазначення авторства; наприклад "carcassonne-research, дані партій людей проти ШІ (CC BY 4.0)" з посиланням на цей сайт).</p>
   <div class="next">
     <a href="../../human_games.json" download>Завантажити всі партії (JSON)</a>
@@ -216,10 +277,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   </div>
   <p class="note">Формат однієї партії: <code>v</code> версія (1), <code>deck</code> порядок плиток у стосі (71 плитка базової гри, крім початкової, у вигляді номерів типів), <code>moves</code> ходи [x, y, поворот, місце підданця (−1 — без підданця)], <code>human_seat</code> місце людини (0 — перший, 1 — другий), <code>level</code> сила ШІ, <code>ai</code> версія ШІ, <code>coach</code> режим новачка, <code>hints</code> кількість підказок, <code>undos</code> кількість скасувань ходу, <code>scores</code> підсумкові очки [перший, другий]. Номери типів плиток відповідають порядку в <a href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/data/tiles.json">data/tiles.json</a> (від 0). Записи ніколи не видаляються, а щотижня резервна копія зберігається ще й в іншому місці (GitHub Release).</p>
   <p class="note">Перед надсиланням прочитайте <a href="../terms.html">Умови використання й дані</a>. Надіслані партії публікуються, і видалити їх потім не можна. На прохання можна видалити лише нік.</p>
+</div>
+</details>
 </section>
-
 <section id="how">
-  <h2>Як надіслати партію та переглянути свої</h2>
+<details class="fold"><summary><h2>Як надіслати партію та переглянути свої</h2></summary>
+<div class="body">
   <p>Коли ви завершите партію на сторінці гри, на панелі результату з’явиться кнопка надсилання запису (акаунт не потрібен). Записи перевіряються на відповідність правилам і щоранку додаються до цього списку. Надсилаються лише стос плиток, ходи, очки й сила ШІ, а нік — лише якщо ви його ввели. Без ніку партія анонімна; лише партії з ніком показують його в цьому списку й під час перегляду.</p>
   <p>Надсилати чи ні — вирішувати тільки вам. І без надсилання можна грати й переглядати свої партії, як раніше.</p>
   <p>Свої партії можна переглядати й без надсилання: "Перегляд партії" на сторінці гри (браузер зберігає останні 20 партій). Кнопкою "Скопіювати посилання на перегляд" можна показати партію другові.</p>
@@ -228,7 +291,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <a href="../play.html">Грати з ШІ</a>
     <a class="sub" href="../learn/ai_tips.html">Уроки сильного ШІ</a>
   </div>
+</div>
+</details>
 </section>
+</div>
+</div>
 <nav class="nextread" aria-label="Попередня й наступна сторінки"><a class="next" href="../play.html"><span class="k">Далі</span><span class="t">Грати з ШІ</span><span class="d">Грайте із сильним ШІ просто в браузері.</span></a></nav>
 <div class="support">Якщо сайт вам допоміг, ви можете підтримати автора.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Підтримати на Ko-fi</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20uk" target="_blank" rel="noopener">Надіслати відгук або повідомити про помилку (без імені та e-mail; форма японською, але писати можна будь-якою мовою)</a><a class="terms" href="../terms.html">Умови й дані</a></span></div>
 </div>
@@ -246,16 +313,19 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   const fmt = n => n.toLocaleString((document.documentElement.lang === "en" ? "en-US" : document.documentElement.lang) + "-u-nu-latn");
   let games = [], page = 0;
   const diff = r => r[2] - r[3];
+  // r[6] は送った人が付けた任意のハンドルネーム（無い局は6要素のまま）。人が書いた文字なので必ずエスケープする
+  const esc = t => String(t).replace(/[&<>"'`]/g, c => "&#" + c.charCodeAt(0) + ";");
   // 同点はНічияだが、大会ルールと同じく後手の勝ち（対戦ページの winnerSeat と同じ）。r[1] は人の席
   const humanWon = r => diff(r) > 0 || (diff(r) === 0 && r[1] === 1);
   const resOf = r => humanWon(r) ? "win" : "loss";
   const fits = (r, rs) => !rs || (rs === "draw" ? diff(r) === 0 : resOf(r) === rs);
   function draw(keepPage) {
     const lv = $("fLevel").value, rs = $("fRes").value, sort = $("fSort").value;
+    const q = $("fName").value.trim().normalize("NFKC").toLowerCase();
     let list = [];
     for (let i = 0; i < games.length; i++) {
       const r = games[i];
-      if ((!lv || r[0] === lv) && fits(r, rs)) list.push(i);
+      if ((!lv || r[0] === lv) && fits(r, rs) && (!q || (r[6] || "").normalize("NFKC").toLowerCase().includes(q))) list.push(i);
     }
     if (sort === "new") list.reverse();
     else if (sort === "diff") list.sort((a, b) => diff(games[b]) - diff(games[a]) || b - a);
@@ -269,10 +339,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       const res = humanWon(r) ? "Перемога людини" : "Перемога ШІ";
       const tie = d === 0 ? "<br>" + "Нічия (перемагає другий гравець)" : "";  // Результатの欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
       const seat = r[1] === 0 ? "людина ходить першою" : "людина ходить другою";
-      html.push(`<li><a href="../play.html#replay=${i + 1}"><span class="no">#${i + 1}</span>` +
-        `<span class="sc"><span class="h">Людина ${r[2]}</span> − <span class="a">AI ${r[3]}</span></span>` +
+      const nm = r[6] ? `<b>${esc(r[6])}</b>` : `<span class="anon">${"Без імені"}</span>`;
+      html.push(`<li><a href="../play.html#replay=${i + 1}">` +
         `<span class="res${humanWon(r) ? " win" : ""}">${res}</span>` +
-        `<span class="meta">ШІ: ${LEVELS[r[0]] || r[0]} · ${seat} · ходів: ${r[4]}${tie} <span class="go">▶ Перегляд</span></span></a></li>`);
+        `<span><span class="top"><span class="who"><span class="no">#${i + 1}</span>${nm}</span>` +
+        `<span class="sc"><span class="h">Людина ${r[2]}</span><span class="dash"> − </span><span class="a">AI ${r[3]}</span></span></span>` +
+        `<span class="meta">ШІ: ${LEVELS[r[0]] || r[0]} · ${seat} · ходів: ${r[4]}${tie}</span></span>` +
+        `<span class="play" aria-hidden="true">▶</span></a></li>`);
     }
     $("games").innerHTML = html.join("");
     $("count").textContent = !games.length ? "" : !list.length ? "Немає партій, що відповідають фільтрам." :
@@ -304,11 +377,15 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const pos = games.reduce((s, r) => s + r[4], 0);
     $("useStats").innerHTML = stat(fmt(pos), "Позицій у навчанні") + stat(fmt(n), "Партій для пошуку слабких місць");
     $("jumpNo").max = n;
+    $("nameBox").hidden = !games.some(r => r[6]);
     for (const k of Object.keys(LEVELS)) if (games.some(r => r[0] === k)) {
       const o = document.createElement("option"); o.value = k; o.textContent = LEVELS[k]; $("fLevel").appendChild(o);
     }
   }
-  $("fLevel").onchange = $("fRes").onchange = $("fSort").onchange = () => draw();
+  $("fLevel").onchange = $("fRes").onchange = $("fSort").onchange = $("fName").oninput = () => draw();
+  // 折りたたんだ節へのリンク（#findings など）で開いたときは、その節を開いて見せる
+  const openHash = () => { const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); const d = el && el.querySelector("details.fold"); if (d) { d.open = true; el.scrollIntoView({block: "start"}); } };
+  addEventListener("hashchange", openHash); if (location.hash) openHash();
   // 研究ノート: scripts/human_games.py report が docs/human_findings.json に書く集計（src/carcassonne/human_findings.py）
   const KIND = {C: "місто", R: "дорога", F: "поле", M: "монастир"};
   const CAT = {
@@ -352,5 +429,5 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     .catch(() => { $("loadErr").hidden = false; summary(); });
 })();
 </script>
-<a class="totop" href="#page-toc"><span aria-hidden="true">↑</span>До змісту</a><script>(function(){var b=document.querySelector('a.totop');if(!b)return;function f(){b.classList.toggle('on',window.scrollY>window.innerHeight)}addEventListener('scroll',f,{passive:true});f()})()</script></body>
+</body>
 </html>

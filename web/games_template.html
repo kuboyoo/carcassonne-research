@@ -42,6 +42,9 @@ h2 { font-family: var(--font-display); font-weight: 400; font-size: 22px; margin
 p { margin: 0; max-width: 38em; }
 .num { font-family: var(--font-num); font-weight: 500; }
 .tiles-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+#stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+#stats .stat b { font-size: 21px; }
+#stats .stat span { font-size: 12.5px; }
 .stat { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; display: grid; gap: 2px; }
 .stat b { font-family: var(--font-num); font-weight: 500; font-size: 26px; line-height: 1.2; }
 .stat span { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
@@ -79,7 +82,56 @@ h3 { font-size: 17px; margin: 8px 0 0; }
 .bar .fill { display: block; height: 100%; background: var(--bar); border-radius: 999px; }
 .bar .v { font-family: var(--font-num); font-size: 14px; min-width: 4.5em; text-align: right; }
 .lead { font-weight: 700; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#summary { border-top: 0; margin-top: 0; padding-top: 4px; }
 @media (max-width: 520px) { .bar { grid-template-columns: 1fr auto; } .bar .track { grid-column: 1 / -1; grid-row: 2; } }
+/* 一覧は1局1行（勝敗の札・#番号と名前・点数・▶）。研究ノートなどは要点つきの折りたたみ（PC は右の列） */
+ol.rows { list-style: none; margin: 0; padding: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+ol.rows li + li { border-top: 1px solid var(--line); }
+ol.rows a { display: grid; grid-template-columns: 3.6em minmax(0, 1fr) 36px; gap: 10px; align-items: center; padding: 7px 10px; min-height: 56px; color: var(--ink); text-decoration: none; line-height: 1.45; }
+ol.rows a:hover, ol.rows a:focus-visible { background: color-mix(in srgb, var(--field) 8%, var(--paper)); outline: none; }
+ol.rows .res { font-size: 12px; font-weight: 700; text-align: center; border-radius: 6px; padding: 4px 2px; line-height: 1.35; color: var(--red); background: color-mix(in srgb, var(--red) 12%, var(--paper)); }
+ol.rows .res.win { color: var(--field); background: color-mix(in srgb, var(--field) 14%, var(--paper)); }
+ol.rows .top { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+ol.rows .who { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; font-size: 15px; }
+ol.rows .no { font-family: var(--font-num); font-weight: 500; color: var(--muted); font-size: 13.5px; margin-inline-end: 6px; }
+ol.rows .anon { font-weight: 400; color: var(--muted); font-size: 13.5px; }
+ol.rows .sc { font-family: var(--font-num); font-weight: 500; font-size: 15px; white-space: nowrap; }
+ol.rows .sc .h { color: var(--red); }
+ol.rows .sc .a { color: var(--blue); }
+ol.rows .meta { display: block; font-size: 12.5px; color: var(--muted); }
+ol.rows .play { width: 36px; height: 36px; border-radius: 50%; background: var(--field); color: var(--paper); display: grid; place-items: center; font-size: 13px; }
+.tools input[type="search"] { width: 10em; }
+details.fold { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding-inline: 14px; }
+details.fold > summary { list-style: none; cursor: pointer; padding-block: 12px; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: start; min-height: 44px; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::after { content: "＋"; color: var(--field); font-weight: 700; grid-column: 2; grid-row: 1; }
+details.fold[open] > summary::after { content: "－"; }
+details.fold > summary h2 { font-size: 17px; line-height: 1.5; grid-column: 1; }
+details.fold > summary .lead { font-size: 13.5px; font-weight: 400; color: var(--muted); grid-column: 1 / -1; }
+details.fold[open] > summary .lead { font-weight: 700; color: var(--ink); font-size: 15px; }
+details.fold > .body { display: grid; gap: 14px; padding-block: 4px 18px; }
+.side { display: grid; gap: 10px; align-content: start; }
+.side > section { border-top: 0; margin: 0; padding: 0; display: block; }
+.cols { margin-top: 20px; }
+.cols > #list { border-top: 0; margin-top: 0; padding-top: 0; }
+@media (max-width: 599px) {
+  /* スマホ: 点数は2段（人／AI）にして名前の幅を空け、絞り込みは3つ横に並べる */
+  ol.rows .sc { display: grid; text-align: end; font-size: 13.5px; line-height: 1.2; }
+  ol.rows .sc .dash { display: none; }
+  ol.rows .top { align-items: center; }
+  #filt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  #filt label { display: grid; gap: 2px; font-size: 12.5px; }
+  #filt select { width: 100%; min-width: 0; }
+  #filt #nameBox { grid-column: 1 / -1; display: flex; }
+  #filt #nameBox[hidden] { display: none; }
+  #filt #nameBox input { flex: 1; }
+}
+@media (min-width: 1000px) {
+  .cols { width: min(1140px, calc(100vw - 48px)); margin-inline-start: calc((min(760px, 100vw - 32px) - min(1140px, 100vw - 48px)) / 2); display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; }
+  .cols .side { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; }
+}
+@media (max-width: 999px) { .side { margin-top: 24px; } }
 __NAV_CSS__
 </style>
 </head>
@@ -93,16 +145,41 @@ __NAV__
   <p class="thanks">棋譜を送ってくださった皆さん、研究への協力をありがとうございます。</p>
 </header>
 
-<section id="summary">
-  <h2>まとめ</h2>
+<section id="summary" aria-labelledby="sumH">
+  <h2 id="sumH" class="vh">まとめ</h2>
   <div class="tiles-row" id="stats"></div>
 </section>
 
+
+
+
+
+<div class="cols">
+<section id="list">
+  <h2>対局の一覧</h2>
+  <div class="tools" id="filt">
+    <label>AIの強さ <select id="fLevel"><option value="">すべて</option></select></label>
+    <label>結果 <select id="fRes"><option value="">すべて</option><option value="win">人の勝ち</option><option value="loss">AIの勝ち</option><option value="draw">引き分け</option></select></label>
+    <label>並び <select id="fSort"><option value="new">新しい順</option><option value="old">古い順</option><option value="diff">人の点差が大きい順</option></select></label>
+    <label id="nameBox" hidden>名前で探す <input id="fName" type="search" maxlength="16" autocomplete="off"></label>
+  </div>
+  <form class="tools" id="jump"><label>番号で開く # <input id="jumpNo" type="number" min="1" inputmode="numeric"></label><button type="submit">再生</button></form>
+  <p class="note" id="count" aria-live="polite"></p>
+  <ol class="rows" id="games"></ol>
+  <nav class="pager" id="pager" aria-label="対局の一覧のページ" hidden>
+    <button type="button" id="pgPrev">← 前の30局</button>
+    <span class="num" id="pgNow"></span>
+    <button type="button" id="pgNext">次の30局 →</button>
+  </nav>
+  <p class="empty" id="empty" hidden>まだ届いた対局はありません。対戦ページで1局指して、終局後の「棋譜を送る」から送ってください。</p>
+  <p class="note" id="loadErr" hidden>対局の一覧を読み込めませんでした。時間をおいて開き直してください。</p>
+</section>
+<div class="side">
 <section id="findings">
-  <h2>研究ノート：人との対局から分かったこと</h2>
+<details class="fold"><summary><h2>研究ノート：人との対局から分かったこと</h2><p class="lead" id="fLead"></p></summary>
+<div class="body">
   <p>届いた対局の人の手を、1手ずつ対戦ページの「強い」AIで採点しています（「ヒント」と同じ採点）。AIの見積もりで<span class="num">3</span>点以上損した手を「悪手」と数え、どんな場面で損しやすいかをまとめます。新しい対局が届くたびに自動で数え直します。AIの見積もりにも誤差があるので、1手ごとの点数は目安です。</p>
   <p class="note" id="fNote"></p>
-  <p class="lead" id="fLead"></p>
   <div class="tiles-row" id="fStats"></div>
   <div id="fBody">
   <h3>悪手の種類（AIの最善手との違い）</h3>
@@ -116,35 +193,20 @@ __NAV__
   <ol class="games" id="fMis"></ol>
   </div>
   <p class="note" id="fMeta"></p>
+</div>
+</details>
 </section>
-
-<section id="list">
-  <h2>対局の一覧</h2>
-  <div class="tools">
-    <label>AIの強さ <select id="fLevel"><option value="">すべて</option></select></label>
-    <label>結果 <select id="fRes"><option value="">すべて</option><option value="win">人の勝ち</option><option value="loss">AIの勝ち</option><option value="draw">引き分け</option></select></label>
-    <label>並び <select id="fSort"><option value="new">新しい順</option><option value="old">古い順</option><option value="diff">人の点差が大きい順</option></select></label>
-  </div>
-  <form class="tools" id="jump"><label>番号で開く # <input id="jumpNo" type="number" min="1" inputmode="numeric"></label><button type="submit">再生</button></form>
-  <p class="note" id="count" aria-live="polite"></p>
-  <ol class="games" id="games"></ol>
-  <nav class="pager" id="pager" aria-label="対局の一覧のページ" hidden>
-    <button type="button" id="pgPrev">← 前の30局</button>
-    <span class="num" id="pgNow"></span>
-    <button type="button" id="pgNext">次の30局 →</button>
-  </nav>
-  <p class="empty" id="empty" hidden>まだ届いた対局はありません。対戦ページで1局指して、終局後の「棋譜を送る」から送ってください。</p>
-  <p class="note" id="loadErr" hidden>対局の一覧を読み込めませんでした。時間をおいて開き直してください。</p>
-</section>
-
 <section id="use">
-  <h2>送ってもらった棋譜の使い道</h2>
+<details class="fold"><summary><h2>送ってもらった棋譜の使い道</h2></summary>
+<div class="body">
   <div class="tiles-row" id="useStats"></div>
   <p>人の手はAIの手と打ち方が違うので、AIがまだ知らない局面を教えてくれます。届いた棋譜の局面は、自己対戦の学習に毎回まぜています。人の手のあとにAIの見積もりが大きく下がった場面（AIが読めていなかった手）は、<a href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/docs/results/human_games.md">弱点レポート</a>（GitHub）にまとめ、AIを直す手がかりにしています。</p>
+</div>
+</details>
 </section>
-
 <section id="data">
-  <h2>データをダウンロードして使う</h2>
+<details class="fold"><summary><h2>データをダウンロードして使う</h2></summary>
+<div class="body">
   <p>集めた棋譜は、誰でもダウンロードして研究や学習に使えます。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です（出典を書けば、営利でも加工しても使えます。表示の例: 「carcassonne-research 人との対局データ（CC BY 4.0）」とこのサイトへのリンク）。</p>
   <div class="next">
     <a href="human_games.json" download>全局をダウンロード（JSON）</a>
@@ -152,10 +214,12 @@ __NAV__
   </div>
   <p class="note">1局の形: <code>v</code> 版（1）、<code>deck</code> 山札の並び（基本セットの最初のタイルを除く71枚、タイルの種類の番号）、<code>moves</code> 指し手 [x, y, 向き, ミープルを置いた場所（−1 は置かない）]、<code>human_seat</code> 人の席（0 先手・1 後手）、<code>level</code> AIの強さ、<code>ai</code> AIの版、<code>coach</code> 初心者モード、<code>hints</code> ヒントの回数、<code>undos</code> 待ったの回数、<code>scores</code> 終局の得点 [先手, 後手]。タイルの種類の番号は <a href="https://github.com/satou-aaaaa/carcassonne-research/blob/main/data/tiles.json">data/tiles.json</a> の並び順（0 から）です。棋譜は消さずに残し、週に一度、控えを別の場所（GitHub の Release）にも取っています。</p>
   <p class="note">送る前に <a href="terms.html">利用規約・データの扱い</a> を読んでください。送った棋譜は公開され、あとから消すことはできません（ハンドルネームだけは、頼めば消せます）。</p>
+</div>
+</details>
 </section>
-
 <section id="how">
-  <h2>対局を送るには・自分の対局を見るには</h2>
+<details class="fold"><summary><h2>対局を送るには・自分の対局を見るには</h2></summary>
+<div class="body">
   <p>対戦ページで1局指し終えると、結果の欄に「規約に同意して送る（アカウント不要）」が出ます。届いた棋譜はルールどおりか確かめてから、毎朝この一覧に足しています。送るのは山札・指し手・得点・AIの強さと、入れたときだけハンドルネームです。ハンドルネームは空欄なら匿名で、入れた対局だけ、この一覧と再生に名前が出ます。</p>
   <p>送るかどうかは自由です。送らなくても、対戦も自分の対局の再生も、これまでどおり使えます。</p>
   <p>自分の対局は、送らなくても対戦ページの「棋譜を再生」から見られます（このブラウザに最近の20局が残ります）。「再生リンクをコピー」で、友だちに見せることもできます。</p>
@@ -164,7 +228,11 @@ __NAV__
     <a href="play.html">AIと対戦する</a>
     <a class="sub" href="ai_tips.html">強いAIに学ぶコツ</a>
   </div>
+</div>
+</details>
 </section>
+</div>
+</div>
 __SUPPORT__
 </div>
 <script>
@@ -181,16 +249,19 @@ __SUPPORT__
   const fmt = n => n.toLocaleString((document.documentElement.lang === "en" ? "en-US" : document.documentElement.lang) + "-u-nu-latn");
   let games = [], page = 0;
   const diff = r => r[2] - r[3];
+  // r[6] は送った人が付けた任意のハンドルネーム（無い局は6要素のまま）。人が書いた文字なので必ずエスケープする
+  const esc = t => String(t).replace(/[&<>"'`]/g, c => "&#" + c.charCodeAt(0) + ";");
   // 同点は引き分けだが、大会ルールと同じく後手の勝ち（対戦ページの winnerSeat と同じ）。r[1] は人の席
   const humanWon = r => diff(r) > 0 || (diff(r) === 0 && r[1] === 1);
   const resOf = r => humanWon(r) ? "win" : "loss";
   const fits = (r, rs) => !rs || (rs === "draw" ? diff(r) === 0 : resOf(r) === rs);
   function draw(keepPage) {
     const lv = $("fLevel").value, rs = $("fRes").value, sort = $("fSort").value;
+    const q = $("fName").value.trim().normalize("NFKC").toLowerCase();
     let list = [];
     for (let i = 0; i < games.length; i++) {
       const r = games[i];
-      if ((!lv || r[0] === lv) && fits(r, rs)) list.push(i);
+      if ((!lv || r[0] === lv) && fits(r, rs) && (!q || (r[6] || "").normalize("NFKC").toLowerCase().includes(q))) list.push(i);
     }
     if (sort === "new") list.reverse();
     else if (sort === "diff") list.sort((a, b) => diff(games[b]) - diff(games[a]) || b - a);
@@ -204,10 +275,13 @@ __SUPPORT__
       const res = humanWon(r) ? "人の勝ち" : "AIの勝ち";
       const tie = d === 0 ? "<br>" + "引き分け（同点のため後手の勝ち）" : "";  // 結果の欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
       const seat = r[1] === 0 ? "人が先手" : "人が後手";
-      html.push(`<li><a href="play.html#replay=${i + 1}"><span class="no">#${i + 1}</span>` +
-        `<span class="sc"><span class="h">人 ${r[2]}</span> − <span class="a">AI ${r[3]}</span></span>` +
+      const nm = r[6] ? `<b>${esc(r[6])}</b>` : `<span class="anon">${"名前なし"}</span>`;
+      html.push(`<li><a href="play.html#replay=${i + 1}">` +
         `<span class="res${humanWon(r) ? " win" : ""}">${res}</span>` +
-        `<span class="meta">AI: ${LEVELS[r[0]] || r[0]}・${seat}・${r[4]}手${tie} <span class="go">▶ 再生</span></span></a></li>`);
+        `<span><span class="top"><span class="who"><span class="no">#${i + 1}</span>${nm}</span>` +
+        `<span class="sc"><span class="h">人 ${r[2]}</span><span class="dash"> − </span><span class="a">AI ${r[3]}</span></span></span>` +
+        `<span class="meta">AI: ${LEVELS[r[0]] || r[0]}・${seat}・${r[4]}手${tie}</span></span>` +
+        `<span class="play" aria-hidden="true">▶</span></a></li>`);
     }
     $("games").innerHTML = html.join("");
     $("count").textContent = !games.length ? "" : !list.length ? "条件に合う対局はありません。" :
@@ -239,11 +313,15 @@ __SUPPORT__
     const pos = games.reduce((s, r) => s + r[4], 0);
     $("useStats").innerHTML = stat(fmt(pos), "学習にまぜている局面") + stat(fmt(n), "弱点探しに使った対局");
     $("jumpNo").max = n;
+    $("nameBox").hidden = !games.some(r => r[6]);
     for (const k of Object.keys(LEVELS)) if (games.some(r => r[0] === k)) {
       const o = document.createElement("option"); o.value = k; o.textContent = LEVELS[k]; $("fLevel").appendChild(o);
     }
   }
-  $("fLevel").onchange = $("fRes").onchange = $("fSort").onchange = () => draw();
+  $("fLevel").onchange = $("fRes").onchange = $("fSort").onchange = $("fName").oninput = () => draw();
+  // 折りたたんだ節へのリンク（#findings など）で開いたときは、その節を開いて見せる
+  const openHash = () => { const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); const d = el && el.querySelector("details.fold"); if (d) { d.open = true; el.scrollIntoView({block: "start"}); } };
+  addEventListener("hashchange", openHash); if (location.hash) openHash();
   // 研究ノート: scripts/human_games.py report が docs/human_findings.json に書く集計（src/carcassonne/human_findings.py）
   const KIND = {C: "都市", R: "道", F: "草原", M: "修道院"};
   const CAT = {

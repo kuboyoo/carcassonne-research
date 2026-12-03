@@ -657,6 +657,7 @@ function englishJoins(text) {
 // MANY 局分のにせものに差し替えて開き、一覧が分けて並ぶこと、番号で開いた局が再生でき、
 // スマホでも ◀ ▶ が盤と同じ1画面に見えることを確かめる（棋譜の本体は届いている1局目を使い回す）
 const MANY = 5000;
+const window_h = (isMobile) => (isMobile ? 844 : 800);
 async function exerciseManyGames(ctx, base, file, isMobile) {
   const problems = [];
   const first = path.join(DOCS, "human_games", "0.json");
@@ -678,7 +679,8 @@ async function exerciseManyGames(ctx, base, file, isMobile) {
     over: document.documentElement.scrollWidth > window.innerWidth + 1,
   }));
   if (g.li > 50) problems.push(`棋譜${MANY}局で一覧に ${g.li} 局を一度に並べている（分けて並べる）`);
-  if (g.height > 20000) problems.push(`棋譜${MANY}局でページの高さが ${g.height}px`);
+  // 1局1行・一覧が先・ほかは畳む作り（2026-12-03）。前は1局のカードが大きく、スマホで約11画面あった
+  if (g.height > 6 * window_h(isMobile)) problems.push(`棋譜${MANY}局でページの高さが ${g.height}px（${(g.height / window_h(isMobile)).toFixed(1)}画面。6画面まで。1局1行・ほかは畳む）`);
   if (g.over) problems.push(`棋譜${MANY}局でページが横にはみ出す`);
   await page.click("#pgNext");
   await page.fill("#jumpNo", String(MANY - 1));
@@ -901,6 +903,12 @@ async function main() {
         for (const w of res.warns.filter((w) => w.includes("高さ 44px 未満"))) problems.push(w);
       // 12px 未満の文字も同じ理由で ✗ にする（残りタイルの ×N・難しさのラベルが 11px のまま残っていた）
       for (const w of res.warns.filter((w) => w.startsWith("12px 未満"))) problems.push(w);
+      // 縦に長すぎるページは △ で知らせる（2026-12-03「みんなの対局」がスマホで約11画面になっていた）。
+      // 8画面を超えたら、一覧＋子ページ・要点が先・詳しくは折りたたみ（page_split.py の作り）を考える
+      if (vp.isMobile) {
+        const H = await page.evaluate(() => document.documentElement.scrollHeight);
+        if (H > 8 * vp.height) res.warns.push(`縦に長い: ${(H / vp.height).toFixed(1)}画面（8画面まで。分ける・畳むを考える）`);
+      }
       const errs = [...new Set([...problems, ...res.errors])];
       const warns = [...new Set(res.warns.filter((w) => !problems.includes(w)))];
       if (fontFails) warns.push(`外のフォント（Google Fonts）の読み込み失敗 ${fontFails} 件（代わりの字で表示。続くなら Google 側を確かめる）`);
