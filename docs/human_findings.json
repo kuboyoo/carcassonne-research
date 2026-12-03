@@ -1,31 +1,31 @@
 {
- "games": 63,
- "human_moves": 2251,
- "human_wins": 28,
- "mean_loss": 1.1,
- "loss_bad_per_game": 18.5,
- "loss_small_per_game": 19.4,
- "bad_moves": 231,
- "bad_per_game": 3.7,
+ "games": 78,
+ "human_moves": 2783,
+ "human_wins": 35,
+ "mean_loss": 1.0,
+ "loss_bad_per_game": 18.0,
+ "loss_small_per_game": 19.3,
+ "bad_moves": 279,
+ "bad_per_game": 3.6,
  "by_cat": {
-  "no_meeple": 120,
-  "extra_meeple": 16,
-  "other_feature": 42,
-  "placement": 53,
+  "no_meeple": 147,
+  "extra_meeple": 19,
+  "other_feature": 49,
+  "placement": 64,
   "unexplored": 0
  },
  "by_phase": {
   "early": {
-   "bad": 16,
-   "moves": 756
+   "bad": 18,
+   "moves": 936
   },
   "middle": {
-   "bad": 79,
-   "moves": 756
+   "bad": 90,
+   "moves": 936
   },
   "late": {
-   "bad": 136,
-   "moves": 739
+   "bad": 171,
+   "moves": 911
   }
  },
  "worst": [
@@ -82,9 +82,9 @@
    "drop": 24.8
   },
   {
-   "game": 16,
+   "game": 65,
    "ply": 69,
-   "drop": 22.5
+   "drop": 23.1
   }
  ],
  "trend": true,
@@ -101,5 +101,5 @@
   "gen1518",
   "gen1726"
  ],
- "updated": "2026-12-01"
+ "updated": "2026-12-02"
 }
