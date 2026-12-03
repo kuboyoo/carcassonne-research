@@ -248,6 +248,9 @@
     if (!Array.isArray(deck) || deck.map(Number).sort((a, b) => a - b).join() !== want) throw new Error("টাইলের স্তূপ মূল খেলার 71টি টাইল নয়");
     return deck.map(Number);
   }
+  // 引いたタイルがどこにも置けないときの棋譜ログ（web/i18n/*/play_local.json に訳がある）
+  const DISCARD_PREDRAW = "আগে টানা টাইলটি কোথাও বসানো যায় না, তাই সেটি বাদ দিয়ে নতুন টাইল টানা হয়েছে";
+  const DISCARD_DRAW = "টানা টাইলটি কোথাও বসানো যায় না, তাই সেটি বাদ দিয়ে নতুন টাইল টানা হয়েছে";
   class LocalGame {
     // deck を渡すと、その山札の並びで始める（棋譜と同じ山札で対局する。渡さなければ seed から作る）
     constructor(seed, humanSeat, level, name, coach, deck = null) {
@@ -344,20 +347,15 @@
         const job = started && started.ply === this.history.length ? started : this.startAiJob();
         started = null;
         const m = await job.promise;
-        const disc = S.sc[C.SC_DISC];
         this.play(m[0], m[1], m[2]);
         const [x, y] = C.xyOf(m[0]);
         this.last_ai = { x, y };
-        // 先引きしたタイルがAIの手のあとで置けなくなったら、捨てて引き直したことを棋譜ログに出す
-        // （AIの手のあとに捨てたタイル＝মানুষの次のタイル。AIのタイルはমানুষの手のあとに引き済み）
-        if (S.sc[C.SC_DISC] > disc && S.sc[C.SC_PL] === this.human_seat)
-          this.events.push({ player: this.human_seat, text: "আগে টানা টাইলটি কোথাও বসানো যায় না, তাই সেটি বাদ দিয়ে নতুন টাইল টানা হয়েছে" });
       }
     }
 
     play(cell, g, piece) {
       const S = this.S, player = S.sc[C.SC_PL], before = [S.sc[C.SC_S0], S.sc[C.SC_S0 + 1]];
-      const [x, y] = C.xyOf(cell);
+      const [x, y] = C.xyOf(cell), disc = S.sc[C.SC_DISC];
       eng.applyMove(S, cell, g, piece);
       this.history.push([cell, g, piece]);
       if (piece >= 0) this.meeples.push({ id: ++this.mid, x, y, piece, player });
@@ -371,6 +369,12 @@
       let text = `${who}: টাইল বসাল, ${put}`;
       if (gain || opp) text += ` / পয়েন্ট ${who} +${gain}` + (opp ? ` প্রতিপক্ষ +${opp}` : "");
       this.events.push({ player, text, x, y, ply: this.history.length });  // ply: この手を指したあとの手数（読みの印を棋譜の行に付ける）
+      // この手のあと次の手番のমানুষが引いたタイルが置けず、捨てて引き直した（公式ルール）ことを棋譜ログに出す。
+      // মানুষの対局でমানুষのタイルなら先引き（AIの番の間に見せたタイル）が置けなくなったということ。終局の残りの捨て札は出さない
+      if (S.sc[C.SC_DISC] > disc && !S.sc[C.SC_OVER]) {
+        const next = S.sc[C.SC_PL];
+        this.events.push({ player: next, text: next === this.human_seat && !this.plays ? DISCARD_PREDRAW : DISCARD_DRAW });
+      }
     }
 
     record() { return gameRecord(C, eng, DATA, this); }

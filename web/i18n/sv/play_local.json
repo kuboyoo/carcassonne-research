@@ -36,6 +36,7 @@
  "先手（赤）": "Först (röd)",
  "後手（青）": "Tvåa (blå)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Brickan du drog i förväg passar ingenstans, så den kastades och en ny drogs",
+ "引いたタイルは置ける場所が無いので捨て、引き直しました": "Den dragna brickan passar ingenstans, så den kastades och en ny drogs",
  "（おすすめ: シャラクソンヌ）": " (förslag från Sharakusonne)",
  "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (förslag från Koedo-kun, eftersom Sharakusonne inte kan köras på den här enheten)"
 }

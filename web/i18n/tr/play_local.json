@@ -36,6 +36,7 @@
  "先手（赤）": "Başlayan (kırmızı)",
  "後手（青）": "İkinci (mavi)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Önceden çektiğiniz karo hiçbir yere konamıyor, bu yüzden atıldı ve yenisi çekildi",
+ "引いたタイルは置ける場所が無いので捨て、引き直しました": "Çekilen karo hiçbir yere konamıyor, bu yüzden atıldı ve yenisi çekildi",
  "（おすすめ: シャラクソンヌ）": " (Sharakusonne önerisi)",
  "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (Koedo-kun önerisi, çünkü Sharakusonne bu cihazda çalışmıyor)"
 }

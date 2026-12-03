@@ -36,6 +36,7 @@
  "先手（赤）": "Eerste (rood)",
  "後手（青）": "Tweede (blauw)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Je vooruit getrokken tegel past nergens en is afgelegd; er is een nieuwe getrokken",
+ "引いたタイルは置ける場所が無いので捨て、引き直しました": "De getrokken tegel past nergens en is afgelegd; er is een nieuwe getrokken",
  "（おすすめ: シャラクソンヌ）": " (voorstel van Sharakusonne)",
  "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (voorstel van Koedo-kun, omdat Sharakusonne niet op dit apparaat werkt)"
 }

@@ -46,7 +46,8 @@ def test_engine_matches_python():
     """同じ山札・同じ着手列で、毎手の合法手・得点・手持ち・予測得点・特徴量が Python 版と一致する。"""
     fast = Fast()
     f = np.zeros(NF)
-    games = run_js({"cmd": "games", "seeds": list(range(8)), "meeple_prob": 0.6})
+    # 48・159 は、置けないタイルを除外して引き直す局面が出る山札（除外の処理も Python と比べる）
+    games = run_js({"cmd": "games", "seeds": [*range(8), 48, 159], "meeple_prob": 0.6})
     n_meeple_moves = 0
     for game in games:
         st = State(game["deck"], TS)
@@ -75,6 +76,7 @@ def test_engine_matches_python():
             assert step["projected"] == st.projected_scores()
         assert st.over
     assert n_meeple_moves > 100  # ミープルを置く手も十分に確かめている
+    assert sum(g["steps"][-1]["snap"]["disc"] for g in games) >= 2  # 除外の局面を実際に通っている
 
 
 def test_next_tile_value_matches_python():
@@ -293,3 +295,18 @@ def test_predraw_shows_the_tile_you_will_get():
             if not s["over"] and s["cur"] is not None:
                 assert s["cur"] == s["next"] or s["discardNote"]
         assert sum(s["next"] is not None for s in steps) >= len(steps) - 2
+
+
+def test_replay_logs_discarded_tile():
+    """置けないタイルを除外して引き直したことを、棋譜ログ（再生）に出す。"""
+    rec = run_js({"cmd": "record", "seeds": [48]})[0]  # 1手目のあとで修道院が置けなくなる山札
+    st = State(rec["deck"], TS)
+    x, y, v, p = rec["moves"][0]
+    st.apply(Move(x, y, v, None if p is None or p < 0 else p))
+    assert st.discarded and not st.over
+    out = run_js({"cmd": "replay", "records": [rec], "ply": 1})["out"][0]
+    assert out["discardNotes"] == [
+        [st.player, "引いたタイルは置ける場所が無いので捨て、引き直しました"]
+    ]
+    out0 = run_js({"cmd": "replay", "records": [rec], "ply": 0})["out"][0]
+    assert out0["discardNotes"] == []

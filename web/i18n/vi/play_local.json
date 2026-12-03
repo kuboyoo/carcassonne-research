@@ -36,6 +36,7 @@
  "先手（赤）": "Đi trước (đỏ)",
  "後手（青）": "Đi sau (xanh)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Mảnh rút trước không đặt được ở đâu, nên đã bỏ đi và rút mảnh khác",
+ "引いたタイルは置ける場所が無いので捨て、引き直しました": "Mảnh vừa rút không đặt được ở đâu, nên đã bỏ đi và rút mảnh khác",
  "（おすすめ: シャラクソンヌ）": " (Sharakusonne gợi ý)",
  "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (Koedo-kun gợi ý, vì Sharakusonne không chạy được trên thiết bị này)"
 }

@@ -36,6 +36,7 @@
  "先手（赤）": "Pirmas (raudonas)",
  "後手（青）": "Antras (mėlynas)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Iš anksto ištrauktos plytelės niekur negalima padėti, todėl ji išmesta ir ištraukta nauja",
+ "引いたタイルは置ける場所が無いので捨て、引き直しました": "Ištrauktos plytelės niekur negalima padėti, todėl ji išmesta ir ištraukta nauja",
  "（おすすめ: シャラクソンヌ）": " (siūlo Sharakusonne)",
  "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (siūlo Koedo-kun, nes Sharakusonne šiame įrenginyje neveikia)"
 }

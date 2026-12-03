@@ -36,6 +36,7 @@
  "先手（赤）": "Primer (vermell)",
  "後手（青）": "Segon (blau)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "La peça robada per endavant no encaixa enlloc: s’ha descartat i se n’ha robat una altra",
+ "引いたタイルは置ける場所が無いので捨て、引き直しました": "La peça robada no encaixa enlloc: s’ha descartat i se n’ha robat una altra",
  "（おすすめ: シャラクソンヌ）": " (suggeriment de Sharakusonne)",
  "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (suggeriment de Koedo-kun, perquè Sharakusonne no funciona en aquest dispositiu)"
 }

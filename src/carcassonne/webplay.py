@@ -312,6 +312,7 @@ class HumanGame:
         st = self.st
         player, tile = st.player, st.current
         before = list(st.scores)
+        disc = len(st.discarded)
         st.apply(move)
         self.moves.append([player, move.x, move.y, tile, move.variant, move.piece])
         if move.piece is not None:
@@ -340,6 +341,14 @@ class HumanGame:
         if gain or opp:
             text += f" ／ 得点 {who}+{gain}" + (f" 相手+{opp}" if opp else "")
         self.events.append({"player": player, "text": text, "x": move.x, "y": move.y})
+        # 次の手番の人が引いたタイルが置けず、捨てて引き直した（web/play_local.js の play と同じ）
+        if len(st.discarded) > disc and not st.over:
+            text = (
+                "先引きしたタイルは置ける場所が無いので捨て、引き直しました"
+                if st.player == self.human_seat
+                else "引いたタイルは置ける場所が無いので捨て、引き直しました"
+            )
+            self.events.append({"player": st.player, "text": text})
 
     # ---- 記録 ------------------------------------------------------------
 

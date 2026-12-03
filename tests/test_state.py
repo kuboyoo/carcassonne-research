@@ -106,11 +106,48 @@ def test_farmer_scores_three_per_completed_city_at_end():
     assert st.scores == [3, 0]
 
 
-def test_unplaceable_tile_is_discarded():
-    # 開始タイル周囲を全部囲ってから、置けないタイルを引かせる状況は作りにくいので、
-    # 山札が空になれば終局することを確認する
+def test_empty_deck_ends_game():
     st = State([])
     assert st.over and st.current is None
+
+
+def test_unplaceable_tile_is_discarded_and_redrawn():
+    """公式ルール: 引いたタイルがどこにも置けなければ、除外して引き直す（続けて置けなければ何枚でも）。
+    開始タイルの草原の辺を3辺都市のタイルでふさぐと、四方が草原の修道院はどこにも置けない。"""
+    city3, chapel, other = TS.index["city_bottom_grass"], TS.index["chapel"], 5
+    st = State([city3, chapel, chapel, other], TS)
+    assert st.current == city3
+    v = TS.types[city3].variants[1]
+    assert v.edges == ("F", "C", "C", "C")
+    st.apply(Move(0, -1, 1, None))  # 開始タイルの草原側に置き、空いた辺は都市と道だけになる
+    assert st.discarded == [chapel, chapel]  # 2枚続けて置けないので2枚とも除外
+    assert st.current == other and st.draw_pos == 4  # 置けるタイルを引き直した
+    assert st.player == 1 and not st.over  # 手番は普通に相手へ移る
+    assert not st._has_placement(chapel)
+    rem = st.remaining_counts()
+    assert rem[chapel] == TS.types[chapel].count - 2  # 除外したタイルは残り枚数からも消える
+
+
+def test_unplaceable_last_tiles_end_the_game():
+    """山札の最後の何枚かが置けなければ、除外したうえで終局する。"""
+    city3, chapel = TS.index["city_bottom_grass"], TS.index["chapel"]
+    st = State([city3, chapel], TS)
+    st.apply(Move(0, -1, 1, None))
+    assert st.discarded == [chapel] and st.over and st.current is None
+
+
+@pytest.mark.parametrize("seed", range(60))
+def test_every_discard_really_had_no_place(seed):
+    """ランダムな対局で、除外されたタイルはそのときどこにも置けず、引き直したタイルは置ける。"""
+    rng = random.Random(seed)
+    st = State.new_game(seed)
+    while not st.over:
+        n = len(st.discarded)
+        st.apply(rng.choice(st.legal_moves()))
+        for t in st.discarded[n:]:
+            assert not st._has_placement(t)
+        if not st.over:
+            assert st.current == st.deck[st.draw_pos - 1] and st.legal_moves()
 
 
 @pytest.mark.parametrize("seed", range(20))

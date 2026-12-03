@@ -90,6 +90,7 @@ if (args.cmd === "games") {
         const va = args.analyze ? await LOCAL_API("/api/replay_analyze", { ply: args.ply }) : null;
         const v1 = await LOCAL_API("/api/replay_goto", { ply: 9999 });
         out.push({ mid: { board: v0.board.length, replay: v0.replay, over: v0.over, placements: v0.placements.length },
+          discardNotes: v0.events.filter(e => e.text.includes("置ける場所が無いので捨て")).map(e => [e.player, e.text]),
           end: { scores: v1.scores, over: v1.over, total: v1.replay.total, curve: v1.replay.curve },
           analysis: va && { a: va.replay.analysis, coach: va.last_coach } });
       } catch (e) { out.push({ error: e.message }); }
