@@ -156,5 +156,10 @@ for (const c of combos) {
     console.log(`${path.relative(ROOT, out)}（みんなの対局 ${c.game} 局目の盤）`);
   }
 }
+// 絵に描いた文言の写し。web/share_cards.json の文言を変えて絵を作り直し忘れると tests/test_share_cards.py が止める
+fs.writeFileSync(
+  path.join(DOCS, "share", "cards_text.json"),
+  JSON.stringify({ results: SPEC.results, levels: SPEC.levels, text: SPEC.text }, null, 1) + "\n",
+);
 await browser.close();
 server.close();

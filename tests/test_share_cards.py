@@ -74,3 +74,14 @@ def test_play_page_picks_same_result():
     )
     out = subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout
     assert json.loads(out) == [[play_result_of(d, s) for d in range(-60, 61)] for s in (0, 1)]
+
+
+def test_card_images_were_made_from_the_current_text():
+    """絵の文言（web/share_cards.json）を変えたら、絵も作り直す（node scripts/make_share_cards.mjs）。
+
+    絵は手で作り直すもので build_pages.py では作られないため、文言だけ直して絵が古いまま残ったことがある（#383 の綴りの修正）。
+    """
+    drawn = json.loads((DOCS / "share" / "cards_text.json").read_text(encoding="utf-8"))
+    assert drawn == {k: SPEC[k] for k in ("results", "levels", "text")}, (
+        "web/share_cards.json の文言が絵と違う。node scripts/make_share_cards.mjs で絵を作り直す"
+    )
