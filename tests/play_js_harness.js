@@ -14,12 +14,13 @@
 // review: 初心者モードで対局（ランダムに指し、途中で待ったを1回）して終局まで進め、終局の振り返り（view.review）と各手の手番
 // nnue:   NNUE 風の評価（args.nn のJSONファイル）で、ランダムに進めた局面の評価値（両視点）と選び直しの値
 // egcap:  時間の上限つきの終盤読み切り（endgameBest の budgetMs）が、時間切れでも合法な手を返すか
+// why:    最強設定の解析で選んだ手を指しながら、各手の理由（moveWhy）と、その手で実際に入った点（自分・相手）
 "use strict";
 const path = require("path");
 const DOCS = path.join(__dirname, "..", "docs");
 const C = require(path.join(DOCS, "carcassonne_engine.js"));
 const DATA = require(path.join(DOCS, "play_data.js"));
-const { aiMove, gameRecord } = require(path.join(DOCS, "play_local.js"));
+const { aiMove, gameRecord, moveWhy, analyzeMoves } = require(path.join(DOCS, "play_local.js"));
 
 const eng = new C.Engine(DATA.tables);
 const args = JSON.parse(process.argv[2]);
@@ -277,6 +278,21 @@ if (args.cmd === "games") {
     const t = Date.now();
     const [m] = eng.endgameBest(S, prefer, args.budget);
     out.push({ legal: legal.has(m.join(",")), timedOut: eng.egTimedOut, ms: Date.now() - t });
+  }
+  console.log(JSON.stringify(out));
+}
+if (args.cmd === "why") {
+  const out = [];
+  for (const seed of args.seeds) {
+    const S = eng.newGame(eng.shuffledDeck(seed));
+    for (let k = 0; !S.sc[C.SC_OVER] && k < args.plies; k++) {
+      const opts = analyzeMoves(eng, DATA, S, seed * 1000 + k), b = opts[0], me = S.sc[C.SC_PL];
+      const why = moveWhy(eng, C, S, opts, [b.cell, b.g, b.piece]);
+      const missing = moveWhy(eng, C, S, opts, [-1, b.g, b.piece]);  // 候補に無い手には理由を出さない
+      const before = [S.sc[C.SC_S0 + me], S.sc[C.SC_S0 + 1 - me]];
+      eng.applyMove(S, b.cell, b.g, b.piece);
+      out.push({ why, missing, gain: S.sc[C.SC_S0 + me] - before[0], opp: S.sc[C.SC_S0 + 1 - me] - before[1], piece: b.piece });
+    }
   }
   console.log(JSON.stringify(out));
 }

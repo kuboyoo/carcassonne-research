@@ -322,5 +322,6 @@
  "公開先：": "Publicē lapā: ",
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Pēc nosūtīšanas nevar izdzēst",
- "送る内容・使い道をくわしく": "Ko sūta un kam to izmanto"
+ "送る内容・使い道をくわしく": "Ko sūta un kam to izmanto",
+ "理由: ${a.why}": "Kāpēc: ${a.why}"
 }

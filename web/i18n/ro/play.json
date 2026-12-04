@@ -322,5 +322,6 @@
  "公開先：": "Publicată pe: ",
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Nu mai poate fi ștearsă după trimitere",
- "送る内容・使い道をくわしく": "Ce se trimite și la ce folosește"
+ "送る内容・使い道をくわしく": "Ce se trimite și la ce folosește",
+ "理由: ${a.why}": "De ce: ${a.why}"
 }

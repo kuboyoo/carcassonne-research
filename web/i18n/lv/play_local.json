@@ -38,5 +38,20 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Iepriekš izvilkto lauciņu nekur nevar novietot, tāpēc tas izmests un izvilkts jauns",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "Izvilkto lauciņu nekur nevar novietot, tāpēc tas izmests un izvilkts jauns",
  "（おすすめ: シャラクソンヌ）": " (iesaka Sharakussonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (iesaka Koedo-kun, jo Sharakussonne šajā ierīcē nedarbojas)"
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (iesaka Koedo-kun, jo Sharakussonne šajā ierīcē nedarbojas)",
+ "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Pabeigts: ${K(f.closed[0])} un ${K(f.closed[1])} (+${f.gain} punkti). ",
+ "${K(f.closed[0])}を完成させて${f.gain}点。": "Pabeigts: ${K(f.closed[0])} (+${f.gain} punkti). ",
+ "相手の${K(f.share.k)}を乗っ取る。": "Pārņem pretinieka objektu: ${K(f.share.k)}. ",
+ "相手の${K(f.share.k)}に並び、点を分け合う。": "Neizšķirts pretinieka objektā (${K(f.share.k)}): punktus saņem abi. ",
+ "${K(f.meeple)}にミープルを置く。": "Sekotājs novietots: ${K(f.meeple)}. ",
+ "自分の${K(f.grow)}を広げる。": "Paplašina savu objektu: ${K(f.grow)}. ",
+ "タイルだけ置き、ミープルは温存する。": "Izliek tikai lauciņu un patur sekotājus rezervē. ",
+ "（相手にも${f.opp}点）": "(pretinieks +${f.opp}) ",
+ "残りを最後まで読むと、勝つ確率${Math.round(mine.win * 100)}%の手。": "Izrēķināts līdz beigām: uzvaras iespēja ${Math.round(mine.win * 100)}%.",
+ "すぐ${gg}点入る手より、先を見ると約${pts(mine.diff - greedy.diff)}点よい見込み。": "Ilgtermiņā apmēram par ${pts(mine.diff - greedy.diff)} punktiem labāk nekā gājiens, kas uzreiz dod ${gg}.",
+ "ここでミープルを置くより、温存したほうが約${d}点よい見込み。": "Paturēt sekotāju ir apmēram par ${d} punktiem labāk nekā likt to šeit.",
+ "ミープルを置かない場合より約${d}点よい見込み。": "Apmēram par ${d} punktiem labāk nekā nelikt sekotāju.",
+ "次によい手より約${d}点よい見込み。": "Apmēram par ${d} punktiem labāk nekā otrs labākais gājiens.",
+ "ほかの手とほぼ同じ評価で、迷うところ。": "Novērtēts gandrīz tāpat kā citi gājieni – cieša izvēle.",
+ "AIの考え: ${why}": "MI doma: ${why}"
 }

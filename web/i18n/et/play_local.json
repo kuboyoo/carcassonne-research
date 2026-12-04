@@ -38,5 +38,20 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Ette tõmmatud plaat ei sobi kuhugi, nii et see visati ära ja tõmmati uus",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "Tõmmatud plaat ei sobi kuhugi, nii et see visati ära ja tõmmati uus",
  "（おすすめ: シャラクソンヌ）": " (soovitab Sharakussonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (soovitab Koedo-kun, sest Sharakussonne ei tööta selles seadmes)"
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (soovitab Koedo-kun, sest Sharakussonne ei tööta selles seadmes)",
+ "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Valmis: ${K(f.closed[0])} ja ${K(f.closed[1])} (+${f.gain} punkti). ",
+ "${K(f.closed[0])}を完成させて${f.gain}点。": "Valmis: ${K(f.closed[0])} (+${f.gain} punkti). ",
+ "相手の${K(f.share.k)}を乗っ取る。": "Võtab üle vastase ala: ${K(f.share.k)}. ",
+ "相手の${K(f.share.k)}に並び、点を分け合う。": "Viik vastase alal (${K(f.share.k)}): mõlemad saavad punkte. ",
+ "${K(f.meeple)}にミープルを置く。": "Nupp pandud: ${K(f.meeple)}. ",
+ "自分の${K(f.grow)}を広げる。": "Laiendab oma ala: ${K(f.grow)}. ",
+ "タイルだけ置き、ミープルは温存する。": "Paneb ainult plaadi ja hoiab nupud varus. ",
+ "（相手にも${f.opp}点）": "(vastane +${f.opp}) ",
+ "残りを最後まで読むと、勝つ確率${Math.round(mine.win * 100)}%の手。": "Lõpuni läbi arvutatud: võidu tõenäosus ${Math.round(mine.win * 100)}%.",
+ "すぐ${gg}点入る手より、先を見ると約${pts(mine.diff - greedy.diff)}点よい見込み。": "Pikemas plaanis umbes ${pts(mine.diff - greedy.diff)} punkti parem kui käik, mis annab kohe ${gg}.",
+ "ここでミープルを置くより、温存したほうが約${d}点よい見込み。": "Nupu hoidmine on umbes ${d} punkti parem kui selle siia panemine.",
+ "ミープルを置かない場合より約${d}点よい見込み。": "Umbes ${d} punkti parem kui nuppu mitte panna.",
+ "次によい手より約${d}点よい見込み。": "Umbes ${d} punkti parem kui paremuselt teine käik.",
+ "ほかの手とほぼ同じ評価で、迷うところ。": "Hinnatud umbes sama heaks kui teised käigud – napp valik.",
+ "AIの考え: ${why}": "TI mõte: ${why}"
 }

@@ -38,5 +38,20 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Brickan du drog i förväg passar ingenstans, så den kastades och en ny drogs",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "Den dragna brickan passar ingenstans, så den kastades och en ny drogs",
  "（おすすめ: シャラクソンヌ）": " (förslag från Sharakussonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (förslag från Koedo-kun, eftersom Sharakussonne inte kan köras på den här enheten)"
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (förslag från Koedo-kun, eftersom Sharakussonne inte kan köras på den här enheten)",
+ "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Avslutat: ${K(f.closed[0])} och ${K(f.closed[1])} (+${f.gain} poäng). ",
+ "${K(f.closed[0])}を完成させて${f.gain}点。": "Avslutat: ${K(f.closed[0])} (+${f.gain} poäng). ",
+ "相手の${K(f.share.k)}を乗っ取る。": "Tar över ett av motståndarens element: ${K(f.share.k)}. ",
+ "相手の${K(f.share.k)}に並び、点を分け合う。": "Lika i ett av motståndarens element (${K(f.share.k)}): båda får poäng. ",
+ "${K(f.meeple)}にミープルを置く。": "Meeple placerad på: ${K(f.meeple)}. ",
+ "自分の${K(f.grow)}を広げる。": "Bygger ut ett eget element: ${K(f.grow)}. ",
+ "タイルだけ置き、ミープルは温存する。": "Lägger bara brickan och sparar sina meeples. ",
+ "（相手にも${f.opp}点）": "(motståndaren +${f.opp}) ",
+ "残りを最後まで読むと、勝つ確率${Math.round(mine.win * 100)}%の手。": "Beräknat till slutet: ${Math.round(mine.win * 100)} % chans att vinna.",
+ "すぐ${gg}点入る手より、先を見ると約${pts(mine.diff - greedy.diff)}点よい見込み。": "På sikt cirka ${pts(mine.diff - greedy.diff)} poäng bättre än ett drag som ger ${gg} direkt.",
+ "ここでミープルを置くより、温存したほうが約${d}点よい見込み。": "Att spara meeplen är cirka ${d} poäng bättre än att placera den här.",
+ "ミープルを置かない場合より約${d}点よい見込み。": "Cirka ${d} poäng bättre än att inte placera någon meeple.",
+ "次によい手より約${d}点よい見込み。": "Cirka ${d} poäng bättre än det näst bästa draget.",
+ "ほかの手とほぼ同じ評価で、迷うところ。": "Bedöms ungefär som andra drag – ett jämnt val.",
+ "AIの考え: ${why}": "AI:ns tanke: ${why}"
 }

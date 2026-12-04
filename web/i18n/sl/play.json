@@ -322,5 +322,6 @@
  "公開先：": "Objavljeno na: ",
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Po pošiljanju je ni mogoče odstraniti",
- "送る内容・使い道をくわしく": "Kaj se pošlje in za kaj se uporabi"
+ "送る内容・使い道をくわしく": "Kaj se pošlje in za kaj se uporabi",
+ "理由: ${a.why}": "Zakaj: ${a.why}"
 }

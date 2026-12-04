@@ -322,5 +322,6 @@
  "公開先：": "Zverejnené na: ",
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Po odoslaní ju nemožno vymazať",
- "送る内容・使い道をくわしく": "Čo sa odosiela a na čo"
+ "送る内容・使い道をくわしく": "Čo sa odosiela a na čo",
+ "理由: ${a.why}": "Prečo: ${a.why}"
 }

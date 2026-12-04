@@ -38,5 +38,20 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Kartu taženou předem nelze nikam položit, proto byla odložena a tažena nová",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "Taženou kartu nelze nikam položit, proto byla odložena a tažena nová",
  "（おすすめ: シャラクソンヌ）": " (doporučuje Sharakussonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (doporučuje Koedo-kun, protože Sharakussonne na tomto zařízení nejde spustit)"
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (doporučuje Koedo-kun, protože Sharakussonne na tomto zařízení nejde spustit)",
+ "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Uzavřeno: ${K(f.closed[0])} a ${K(f.closed[1])} (+${f.gain} bodů). ",
+ "${K(f.closed[0])}を完成させて${f.gain}点。": "Uzavřeno: ${K(f.closed[0])} (+${f.gain} bodů). ",
+ "相手の${K(f.share.k)}を乗っ取る。": "Přebírá soupeřovu stavbu: ${K(f.share.k)}. ",
+ "相手の${K(f.share.k)}に並び、点を分け合う。": "Remíza v soupeřově stavbě (${K(f.share.k)}): body dostanou oba. ",
+ "${K(f.meeple)}にミープルを置く。": "Figurka umístěna: ${K(f.meeple)}. ",
+ "自分の${K(f.grow)}を広げる。": "Rozšiřuje vlastní stavbu: ${K(f.grow)}. ",
+ "タイルだけ置き、ミープルは温存する。": "Pokládá jen kartu a šetří figurky. ",
+ "（相手にも${f.opp}点）": "(soupeř +${f.opp}) ",
+ "残りを最後まで読むと、勝つ確率${Math.round(mine.win * 100)}%の手。": "Spočítáno až do konce: šance na výhru ${Math.round(mine.win * 100)} %.",
+ "すぐ${gg}点入る手より、先を見ると約${pts(mine.diff - greedy.diff)}点よい見込み。": "Z dlouhodobého pohledu asi o ${pts(mine.diff - greedy.diff)} bodů lepší než tah, který hned dá ${gg}.",
+ "ここでミープルを置くより、温存したほうが約${d}点よい見込み。": "Ponechat si figurku je asi o ${d} bodů lepší než ji sem umístit.",
+ "ミープルを置かない場合より約${d}点よい見込み。": "Asi o ${d} bodů lepší než bez figurky.",
+ "次によい手より約${d}点よい見込み。": "Asi o ${d} bodů lepší než druhý nejlepší tah.",
+ "ほかの手とほぼ同じ評価で、迷うところ。": "Hodnoceno skoro stejně jako jiné tahy – těsná volba.",
+ "AIの考え: ${why}": "Úvaha AI: ${why}"
 }

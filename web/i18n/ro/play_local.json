@@ -38,5 +38,20 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Plăcuța trasă în avans nu se potrivește nicăieri, așa că a fost aruncată și s-a tras alta",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "Plăcuța trasă nu se potrivește nicăieri, așa că a fost aruncată și s-a tras alta",
  "（おすすめ: シャラクソンヌ）": " (sugestia lui Sharakussonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (sugestia lui Koedo-kun, deoarece Sharakussonne nu rulează pe acest dispozitiv)"
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (sugestia lui Koedo-kun, deoarece Sharakussonne nu rulează pe acest dispozitiv)",
+ "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Terminat: ${K(f.closed[0])} și ${K(f.closed[1])} (+${f.gain} puncte). ",
+ "${K(f.closed[0])}を完成させて${f.gain}点。": "Terminat: ${K(f.closed[0])} (+${f.gain} puncte). ",
+ "相手の${K(f.share.k)}を乗っ取る。": "Preia o zonă a adversarului: ${K(f.share.k)}. ",
+ "相手の${K(f.share.k)}に並び、点を分け合う。": "Egalitate într-o zonă a adversarului (${K(f.share.k)}): punctează amândoi. ",
+ "${K(f.meeple)}にミープルを置く。": "Omuleț pus pe: ${K(f.meeple)}. ",
+ "自分の${K(f.grow)}を広げる。": "Extinde o zonă proprie: ${K(f.grow)}. ",
+ "タイルだけ置き、ミープルは温存する。": "Pune doar plăcuța și păstrează omuleții. ",
+ "（相手にも${f.opp}点）": "(adversar +${f.opp}) ",
+ "残りを最後まで読むと、勝つ確率${Math.round(mine.win * 100)}%の手。": "Calculat până la capăt: ${Math.round(mine.win * 100)}% șanse de câștig.",
+ "すぐ${gg}点入る手より、先を見ると約${pts(mine.diff - greedy.diff)}点よい見込み。": "Pe termen lung, cu circa ${pts(mine.diff - greedy.diff)} puncte mai bună decât o mutare care aduce imediat ${gg}.",
+ "ここでミープルを置くより、温存したほうが約${d}点よい見込み。": "Păstrarea omulețului e cu circa ${d} puncte mai bună decât punerea lui aici.",
+ "ミープルを置かない場合より約${d}点よい見込み。": "Cu circa ${d} puncte mai bună decât fără omuleț.",
+ "次によい手より約${d}点よい見込み。": "Cu circa ${d} puncte mai bună decât a doua cea mai bună mutare.",
+ "ほかの手とほぼ同じ評価で、迷うところ。": "Evaluată aproape la fel ca alte mutări – alegere strânsă.",
+ "AIの考え: ${why}": "Gândul AI-ului: ${why}"
 }

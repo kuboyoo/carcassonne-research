@@ -322,5 +322,6 @@
  "公開先：": "Publiceras på: ",
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Kan inte tas bort efter att det skickats",
- "送る内容・使い道をくわしく": "Vad som skickas och vad det används till"
+ "送る内容・使い道をくわしく": "Vad som skickas och vad det används till",
+ "理由: ${a.why}": "Varför: ${a.why}"
 }

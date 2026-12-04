@@ -38,5 +38,20 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Ubin yang diambil lebih awal tidak muat di mana pun, jadi dibuang dan diambil yang baru",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "Ubin yang diambil tidak muat di mana pun, jadi dibuang dan diambil yang baru",
  "（おすすめ: シャラクソンヌ）": " (saran Sharakussonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (saran Koedo-kun, karena Sharakussonne tidak bisa berjalan di perangkat ini)"
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (saran Koedo-kun, karena Sharakussonne tidak bisa berjalan di perangkat ini)",
+ "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Selesai: ${K(f.closed[0])} dan ${K(f.closed[1])} (+${f.gain} poin). ",
+ "${K(f.closed[0])}を完成させて${f.gain}点。": "Selesai: ${K(f.closed[0])} (+${f.gain} poin). ",
+ "相手の${K(f.share.k)}を乗っ取る。": "Merebut area lawan: ${K(f.share.k)}. ",
+ "相手の${K(f.share.k)}に並び、点を分け合う。": "Seri di area lawan (${K(f.share.k)}): keduanya dapat poin. ",
+ "${K(f.meeple)}にミープルを置く。": "Meeple ditaruh di: ${K(f.meeple)}. ",
+ "自分の${K(f.grow)}を広げる。": "Memperluas area sendiri: ${K(f.grow)}. ",
+ "タイルだけ置き、ミープルは温存する。": "Hanya menaruh ubin dan menyimpan meeple. ",
+ "（相手にも${f.opp}点）": "(lawan +${f.opp}) ",
+ "残りを最後まで読むと、勝つ確率${Math.round(mine.win * 100)}%の手。": "Dihitung sampai akhir: peluang menang ${Math.round(mine.win * 100)}%.",
+ "すぐ${gg}点入る手より、先を見ると約${pts(mine.diff - greedy.diff)}点よい見込み。": "Untuk jangka panjang, sekitar ${pts(mine.diff - greedy.diff)} poin lebih baik daripada langkah yang langsung memberi ${gg}.",
+ "ここでミープルを置くより、温存したほうが約${d}点よい見込み。": "Menyimpan meeple sekitar ${d} poin lebih baik daripada menaruhnya di sini.",
+ "ミープルを置かない場合より約${d}点よい見込み。": "Sekitar ${d} poin lebih baik daripada tidak menaruh meeple.",
+ "次によい手より約${d}点よい見込み。": "Sekitar ${d} poin lebih baik daripada langkah terbaik kedua.",
+ "ほかの手とほぼ同じ評価で、迷うところ。": "Nilainya hampir sama dengan langkah lain; pilihan yang ketat.",
+ "AIの考え: ${why}": "Pemikiran AI: ${why}"
 }

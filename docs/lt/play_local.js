@@ -57,6 +57,117 @@
     return aiMove(eng, data, S, job.level, job.seed);
   }
 
+  // ---- 手の理由（なぜこの手か。docs/PLAY_DEEP.md「手の理由」） ------------------------------
+  // 1文目は盤で起きた事実（完成させた地物と点・相手の地物への合流・ミープル）、2文目はAIが探索で比べた候補手との評価の差。
+  // 評価の差はAIが実際に読んだ手（opts。analyze と同じ形 [{ cell, g, piece, visits, diff }]）どうしでだけ書き、
+  // 読みの浅い手（訪問が少ない）とは比べない。played の手が opts に無ければ理由は出さない（null）
+  const KIND_OF = ["C", "R", "F", "M"];  // エンジンの pkind（0 miestas・1 kelias・2 laukas・3 vienuolynas）
+  const WHY_MIN_VISITS = 4, WHY_MIN_SHARE = 0.05;
+  // 置く前の局面 S で、cell に g の向きで置いたときに断片 pi がつながる既存の地物の根（Engine.pieceFree と同じたどり方）
+  function oldRoots(eng, C, S, cell, g, pi) {
+    const P = eng.P, out = new Set(), D = [1, C.G, -1, -C.G], k = eng.pkind[g * P + pi];
+    if (k === 3) return out;
+    if (k <= 1) {
+      const sides = eng.psides[g * P + pi];
+      for (let s = 0; s < 4; s++) {
+        if (!((sides >> s) & 1)) continue;
+        const nt = S.grid[cell + D[s]] - 1;
+        if (nt >= 0) out.add(C.find(S.parent, nt * P + eng.sidepc[S.tg[nt] * 4 + (s + 2) % 4]));
+      }
+      return out;
+    }
+    const halves = eng.phalves[g * P + pi];
+    for (let hh = 0; hh < 8; hh++) {
+      if (!((halves >> hh) & 1)) continue;
+      const s = hh >> 1, h = hh & 1, nt = S.grid[cell + D[s]] - 1;
+      if (nt < 0) continue;
+      const fp = eng.halfpc[S.tg[nt] * 8 + ((s + 2) % 4) * 2 + 1 - h];
+      if (fp >= 0) out.add(C.find(S.parent, nt * P + fp));
+    }
+    return out;
+  }
+  // 手を指したときに盤で起きること: { gain, opp: 自分・相手に今入る点, closed: 自分が点を取る完成した地物の種類,
+  //   share: 相手の地物に合流して { k, lead: 自分が多いか同数か }, grow: 自分の地物を広げた種類, meeple: ミープルを置いた種類 }
+  function moveFacts(eng, C, S, cell, g, piece) {
+    const P = eng.P, me = S.sc[C.SC_PL], W = C.copyState(S);
+    eng.placeTile(W, cell, g);
+    const base = (W.grid[cell] - 1) * P;
+    if (piece >= 0) W.meep[C.find(W.parent, base + piece) * 2 + me]++;
+    const f = { gain: 0, opp: 0, closed: [], share: null, grow: null, meeple: piece >= 0 ? KIND_OF[eng.pkind[g * P + piece]] : null };
+    const seen = new Set();
+    for (let i = 0; i < eng.npc[g]; i++) {
+      const r = C.find(W.parent, base + i), k = eng.pkind[g * P + i];
+      if (seen.has(r) || k === 3) continue;
+      seen.add(r);
+      const mm = W.meep[r * 2 + me], mo = W.meep[r * 2 + 1 - me];
+      if (k <= 1 && W.opn[r] === 0) { if (mm > 0 && mm >= mo && !f.closed.includes(KIND_OF[k])) f.closed.push(KIND_OF[k]); continue; }
+      const old = Array.from(oldRoots(eng, C, S, cell, g, i));
+      const had = (r0, p) => S.meep[r0 * 2 + p] > 0;
+      // 自分だけの地物と相手だけの地物を、この手でつないだ（置く前から両方いた地物を伸ばしただけのときは書かない）
+      if (!f.share && mm > 0 && mo > 0 && mm >= mo && old.some(r0 => had(r0, 1 - me) && !had(r0, me)) && !old.some(r0 => had(r0, me) && had(r0, 1 - me))) {
+        f.share = { k: KIND_OF[k], lead: mm > mo };
+      } else if (!f.grow && mo === 0 && old.some(r0 => had(r0, me))) f.grow = KIND_OF[k];
+    }
+    // vienuolynas（この手で周りが埋まった、自分のミープルのいるvienuolynas）
+    for (let dx = -1; dx <= 1; dx++) {
+      for (let dy = -1; dy <= 1; dy++) {
+        const c = cell + dx * C.G + dy, nt = W.grid[c] - 1;
+        if (nt < 0) continue;
+        const mp = eng.mpiece[W.tg[nt]];
+        if (mp < 0) continue;
+        const r = C.find(W.parent, nt * P + mp);
+        if (W.meep[r * 2 + me] > 0 && eng.surrounded(W, c) && !f.closed.includes("M")) f.closed.push("M");
+      }
+    }
+    eng.scoreAfterPlacement(W, cell, g);
+    f.gain = W.sc[C.SC_S0 + me] - S.sc[C.SC_S0 + me];
+    f.opp = W.sc[C.SC_S0 + 1 - me] - S.sc[C.SC_S0 + 1 - me];
+    if (!f.gain) f.closed = [];
+    return f;
+  }
+  function factText(f) {
+    const K = c => KIND_JA[c];
+    let t;
+    if (f.gain > 0 && f.closed.length > 1) t = `Užbaigta: ${K(f.closed[0])} ir ${K(f.closed[1])} (+${f.gain} taškai). `;
+    else if (f.gain > 0 && f.closed.length) t = `Užbaigta: ${K(f.closed[0])} (+${f.gain} taškai). `;
+    else if (f.share && f.share.lead) t = `Perima varžovo objektą: ${K(f.share.k)}. `;
+    else if (f.share) t = `Lygiosios varžovo objekte (${K(f.share.k)}): taškus gauna abu. `;
+    else if (f.meeple) t = `Žmogeliukas padėtas: ${K(f.meeple)}. `;
+    else if (f.grow) t = `Išplečia savo objektą: ${K(f.grow)}. `;
+    else t = "Padeda tik plytelę ir pasilieka žmogeliukus. ";
+    if (f.opp > 0) t += `(varžovas +${f.opp}) `;
+    return t;
+  }
+  // 理由の文（無ければ null）。S は手の前の局面、played は [マス, 向きID, 断片]
+  function moveWhy(eng, C, S, opts, played) {
+    if (!Array.isArray(opts) || !opts.length) return null;
+    const [cell, g, piece] = played, same = o => o.cell === cell && o.g === g && o.piece === piece;
+    const mine = opts.find(same);
+    if (!mine) return null;
+    const facts = moveFacts(eng, C, S, cell, g, piece);
+    let t = factText(facts);
+    if (mine.exact) return t + `Apskaičiuota iki galo: tikimybė laimėti ${Math.round(mine.win * 100)} %.`;
+    const floor = Math.max(WHY_MIN_VISITS, WHY_MIN_SHARE * mine.visits);
+    const alts = opts.filter(o => !same(o) && !o.exact && o.visits >= floor);
+    if (!alts.length) return t;
+    const pts = d => Math.round(d);
+    // 今すぐの点がこの手より多い手（先を見て、それを選ばなかった）
+    let greedy = null, gg = facts.gain;
+    for (const o of alts) {
+      const e = moveFacts(eng, C, S, o.cell, o.g, o.piece).gain;
+      if (e > gg) { gg = e; greedy = o; }
+    }
+    if (greedy && pts(mine.diff - greedy.diff) >= 1) return t + `Žvelgiant toliau, apie ${pts(mine.diff - greedy.diff)} taškų geriau nei ėjimas, iškart duodantis ${gg}.`;
+    // 同じ置き方でミープルの置く・置かないを変えた手
+    const flip = alts.filter(o => o.cell === cell && o.g === g && (o.piece < 0) !== (piece < 0)).sort((a, b) => b.diff - a.diff)[0];
+    if (flip && pts(mine.diff - flip.diff) >= 1) {
+      const d = pts(mine.diff - flip.diff);
+      return t + (piece < 0 ? `Pasilikti žmogeliuką yra apie ${d} taškų geriau nei jį čia padėti.` : `Apie ${d} taškų geriau nei nedėti žmogeliuko.`);
+    }
+    const next = alts.slice().sort((a, b) => b.diff - a.diff)[0], d = pts(mine.diff - next.diff);
+    return t + (d >= 1 ? `Apie ${d} taškų geriau nei antras geriausias ėjimas.` : "Įvertinta beveik taip pat kaip kiti ėjimai – sunkus pasirinkimas.");
+  }
+
   // 終局した対局の棋譜（研究用に送ってもらう形。src/carcassonne/human_games.py が検査して読む）。
   // C は Carcassonne（エンジンの定数）、g は LocalGame（deck・history・S・human_seat など）。名前は入れない
   function gameRecord(C, eng, data, g) {
@@ -76,7 +187,7 @@
   }
 
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { aiMove, analyzeMoves, runJob, gameRecord, nnOf };
+    module.exports = { aiMove, analyzeMoves, runJob, gameRecord, nnOf, moveWhy };
     return;
   }
   root.CarcassonneLocal = { aiMove, analyzeMoves, runJob, gameRecord };
@@ -136,7 +247,8 @@
   // job.history はその時点の写しを渡す（計算が始まる前に対局が進んでも混ざらないように）
   function compute(job) {
     job = { ...job, history: job.history.slice() };
-    if (job.kind === "move" && DATA.levels[job.level].deep) return deepCompute(job).then(r => r.move);
+    // シャラクソンヌの手は、探索で比べた候補手（opts。手の理由に使う）も手の配列に付けて返す
+    if (job.kind === "move" && DATA.levels[job.level].deep) return deepCompute(job).then(r => Object.assign(r.move.slice(), { opts: r.opts || null }));
     // おすすめの手（ヒント・初心者モードの採点・再生の採点）は、いちばん強いシャラクソンヌが出す。
     // 動かせない端末（WebGPU が無い）や計算に失敗したときは、JS エンジンの最強設定で出す
     if (job.kind === "analyze") return (DATA.levels.deep ? deepAnalyze(job) : computeJs(job).then(r => byAi(r, "js")));
@@ -347,9 +459,12 @@
         const job = started && started.ply === this.history.length ? started : this.startAiJob();
         started = null;
         const m = await job.promise;
+        // シャラクソンヌの手には、探索で比べた候補手から理由を添える（棋譜ログの「AIの考え」）
+        const why = m.opts ? moveWhy(eng, C, S, m.opts, m) : null, who = S.sc[C.SC_PL];
         this.play(m[0], m[1], m[2]);
         const [x, y] = C.xyOf(m[0]);
         this.last_ai = { x, y };
+        if (why) this.events.push({ player: who, text: `DI mintis: ${why}`, x, y, why: true });
       }
     }
 
@@ -473,10 +588,13 @@
       const best = opts[0], mine = opts.find(o => o.cell === cell && o.g === g && o.piece === piece);
       const S = eng.newGame(this.deck);
       for (const m of this.plays.slice(0, ply - 1)) eng.applyMove(S, m[0], m[1], m[2]);
+      const loss = mine ? Math.round(Math.max(0, best.diff - mine.diff) * 10) / 10 : null;
       this.analysis[ply] = {
         human: S.sc[C.SC_PL] === this.human_seat,
         best: bestDict((gg, p) => this.pieceKind(gg, p), best),
-        loss: mine ? Math.round(Math.max(0, best.diff - mine.diff) * 10) / 10 : null,
+        loss,
+        // 最善とほぼ同じ手には、なぜその手か（下の moveWhy）を添える
+        why: loss !== null && loss < 1 ? moveWhy(eng, C, S, opts, [cell, g, piece]) : null,
       };
     }
     goto(ply) {

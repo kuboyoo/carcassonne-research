@@ -322,5 +322,6 @@
  "公開先：": "Công khai tại: ",
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Đã gửi thì không xóa được",
- "送る内容・使い道をくわしく": "Gửi những gì và dùng để làm gì"
+ "送る内容・使い道をくわしく": "Gửi những gì và dùng để làm gì",
+ "理由: ${a.why}": "Lý do: ${a.why}"
 }

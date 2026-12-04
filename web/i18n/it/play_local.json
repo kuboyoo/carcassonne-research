@@ -38,5 +38,20 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "La tessera pescata in anticipo non si può piazzare da nessuna parte: è stata scartata e ripescata",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "La tessera pescata non si può piazzare da nessuna parte: è stata scartata e ripescata",
  "（おすすめ: シャラクソンヌ）": " (suggerimento di Sharakussonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (suggerimento di Koedo-kun, perché Sharakussonne non funziona su questo dispositivo)"
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (suggerimento di Koedo-kun, perché Sharakussonne non funziona su questo dispositivo)",
+ "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Completa: ${K(f.closed[0])} e ${K(f.closed[1])} (+${f.gain} punti). ",
+ "${K(f.closed[0])}を完成させて${f.gain}点。": "Completa: ${K(f.closed[0])} (+${f.gain} punti). ",
+ "相手の${K(f.share.k)}を乗っ取る。": "Si prende una zona dell’avversario: ${K(f.share.k)}. ",
+ "相手の${K(f.share.k)}に並び、点を分け合う。": "Pareggia in una zona dell’avversario (${K(f.share.k)}): segnano entrambi. ",
+ "${K(f.meeple)}にミープルを置く。": "Meeple piazzato su: ${K(f.meeple)}. ",
+ "自分の${K(f.grow)}を広げる。": "Allarga una propria zona: ${K(f.grow)}. ",
+ "タイルだけ置き、ミープルは温存する。": "Piazza solo la tessera e tiene i meeple di riserva. ",
+ "（相手にも${f.opp}点）": "(avversario +${f.opp}) ",
+ "残りを最後まで読むと、勝つ確率${Math.round(mine.win * 100)}%の手。": "Calcolato fino alla fine: ${Math.round(mine.win * 100)}% di probabilità di vincere.",
+ "すぐ${gg}点入る手より、先を見ると約${pts(mine.diff - greedy.diff)}点よい見込み。": "Guardando avanti, circa ${pts(mine.diff - greedy.diff)} punti meglio di una mossa che ne dà ${gg} subito.",
+ "ここでミープルを置くより、温存したほうが約${d}点よい見込み。": "Tenere il meeple vale circa ${d} punti in più che piazzarlo qui.",
+ "ミープルを置かない場合より約${d}点よい見込み。": "Circa ${d} punti meglio che non piazzare un meeple.",
+ "次によい手より約${d}点よい見込み。": "Circa ${d} punti meglio della seconda mossa migliore.",
+ "ほかの手とほぼ同じ評価で、迷うところ。": "Valutata quasi come altre mosse: scelta in bilico.",
+ "AIの考え: ${why}": "Ragionamento dell’IA: ${why}"
 }

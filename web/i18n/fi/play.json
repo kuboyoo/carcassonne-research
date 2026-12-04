@@ -322,5 +322,6 @@
  "公開先：": "Julkaistaan sivulla: ",
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Lähettämisen jälkeen ei voi poistaa",
- "送る内容・使い道をくわしく": "Mitä lähetetään ja mihin sitä käytetään"
+ "送る内容・使い道をくわしく": "Mitä lähetetään ja mihin sitä käytetään",
+ "理由: ${a.why}": "Miksi: ${a.why}"
 }

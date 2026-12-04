@@ -38,5 +38,20 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Jubin yang diambil awal tidak muat di mana-mana, jadi ia dibuang dan jubin baharu diambil",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "Jubin yang diambil tidak muat di mana-mana, jadi ia dibuang dan jubin baharu diambil",
  "（おすすめ: シャラクソンヌ）": " (cadangan Sharakussonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (cadangan Koedo-kun, kerana Sharakussonne tidak boleh dijalankan pada peranti ini)"
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (cadangan Koedo-kun, kerana Sharakussonne tidak boleh dijalankan pada peranti ini)",
+ "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Lengkap: ${K(f.closed[0])} dan ${K(f.closed[1])} (+${f.gain} mata). ",
+ "${K(f.closed[0])}を完成させて${f.gain}点。": "Lengkap: ${K(f.closed[0])} (+${f.gain} mata). ",
+ "相手の${K(f.share.k)}を乗っ取る。": "Merampas kawasan lawan: ${K(f.share.k)}. ",
+ "相手の${K(f.share.k)}に並び、点を分け合う。": "Seri dalam kawasan lawan (${K(f.share.k)}): kedua-duanya dapat mata. ",
+ "${K(f.meeple)}にミープルを置く。": "Meeple diletakkan di: ${K(f.meeple)}. ",
+ "自分の${K(f.grow)}を広げる。": "Meluaskan kawasan sendiri: ${K(f.grow)}. ",
+ "タイルだけ置き、ミープルは温存する。": "Hanya meletakkan jubin dan menyimpan meeple. ",
+ "（相手にも${f.opp}点）": "(lawan +${f.opp}) ",
+ "残りを最後まで読むと、勝つ確率${Math.round(mine.win * 100)}%の手。": "Dikira hingga akhir: peluang menang ${Math.round(mine.win * 100)}%.",
+ "すぐ${gg}点入る手より、先を見ると約${pts(mine.diff - greedy.diff)}点よい見込み。": "Untuk jangka panjang, kira-kira ${pts(mine.diff - greedy.diff)} mata lebih baik daripada langkah yang terus memberi ${gg}.",
+ "ここでミープルを置くより、温存したほうが約${d}点よい見込み。": "Menyimpan meeple kira-kira ${d} mata lebih baik daripada meletakkannya di sini.",
+ "ミープルを置かない場合より約${d}点よい見込み。": "Kira-kira ${d} mata lebih baik daripada tidak meletakkan meeple.",
+ "次によい手より約${d}点よい見込み。": "Kira-kira ${d} mata lebih baik daripada langkah kedua terbaik.",
+ "ほかの手とほぼ同じ評価で、迷うところ。": "Nilainya hampir sama dengan langkah lain; pilihan yang rapat.",
+ "AIの考え: ${why}": "Fikiran AI: ${why}"
 }

@@ -38,5 +38,20 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Your drawn-ahead tile fits nowhere, so it was discarded and redrawn",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "The drawn tile fits nowhere, so it was discarded and redrawn",
  "（おすすめ: シャラクソンヌ）": " (suggested by Sharakussonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (suggested by Koedo-kun, because Sharakussonne can't run on this device)"
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (suggested by Koedo-kun, because Sharakussonne can't run on this device)",
+ "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Completes a ${K(f.closed[0])} and a ${K(f.closed[1])}: +${f.gain} points. ",
+ "${K(f.closed[0])}を完成させて${f.gain}点。": "Completes a ${K(f.closed[0])}: +${f.gain} points. ",
+ "相手の${K(f.share.k)}を乗っ取る。": "Takes over the opponent's ${K(f.share.k)}. ",
+ "相手の${K(f.share.k)}に並び、点を分け合う。": "Joins the opponent's ${K(f.share.k)} with equal meeples, so both score. ",
+ "${K(f.meeple)}にミープルを置く。": "Places a meeple on the ${K(f.meeple)}. ",
+ "自分の${K(f.grow)}を広げる。": "Extends their own ${K(f.grow)}. ",
+ "タイルだけ置き、ミープルは温存する。": "Places only the tile and keeps meeples in reserve. ",
+ "（相手にも${f.opp}点）": "(the opponent also gets ${f.opp}) ",
+ "残りを最後まで読むと、勝つ確率${Math.round(mine.win * 100)}%の手。": "Read to the end: this move wins ${Math.round(mine.win * 100)}% of the time.",
+ "すぐ${gg}点入る手より、先を見ると約${pts(mine.diff - greedy.diff)}点よい見込み。": "Looking ahead, about ${pts(mine.diff - greedy.diff)} points better than a move worth ${gg} right now.",
+ "ここでミープルを置くより、温存したほうが約${d}点よい見込み。": "Keeping the meeple is about ${d} points better than placing one here.",
+ "ミープルを置かない場合より約${d}点よい見込み。": "About ${d} points better than not placing a meeple.",
+ "次によい手より約${d}点よい見込み。": "About ${d} points better than the next-best move.",
+ "ほかの手とほぼ同じ評価で、迷うところ。": "Rated about the same as other moves; a close call.",
+ "AIの考え: ${why}": "AI's thinking: ${why}"
 }

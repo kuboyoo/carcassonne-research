@@ -38,5 +38,20 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Önceden çektiğiniz karo hiçbir yere konamıyor, bu yüzden atıldı ve yenisi çekildi",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "Çekilen karo hiçbir yere konamıyor, bu yüzden atıldı ve yenisi çekildi",
  "（おすすめ: シャラクソンヌ）": " (Sharakussonne önerisi)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (Koedo-kun önerisi, çünkü Sharakussonne bu cihazda çalışmıyor)"
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (Koedo-kun önerisi, çünkü Sharakussonne bu cihazda çalışmıyor)",
+ "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Tamamlandı: ${K(f.closed[0])} ve ${K(f.closed[1])} (+${f.gain} puan). ",
+ "${K(f.closed[0])}を完成させて${f.gain}点。": "Tamamlandı: ${K(f.closed[0])} (+${f.gain} puan). ",
+ "相手の${K(f.share.k)}を乗っ取る。": "Rakibin alanını ele geçirir: ${K(f.share.k)}. ",
+ "相手の${K(f.share.k)}に並び、点を分け合う。": "Rakibin alanında eşitlik (${K(f.share.k)}): ikisi de puan alır. ",
+ "${K(f.meeple)}にミープルを置く。": "Piyon kondu: ${K(f.meeple)}. ",
+ "自分の${K(f.grow)}を広げる。": "Kendi alanını büyütür: ${K(f.grow)}. ",
+ "タイルだけ置き、ミープルは温存する。": "Sadece karoyu koyar, piyonları saklar. ",
+ "（相手にも${f.opp}点）": "(rakip +${f.opp}) ",
+ "残りを最後まで読むと、勝つ確率${Math.round(mine.win * 100)}%の手。": "Sonuna kadar hesaplandı: kazanma olasılığı %${Math.round(mine.win * 100)}.",
+ "すぐ${gg}点入る手より、先を見ると約${pts(mine.diff - greedy.diff)}点よい見込み。": "Uzun vadede, hemen ${gg} puan getiren hamleden yaklaşık ${pts(mine.diff - greedy.diff)} puan daha iyi.",
+ "ここでミープルを置くより、温存したほうが約${d}点よい見込み。": "Piyonu saklamak, buraya koymaktan yaklaşık ${d} puan daha iyi.",
+ "ミープルを置かない場合より約${d}点よい見込み。": "Piyon koymamaktan yaklaşık ${d} puan daha iyi.",
+ "次によい手より約${d}点よい見込み。": "İkinci en iyi hamleden yaklaşık ${d} puan daha iyi.",
+ "ほかの手とほぼ同じ評価で、迷うところ。": "Diğer hamlelerle neredeyse aynı değerlendirildi – zor bir seçim.",
+ "AIの考え: ${why}": "YZ’nin düşüncesi: ${why}"
 }

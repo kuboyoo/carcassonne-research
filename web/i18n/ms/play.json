@@ -322,5 +322,6 @@
  "公開先：": "Diterbitkan di: ",
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Tidak boleh dipadam selepas dihantar",
- "送る内容・使い道をくわしく": "Apa yang dihantar dan kegunaannya"
+ "送る内容・使い道をくわしく": "Apa yang dihantar dan kegunaannya",
+ "理由: ${a.why}": "Sebab: ${a.why}"
 }

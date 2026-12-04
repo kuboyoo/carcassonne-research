@@ -38,5 +38,20 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Vnaprej izvlečene ploščice ni mogoče nikamor položiti, zato je bila zavržena in izvlečena nova",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "Izvlečene ploščice ni mogoče nikamor položiti, zato je bila zavržena in izvlečena nova",
  "（おすすめ: シャラクソンヌ）": " (predlog Sharakussonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (predlog Koedo-kun, ker Sharakussonne na tej napravi ne deluje)"
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (predlog Koedo-kun, ker Sharakussonne na tej napravi ne deluje)",
+ "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Dokončano: ${K(f.closed[0])} in ${K(f.closed[1])} (+${f.gain} točk). ",
+ "${K(f.closed[0])}を完成させて${f.gain}点。": "Dokončano: ${K(f.closed[0])} (+${f.gain} točk). ",
+ "相手の${K(f.share.k)}を乗っ取る。": "Prevzame nasprotnikov element: ${K(f.share.k)}. ",
+ "相手の${K(f.share.k)}に並び、点を分け合う。": "Izenačenje v nasprotnikovem elementu (${K(f.share.k)}): točke dobita oba. ",
+ "${K(f.meeple)}にミープルを置く。": "Možic postavljen: ${K(f.meeple)}. ",
+ "自分の${K(f.grow)}を広げる。": "Razširi lastni element: ${K(f.grow)}. ",
+ "タイルだけ置き、ミープルは温存する。": "Položi le ploščico in prihrani možice. ",
+ "（相手にも${f.opp}点）": "(nasprotnik +${f.opp}) ",
+ "残りを最後まで読むと、勝つ確率${Math.round(mine.win * 100)}%の手。": "Izračunano do konca: verjetnost zmage ${Math.round(mine.win * 100)} %.",
+ "すぐ${gg}点入る手より、先を見ると約${pts(mine.diff - greedy.diff)}点よい見込み。": "Dolgoročno približno ${pts(mine.diff - greedy.diff)} točk bolje od poteze, ki takoj prinese ${gg}.",
+ "ここでミープルを置くより、温存したほうが約${d}点よい見込み。": "Obdržati možica je približno ${d} točk bolje kot ga postaviti sem.",
+ "ミープルを置かない場合より約${d}点よい見込み。": "Približno ${d} točk bolje kot brez možica.",
+ "次によい手より約${d}点よい見込み。": "Približno ${d} točk bolje od druge najboljše poteze.",
+ "ほかの手とほぼ同じ評価で、迷うところ。": "Ocenjeno skoraj enako kot druge poteze – tesna izbira.",
+ "AIの考え: ${why}": "Razmislek UI: ${why}"
 }

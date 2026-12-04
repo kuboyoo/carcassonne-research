@@ -322,5 +322,6 @@
  "公開先：": "Yayımlandığı yer: ",
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Gönderdikten sonra silinemez",
- "送る内容・使い道をくわしく": "Ne gönderilir ve ne için kullanılır"
+ "送る内容・使い道をくわしく": "Ne gönderilir ve ne için kullanılır",
+ "理由: ${a.why}": "Neden: ${a.why}"
 }

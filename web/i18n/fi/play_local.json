@@ -38,5 +38,20 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Etukäteen nostettua laattaa ei voi asettaa mihinkään, joten se hylättiin ja nostettiin uusi",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "Nostettua laattaa ei voi asettaa mihinkään, joten se hylättiin ja nostettiin uusi",
  "（おすすめ: シャラクソンヌ）": " (Sharakussonnen ehdotus)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (Koedo-kun ehdottaa, koska Sharakussonne ei toimi tällä laitteella)"
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (Koedo-kun ehdottaa, koska Sharakussonne ei toimi tällä laitteella)",
+ "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Valmistuu: ${K(f.closed[0])} ja ${K(f.closed[1])} (+${f.gain} pistettä). ",
+ "${K(f.closed[0])}を完成させて${f.gain}点。": "Valmistuu: ${K(f.closed[0])} (+${f.gain} pistettä). ",
+ "相手の${K(f.share.k)}を乗っ取る。": "Ottaa vastustajan alueen haltuun: ${K(f.share.k)}. ",
+ "相手の${K(f.share.k)}に並び、点を分け合う。": "Tasapeli vastustajan alueella (${K(f.share.k)}): molemmat saavat pisteet. ",
+ "${K(f.meeple)}にミープルを置く。": "Seuraaja asetettu: ${K(f.meeple)}. ",
+ "自分の${K(f.grow)}を広げる。": "Laajentaa omaa aluetta: ${K(f.grow)}. ",
+ "タイルだけ置き、ミープルは温存する。": "Asettaa vain laatan ja säästää seuraajat. ",
+ "（相手にも${f.opp}点）": "(vastustaja +${f.opp}) ",
+ "残りを最後まで読むと、勝つ確率${Math.round(mine.win * 100)}%の手。": "Laskettu loppuun asti: voiton todennäköisyys ${Math.round(mine.win * 100)} %.",
+ "すぐ${gg}点入る手より、先を見ると約${pts(mine.diff - greedy.diff)}点よい見込み。": "Pidemmällä aikavälillä noin ${pts(mine.diff - greedy.diff)} pistettä parempi kuin siirto, joka antaa heti ${gg}.",
+ "ここでミープルを置くより、温存したほうが約${d}点よい見込み。": "Seuraajan säästäminen on noin ${d} pistettä parempi kuin sen asettaminen tähän.",
+ "ミープルを置かない場合より約${d}点よい見込み。": "Noin ${d} pistettä parempi kuin ilman seuraajaa.",
+ "次によい手より約${d}点よい見込み。": "Noin ${d} pistettä parempi kuin toiseksi paras siirto.",
+ "ほかの手とほぼ同じ評価で、迷うところ。": "Arvioitu lähes samaksi kuin muut siirrot – tiukka valinta.",
+ "AIの考え: ${why}": "Tekoälyn ajatus: ${why}"
 }

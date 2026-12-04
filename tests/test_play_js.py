@@ -246,6 +246,34 @@ def test_screen_features_match_python(tmp_path):
     assert sum(sum(e) for e in expect) > 200  # ミープルのいる局面を十分に確かめている
 
 
+def test_move_why_states_only_what_happened():
+    """手の理由（play_local.js の moveWhy）: 書いた点が実際に入った点と同じで、比べた差は1点以上か「ほぼ同じ」。"""
+    import re
+
+    rows = run_js({"cmd": "why", "seeds": [3, 8], "plies": 40})
+    assert len(rows) == 80
+    facts = (
+        "を完成させて",
+        "を乗っ取る",
+        "に並び",
+        "にミープルを置く",
+        "を広げる",
+        "タイルだけ置き",
+    )
+    for r in rows:
+        why = r["why"]
+        assert why and r["missing"] is None
+        assert any(f in why for f in facts), why
+        m = re.search(r"を完成させて(\d+)点", why)
+        o = re.search(r"（相手にも(\d+)点）", why)
+        assert (int(m.group(1)) if m else 0) == r["gain"], why
+        assert (int(o.group(1)) if o else 0) == r["opp"], why
+        if r["piece"] < 0:
+            assert "にミープルを置く" not in why
+        for d in re.findall(r"約(\d+)点よい", why):
+            assert int(d) >= 1, why
+
+
 def test_end_review_grades_each_own_move_once():
     """初心者モードの終局の振り返り（docs/play.html の「振り返り」欄の元）: 自分の手を1手ずつ、待ったで
     取り消した手は除いて採点し、手数は棋譜の手数（押すとその手から再生する）と一致する。"""

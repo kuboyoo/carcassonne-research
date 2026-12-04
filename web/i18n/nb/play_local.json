@@ -38,5 +38,20 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Brikken du trakk på forhånd passer ingen steder, så den ble kastet og en ny ble trukket",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "Brikken som ble trukket passer ingen steder, så den ble kastet og en ny ble trukket",
  "（おすすめ: シャラクソンヌ）": " (foreslått av Sharakussonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (foreslått av Koedo-kun, fordi Sharakussonne ikke kan kjøre på denne enheten)"
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (foreslått av Koedo-kun, fordi Sharakussonne ikke kan kjøre på denne enheten)",
+ "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Fullført: ${K(f.closed[0])} og ${K(f.closed[1])} (+${f.gain} poeng). ",
+ "${K(f.closed[0])}を完成させて${f.gain}点。": "Fullført: ${K(f.closed[0])} (+${f.gain} poeng). ",
+ "相手の${K(f.share.k)}を乗っ取る。": "Tar over et av motstanderens områder: ${K(f.share.k)}. ",
+ "相手の${K(f.share.k)}に並び、点を分け合う。": "Uavgjort i et av motstanderens områder (${K(f.share.k)}): begge får poeng. ",
+ "${K(f.meeple)}にミープルを置く。": "Følgesvenn satt på: ${K(f.meeple)}. ",
+ "自分の${K(f.grow)}を広げる。": "Utvider et eget område: ${K(f.grow)}. ",
+ "タイルだけ置き、ミープルは温存する。": "Legger bare brikken og sparer følgesvennene. ",
+ "（相手にも${f.opp}点）": "(motstander +${f.opp}) ",
+ "残りを最後まで読むと、勝つ確率${Math.round(mine.win * 100)}%の手。": "Regnet helt til slutt: ${Math.round(mine.win * 100)} % sjanse for å vinne.",
+ "すぐ${gg}点入る手より、先を見ると約${pts(mine.diff - greedy.diff)}点よい見込み。": "På sikt omtrent ${pts(mine.diff - greedy.diff)} poeng bedre enn et trekk som gir ${gg} med en gang.",
+ "ここでミープルを置くより、温存したほうが約${d}点よい見込み。": "Å spare følgesvennen er omtrent ${d} poeng bedre enn å sette den her.",
+ "ミープルを置かない場合より約${d}点よい見込み。": "Omtrent ${d} poeng bedre enn å ikke sette en følgesvenn.",
+ "次によい手より約${d}点よい見込み。": "Omtrent ${d} poeng bedre enn det nest beste trekket.",
+ "ほかの手とほぼ同じ評価で、迷うところ。": "Vurdert omtrent som andre trekk – et jevnt valg.",
+ "AIの考え: ${why}": "KI-ens tanke: ${why}"
 }

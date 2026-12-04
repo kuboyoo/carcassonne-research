@@ -38,5 +38,20 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Az előre húzott lapka sehová sem illik, ezért eldobtuk és újat húztunk",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "A húzott lapka sehová sem illik, ezért eldobtuk és újat húztunk",
  "（おすすめ: シャラクソンヌ）": " (Sharakussonne javaslata)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (Koedo-kun javaslata, mert a Sharakussonne nem fut ezen az eszközön)"
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (Koedo-kun javaslata, mert a Sharakussonne nem fut ezen az eszközön)",
+ "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Lezárva: ${K(f.closed[0])} és ${K(f.closed[1])} (+${f.gain} pont). ",
+ "${K(f.closed[0])}を完成させて${f.gain}点。": "Lezárva: ${K(f.closed[0])} (+${f.gain} pont). ",
+ "相手の${K(f.share.k)}を乗っ取る。": "Átveszi az ellenfél területét: ${K(f.share.k)}. ",
+ "相手の${K(f.share.k)}に並び、点を分け合う。": "Döntetlen az ellenfél területén (${K(f.share.k)}): mindketten pontot kapnak. ",
+ "${K(f.meeple)}にミープルを置く。": "Követő letéve: ${K(f.meeple)}. ",
+ "自分の${K(f.grow)}を広げる。": "Bővíti a saját területét: ${K(f.grow)}. ",
+ "タイルだけ置き、ミープルは温存する。": "Csak a lapkát teszi le, a követőket megtartja. ",
+ "（相手にも${f.opp}点）": "(ellenfél +${f.opp}) ",
+ "残りを最後まで読むと、勝つ確率${Math.round(mine.win * 100)}%の手。": "Végig kiszámolva: ${Math.round(mine.win * 100)}% esély a győzelemre.",
+ "すぐ${gg}点入る手より、先を見ると約${pts(mine.diff - greedy.diff)}点よい見込み。": "Hosszabb távon kb. ${pts(mine.diff - greedy.diff)} ponttal jobb, mint egy azonnal ${gg} pontot hozó lépés.",
+ "ここでミープルを置くより、温存したほうが約${d}点よい見込み。": "A követő megtartása kb. ${d} ponttal jobb, mint itt letenni.",
+ "ミープルを置かない場合より約${d}点よい見込み。": "Kb. ${d} ponttal jobb, mint követő nélkül.",
+ "次によい手より約${d}点よい見込み。": "Kb. ${d} ponttal jobb, mint a második legjobb lépés.",
+ "ほかの手とほぼ同じ評価で、迷うところ。": "Nagyjából olyan jónak értékelt, mint más lépések – szoros döntés.",
+ "AIの考え: ${why}": "Az MI gondolata: ${why}"
 }

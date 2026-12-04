@@ -161,17 +161,22 @@ export class DeepPlayer {
         s.applyLogits(out.policy, out.value);
         evals += n;
       }
-      const r = s.root(0), out = [];
-      for (let i = 0; i < r.moves.length; i++) {
-        if (r.visits[i] < 1) continue;
-        const q = Math.min(Math.max(r.q[i], -1 + 1e-6), 1 - 1e-6);
-        out.push({ ...this.moveDict(r.moves[i], type), visits: r.visits[i], diff: scale * Math.atanh(q) });
-      }
-      // 訪問数が同じなら Q の高い順（探索の最善手 bestMove と同じ決め方）
-      return out.sort((a, b) => b.visits - a.visits || b.diff - a.diff);
+      return this.rootOpts(s.root(0), type, scale);
     } finally {
       g.free();
     }
+  }
+
+  // 根の訪問した手ごとの { cell, g, piece, visits, diff }（analyze の説明）。move も返す（対戦ページの「手の理由」に使う）
+  rootOpts(r, type, scale = 30) {
+    const out = [];
+    for (let i = 0; i < r.moves.length; i++) {
+      if (r.visits[i] < 1) continue;
+      const q = Math.min(Math.max(r.q[i], -1 + 1e-6), 1 - 1e-6);
+      out.push({ ...this.moveDict(r.moves[i], type), visits: r.visits[i], diff: scale * Math.atanh(q) });
+    }
+    // 訪問数が同じなら Q の高い順（探索の最善手 bestMove と同じ決め方）
+    return out.sort((a, b) => b.visits - a.visits || b.diff - a.diff);
   }
 
   // 読み切りの答え（analyze の説明）。山札が4枚以上、または時間内（2手合わせて maxMs）に読み切れなければ null（探索で出す）
@@ -214,7 +219,7 @@ export class DeepPlayer {
         if (onProgress) onProgress({ sims: s.simulations(0), evals, ms: now() - t0 });
       }
       const r = s.root(0);
-      return { move: this.bridge.fromMove(r.bestMove, type), sims: r.simulations, evals, ms: now() - t0, visits: Array.from(r.visits), moves: Array.from(r.moves), value: r.value };
+      return { move: this.bridge.fromMove(r.bestMove, type), sims: r.simulations, evals, ms: now() - t0, visits: Array.from(r.visits), moves: Array.from(r.moves), value: r.value, opts: this.rootOpts(r, type) };
     } finally {
       g.free();
     }

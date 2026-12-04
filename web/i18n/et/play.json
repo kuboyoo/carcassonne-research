@@ -322,5 +322,6 @@
  "公開先：": "Avaldatakse lehel: ",
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Pärast saatmist ei saa kustutada",
- "送る内容・使い道をくわしく": "Mida saadetakse ja milleks"
+ "送る内容・使い道をくわしく": "Mida saadetakse ja milleks",
+ "理由: ${a.why}": "Miks: ${a.why}"
 }

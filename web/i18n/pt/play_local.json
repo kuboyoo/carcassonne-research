@@ -38,5 +38,20 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Sua peça comprada antes não cabe em lugar nenhum, então foi descartada e outra foi comprada",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "A peça comprada não cabe em lugar nenhum, então foi descartada e outra foi comprada",
  "（おすすめ: シャラクソンヌ）": " (sugestão da Sharakussonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (sugestão de Koedo-kun, porque a Sharakussonne não funciona neste dispositivo)"
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (sugestão de Koedo-kun, porque a Sharakussonne não funciona neste dispositivo)",
+ "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Completa: ${K(f.closed[0])} e ${K(f.closed[1])} (+${f.gain} pontos). ",
+ "${K(f.closed[0])}を完成させて${f.gain}点。": "Completa: ${K(f.closed[0])} (+${f.gain} pontos). ",
+ "相手の${K(f.share.k)}を乗っ取る。": "Toma uma construção do adversário: ${K(f.share.k)}. ",
+ "相手の${K(f.share.k)}に並び、点を分け合う。": "Empata numa construção do adversário (${K(f.share.k)}): os dois pontuam. ",
+ "${K(f.meeple)}にミープルを置く。": "Meeple colocado em: ${K(f.meeple)}. ",
+ "自分の${K(f.grow)}を広げる。": "Amplia uma construção própria: ${K(f.grow)}. ",
+ "タイルだけ置き、ミープルは温存する。": "Só coloca a peça e guarda os meeples. ",
+ "（相手にも${f.opp}点）": "(adversário +${f.opp}) ",
+ "残りを最後まで読むと、勝つ確率${Math.round(mine.win * 100)}%の手。": "Calculado até o fim: ${Math.round(mine.win * 100)}% de chance de vencer.",
+ "すぐ${gg}点入る手より、先を見ると約${pts(mine.diff - greedy.diff)}点よい見込み。": "Pensando adiante, cerca de ${pts(mine.diff - greedy.diff)} pontos melhor que uma jogada que dá ${gg} na hora.",
+ "ここでミープルを置くより、温存したほうが約${d}点よい見込み。": "Guardar o meeple é cerca de ${d} pontos melhor que colocá-lo aqui.",
+ "ミープルを置かない場合より約${d}点よい見込み。": "Cerca de ${d} pontos melhor que não colocar meeple.",
+ "次によい手より約${d}点よい見込み。": "Cerca de ${d} pontos melhor que a segunda melhor jogada.",
+ "ほかの手とほぼ同じ評価で、迷うところ。": "Avaliada quase igual a outras jogadas: escolha apertada.",
+ "AIの考え: ${why}": "Raciocínio da IA: ${why}"
 }

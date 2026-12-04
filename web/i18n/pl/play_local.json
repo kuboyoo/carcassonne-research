@@ -38,5 +38,20 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Płytki dobranej wcześniej nie da się nigdzie położyć, więc odrzucono ją i dobrano nową",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "Dobranej płytki nie da się nigdzie położyć, więc odrzucono ją i dobrano nową",
  "（おすすめ: シャラクソンヌ）": " (propozycja Sharakussonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (propozycja Koedo-kun, bo Sharakussonne nie działa na tym urządzeniu)"
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (propozycja Koedo-kun, bo Sharakussonne nie działa na tym urządzeniu)",
+ "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Ukończono: ${K(f.closed[0])} i ${K(f.closed[1])} (+${f.gain} pkt). ",
+ "${K(f.closed[0])}を完成させて${f.gain}点。": "Ukończono: ${K(f.closed[0])} (+${f.gain} pkt). ",
+ "相手の${K(f.share.k)}を乗っ取る。": "Przejmuje obiekt przeciwnika: ${K(f.share.k)}. ",
+ "相手の${K(f.share.k)}に並び、点を分け合う。": "Remis w obiekcie przeciwnika (${K(f.share.k)}): punktują obaj. ",
+ "${K(f.meeple)}にミープルを置く。": "Podwładny postawiony: ${K(f.meeple)}. ",
+ "自分の${K(f.grow)}を広げる。": "Rozbudowuje własny obiekt: ${K(f.grow)}. ",
+ "タイルだけ置き、ミープルは温存する。": "Kładzie tylko płytkę i zachowuje podwładnych. ",
+ "（相手にも${f.opp}点）": "(przeciwnik +${f.opp}) ",
+ "残りを最後まで読むと、勝つ確率${Math.round(mine.win * 100)}%の手。": "Policzone do końca: ${Math.round(mine.win * 100)}% szans na wygraną.",
+ "すぐ${gg}点入る手より、先を見ると約${pts(mine.diff - greedy.diff)}点よい見込み。": "W dłuższej perspektywie ok. ${pts(mine.diff - greedy.diff)} pkt lepszy niż ruch dający od razu ${gg}.",
+ "ここでミープルを置くより、温存したほうが約${d}点よい見込み。": "Zachowanie podwładnego jest ok. ${d} pkt lepsze niż postawienie go tutaj.",
+ "ミープルを置かない場合より約${d}点よい見込み。": "Ok. ${d} pkt lepszy niż bez stawiania podwładnego.",
+ "次によい手より約${d}点よい見込み。": "Ok. ${d} pkt lepszy niż drugi najlepszy ruch.",
+ "ほかの手とほぼ同じ評価で、迷うところ。": "Oceniony prawie tak samo jak inne ruchy – trudny wybór.",
+ "AIの考え: ${why}": "Myśl SI: ${why}"
 }

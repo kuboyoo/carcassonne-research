@@ -322,5 +322,6 @@
  "公開先：": "Skelbiama puslapyje: ",
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Išsiuntus ištrinti nebegalima",
- "送る内容・使い道をくわしく": "Kas siunčiama ir kam naudojama"
+ "送る内容・使い道をくわしく": "Kas siunčiama ir kam naudojama",
+ "理由: ${a.why}": "Kodėl: ${a.why}"
 }

@@ -38,5 +38,20 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Je vooruit getrokken tegel past nergens en is afgelegd; er is een nieuwe getrokken",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "De getrokken tegel past nergens en is afgelegd; er is een nieuwe getrokken",
  "（おすすめ: シャラクソンヌ）": " (voorstel van Sharakussonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (voorstel van Koedo-kun, omdat Sharakussonne niet op dit apparaat werkt)"
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (voorstel van Koedo-kun, omdat Sharakussonne niet op dit apparaat werkt)",
+ "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Voltooid: ${K(f.closed[0])} en ${K(f.closed[1])} (+${f.gain} punten). ",
+ "${K(f.closed[0])}を完成させて${f.gain}点。": "Voltooid: ${K(f.closed[0])} (+${f.gain} punten). ",
+ "相手の${K(f.share.k)}を乗っ取る。": "Neemt een gebied van de tegenstander over: ${K(f.share.k)}. ",
+ "相手の${K(f.share.k)}に並び、点を分け合う。": "Gelijk in een gebied van de tegenstander (${K(f.share.k)}): beiden scoren. ",
+ "${K(f.meeple)}にミープルを置く。": "Meeple geplaatst op: ${K(f.meeple)}. ",
+ "自分の${K(f.grow)}を広げる。": "Breidt een eigen gebied uit: ${K(f.grow)}. ",
+ "タイルだけ置き、ミープルは温存する。": "Legt alleen de tegel en houdt de meeples achter de hand. ",
+ "（相手にも${f.opp}点）": "(tegenstander +${f.opp}) ",
+ "残りを最後まで読むと、勝つ確率${Math.round(mine.win * 100)}%の手。": "Tot het einde doorgerekend: ${Math.round(mine.win * 100)}% kans om te winnen.",
+ "すぐ${gg}点入る手より、先を見ると約${pts(mine.diff - greedy.diff)}点よい見込み。": "Op termijn ongeveer ${pts(mine.diff - greedy.diff)} punten beter dan een zet die meteen ${gg} oplevert.",
+ "ここでミープルを置くより、温存したほうが約${d}点よい見込み。": "De meeple houden is ongeveer ${d} punten beter dan hem hier plaatsen.",
+ "ミープルを置かない場合より約${d}点よい見込み。": "Ongeveer ${d} punten beter dan geen meeple plaatsen.",
+ "次によい手より約${d}点よい見込み。": "Ongeveer ${d} punten beter dan de op één na beste zet.",
+ "ほかの手とほぼ同じ評価で、迷うところ。": "Ongeveer even goed als andere zetten: een lastige keuze.",
+ "AIの考え: ${why}": "Gedachte van de AI: ${why}"
 }

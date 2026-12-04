@@ -322,5 +322,6 @@
  "公開先：": "Közzététel helye: ",
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Beküldés után nem törölhető",
- "送る内容・使い道をくわしく": "Mit küldünk és mire használjuk"
+ "送る内容・使い道をくわしく": "Mit küldünk és mire használjuk",
+ "理由: ${a.why}": "Miért: ${a.why}"
 }

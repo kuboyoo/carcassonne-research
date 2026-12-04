@@ -322,5 +322,6 @@
  "公開先：": "Publiée dans : ",
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Impossible à retirer après l’envoi",
- "送る内容・使い道をくわしく": "Ce qui est envoyé et à quoi ça sert"
+ "送る内容・使い道をくわしく": "Ce qui est envoyé et à quoi ça sert",
+ "理由: ${a.why}": "Pourquoi : ${a.why}"
 }

@@ -38,5 +38,20 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Mảnh rút trước không đặt được ở đâu, nên đã bỏ đi và rút mảnh khác",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "Mảnh vừa rút không đặt được ở đâu, nên đã bỏ đi và rút mảnh khác",
  "（おすすめ: シャラクソンヌ）": " (Sharakussonne gợi ý)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (Koedo-kun gợi ý, vì Sharakussonne không chạy được trên thiết bị này)"
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (Koedo-kun gợi ý, vì Sharakussonne không chạy được trên thiết bị này)",
+ "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Hoàn thành: ${K(f.closed[0])} và ${K(f.closed[1])} (+${f.gain} điểm). ",
+ "${K(f.closed[0])}を完成させて${f.gain}点。": "Hoàn thành: ${K(f.closed[0])} (+${f.gain} điểm). ",
+ "相手の${K(f.share.k)}を乗っ取る。": "Chiếm công trình của đối thủ: ${K(f.share.k)}. ",
+ "相手の${K(f.share.k)}に並び、点を分け合う。": "Hòa trong công trình của đối thủ (${K(f.share.k)}): cả hai cùng được điểm. ",
+ "${K(f.meeple)}にミープルを置く。": "Đặt meeple trên: ${K(f.meeple)}. ",
+ "自分の${K(f.grow)}を広げる。": "Mở rộng công trình của mình: ${K(f.grow)}. ",
+ "タイルだけ置き、ミープルは温存する。": "Chỉ đặt mảnh ghép và giữ lại meeple. ",
+ "（相手にも${f.opp}点）": "(đối thủ +${f.opp}) ",
+ "残りを最後まで読むと、勝つ確率${Math.round(mine.win * 100)}%の手。": "Tính đến hết ván: khả năng thắng ${Math.round(mine.win * 100)}%.",
+ "すぐ${gg}点入る手より、先を見ると約${pts(mine.diff - greedy.diff)}点よい見込み。": "Về lâu dài, tốt hơn khoảng ${pts(mine.diff - greedy.diff)} điểm so với nước được ngay ${gg} điểm.",
+ "ここでミープルを置くより、温存したほうが約${d}点よい見込み。": "Giữ meeple tốt hơn khoảng ${d} điểm so với đặt nó ở đây.",
+ "ミープルを置かない場合より約${d}点よい見込み。": "Tốt hơn khoảng ${d} điểm so với không đặt meeple.",
+ "次によい手より約${d}点よい見込み。": "Tốt hơn khoảng ${d} điểm so với nước tốt thứ hai.",
+ "ほかの手とほぼ同じ評価で、迷うところ。": "Được đánh giá gần bằng các nước khác; khó chọn.",
+ "AIの考え: ${why}": "Suy nghĩ của AI: ${why}"
 }

@@ -126,6 +126,7 @@
   #log { height:180px; overflow-y:auto; border:1px solid var(--line); border-radius:8px; padding:6px 8px; font-size:12.5px; }
   #log div.p0 { color:var(--p0); } #log div.p1 { color:var(--p1); }
   #log div.coach { color:var(--coach); }
+  #log div.why { font-size:12px; padding-inline-start:1em; opacity:.85; }
   #log div[data-x] { cursor:pointer; } #log div[data-x]:hover { text-decoration:underline; }
   #remain { display:flex; flex-wrap:wrap; gap:4px; }
   #remain div { text-align:center; font-size:12px; color:var(--muted); width:38px; }
@@ -164,7 +165,7 @@
   #rpGraph .line { fill:none; stroke:var(--ink); stroke-width:1.5; vector-effect:non-scaling-stroke; opacity:.7; }
   #rpGraph .cur { stroke:var(--coach); stroke-width:2; vector-effect:non-scaling-stroke; }
   #rpEvalLbl { font-size:13px; }
-  #rpNote { font-size:13px; line-height:1.5; color:var(--coach); min-height:1.5em; }
+  #rpNote { font-size:13px; line-height:1.5; color:var(--coach); min-height:1.5em; white-space:pre-line; }
   #recList { display:flex; flex-direction:column; gap:6px; max-height:50vh; overflow:auto; }
   #recList button { text-align:left; }
   #recDlg .note { font-size:13px; color:var(--muted); margin:0 0 8px; }
@@ -339,7 +340,7 @@
     #rpPos { white-space:nowrap; font-size:13px; }
     #rpGraphBox .cap { display:none; }
     #rpGraph { height:40px; }
-    #rpNote { height:4.5em; overflow-y:auto; }
+    #rpNote { height:6em; overflow-y:auto; }  /* 4行（手の理由が入っても、盤が上下に動かないよう高さは決めておく） */
     #rpEvalLbl { order:2; margin-top:0; font-size:12.5px; } #rpDeck { order:3; } #replayBar > .row:last-child { order:3; }
     aside { width:auto; border-left:0; border-top:1px solid var(--line); overflow:visible; padding:8px 10px; gap:8px; }
     #scoreSec { order:-3; } #tileSec { order:-2; } #nextBox, #result { order:-1; } #recPop { order:-4; } #foot { order:10; }
@@ -602,7 +603,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=079afafe99"></script>
 <script src="carcassonne_engine.js?v=11fe4fd458"></script>
-<script src="play_local.js?v=3123b11cfc"></script>
+<script src="play_local.js?v=51bf765ce9"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -1714,6 +1715,7 @@ function refresh() {
     const d = document.createElement("div");
     d.className = ev.text.startsWith("Savjet") ? "coach" : ev.player === h ? "p" + h : "p" + a;
     d.textContent = ev.text;
+    if (ev.why) d.classList.add("why");  // Potez AI-jaの理由（play_local.js の moveWhy）
     if (ev.x !== undefined) { d.dataset.x = ev.x; d.dataset.y = ev.y; d.title = "Prikaži na ploči"; }
     if (ev.ply !== undefined && !ev.text.startsWith("Savjet")) d.dataset.ply = ev.ply;
     log.appendChild(d);
@@ -2341,7 +2343,9 @@ function replayNote(r) {
   const ai = `AI bi igrao na ljubičasto točkasto polje, ${put}`;
   const by = window.COACH_BY ? window.COACH_BY(b) : "";
   if (a.loss === null) return now + `Ovaj potez (${who}): AI ga gotovo nije ni razmatrao; ${ai}.` + by;
-  if (a.loss < 1) return now + `Ovaj potez (${who}): gotovo jednako dobar kao najbolji potez AI-ja. Bravo.` + by;
+  // why: なぜこの手か（play_local.js の moveWhy。AIが比べた候補手との評価の差）
+  // スマホでは欄の高さが決まっているので、理由を「どのAIのpreporučenoか」より先に出す（後ろは欄の中でスクロール）
+  if (a.loss < 1) return now + `Ovaj potez (${who}): gotovo jednako dobar kao najbolji potez AI-ja. Bravo.` + (a.why ? "\n" + `Zašto: ${a.why}` + "\n" : "") + by;
   return now + `Ovaj potez (${who}): prema procjeni AI-ja oko ${a.loss.toFixed(0)} bodova lošiji od najboljeg; ${ai}.` + by;
 }
 // 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）

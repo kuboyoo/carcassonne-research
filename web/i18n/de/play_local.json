@@ -38,5 +38,20 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Deine vorgezogene Karte passt nirgends, sie wurde abgelegt und neu gezogen",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "Die gezogene Karte passt nirgends, sie wurde abgelegt und neu gezogen",
  "（おすすめ: シャラクソンヌ）": " (Vorschlag von Sharakussonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (Vorschlag von Koedo-kun, weil Sharakussonne auf diesem Gerät nicht läuft)"
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (Vorschlag von Koedo-kun, weil Sharakussonne auf diesem Gerät nicht läuft)",
+ "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Fertiggestellt: ${K(f.closed[0])} und ${K(f.closed[1])} (+${f.gain} Punkte). ",
+ "${K(f.closed[0])}を完成させて${f.gain}点。": "Fertiggestellt: ${K(f.closed[0])} (+${f.gain} Punkte). ",
+ "相手の${K(f.share.k)}を乗っ取る。": "Übernimmt ein gegnerisches Gebiet: ${K(f.share.k)}. ",
+ "相手の${K(f.share.k)}に並び、点を分け合う。": "Gleichstand in einem gegnerischen Gebiet (${K(f.share.k)}): beide punkten. ",
+ "${K(f.meeple)}にミープルを置く。": "Gefolgsmann eingesetzt: ${K(f.meeple)}. ",
+ "自分の${K(f.grow)}を広げる。": "Erweitert ein eigenes Gebiet: ${K(f.grow)}. ",
+ "タイルだけ置き、ミープルは温存する。": "Nur Karte angelegt, die Gefolgsleute bleiben im Vorrat. ",
+ "（相手にも${f.opp}点）": "(Gegner +${f.opp}) ",
+ "残りを最後まで読むと、勝つ確率${Math.round(mine.win * 100)}%の手。": "Bis zum Ende durchgerechnet: Gewinnchance ${Math.round(mine.win * 100)} %.",
+ "すぐ${gg}点入る手より、先を見ると約${pts(mine.diff - greedy.diff)}点よい見込み。": "Vorausschauend etwa ${pts(mine.diff - greedy.diff)} Punkte besser als ein Zug, der sofort ${gg} Punkte bringt.",
+ "ここでミープルを置くより、温存したほうが約${d}点よい見込み。": "Den Gefolgsmann zu behalten ist etwa ${d} Punkte besser, als ihn hier einzusetzen.",
+ "ミープルを置かない場合より約${d}点よい見込み。": "Etwa ${d} Punkte besser als ohne Gefolgsmann.",
+ "次によい手より約${d}点よい見込み。": "Etwa ${d} Punkte besser als der zweitbeste Zug.",
+ "ほかの手とほぼ同じ評価で、迷うところ。": "Etwa gleich bewertet wie andere Züge – knappe Entscheidung.",
+ "AIの考え: ${why}": "Überlegung der KI: ${why}"
 }
