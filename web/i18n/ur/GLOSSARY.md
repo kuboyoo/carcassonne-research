@@ -45,4 +45,4 @@ would understand, modelled on the English terms of the Hans im Glück / Z-Man ru
 | Carcassonne Primer (site name) | カルカソンヌ入門 | کارکاسون کا تعارف | |
 
 Style: Urdu full stop "۔" and comma "،"; Western digits 0–9; no direction marks (the page sets `dir="rtl"`).
-Names such as Sharakusonne, Ko-fi, GitHub, WebGPU stay in Latin script.
+Names such as Sharakussonne, Ko-fi, GitHub, WebGPU stay in Latin script.

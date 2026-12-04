@@ -90,7 +90,7 @@ DEEP = {
 }
 DEEP_LABEL = {
     "ja": "最強: シャラクソンヌ（深層強化学習AI。WebGPU が必要、1手10秒以内）",
-    "en": "Strongest: Sharakusonne (deep reinforcement learning AI; needs WebGPU, under 10 s per move)",
+    "en": "Strongest: Sharakussonne (deep reinforcement learning AI; needs WebGPU, under 10 s per move)",
 }
 # 強さ（ブラウザ版）。sims・depth・選び直しは Python 版の webplay.make_agent と同じ
 LEVELS = {

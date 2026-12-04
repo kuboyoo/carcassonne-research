@@ -308,7 +308,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 (() => {
   const EN = document.documentElement.lang !== "ja";  // 日本語以外のページは docs/<言語>/ にあるので ../ から読む
   const SRC = EN ? "../../human_games/index.json" : "../human_games/index.json";
-  const LEVELS = {strong: "Kuat", standard: "Standard", greedy: "Mudah", deep: "Sharakusonne"};
+  const LEVELS = {strong: "Kuat", standard: "Standard", greedy: "Mudah", deep: "Sharakussonne"};
   const PAGE = 30;
   const $ = id => document.getElementById(id);
   const stat = (big, label) => `<div class="stat"><b>${big}</b><span>${label}</span></div>`;

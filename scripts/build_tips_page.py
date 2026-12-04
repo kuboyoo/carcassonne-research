@@ -434,7 +434,7 @@ def ai_name(ai: dict, lang: str, t=None) -> str:
         return f"{t('シャラクソンヌ')} {name}" if ai.get("kind") == "deep" else name
     name = ai.get("name") or ("最強設定のAI" if lang == "ja" else "the strongest AI setting")
     if ai.get("kind") == "deep":
-        return f"{'シャラクソンヌ' if lang == 'ja' else 'Sharakusonne'} {name}"
+        return f"{'シャラクソンヌ' if lang == 'ja' else 'Sharakussonne'} {name}"
     return name
 
 

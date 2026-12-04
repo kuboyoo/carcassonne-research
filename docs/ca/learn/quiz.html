@@ -203,7 +203,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <footer>
     La valoració de la IA és la diferència de punts final (vós − rival) si trieu aquesta jugada, estimada per la cerca en arbre de Montecarlo amb funció d’avaluació d’aquest projecte (unes 60.000 simulacions per posició).
     Suposa que l’ordre de les peces restants és desconegut, així que les partides reals poden no anar com preveu la IA. Preneu una diferència de pocs punts com a «totes dues estan bé».
-    Les respostes s’han tornat a comprovar amb la IA més forta de la pàgina de joc, Sharakusonne (e9-h384-060000, adoptada el 2026-12-01), una IA d’aprenentatge profund que pensa en possibilitats de guanyar i no en punts; se’n mostra l’estimació per a cada opció. Les diferències previstes provenen de la nostra IA de cerca anterior. Els problemes en què Sharakusonne tria una altra resposta es retiren fins que es revisin.
+    Les respostes s’han tornat a comprovar amb la IA més forta de la pàgina de joc, Sharakussonne (e9-h384-060000, adoptada el 2026-12-01), una IA d’aprenentatge profund que pensa en possibilitats de guanyar i no en punts; se’n mostra l’estimació per a cada opció. Les diferències previstes provenen de la nostra IA de cerca anterior. Els problemes en què Sharakussonne tria una altra resposta es retiren fins que es revisin.
      Les possibilitats de guanyar (i les diferències finals) dels problemes de final no són estimacions de la IA: hem resolt totes les maneres de treure les peces restants i totes les jugades dels dos jugadors fins al final de la partida (l’ordre és desconegut, així que cada peça restant es considera igual de probable).
   </footer>
   <nav class="nextread" aria-label="Pàgines anterior i següent"><a class="prev" href="ai_tips.html"><span class="k">Anterior</span><span class="t">Lliçons de la IA</span><span class="d">Com juga la IA forta, comprovat amb xifres.</span></a><a class="next" href="../play.html"><span class="k">Següent</span><span class="t">Juga contra la IA</span><span class="d">Jugueu contra la IA forta directament al navegador.</span></a></nav>
@@ -680,7 +680,7 @@ function render() {
         ? `<small>Possibilitat de guanyar (resolt fins al final) <b>${Math.round(val(o))}%</b>${i === P.best ? " (la millor)" : ` (${Math.round(Math.abs(gap))} punts menys que la millor)`}${i === ans ? " ← la vostra resposta" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`
         : `<small>Diferència prevista per la IA <b>${fmt(o.diff)}</b>${i === P.best ? " (la millor)" : ` (${Math.abs(gap).toFixed(1)} pitjor que la millor)`}${i === ans ? " ← la vostra resposta" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`;
       // 最強のAI（シャラクソンヌ）が見積もった勝つ見込み（scripts/recheck_puzzles.py --deep。答えもこのAIで確かめている）
-      if (o.ai_win != null) html += `<small>Possibilitat de guanyar estimada per Sharakusonne <b>${Math.round(o.ai_win * 100)}%</b></small>`;
+      if (o.ai_win != null) html += `<small>Possibilitat de guanyar estimada per Sharakussonne <b>${Math.round(o.ai_win * 100)}%</b></small>`;
       if (o.note) html += `<small>${o.note}</small>`;
     }
     t.innerHTML = html;

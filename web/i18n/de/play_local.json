@@ -28,15 +28,15 @@
  "${k + 1}手目がルール上置けない手です": "Zug ${k + 1} ist kein erlaubter Zug",
  "棋譜を開いていません": "Keine Aufzeichnung geöffnet",
  "人": "Mensch",
- "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Sharakusonne wird geladen … (${mb(p.loaded)} / ${mb(p.total)} MB)",
- "シャラクソンヌを準備しています…": "Sharakusonne wird vorbereitet …",
- "シャラクソンヌを動かせませんでした:": "Sharakusonne konnte nicht ausgeführt werden:",
+ "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Sharakussonne wird geladen … (${mb(p.loaded)} / ${mb(p.total)} MB)",
+ "シャラクソンヌを準備しています…": "Sharakussonne wird vorbereitet …",
+ "シャラクソンヌを動かせませんでした:": "Sharakussonne konnte nicht ausgeführt werden:",
  "（この端末では使えません: WebGPU が必要です）": " (auf diesem Gerät nicht verfügbar: braucht WebGPU)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne ist auf diesem Gerät nicht verfügbar (braucht WebGPU)",
+ "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakussonne ist auf diesem Gerät nicht verfügbar (braucht WebGPU)",
  "先手（赤）": "Startspieler (Rot)",
  "後手（青）": "Zweiter (Blau)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Deine vorgezogene Karte passt nirgends, sie wurde abgelegt und neu gezogen",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "Die gezogene Karte passt nirgends, sie wurde abgelegt und neu gezogen",
- "（おすすめ: シャラクソンヌ）": " (Vorschlag von Sharakusonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (Vorschlag von Koedo-kun, weil Sharakusonne auf diesem Gerät nicht läuft)"
+ "（おすすめ: シャラクソンヌ）": " (Vorschlag von Sharakussonne)",
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (Vorschlag von Koedo-kun, weil Sharakussonne auf diesem Gerät nicht läuft)"
 }

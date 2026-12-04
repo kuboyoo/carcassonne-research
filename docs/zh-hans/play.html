@@ -179,7 +179,7 @@
   #rpGraphWrap { position:relative; }
   #rpGraphWrap .lead { position:absolute; left:4px; font-size:12px; font-weight:600; line-height:1; pointer-events:none; opacity:.85; }
   #rpGraphWrap .up { top:3px; } #rpGraphWrap .dn { bottom:3px; }
-  /* AIの読み（Sharakusonneの網の予測。「読み」ボタンで出す） */
+  /* AIの読み（Sharakussonneの網の予測。「読み」ボタンで出す） */
   /* 勝率のバー（盤の上。lichess・chess.com の評価バーと同じ役割で、どちらが有利かを一目で。読みを出している間だけ） */
   #evalBar { flex:none; display:flex; align-items:center; gap:8px; padding:4px 12px; background:var(--panel); border-bottom:1px solid var(--line); font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; }
   #evalBar[hidden] { display:none; }
@@ -404,13 +404,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnHint" disabled title="预览AI会放在哪里">提示</button>
     <button id="btnBack" disabled title="撤回自己上一步和AI的应对">悔棋</button>
   </span><button type="button" id="btnRematchBar" hidden title="牌堆顺序不变，与AI交换先后手再下一局"><span aria-hidden="true">🔁</span> 同一牌堆交换座位再战</button><button type="button" id="btnEndOpen" class="primary" hidden>结果与下一局</button></div>
-  <div id="evalBar" hidden title="Sharakusonne 判断的胜率（左：你，右：AI）"><span id="ebMe"></span><span id="ebTag"></span><div class="tr" role="img" id="ebTrack"><div id="ebFill"></div><i></i></div><span id="ebAi"></span></div>
+  <div id="evalBar" hidden title="Sharakussonne 判断的胜率（左：你，右：AI）"><span id="ebMe"></span><span id="ebTag"></span><div class="tr" role="img" id="ebTrack"><div id="ebFill"></div><i></i></div><span id="ebAi"></span></div>
   <canvas id="board" dir="ltr"></canvas>
   <div id="viewBtns">
     <button id="btnZoomIn" title="放大" aria-label="放大">+</button>
     <button id="btnZoomOut" title="缩小" aria-label="缩小">−</button>
     <button id="btnAreas" aria-pressed="false" title="将有米宝的城市、道路、草地等按归属者的颜色着色">领地</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Sharakusonne（深度学习AI）的分析：胜率、预测分差，以及每座城市、每条道路、每片草地和每座修道院最终可能由谁得分">分析</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonne（深度学习AI）的分析：胜率、预测分差，以及每座城市、每条道路、每片草地和每座修道院最终可能由谁得分">分析</button>
     <button id="btnFit">显示全盘</button>
   </div>
   <div id="pieceDock"></div>
@@ -451,15 +451,15 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </div>
   </div>
   <div id="readSec" hidden>
-    <div><b>胜率走势</b>（Sharakusonne 的分析）</div>
+    <div><b>胜率走势</b>（Sharakussonne 的分析）</div>
     <div id="readLine" aria-live="polite"></div>
-    <div id="readGraphWrap"><svg id="readGraph" viewBox="0 0 300 72" preserveAspectRatio="none" role="img" aria-label="Sharakusonne 分析的变化"></svg><span class="lead up" id="readUp"></span><span class="lead dn" id="readDn"></span></div>
+    <div id="readGraphWrap"><svg id="readGraph" viewBox="0 0 300 72" preserveAspectRatio="none" role="img" aria-label="Sharakussonne 分析的变化"></svg><span class="lead up" id="readUp"></span><span class="lead dn" id="readDn"></span></div>
     <div id="readAxis"><span>第1手</span><span>虚线＝胜率50%</span><span id="readAxEnd"></span></div>
     <div id="readMove" aria-live="polite"></div>
     <div id="readSum"></div>
     <div id="readKey"></div>
     <details id="readHelp"><summary>怎么看</summary>
-      <p>这是 Sharakusonne（深度学习AI）对当前棋盘一眼看出的预测。它不往后计算，所以可能与AI对实际下出的着法的评估略有出入。</p>
+      <p>这是 Sharakussonne（深度学习AI）对当前棋盘一眼看出的预测。它不往后计算，所以可能与AI对实际下出的着法的评估略有出入。</p>
       <p><b>胜率</b>是双方从现在起都下得好时你获胜的可能性。<b>预测分差</b>是终局时分差的预期，相当于围棋的“目数差”。图表显示了它们每一步的变化。</p>
       <p><b>棋盘颜色</b>表示每座城市、每条道路、每片草地和每座修道院最终可能由谁得分（类似围棋中对“地”的预估）。你的颜色或AI的颜色表示该玩家，黄色表示双方分享，无色表示预计没人得分。颜色越深，预测越有把握。还没有米宝的区域带上颜色，表示AI预计之后会有人去占。</p>
       <p>和你自己的判断比较一下吧。一步棋让颜色或分差大幅变动的地方，就是那一步的胜负关键。</p>
@@ -485,9 +485,9 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div id="coachBox" hidden></div>
   <!-- 推荐・提示を出すAIの紹介（札の名前を見て気になったときに開く。2026-12 satou） -->
   <details id="aboutAi" hidden>
-    <summary>Sharakusonne 和小江户君是什么？</summary>
-    <p><b>Sharakusonne</b>：用深度强化学习训练的 AI（神经网络加前瞻搜索）。它是本站最强的 AI，推荐时每步最多读 3200 种变化。在支持 WebGPU 的浏览器中运行。</p>
-    <p><b>小江户君</b>：本站自己的 AI，使用通过自我对弈学到的线性评估（与“强”难度相同）。当设备无法运行 Sharakusonne 或计算失败时，由它给出推荐。</p>
+    <summary>Sharakussonne 和小江户君是什么？</summary>
+    <p><b>Sharakussonne</b>：用深度强化学习训练的 AI（神经网络加前瞻搜索）。它是本站最强的 AI，推荐时每步最多读 3200 种变化。在支持 WebGPU 的浏览器中运行。</p>
+    <p><b>小江户君</b>：本站自己的 AI，使用通过自我对弈学到的线性评估（与“强”难度相同）。当设备无法运行 Sharakussonne 或计算失败时，由它给出推荐。</p>
   </details>
   <div id="infoTabs" role="tablist">
     <button type="button" role="tab" id="tabLog" data-tab="log">着法</button>
@@ -597,9 +597,9 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <script src="play_features.js?v=9902783343"></script>
 <script src="tile_art.js?v=436151d265"></script>
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
-<script src="play_data.js?v=f51925a3ef"></script>
+<script src="play_data.js?v=636a32ec12"></script>
 <script src="carcassonne_engine.js?v=11fe4fd458"></script>
-<script src="play_local.js?v=92d3d324f1"></script>
+<script src="play_local.js?v=59bc4cf375"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -746,7 +746,7 @@ function tag(x, y, text, color, row = 0) {
 
 // 推荐・提示を出したAIの名前を札の下に出す（画面を見ただけでどのAI的着法か分かるように。2026-12 satou）
 function coachByTag(c) {
-  if (c.by === "deep") tag(c.x, c.y, "Sharakusonne", COACH, 1);
+  if (c.by === "deep") tag(c.x, c.y, "Sharakussonne", COACH, 1);
   else if (c.by === "js") tag(c.x, c.y, "小江户君", COACH, 1);
 }
 
@@ -984,7 +984,7 @@ function setAreas(on) {
   showAreas = on; $("btnAreas").setAttribute("aria-pressed", on ? "true" : "false");
   store.set("cc_areas", on ? "1" : "0"); requestDraw();
 }
-// ---------- AIの読み（Sharakusonneの網が見た局面。web/play_local.js の DEEP_READ、docs/PLAY_DEEP.md「AIの読み」） ----------
+// ---------- AIの読み（Sharakussonneの網が見た局面。web/play_local.js の DEEP_READ、docs/PLAY_DEEP.md「AIの読み」） ----------
 // 勝率・预测分差（囲碁の目数差にあたる）と、地物ごとに最後に誰が点を取りそうか（囲碁の地にあたる）を見せる。
 // 網が预测分差・帰属を出さないときは勝率だけを出す。公開ページだけの機能（ローカルサーバー版には DEEP_READ が無い）
 let showRead = false, readNow = null, readKeyNow = null, readCurve = [], readFeat = null;
@@ -1027,7 +1027,7 @@ function refreshRead() {
   const key = readKeyOf();
   if (key === readKeyNow) return renderRead();
   readKeyNow = key;
-  if (!readNow || readNow.key !== key) $("readLine").textContent = "Sharakusonne 正在分析棋盘…";
+  if (!readNow || readNow.key !== key) $("readLine").textContent = "Sharakussonne 正在分析棋盘…";
   window.DEEP_READ.now().then(r => {
     if (readKeyNow !== key) return;
     readNow = {key, read: r ? r.read : null};
@@ -1551,7 +1551,7 @@ function stopThinking() {
   thinkT0 = 0; clearInterval(thinkTimer); thinkTimer = null;
   $("boxAi").classList.remove("thinking");
 }
-// 公開ページの「Sharakusonne」の読み込み中の案内（web/play_local.js が知らせる。null で元の案内に返回）
+// 公開ページの「Sharakussonne」の読み込み中の案内（web/play_local.js が知らせる。null で元の案内に返回）
 let localStatus = null;
 window.onLocalStatus = t => {
   localStatus = t; if (busy) setHint(t || thinkingText());
@@ -2275,7 +2275,7 @@ async function replayOpen(record, ply) {
   catch (err) { alert("无法打开棋谱： " + err.message); if (keep) setState(keep); }
   busy = false; refresh();
 }
-// AI同士の着法（着法の ai_vs_ai。Sharakusonne同士の解説動画など）の再生では、玩家・AIでなく先手・後手と呼ぶ
+// AI同士の着法（着法の ai_vs_ai。Sharakussonne同士の解説動画など）の再生では、玩家・AIでなく先手・後手と呼ぶ
 function isAva() { return !!(G && G.replay && G.replay.ava); }
 function sideName(p) {
   if (isAva()) return p === 0 ? "先手（红）" : "后手（蓝）";
@@ -2336,7 +2336,7 @@ function replayNote(r) {
   if (a.loss < 1) return now + `这一步（${who}）：几乎和AI的最佳着法一样好。下得不错。` + by;
   return now + `这一步（${who}）：按AI的估算，比最佳着法约差${a.loss.toFixed(0)}分；${ai}。` + by;
 }
-// 今の手の採点を頼む（Sharakusonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
+// 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
 async function replayAnalyze() {
   if (!G || !G.replay || !G.replay.ply || G.replay.analysis || !$("rpEval").checked) return;
   const ply = G.replay.ply;
@@ -2440,7 +2440,7 @@ async function init() {
   const lv = store.get("cc_level");
   $("fLevel").value = lv && LEVELS[lv] && !off[lv] ? lv : (LEVELS.greedy ? "greedy" : Object.keys(LEVELS)[0]);
   setAreas(store.get("cc_areas") === "1");
-  // 「読み」はSharakusonneを動かせる端末だけ（押したときに網を読み込む）
+  // 「読み」はSharakussonneを動かせる端末だけ（押したときに網を読み込む）
   $("btnRead").hidden = !(window.DEEP_READ && LEVELS.deep && !off.deep);
   if (!$("btnRead").hidden && store.get("cc_read") === "1") setRead(true);
   if (store.get("cc_coach") !== null) $("fCoach").checked = store.get("cc_coach") === "1";

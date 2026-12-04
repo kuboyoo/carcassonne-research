@@ -28,15 +28,15 @@
  "${k + 1}手目がルール上置けない手です": "${k + 1} ėjimas nėra leistinas",
  "棋譜を開いていません": "Neatidarytas joks partijos įrašas",
  "人": "Žmogus",
- "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Įkeliamas Sharakusonne… (${mb(p.loaded)} / ${mb(p.total)} MB)",
- "シャラクソンヌを準備しています…": "Ruošiamas Sharakusonne…",
- "シャラクソンヌを動かせませんでした:": "Nepavyko paleisti Sharakusonne:",
+ "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Įkeliamas Sharakussonne… (${mb(p.loaded)} / ${mb(p.total)} MB)",
+ "シャラクソンヌを準備しています…": "Ruošiamas Sharakussonne…",
+ "シャラクソンヌを動かせませんでした:": "Nepavyko paleisti Sharakussonne:",
  "（この端末では使えません: WebGPU が必要です）": " (šiame įrenginyje negalimas: reikia WebGPU)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne šiame įrenginyje negalimas (reikia WebGPU)",
+ "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakussonne šiame įrenginyje negalimas (reikia WebGPU)",
  "先手（赤）": "Pirmas (raudonas)",
  "後手（青）": "Antras (mėlynas)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Iš anksto ištrauktos plytelės niekur negalima padėti, todėl ji išmesta ir ištraukta nauja",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "Ištrauktos plytelės niekur negalima padėti, todėl ji išmesta ir ištraukta nauja",
- "（おすすめ: シャラクソンヌ）": " (siūlo Sharakusonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (siūlo Koedo-kun, nes Sharakusonne šiame įrenginyje neveikia)"
+ "（おすすめ: シャラクソンヌ）": " (siūlo Sharakussonne)",
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (siūlo Koedo-kun, nes Sharakussonne šiame įrenginyje neveikia)"
 }

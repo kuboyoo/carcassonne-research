@@ -179,8 +179,8 @@
     if (!root.onLocalStatus) return;
     const mb = n => (n / 1e6).toFixed(0);
     if (p.stage === "ready") root.onLocalStatus(null);
-    else if (p.stage === "model") root.onLocalStatus(`Laddar Sharakusonne… (${mb(p.loaded)} / ${mb(p.total)} MB)`);
-    else root.onLocalStatus("Förbereder Sharakusonne…");
+    else if (p.stage === "model") root.onLocalStatus(`Laddar Sharakussonne… (${mb(p.loaded)} / ${mb(p.total)} MB)`);
+    else root.onLocalStatus("Förbereder Sharakussonne…");
   }
   // job.kind は "move"（AIの手）か "read"（局面の読み。下の「AIの読み」）。結果は deep_worker.js の result
   function deepCompute(job, retried = false) {
@@ -202,7 +202,7 @@
       const pend = Array.from(deepJobs.values());
       deepJobs.clear();
       for (const j of pend) {
-        if (j.retried) j.reject(new Error("Kunde inte köra Sharakusonne: " + detail));
+        if (j.retried) j.reject(new Error("Kunde inte köra Sharakussonne: " + detail));
         else deepCompute(j.job, true).then(j.resolve, j.reject);
       }
     };
@@ -220,8 +220,8 @@
 
   // おすすめの手を出したAIの名前（候補手の by。古い保存の手には無いので空）
   function byText(b) {
-    if (b.by === "deep") return " (förslag från Sharakusonne)";
-    if (b.by === "js") return " (förslag från Koedo-kun, eftersom Sharakusonne inte kan köras på den här enheten)";
+    if (b.by === "deep") return " (förslag från Sharakussonne)";
+    if (b.by === "js") return " (förslag från Koedo-kun, eftersom Sharakussonne inte kan köras på den här enheten)";
     return "";
   }
   function coachText(c) {
@@ -625,7 +625,7 @@
     }
     if (path === "/api/new") {
       if (!DATA.levels[body.level]) throw new Error("Okänd styrka");
-      if (DATA.levels[body.level].deep && !(await deepSupport())) throw new Error("Sharakusonne är inte tillgänglig på den här enheten (kräver WebGPU)");
+      if (DATA.levels[body.level].deep && !(await deepSupport())) throw new Error("Sharakussonne är inte tillgänglig på den här enheten (kräver WebGPU)");
       game = new LocalGame(Number(body.seed), Number(body.human_seat), body.level, String(body.name || "").slice(0, 40), !!body.coach, Array.isArray(body.deck) ? body.deck : null);
       await game.advanceAi();
       saveLive(game);

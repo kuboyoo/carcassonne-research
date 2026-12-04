@@ -203,7 +203,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <footer>
     Evaluasi AI adalah selisih poin akhir (Anda − lawan) jika Anda memilih langkah ini, diperkirakan oleh Monte Carlo tree search proyek ini dengan fungsi evaluasi (sekitar 60.000 simulasi per posisi).
     AI mengasumsikan urutan ubin tersisa tidak diketahui, jadi permainan nyata bisa berjalan berbeda dari prediksi AI. Anggap selisih beberapa poin sebagai “keduanya bagus”.
-    Jawaban diperiksa ulang dengan AI terkuat di halaman bermain, Sharakusonne (e9-h384-060000, dipakai sejak 2026-12-01), AI pembelajaran mendalam yang berpikir dalam peluang menang, bukan poin; perkiraannya ditampilkan untuk setiap pilihan. Prediksi selisih poin berasal dari AI pencarian kami sebelumnya. Soal yang jawabannya berbeda menurut Sharakusonne dihapus sampai ditinjau.
+    Jawaban diperiksa ulang dengan AI terkuat di halaman bermain, Sharakussonne (e9-h384-060000, dipakai sejak 2026-12-01), AI pembelajaran mendalam yang berpikir dalam peluang menang, bukan poin; perkiraannya ditampilkan untuk setiap pilihan. Prediksi selisih poin berasal dari AI pencarian kami sebelumnya. Soal yang jawabannya berbeda menurut Sharakussonne dihapus sampai ditinjau.
      Peluang menang (dan selisih poin akhir) di soal akhir permainan bukan perkiraan AI: kami menghitung setiap kemungkinan urutan pengambilan ubin tersisa dan setiap langkah kedua pemain sampai akhir permainan (urutan pengambilan tidak diketahui, jadi setiap ubin tersisa dianggap sama mungkin).
   </footer>
   <nav class="nextread" aria-label="Halaman sebelumnya dan berikutnya"><a class="prev" href="ai_tips.html"><span class="k">Sebelumnya</span><span class="t">Pelajaran dari AI</span><span class="d">Cara AI kuat bermain, dibuktikan dengan angka.</span></a><a class="next" href="../play.html"><span class="k">Berikutnya</span><span class="t">Lawan AI</span><span class="d">Lawan AI kuat langsung di peramban Anda.</span></a></nav>
@@ -680,7 +680,7 @@ function render() {
         ? `<small>Peluang menang (dihitung sampai akhir) <b>${Math.round(val(o))}%</b>${i === P.best ? " (terbaik)" : ` (${Math.round(Math.abs(gap))} poin lebih rendah dari terbaik)`}${i === ans ? " ← jawaban Anda" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`
         : `<small>Prediksi selisih AI <b>${fmt(o.diff)}</b>${i === P.best ? " (terbaik)" : ` (${Math.abs(gap).toFixed(1)} lebih buruk dari terbaik)`}${i === ans ? " ← jawaban Anda" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`;
       // 最強のAI（シャラクソンヌ）が見積もった勝つ見込み（scripts/recheck_puzzles.py --deep。答えもこのAIで確かめている）
-      if (o.ai_win != null) html += `<small>Perkiraan peluang menang Sharakusonne <b>${Math.round(o.ai_win * 100)}%</b></small>`;
+      if (o.ai_win != null) html += `<small>Perkiraan peluang menang Sharakussonne <b>${Math.round(o.ai_win * 100)}%</b></small>`;
       if (o.note) html += `<small>${o.note}</small>`;
     }
     t.innerHTML = html;

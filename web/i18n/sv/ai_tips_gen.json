@@ -22,7 +22,7 @@
  "何": "många",
  "、{date} 採用": ", antagen {date}",
  "最強設定のAI": "den starkaste AI-inställningen",
- "シャラクソンヌ": "Sharakusonne",
+ "シャラクソンヌ": "Sharakussonne",
  "学習した評価関数＋モンテカルロ木探索12000回＋10手の先読み＋自分の次の手まで読む選び直し": "en inlärd värderingsfunktion + 12 000 simuleringar med Monte Carlo-trädsökning + 10 drags framförhållning + en slutkontroll av de bästa kandidaterna som läser motståndarens bästa svar och det egna nästa draget, i genomsnitt över de brickor som kan dras",
  "手持ちミープル数の推移": "Meeples i handen under partiet",
  "山札の残り枚数（左が序盤）": "Brickor kvar i påsen (öppningen till vänster)",

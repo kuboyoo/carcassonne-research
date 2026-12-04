@@ -179,7 +179,7 @@
   #rpGraphWrap { position:relative; }
   #rpGraphWrap .lead { position:absolute; left:4px; font-size:12px; font-weight:600; line-height:1; pointer-events:none; opacity:.85; }
   #rpGraphWrap .up { top:3px; } #rpGraphWrap .dn { bottom:3px; }
-  /* AIの読み（Sharakusonneの網の予測。「読み」ボタンで出す） */
+  /* AIの読み（Sharakussonneの網の予測。「読み」ボタンで出す） */
   /* 勝率のバー（盤の上。lichess・chess.com の評価バーと同じ役割で、どちらが有利かを一目で。読みを出している間だけ） */
   #evalBar { flex:none; display:flex; align-items:center; gap:8px; padding:4px 12px; background:var(--panel); border-bottom:1px solid var(--line); font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; }
   #evalBar[hidden] { display:none; }
@@ -404,13 +404,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnHint" disabled title="Previzualizează unde ar pune AI-ul">Indiciu</button>
     <button id="btnBack" disabled title="Anulează ultima ta mutare și răspunsul AI-ului">Anulează</button>
   </span><button type="button" id="btnRematchBar" hidden title="Aceeași ordine a plăcuțelor: schimbă cu AI-ul primul și al doilea jucător și joacă din nou"><span aria-hidden="true">🔁</span> Revanșă, aceleași plăcuțe, locuri inversate</button><button type="button" id="btnEndOpen" class="primary" hidden>Rezultat și partida următoare</button></div>
-  <div id="evalBar" hidden title="Șansa de câștig după Sharakusonne (stânga: tu, dreapta: AI)"><span id="ebMe"></span><span id="ebTag"></span><div class="tr" role="img" id="ebTrack"><div id="ebFill"></div><i></i></div><span id="ebAi"></span></div>
+  <div id="evalBar" hidden title="Șansa de câștig după Sharakussonne (stânga: tu, dreapta: AI)"><span id="ebMe"></span><span id="ebTag"></span><div class="tr" role="img" id="ebTrack"><div id="ebFill"></div><i></i></div><span id="ebAi"></span></div>
   <canvas id="board" dir="ltr"></canvas>
   <div id="viewBtns">
     <button id="btnZoomIn" title="Mărește" aria-label="Mărește">+</button>
     <button id="btnZoomOut" title="Micșorează" aria-label="Micșorează">−</button>
     <button id="btnAreas" aria-pressed="false" title="Colorează fiecare oraș, drum, câmpie sau mănăstire cu omuleți în culoarea proprietarului">Zone</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Evaluarea lui Sharakusonne (AI cu învățare profundă): șansa de câștig, diferența de scor prognozată și cine va puncta probabil fiecare oraș, drum, câmpie și mănăstire">Evaluare</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Evaluarea lui Sharakussonne (AI cu învățare profundă): șansa de câștig, diferența de scor prognozată și cine va puncta probabil fiecare oraș, drum, câmpie și mănăstire">Evaluare</button>
     <button id="btnFit">Încadrează tabla</button>
   </div>
   <div id="pieceDock"></div>
@@ -451,15 +451,15 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </div>
   </div>
   <div id="readSec" hidden>
-    <div><b>Șansa de câștig de-a lungul partidei</b> (evaluarea lui Sharakusonne)</div>
+    <div><b>Șansa de câștig de-a lungul partidei</b> (evaluarea lui Sharakussonne)</div>
     <div id="readLine" aria-live="polite"></div>
-    <div id="readGraphWrap"><svg id="readGraph" viewBox="0 0 300 72" preserveAspectRatio="none" role="img" aria-label="Cum s-a schimbat evaluarea lui Sharakusonne"></svg><span class="lead up" id="readUp"></span><span class="lead dn" id="readDn"></span></div>
+    <div id="readGraphWrap"><svg id="readGraph" viewBox="0 0 300 72" preserveAspectRatio="none" role="img" aria-label="Cum s-a schimbat evaluarea lui Sharakussonne"></svg><span class="lead up" id="readUp"></span><span class="lead dn" id="readDn"></span></div>
     <div id="readAxis"><span>Mutarea 1</span><span>linie punctată = 50%</span><span id="readAxEnd"></span></div>
     <div id="readMove" aria-live="polite"></div>
     <div id="readSum"></div>
     <div id="readKey"></div>
     <details id="readHelp"><summary>Cum se citește</summary>
-      <p>Aceasta este ce prevede Sharakusonne (AI-ul cu învățare profundă) dintr-o privire, pe baza tablei actuale. Nu caută înainte, deci poate diferi puțin de felul în care AI-ul evaluează mutările pe care le joacă efectiv.</p>
+      <p>Aceasta este ce prevede Sharakussonne (AI-ul cu învățare profundă) dintr-o privire, pe baza tablei actuale. Nu caută înainte, deci poate diferi puțin de felul în care AI-ul evaluează mutările pe care le joacă efectiv.</p>
       <p><b>Șansa de câștig</b> arată cât de probabil e să câștigi dacă ambele părți joacă bine de aici încolo. <b>Diferența prognozată</b> este diferența de scor așteptată la finalul partidei, ca numărătoarea punctelor la Go. Graficul arată cum au evoluat de la o tură la alta.</p>
       <p><b>Culorile tablei</b> arată cine va puncta probabil fiecare oraș, drum, câmpie și mănăstire (ca teritoriul la Go). Culoarea ta sau a AI-ului înseamnă acel jucător, galbenul înseamnă că o împart amândoi, iar lipsa culorii înseamnă că nimeni nu e de așteptat să puncteze acolo. Mai închis înseamnă mai sigur. Culoarea pe o zonă fără omuleț înseamnă că AI-ul se așteaptă ca cineva s-o ocupe mai târziu.</p>
       <p>Compar-o cu propria ta judecată. Acolo unde o singură mutare schimbă mult culorile sau diferența, acea mutare a fost un moment decisiv.</p>
@@ -485,9 +485,9 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div id="coachBox" hidden></div>
   <!-- recomandat・Indiciuを出すAIの紹介（札の名前を見て気になったときに開く。2026-12 satou） -->
   <details id="aboutAi" hidden>
-    <summary>Ce sunt Sharakusonne și Koedo-kun?</summary>
-    <p><b>Sharakusonne</b>: o IA antrenată prin învățare profundă prin întărire (rețea neuronală și căutare înainte). Este cea mai puternică IA a site-ului și analizează până la 3200 de variante pe mutare pentru sugestie. Rulează în browsere cu WebGPU.</p>
-    <p><b>Koedo-kun</b>: IA proprie a site-ului, cu o evaluare liniară învățată jucând împotriva sa (la fel ca nivelul „Puternic”). Dă sugestiile când Sharakusonne nu rulează pe dispozitiv sau calculul eșuează.</p>
+    <summary>Ce sunt Sharakussonne și Koedo-kun?</summary>
+    <p><b>Sharakussonne</b>: o IA antrenată prin învățare profundă prin întărire (rețea neuronală și căutare înainte). Este cea mai puternică IA a site-ului și analizează până la 3200 de variante pe mutare pentru sugestie. Rulează în browsere cu WebGPU.</p>
+    <p><b>Koedo-kun</b>: IA proprie a site-ului, cu o evaluare liniară învățată jucând împotriva sa (la fel ca nivelul „Puternic”). Dă sugestiile când Sharakussonne nu rulează pe dispozitiv sau calculul eșuează.</p>
   </details>
   <div id="infoTabs" role="tablist">
     <button type="button" role="tab" id="tabLog" data-tab="log">Mutări</button>
@@ -597,9 +597,9 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <script src="play_features.js?v=9902783343"></script>
 <script src="tile_art.js?v=436151d265"></script>
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
-<script src="play_data.js?v=020bfd4ba7"></script>
+<script src="play_data.js?v=5c307eb48d"></script>
 <script src="carcassonne_engine.js?v=11fe4fd458"></script>
-<script src="play_local.js?v=b5104dd6ad"></script>
+<script src="play_local.js?v=ba33854028"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -746,7 +746,7 @@ function tag(x, y, text, color, row = 0) {
 
 // recomandat・Indiciuを出したAIの名前を札の下に出す（画面を見ただけでどのMutarea AI-uluiか分かるように。2026-12 satou）
 function coachByTag(c) {
-  if (c.by === "deep") tag(c.x, c.y, "Sharakusonne", COACH, 1);
+  if (c.by === "deep") tag(c.x, c.y, "Sharakussonne", COACH, 1);
   else if (c.by === "js") tag(c.x, c.y, "Koedo-kun", COACH, 1);
 }
 
@@ -984,7 +984,7 @@ function setAreas(on) {
   showAreas = on; $("btnAreas").setAttribute("aria-pressed", on ? "true" : "false");
   store.set("cc_areas", on ? "1" : "0"); requestDraw();
 }
-// ---------- AIの読み（Sharakusonneの網が見た局面。web/play_local.js の DEEP_READ、docs/PLAY_DEEP.md「AIの読み」） ----------
+// ---------- AIの読み（Sharakussonneの網が見た局面。web/play_local.js の DEEP_READ、docs/PLAY_DEEP.md「AIの読み」） ----------
 // 勝率・Diferență prognozată（囲碁の目数差にあたる）と、地物ごとに最後に誰が点を取りそうか（囲碁の地にあたる）を見せる。
 // 網がDiferență prognozată・帰属を出さないときは勝率だけを出す。公開ページだけの機能（ローカルサーバー版には DEEP_READ が無い）
 let showRead = false, readNow = null, readKeyNow = null, readCurve = [], readFeat = null;
@@ -1027,7 +1027,7 @@ function refreshRead() {
   const key = readKeyOf();
   if (key === readKeyNow) return renderRead();
   readKeyNow = key;
-  if (!readNow || readNow.key !== key) $("readLine").textContent = "Sharakusonne citește tabla…";
+  if (!readNow || readNow.key !== key) $("readLine").textContent = "Sharakussonne citește tabla…";
   window.DEEP_READ.now().then(r => {
     if (readKeyNow !== key) return;
     readNow = {key, read: r ? r.read : null};
@@ -1551,7 +1551,7 @@ function stopThinking() {
   thinkT0 = 0; clearInterval(thinkTimer); thinkTimer = null;
   $("boxAi").classList.remove("thinking");
 }
-// 公開ページの「Sharakusonne」の読み込み中の案内（web/play_local.js が知らせる。null で元の案内にÎnapoi）
+// 公開ページの「Sharakussonne」の読み込み中の案内（web/play_local.js が知らせる。null で元の案内にÎnapoi）
 let localStatus = null;
 window.onLocalStatus = t => {
   localStatus = t; if (busy) setHint(t || thinkingText());
@@ -2275,7 +2275,7 @@ async function replayOpen(record, ply) {
   catch (err) { alert("Înregistrarea partidei nu s-a putut deschide: " + err.message); if (keep) setState(keep); }
   busy = false; refresh();
 }
-// AI同士のMutări（Mutăriの ai_vs_ai。Sharakusonne同士の解説動画など）の再生では、Om・AIでなく先手・後手と呼ぶ
+// AI同士のMutări（Mutăriの ai_vs_ai。Sharakussonne同士の解説動画など）の再生では、Om・AIでなく先手・後手と呼ぶ
 function isAva() { return !!(G && G.replay && G.replay.ava); }
 function sideName(p) {
   if (isAva()) return p === 0 ? "Primul (roșu)" : "Al doilea (albastru)";
@@ -2336,7 +2336,7 @@ function replayNote(r) {
   if (a.loss < 1) return now + `Această mutare (${who}): cam la fel de bună ca cea mai bună a AI-ului. Bravo.` + by;
   return now + `Această mutare (${who}): cu circa ${a.loss.toFixed(0)} puncte mai slabă decât cea mai bună a AI-ului, după estimarea lui; ${ai}.` + by;
 }
-// 今の手の採点を頼む（Sharakusonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
+// 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
 async function replayAnalyze() {
   if (!G || !G.replay || !G.replay.ply || G.replay.analysis || !$("rpEval").checked) return;
   const ply = G.replay.ply;
@@ -2440,7 +2440,7 @@ async function init() {
   const lv = store.get("cc_level");
   $("fLevel").value = lv && LEVELS[lv] && !off[lv] ? lv : (LEVELS.greedy ? "greedy" : Object.keys(LEVELS)[0]);
   setAreas(store.get("cc_areas") === "1");
-  // 「読み」はSharakusonneを動かせる端末だけ（押したときに網を読み込む）
+  // 「読み」はSharakussonneを動かせる端末だけ（押したときに網を読み込む）
   $("btnRead").hidden = !(window.DEEP_READ && LEVELS.deep && !off.deep);
   if (!$("btnRead").hidden && store.get("cc_read") === "1") setRead(true);
   if (store.get("cc_coach") !== null) $("fCoach").checked = store.get("cc_coach") === "1";

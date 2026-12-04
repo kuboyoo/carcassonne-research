@@ -245,7 +245,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <header class="hero">
   <span class="eyebrow">Carcassonne · Alapjáték · Két játékos</span>
   <h1>Hová teszi <span class="accent">egy erős MI a figuráit</span></h1>
-  <p class="lede">A jelenleg elérhető legerősebb MI-vel (Sharakusonne e9-h384-060000, bevezetve: 2026-12-01; ugyanaz, mint a játékoldal "Legerősebb" szintje) 1191 játszmát játszattunk önmaga ellen, és minden lépést rögzítettünk. Összehasonlításként egy "csak az adott körben legtöbb pontot hozó lépést választó MI-t" használtunk (a továbbiakban mohó MI). Az erős MI csak az esetek 16%-ában választotta ugyanazt, mint a mohó MI. A maradék 84% lépései tele vannak kezdők által is átvehető tippekkel.</p>
+  <p class="lede">A jelenleg elérhető legerősebb MI-vel (Sharakussonne e9-h384-060000, bevezetve: 2026-12-01; ugyanaz, mint a játékoldal "Legerősebb" szintje) 1191 játszmát játszattunk önmaga ellen, és minden lépést rögzítettünk. Összehasonlításként egy "csak az adott körben legtöbb pontot hozó lépést választó MI-t" használtunk (a továbbiakban mohó MI). Az erős MI csak az esetek 16%-ában választotta ugyanazt, mint a mohó MI. A maradék 84% lépései tele vannak kezdők által is átvehető tippekkel.</p>
   <ul class="method">
     <li>Erős MI önmaga ellen: <b>1191</b> játszma</li>
     <li>Mohó MI önmaga ellen: <b>200</b> játszma</li>
@@ -288,7 +288,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 </section>
 
 <aside class="note"><details class="umore ufold"><summary><span class="h2">Az oldal számairól</span></summary><div class="in"><ul>
-    <li>Az erős MI ugyanaz, mint a játékoldal "Legerősebb" szintje (Sharakusonne e9-h384-060000, bevezetve: 2026-12-01: kuboyoo által készített mélytanulásos MI: stratégiát (policy) és értéket adó Transformer-háló + keresés, AlphaZero-stílusban. Az itteni feljegyzések az újratanításhoz önmaga ellen játszott játszmáiból származnak (lépésenként 800 vagy 160 keresési szimuláció, az első 12 lépésben némi változatossággal)). Ahányszor az MI erősödik, újrajátsszuk a játszmákat, és újraépítjük az oldal számait és ábráit. Lehetnek olyan szokásai, amelyek eltérnek az erős emberi játékosok játékától.</li>
+    <li>Az erős MI ugyanaz, mint a játékoldal "Legerősebb" szintje (Sharakussonne e9-h384-060000, bevezetve: 2026-12-01: kuboyoo által készített mélytanulásos MI: stratégiát (policy) és értéket adó Transformer-háló + keresés, AlphaZero-stílusban. Az itteni feljegyzések az újratanításhoz önmaga ellen játszott játszmáiból származnak (lépésenként 800 vagy 160 keresési szimuláció, az első 12 lépésben némi változatossággal)). Ahányszor az MI erősödik, újrajátsszuk a játszmákat, és újraépítjük az oldal számait és ábráit. Lehetnek olyan szokásai, amelyek eltérnek az erős emberi játékosok játékától.</li>
     <li>Csak 1191 erős MI-játszma alapján néhány százalék különbség a hibahatáron belül van. Ez az oldal csak a nagy különbségű tendenciákat mutatja be.</li>
     <li>Szabályok: alapjáték, két játékos, a földműves minden lezárt városért 3 pontot ér (3. kiadás).</li>
     <li>Reprodukálás: rögzítés a <code>scripts/record_habits.py</code>, összesítés a <code>scripts/summarize_habits.py</code>, az oldal elkészítése a <code>scripts/pick_examples.py</code> és a <code>scripts/build_tips_page.py</code> segítségével.</li>

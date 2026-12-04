@@ -4,6 +4,6 @@
  "草原": "mező",
  "修道院": "kolostor",
  "、{date} 採用": ", bevezetve: {date}",
- "答えは、対戦ページの「最強」と同じシャラクソンヌ（{name}{when}）で確かめ直したものです。シャラクソンヌは点差ではなく勝つ見込みで考えるAIなので、選択肢ごとにその値も載せています。予想点差は、その前の探索のAIが見積もった値です。シャラクソンヌが別の手を選んだ問題は、見直すまで外しています。": "A válaszokat a játékoldal legerősebb MI-jével, Sharakusonne-nal ({name}{when}) ellenőriztük újra. Ez a mélytanulásos MI nem pontokban, hanem nyerési esélyben gondolkodik; a becslése minden lehetőségnél szerepel. A várható pontkülönbségek korábbi kereső MI-nktől származnak. Azokat a feladatokat, ahol Sharakusonne mást választ, felülvizsgálatig kivettük.",
+ "答えは、対戦ページの「最強」と同じシャラクソンヌ（{name}{when}）で確かめ直したものです。シャラクソンヌは点差ではなく勝つ見込みで考えるAIなので、選択肢ごとにその値も載せています。予想点差は、その前の探索のAIが見積もった値です。シャラクソンヌが別の手を選んだ問題は、見直すまで外しています。": "A válaszokat a játékoldal legerősebb MI-jével, Sharakussonne-nal ({name}{when}) ellenőriztük újra. Ez a mélytanulásos MI nem pontokban, hanem nyerési esélyben gondolkodik; a becslése minden lehetőségnél szerepel. A várható pontkülönbségek korábbi kereső MI-nktől származnak. Azokat a feladatokat, ahol Sharakussonne mást választ, felülvizsgálatig kivettük.",
  "答えと点差は、対戦ページと同じ最新のAI（{name}{when}）で確かめ直したものです。AIが強くなるたびに確かめ直し、答えが変わった問題は見直すまで外しています。": "A válaszokat és a pontkülönbségeket a játékoldallal azonos legújabb MI-vel ({name}{when}) ellenőriztük újra. Minden erősödés után újraellenőrizzük, és a megváltozott válaszú feladatokat felülvizsgálatig kivesszük."
 }

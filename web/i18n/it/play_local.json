@@ -28,15 +28,15 @@
  "${k + 1}手目がルール上置けない手です": "La mossa ${k + 1} non è valida",
  "棋譜を開いていません": "Nessuna partita registrata aperta",
  "人": "Persona",
- "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Caricamento di Sharakusonne… (${mb(p.loaded)} / ${mb(p.total)} MB)",
- "シャラクソンヌを準備しています…": "Preparazione di Sharakusonne…",
- "シャラクソンヌを動かせませんでした:": "Impossibile avviare Sharakusonne:",
+ "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Caricamento di Sharakussonne… (${mb(p.loaded)} / ${mb(p.total)} MB)",
+ "シャラクソンヌを準備しています…": "Preparazione di Sharakussonne…",
+ "シャラクソンヌを動かせませんでした:": "Impossibile avviare Sharakussonne:",
  "（この端末では使えません: WebGPU が必要です）": " (non disponibile su questo dispositivo: serve WebGPU)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne non è disponibile su questo dispositivo (serve WebGPU)",
+ "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakussonne non è disponibile su questo dispositivo (serve WebGPU)",
  "先手（赤）": "Primo (rosso)",
  "後手（青）": "Secondo (blu)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "La tessera pescata in anticipo non si può piazzare da nessuna parte: è stata scartata e ripescata",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "La tessera pescata non si può piazzare da nessuna parte: è stata scartata e ripescata",
- "（おすすめ: シャラクソンヌ）": " (suggerimento di Sharakusonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (suggerimento di Koedo-kun, perché Sharakusonne non funziona su questo dispositivo)"
+ "（おすすめ: シャラクソンヌ）": " (suggerimento di Sharakussonne)",
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (suggerimento di Koedo-kun, perché Sharakussonne non funziona su questo dispositivo)"
 }

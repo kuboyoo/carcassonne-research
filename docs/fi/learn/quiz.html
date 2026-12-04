@@ -203,7 +203,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <footer>
     Tekoälyn arvio on lopullinen pisteero (sinä − vastustaja), jos valitset tämän siirron. Sen on arvioinut tämän projektin Monte Carlo -puuhaku arviointifunktiolla (noin 60 000 simulaatiota tilannetta kohden).
     Haku olettaa, ettei jäljellä olevien laattojen järjestystä tiedetä, joten oikea peli ei välttämättä mene tekoälyn ennusteen mukaan. Pidä muutaman pisteen eroa merkkinä siitä, että ”molemmat ovat hyviä”.
-    Vastaukset on tarkistettu uudelleen pelisivun vahvimmalla tekoälyllä Sharakusonnella (e9-h384-060000, käyttöön 2026-12-01). Se on syväoppiva tekoäly, joka ajattelee voittomahdollisuuksina eikä pisteinä; sen arvio näytetään jokaiselle vaihtoehdolle. Ennustetut pisteerot ovat aiemmalta hakuun perustuvalta tekoälyltämme. Tehtävät, joissa Sharakusonne valitsee toisen vastauksen, on poistettu tarkistukseen asti.
+    Vastaukset on tarkistettu uudelleen pelisivun vahvimmalla tekoälyllä Sharakussonnella (e9-h384-060000, käyttöön 2026-12-01). Se on syväoppiva tekoäly, joka ajattelee voittomahdollisuuksina eikä pisteinä; sen arvio näytetään jokaiselle vaihtoehdolle. Ennustetut pisteerot ovat aiemmalta hakuun perustuvalta tekoälyltämme. Tehtävät, joissa Sharakussonne valitsee toisen vastauksen, on poistettu tarkistukseen asti.
      Loppupelitehtävien voittomahdollisuudet (ja lopulliset pisteerot) eivät ole tekoälyn arvioita: laskimme loppuun asti kaikki tavat nostaa jäljellä olevat laatat ja kaikki kummankin pelaajan siirrot (nostojärjestystä ei tiedetä, joten jokaista jäljellä olevaa laattaa pidetään yhtä todennäköisenä).
   </footer>
   <nav class="nextread" aria-label="Edellinen ja seuraava sivu"><a class="prev" href="ai_tips.html"><span class="k">Edellinen</span><span class="t">Tekoälyn opit</span><span class="d">Miten vahva tekoäly pelaa – lukujen avulla tarkistettuna.</span></a><a class="next" href="../play.html"><span class="k">Seuraava</span><span class="t">Pelaa tekoälyä vastaan</span><span class="d">Pelaa vahvaa tekoälyä vastaan suoraan selaimessa.</span></a></nav>
@@ -680,7 +680,7 @@ function render() {
         ? `<small>Voittomahdollisuus (laskettu loppuun asti) <b>${Math.round(val(o))}%</b>${i === P.best ? " (paras)" : ` (${Math.round(Math.abs(gap))} prosenttiyksikköä alempi kuin paras)`}${i === ans ? " ← vastauksesi" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`
         : `<small>Tekoälyn ennustama pisteero <b>${fmt(o.diff)}</b>${i === P.best ? " (paras)" : ` (${Math.abs(gap).toFixed(1)} huonompi kuin paras)`}${i === ans ? " ← vastauksesi" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`;
       // 最強のAI（シャラクソンヌ）が見積もった勝つ見込み（scripts/recheck_puzzles.py --deep。答えもこのAIで確かめている）
-      if (o.ai_win != null) html += `<small>Sharakusonnen arvio voittomahdollisuudesta <b>${Math.round(o.ai_win * 100)}%</b></small>`;
+      if (o.ai_win != null) html += `<small>Sharakussonnen arvio voittomahdollisuudesta <b>${Math.round(o.ai_win * 100)}%</b></small>`;
       if (o.note) html += `<small>${o.note}</small>`;
     }
     t.innerHTML = html;

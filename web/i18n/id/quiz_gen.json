@@ -4,6 +4,6 @@
  "草原": "padang rumput",
  "修道院": "biara",
  "、{date} 採用": ", dipakai sejak {date}",
- "答えは、対戦ページの「最強」と同じシャラクソンヌ（{name}{when}）で確かめ直したものです。シャラクソンヌは点差ではなく勝つ見込みで考えるAIなので、選択肢ごとにその値も載せています。予想点差は、その前の探索のAIが見積もった値です。シャラクソンヌが別の手を選んだ問題は、見直すまで外しています。": "Jawaban diperiksa ulang dengan AI terkuat di halaman bermain, Sharakusonne ({name}{when}), AI pembelajaran mendalam yang berpikir dalam peluang menang, bukan poin; perkiraannya ditampilkan untuk setiap pilihan. Prediksi selisih poin berasal dari AI pencarian kami sebelumnya. Soal yang jawabannya berbeda menurut Sharakusonne dihapus sampai ditinjau.",
+ "答えは、対戦ページの「最強」と同じシャラクソンヌ（{name}{when}）で確かめ直したものです。シャラクソンヌは点差ではなく勝つ見込みで考えるAIなので、選択肢ごとにその値も載せています。予想点差は、その前の探索のAIが見積もった値です。シャラクソンヌが別の手を選んだ問題は、見直すまで外しています。": "Jawaban diperiksa ulang dengan AI terkuat di halaman bermain, Sharakussonne ({name}{when}), AI pembelajaran mendalam yang berpikir dalam peluang menang, bukan poin; perkiraannya ditampilkan untuk setiap pilihan. Prediksi selisih poin berasal dari AI pencarian kami sebelumnya. Soal yang jawabannya berbeda menurut Sharakussonne dihapus sampai ditinjau.",
  "答えと点差は、対戦ページと同じ最新のAI（{name}{when}）で確かめ直したものです。AIが強くなるたびに確かめ直し、答えが変わった問題は見直すまで外しています。": "Jawaban dan selisih poin diperiksa ulang dengan AI terbaru yang sama seperti di halaman bermain ({name}{when}). Kami memeriksa ulang setiap kali AI menjadi lebih kuat, dan soal yang jawabannya berubah dihapus sampai ditinjau."
 }

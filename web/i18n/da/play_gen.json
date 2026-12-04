@@ -3,5 +3,5 @@
  "、{date} 採用": ", taget i brug {date}",
  "標準（NNUE 風の評価つきの軽い探索。1手1秒ほど）": "Standard (lettere søgning med NNUE-agtig evaluering; ca. 1 s pr. træk)",
  "やさしい（目先の点だけを見る練習相手）": "Let (øvemodstander, der kun ser på de umiddelbare point)",
- "最強: シャラクソンヌ（深層強化学習AI。WebGPU が必要、1手10秒以内）": "Stærkest: Sharakusonne (AI med dyb forstærkningslæring; kræver WebGPU, under 10 s pr. træk)"
+ "最強: シャラクソンヌ（深層強化学習AI。WebGPU が必要、1手10秒以内）": "Stærkest: Sharakussonne (AI med dyb forstærkningslæring; kræver WebGPU, under 10 s pr. træk)"
 }

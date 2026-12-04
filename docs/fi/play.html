@@ -179,7 +179,7 @@
   #rpGraphWrap { position:relative; }
   #rpGraphWrap .lead { position:absolute; left:4px; font-size:12px; font-weight:600; line-height:1; pointer-events:none; opacity:.85; }
   #rpGraphWrap .up { top:3px; } #rpGraphWrap .dn { bottom:3px; }
-  /* AIの読み（Sharakusonneの網の予測。「読み」ボタンで出す） */
+  /* AIの読み（Sharakussonneの網の予測。「読み」ボタンで出す） */
   /* 勝率のバー（盤の上。lichess・chess.com の評価バーと同じ役割で、どちらが有利かを一目で。読みを出している間だけ） */
   #evalBar { flex:none; display:flex; align-items:center; gap:8px; padding:4px 12px; background:var(--panel); border-bottom:1px solid var(--line); font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; }
   #evalBar[hidden] { display:none; }
@@ -404,13 +404,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnHint" disabled title="Näytä, mihin tekoäly asettaisi">Vihje</button>
     <button id="btnBack" disabled title="Peru viimeisin siirtosi ja tekoälyn vastaus">Peru</button>
   </span><button type="button" id="btnRematchBar" hidden title="Sama laattajärjestys: vaihda aloittaja ja toinen pelaaja tekoälyn kanssa ja pelaa uudelleen"><span aria-hidden="true">🔁</span> Uusintaottelu, samat laatat, paikat vaihdettu</button><button type="button" id="btnEndOpen" class="primary" hidden>Tulos ja seuraava peli</button></div>
-  <div id="evalBar" hidden title="Sharakusonnen arvioima voittomahdollisuus (vasen: sinä, oikea: tekoäly)"><span id="ebMe"></span><span id="ebTag"></span><div class="tr" role="img" id="ebTrack"><div id="ebFill"></div><i></i></div><span id="ebAi"></span></div>
+  <div id="evalBar" hidden title="Sharakussonnen arvioima voittomahdollisuus (vasen: sinä, oikea: tekoäly)"><span id="ebMe"></span><span id="ebTag"></span><div class="tr" role="img" id="ebTrack"><div id="ebFill"></div><i></i></div><span id="ebAi"></span></div>
   <canvas id="board" dir="ltr"></canvas>
   <div id="viewBtns">
     <button id="btnZoomIn" title="Lähennä" aria-label="Lähennä">+</button>
     <button id="btnZoomOut" title="Loitonna" aria-label="Loitonna">−</button>
     <button id="btnAreas" aria-pressed="false" title="Värjää jokainen kaupunki, tie, pelto tai luostari, jolla on seuraajia, omistajan värillä">Alueet</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Sharakusonnen (syväoppiva tekoäly) arvio: voittomahdollisuus, ennustettu pisteero ja kuka todennäköisesti saa pisteet kustakin kaupungista, tiestä, pellosta ja luostarista">Arvio</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonnen (syväoppiva tekoäly) arvio: voittomahdollisuus, ennustettu pisteero ja kuka todennäköisesti saa pisteet kustakin kaupungista, tiestä, pellosta ja luostarista">Arvio</button>
     <button id="btnFit">Sovita lauta</button>
   </div>
   <div id="pieceDock"></div>
@@ -451,15 +451,15 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </div>
   </div>
   <div id="readSec" hidden>
-    <div><b>Voittomahdollisuus pelin aikana</b> (Sharakusonnen arvio)</div>
+    <div><b>Voittomahdollisuus pelin aikana</b> (Sharakussonnen arvio)</div>
     <div id="readLine" aria-live="polite"></div>
-    <div id="readGraphWrap"><svg id="readGraph" viewBox="0 0 300 72" preserveAspectRatio="none" role="img" aria-label="Miten Sharakusonnen arvio muuttui"></svg><span class="lead up" id="readUp"></span><span class="lead dn" id="readDn"></span></div>
+    <div id="readGraphWrap"><svg id="readGraph" viewBox="0 0 300 72" preserveAspectRatio="none" role="img" aria-label="Miten Sharakussonnen arvio muuttui"></svg><span class="lead up" id="readUp"></span><span class="lead dn" id="readDn"></span></div>
     <div id="readAxis"><span>Siirto 1</span><span>pisteviiva = 50 %</span><span id="readAxEnd"></span></div>
     <div id="readMove" aria-live="polite"></div>
     <div id="readSum"></div>
     <div id="readKey"></div>
     <details id="readHelp"><summary>Miten sitä luetaan</summary>
-      <p>Tämä on Sharakusonnen (syväoppivan tekoälyn) silmäyksellä tekemä ennuste nykyisestä laudasta. Se ei laske siirtoja eteenpäin, joten se voi poiketa hieman siitä, miten tekoäly arvioi oikeasti pelaamiaan siirtoja.</p>
+      <p>Tämä on Sharakussonnen (syväoppivan tekoälyn) silmäyksellä tekemä ennuste nykyisestä laudasta. Se ei laske siirtoja eteenpäin, joten se voi poiketa hieman siitä, miten tekoäly arvioi oikeasti pelaamiaan siirtoja.</p>
       <p><b>Voittomahdollisuus</b> kertoo, kuinka todennäköisesti voitat, jos molemmat pelaavat tästä eteenpäin hyvin. <b>Ennustettu pisteero</b> on odotettu pisteiden ero pelin lopussa, kuten pistelasku go:ssa. Kaavio näyttää, miten ne muuttuivat vuoro vuorolta.</p>
       <p><b>Laudan värit</b> näyttävät, kuka todennäköisesti saa pisteet kustakin kaupungista, tiestä, pellosta ja luostarista (kuten alue go:ssa). Sinun tai tekoälyn väri tarkoittaa kyseistä pelaajaa, keltainen tarkoittaa, että molemmat jakavat sen, ja värittömästä kukaan ei odotettavasti saa pisteitä. Tummempi tarkoittaa varmempaa. Väri alueella, jolla ei vielä ole seuraajaa, tarkoittaa, että tekoäly odottaa jonkun valtaavan sen myöhemmin.</p>
       <p>Vertaa sitä omaan arvioosi. Kun yksi siirto muuttaa värejä tai pisteeroa paljon, se siirto oli käännekohta.</p>
@@ -485,9 +485,9 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div id="coachBox" hidden></div>
   <!-- suositeltu・Vihjeを出すAIの紹介（札の名前を見て気になったときに開く。2026-12 satou） -->
   <details id="aboutAi" hidden>
-    <summary>Mitä ovat Sharakusonne ja Koedo-kun?</summary>
-    <p><b>Sharakusonne</b>: syvällä vahvistusoppimisella koulutettu tekoäly (neuroverkko ja ennakoiva haku). Se on sivuston vahvin tekoäly ja käy ehdotusta varten läpi enintään 3200 vaihtoehtoa siirtoa kohden. Toimii selaimissa, joissa on WebGPU.</p>
-    <p><b>Koedo-kun</b>: sivuston oma tekoäly, jonka lineaarinen arvio on opittu pelaamalla itseään vastaan (sama kuin taso ”Vahva”). Se antaa ehdotukset, kun Sharakusonne ei toimi laitteella tai laskenta epäonnistuu.</p>
+    <summary>Mitä ovat Sharakussonne ja Koedo-kun?</summary>
+    <p><b>Sharakussonne</b>: syvällä vahvistusoppimisella koulutettu tekoäly (neuroverkko ja ennakoiva haku). Se on sivuston vahvin tekoäly ja käy ehdotusta varten läpi enintään 3200 vaihtoehtoa siirtoa kohden. Toimii selaimissa, joissa on WebGPU.</p>
+    <p><b>Koedo-kun</b>: sivuston oma tekoäly, jonka lineaarinen arvio on opittu pelaamalla itseään vastaan (sama kuin taso ”Vahva”). Se antaa ehdotukset, kun Sharakussonne ei toimi laitteella tai laskenta epäonnistuu.</p>
   </details>
   <div id="infoTabs" role="tablist">
     <button type="button" role="tab" id="tabLog" data-tab="log">Siirrot</button>
@@ -597,9 +597,9 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <script src="play_features.js?v=9902783343"></script>
 <script src="tile_art.js?v=436151d265"></script>
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
-<script src="play_data.js?v=1ddbe86f0d"></script>
+<script src="play_data.js?v=31f052dc24"></script>
 <script src="carcassonne_engine.js?v=11fe4fd458"></script>
-<script src="play_local.js?v=9f3167a42f"></script>
+<script src="play_local.js?v=38c46a64bf"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -746,7 +746,7 @@ function tag(x, y, text, color, row = 0) {
 
 // suositeltu・Vihjeを出したAIの名前を札の下に出す（画面を見ただけでどのTekoälyn siirtoか分かるように。2026-12 satou）
 function coachByTag(c) {
-  if (c.by === "deep") tag(c.x, c.y, "Sharakusonne", COACH, 1);
+  if (c.by === "deep") tag(c.x, c.y, "Sharakussonne", COACH, 1);
   else if (c.by === "js") tag(c.x, c.y, "Koedo-kun", COACH, 1);
 }
 
@@ -984,7 +984,7 @@ function setAreas(on) {
   showAreas = on; $("btnAreas").setAttribute("aria-pressed", on ? "true" : "false");
   store.set("cc_areas", on ? "1" : "0"); requestDraw();
 }
-// ---------- AIの読み（Sharakusonneの網が見た局面。web/play_local.js の DEEP_READ、docs/PLAY_DEEP.md「AIの読み」） ----------
+// ---------- AIの読み（Sharakussonneの網が見た局面。web/play_local.js の DEEP_READ、docs/PLAY_DEEP.md「AIの読み」） ----------
 // 勝率・Ennustettu pisteero（囲碁の目数差にあたる）と、地物ごとに最後に誰が点を取りそうか（囲碁の地にあたる）を見せる。
 // 網がEnnustettu pisteero・帰属を出さないときは勝率だけを出す。公開ページだけの機能（ローカルサーバー版には DEEP_READ が無い）
 let showRead = false, readNow = null, readKeyNow = null, readCurve = [], readFeat = null;
@@ -1027,7 +1027,7 @@ function refreshRead() {
   const key = readKeyOf();
   if (key === readKeyNow) return renderRead();
   readKeyNow = key;
-  if (!readNow || readNow.key !== key) $("readLine").textContent = "Sharakusonne arvioi lautaa…";
+  if (!readNow || readNow.key !== key) $("readLine").textContent = "Sharakussonne arvioi lautaa…";
   window.DEEP_READ.now().then(r => {
     if (readKeyNow !== key) return;
     readNow = {key, read: r ? r.read : null};
@@ -1551,7 +1551,7 @@ function stopThinking() {
   thinkT0 = 0; clearInterval(thinkTimer); thinkTimer = null;
   $("boxAi").classList.remove("thinking");
 }
-// 公開ページの「Sharakusonne」の読み込み中の案内（web/play_local.js が知らせる。null で元の案内にTakaisin）
+// 公開ページの「Sharakussonne」の読み込み中の案内（web/play_local.js が知らせる。null で元の案内にTakaisin）
 let localStatus = null;
 window.onLocalStatus = t => {
   localStatus = t; if (busy) setHint(t || thinkingText());
@@ -2275,7 +2275,7 @@ async function replayOpen(record, ply) {
   catch (err) { alert("Pelitallennetta ei voitu avata: " + err.message); if (keep) setState(keep); }
   busy = false; refresh();
 }
-// AI同士のSiirrot（Siirrotの ai_vs_ai。Sharakusonne同士の解説動画など）の再生では、Ihminen・AIでなく先手・後手と呼ぶ
+// AI同士のSiirrot（Siirrotの ai_vs_ai。Sharakussonne同士の解説動画など）の再生では、Ihminen・AIでなく先手・後手と呼ぶ
 function isAva() { return !!(G && G.replay && G.replay.ava); }
 function sideName(p) {
   if (isAva()) return p === 0 ? "Aloittaja (punainen)" : "Toinen (sininen)";
@@ -2336,7 +2336,7 @@ function replayNote(r) {
   if (a.loss < 1) return now + `Tämä siirto (${who}): suunnilleen yhtä hyvä kuin tekoälyn paras. Hienoa.` + by;
   return now + `Tämä siirto (${who}): tekoälyn arvion mukaan noin ${a.loss.toFixed(0)} pistettä huonompi kuin sen paras; ${ai}.` + by;
 }
-// 今の手の採点を頼む（Sharakusonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
+// 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
 async function replayAnalyze() {
   if (!G || !G.replay || !G.replay.ply || G.replay.analysis || !$("rpEval").checked) return;
   const ply = G.replay.ply;
@@ -2440,7 +2440,7 @@ async function init() {
   const lv = store.get("cc_level");
   $("fLevel").value = lv && LEVELS[lv] && !off[lv] ? lv : (LEVELS.greedy ? "greedy" : Object.keys(LEVELS)[0]);
   setAreas(store.get("cc_areas") === "1");
-  // 「読み」はSharakusonneを動かせる端末だけ（押したときに網を読み込む）
+  // 「読み」はSharakussonneを動かせる端末だけ（押したときに網を読み込む）
   $("btnRead").hidden = !(window.DEEP_READ && LEVELS.deep && !off.deep);
   if (!$("btnRead").hidden && store.get("cc_read") === "1") setRead(true);
   if (store.get("cc_coach") !== null) $("fCoach").checked = store.get("cc_coach") === "1";

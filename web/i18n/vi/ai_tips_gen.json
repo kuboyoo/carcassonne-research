@@ -22,7 +22,7 @@
  "何": "nhiều",
  "、{date} 採用": ", áp dụng từ {date}",
  "最強設定のAI": "thiết lập AI mạnh nhất",
- "シャラクソンヌ": "Sharakusonne",
+ "シャラクソンヌ": "Sharakussonne",
  "学習した評価関数＋モンテカルロ木探索12000回＋10手の先読み＋自分の次の手まで読む選び直し": "hàm đánh giá đã học + 12.000 lần mô phỏng tìm kiếm cây Monte Carlo + nhìn trước 10 nước + bước kiểm tra cuối các ứng viên hàng đầu, đọc nước đáp tốt nhất của đối thủ và nước tiếp theo của chính mình, lấy trung bình trên các mảnh có thể rút",
  "手持ちミープル数の推移": "Số meeple trong tay qua từng giai đoạn",
  "山札の残り枚数（左が序盤）": "Số mảnh còn lại trong túi (khai cuộc ở bên trái)",

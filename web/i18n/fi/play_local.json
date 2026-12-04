@@ -28,15 +28,15 @@
  "${k + 1}手目がルール上置けない手です": "Siirto ${k + 1} ei ole sallittu siirto",
  "棋譜を開いていません": "Pelitallennetta ei ole avattu",
  "人": "Ihminen",
- "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Ladataan Sharakusonnea… (${mb(p.loaded)} / ${mb(p.total)} Mt)",
- "シャラクソンヌを準備しています…": "Valmistellaan Sharakusonnea…",
- "シャラクソンヌを動かせませんでした:": "Sharakusonnea ei voitu käynnistää:",
+ "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Ladataan Sharakussonnea… (${mb(p.loaded)} / ${mb(p.total)} Mt)",
+ "シャラクソンヌを準備しています…": "Valmistellaan Sharakussonnea…",
+ "シャラクソンヌを動かせませんでした:": "Sharakussonnea ei voitu käynnistää:",
  "（この端末では使えません: WebGPU が必要です）": " (ei käytettävissä tällä laitteella: vaatii WebGPU:n)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne ei ole käytettävissä tällä laitteella (vaatii WebGPU:n)",
+ "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakussonne ei ole käytettävissä tällä laitteella (vaatii WebGPU:n)",
  "先手（赤）": "Aloittaja (punainen)",
  "後手（青）": "Toinen (sininen)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Etukäteen nostettua laattaa ei voi asettaa mihinkään, joten se hylättiin ja nostettiin uusi",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "Nostettua laattaa ei voi asettaa mihinkään, joten se hylättiin ja nostettiin uusi",
- "（おすすめ: シャラクソンヌ）": " (Sharakusonnen ehdotus)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (Koedo-kun ehdottaa, koska Sharakusonne ei toimi tällä laitteella)"
+ "（おすすめ: シャラクソンヌ）": " (Sharakussonnen ehdotus)",
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (Koedo-kun ehdottaa, koska Sharakussonne ei toimi tällä laitteella)"
 }

@@ -83,5 +83,5 @@
  "${streak}日続けて解いています": "${streak} dagar i rad",
  "（最長${daily.best}日）": " (bästa: ${daily.best} dagar)",
  "毎日1問、日付で変わります": "En ny uppgift varje dag",
- "シャラクソンヌの勝つ見込み": "Sharakusonnes uppskattade vinstchans"
+ "シャラクソンヌの勝つ見込み": "Sharakussonnes uppskattade vinstchans"
 }

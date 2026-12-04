@@ -44,4 +44,4 @@ https://en.doc.boardgamearena.com/Gamehelpcarcassonne) and used the same way on 
 
 Notes
 - Western digits 0–9 everywhere; Arabic punctuation (، ؛ ؟) and «…» quotes; ASCII " only where the English has it.
-- "Sharakusonne", model names, file names and code stay in Latin script.
+- "Sharakussonne", model names, file names and code stay in Latin script.

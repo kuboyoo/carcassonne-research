@@ -179,8 +179,8 @@
     if (!root.onLocalStatus) return;
     const mb = n => (n / 1e6).toFixed(0);
     if (p.stage === "ready") root.onLocalStatus(null);
-    else if (p.stage === "model") root.onLocalStatus(`Sharakusonne লোড হচ্ছে… (${mb(p.loaded)} / ${mb(p.total)} MB)`);
-    else root.onLocalStatus("Sharakusonne প্রস্তুত হচ্ছে…");
+    else if (p.stage === "model") root.onLocalStatus(`Sharakussonne লোড হচ্ছে… (${mb(p.loaded)} / ${mb(p.total)} MB)`);
+    else root.onLocalStatus("Sharakussonne প্রস্তুত হচ্ছে…");
   }
   // job.kind は "move"（AIの手）か "read"（局面の読み。下の「AIの読み」）。結果は deep_worker.js の result
   function deepCompute(job, retried = false) {
@@ -202,7 +202,7 @@
       const pend = Array.from(deepJobs.values());
       deepJobs.clear();
       for (const j of pend) {
-        if (j.retried) j.reject(new Error("Sharakusonne চালানো গেল না: " + detail));
+        if (j.retried) j.reject(new Error("Sharakussonne চালানো গেল না: " + detail));
         else deepCompute(j.job, true).then(j.resolve, j.reject);
       }
     };
@@ -220,8 +220,8 @@
 
   // おすすめの手を出したAIの名前（候補手の by。古い保存の手には無いので空）
   function byText(b) {
-    if (b.by === "deep") return " (Sharakusonne-এর পরামর্শ)";
-    if (b.by === "js") return " (কোয়েদো-কুন-এর পরামর্শ, কারণ এই ডিভাইসে Sharakusonne চলে না)";
+    if (b.by === "deep") return " (Sharakussonne-এর পরামর্শ)";
+    if (b.by === "js") return " (কোয়েদো-কুন-এর পরামর্শ, কারণ এই ডিভাইসে Sharakussonne চলে না)";
     return "";
   }
   function coachText(c) {
@@ -625,7 +625,7 @@
     }
     if (path === "/api/new") {
       if (!DATA.levels[body.level]) throw new Error("অজানা শক্তি");
-      if (DATA.levels[body.level].deep && !(await deepSupport())) throw new Error("এই ডিভাইসে Sharakusonne চলবে না (WebGPU লাগবে)");
+      if (DATA.levels[body.level].deep && !(await deepSupport())) throw new Error("এই ডিভাইসে Sharakussonne চলবে না (WebGPU লাগবে)");
       game = new LocalGame(Number(body.seed), Number(body.human_seat), body.level, String(body.name || "").slice(0, 40), !!body.coach, Array.isArray(body.deck) ? body.deck : null);
       await game.advanceAi();
       saveLive(game);

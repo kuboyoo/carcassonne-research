@@ -179,8 +179,8 @@
     if (!root.onLocalStatus) return;
     const mb = n => (n / 1e6).toFixed(0);
     if (p.stage === "ready") root.onLocalStatus(null);
-    else if (p.stage === "model") root.onLocalStatus(`Sharakusonne 불러오는 중…(${mb(p.loaded)} / ${mb(p.total)} MB)`);
-    else root.onLocalStatus("Sharakusonne 준비 중…");
+    else if (p.stage === "model") root.onLocalStatus(`Sharakussonne 불러오는 중…(${mb(p.loaded)} / ${mb(p.total)} MB)`);
+    else root.onLocalStatus("Sharakussonne 준비 중…");
   }
   // job.kind は "move"（AIの手）か "read"（局面の読み。下の「AIの読み」）。結果は deep_worker.js の result
   function deepCompute(job, retried = false) {
@@ -202,7 +202,7 @@
       const pend = Array.from(deepJobs.values());
       deepJobs.clear();
       for (const j of pend) {
-        if (j.retried) j.reject(new Error("Sharakusonne를 실행하지 못했습니다: " + detail));
+        if (j.retried) j.reject(new Error("Sharakussonne를 실행하지 못했습니다: " + detail));
         else deepCompute(j.job, true).then(j.resolve, j.reject);
       }
     };
@@ -220,8 +220,8 @@
 
   // おすすめの手を出したAIの名前（候補手の by。古い保存の手には無いので空）
   function byText(b) {
-    if (b.by === "deep") return " (Sharakusonne 추천)";
-    if (b.by === "js") return " (코에도 군 추천. 이 기기에서는 Sharakusonne를 쓸 수 없음)";
+    if (b.by === "deep") return " (Sharakussonne 추천)";
+    if (b.by === "js") return " (코에도 군 추천. 이 기기에서는 Sharakussonne를 쓸 수 없음)";
     return "";
   }
   function coachText(c) {
@@ -625,7 +625,7 @@
     }
     if (path === "/api/new") {
       if (!DATA.levels[body.level]) throw new Error("알 수 없는 강도");
-      if (DATA.levels[body.level].deep && !(await deepSupport())) throw new Error("이 기기에서는 Sharakusonne를 쓸 수 없습니다(WebGPU 필요)");
+      if (DATA.levels[body.level].deep && !(await deepSupport())) throw new Error("이 기기에서는 Sharakussonne를 쓸 수 없습니다(WebGPU 필요)");
       game = new LocalGame(Number(body.seed), Number(body.human_seat), body.level, String(body.name || "").slice(0, 40), !!body.coach, Array.isArray(body.deck) ? body.deck : null);
       await game.advanceAi();
       saveLive(game);

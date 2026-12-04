@@ -22,7 +22,7 @@
  "何": "palju",
  "、{date} 採用": ", kasutusel alates {date}",
  "最強設定のAI": "kõige tugevam TI seade",
- "シャラクソンヌ": "Sharakusonne",
+ "シャラクソンヌ": "Sharakussonne",
  "学習した評価関数＋モンテカルロ木探索12000回＋10手の先読み＋自分の次の手まで読む選び直し": "õpitud hindamisfunktsioon + 12 000 Monte Carlo puuotsingu simulatsiooni + 10 käigu ettevaade + parimate kandidaatide lõppkontroll, mis loeb vastase parima vastuse ja oma järgmise käigu, keskmistatuna üle plaatide, mida võidakse tõmmata",
  "手持ちミープル数の推移": "Nupud varus mängu jooksul",
  "山札の残り枚数（左が序盤）": "Plaate kotis alles (avamäng vasakul)",

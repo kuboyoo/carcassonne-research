@@ -28,15 +28,15 @@
  "${k + 1}手目がルール上置けない手です": "La jugada ${k + 1} no es legal",
  "棋譜を開いていません": "No hay ningún registro de partida abierto",
  "人": "Humano",
- "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Cargando Sharakusonne… (${mb(p.loaded)} / ${mb(p.total)} MB)",
- "シャラクソンヌを準備しています…": "Preparando Sharakusonne…",
- "シャラクソンヌを動かせませんでした:": "No se pudo ejecutar Sharakusonne:",
+ "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Cargando Sharakussonne… (${mb(p.loaded)} / ${mb(p.total)} MB)",
+ "シャラクソンヌを準備しています…": "Preparando Sharakussonne…",
+ "シャラクソンヌを動かせませんでした:": "No se pudo ejecutar Sharakussonne:",
  "（この端末では使えません: WebGPU が必要です）": " (no disponible en este dispositivo: requiere WebGPU)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne no está disponible en este dispositivo (requiere WebGPU)",
+ "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakussonne no está disponible en este dispositivo (requiere WebGPU)",
  "先手（赤）": "Primero (rojo)",
  "後手（青）": "Segundo (azul)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Tu loseta robada por adelantado no cabe en ningún sitio: se descartó y se robó otra",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "La loseta robada no cabe en ningún sitio: se descartó y se robó otra",
- "（おすすめ: シャラクソンヌ）": " (sugerencia de Sharakusonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (sugerencia de Koedo-kun, porque Sharakusonne no funciona en este dispositivo)"
+ "（おすすめ: シャラクソンヌ）": " (sugerencia de Sharakussonne)",
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (sugerencia de Koedo-kun, porque Sharakussonne no funciona en este dispositivo)"
 }

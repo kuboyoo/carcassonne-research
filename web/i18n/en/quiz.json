@@ -83,5 +83,5 @@
  "${streak}日続けて解いています": "${streak}-day streak",
  "（最長${daily.best}日）": " (best: ${daily.best} days)",
  "毎日1問、日付で変わります": "A new problem every day",
- "シャラクソンヌの勝つ見込み": "Sharakusonne's estimated chance to win"
+ "シャラクソンヌの勝つ見込み": "Sharakussonne's estimated chance to win"
 }

@@ -28,15 +28,15 @@
  "${k + 1}手目がルール上置けない手です": "A jogada ${k + 1} não é válida",
  "棋譜を開いていません": "Nenhum registro de partida aberto",
  "人": "Humano",
- "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Carregando a Sharakusonne… (${mb(p.loaded)} / ${mb(p.total)} MB)",
- "シャラクソンヌを準備しています…": "Preparando a Sharakusonne…",
- "シャラクソンヌを動かせませんでした:": "Não foi possível executar a Sharakusonne:",
+ "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Carregando a Sharakussonne… (${mb(p.loaded)} / ${mb(p.total)} MB)",
+ "シャラクソンヌを準備しています…": "Preparando a Sharakussonne…",
+ "シャラクソンヌを動かせませんでした:": "Não foi possível executar a Sharakussonne:",
  "（この端末では使えません: WebGPU が必要です）": " (indisponível neste aparelho: precisa de WebGPU)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "A Sharakusonne não está disponível neste aparelho (precisa de WebGPU)",
+ "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "A Sharakussonne não está disponível neste aparelho (precisa de WebGPU)",
  "先手（赤）": "Primeiro (vermelho)",
  "後手（青）": "Segundo (azul)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Sua peça comprada antes não cabe em lugar nenhum, então foi descartada e outra foi comprada",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "A peça comprada não cabe em lugar nenhum, então foi descartada e outra foi comprada",
- "（おすすめ: シャラクソンヌ）": " (sugestão da Sharakusonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (sugestão de Koedo-kun, porque a Sharakusonne não funciona neste dispositivo)"
+ "（おすすめ: シャラクソンヌ）": " (sugestão da Sharakussonne)",
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (sugestão de Koedo-kun, porque a Sharakussonne não funciona neste dispositivo)"
 }

@@ -22,7 +22,7 @@
  "何": "več",
  "、{date} 採用": ", sprejeta {date}",
  "最強設定のAI": "najmočnejša nastavitev UI",
- "シャラクソンヌ": "Sharakusonne",
+ "シャラクソンヌ": "Sharakussonne",
  "学習した評価関数＋モンテカルロ木探索12000回＋10手の先読み＋自分の次の手まで読む選び直し": "naučena ocenjevalna funkcija + 12.000 simulacij drevesnega iskanja Monte Carlo + vnaprejšnji pogled 10 potez + končno preverjanje najboljših kandidatov, ki upošteva nasprotnikov najboljši odgovor in lastno naslednjo potezo, povprečeno po ploščicah, ki bi jih lahko izvlekli",
  "手持ちミープル数の推移": "Možici v zalogi med igro",
  "山札の残り枚数（左が序盤）": "Preostale ploščice v kupu (začetek na levi)",

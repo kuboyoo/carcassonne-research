@@ -203,7 +203,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <footer>
     AI:ns värdering är den slutliga poängskillnaden (du − motståndaren) om du väljer draget, uppskattad av projektets Monte Carlo-trädsökning med värderingsfunktion (cirka 60 000 simuleringar per ställning).
     Den förutsätter att ordningen på de återstående brickorna är okänd, så riktiga partier går inte alltid som AI:n tror. Se en skillnad på några poäng som ”båda är bra”.
-    Svaren har kontrollerats igen med spelsidans starkaste AI, Sharakusonne (e9-h384-060000, antagen 2026-12-01), en djupinlärnings-AI som tänker i vinstchans snarare än poäng; dess bedömning visas för varje alternativ. Den förväntade poängskillnaden kommer från vår tidigare sök-AI. Uppgifter där Sharakusonne väljer ett annat svar tas bort tills de granskats.
+    Svaren har kontrollerats igen med spelsidans starkaste AI, Sharakussonne (e9-h384-060000, antagen 2026-12-01), en djupinlärnings-AI som tänker i vinstchans snarare än poäng; dess bedömning visas för varje alternativ. Den förväntade poängskillnaden kommer från vår tidigare sök-AI. Uppgifter där Sharakussonne väljer ett annat svar tas bort tills de granskats.
      Vinstchanserna (och de slutliga poängskillnaderna) i slutspelsuppgifterna är inte AI-uppskattningar: vi har gått igenom alla sätt de återstående brickorna kan dras på och alla drag av båda spelarna till partiets slut (dragordningen är okänd, så varje återstående bricka räknas som lika sannolik).
   </footer>
   <nav class="nextread" aria-label="Föregående och nästa sida"><a class="prev" href="ai_tips.html"><span class="k">Föregående</span><span class="t">Lärdomar från AI:n</span><span class="d">Hur den starka AI:n spelar, kontrollerat med siffror.</span></a><a class="next" href="../play.html"><span class="k">Nästa</span><span class="t">Spela mot AI:n</span><span class="d">Spela mot den starka AI:n direkt i webbläsaren.</span></a></nav>
@@ -680,7 +680,7 @@ function render() {
         ? `<small>Vinstchans (löst till slutet) <b>${Math.round(val(o))}%</b>${i === P.best ? " (bäst)" : ` (${Math.round(Math.abs(gap))} poäng lägre än bäst)`}${i === ans ? " ← ditt svar" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`
         : `<small>AI:ns förväntade skillnad <b>${fmt(o.diff)}</b>${i === P.best ? " (bäst)" : ` (${Math.abs(gap).toFixed(1)} sämre än bäst)`}${i === ans ? " ← ditt svar" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`;
       // 最強のAI（シャラクソンヌ）が見積もった勝つ見込み（scripts/recheck_puzzles.py --deep。答えもこのAIで確かめている）
-      if (o.ai_win != null) html += `<small>Sharakusonnes uppskattade vinstchans <b>${Math.round(o.ai_win * 100)}%</b></small>`;
+      if (o.ai_win != null) html += `<small>Sharakussonnes uppskattade vinstchans <b>${Math.round(o.ai_win * 100)}%</b></small>`;
       if (o.note) html += `<small>${o.note}</small>`;
     }
     t.innerHTML = html;

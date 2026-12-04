@@ -3,5 +3,5 @@
  "、{date} 採用": ", priimtas {date}",
  "標準（NNUE 風の評価つきの軽い探索。1手1秒ほど）": "Standartinis (lengvesnė paieška su NNUE tipo įvertinimu; apie 1 s ėjimui)",
  "やさしい（目先の点だけを見る練習相手）": "Lengvas (treniruočių varžovas, žiūrintis tik į artimiausius taškus)",
- "最強: シャラクソンヌ（深層強化学習AI。WebGPU が必要、1手10秒以内）": "Stipriausias: Sharakusonne (giliojo stiprinamojo mokymosi DI; reikia WebGPU, iki 10 s ėjimui)"
+ "最強: シャラクソンヌ（深層強化学習AI。WebGPU が必要、1手10秒以内）": "Stipriausias: Sharakussonne (giliojo stiprinamojo mokymosi DI; reikia WebGPU, iki 10 s ėjimui)"
 }

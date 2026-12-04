@@ -203,7 +203,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <footer>
     TI hinnang on lõplik punktivahe (sina − vastane), kui valid selle käigu, nagu seda hindab selle projekti hindamisfunktsiooniga Monte Carlo puuotsing (umbes 60 000 simulatsiooni seisu kohta).
     See eeldab, et järelejäänud plaatide järjekord pole teada, nii et päris mängud ei pruugi minna nii, nagu TI ennustab. Mõnepunktilist vahet võta kui „mõlemad sobivad“.
-    Vastused kontrolliti üle mängulehe kõige tugevama TI-ga Sharakusonne (e9-h384-060000, kasutusel alates 2026-12-01), süvaõppe TI-ga, mis mõtleb punktide asemel võiduvõimalustes; tema hinnang on näidatud iga valiku juures. Ennustatud punktivahed on meie varasemalt otsingu-TI-lt. Ülesanded, kus Sharakusonne valib teise vastuse, on kuni ülevaatuseni eemaldatud.
+    Vastused kontrolliti üle mängulehe kõige tugevama TI-ga Sharakussonne (e9-h384-060000, kasutusel alates 2026-12-01), süvaõppe TI-ga, mis mõtleb punktide asemel võiduvõimalustes; tema hinnang on näidatud iga valiku juures. Ennustatud punktivahed on meie varasemalt otsingu-TI-lt. Ülesanded, kus Sharakussonne valib teise vastuse, on kuni ülevaatuseni eemaldatud.
      Lõppmängu ülesannete võiduvõimalused (ja lõplikud punktivahed) pole TI hinnangud: lahendasime kõik viisid, kuidas järelejäänud plaate saab tõmmata, ja kõik mõlema mängija käigud mängu lõpuni (tõmbamise järjekord pole teada, nii et iga järelejäänud plaati peetakse võrdselt tõenäoliseks).
   </footer>
   <nav class="nextread" aria-label="Eelmine ja järgmine leht"><a class="prev" href="ai_tips.html"><span class="k">Eelmine</span><span class="t">TI õppetunnid</span><span class="d">Kuidas tugev TI mängib, arvudega kontrollitud.</span></a><a class="next" href="../play.html"><span class="k">Järgmine</span><span class="t">Mängi TI vastu</span><span class="d">Mängi tugeva TI vastu otse brauseris.</span></a></nav>
@@ -680,7 +680,7 @@ function render() {
         ? `<small>Võiduvõimalus (lahendatud lõpuni) <b>${Math.round(val(o))}%</b>${i === P.best ? " (parim)" : ` (${Math.round(Math.abs(gap))} punkti parimast madalam)`}${i === ans ? " ← sinu vastus" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`
         : `<small>TI ennustatud punktivahe <b>${fmt(o.diff)}</b>${i === P.best ? " (parim)" : ` (${Math.abs(gap).toFixed(1)} parimast halvem)`}${i === ans ? " ← sinu vastus" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`;
       // 最強のAI（シャラクソンヌ）が見積もった勝つ見込み（scripts/recheck_puzzles.py --deep。答えもこのAIで確かめている）
-      if (o.ai_win != null) html += `<small>Sharakusonne hinnatud võiduvõimalus <b>${Math.round(o.ai_win * 100)}%</b></small>`;
+      if (o.ai_win != null) html += `<small>Sharakussonne hinnatud võiduvõimalus <b>${Math.round(o.ai_win * 100)}%</b></small>`;
       if (o.note) html += `<small>${o.note}</small>`;
     }
     t.innerHTML = html;

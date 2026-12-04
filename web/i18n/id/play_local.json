@@ -28,15 +28,15 @@
  "${k + 1}手目がルール上置けない手です": "Langkah ${k + 1} bukan langkah sah",
  "棋譜を開いていません": "Tidak ada catatan permainan yang terbuka",
  "人": "Manusia",
- "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Memuat Sharakusonne… (${mb(p.loaded)} / ${mb(p.total)} MB)",
- "シャラクソンヌを準備しています…": "Menyiapkan Sharakusonne…",
- "シャラクソンヌを動かせませんでした:": "Sharakusonne tidak dapat dijalankan:",
+ "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Memuat Sharakussonne… (${mb(p.loaded)} / ${mb(p.total)} MB)",
+ "シャラクソンヌを準備しています…": "Menyiapkan Sharakussonne…",
+ "シャラクソンヌを動かせませんでした:": "Sharakussonne tidak dapat dijalankan:",
  "（この端末では使えません: WebGPU が必要です）": " (tidak tersedia di perangkat ini: perlu WebGPU)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne tidak tersedia di perangkat ini (perlu WebGPU)",
+ "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakussonne tidak tersedia di perangkat ini (perlu WebGPU)",
  "先手（赤）": "Pertama (merah)",
  "後手（青）": "Kedua (biru)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Ubin yang diambil lebih awal tidak muat di mana pun, jadi dibuang dan diambil yang baru",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "Ubin yang diambil tidak muat di mana pun, jadi dibuang dan diambil yang baru",
- "（おすすめ: シャラクソンヌ）": " (saran Sharakusonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (saran Koedo-kun, karena Sharakusonne tidak bisa berjalan di perangkat ini)"
+ "（おすすめ: シャラクソンヌ）": " (saran Sharakussonne)",
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (saran Koedo-kun, karena Sharakussonne tidak bisa berjalan di perangkat ini)"
 }

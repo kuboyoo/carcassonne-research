@@ -179,7 +179,7 @@
   #rpGraphWrap { position:relative; }
   #rpGraphWrap .lead { position:absolute; left:4px; font-size:12px; font-weight:600; line-height:1; pointer-events:none; opacity:.85; }
   #rpGraphWrap .up { top:3px; } #rpGraphWrap .dn { bottom:3px; }
-  /* AIの読み（Sharakusonneの網の予測。「読み」ボタンで出す） */
+  /* AIの読み（Sharakussonneの網の予測。「読み」ボタンで出す） */
   /* 勝率のバー（盤の上。lichess・chess.com の評価バーと同じ役割で、どちらが有利かを一目で。読みを出している間だけ） */
   #evalBar { flex:none; display:flex; align-items:center; gap:8px; padding:4px 12px; background:var(--panel); border-bottom:1px solid var(--line); font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; }
   #evalBar[hidden] { display:none; }
@@ -404,13 +404,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnHint" disabled title="Se, hvor AI’en ville lægge brikken">Tip</button>
     <button id="btnBack" disabled title="Fortryd dit sidste træk og AI’ens svar">Fortryd</button>
   </span><button type="button" id="btnRematchBar" hidden title="Samme brikrækkefølge: byt første og anden spiller med AI’en og spil igen"><span aria-hidden="true">🔁</span> Omkamp, samme brikker, byttede pladser</button><button type="button" id="btnEndOpen" class="primary" hidden>Resultat og næste parti</button></div>
-  <div id="evalBar" hidden title="Vinderchance ifølge Sharakusonne (venstre: dig, højre: AI)"><span id="ebMe"></span><span id="ebTag"></span><div class="tr" role="img" id="ebTrack"><div id="ebFill"></div><i></i></div><span id="ebAi"></span></div>
+  <div id="evalBar" hidden title="Vinderchance ifølge Sharakussonne (venstre: dig, højre: AI)"><span id="ebMe"></span><span id="ebTag"></span><div class="tr" role="img" id="ebTrack"><div id="ebFill"></div><i></i></div><span id="ebAi"></span></div>
   <canvas id="board" dir="ltr"></canvas>
   <div id="viewBtns">
     <button id="btnZoomIn" title="Zoom ind" aria-label="Zoom ind">+</button>
     <button id="btnZoomOut" title="Zoom ud" aria-label="Zoom ud">−</button>
     <button id="btnAreas" aria-pressed="false" title="Farv hver by, vej, mark eller kloster med følgere i ejerens farve">Områder</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Sharakusonnes (deep learning-AI) vurdering: vinderchance, forventet pointforskel, og hvem der sandsynligvis ender med at få point for hver by, vej, mark og kloster">Vurdering</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonnes (deep learning-AI) vurdering: vinderchance, forventet pointforskel, og hvem der sandsynligvis ender med at få point for hver by, vej, mark og kloster">Vurdering</button>
     <button id="btnFit">Tilpas brættet</button>
   </div>
   <div id="pieceDock"></div>
@@ -451,15 +451,15 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </div>
   </div>
   <div id="readSec" hidden>
-    <div><b>Vinderchance gennem partiet</b> (Sharakusonnes vurdering)</div>
+    <div><b>Vinderchance gennem partiet</b> (Sharakussonnes vurdering)</div>
     <div id="readLine" aria-live="polite"></div>
-    <div id="readGraphWrap"><svg id="readGraph" viewBox="0 0 300 72" preserveAspectRatio="none" role="img" aria-label="Hvordan Sharakusonnes vurdering ændrede sig"></svg><span class="lead up" id="readUp"></span><span class="lead dn" id="readDn"></span></div>
+    <div id="readGraphWrap"><svg id="readGraph" viewBox="0 0 300 72" preserveAspectRatio="none" role="img" aria-label="Hvordan Sharakussonnes vurdering ændrede sig"></svg><span class="lead up" id="readUp"></span><span class="lead dn" id="readDn"></span></div>
     <div id="readAxis"><span>Træk 1</span><span>prikket linje = 50 %</span><span id="readAxEnd"></span></div>
     <div id="readMove" aria-live="polite"></div>
     <div id="readSum"></div>
     <div id="readKey"></div>
     <details id="readHelp"><summary>Sådan læses den</summary>
-      <p>Dette er, hvad Sharakusonne (deep learning-AI’en) forudser ved et blik på det aktuelle bræt. Den søger ikke fremad, så det kan afvige lidt fra, hvordan AI’en bedømmer de træk, den faktisk spiller.</p>
+      <p>Dette er, hvad Sharakussonne (deep learning-AI’en) forudser ved et blik på det aktuelle bræt. Den søger ikke fremad, så det kan afvige lidt fra, hvordan AI’en bedømmer de træk, den faktisk spiller.</p>
       <p><b>Vinderchance</b> er, hvor sandsynligt det er, at du vinder, hvis begge sider spiller godt herfra. <b>Forventet pointforskel</b> er den forventede forskel i point ved partiets slutning, ligesom pointtællingen i go. Grafen viser, hvordan de ændrede sig tur for tur.</p>
       <p><b>Farverne på brættet</b> viser, hvem der sandsynligvis ender med at få point for hver by, vej, mark og kloster (ligesom territorium i go). Din farve eller AI’ens farve betyder den spiller, gul betyder, at begge deler det, og ingen farve betyder, at ingen forventes at få point for det. Mørkere betyder mere sikker. Farve på et område uden følger betyder, at AI’en forventer, at nogen tager det senere.</p>
       <p>Sammenlign med din egen vurdering. Hvor et enkelt træk ændrer farverne eller pointforskellen meget, var det træk et vendepunkt.</p>
@@ -485,9 +485,9 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div id="coachBox" hidden></div>
   <!-- anbefalet・Tipを出すAIの紹介（札の名前を見て気になったときに開く。2026-12 satou） -->
   <details id="aboutAi" hidden>
-    <summary>Hvad er Sharakusonne og Koedo-kun?</summary>
-    <p><b>Sharakusonne</b>: en AI trænet med dyb forstærkningslæring (neuralt netværk og fremadsøgning). Den er sidens stærkeste AI og gennemgår op til 3200 varianter pr. træk til sit forslag. Kører i browsere med WebGPU.</p>
-    <p><b>Koedo-kun</b>: sidens egen AI med en lineær vurdering lært ved selvspil (samme som niveauet »Stærk«). Den giver forslagene, når Sharakusonne ikke kan køre på enheden, eller beregningen fejler.</p>
+    <summary>Hvad er Sharakussonne og Koedo-kun?</summary>
+    <p><b>Sharakussonne</b>: en AI trænet med dyb forstærkningslæring (neuralt netværk og fremadsøgning). Den er sidens stærkeste AI og gennemgår op til 3200 varianter pr. træk til sit forslag. Kører i browsere med WebGPU.</p>
+    <p><b>Koedo-kun</b>: sidens egen AI med en lineær vurdering lært ved selvspil (samme som niveauet »Stærk«). Den giver forslagene, når Sharakussonne ikke kan køre på enheden, eller beregningen fejler.</p>
   </details>
   <div id="infoTabs" role="tablist">
     <button type="button" role="tab" id="tabLog" data-tab="log">Træk</button>
@@ -597,9 +597,9 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <script src="play_features.js?v=9902783343"></script>
 <script src="tile_art.js?v=436151d265"></script>
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
-<script src="play_data.js?v=ff15cc6cd2"></script>
+<script src="play_data.js?v=b5a4a13701"></script>
 <script src="carcassonne_engine.js?v=11fe4fd458"></script>
-<script src="play_local.js?v=e1533d4e9a"></script>
+<script src="play_local.js?v=8bd2d7720d"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -746,7 +746,7 @@ function tag(x, y, text, color, row = 0) {
 
 // anbefalet・Tipを出したAIの名前を札の下に出す（画面を見ただけでどのAI’ens trækか分かるように。2026-12 satou）
 function coachByTag(c) {
-  if (c.by === "deep") tag(c.x, c.y, "Sharakusonne", COACH, 1);
+  if (c.by === "deep") tag(c.x, c.y, "Sharakussonne", COACH, 1);
   else if (c.by === "js") tag(c.x, c.y, "Koedo-kun", COACH, 1);
 }
 
@@ -984,7 +984,7 @@ function setAreas(on) {
   showAreas = on; $("btnAreas").setAttribute("aria-pressed", on ? "true" : "false");
   store.set("cc_areas", on ? "1" : "0"); requestDraw();
 }
-// ---------- AIの読み（Sharakusonneの網が見た局面。web/play_local.js の DEEP_READ、docs/PLAY_DEEP.md「AIの読み」） ----------
+// ---------- AIの読み（Sharakussonneの網が見た局面。web/play_local.js の DEEP_READ、docs/PLAY_DEEP.md「AIの読み」） ----------
 // 勝率・Forventet pointforskel（囲碁の目数差にあたる）と、地物ごとに最後に誰が点を取りそうか（囲碁の地にあたる）を見せる。
 // 網がForventet pointforskel・帰属を出さないときは勝率だけを出す。公開ページだけの機能（ローカルサーバー版には DEEP_READ が無い）
 let showRead = false, readNow = null, readKeyNow = null, readCurve = [], readFeat = null;
@@ -1027,7 +1027,7 @@ function refreshRead() {
   const key = readKeyOf();
   if (key === readKeyNow) return renderRead();
   readKeyNow = key;
-  if (!readNow || readNow.key !== key) $("readLine").textContent = "Sharakusonne læser brættet…";
+  if (!readNow || readNow.key !== key) $("readLine").textContent = "Sharakussonne læser brættet…";
   window.DEEP_READ.now().then(r => {
     if (readKeyNow !== key) return;
     readNow = {key, read: r ? r.read : null};
@@ -1551,7 +1551,7 @@ function stopThinking() {
   thinkT0 = 0; clearInterval(thinkTimer); thinkTimer = null;
   $("boxAi").classList.remove("thinking");
 }
-// 公開ページの「Sharakusonne」の読み込み中の案内（web/play_local.js が知らせる。null で元の案内にTilbage）
+// 公開ページの「Sharakussonne」の読み込み中の案内（web/play_local.js が知らせる。null で元の案内にTilbage）
 let localStatus = null;
 window.onLocalStatus = t => {
   localStatus = t; if (busy) setHint(t || thinkingText());
@@ -2275,7 +2275,7 @@ async function replayOpen(record, ply) {
   catch (err) { alert("Kunne ikke åbne partiprotokollen: " + err.message); if (keep) setState(keep); }
   busy = false; refresh();
 }
-// AI同士のTræk（Trækの ai_vs_ai。Sharakusonne同士の解説動画など）の再生では、Menneske・AIでなく先手・後手と呼ぶ
+// AI同士のTræk（Trækの ai_vs_ai。Sharakussonne同士の解説動画など）の再生では、Menneske・AIでなく先手・後手と呼ぶ
 function isAva() { return !!(G && G.replay && G.replay.ava); }
 function sideName(p) {
   if (isAva()) return p === 0 ? "Først (rød)" : "Som nr. 2 (blå)";
@@ -2336,7 +2336,7 @@ function replayNote(r) {
   if (a.loss < 1) return now + `Dette træk (${who}): omtrent lige så godt som AI’ens bedste. Flot.` + by;
   return now + `Dette træk (${who}): ca. ${a.loss.toFixed(0)} point dårligere end AI’ens bedste ifølge dens skøn; ${ai}.` + by;
 }
-// 今の手の採点を頼む（Sharakusonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
+// 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
 async function replayAnalyze() {
   if (!G || !G.replay || !G.replay.ply || G.replay.analysis || !$("rpEval").checked) return;
   const ply = G.replay.ply;
@@ -2440,7 +2440,7 @@ async function init() {
   const lv = store.get("cc_level");
   $("fLevel").value = lv && LEVELS[lv] && !off[lv] ? lv : (LEVELS.greedy ? "greedy" : Object.keys(LEVELS)[0]);
   setAreas(store.get("cc_areas") === "1");
-  // 「読み」はSharakusonneを動かせる端末だけ（押したときに網を読み込む）
+  // 「読み」はSharakussonneを動かせる端末だけ（押したときに網を読み込む）
   $("btnRead").hidden = !(window.DEEP_READ && LEVELS.deep && !off.deep);
   if (!$("btnRead").hidden && store.get("cc_read") === "1") setRead(true);
   if (store.get("cc_coach") !== null) $("fCoach").checked = store.get("cc_coach") === "1";

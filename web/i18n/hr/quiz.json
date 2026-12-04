@@ -83,5 +83,5 @@
  "${streak}日続けて解いています": "Niz: ${streak} dana zaredom",
  "（最長${daily.best}日）": " (najdulje: ${daily.best} dana)",
  "毎日1問、日付で変わります": "Svaki dan novi zadatak",
- "シャラクソンヌの勝つ見込み": "Sharakusonneova procjena izgleda za pobjedu"
+ "シャラクソンヌの勝つ見込み": "Sharakussonneova procjena izgleda za pobjedu"
 }

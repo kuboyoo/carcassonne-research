@@ -4,6 +4,6 @@
  "草原": "campo",
  "修道院": "monastero",
  "、{date} 採用": ", adottata il {date}",
- "答えは、対戦ページの「最強」と同じシャラクソンヌ（{name}{when}）で確かめ直したものです。シャラクソンヌは点差ではなく勝つ見込みで考えるAIなので、選択肢ごとにその値も載せています。予想点差は、その前の探索のAIが見積もった値です。シャラクソンヌが別の手を選んだ問題は、見直すまで外しています。": "Le risposte sono state ricontrollate con l’IA più forte della pagina di gioco, Sharakusonne ({name}{when}), un’IA di deep learning che ragiona in probabilità di vittoria anziché in punti; per ogni opzione è indicata la sua stima. Gli scarti previsti vengono dalla nostra precedente IA di ricerca. I problemi in cui Sharakusonne sceglie un’altra risposta sono rimossi finché non vengono rivisti.",
+ "答えは、対戦ページの「最強」と同じシャラクソンヌ（{name}{when}）で確かめ直したものです。シャラクソンヌは点差ではなく勝つ見込みで考えるAIなので、選択肢ごとにその値も載せています。予想点差は、その前の探索のAIが見積もった値です。シャラクソンヌが別の手を選んだ問題は、見直すまで外しています。": "Le risposte sono state ricontrollate con l’IA più forte della pagina di gioco, Sharakussonne ({name}{when}), un’IA di deep learning che ragiona in probabilità di vittoria anziché in punti; per ogni opzione è indicata la sua stima. Gli scarti previsti vengono dalla nostra precedente IA di ricerca. I problemi in cui Sharakussonne sceglie un’altra risposta sono rimossi finché non vengono rivisti.",
  "答えと点差は、対戦ページと同じ最新のAI（{name}{when}）で確かめ直したものです。AIが強くなるたびに確かめ直し、答えが変わった問題は見直すまで外しています。": "Risposte e scarti di punti sono stati ricontrollati con la stessa IA più recente della pagina di gioco ({name}{when}). Ricontrolliamo ogni volta che l’IA diventa più forte e i problemi la cui risposta cambia sono rimossi finché non vengono rivisti."
 }

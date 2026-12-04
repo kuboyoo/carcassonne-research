@@ -22,7 +22,7 @@
  "何": "kilka",
  "、{date} 採用": ", przyjęta {date}",
  "最強設定のAI": "najsilniejsze ustawienie SI",
- "シャラクソンヌ": "Sharakusonne",
+ "シャラクソンヌ": "Sharakussonne",
  "学習した評価関数＋モンテカルロ木探索12000回＋10手の先読み＋自分の次の手まで読む選び直し": "wyuczona funkcja oceny + 12 000 symulacji przeszukiwania drzewa Monte Carlo + 10 ruchów w przód + końcowe sprawdzenie najlepszych kandydatów, które bada najlepszą odpowiedź przeciwnika i własny następny ruch, uśredniając po płytkach, które mogą zostać dobrane",
  "手持ちミープル数の推移": "Podwładni w zapasie w trakcie gry",
  "山札の残り枚数（左が序盤）": "Płytki pozostałe w stosie (otwarcie po lewej)",

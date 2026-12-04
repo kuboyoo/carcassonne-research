@@ -3,5 +3,5 @@
  "、{date} 採用": ", przyjęta {date}",
  "標準（NNUE 風の評価つきの軽い探索。1手1秒ほど）": "Standardowa (lżejsze przeszukiwanie z oceną w stylu NNUE; ok. 1 s na ruch)",
  "やさしい（目先の点だけを見る練習相手）": "Łatwa (przeciwnik do ćwiczeń, patrzy tylko na natychmiastowe punkty)",
- "最強: シャラクソンヌ（深層強化学習AI。WebGPU が必要、1手10秒以内）": "Najsilniejsza: Sharakusonne (SI z głębokim uczeniem ze wzmocnieniem; wymaga WebGPU, poniżej 10 s na ruch)"
+ "最強: シャラクソンヌ（深層強化学習AI。WebGPU が必要、1手10秒以内）": "Najsilniejsza: Sharakussonne (SI z głębokim uczeniem ze wzmocnieniem; wymaga WebGPU, poniżej 10 s na ruch)"
 }

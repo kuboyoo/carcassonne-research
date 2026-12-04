@@ -28,15 +28,15 @@
  "${k + 1}手目がルール上置けない手です": "Move ${k + 1} is not a legal move",
  "棋譜を開いていません": "No game record is open",
  "人": "Human",
- "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Loading Sharakusonne… (${mb(p.loaded)} / ${mb(p.total)} MB)",
- "シャラクソンヌを準備しています…": "Preparing Sharakusonne…",
- "シャラクソンヌを動かせませんでした:": "Could not run Sharakusonne:",
+ "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Loading Sharakussonne… (${mb(p.loaded)} / ${mb(p.total)} MB)",
+ "シャラクソンヌを準備しています…": "Preparing Sharakussonne…",
+ "シャラクソンヌを動かせませんでした:": "Could not run Sharakussonne:",
  "（この端末では使えません: WebGPU が必要です）": " (not available on this device: needs WebGPU)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne is not available on this device (needs WebGPU)",
+ "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakussonne is not available on this device (needs WebGPU)",
  "先手（赤）": "First (red)",
  "後手（青）": "Second (blue)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Your drawn-ahead tile fits nowhere, so it was discarded and redrawn",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "The drawn tile fits nowhere, so it was discarded and redrawn",
- "（おすすめ: シャラクソンヌ）": " (suggested by Sharakusonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (suggested by Koedo-kun, because Sharakusonne can't run on this device)"
+ "（おすすめ: シャラクソンヌ）": " (suggested by Sharakussonne)",
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (suggested by Koedo-kun, because Sharakussonne can't run on this device)"
 }

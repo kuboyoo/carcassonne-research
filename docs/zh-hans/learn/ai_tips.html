@@ -245,7 +245,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <header class="hero">
   <span class="eyebrow">卡卡颂 · 基础版 · 两人对战</span>
   <h1>强AI把棋子<span class="accent">放在哪里</span></h1>
-  <p class="lede">我们让目前最强的AI（Sharakusonne e9-h384-060000，2026-12-01 采用；与对战页"最强"级别相同）自我对战1191局，并记录了每一步。作为比较对象，我们使用"只选择本回合得分最多的着法的AI"（下称只看眼前得分的AI）。强AI与它选择相同着法的比例只有16%。其余84%的着法里，满是新手可以模仿的技巧。</p>
+  <p class="lede">我们让目前最强的AI（Sharakussonne e9-h384-060000，2026-12-01 采用；与对战页"最强"级别相同）自我对战1191局，并记录了每一步。作为比较对象，我们使用"只选择本回合得分最多的着法的AI"（下称只看眼前得分的AI）。强AI与它选择相同着法的比例只有16%。其余84%的着法里，满是新手可以模仿的技巧。</p>
   <ul class="method">
     <li>强AI自我对战 <b>1191</b>局</li>
     <li>只看眼前得分的AI自我对战 <b>200</b>局</li>
@@ -288,7 +288,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 </section>
 
 <aside class="note"><details class="umore ufold"><summary><span class="h2">关于本页的数据</span></summary><div class="in"><ul>
-    <li>强AI就是对战页"最强"级别的同一个AI（Sharakusonne e9-h384-060000，2026-12-01 采用：由 kuboyoo 制作的深度学习AI：输出策略和价值的 Transformer 网络＋搜索，属于 AlphaZero 型。这里使用的是它为重新训练而进行的自我对弈记录（每步搜索800次或160次，前12步会稍加变化））。每当AI变强，我们都会重新对局，并重新生成本页的数据和图示。它可能有一些与人类高手下法不同的习惯。</li>
+    <li>强AI就是对战页"最强"级别的同一个AI（Sharakussonne e9-h384-060000，2026-12-01 采用：由 kuboyoo 制作的深度学习AI：输出策略和价值的 Transformer 网络＋搜索，属于 AlphaZero 型。这里使用的是它为重新训练而进行的自我对弈记录（每步搜索800次或160次，前12步会稍加变化））。每当AI变强，我们都会重新对局，并重新生成本页的数据和图示。它可能有一些与人类高手下法不同的习惯。</li>
     <li>强AI的对局只有1191局，几个百分点的差异在误差范围内。本页只介绍差异明显的趋势。</li>
     <li>规则：基础版，两人对战，农夫每座已完成的城市3分（第3版）。</li>
     <li>复现方法：用 <code>scripts/record_habits.py</code> 记录，用 <code>scripts/summarize_habits.py</code> 统计，用 <code>scripts/pick_examples.py</code> 和 <code>scripts/build_tips_page.py</code> 生成本页。</li>

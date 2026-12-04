@@ -22,7 +22,7 @@
  "何": "više",
  "、{date} 採用": ", uveden {date}",
  "最強設定のAI": "AI na najjačoj postavci",
- "シャラクソンヌ": "Sharakusonne",
+ "シャラクソンヌ": "Sharakussonne",
  "学習した評価関数＋モンテカルロ木探索12000回＋10手の先読み＋自分の次の手まで読む選び直し": "naučena funkcija procjene + 12 000 simulacija Monte Carlo pretraživanja stabla + predviđanje 10 poteza + završna provjera najboljih kandidata koja čita najbolji protivnikov odgovor i vlastiti sljedeći potez, prosječno preko pločica koje se mogu izvući",
  "手持ちミープル数の推移": "Sljedbenici u zalihi tijekom partije",
  "山札の残り枚数（左が序盤）": "Preostale pločice u vrećici (otvaranje lijevo)",

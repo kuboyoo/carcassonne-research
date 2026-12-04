@@ -245,7 +245,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <header class="hero">
   <span class="eyebrow">Carcassonne · Permainan dasar · Dua pemain</span>
   <h1>Di mana AI kuat <span class="accent">meletakkan bidaknya</span></h1>
-  <p class="lede">Kami meminta AI terkuat saat ini (Sharakusonne e9-h384-060000, dipakai sejak 2026-12-01; AI yang sama dengan "Terkuat" di halaman bermain) memainkan 1191 permainan melawan dirinya sendiri dan merekam setiap langkah. Sebagai pembanding kami memakai "AI yang hanya memilih langkah dengan poin terbanyak di giliran ini" (selanjutnya AI rakus). AI kuat memilih langkah yang sama dengan AI rakus hanya 16% dari waktu. 84% langkah lainnya penuh tips yang bisa ditiru pemula.</p>
+  <p class="lede">Kami meminta AI terkuat saat ini (Sharakussonne e9-h384-060000, dipakai sejak 2026-12-01; AI yang sama dengan "Terkuat" di halaman bermain) memainkan 1191 permainan melawan dirinya sendiri dan merekam setiap langkah. Sebagai pembanding kami memakai "AI yang hanya memilih langkah dengan poin terbanyak di giliran ini" (selanjutnya AI rakus). AI kuat memilih langkah yang sama dengan AI rakus hanya 16% dari waktu. 84% langkah lainnya penuh tips yang bisa ditiru pemula.</p>
   <ul class="method">
     <li>AI kuat vs dirinya sendiri: <b>1191</b> permainan</li>
     <li>AI rakus vs dirinya sendiri: <b>200</b> permainan</li>
@@ -288,7 +288,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 </section>
 
 <aside class="note"><details class="umore ufold"><summary><span class="h2">Tentang angka di halaman ini</span></summary><div class="in"><ul>
-    <li>AI kuat adalah AI yang sama dengan "Terkuat" di halaman bermain (Sharakusonne e9-h384-060000, dipakai sejak 2026-12-01: AI pembelajaran mendalam buatan kuboyoo: jaringan Transformer yang menghasilkan kebijakan dan nilai + pencarian, bergaya AlphaZero. Catatan di sini berasal dari permainan swa-mainnya untuk pelatihan ulang (800 atau 160 simulasi pencarian per langkah, dengan sedikit variasi pada 12 langkah pertama)). Setiap kali AI menjadi lebih kuat, kami memainkan ulang permainan dan membuat ulang angka dan diagram di halaman ini. AI mungkin punya kebiasaan yang berbeda dari cara pemain manusia kuat bermain.</li>
+    <li>AI kuat adalah AI yang sama dengan "Terkuat" di halaman bermain (Sharakussonne e9-h384-060000, dipakai sejak 2026-12-01: AI pembelajaran mendalam buatan kuboyoo: jaringan Transformer yang menghasilkan kebijakan dan nilai + pencarian, bergaya AlphaZero. Catatan di sini berasal dari permainan swa-mainnya untuk pelatihan ulang (800 atau 160 simulasi pencarian per langkah, dengan sedikit variasi pada 12 langkah pertama)). Setiap kali AI menjadi lebih kuat, kami memainkan ulang permainan dan membuat ulang angka dan diagram di halaman ini. AI mungkin punya kebiasaan yang berbeda dari cara pemain manusia kuat bermain.</li>
     <li>Dengan hanya 1191 permainan AI kuat, selisih beberapa persen masih dalam batas galat. Halaman ini hanya membahas kecenderungan dengan selisih besar.</li>
     <li>Aturan: permainan dasar, dua pemain, petani bernilai 3 poin per kota selesai (edisi ke-3).</li>
     <li>Untuk mereproduksi: rekam dengan <code>scripts/record_habits.py</code>, agregasikan dengan <code>scripts/summarize_habits.py</code>, dan buat halaman ini dengan <code>scripts/pick_examples.py</code> dan <code>scripts/build_tips_page.py</code>.</li>
