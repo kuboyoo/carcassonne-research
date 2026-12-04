@@ -499,6 +499,17 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
       const im = body.match(/<meta property="og:image" content="https:\/\/satou-aaaaa\.github\.io\/carcassonne-research\/([^"]+)">/);
       if (!im || !(await page.request.get(base + im[1])).ok()) problems.push(`カードのページ ${sm[1]} が無いか、画像が無い`);
       if (body.includes('http-equiv="refresh"')) problems.push("カードのページに meta refresh がある（X が転送先の共通カードを出す）");
+      // カードのページを開くと「新しい対局」の画面になる。このブラウザに残る終わった対局（今シェアした対局）や履歴の棋譜は出さない
+      // （2026-12-04 satou「Xで共有したリンクが対戦履歴の棋譜につながる。新しく対戦を始めるところに飛んだ方がいい」）
+      const p2 = await page.context().newPage();
+      try {
+        await p2.goto(base + sm[1]);
+        await p2.waitForFunction(() => { const d = document.getElementById("dlg"); return !!(d && d.open); }, null, { timeout: 15000 });
+        const st = await p2.evaluate(() => ({ path: location.pathname + location.hash, shown: typeof G !== "undefined" && !!(G && (G.over || G.replay)) }));
+        if (!/play\.html$/.test(st.path)) problems.push(`カードのページから対戦ページへ移らない（${st.path}）`);
+        if (st.shown) problems.push("シェアのリンクを開くと、新しい対局でなく前の対局・棋譜が出る");
+      } catch (e) { problems.push(`シェアのリンクを開いても「新しい対局」の画面が出ない（${e.message.split("\n")[0]}）`); }
+      finally { await p2.close(); }
     }
     if (!u.searchParams.get("hashtags") || u.searchParams.get("hashtags").includes("#")) problems.push("シェアのハッシュタグが無いか # 付き");
     if (!/\d+ − \d+/.test(t)) problems.push("シェアの文に点数が入らない");

@@ -41,6 +41,12 @@ def test_card_page(lang, name):
     assert '<meta name="twitter:card" content="summary_large_image">' in html
     assert 'http-equiv="refresh"' not in html  # カードを作る側が転送先を追わないように
     assert '<meta name="robots" content="noindex">' in html
+    # 開いた人は「新しい対局」の画面へ（そのブラウザに残る前の対局や履歴の棋譜を出さない。2026-12-04 の不具合）
+    assert 'location.replace("../play.html#new")' in html
+    assert (
+        re.findall(r'(?:href="|location\.replace\(")(\.\./play\.html[^"]*)"', html)
+        == ["../play.html#new"] * 2
+    )
     img = re.search(r'<meta property="og:image" content="([^"]+)">', html).group(1)
     local = DOCS / img.split("/carcassonne-research/", 1)[1]
     assert local.exists() and 20_000 < local.stat().st_size < 5_000_000, local
