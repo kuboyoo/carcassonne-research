@@ -412,7 +412,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Pietuvināt" aria-label="Pietuvināt">+</button>
     <button id="btnZoomOut" title="Attālināt" aria-label="Attālināt">−</button>
     <button id="btnAreas" aria-pressed="false" title="Iekrāsot katru pilsētu, ceļu, tīrumu vai klosteri ar sekotājiem tā īpašnieka krāsā">Zonas</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonne (dziļās mācīšanās MI) vērtējums: uzvaras izredzes, prognozētā punktu starpība un kurš, visticamāk, iegūs punktus par katru pilsētu, ceļu, tīrumu un klosteri">Vērtējums</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonne (dziļās mācīšanās MI) vērtējums: uzvaras izredzes, prognozētā punktu starpība un kurš, visticamāk, iegūs punktus par katru pilsētu, ceļu, tīrumu un klosteri">Uzvaras %</button>
     <button id="btnFit">Rādīt visu</button>
   </div>
   <div id="pieceDock"></div>
@@ -462,8 +462,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Kā to lasīt</summary>
       <p>Tā ir Sharakussonne (dziļās mācīšanās MI) prognoze no pašreizējā laukuma vienā skatienā. Tas nemeklē uz priekšu, tāpēc tā var nedaudz atšķirties no tā, kā MI vērtē gājienus, ko tas tiešām izdara.</p>
-      <p><b>Uzvaras izredzes</b> parāda, cik ticami tu uzvarēsi, ja no šī brīža abi spēlēs labi. <b>Prognozētā starpība</b> ir sagaidāmā punktu starpība spēles beigās, līdzīgi kā punktu skaits go spēlē. Grafiks rāda, kā tās mainījās gājienu pa gājienam.</p>
-      <p><b>Laukuma krāsas</b> rāda, kurš, visticamāk, iegūs punktus par katru pilsētu, ceļu, tīrumu un klosteri (līdzīgi kā teritorija go spēlē). Tava vai MI krāsa nozīmē šo spēlētāju, dzeltenā – abi dala, bez krāsas – punktus, visticamāk, neiegūs neviens. Jo tumšāka, jo pārliecinātāka prognoze. Krāsa uz objekta, kur vēl nav sekotāja, nozīmē, ka MI sagaida, ka kāds to aizņems vēlāk.</p>
+      <p><b>Uzvaras izredzes</b> parāda, cik ticami tu uzvarēsi, ja no šī brīža abi spēlēs labi. <b>Prognozētā starpība</b> ir sagaidāmā punktu starpība spēles beigās. Grafiks rāda, kā tās mainījās gājienu pa gājienam.</p>
+      <p><b>Laukuma krāsas</b> rāda, kurš, visticamāk, iegūs punktus par katru pilsētu, ceļu, tīrumu un klosteri. Tava vai MI krāsa nozīmē šo spēlētāju, dzeltenā – abi dala, bez krāsas – punktus, visticamāk, neiegūs neviens. Jo tumšāka, jo pārliecinātāka prognoze. Krāsa uz objekta, kur vēl nav sekotāja, nozīmē, ka MI sagaida, ka kāds to aizņems vēlāk.</p>
       <p>Salīdzini to ar savu vērtējumu. Kur viens gājiens stipri maina krāsas vai starpību, tas bija pagrieziena punkts.</p>
       <p><b>Izredžu josla</b> (virs galda) rāda tavas izredzes pa kreisi un MI izredzes pa labi.</p>
       <p><b>Rupjas kļūdas un apšaubāmi gājieni</b> tiek vērtēti pēc tā, cik daudz tavs gājiens samazināja tavas uzvaras izredzes (tāda pati ideja kā lichess un chess.com šahā). Izredzes pirms gājiena salīdzina ar izredzēm tūlīt pēc tā, vidēji pa visām plāksnēm, ko MI var izvilkt nākamo, lai neskaitītos vilkšanas veiksme. Kritums par 15% vai vairāk ir rupja kļūda, par 8% vai vairāk – apšaubāms gājiens. Tie ir sarkanie un oranžie punkti grafikā un atzīmes gājienu sarakstā. Atsauc atzīmēto gājienu ar „Atsaukt” un salīdzini ar „Padoms”, lai redzētu, kas nogāja greizi.</p>

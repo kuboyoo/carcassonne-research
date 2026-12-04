@@ -412,7 +412,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="확대" aria-label="확대">+</button>
     <button id="btnZoomOut" title="축소" aria-label="축소">−</button>
     <button id="btnAreas" aria-pressed="false" title="미플이 올라간 도시·길·들판 등을 주인의 색으로 칠하기">영역</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonne(딥러닝 AI)의 읽기: 승률·예상 점수 차와, 도시·길·들판·수도원을 마지막에 누가 차지할지">읽기</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonne(딥러닝 AI)의 읽기: 승률·예상 점수 차와, 도시·길·들판·수도원을 마지막에 누가 차지할지">승률 보기</button>
     <button id="btnFit">전체 보기</button>
   </div>
   <div id="pieceDock"></div>
@@ -462,8 +462,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>보는 법</summary>
       <p>Sharakussonne(딥러닝 AI)가 지금 보드를 한눈에 보고 낸 예측입니다(앞을 읽지 않으므로 AI가 실제로 고르는 수의 평가와는 조금 다를 수 있습니다).</p>
-      <p><b>승률</b>은 앞으로 양쪽이 잘 두었을 때 당신이 이길 가능성. <b>예상 점수 차</b>는 게임이 끝났을 때의 점수 차 예상으로, 바둑의 “집 차이”에 해당합니다. 그래프는 수마다의 추이입니다.</p>
-      <p><b>보드의 색</b>은 각 도시·길·들판·수도원의 점수를 마지막에 누가 차지할지(바둑의 “집” 예상). 당신의 색·AI의 색은 그 사람, 노랑은 양쪽이 나눔, 색 없음은 아무도 차지하지 않을 예상. 진할수록 확신이 높은 예측입니다. 아직 미플이 없는 곳에 색이 칠해지면 “앞으로 차지하러 갈 수 있다”는 읽기입니다.</p>
+      <p><b>승률</b>은 앞으로 양쪽이 잘 두었을 때 당신이 이길 가능성. <b>예상 점수 차</b>는 게임이 끝났을 때 몇 점 차가 날지에 대한 예상입니다. 그래프는 수마다의 추이입니다.</p>
+      <p><b>보드의 색</b>은 각 도시·길·들판·수도원의 점수를 마지막에 누가 차지할지에 대한 예상입니다. 당신의 색·AI의 색은 그 사람, 노랑은 양쪽이 나눔, 색 없음은 아무도 차지하지 않을 예상. 진할수록 확신이 높은 예측입니다. 아직 미플이 없는 곳에 색이 칠해지면 “앞으로 차지하러 갈 수 있다”는 뜻입니다.</p>
       <p>자기 판단과 비교해 봅시다. 한 수로 색이나 점수 차가 크게 움직인 곳이 그 수의 승부처입니다.</p>
       <p><b>승률 막대</b>(판 위)는 왼쪽이 나, 오른쪽이 AI의 승률입니다.</p>
       <p><b>악수·의문수</b>는 내 수로 승률이 얼마나 떨어졌는지로 정합니다(체스의 lichess·chess.com과 같은 방식). 수를 두기 전의 승률과 둔 직후의 승률(AI가 다음에 뽑을 타일의 운이 섞이지 않도록, 뽑을 수 있는 모든 타일로 평균)을 비교해 15% 이상 떨어지면 악수, 8% 이상이면 의문수입니다. 그래프의 빨간·주황 점과 기보의 표시가 그것입니다. 표시된 수는 ‘무르기’로 되돌려 ‘힌트’와 비교하면 무엇이 나빴는지 알 수 있습니다.</p>
@@ -489,7 +489,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <details id="aboutAi" hidden>
     <summary>Sharakussonne와 코에도 군란?</summary>
     <p><b>Sharakussonne</b>: 심층 강화학습으로 배운 AI(신경망과 앞을 내다보는 탐색). 이 사이트에서 가장 강한 AI로, 추천 수를 고르기 위해 한 수에 최대 3200가지를 읽습니다. WebGPU를 쓸 수 있는 브라우저에서 동작합니다.</p>
-    <p><b>코에도 군</b>: 이 사이트가 만든, 자기 대국으로 배운 선형 평가 AI(강도 '강함'과 같음). Sharakussonne를 기기에서 돌릴 수 없거나 계산에 실패하면 대신 추천합니다.</p>
+    <p><b>코에도 군</b>: 이 사이트가 만든 가벼운 AI(자기 대국으로 배운 점수 매기는 방식으로 수를 고릅니다. 강도 “강함”과 같음). Sharakussonne를 기기에서 돌릴 수 없거나 계산에 실패하면 대신 추천합니다.</p>
   </details>
   <div id="infoTabs" role="tablist">
     <button type="button" role="tab" id="tabLog" data-tab="log">기보</button>

@@ -412,7 +412,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="放大" aria-label="放大">＋</button>
     <button id="btnZoomOut" title="縮小" aria-label="縮小">－</button>
     <button id="btnAreas" aria-pressed="false" title="以擁有者的顏色標示有米寶的城市、道路、草原等">勢力範圍</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonne（深度學習AI）的判讀：勝率、預測分差，以及城市、道路、草原、修道院最後可能歸誰">判讀</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonne（深度學習AI）的判讀：勝率、預測分差，以及城市、道路、草原、修道院最後可能歸誰">顯示勝率</button>
     <button id="btnFit">顯示整個盤面</button>
   </div>
   <div id="pieceDock"></div>
@@ -462,8 +462,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>如何解讀</summary>
       <p>這是 Sharakussonne（深度學習AI）看一眼目前盤面所做的預測（不往後搜尋，因此可能與AI實際選手時的評估略有差異）。</p>
-      <p><b>勝率</b>是之後雙方都下得好時你獲勝的可能性。<b>預測分差</b>是終局時的預期分差，相當於圍棋的「目數差」。圖表顯示每一手的變化。</p>
-      <p><b>盤面顏色</b>表示每座城市、道路、草原、修道院的分數最後可能歸誰（相當於圍棋的「地」的預估）。你的顏色或AI的顏色代表該玩家，黃色表示雙方平分，沒有顏色表示預計沒人得分。顏色越深表示越有把握。還沒有米寶的地方出現顏色，代表AI判讀「之後有人能去搶」。</p>
+      <p><b>勝率</b>是之後雙方都下得好時你獲勝的可能性。<b>預測分差</b>是終局時預計相差幾分。圖表顯示每一手的變化。</p>
+      <p><b>盤面顏色</b>表示每座城市、道路、草原、修道院的分數最後可能歸誰。你的顏色或AI的顏色代表該玩家，黃色表示雙方平分，沒有顏色表示預計沒人得分。顏色越深表示越有把握。還沒有米寶的地方出現顏色，代表AI判讀「之後有人能去搶」。</p>
       <p>和你自己的判斷比較看看。一手就讓顏色或分差大幅變動的地方，就是那一手的勝負關鍵。</p>
       <p><b>勝率條</b>（棋盤上方）左邊是你的勝率，右邊是AI的勝率。</p>
       <p><b>惡手與疑問手</b>依你的一手讓勝率下降多少來判斷（與西洋棋的 lichess、chess.com 想法相同）。比較落子前的勝率和落子後的勝率（為了不混入AI下一張抽牌的運氣，以所有可能抽到的圖板取平均），下降15%以上為惡手，8%以上為疑問手。圖中的紅點、橙點和棋譜中的標記就是它們。有標記的手可以用「悔棋」退回，再和「提示」比較，就能看出哪裡不好。</p>

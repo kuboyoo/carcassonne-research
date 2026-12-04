@@ -412,7 +412,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Nagyítás" aria-label="Nagyítás">+</button>
     <button id="btnZoomOut" title="Kicsinyítés" aria-label="Kicsinyítés">−</button>
     <button id="btnAreas" aria-pressed="false" title="Minden követővel foglalt város, út, mező vagy kolostor színezése a tulajdonos színével">Területek</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonne (mélytanulásos MI) értékelése: nyerési esély, várható pontkülönbség, és hogy várhatóan ki szerzi meg az egyes városokat, utakat, mezőket és kolostorokat">Értékelés</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonne (mélytanulásos MI) értékelése: nyerési esély, várható pontkülönbség, és hogy várhatóan ki szerzi meg az egyes városokat, utakat, mezőket és kolostorokat">Nyerési %</button>
     <button id="btnFit">Teljes tábla</button>
   </div>
   <div id="pieceDock"></div>
@@ -462,8 +462,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Hogyan olvasd</summary>
       <p>Ezt jósolja Sharakussonne (a mélytanulásos MI) első ránézésre a jelenlegi táblából. Nem számol előre, ezért kissé eltérhet attól, ahogyan az MI a ténylegesen játszott lépéseit értékeli.</p>
-      <p>A <b>nyerési esély</b> azt mutatja, mennyire valószínű, hogy nyersz, ha innen mindkét fél jól játszik. A <b>várható különbség</b> a játék végére várható pontkülönbség, mint a gó pontszámolása. A grafikon ezek körönkénti alakulását mutatja.</p>
-      <p>A <b>tábla színei</b> mutatják, ki szerzi meg várhatóan az egyes városok, utak, mezők és kolostorok pontjait (mint a terület a góban). A te színed vagy az MI színe az adott játékost jelenti, a sárga azt, hogy osztoznak rajta, a színtelen pedig azt, hogy várhatóan senki sem kap érte pontot. A sötétebb nagyobb magabiztosságot jelent. Ha még követő nélküli területen van szín, az MI arra számít, hogy valaki később elfoglalja.</p>
+      <p>A <b>nyerési esély</b> azt mutatja, mennyire valószínű, hogy nyersz, ha innen mindkét fél jól játszik. A <b>várható különbség</b> a játék végére várható pontkülönbség. A grafikon ezek körönkénti alakulását mutatja.</p>
+      <p>A <b>tábla színei</b> mutatják, ki szerzi meg várhatóan az egyes városok, utak, mezők és kolostorok pontjait. A te színed vagy az MI színe az adott játékost jelenti, a sárga azt, hogy osztoznak rajta, a színtelen pedig azt, hogy várhatóan senki sem kap érte pontot. A sötétebb nagyobb magabiztosságot jelent. Ha még követő nélküli területen van szín, az MI arra számít, hogy valaki később elfoglalja.</p>
       <p>Vesd össze a saját megítéléseddel. Ahol egyetlen lépés sokat mozdít a színeken vagy a különbségen, az fordulópont volt.</p>
       <p><b>Az esélysáv</b> (a tábla fölött) bal oldalt a te, jobb oldalt az MI esélyét mutatja.</p>
       <p><b>A durva hibákat és kétes lépéseket</b> az alapján ítéljük meg, mennyivel csökkentette a lépésed a nyerési esélyedet (ugyanaz az elv, mint a lichess és a chess.com sakkban). A lépés előtti esélyt a lépés utáni esélyhez hasonlítjuk, átlagolva minden lapkára, amelyet az MI következőként húzhat, hogy a húzás szerencséje ne számítson. 15% vagy nagyobb esés durva hiba, 8% vagy nagyobb kétes lépés. Ezek a grafikon piros és narancs pontjai és a lépéslista jelölései. Vond vissza a megjelölt lépést a „Visszavonás” gombbal, és hasonlítsd össze a „Tipp”-pel, hogy lásd, mi volt a gond.</p>

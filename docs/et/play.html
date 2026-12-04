@@ -412,7 +412,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Suurenda" aria-label="Suurenda">+</button>
     <button id="btnZoomOut" title="Vähenda" aria-label="Vähenda">−</button>
     <button id="btnAreas" aria-pressed="false" title="Värvi iga nuppudega linn, tee, põld või klooster omaniku värviga">Alad</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonne (süvaõppe TI) hinnang: võiduvõimalus, ennustatud punktivahe ja kes tõenäoliselt saab punktid igast linnast, teest, põllust ja kloostrist">Hinnang</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonne (süvaõppe TI) hinnang: võiduvõimalus, ennustatud punktivahe ja kes tõenäoliselt saab punktid igast linnast, teest, põllust ja kloostrist">Võidu %</button>
     <button id="btnFit">Sobita laud</button>
   </div>
   <div id="pieceDock"></div>
@@ -462,8 +462,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Kuidas seda lugeda</summary>
       <p>See on Sharakussonne (süvaõppe TI) ennustus praeguse laua põhjal ühe pilguga. See ei otsi ette, nii et see võib veidi erineda sellest, kuidas TI hindab käike, mida ta tegelikult teeb.</p>
-      <p><b>Võiduvõimalus</b> näitab, kui tõenäoliselt sa võidad, kui mõlemad pooled mängivad siit edasi hästi. <b>Ennustatud punktivahe</b> on oodatav punktide vahe mängu lõpus, nagu punktiarvestus go-s. Graafik näitab, kuidas need käik-käigult muutusid.</p>
-      <p><b>Laua värvid</b> näitavad, kes tõenäoliselt saab punktid igast linnast, teest, põllust ja kloostrist (nagu territoorium go-s). Sinu või TI värv tähendab seda mängijat, kollane tähendab, et mõlemad jagavad, ja värvi puudumine, et kellelgi ei oodata sealt punkte. Tumedam tähendab kindlamat. Värv alal, kus veel nuppu pole, tähendab, et TI ootab, et keegi selle hiljem hõivab.</p>
+      <p><b>Võiduvõimalus</b> näitab, kui tõenäoliselt sa võidad, kui mõlemad pooled mängivad siit edasi hästi. <b>Ennustatud punktivahe</b> on oodatav punktide vahe mängu lõpus. Graafik näitab, kuidas need käik-käigult muutusid.</p>
+      <p><b>Laua värvid</b> näitavad, kes tõenäoliselt saab punktid igast linnast, teest, põllust ja kloostrist. Sinu või TI värv tähendab seda mängijat, kollane tähendab, et mõlemad jagavad, ja värvi puudumine, et kellelgi ei oodata sealt punkte. Tumedam tähendab kindlamat. Värv alal, kus veel nuppu pole, tähendab, et TI ootab, et keegi selle hiljem hõivab.</p>
       <p>Võrdle seda oma hinnanguga. Kus üks käik muudab värve või punktivahet palju, oli see käik pöördepunkt.</p>
       <p><b>Võimaluste riba</b> (laua kohal) näitab vasakul sinu ja paremal TI võimalust.</p>
       <p><b>Vead ja kahtlased käigud</b> hinnatakse selle järgi, kui palju sinu käik su võiduvõimalust langetas (sama mõte nagu lichessis ja chess.comis males). Käigu eelset võimalust võrreldakse kohe käigu järgsega, mis on keskmine üle kõigi kivide, mida TI võib järgmisena tõmmata, et tõmbamise õnn ei loeks. Langus 15% või rohkem on viga, 8% või rohkem kahtlane. Need on graafiku punased ja oranžid täpid ning käikude loendi märgid. Võta märgitud käik „Tagasi” nupuga tagasi ja võrdle „Vihjega”, et näha, mis valesti läks.</p>

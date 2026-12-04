@@ -412,7 +412,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Povečaj" aria-label="Povečaj">+</button>
     <button id="btnZoomOut" title="Pomanjšaj" aria-label="Pomanjšaj">−</button>
     <button id="btnAreas" aria-pressed="false" title="Obarvaj vsako mesto, cesto, travnik ali samostan z možici v barvi lastnika">Območja</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Branje Sharakussonne (UI z globokim učenjem): možnost zmage, napovedana razlika in kdo bo verjetno dobil točke za vsako mesto, cesto, travnik in samostan">Branje</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Branje Sharakussonne (UI z globokim učenjem): možnost zmage, napovedana razlika in kdo bo verjetno dobil točke za vsako mesto, cesto, travnik in samostan">% zmage</button>
     <button id="btnFit">Prilagodi ploščo</button>
   </div>
   <div id="pieceDock"></div>
@@ -462,8 +462,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Kako brati</summary>
       <p>To Sharakussonne (UI z globokim učenjem) napove na prvi pogled iz trenutne plošče. Ne išče vnaprej, zato se lahko nekoliko razlikuje od tega, kako UI oceni poteze, ki jih dejansko igra.</p>
-      <p><b>Možnost zmage</b> pove, kako verjetno boste zmagali, če obe strani od tu naprej igrata dobro. <b>Napovedana razlika</b> je pričakovana razlika v točkah ob koncu igre, podobno kot štetje točk pri goju. Graf kaže, kako sta se spreminjali iz poteze v potezo.</p>
-      <p><b>Barve na plošči</b> kažejo, kdo bo verjetno dobil točke za vsako mesto, cesto, travnik in samostan (kot ozemlje pri goju). Vaša barva ali barva UI pomeni tega igralca, rumena pomeni, da si ga delita, brez barve pa, da ga verjetno ne bo točkoval nihče. Temnejše pomeni bolj zanesljivo. Barva na elementu, kjer še ni možica, pomeni, da UI pričakuje, da ga bo nekdo zasedel pozneje.</p>
+      <p><b>Možnost zmage</b> pove, kako verjetno boste zmagali, če obe strani od tu naprej igrata dobro. <b>Napovedana razlika</b> je pričakovana razlika v točkah ob koncu igre. Graf kaže, kako sta se spreminjali iz poteze v potezo.</p>
+      <p><b>Barve na plošči</b> kažejo, kdo bo verjetno dobil točke za vsako mesto, cesto, travnik in samostan. Vaša barva ali barva UI pomeni tega igralca, rumena pomeni, da si ga delita, brez barve pa, da ga verjetno ne bo točkoval nihče. Temnejše pomeni bolj zanesljivo. Barva na elementu, kjer še ni možica, pomeni, da UI pričakuje, da ga bo nekdo zasedel pozneje.</p>
       <p>Primerjajte to s svojo presojo. Kjer ena poteza močno spremeni barve ali razliko, je bila ta poteza prelomna.</p>
       <p><b>Trak možnosti</b> (nad ploščo) levo kaže vašo, desno pa možnost UI.</p>
       <p><b>Hude napake in dvomljive poteze</b> se presojajo po tem, koliko je vaša poteza znižala vašo možnost zmage (enaka zamisel kot pri lichess in chess.com v šahu). Možnost pred potezo se primerja z možnostjo takoj po njej, povprečeno prek vseh ploščic, ki jih UI lahko izvleče naslednje, da sreča pri vlečenju ne šteje. Padec za 15 % ali več je huda napaka, za 8 % ali več dvomljiva poteza. To so rdeče in oranžne pike na grafu in oznake na seznamu potez. Označeno potezo vrnite z »Razveljavi« in jo primerjajte z »Namigom«, da vidite, kaj je bilo narobe.</p>

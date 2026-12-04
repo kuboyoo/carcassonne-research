@@ -412,7 +412,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Lähennä" aria-label="Lähennä">+</button>
     <button id="btnZoomOut" title="Loitonna" aria-label="Loitonna">−</button>
     <button id="btnAreas" aria-pressed="false" title="Värjää jokainen kaupunki, tie, pelto tai luostari, jolla on seuraajia, omistajan värillä">Alueet</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonnen (syväoppiva tekoäly) arvio: voittomahdollisuus, ennustettu pisteero ja kuka todennäköisesti saa pisteet kustakin kaupungista, tiestä, pellosta ja luostarista">Arvio</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonnen (syväoppiva tekoäly) arvio: voittomahdollisuus, ennustettu pisteero ja kuka todennäköisesti saa pisteet kustakin kaupungista, tiestä, pellosta ja luostarista">Voitto-%</button>
     <button id="btnFit">Sovita lauta</button>
   </div>
   <div id="pieceDock"></div>
@@ -462,8 +462,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Miten sitä luetaan</summary>
       <p>Tämä on Sharakussonnen (syväoppivan tekoälyn) silmäyksellä tekemä ennuste nykyisestä laudasta. Se ei laske siirtoja eteenpäin, joten se voi poiketa hieman siitä, miten tekoäly arvioi oikeasti pelaamiaan siirtoja.</p>
-      <p><b>Voittomahdollisuus</b> kertoo, kuinka todennäköisesti voitat, jos molemmat pelaavat tästä eteenpäin hyvin. <b>Ennustettu pisteero</b> on odotettu pisteiden ero pelin lopussa, kuten pistelasku go:ssa. Kaavio näyttää, miten ne muuttuivat vuoro vuorolta.</p>
-      <p><b>Laudan värit</b> näyttävät, kuka todennäköisesti saa pisteet kustakin kaupungista, tiestä, pellosta ja luostarista (kuten alue go:ssa). Sinun tai tekoälyn väri tarkoittaa kyseistä pelaajaa, keltainen tarkoittaa, että molemmat jakavat sen, ja värittömästä kukaan ei odotettavasti saa pisteitä. Tummempi tarkoittaa varmempaa. Väri alueella, jolla ei vielä ole seuraajaa, tarkoittaa, että tekoäly odottaa jonkun valtaavan sen myöhemmin.</p>
+      <p><b>Voittomahdollisuus</b> kertoo, kuinka todennäköisesti voitat, jos molemmat pelaavat tästä eteenpäin hyvin. <b>Ennustettu pisteero</b> on odotettu pisteiden ero pelin lopussa. Kaavio näyttää, miten ne muuttuivat vuoro vuorolta.</p>
+      <p><b>Laudan värit</b> näyttävät, kuka todennäköisesti saa pisteet kustakin kaupungista, tiestä, pellosta ja luostarista. Sinun tai tekoälyn väri tarkoittaa kyseistä pelaajaa, keltainen tarkoittaa, että molemmat jakavat sen, ja värittömästä kukaan ei odotettavasti saa pisteitä. Tummempi tarkoittaa varmempaa. Väri alueella, jolla ei vielä ole seuraajaa, tarkoittaa, että tekoäly odottaa jonkun valtaavan sen myöhemmin.</p>
       <p>Vertaa sitä omaan arvioosi. Kun yksi siirto muuttaa värejä tai pisteeroa paljon, se siirto oli käännekohta.</p>
       <p><b>Mahdollisuuspalkki</b> (laudan yllä) näyttää vasemmalla sinun ja oikealla tekoälyn mahdollisuuden.</p>
       <p><b>Virheet ja kyseenalaiset siirrot</b> arvioidaan sen mukaan, kuinka paljon siirtosi laski voittomahdollisuuttasi (sama ajatus kuin lichessissä ja chess.comissa shakissa). Siirtoa edeltävää mahdollisuutta verrataan heti siirron jälkeiseen, joka on keskiarvo kaikista laatoista, jotka tekoäly voi nostaa seuraavaksi, jotta nostotuuri ei vaikuta. Vähintään 15 %:n pudotus on virhe, vähintään 8 %:n kyseenalainen. Ne ovat kaavion punaiset ja oranssit pisteet sekä siirtolistan merkinnät. Peru merkitty siirto ”Peru”-painikkeella ja vertaa ”Vihjeeseen” nähdäksesi, mikä meni vikaan.</p>

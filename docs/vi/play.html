@@ -412,7 +412,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Phóng to" aria-label="Phóng to">+</button>
     <button id="btnZoomOut" title="Thu nhỏ" aria-label="Thu nhỏ">−</button>
     <button id="btnAreas" aria-pressed="false" title="Tô màu chủ sở hữu cho mọi thành phố, con đường, cánh đồng hay tu viện có meeple">Vùng chiếm</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Nhận định của Sharakussonne (AI học sâu): khả năng thắng, chênh lệch điểm dự đoán, và ai có khả năng ghi điểm từng thành phố, con đường, cánh đồng và tu viện">Nhận định</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Nhận định của Sharakussonne (AI học sâu): khả năng thắng, chênh lệch điểm dự đoán, và ai có khả năng ghi điểm từng thành phố, con đường, cánh đồng và tu viện">Tỉ lệ thắng</button>
     <button id="btnFit">Vừa khung bàn</button>
   </div>
   <div id="pieceDock"></div>
@@ -462,8 +462,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Cách đọc</summary>
       <p>Đây là dự đoán Sharakussonne (AI học sâu) đưa ra chỉ bằng một cái nhìn vào bàn chơi hiện tại. Nó không tính trước các nước, nên có thể hơi khác với cách AI đánh giá những nước nó thực sự đi.</p>
-      <p><b>Khả năng thắng</b> là xác suất bạn thắng nếu cả hai bên chơi tốt từ đây. <b>Chênh lệch dự đoán</b> là hiệu số điểm dự kiến khi kết thúc ván, giống cách đếm điểm trong cờ vây. Biểu đồ cho thấy chúng thay đổi qua từng lượt.</p>
-      <p><b>Màu trên bàn</b> cho biết ai có khả năng ghi điểm từng thành phố, con đường, cánh đồng và tu viện (giống đất trong cờ vây). Màu của bạn hoặc màu của AI nghĩa là người đó, vàng là cả hai chia nhau, không tô màu là dự kiến không ai ghi điểm. Màu càng đậm, dự đoán càng chắc. Công trình chưa có meeple mà đã có màu nghĩa là AI dự đoán sẽ có người chiếm sau.</p>
+      <p><b>Khả năng thắng</b> là xác suất bạn thắng nếu cả hai bên chơi tốt từ đây. <b>Chênh lệch dự đoán</b> là hiệu số điểm dự kiến khi kết thúc ván. Biểu đồ cho thấy chúng thay đổi qua từng lượt.</p>
+      <p><b>Màu trên bàn</b> cho biết ai có khả năng ghi điểm từng thành phố, con đường, cánh đồng và tu viện. Màu của bạn hoặc màu của AI nghĩa là người đó, vàng là cả hai chia nhau, không tô màu là dự kiến không ai ghi điểm. Màu càng đậm, dự đoán càng chắc. Công trình chưa có meeple mà đã có màu nghĩa là AI dự đoán sẽ có người chiếm sau.</p>
       <p>Hãy so sánh với nhận định của chính bạn. Nước nào làm màu hay chênh lệch thay đổi nhiều là bước ngoặt của ván.</p>
       <p><b>Thanh khả năng thắng</b> (trên bàn) cho thấy khả năng của bạn ở bên trái và của AI ở bên phải.</p>
       <p><b>Nước hỏng và nước đáng ngờ</b> được xác định theo mức nước đi của bạn làm giảm khả năng thắng (cùng ý tưởng với lichess và chess.com trong cờ vua). Khả năng trước nước đi được so với khả năng ngay sau đó, lấy trung bình trên mọi mảnh mà AI có thể rút tiếp theo để không tính may rủi khi rút. Giảm từ 15% trở lên là nước hỏng, từ 8% trở lên là nước đáng ngờ. Đó là các chấm đỏ và cam trên biểu đồ và các dấu trong danh sách nước đi. Hãy lùi nước có dấu bằng “Hoàn tác” rồi so với “Gợi ý” để thấy sai ở đâu.</p>

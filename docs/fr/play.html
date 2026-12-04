@@ -412,7 +412,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Zoom avant" aria-label="Zoom avant">+</button>
     <button id="btnZoomOut" title="Zoom arrière" aria-label="Zoom arrière">−</button>
     <button id="btnAreas" aria-pressed="false" title="Colorer chaque ville, route, pré ou abbaye occupé de la couleur de son propriétaire">Zones</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Lecture de Sharakussonne (IA d’apprentissage profond) : chances de victoire, écart de score prévu et qui marquera probablement chaque ville, route, pré et abbaye">Lecture</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Lecture de Sharakussonne (IA d’apprentissage profond) : chances de victoire, écart de score prévu et qui marquera probablement chaque ville, route, pré et abbaye">% de victoire</button>
     <button id="btnFit">Ajuster le plateau</button>
   </div>
   <div id="pieceDock"></div>
@@ -462,8 +462,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Comment la lire</summary>
       <p>C’est ce que Sharakussonne (l’IA d’apprentissage profond) prédit d’un coup d’œil à partir du plateau actuel. Elle ne cherche pas en avant : cela peut donc différer un peu de la façon dont l’IA évalue les coups qu’elle joue vraiment.</p>
-      <p>Les <b>chances de victoire</b> indiquent à quel point vous êtes susceptible de gagner si les deux camps jouent bien à partir d’ici. L’<b>écart prévu</b> est la différence de score attendue en fin de partie, comme le décompte des points au go. Le graphique montre leur évolution tour par tour.</p>
-      <p>Les <b>couleurs du plateau</b> montrent qui marquera probablement chaque ville, route, pré et abbaye (comme le territoire au go). Votre couleur ou celle de l’IA désigne ce joueur, le jaune signifie que les deux la partagent, et l’absence de couleur que personne ne devrait la marquer. Plus c’est foncé, plus c’est sûr. Une couleur sur une zone encore sans meeple signifie que l’IA s’attend à ce que quelqu’un l’occupe plus tard.</p>
+      <p>Les <b>chances de victoire</b> indiquent à quel point vous êtes susceptible de gagner si les deux camps jouent bien à partir d’ici. L’<b>écart prévu</b> est la différence de score attendue en fin de partie. Le graphique montre leur évolution tour par tour.</p>
+      <p>Les <b>couleurs du plateau</b> montrent qui marquera probablement chaque ville, route, pré et abbaye. Votre couleur ou celle de l’IA désigne ce joueur, le jaune signifie que les deux la partagent, et l’absence de couleur que personne ne devrait la marquer. Plus c’est foncé, plus c’est sûr. Une couleur sur une zone encore sans meeple signifie que l’IA s’attend à ce que quelqu’un l’occupe plus tard.</p>
       <p>Comparez-la avec votre propre jugement. Quand un seul coup change beaucoup les couleurs ou l’écart, ce coup a été un tournant.</p>
       <p><b>La barre de chances</b> (au-dessus du plateau) montre vos chances à gauche et celles de l’IA à droite.</p>
       <p><b>Gaffes et coups douteux</b> sont jugés selon la baisse de vos chances de victoire causée par votre coup (la même idée que lichess et chess.com aux échecs). On compare les chances avant le coup et juste après, moyennées sur toutes les tuiles que l’IA pourrait piocher ensuite pour ne pas compter la chance du tirage. Une baisse de 15 % ou plus est une gaffe, de 8 % ou plus un coup douteux. Ce sont les points rouges et orange du graphique et les marques de la liste des coups. Reprenez un coup marqué avec « Annuler » et comparez-le avec « Indice » pour voir ce qui n’allait pas.</p>

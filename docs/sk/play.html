@@ -412,7 +412,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Priblížiť" aria-label="Priblížiť">+</button>
     <button id="btnZoomOut" title="Oddialiť" aria-label="Oddialiť">−</button>
     <button id="btnAreas" aria-pressed="false" title="Vyfarbiť každé mesto, cestu, lúku či kláštor s figúrkami farbou vlastníka">Oblasti</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Odhad Sharakussonne (AI s hlbokým učením): šanca na výhru, predpokladaný rozdiel bodov a kto pravdepodobne získa body za každé mesto, cestu, lúku a kláštor">Odhad</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Odhad Sharakussonne (AI s hlbokým učením): šanca na výhru, predpokladaný rozdiel bodov a kto pravdepodobne získa body za každé mesto, cestu, lúku a kláštor">% výhry</button>
     <button id="btnFit">Prispôsobiť plochu</button>
   </div>
   <div id="pieceDock"></div>
@@ -462,8 +462,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Ako to čítať</summary>
       <p>Toto Sharakussonne (AI s hlbokým učením) predpovedá na prvý pohľad z aktuálnej plochy. Nepozerá sa dopredu, takže sa môže trochu líšiť od toho, ako AI hodnotí ťahy, ktoré skutočne hrá.</p>
-      <p><b>Šanca na výhru</b> udáva, aká je pravdepodobnosť, že vyhráte, ak obe strany odteraz hrajú dobre. <b>Predpokladaný rozdiel</b> je očakávaný rozdiel skóre na konci partie, podobne ako počítanie bodov v go. Graf ukazuje, ako sa menili ťah po ťahu.</p>
-      <p><b>Farby na ploche</b> ukazujú, kto pravdepodobne nakoniec získa body za každé mesto, cestu, lúku a kláštor (ako územie v go). Vaša farba alebo farba AI znamená daného hráča, žltá znamená, že sa oň delia obaja, a bez farby znamená, že ho nikto nebodoval. Tmavšia farba znamená väčšiu istotu. Farba na objekte bez figúrky znamená, že AI čaká, že si ho niekto neskôr obsadí.</p>
+      <p><b>Šanca na výhru</b> udáva, aká je pravdepodobnosť, že vyhráte, ak obe strany odteraz hrajú dobre. <b>Predpokladaný rozdiel</b> je očakávaný rozdiel skóre na konci partie. Graf ukazuje, ako sa menili ťah po ťahu.</p>
+      <p><b>Farby na ploche</b> ukazujú, kto pravdepodobne nakoniec získa body za každé mesto, cestu, lúku a kláštor. Vaša farba alebo farba AI znamená daného hráča, žltá znamená, že sa oň delia obaja, a bez farby znamená, že ho nikto nebodoval. Tmavšia farba znamená väčšiu istotu. Farba na objekte bez figúrky znamená, že AI čaká, že si ho niekto neskôr obsadí.</p>
       <p>Porovnajte to s vlastným úsudkom. Kde jediný ťah výrazne posunie farby alebo rozdiel, ten ťah bol zlomový.</p>
       <p><b>Pás šancí</b> (nad doskou) ukazuje vľavo vašu šancu a vpravo šancu AI.</p>
       <p><b>Hrubé chyby a pochybné ťahy</b> sa posudzujú podľa toho, o koľko váš ťah znížil vašu šancu na výhru (rovnako ako lichess a chess.com v šachu). Porovná sa šanca pred ťahom so šancou hneď po ňom, spriemerovanou cez všetky dielce, ktoré si AI môže potiahnuť ako ďalšie, aby sa nerátalo šťastie pri ťahaní. Pokles o 15 % a viac je hrubá chyba, o 8 % a viac pochybný ťah. Sú to červené a oranžové bodky v grafe a značky v zozname ťahov. Vráťte označený ťah tlačidlom „Späť“ a porovnajte ho s „Nápovedou“, aby ste videli, čo bolo zlé.</p>

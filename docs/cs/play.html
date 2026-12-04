@@ -412,7 +412,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Přiblížit" aria-label="Přiblížit">+</button>
     <button id="btnZoomOut" title="Oddálit" aria-label="Oddálit">−</button>
     <button id="btnAreas" aria-pressed="false" title="Vybarvit každé město, cestu, louku nebo klášter s figurkami barvou vlastníka">Oblasti</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Úvaha Sharakussonne (AI s hlubokým učením): šance na výhru, předpovězený bodový rozdíl a kdo nejspíš získá body za každé město, cestu, louku a klášter">Úvaha</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Úvaha Sharakussonne (AI s hlubokým učením): šance na výhru, předpovězený bodový rozdíl a kdo nejspíš získá body za každé město, cestu, louku a klášter">% výhry</button>
     <button id="btnFit">Přizpůsobit plochu</button>
   </div>
   <div id="pieceDock"></div>
@@ -462,8 +462,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Jak to číst</summary>
       <p>Takto Sharakussonne (AI s hlubokým učením) na první pohled odhaduje současnou plochu. Nepropočítává tahy dopředu, takže se může trochu lišit od toho, jak AI hodnotí tahy, které skutečně hraje.</p>
-      <p><b>Šance na výhru</b> udává, jak pravděpodobně vyhrajete, pokud odsud obě strany hrají dobře. <b>Předpovězený rozdíl</b> je očekávaný rozdíl skóre na konci hry, podobně jako počítání bodů v go. Graf ukazuje, jak se tyto hodnoty měnily tah za tahem.</p>
-      <p><b>Barvy na ploše</b> ukazují, kdo nejspíš získá body za každé město, cestu, louku a klášter (podobně jako území v go). Vaše barva nebo barva AI znamená daného hráče, žlutá znamená, že se o ni dělí oba, a bez barvy znamená, že ji nejspíš nezíská nikdo. Tmavší znamená jistější. Barva na stavbě bez figurky znamená, že AI čeká, že ji někdo obsadí později.</p>
+      <p><b>Šance na výhru</b> udává, jak pravděpodobně vyhrajete, pokud odsud obě strany hrají dobře. <b>Předpovězený rozdíl</b> je očekávaný rozdíl skóre na konci hry. Graf ukazuje, jak se tyto hodnoty měnily tah za tahem.</p>
+      <p><b>Barvy na ploše</b> ukazují, kdo nejspíš získá body za každé město, cestu, louku a klášter. Vaše barva nebo barva AI znamená daného hráče, žlutá znamená, že se o ni dělí oba, a bez barvy znamená, že ji nejspíš nezíská nikdo. Tmavší znamená jistější. Barva na stavbě bez figurky znamená, že AI čeká, že ji někdo obsadí později.</p>
       <p>Porovnejte to se svým vlastním úsudkem. Kde jediný tah výrazně změní barvy nebo rozdíl, byl to zlomový tah.</p>
       <p><b>Pruh šancí</b> (nad deskou) ukazuje vlevo vaši šanci a vpravo šanci AI.</p>
       <p><b>Hrubé chyby a pochybné tahy</b> se posuzují podle toho, o kolik váš tah snížil vaši šanci na výhru (stejně jako lichess a chess.com v šachu). Porovná se šance před tahem se šancí hned po něm, zprůměrovanou přes všechny dílky, které si AI může táhnout jako další, aby se nepočítalo štěstí při tažení. Pokles o 15 % a víc je hrubá chyba, o 8 % a víc pochybný tah. Jsou to červené a oranžové tečky v grafu a značky v seznamu tahů. Vraťte označený tah tlačítkem „Zpět“ a porovnejte ho s „Nápovědou“, abyste viděli, co bylo špatně.</p>

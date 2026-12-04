@@ -412,7 +412,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Vergrößern" aria-label="Vergrößern">+</button>
     <button id="btnZoomOut" title="Verkleinern" aria-label="Verkleinern">−</button>
     <button id="btnAreas" aria-pressed="false" title="Jede Stadt, Straße, Wiese und jedes Kloster mit Gefolgsleuten in der Farbe des Besitzers einfärben">Gebiete</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Einschätzung von Sharakussonne (Deep-Learning-KI): Gewinnchance, erwarteter Punktabstand und wer voraussichtlich jede Stadt, Straße, Wiese und jedes Kloster wertet">Einschätzung</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Einschätzung von Sharakussonne (Deep-Learning-KI): Gewinnchance, erwarteter Punktabstand und wer voraussichtlich jede Stadt, Straße, Wiese und jedes Kloster wertet">Gewinn-%</button>
     <button id="btnFit">Spielfeld einpassen</button>
   </div>
   <div id="pieceDock"></div>
@@ -462,8 +462,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>So liest du sie</summary>
       <p>Das ist, was Sharakussonne (die Deep-Learning-KI) auf einen Blick aus dem aktuellen Spielfeld vorhersagt. Sie rechnet nicht voraus und kann daher etwas davon abweichen, wie die KI die Züge bewertet, die sie tatsächlich spielt.</p>
-      <p><b>Gewinnchance</b> ist, wie wahrscheinlich du gewinnst, wenn beide Seiten ab jetzt gut spielen. <b>Erwarteter Punktabstand</b> ist der voraussichtliche Unterschied am Spielende, wie die Punktezählung beim Go. Die Grafik zeigt den Verlauf Zug für Zug.</p>
-      <p><b>Farben auf dem Spielfeld</b> zeigen, wer voraussichtlich jede Stadt, Straße, Wiese und jedes Kloster wertet (wie Gebiet beim Go). Deine Farbe oder die der KI steht für diese Seite, Gelb heißt, beide teilen es, keine Farbe heißt, niemand wird es voraussichtlich werten. Je dunkler, desto sicherer. Farbe auf einem Gebiet ohne Gefolgsmann heißt, die KI erwartet, dass es später jemand besetzt.</p>
+      <p><b>Gewinnchance</b> ist, wie wahrscheinlich du gewinnst, wenn beide Seiten ab jetzt gut spielen. <b>Erwarteter Punktabstand</b> ist der voraussichtliche Unterschied am Spielende. Die Grafik zeigt den Verlauf Zug für Zug.</p>
+      <p><b>Farben auf dem Spielfeld</b> zeigen, wer voraussichtlich jede Stadt, Straße, Wiese und jedes Kloster wertet. Deine Farbe oder die der KI steht für diese Seite, Gelb heißt, beide teilen es, keine Farbe heißt, niemand wird es voraussichtlich werten. Je dunkler, desto sicherer. Farbe auf einem Gebiet ohne Gefolgsmann heißt, die KI erwartet, dass es später jemand besetzt.</p>
       <p>Vergleiche sie mit deinem eigenen Urteil. Wo ein einzelner Zug die Farben oder den Punktabstand stark verschiebt, war dieser Zug ein Wendepunkt.</p>
       <p><b>Der Gewinnchancen-Balken</b> (über dem Brett) zeigt links deine Chance und rechts die der KI.</p>
       <p><b>Fehler und fragwürdige Züge</b> werden danach beurteilt, wie stark dein Zug deine Gewinnchance gesenkt hat (wie bei lichess und chess.com im Schach). Verglichen wird die Chance vor dem Zug mit der Chance direkt danach, gemittelt über alle Plättchen, die die KI als Nächstes ziehen könnte, damit das Ziehglück nicht mitzählt. Ein Rückgang um 15 % oder mehr ist ein Fehler, um 8 % oder mehr fragwürdig. Das sind die roten und orangen Punkte in der Grafik und die Markierungen in der Zugliste. Nimm einen markierten Zug mit „Rückgängig“ zurück und vergleiche ihn mit „Tipp“, um zu sehen, was schiefging.</p>

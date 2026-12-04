@@ -412,7 +412,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Zum masuk" aria-label="Zum masuk">+</button>
     <button id="btnZoomOut" title="Zum keluar" aria-label="Zum keluar">−</button>
     <button id="btnAreas" aria-pressed="false" title="Lorek setiap bandar, jalan, padang atau biara yang ada meeple dengan warna pemiliknya">Kawasan</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Bacaan Sharakussonne (AI pembelajaran mendalam): peluang menang, ramalan beza mata, dan siapa yang mungkin akhirnya mendapat mata bagi setiap bandar, jalan, padang dan biara">Bacaan</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Bacaan Sharakussonne (AI pembelajaran mendalam): peluang menang, ramalan beza mata, dan siapa yang mungkin akhirnya mendapat mata bagi setiap bandar, jalan, padang dan biara">% menang</button>
     <button id="btnFit">Muatkan papan</button>
   </div>
   <div id="pieceDock"></div>
@@ -462,8 +462,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Cara membacanya</summary>
       <p>Inilah ramalan sepintas lalu Sharakussonne (AI pembelajaran mendalam) daripada papan semasa. Ia tidak mencari ke hadapan, jadi ia boleh sedikit berbeza daripada cara AI menilai langkah yang benar-benar dimainkannya.</p>
-      <p><b>Peluang menang</b> ialah betapa besar kemungkinan anda menang jika kedua-dua pihak bermain dengan baik dari sini. <b>Ramalan beza mata</b> ialah jangkaan beza mata pada akhir permainan, seperti kiraan mata dalam Go. Graf menunjukkan perubahannya giliran demi giliran.</p>
-      <p><b>Warna papan</b> menunjukkan siapa yang mungkin akhirnya mendapat mata bagi setiap bandar, jalan, padang dan biara (seperti kawasan dalam Go). Warna anda atau warna AI bermaksud pemain itu, kuning bermaksud kedua-duanya berkongsi, dan tiada warna bermaksud tiada sesiapa dijangka mendapat mata. Lebih gelap bermaksud lebih yakin. Warna pada kawasan yang belum ada meeple bermaksud AI menjangka seseorang akan menuntutnya kemudian.</p>
+      <p><b>Peluang menang</b> ialah betapa besar kemungkinan anda menang jika kedua-dua pihak bermain dengan baik dari sini. <b>Ramalan beza mata</b> ialah jangkaan beza mata pada akhir permainan. Graf menunjukkan perubahannya giliran demi giliran.</p>
+      <p><b>Warna papan</b> menunjukkan siapa yang mungkin akhirnya mendapat mata bagi setiap bandar, jalan, padang dan biara. Warna anda atau warna AI bermaksud pemain itu, kuning bermaksud kedua-duanya berkongsi, dan tiada warna bermaksud tiada sesiapa dijangka mendapat mata. Lebih gelap bermaksud lebih yakin. Warna pada kawasan yang belum ada meeple bermaksud AI menjangka seseorang akan menuntutnya kemudian.</p>
       <p>Bandingkan dengan penilaian anda sendiri. Di mana satu langkah banyak mengubah warna atau beza mata, langkah itu ialah titik perubahan.</p>
       <p><b>Bar peluang</b> (di atas papan) menunjukkan peluang anda di kiri dan peluang AI di kanan.</p>
       <p><b>Kesilapan besar dan langkah meragukan</b> dinilai berdasarkan sejauh mana langkah anda menurunkan peluang menang anda (idea yang sama dengan lichess dan chess.com dalam catur). Peluang sebelum langkah dibandingkan dengan peluang sejurus selepasnya, dipuratakan atas semua jubin yang boleh dicabut AI seterusnya supaya nasib cabutan tidak dikira. Penurunan 15% atau lebih ialah kesilapan besar, 8% atau lebih meragukan. Itulah titik merah dan jingga dalam graf serta tanda dalam senarai langkah. Batalkan langkah bertanda dengan “Buat asal” dan bandingkan dengan “Petunjuk” untuk melihat apa yang salah.</p>

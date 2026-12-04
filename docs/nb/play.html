@@ -412,7 +412,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Zoom inn" aria-label="Zoom inn">+</button>
     <button id="btnZoomOut" title="Zoom ut" aria-label="Zoom ut">−</button>
     <button id="btnAreas" aria-pressed="false" title="Skyggelegg hver by, vei, eng eller kloster med følgesvenner i eierens farge">Områder</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Vurderingen til Sharakussonne (dyplærings-KI): vinnersjanse, forventet poengforskjell og hvem som sannsynligvis får poeng for hver by, vei, eng og kloster">Vurdering</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Vurderingen til Sharakussonne (dyplærings-KI): vinnersjanse, forventet poengforskjell og hvem som sannsynligvis får poeng for hver by, vei, eng og kloster">Vinner-%</button>
     <button id="btnFit">Tilpass brettet</button>
   </div>
   <div id="pieceDock"></div>
@@ -462,8 +462,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Slik leser du den</summary>
       <p>Dette er det Sharakussonne (dyplærings-KI-en) spår med et blikk på det nåværende brettet. Den søker ikke fremover, så den kan avvike litt fra hvordan KI-en vurderer trekkene den faktisk spiller.</p>
-      <p><b>Vinnersjanse</b> er hvor sannsynlig det er at du vinner hvis begge spiller godt herfra. <b>Forventet margin</b> er den forventede poengforskjellen ved slutten av partiet, som poengtellingen i go. Grafen viser hvordan de endret seg tur for tur.</p>
-      <p><b>Fargene på brettet</b> viser hvem som sannsynligvis får poeng for hver by, vei, eng og kloster (som territorium i go). Din farge eller KI-ens farge betyr den spilleren, gult betyr at begge deler det, og ingen farge betyr at ingen ventes å få poeng for det. Mørkere betyr sikrere. Farge på et område uten følgesvenn ennå betyr at KI-en venter at noen tar det senere.</p>
+      <p><b>Vinnersjanse</b> er hvor sannsynlig det er at du vinner hvis begge spiller godt herfra. <b>Forventet margin</b> er den forventede poengforskjellen ved slutten av partiet. Grafen viser hvordan de endret seg tur for tur.</p>
+      <p><b>Fargene på brettet</b> viser hvem som sannsynligvis får poeng for hver by, vei, eng og kloster. Din farge eller KI-ens farge betyr den spilleren, gult betyr at begge deler det, og ingen farge betyr at ingen ventes å få poeng for det. Mørkere betyr sikrere. Farge på et område uten følgesvenn ennå betyr at KI-en venter at noen tar det senere.</p>
       <p>Sammenlign med din egen vurdering. Der ett enkelt trekk flytter fargene eller marginen mye, var det trekket et vendepunkt.</p>
       <p><b>Sjansestolpen</b> (over brettet) viser din sjanse til venstre og KI-ens til høyre.</p>
       <p><b>Bukker og tvilsomme trekk</b> bedømmes etter hvor mye trekket ditt senket vinnersjansen din (samme idé som lichess og chess.com i sjakk). Sjansen før trekket sammenlignes med sjansen rett etter, i snitt over alle brikkene KI-en kan trekke neste gang, så flaksen i trekningen ikke teller. Et fall på 15 % eller mer er en bukk, 8 % eller mer tvilsomt. Det er de røde og oransje prikkene i grafen og merkene i trekklisten. Ta tilbake et merket trekk med «Angre» og sammenlign med «Tips» for å se hva som gikk galt.</p>

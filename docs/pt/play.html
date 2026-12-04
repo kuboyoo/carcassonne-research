@@ -412,7 +412,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Aproximar" aria-label="Aproximar">+</button>
     <button id="btnZoomOut" title="Afastar" aria-label="Afastar">−</button>
     <button id="btnAreas" aria-pressed="false" title="Sombrear na cor do dono cada cidade, estrada, campo ou mosteiro que tem meeples">Áreas</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Leitura da Sharakussonne (IA de aprendizado profundo): chance de vitória, diferença de placar prevista e quem deve acabar pontuando cada cidade, estrada, campo e mosteiro">Leitura</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Leitura da Sharakussonne (IA de aprendizado profundo): chance de vitória, diferença de placar prevista e quem deve acabar pontuando cada cidade, estrada, campo e mosteiro">% de vitória</button>
     <button id="btnFit">Ajustar tabuleiro</button>
   </div>
   <div id="pieceDock"></div>
@@ -462,8 +462,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Como ler</summary>
       <p>Isto é o que a Sharakussonne (a IA de aprendizado profundo) prevê de relance a partir do tabuleiro atual. Ela não busca adiante, então pode diferir um pouco de como a IA avalia as jogadas que de fato faz.</p>
-      <p><b>Chance de vitória</b> é a probabilidade de você vencer se os dois lados jogarem bem daqui em diante. <b>Diferença prevista</b> é a diferença de placar esperada no fim da partida, como a contagem de pontos no Go. O gráfico mostra como elas variaram turno a turno.</p>
-      <p><b>As cores do tabuleiro</b> mostram quem deve acabar pontuando cada cidade, estrada, campo e mosteiro (como o território no Go). A sua cor ou a da IA indica aquele jogador, amarelo indica que os dois dividem, e sem cor significa que ninguém deve pontuar ali. Mais escuro significa mais confiança. Cor numa construção ainda sem meeple significa que a IA espera que alguém a ocupe depois.</p>
+      <p><b>Chance de vitória</b> é a probabilidade de você vencer se os dois lados jogarem bem daqui em diante. <b>Diferença prevista</b> é a diferença de placar esperada no fim da partida. O gráfico mostra como elas variaram turno a turno.</p>
+      <p><b>As cores do tabuleiro</b> mostram quem deve acabar pontuando cada cidade, estrada, campo e mosteiro. A sua cor ou a da IA indica aquele jogador, amarelo indica que os dois dividem, e sem cor significa que ninguém deve pontuar ali. Mais escuro significa mais confiança. Cor numa construção ainda sem meeple significa que a IA espera que alguém a ocupe depois.</p>
       <p>Compare com o seu próprio julgamento. Onde uma única jogada muda muito as cores ou a diferença, aquela jogada foi um ponto de virada.</p>
       <p><b>A barra de chance</b> (acima do tabuleiro) mostra a sua à esquerda e a da IA à direita.</p>
       <p><b>Erros graves e jogadas duvidosas</b> são julgados por quanto a sua jogada baixou sua chance de vitória (a mesma ideia do lichess e do chess.com no xadrez). Compara-se a chance antes da jogada com a de logo depois, em média sobre todas as peças que a IA poderia comprar em seguida, para não contar a sorte da compra. Uma queda de 15% ou mais é erro grave; de 8% ou mais, duvidosa. São os pontos vermelhos e laranja do gráfico e as marcas na lista de jogadas. Volte uma jogada marcada com «Desfazer» e compare com «Dica» para ver o que deu errado.</p>

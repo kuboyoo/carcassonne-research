@@ -412,7 +412,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Yakınlaş" aria-label="Yakınlaş">+</button>
     <button id="btnZoomOut" title="Uzaklaş" aria-label="Uzaklaş">−</button>
     <button id="btnAreas" aria-pressed="false" title="Piyonu olan her şehri, yolu, tarlayı ya da manastırı sahibinin rengine boya">Alanlar</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonne’un (derin öğrenme YZ’si) analizi: kazanma şansı, beklenen puan farkı ve her şehir, yol, tarla ve manastırın puanını kimin alacağı">Analiz</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonne’un (derin öğrenme YZ’si) analizi: kazanma şansı, beklenen puan farkı ve her şehir, yol, tarla ve manastırın puanını kimin alacağı">Kazanma %</button>
     <button id="btnFit">Tahtayı sığdır</button>
   </div>
   <div id="pieceDock"></div>
@@ -462,8 +462,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Nasıl okunur</summary>
       <p>Bu, Sharakussonne’un (derin öğrenme YZ’si) mevcut tahtaya bir bakışta yaptığı tahmindir. İleriye doğru arama yapmaz, bu yüzden YZ’nin gerçekten oynadığı hamleleri değerlendirmesinden biraz farklı olabilir.</p>
-      <p><b>Kazanma şansı</b>, iki taraf da buradan iyi oynarsa kazanma olasılığınızdır. <b>Beklenen fark</b>, Go’daki puan sayımı gibi oyun sonundaki beklenen puan farkıdır. Grafik bunların tur tur nasıl değiştiğini gösterir.</p>
-      <p><b>Tahta renkleri</b> her şehir, yol, tarla ve manastırın puanını kimin alacağını gösterir (Go’daki bölge gibi). Sizin ya da YZ’nin rengi o oyuncu demektir, sarı ikisinin paylaştığını, renksiz ise kimsenin puan almasının beklenmediğini gösterir. Koyu renk daha emin demektir. Henüz piyonu olmayan bir alandaki renk, YZ’nin birinin onu sonra sahipleneceğini beklediğini gösterir.</p>
+      <p><b>Kazanma şansı</b>, iki taraf da buradan iyi oynarsa kazanma olasılığınızdır. <b>Beklenen fark</b>, oyun sonundaki beklenen puan farkıdır. Grafik bunların tur tur nasıl değiştiğini gösterir.</p>
+      <p><b>Tahta renkleri</b> her şehir, yol, tarla ve manastırın puanını kimin alacağını gösterir. Sizin ya da YZ’nin rengi o oyuncu demektir, sarı ikisinin paylaştığını, renksiz ise kimsenin puan almasının beklenmediğini gösterir. Koyu renk daha emin demektir. Henüz piyonu olmayan bir alandaki renk, YZ’nin birinin onu sonra sahipleneceğini beklediğini gösterir.</p>
       <p>Kendi yargınızla karşılaştırın. Tek bir hamlenin renkleri ya da farkı çok değiştirdiği yer bir dönüm noktasıdır.</p>
       <p><b>Şans çubuğu</b> (tahtanın üstünde) solda sizin, sağda YZ’nin şansını gösterir.</p>
       <p><b>Büyük hatalar ve şüpheli hamleler</b>, hamlenizin kazanma şansınızı ne kadar düşürdüğüne göre belirlenir (satrançtaki lichess ve chess.com ile aynı fikir). Hamleden önceki şans, hamleden hemen sonraki şansla karşılaştırılır; çekiliş şansı karışmasın diye YZ’nin sıradaki çekebileceği tüm karolar üzerinden ortalama alınır. %15 veya daha fazla düşüş büyük hata, %8 veya daha fazlası şüpheli hamledir. Grafikteki kırmızı ve turuncu noktalar ile hamle listesindeki işaretler bunlardır. İşaretli bir hamleyi “Geri al” ile geri alıp “İpucu” ile karşılaştırırsanız neyin kötü olduğunu görürsünüz.</p>

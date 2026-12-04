@@ -412,7 +412,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Apropa" aria-label="Apropa">+</button>
     <button id="btnZoomOut" title="Allunya" aria-label="Allunya">−</button>
     <button id="btnAreas" aria-pressed="false" title="Acoloreix cada ciutat, camí, prat o monestir que té seguidors amb el color del propietari">Zones</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Lectura de Sharakussonne (IA d’aprenentatge profund): possibilitat de guanyar, diferència prevista i qui probablement puntuarà cada ciutat, camí, prat i monestir">Lectura</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Lectura de Sharakussonne (IA d’aprenentatge profund): possibilitat de guanyar, diferència prevista i qui probablement puntuarà cada ciutat, camí, prat i monestir">% de victòria</button>
     <button id="btnFit">Ajusta el tauler</button>
   </div>
   <div id="pieceDock"></div>
@@ -462,8 +462,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Com llegir-ho</summary>
       <p>Això és el que Sharakussonne (la IA d’aprenentatge profund) preveu d’un cop d’ull a partir del tauler actual. No busca endavant, així que pot diferir una mica de com valora la IA les jugades que fa de debò.</p>
-      <p><b>Possibilitat de guanyar</b> és la probabilitat que guanyeu si tots dos jugueu bé a partir d’ara. <b>Diferència prevista</b> és la diferència de punts esperada al final de la partida, com el recompte del go. El gràfic mostra com han canviat torn a torn.</p>
-      <p><b>Els colors del tauler</b> mostren qui probablement puntuarà cada ciutat, camí, prat i monestir (com el territori al go). El vostre color o el de la IA indica aquell jugador, el groc vol dir que el comparteixen tots dos, i sense color vol dir que no s’espera que ningú el puntuï. Més fosc vol dir més seguretat. Color en una construcció encara sense seguidor vol dir que la IA espera que algú l’ocupi més endavant.</p>
+      <p><b>Possibilitat de guanyar</b> és la probabilitat que guanyeu si tots dos jugueu bé a partir d’ara. <b>Diferència prevista</b> és la diferència de punts esperada al final de la partida. El gràfic mostra com han canviat torn a torn.</p>
+      <p><b>Els colors del tauler</b> mostren qui probablement puntuarà cada ciutat, camí, prat i monestir. El vostre color o el de la IA indica aquell jugador, el groc vol dir que el comparteixen tots dos, i sense color vol dir que no s’espera que ningú el puntuï. Més fosc vol dir més seguretat. Color en una construcció encara sense seguidor vol dir que la IA espera que algú l’ocupi més endavant.</p>
       <p>Compareu-ho amb el vostre judici. On una sola jugada canvia molt els colors o la diferència, aquella jugada va ser un punt d’inflexió.</p>
       <p><b>La barra de possibilitats</b> (damunt el tauler) mostra la vostra a l’esquerra i la de la IA a la dreta.</p>
       <p><b>Errors greus i jugades dubtoses</b> es jutgen per quant ha baixat la vostra possibilitat de guanyar amb la jugada (la mateixa idea que lichess i chess.com en escacs). Es compara la possibilitat abans de la jugada amb la de just després, de mitjana sobre totes les peces que la IA podria robar a continuació, perquè la sort del robatori no compti. Una baixada del 15% o més és un error greu; del 8% o més, dubtosa. Són els punts vermells i taronja del gràfic i les marques de la llista de jugades. Desfeu una jugada marcada amb «Desfés» i compareu-la amb «Pista» per veure què ha fallat.</p>

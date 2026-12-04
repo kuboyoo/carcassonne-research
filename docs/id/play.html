@@ -412,7 +412,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Perbesar" aria-label="Perbesar">+</button>
     <button id="btnZoomOut" title="Perkecil" aria-label="Perkecil">−</button>
     <button id="btnAreas" aria-pressed="false" title="Warnai setiap kota, jalan, padang rumput, atau biara yang ada meeple-nya dengan warna pemiliknya">Area</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Bacaan Sharakussonne (AI pembelajaran mendalam): peluang menang, prediksi selisih skor, dan siapa yang kemungkinan mendapat poin dari setiap kota, jalan, padang rumput, dan biara">Bacaan</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Bacaan Sharakussonne (AI pembelajaran mendalam): peluang menang, prediksi selisih skor, dan siapa yang kemungkinan mendapat poin dari setiap kota, jalan, padang rumput, dan biara">% menang</button>
     <button id="btnFit">Sesuaikan papan</button>
   </div>
   <div id="pieceDock"></div>
@@ -462,8 +462,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Cara membacanya</summary>
       <p>Ini adalah prediksi sekilas Sharakussonne (AI pembelajaran mendalam) dari papan saat ini. Ia tidak mencari ke depan, jadi bisa sedikit berbeda dari penilaian AI terhadap langkah yang benar-benar dimainkannya.</p>
-      <p><b>Peluang menang</b> adalah seberapa mungkin Anda menang jika kedua pihak bermain baik dari sini. <b>Prediksi selisih</b> adalah perkiraan selisih skor di akhir permainan, seperti hitungan poin dalam Go. Grafik menunjukkan perubahannya giliran demi giliran.</p>
-      <p><b>Warna papan</b> menunjukkan siapa yang kemungkinan mendapat poin dari setiap kota, jalan, padang rumput, dan biara (seperti wilayah dalam Go). Warna Anda atau warna AI berarti pemain itu, kuning berarti dibagi berdua, dan tanpa warna berarti tak seorang pun diperkirakan mendapat poinnya. Makin gelap makin yakin. Warna pada area yang belum ada meeple-nya berarti AI memperkirakan seseorang akan mengklaimnya nanti.</p>
+      <p><b>Peluang menang</b> adalah seberapa mungkin Anda menang jika kedua pihak bermain baik dari sini. <b>Prediksi selisih</b> adalah perkiraan selisih skor di akhir permainan. Grafik menunjukkan perubahannya giliran demi giliran.</p>
+      <p><b>Warna papan</b> menunjukkan siapa yang kemungkinan mendapat poin dari setiap kota, jalan, padang rumput, dan biara. Warna Anda atau warna AI berarti pemain itu, kuning berarti dibagi berdua, dan tanpa warna berarti tak seorang pun diperkirakan mendapat poinnya. Makin gelap makin yakin. Warna pada area yang belum ada meeple-nya berarti AI memperkirakan seseorang akan mengklaimnya nanti.</p>
       <p>Bandingkan dengan penilaian Anda sendiri. Jika satu langkah banyak menggeser warna atau selisih, langkah itu adalah titik balik.</p>
       <p><b>Bilah peluang</b> (di atas papan) menunjukkan peluang Anda di kiri dan peluang AI di kanan.</p>
       <p><b>Blunder dan langkah meragukan</b> dinilai dari seberapa besar langkah Anda menurunkan peluang menang Anda (ide yang sama dengan lichess dan chess.com dalam catur). Peluang sebelum langkah dibandingkan dengan peluang tepat sesudahnya, dirata-ratakan atas semua ubin yang bisa diambil AI berikutnya agar keberuntungan pengambilan tidak ikut dihitung. Penurunan 15% atau lebih adalah blunder, 8% atau lebih meragukan. Itulah titik merah dan oranye di grafik serta tanda di daftar langkah. Batalkan langkah bertanda dengan “Batal” lalu bandingkan dengan “Petunjuk” untuk melihat apa yang salah.</p>

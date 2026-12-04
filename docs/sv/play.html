@@ -412,7 +412,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Zooma in" aria-label="Zooma in">+</button>
     <button id="btnZoomOut" title="Zooma ut" aria-label="Zooma ut">−</button>
     <button id="btnAreas" aria-pressed="false" title="Färglägg varje stad, väg, fält eller kloster med meeples i ägarens färg">Områden</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonnes (djupinlärnings-AI) bedömning: vinstchans, förväntad poängmarginal och vem som troligen får poäng för varje stad, väg, fält och kloster">Bedömning</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonnes (djupinlärnings-AI) bedömning: vinstchans, förväntad poängmarginal och vem som troligen får poäng för varje stad, väg, fält och kloster">Vinst-%</button>
     <button id="btnFit">Anpassa brädet</button>
   </div>
   <div id="pieceDock"></div>
@@ -462,8 +462,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Så läser du den</summary>
       <p>Detta är vad Sharakussonne (djupinlärnings-AI:n) förutser direkt utifrån det aktuella brädet. Den söker inte framåt, så den kan skilja sig lite från hur AI:n värderar de drag den faktiskt spelar.</p>
-      <p><b>Vinstchans</b> är hur troligt det är att du vinner om båda spelar bra härifrån. <b>Förväntad marginal</b> är den väntade poängskillnaden vid partiets slut, som poängräkningen i go. Grafen visar hur de rörde sig tur för tur.</p>
-      <p><b>Färgerna på brädet</b> visar vem som troligen får poäng för varje stad, väg, fält och kloster (som territorium i go). Din färg eller AI:ns färg betyder den spelaren, gult betyder att båda delar och ingen färg att ingen väntas få poäng. Mörkare betyder säkrare. Färg på ett element utan meeple betyder att AI:n väntar sig att någon tar det senare.</p>
+      <p><b>Vinstchans</b> är hur troligt det är att du vinner om båda spelar bra härifrån. <b>Förväntad marginal</b> är den väntade poängskillnaden vid partiets slut. Grafen visar hur de rörde sig tur för tur.</p>
+      <p><b>Färgerna på brädet</b> visar vem som troligen får poäng för varje stad, väg, fält och kloster. Din färg eller AI:ns färg betyder den spelaren, gult betyder att båda delar och ingen färg att ingen väntas få poäng. Mörkare betyder säkrare. Färg på ett element utan meeple betyder att AI:n väntar sig att någon tar det senare.</p>
       <p>Jämför med din egen bedömning. Där ett enda drag ändrar färgerna eller marginalen mycket var det draget en vändpunkt.</p>
       <p><b>Chansstapeln</b> (ovanför brädet) visar din chans till vänster och AI:ns till höger.</p>
       <p><b>Blundrar och tveksamma drag</b> bedöms efter hur mycket ditt drag sänkte din vinstchans (samma idé som lichess och chess.com i schack). Chansen före draget jämförs med chansen direkt efter, i snitt över alla brickor som AI:n kan dra härnäst, så att turen i dragningen inte räknas. Ett fall på 15 % eller mer är en blunder, 8 % eller mer tveksamt. Det är de röda och orange prickarna i grafen och markeringarna i draglistan. Ta tillbaka ett markerat drag med ”Ångra” och jämför med ”Tips” för att se vad som gick fel.</p>

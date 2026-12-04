@@ -412,7 +412,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Ingrandisci" aria-label="Ingrandisci">+</button>
     <button id="btnZoomOut" title="Riduci" aria-label="Riduci">−</button>
     <button id="btnAreas" aria-pressed="false" title="Colora ogni città, strada, campo o monastero con meeple del colore del proprietario">Aree</button>
-    <button id="btnRead" aria-pressed="false" hidden title="La lettura di Sharakussonne (IA di deep learning): probabilità di vittoria, scarto previsto e chi probabilmente segnerà ogni città, strada, campo e monastero">Lettura</button>
+    <button id="btnRead" aria-pressed="false" hidden title="La lettura di Sharakussonne (IA di deep learning): probabilità di vittoria, scarto previsto e chi probabilmente segnerà ogni città, strada, campo e monastero">% di vittoria</button>
     <button id="btnFit">Adatta il tabellone</button>
   </div>
   <div id="pieceDock"></div>
@@ -462,8 +462,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Come leggerla</summary>
       <p>È ciò che Sharakussonne (l’IA di deep learning) prevede a colpo d’occhio dal tabellone attuale. Non calcola in avanti, quindi può differire un po’ da come l’IA valuta le mosse che gioca davvero.</p>
-      <p>La <b>probabilità di vittoria</b> indica quanto è probabile che tu vinca se da qui entrambi giocano bene. Lo <b>scarto previsto</b> è la differenza di punti attesa a fine partita, come il conteggio dei punti nel Go. Il grafico mostra come sono cambiati turno dopo turno.</p>
-      <p>I <b>colori del tabellone</b> mostrano chi probabilmente segnerà ogni città, strada, campo e monastero (come il territorio nel Go). Il tuo colore o quello dell’IA indica quel giocatore, il giallo che lo condividono entrambi e nessun colore che non si prevede che qualcuno lo segni. Più scuro significa più sicuro. Un colore su un elemento ancora senza meeple significa che l’IA si aspetta che qualcuno lo occupi più avanti.</p>
+      <p>La <b>probabilità di vittoria</b> indica quanto è probabile che tu vinca se da qui entrambi giocano bene. Lo <b>scarto previsto</b> è la differenza di punti attesa a fine partita. Il grafico mostra come sono cambiati turno dopo turno.</p>
+      <p>I <b>colori del tabellone</b> mostrano chi probabilmente segnerà ogni città, strada, campo e monastero. Il tuo colore o quello dell’IA indica quel giocatore, il giallo che lo condividono entrambi e nessun colore che non si prevede che qualcuno lo segni. Più scuro significa più sicuro. Un colore su un elemento ancora senza meeple significa che l’IA si aspetta che qualcuno lo occupi più avanti.</p>
       <p>Confrontala con il tuo giudizio. Dove una sola mossa sposta molto i colori o lo scarto, quella mossa è stata una svolta.</p>
       <p><b>La barra delle probabilità</b> (sopra il tabellone) mostra la tua a sinistra e quella dell’IA a destra.</p>
       <p><b>Errori gravi e mosse dubbie</b> si giudicano da quanto la tua mossa ha abbassato la tua probabilità di vittoria (la stessa idea di lichess e chess.com negli scacchi). Si confronta la probabilità prima della mossa con quella subito dopo, mediata su tutte le tessere che l’IA potrebbe pescare dopo, così la fortuna della pesca non conta. Un calo del 15% o più è un errore grave, dell’8% o più una mossa dubbia. Sono i punti rossi e arancioni del grafico e i segni nell’elenco delle mosse. Riprendi una mossa segnata con «Annulla» e confrontala con «Suggerimento» per capire cosa non andava.</p>

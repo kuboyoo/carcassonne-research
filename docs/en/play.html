@@ -412,7 +412,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Zoom in" aria-label="Zoom in">+</button>
     <button id="btnZoomOut" title="Zoom out" aria-label="Zoom out">−</button>
     <button id="btnAreas" aria-pressed="false" title="Shade every city, road, field or monastery that has meeples in its owner's colour">Areas</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonne's (deep-learning AI) reading: win chance, predicted score margin, and who is likely to end up scoring each city, road, field and monastery">Reading</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Show the win chance and predicted margin as Sharakussonne (the strongest AI) sees them, and who is likely to end up scoring each city, road, field and monastery">Win chance</button>
     <button id="btnFit">Fit board</button>
   </div>
   <div id="pieceDock"></div>
@@ -438,7 +438,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <button type="button" id="rpLast" aria-label="To the end" title="To the end">▶|</button>
     </div>
     <div class="row" id="rpPlayRow"><button type="button" id="rpPlay" aria-pressed="false" title="Step through the moves automatically (Space)">⏵ Auto</button><input id="rpRange" type="range" min="0" value="0" aria-label="Which move to show"></div>
-    <div id="rpGraphBox"><div class="cap">Balance: projected margin for the human (if the game ended now). Tap to jump to that move</div><div id="rpGraphWrap"><svg id="rpGraph" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="Balance chart"></svg><span class="lead up" id="rpLeadUp">▲ Human ahead</span><span class="lead dn" id="rpLeadDn">▼ AI ahead</span></div></div>
+    <div id="rpGraphBox"><div class="cap">Score margin over the game: how many points the human would lead by if the game ended now (higher = human ahead). Tap to jump to that move</div><div id="rpGraphWrap"><svg id="rpGraph" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="Score margin chart"></svg><span class="lead up" id="rpLeadUp">▲ Human ahead</span><span class="lead dn" id="rpLeadDn">▼ AI ahead</span></div></div>
     <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> Show the AI's evaluation of each move (where the AI would play and how many points were lost)</label>
     <div id="rpNote" aria-live="polite"></div>
     <button type="button" id="rpDeck" hidden title="Play the same tile order as this record yourself (you choose your seat)"><span aria-hidden="true">🔁</span> Play this draw pile</button>
@@ -453,17 +453,17 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </div>
   </div>
   <div id="readSec" hidden>
-    <div><b>Win chance over the game</b> (Sharakussonne's reading)</div>
+    <div><b>Win chance over the game</b> (Sharakussonne's estimate)</div>
     <div id="readLine" aria-live="polite"></div>
-    <div id="readGraphWrap"><svg id="readGraph" viewBox="0 0 300 72" preserveAspectRatio="none" role="img" aria-label="How Sharakussonne's reading changed"></svg><span class="lead up" id="readUp"></span><span class="lead dn" id="readDn"></span></div>
+    <div id="readGraphWrap"><svg id="readGraph" viewBox="0 0 300 72" preserveAspectRatio="none" role="img" aria-label="How the win chance changed"></svg><span class="lead up" id="readUp"></span><span class="lead dn" id="readDn"></span></div>
     <div id="readAxis"><span>Move 1</span><span>dotted line = 50%</span><span id="readAxEnd"></span></div>
     <div id="readMove" aria-live="polite"></div>
     <div id="readSum"></div>
     <div id="readKey"></div>
     <details id="readHelp"><summary>How to read it</summary>
-      <p>This is what Sharakussonne (the deep-learning AI) predicts at a glance from the current board. It does not search ahead, so it can differ a little from how the AI rates the moves it actually plays.</p>
-      <p><b>Win chance</b> is how likely you are to win if both sides play well from here. <b>Predicted margin</b> is the expected score difference at the end of the game, like the point count in Go. The graph shows how they moved turn by turn.</p>
-      <p><b>Board colors</b> show who is likely to end up scoring each city, road, field and monastery (like territory in Go). Your color or the AI's color means that player, yellow means both share it, and no color means nobody is expected to score it. Darker means more confident. Color on a feature with no meeple yet means the AI expects someone to claim it later.</p>
+      <p>A quick estimate Sharakussonne (this site's strongest AI) makes from one look at the current board. It does not look ahead here, so it can differ a little from how the AI rates moves when it actually plays.</p>
+      <p><b>Win chance</b> is how likely you are to win if both sides play well from here. <b>Predicted margin</b> is the expected score difference at the end of the game. The graph shows how they moved turn by turn.</p>
+      <p><b>Board colors</b> show who is likely to end up scoring each city, road, field and monastery. Your color or the AI's color means that player, yellow means both share it, and no color means nobody is expected to score it. Darker means more confident. Color on a feature with no meeple yet means the AI expects someone to claim it later.</p>
       <p>Compare it with your own judgment. Where a single move shifts the colors or the margin a lot, that move was a turning point.</p>
       <p><b>The win-chance bar</b> (above the board) shows your chance on the left and the AI's on the right.</p>
       <p><b>Blunders and dubious moves</b> are judged by how much your move lowered your win chance (the same idea as lichess and chess.com in chess). The chance before the move is compared with the chance right after it, averaged over every tile the AI could draw next so that the luck of the draw is left out. A drop of 15% or more is a blunder, 8% or more is dubious. They are the red and orange dots on the graph and the marks in the move list. Take a marked move back with “Undo” and compare it with “Hint” to see what went wrong.</p>
@@ -488,8 +488,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <!-- recommended・Hintを出すAIの紹介（札の名前を見て気になったときに開く。2026-12 satou） -->
   <details id="aboutAi" hidden>
     <summary>What are Sharakussonne and Koedo-kun?</summary>
-    <p><b>Sharakussonne</b>: an AI trained with deep reinforcement learning (a neural network plus look-ahead search). It is the strongest AI on this site and reads up to 3,200 lines per move to pick its suggestion. It runs in browsers with WebGPU.</p>
-    <p><b>Koedo-kun</b>: this site's own AI with a linear evaluation learned by self-play (the same as the Strong level). It gives the suggestions instead when Sharakussonne can't run on the device or its calculation fails.</p>
+    <p><b>Sharakussonne</b>: an AI that grew strong by playing against itself over and over, using deep learning (a neural network). It is the strongest AI on this site and checks up to 3,200 future lines per move before suggesting one. It runs in browsers that support WebGPU (a way for browsers to use the graphics chip).</p>
+    <p><b>Koedo-kun</b>: a lighter AI made for this site (it picks moves with a scoring formula learned by playing itself; the same as the Strong level). It gives the suggestions instead when Sharakussonne can't run on the device or its calculation fails.</p>
   </details>
   <div id="infoTabs" role="tablist">
     <button type="button" role="tab" id="tabLog" data-tab="log">Moves</button>
@@ -505,7 +505,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="remain"></div>
   </div>
   <div id="rulesSec" class="tabPanel">
-    <h2>Rules used by this engine (editions differ)</h2>
+    <h2>Rules used on this page (some editions differ)</h2>
     <ul style="padding-left:18px;margin:6px 0">
       <li>Base game, 72 tiles, two players. 7 meeples each.</li>
       <li>Completed: city = tiles × 2 + shields × 2, road = tiles, monastery = 9.</li>
@@ -548,7 +548,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <label>AI strength<select id="nLevel"></select></label>
       </div>
       <label class="chk"><input type="checkbox" id="nCoach"> Beginner mode (the AI grades each move)</label>
-      <div class="row"><button class="primary" id="btnNext">Start with these settings</button><button type="button" id="btnNextMore" title="Open the full settings (tile order seed, etc.)">More settings</button></div>
+      <div class="row"><button class="primary" id="btnNext">Start with these settings</button><button type="button" id="btnNextMore" title="Open more settings (tile order number, etc.)">More settings</button></div>
     </form>
     <div id="rematchBox" hidden>
       <div id="pairSum"></div>
@@ -587,7 +587,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <label class="chk"><input type="checkbox" id="fPre" checked> Draw ahead: see your next tile as soon as you confirm your move (so you can plan during the AI's turn)</label>
     <details>
       <summary>Advanced settings</summary>
-      <label>Tile order seed (same number = same tile order; pair matches play two games with seats swapped)</label>
+      <label>Tile order number (the same number gives the same tile order)</label>
       <div class="row"><input id="fSeed" type="number" min="0" style="flex:1"><button type="button" id="btnRand">Random</button></div>
     </details>
     <div class="row" style="margin-top:14px;justify-content:flex-end">
@@ -1030,7 +1030,7 @@ function refreshRead() {
   const key = readKeyOf();
   if (key === readKeyNow) return renderRead();
   readKeyNow = key;
-  if (!readNow || readNow.key !== key) $("readLine").textContent = "Sharakussonne is reading the board…";
+  if (!readNow || readNow.key !== key) $("readLine").textContent = "Sharakussonne is calculating the win chance…";
   window.DEEP_READ.now().then(r => {
     if (readKeyNow !== key) return;
     readNow = {key, read: r ? r.read : null};
@@ -1038,7 +1038,7 @@ function refreshRead() {
     // 再生中は全手を順に読み、1手ごとにグラフを伸ばす（対局中は、これまでに読んだ手数だけ）
     return window.DEEP_READ.curve(G && G.replay ? () => { if (readKeyNow === key) { readCurve = window.DEEP_READ.done(); renderRead(); } } : null);
   }).then(c => { if (c && readKeyNow === key) { readCurve = c; renderRead(); } })
-    .catch(err => { if (readKeyNow === key) $("readLine").textContent = "Could not get the reading: " + err.message; });
+    .catch(err => { if (readKeyNow === key) $("readLine").textContent = "Could not get the win chance: " + err.message; });
 }
 function signed(d) { const r = Math.round(d); return (r > 0 ? "+" : r < 0 ? "−" : "±") + Math.abs(r); }
 // 勝率のバーを出す・隠す（盤の高さが変わるので、盤の絵の大きさも合わせ直す）
@@ -1081,7 +1081,7 @@ function renderRead() {
   for (const [k, j] of judges) if (k <= nowPly && (!last || k > last.ply)) last = j;
   const tag = last && last.judge && nowPly - last.ply <= 1 ? last : null;
   $("ebTag").innerHTML = tag ? `<span class="rdTag" style="background:${tag.judge.color}">−${dropPct(tag)} ${tag.judge.name}</span>` : "";
-  if (G.over) $("readLine").textContent = "The game is over. The graph shows how the reading changed.";
+  if (G.over) $("readLine").textContent = "The game is over. The graph shows how the win chance changed.";
   else if (r) {
     let t = "";
     if (r.diff !== null) t += `Predicted margin <b>${signed(h === 0 ? r.diff : -r.diff)}</b>`;
@@ -1798,7 +1798,7 @@ function refresh() {
     $("rpWho").style.color = lm === null ? "" : PCOL[lm];
     $("rpLeadUp").style.color = PCOL[h]; $("rpLeadDn").style.color = PCOL[1 - h];
     $("rpLeadUp").textContent = isAva() ? "▲ " + sideName(h) : RP_UP; $("rpLeadDn").textContent = isAva() ? "▼ " + sideName(1 - h) : RP_DN;
-    document.querySelector("#rpGraphBox .cap").textContent = isAva() ? "Balance: projected margin for the first player (if the game ended now). Tap to jump to that move" : RP_CAP;
+    document.querySelector("#rpGraphBox .cap").textContent = isAva() ? "Score margin over the game: how many points the first player would lead by if the game ended now (higher = first player ahead). Tap to jump to that move" : RP_CAP;
     $("rpPlay").textContent = rpTimer ? "⏸ Pause" : "⏵ Auto";
     $("rpPlay").setAttribute("aria-pressed", rpTimer ? "true" : "false");
     $("rpPlay").disabled = r.ply === r.total && !rpTimer;

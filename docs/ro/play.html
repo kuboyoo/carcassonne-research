@@ -412,7 +412,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Mărește" aria-label="Mărește">+</button>
     <button id="btnZoomOut" title="Micșorează" aria-label="Micșorează">−</button>
     <button id="btnAreas" aria-pressed="false" title="Colorează fiecare oraș, drum, câmpie sau mănăstire cu omuleți în culoarea proprietarului">Zone</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Evaluarea lui Sharakussonne (AI cu învățare profundă): șansa de câștig, diferența de scor prognozată și cine va puncta probabil fiecare oraș, drum, câmpie și mănăstire">Evaluare</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Evaluarea lui Sharakussonne (AI cu învățare profundă): șansa de câștig, diferența de scor prognozată și cine va puncta probabil fiecare oraș, drum, câmpie și mănăstire">% de câștig</button>
     <button id="btnFit">Încadrează tabla</button>
   </div>
   <div id="pieceDock"></div>
@@ -462,8 +462,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Cum se citește</summary>
       <p>Aceasta este ce prevede Sharakussonne (AI-ul cu învățare profundă) dintr-o privire, pe baza tablei actuale. Nu caută înainte, deci poate diferi puțin de felul în care AI-ul evaluează mutările pe care le joacă efectiv.</p>
-      <p><b>Șansa de câștig</b> arată cât de probabil e să câștigi dacă ambele părți joacă bine de aici încolo. <b>Diferența prognozată</b> este diferența de scor așteptată la finalul partidei, ca numărătoarea punctelor la Go. Graficul arată cum au evoluat de la o tură la alta.</p>
-      <p><b>Culorile tablei</b> arată cine va puncta probabil fiecare oraș, drum, câmpie și mănăstire (ca teritoriul la Go). Culoarea ta sau a AI-ului înseamnă acel jucător, galbenul înseamnă că o împart amândoi, iar lipsa culorii înseamnă că nimeni nu e de așteptat să puncteze acolo. Mai închis înseamnă mai sigur. Culoarea pe o zonă fără omuleț înseamnă că AI-ul se așteaptă ca cineva s-o ocupe mai târziu.</p>
+      <p><b>Șansa de câștig</b> arată cât de probabil e să câștigi dacă ambele părți joacă bine de aici încolo. <b>Diferența prognozată</b> este diferența de scor așteptată la finalul partidei. Graficul arată cum au evoluat de la o tură la alta.</p>
+      <p><b>Culorile tablei</b> arată cine va puncta probabil fiecare oraș, drum, câmpie și mănăstire. Culoarea ta sau a AI-ului înseamnă acel jucător, galbenul înseamnă că o împart amândoi, iar lipsa culorii înseamnă că nimeni nu e de așteptat să puncteze acolo. Mai închis înseamnă mai sigur. Culoarea pe o zonă fără omuleț înseamnă că AI-ul se așteaptă ca cineva s-o ocupe mai târziu.</p>
       <p>Compar-o cu propria ta judecată. Acolo unde o singură mutare schimbă mult culorile sau diferența, acea mutare a fost un moment decisiv.</p>
       <p><b>Bara de șanse</b> (deasupra tablei) arată șansa ta în stânga și a AI în dreapta.</p>
       <p><b>Greșelile grave și mutările îndoielnice</b> se judecă după cât a scăzut mutarea ta șansa de câștig (aceeași idee ca la lichess și chess.com în șah). Se compară șansa dinaintea mutării cu cea de imediat după, mediată pe toate piesele pe care AI le-ar putea trage în continuare, ca să nu conteze norocul tragerii. O scădere de 15% sau mai mult este greșeală gravă, de 8% sau mai mult mutare îndoielnică. Sunt punctele roșii și portocalii din grafic și semnele din lista de mutări. Ia înapoi o mutare marcată cu „Anulează” și compar-o cu „Indiciu” ca să vezi ce n-a mers.</p>

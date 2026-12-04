@@ -412,7 +412,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Acercar" aria-label="Acercar">+</button>
     <button id="btnZoomOut" title="Alejar" aria-label="Alejar">−</button>
     <button id="btnAreas" aria-pressed="false" title="Sombrea con el color de su dueño cada ciudad, camino, campo o monasterio con seguidores">Zonas</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Lectura de Sharakussonne (IA de aprendizaje profundo): probabilidad de ganar, margen previsto y quién puntuará probablemente cada ciudad, camino, campo y monasterio">Lectura</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Lectura de Sharakussonne (IA de aprendizaje profundo): probabilidad de ganar, margen previsto y quién puntuará probablemente cada ciudad, camino, campo y monasterio">% de victoria</button>
     <button id="btnFit">Ajustar tablero</button>
   </div>
   <div id="pieceDock"></div>
@@ -462,8 +462,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Cómo leerla</summary>
       <p>Es lo que Sharakussonne (la IA de aprendizaje profundo) predice de un vistazo a partir del tablero actual. No busca jugadas por delante, así que puede diferir un poco de cómo valora la IA las jugadas que realmente hace.</p>
-      <p>La <b>probabilidad de ganar</b> es lo probable que es que ganes si ambos bandos juegan bien desde aquí. El <b>margen previsto</b> es la diferencia de puntos esperada al final de la partida, como el recuento de puntos en el go. El gráfico muestra cómo cambiaron turno a turno.</p>
-      <p>Los <b>colores del tablero</b> muestran quién puntuará probablemente cada ciudad, camino, campo y monasterio (como el territorio en el go). Tu color o el de la IA indica ese jugador, el amarillo indica que ambos la comparten y sin color significa que no se espera que nadie la puntúe. Más oscuro indica más seguridad. Si una construcción sin seguidor tiene color, la IA espera que alguien la ocupe más adelante.</p>
+      <p>La <b>probabilidad de ganar</b> es lo probable que es que ganes si ambos bandos juegan bien desde aquí. El <b>margen previsto</b> es la diferencia de puntos esperada al final de la partida. El gráfico muestra cómo cambiaron turno a turno.</p>
+      <p>Los <b>colores del tablero</b> muestran quién puntuará probablemente cada ciudad, camino, campo y monasterio. Tu color o el de la IA indica ese jugador, el amarillo indica que ambos la comparten y sin color significa que no se espera que nadie la puntúe. Más oscuro indica más seguridad. Si una construcción sin seguidor tiene color, la IA espera que alguien la ocupe más adelante.</p>
       <p>Compárala con tu propio juicio. Cuando una sola jugada cambia mucho los colores o el margen, esa jugada fue un punto de inflexión.</p>
       <p><b>La barra de probabilidad</b> (sobre el tablero) muestra la tuya a la izquierda y la de la IA a la derecha.</p>
       <p><b>Errores graves y jugadas dudosas</b> se juzgan por cuánto bajó tu probabilidad de ganar con tu jugada (la misma idea que lichess y chess.com en ajedrez). Se compara la probabilidad antes de la jugada con la de justo después, promediada sobre todas las losetas que la IA podría robar a continuación para no contar la suerte del robo. Una caída de 15 % o más es un error grave; de 8 % o más, dudosa. Son los puntos rojos y naranjas del gráfico y las marcas de la lista de jugadas. Retrocede una jugada marcada con «Deshacer» y compárala con «Pista» para ver qué falló.</p>

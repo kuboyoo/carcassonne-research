@@ -412,7 +412,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Powiększ" aria-label="Powiększ">+</button>
     <button id="btnZoomOut" title="Pomniejsz" aria-label="Pomniejsz">−</button>
     <button id="btnAreas" aria-pressed="false" title="Zaznacz kolorem właściciela każde miasto, trakt, pole lub klasztor zajęty przez podwładnych">Obszary</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Analiza Sharakussonne (SI z uczeniem głębokim): szansa na wygraną, przewidywana różnica punktów i kto prawdopodobnie zdobędzie punkty za każde miasto, trakt, pole i klasztor">Analiza</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Analiza Sharakussonne (SI z uczeniem głębokim): szansa na wygraną, przewidywana różnica punktów i kto prawdopodobnie zdobędzie punkty za każde miasto, trakt, pole i klasztor">% wygranej</button>
     <button id="btnFit">Cała plansza</button>
   </div>
   <div id="pieceDock"></div>
@@ -462,8 +462,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Jak to czytać</summary>
       <p>To prognoza Sharakussonne (SI z uczeniem głębokim) na pierwszy rzut oka na obecną planszę. Nie przeszukuje ruchów w przód, więc może się trochę różnić od tego, jak SI ocenia ruchy, które faktycznie gra.</p>
-      <p><b>Szansa na wygraną</b> to prawdopodobieństwo twojej wygranej, jeśli od teraz obie strony grają dobrze. <b>Przewidywana różnica</b> to oczekiwana różnica punktów na koniec gry, jak liczenie punktów w go. Wykres pokazuje, jak zmieniały się z tury na turę.</p>
-      <p><b>Kolory planszy</b> pokazują, kto prawdopodobnie zdobędzie punkty za każde miasto, trakt, pole i klasztor (jak terytorium w go). Twój kolor lub kolor SI oznacza tego gracza, żółty – że obaj się dzielą, a brak koloru – że nikt prawdopodobnie nie zapunktuje. Ciemniejszy kolor to większa pewność. Kolor na obiekcie bez podwładnego oznacza, że SI spodziewa się, iż ktoś go później zajmie.</p>
+      <p><b>Szansa na wygraną</b> to prawdopodobieństwo twojej wygranej, jeśli od teraz obie strony grają dobrze. <b>Przewidywana różnica</b> to oczekiwana różnica punktów na koniec gry. Wykres pokazuje, jak zmieniały się z tury na turę.</p>
+      <p><b>Kolory planszy</b> pokazują, kto prawdopodobnie zdobędzie punkty za każde miasto, trakt, pole i klasztor. Twój kolor lub kolor SI oznacza tego gracza, żółty – że obaj się dzielą, a brak koloru – że nikt prawdopodobnie nie zapunktuje. Ciemniejszy kolor to większa pewność. Kolor na obiekcie bez podwładnego oznacza, że SI spodziewa się, iż ktoś go później zajmie.</p>
       <p>Porównaj to z własną oceną. Tam, gdzie jeden ruch mocno zmienia kolory lub różnicę, ten ruch był punktem zwrotnym.</p>
       <p><b>Pasek szans</b> (nad planszą) pokazuje twoją szansę po lewej, a SI po prawej.</p>
       <p><b>Błędy i wątpliwe ruchy</b> ocenia się po tym, jak bardzo twój ruch obniżył twoją szansę na wygraną (tak samo jak lichess i chess.com w szachach). Porównuje się szansę przed ruchem z szansą tuż po nim, uśrednioną po wszystkich płytkach, które SI może dobrać jako następne, by nie liczyć szczęścia w dobieraniu. Spadek o 15% lub więcej to błąd, o 8% lub więcej – ruch wątpliwy. To czerwone i pomarańczowe kropki na wykresie i znaczniki na liście ruchów. Cofnij oznaczony ruch przyciskiem „Cofnij” i porównaj z „Podpowiedź”, by zobaczyć, co poszło źle.</p>

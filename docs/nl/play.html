@@ -412,7 +412,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Inzoomen" aria-label="Inzoomen">+</button>
     <button id="btnZoomOut" title="Uitzoomen" aria-label="Uitzoomen">−</button>
     <button id="btnAreas" aria-pressed="false" title="Kleur elke stad, weg, weiland of klooster met meeples in de kleur van de eigenaar">Gebieden</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Analyse van Sharakussonne (deep-learning-AI): winkans, voorspeld puntverschil en wie waarschijnlijk elke stad, weg, weiland en klooster gaat scoren">Analyse</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Analyse van Sharakussonne (deep-learning-AI): winkans, voorspeld puntverschil en wie waarschijnlijk elke stad, weg, weiland en klooster gaat scoren">Winkans</button>
     <button id="btnFit">Bord passend maken</button>
   </div>
   <div id="pieceDock"></div>
@@ -462,8 +462,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Zo lees je het</summary>
       <p>Dit is wat Sharakussonne (de deep-learning-AI) in één oogopslag voorspelt op basis van het huidige bord. Hij rekent niet vooruit, dus het kan iets afwijken van hoe de AI de zetten beoordeelt die hij echt speelt.</p>
-      <p><b>Winkans</b> is hoe waarschijnlijk het is dat je wint als beide kanten vanaf hier goed spelen. <b>Voorspeld verschil</b> is het verwachte puntverschil aan het einde van de partij, zoals de puntentelling bij go. De grafiek toont hoe ze per beurt bewogen.</p>
-      <p><b>Bordkleuren</b> tonen wie waarschijnlijk elke stad, weg, weiland en klooster gaat scoren (zoals gebied bij go). Jouw kleur of die van de AI betekent die speler, geel betekent dat ze het delen, en geen kleur betekent dat niemand het naar verwachting scoort. Donkerder betekent zekerder. Kleur op een gebied zonder meeple betekent dat de AI verwacht dat iemand het later claimt.</p>
+      <p><b>Winkans</b> is hoe waarschijnlijk het is dat je wint als beide kanten vanaf hier goed spelen. <b>Voorspeld verschil</b> is het verwachte puntverschil aan het einde van de partij. De grafiek toont hoe ze per beurt bewogen.</p>
+      <p><b>Bordkleuren</b> tonen wie waarschijnlijk elke stad, weg, weiland en klooster gaat scoren. Jouw kleur of die van de AI betekent die speler, geel betekent dat ze het delen, en geen kleur betekent dat niemand het naar verwachting scoort. Donkerder betekent zekerder. Kleur op een gebied zonder meeple betekent dat de AI verwacht dat iemand het later claimt.</p>
       <p>Vergelijk het met je eigen oordeel. Waar één zet de kleuren of het verschil sterk verschuift, was die zet een keerpunt.</p>
       <p><b>De winkansbalk</b> (boven het bord) toont links jouw kans en rechts die van de AI.</p>
       <p><b>Blunders en twijfelachtige zetten</b> worden beoordeeld op hoeveel jouw zet je winkans verlaagde (hetzelfde idee als lichess en chess.com bij schaken). De kans vóór de zet wordt vergeleken met de kans direct erna, gemiddeld over alle tegels die de AI als volgende kan trekken, zodat trekgeluk niet meetelt. Een daling van 15% of meer is een blunder, van 8% of meer twijfelachtig. Dat zijn de rode en oranje stippen in de grafiek en de markeringen in de zettenlijst. Neem een gemarkeerde zet terug met ‘Ongedaan maken’ en vergelijk met ‘Hint’ om te zien wat er misging.</p>

@@ -412,7 +412,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Zoom ind" aria-label="Zoom ind">+</button>
     <button id="btnZoomOut" title="Zoom ud" aria-label="Zoom ud">−</button>
     <button id="btnAreas" aria-pressed="false" title="Farv hver by, vej, mark eller kloster med følgere i ejerens farve">Områder</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonnes (deep learning-AI) vurdering: vinderchance, forventet pointforskel, og hvem der sandsynligvis ender med at få point for hver by, vej, mark og kloster">Vurdering</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonnes (deep learning-AI) vurdering: vinderchance, forventet pointforskel, og hvem der sandsynligvis ender med at få point for hver by, vej, mark og kloster">Vinder-%</button>
     <button id="btnFit">Tilpas brættet</button>
   </div>
   <div id="pieceDock"></div>
@@ -462,8 +462,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Sådan læses den</summary>
       <p>Dette er, hvad Sharakussonne (deep learning-AI’en) forudser ved et blik på det aktuelle bræt. Den søger ikke fremad, så det kan afvige lidt fra, hvordan AI’en bedømmer de træk, den faktisk spiller.</p>
-      <p><b>Vinderchance</b> er, hvor sandsynligt det er, at du vinder, hvis begge sider spiller godt herfra. <b>Forventet pointforskel</b> er den forventede forskel i point ved partiets slutning, ligesom pointtællingen i go. Grafen viser, hvordan de ændrede sig tur for tur.</p>
-      <p><b>Farverne på brættet</b> viser, hvem der sandsynligvis ender med at få point for hver by, vej, mark og kloster (ligesom territorium i go). Din farve eller AI’ens farve betyder den spiller, gul betyder, at begge deler det, og ingen farve betyder, at ingen forventes at få point for det. Mørkere betyder mere sikker. Farve på et område uden følger betyder, at AI’en forventer, at nogen tager det senere.</p>
+      <p><b>Vinderchance</b> er, hvor sandsynligt det er, at du vinder, hvis begge sider spiller godt herfra. <b>Forventet pointforskel</b> er den forventede forskel i point ved partiets slutning. Grafen viser, hvordan de ændrede sig tur for tur.</p>
+      <p><b>Farverne på brættet</b> viser, hvem der sandsynligvis ender med at få point for hver by, vej, mark og kloster. Din farve eller AI’ens farve betyder den spiller, gul betyder, at begge deler det, og ingen farve betyder, at ingen forventes at få point for det. Mørkere betyder mere sikker. Farve på et område uden følger betyder, at AI’en forventer, at nogen tager det senere.</p>
       <p>Sammenlign med din egen vurdering. Hvor et enkelt træk ændrer farverne eller pointforskellen meget, var det træk et vendepunkt.</p>
       <p><b>Chancebjælken</b> (over brættet) viser din chance til venstre og AI’ens til højre.</p>
       <p><b>Bukke og tvivlsomme træk</b> bedømmes efter, hvor meget dit træk sænkede din vinderchance (samme idé som lichess og chess.com i skak). Chancen før trækket sammenlignes med chancen lige efter, i gennemsnit over alle de brikker, AI’en kan trække næste gang, så heldet i trækningen ikke tæller. Et fald på 15 % eller mere er en bukk, 8 % eller mere tvivlsomt. Det er de røde og orange prikker i grafen og mærkerne i træklisten. Tag et mærket træk tilbage med »Fortryd« og sammenlign med »Tip« for at se, hvad der gik galt.</p>

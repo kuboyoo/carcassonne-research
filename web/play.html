@@ -390,13 +390,13 @@
     <button id="btnHint" disabled title="AIならどこに置くかを仮置きで見せる">ヒント</button>
     <button id="btnBack" disabled title="直前の自分の手とAIの返し手を取り消す">待った</button>
   </span><button type="button" id="btnRematchBar" hidden title="タイルの出る順番はそのままで、AIと先手・後手を入れ替えてもう一度"><span aria-hidden="true">🔁</span> 同じ山札で席替え再戦</button><button type="button" id="btnEndOpen" class="primary" hidden>結果と次の対局</button></div>
-  <div id="evalBar" hidden title="シャラクソンヌの読みの勝率（左があなた、右がAI）"><span id="ebMe"></span><span id="ebTag"></span><div class="tr" role="img" id="ebTrack"><div id="ebFill"></div><i></i></div><span id="ebAi"></span></div>
+  <div id="evalBar" hidden title="シャラクソンヌが見た勝率（左があなた、右がAI）"><span id="ebMe"></span><span id="ebTag"></span><div class="tr" role="img" id="ebTrack"><div id="ebFill"></div><i></i></div><span id="ebAi"></span></div>
   <canvas id="board" dir="ltr"></canvas>
   <div id="viewBtns">
     <button id="btnZoomIn" title="拡大" aria-label="拡大">＋</button>
     <button id="btnZoomOut" title="縮小" aria-label="縮小">－</button>
     <button id="btnAreas" aria-pressed="false" title="ミープルが乗っている都市・道・草原などを持ち主の色で塗る">陣地</button>
-    <button id="btnRead" aria-pressed="false" hidden title="シャラクソンヌ（深層学習のAI）の読み: 勝率・予測点差と、都市・道・草原・修道院を最後に誰が取りそうか">読み</button>
+    <button id="btnRead" aria-pressed="false" hidden title="シャラクソンヌ（いちばん強いAI）が見た勝率・予測点差と、都市・道・草原・修道院を最後に誰が取りそうかを表示する">勝率を表示</button>
     <button id="btnFit">全体を表示</button>
   </div>
   <div id="pieceDock"></div>
@@ -422,7 +422,7 @@
       <button type="button" id="rpLast" aria-label="最後へ" title="最後へ">▶|</button>
     </div>
     <div class="row" id="rpPlayRow"><button type="button" id="rpPlay" aria-pressed="false" title="自動で1手ずつ進める（スペース）">⏵ 自動</button><input id="rpRange" type="range" min="0" value="0" aria-label="何手目を表示するか"></div>
-    <div id="rpGraphBox"><div class="cap">形勢: 人から見た見込みの点差（今終わったら）。押すとその手へ</div><div id="rpGraphWrap"><svg id="rpGraph" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="形勢のグラフ"></svg><span class="lead up" id="rpLeadUp">▲ 人リード</span><span class="lead dn" id="rpLeadDn">▼ AIリード</span></div></div>
+    <div id="rpGraphBox"><div class="cap">点差の移り変わり: 今ゲームが終わったら人が何点リードか（上ほど人が有利）。押すとその手へ</div><div id="rpGraphWrap"><svg id="rpGraph" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="点差のグラフ"></svg><span class="lead up" id="rpLeadUp">▲ 人リード</span><span class="lead dn" id="rpLeadDn">▼ AIリード</span></div></div>
     <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> 一手ごとにAIの評価を出す（AIならどこに置いたか・何点損したか）</label>
     <div id="rpNote" aria-live="polite"></div>
     <button type="button" id="rpDeck" hidden title="この棋譜と同じタイルの順番で、自分も指してみる（席は選べます）"><span aria-hidden="true">🔁</span> この山札で対局する</button>
@@ -437,17 +437,17 @@
     </div>
   </div>
   <div id="readSec" hidden>
-    <div><b>勝率の推移</b>（シャラクソンヌの読み）</div>
+    <div><b>勝率の推移</b>（シャラクソンヌの予想）</div>
     <div id="readLine" aria-live="polite"></div>
-    <div id="readGraphWrap"><svg id="readGraph" viewBox="0 0 300 72" preserveAspectRatio="none" role="img" aria-label="シャラクソンヌの読みの推移"></svg><span class="lead up" id="readUp"></span><span class="lead dn" id="readDn"></span></div>
+    <div id="readGraphWrap"><svg id="readGraph" viewBox="0 0 300 72" preserveAspectRatio="none" role="img" aria-label="勝率の移り変わり"></svg><span class="lead up" id="readUp"></span><span class="lead dn" id="readDn"></span></div>
     <div id="readAxis"><span>1手目</span><span>点線＝勝率50%</span><span id="readAxEnd"></span></div>
     <div id="readMove" aria-live="polite"></div>
     <div id="readSum"></div>
     <div id="readKey"></div>
-    <details id="readHelp"><summary>読み方</summary>
-      <p>シャラクソンヌ（深層学習のAI）が、今の盤面を一目見て出した予測です（先読みはしないので、AIが実際に選ぶ手の評価とは少しずれることがあります）。</p>
-      <p><b>勝率</b>は、このあと両者が強く打ったときにあなたが勝つ見込み。<b>予測点差</b>は終局したときの点差の見込みで、囲碁の「目数差」にあたります。グラフはその手数ごとの推移です。</p>
-      <p><b>盤の色</b>は、それぞれの都市・道・草原・修道院の点を最後に誰が取りそうか（囲碁の「地」の見込み）。あなたの色・AIの色はその人、黄色は両方で分ける、塗りなしは誰も取らない見込み。濃いほど自信が高い予測です。まだミープルが乗っていない所に色が付くのは「これから取りに行ける」という読みです。</p>
+    <details id="readHelp"><summary>この表示の見方</summary>
+      <p>シャラクソンヌ（このサイトでいちばん強いAI）が、今の盤面をぱっと見て出した予想です（ここでは先の展開を調べないので、AIが実際に手を選ぶときの評価とは少しずれることがあります）。</p>
+      <p><b>勝率</b>は、このあと両者が強く打ったときにあなたが勝つ見込み。<b>予測点差</b>は、終局したときに何点差になりそうかの見込みです。グラフはその手数ごとの移り変わりです。</p>
+      <p><b>盤の色</b>は、それぞれの都市・道・草原・修道院の点を最後に誰が取りそうかの予想です。あなたの色・AIの色はその人、黄色は両方で分ける、塗りなしは誰も取らない見込み。色が濃いほど自信のある予想です。まだミープルが乗っていない所に色が付くのは「これから取りに行ける」という意味です。</p>
       <p>自分の見立てと比べてみましょう。1手で色や点差が大きく動いた所が、その手の勝負所です。</p>
       <p><b>勝率のバー</b>（盤の上）は、左があなた、右がAIの勝率です。</p>
       <p><b>悪手・疑問手</b>は、あなたの手で勝率がどれだけ下がったかで決めます（チェスの lichess・chess.com と同じ考え方）。手の前の勝率と、手のあとの勝率（AIが次に引くタイルの運を混ぜないように、引きうる全部のタイルで平均）を比べ、15%以上下がれば悪手、8%以上なら疑問手です。グラフの赤・橙の点と棋譜の印がそれです。印の付いた手は「待った」で戻して「ヒント」と比べると、どこが悪かったかが分かります。</p>
@@ -472,8 +472,8 @@
   <!-- おすすめ・ヒントを出すAIの紹介（札の名前を見て気になったときに開く。2026-12 satou） -->
   <details id="aboutAi" hidden>
     <summary>シャラクソンヌ・小江戸くんとは？</summary>
-    <p><b>シャラクソンヌ</b>: 深層強化学習で学んだAI（ニューラルネットワークと先読みの探索）。このサイトでいちばん強いAIで、おすすめの手は1手あたり最大3200通りを読んで決めます。WebGPU が使えるブラウザで動きます。</p>
-    <p><b>小江戸くん</b>: このサイトで作った、自己対戦で学んだ線形評価のAI（強さの「強い」と同じ）。シャラクソンヌを動かせない端末や、計算に失敗したときに、代わりにおすすめを出します。</p>
+    <p><b>シャラクソンヌ</b>: 深層学習（ニューラルネットワーク）で、自分自身との対戦をくり返して強くなったAI。このサイトでいちばん強いAIで、おすすめの手は1手につき最大3200通りの先の展開を調べて決めます。WebGPU（ブラウザでGPUを使う仕組み）に対応したブラウザで動きます。</p>
+    <p><b>小江戸くん</b>: このサイトで作った、計算の軽いAI（自分自身との対戦で学んだ点数の付け方で手を選びます。強さの「強い」と同じ）。シャラクソンヌを動かせない端末や、計算に失敗したときに、代わりにおすすめを出します。</p>
   </details>
   <div id="infoTabs" role="tablist">
     <button type="button" role="tab" id="tabLog" data-tab="log">棋譜</button>
@@ -489,7 +489,7 @@
     <div id="remain"></div>
   </div>
   <div id="rulesSec" class="tabPanel">
-    <h2>このエンジンのルール（版差に注意）</h2>
+    <h2>この対戦ページのルール（版によって違う所があります）</h2>
     <ul style="padding-left:18px;margin:6px 0">
       <li>基本セット72枚・2人対戦。ミープルは各7個。</li>
       <li>完成: 都市=タイル数×2＋盾×2、道=タイル数、修道院=9点。</li>
@@ -532,7 +532,7 @@
       <label>AIの強さ<select id="nLevel"></select></label>
       </div>
       <label class="chk"><input type="checkbox" id="nCoach"> 初心者モード（1手ごとにAIが採点）</label>
-      <div class="row"><button class="primary" id="btnNext">この設定で始める</button><button type="button" id="btnNextMore" title="山札のシードなども選べる窓を開く">ほかの設定</button></div>
+      <div class="row"><button class="primary" id="btnNext">この設定で始める</button><button type="button" id="btnNextMore" title="山札の番号なども選べる窓を開く">ほかの設定</button></div>
     </form>
     <div id="rematchBox" hidden>
       <div id="pairSum"></div>
@@ -571,8 +571,8 @@
     <label class="chk"><input type="checkbox" id="fPre" checked> 先引き: 自分の手を確定したらすぐ、次の自分のタイルを見る（AIの番の間に考えられます）</label>
     <details>
       <summary>詳細設定</summary>
-      <label>山札のシード（同じ数なら同じ山札。ペア対戦では先後を入れ替えて2局）</label>
-      <div class="row"><input id="fSeed" type="number" min="0" style="flex:1"><button type="button" id="btnRand">乱数</button></div>
+      <label>山札の番号（同じ番号なら、タイルが同じ順番で出ます）</label>
+      <div class="row"><input id="fSeed" type="number" min="0" style="flex:1"><button type="button" id="btnRand">ランダム</button></div>
     </details>
     <div class="row" style="margin-top:14px;justify-content:flex-end">
       <button type="button" id="btnCancel">キャンセル</button>
@@ -1010,7 +1010,7 @@ function refreshRead() {
   const key = readKeyOf();
   if (key === readKeyNow) return renderRead();
   readKeyNow = key;
-  if (!readNow || readNow.key !== key) $("readLine").textContent = "シャラクソンヌが盤面を読んでいます…";
+  if (!readNow || readNow.key !== key) $("readLine").textContent = "シャラクソンヌが勝率を計算しています…";
   window.DEEP_READ.now().then(r => {
     if (readKeyNow !== key) return;
     readNow = {key, read: r ? r.read : null};
@@ -1018,7 +1018,7 @@ function refreshRead() {
     // 再生中は全手を順に読み、1手ごとにグラフを伸ばす（対局中は、これまでに読んだ手数だけ）
     return window.DEEP_READ.curve(G && G.replay ? () => { if (readKeyNow === key) { readCurve = window.DEEP_READ.done(); renderRead(); } } : null);
   }).then(c => { if (c && readKeyNow === key) { readCurve = c; renderRead(); } })
-    .catch(err => { if (readKeyNow === key) $("readLine").textContent = "読みを出せませんでした: " + err.message; });
+    .catch(err => { if (readKeyNow === key) $("readLine").textContent = "勝率を出せませんでした: " + err.message; });
 }
 function signed(d) { const r = Math.round(d); return (r > 0 ? "+" : r < 0 ? "−" : "±") + Math.abs(r); }
 // 勝率のバーを出す・隠す（盤の高さが変わるので、盤の絵の大きさも合わせ直す）
@@ -1061,7 +1061,7 @@ function renderRead() {
   for (const [k, j] of judges) if (k <= nowPly && (!last || k > last.ply)) last = j;
   const tag = last && last.judge && nowPly - last.ply <= 1 ? last : null;
   $("ebTag").innerHTML = tag ? `<span class="rdTag" style="background:${tag.judge.color}">−${dropPct(tag)} ${tag.judge.name}</span>` : "";
-  if (G.over) $("readLine").textContent = "終局しました。グラフで読みの推移を振り返れます。";
+  if (G.over) $("readLine").textContent = "終局しました。グラフで勝率の移り変わりを振り返れます。";
   else if (r) {
     let t = "";
     if (r.diff !== null) t += `予測点差 <b>${signed(h === 0 ? r.diff : -r.diff)}</b>`;
@@ -1545,7 +1545,7 @@ function thinkingText() {
   if (localStatus) return localStatus;
   const sec = thinkT0 ? Math.floor((Date.now() - thinkT0) / 1000) : 0;
   const endgame = G && !G.over && G.deck_left <= 3 && lastForm && lastForm.level !== "greedy" && lastForm.level !== "deep";
-  const head = endgame ? "AIが終局まで読み切っています…" : "AIが考えています…";
+  const head = endgame ? "AIが終局までのすべての展開を調べています…" : "AIが考えています…";
   return sec >= 2 ? `${head}（${sec}秒）` : head;
 }
 // 自分の手を置いた直後の盤面（AIの思考中に表示する）
@@ -1778,7 +1778,7 @@ function refresh() {
     $("rpWho").style.color = lm === null ? "" : PCOL[lm];
     $("rpLeadUp").style.color = PCOL[h]; $("rpLeadDn").style.color = PCOL[1 - h];
     $("rpLeadUp").textContent = isAva() ? "▲ " + sideName(h) : RP_UP; $("rpLeadDn").textContent = isAva() ? "▼ " + sideName(1 - h) : RP_DN;
-    document.querySelector("#rpGraphBox .cap").textContent = isAva() ? "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ" : RP_CAP;
+    document.querySelector("#rpGraphBox .cap").textContent = isAva() ? "点差の移り変わり: 今ゲームが終わったら先手が何点リードか（上ほど先手が有利）。押すとその手へ" : RP_CAP;
     $("rpPlay").textContent = rpTimer ? "⏸ 停止" : "⏵ 自動";
     $("rpPlay").setAttribute("aria-pressed", rpTimer ? "true" : "false");
     $("rpPlay").disabled = r.ply === r.total && !rpTimer;
