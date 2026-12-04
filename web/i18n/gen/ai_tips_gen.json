@@ -22,7 +22,7 @@
  "何": "many",
  "、{date} 採用": ", adopted {date}",
  "最強設定のAI": "the strongest AI setting",
- "シャラクソンヌ": "Sharakusonne",
+ "シャラクソンヌ": "Sharakussonne",
  "学習した評価関数＋モンテカルロ木探索12000回＋10手の先読み＋自分の次の手まで読む選び直し": "a learned evaluation function + 12,000 Monte Carlo tree search simulations + 10-move lookahead + a final check of the top candidates that reads the opponent's best reply and its own next move, averaged over the tiles that could be drawn",
  "kuboyoo さんが作った深層学習のAI。方策と価値を出す Transformer の網＋探索の AlphaZero 型。ここでは学び直し用の自己対戦の記録を使っています（1手 800回か160回の探索、最初の12手は少しばらつかせる）": "a deep-learning AI made by kuboyoo: a Transformer network that outputs a policy and a value + search, AlphaZero style. The records here come from its self-play games for retraining (800 or 160 search simulations per move, with some variety in the first 12 moves)",
  "手持ちミープル数の推移": "Meeples in hand over the game",

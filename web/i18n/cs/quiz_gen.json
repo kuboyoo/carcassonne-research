@@ -4,6 +4,6 @@
  "草原": "louka",
  "修道院": "klášter",
  "、{date} 採用": ", nasazeno {date}",
- "答えは、対戦ページの「最強」と同じシャラクソンヌ（{name}{when}）で確かめ直したものです。シャラクソンヌは点差ではなく勝つ見込みで考えるAIなので、選択肢ごとにその値も載せています。予想点差は、その前の探索のAIが見積もった値です。シャラクソンヌが別の手を選んだ問題は、見直すまで外しています。": "Odpovědi byly znovu ověřeny nejsilnější AI ze stránky pro hru, Sharakusonne ({name}{when}) – AI s hlubokým učením, která uvažuje v šancích na výhru místo v bodech; její odhad je uveden u každé možnosti. Předpovězené rozdíly pocházejí z naší dřívější prohledávací AI. Úlohy, u nichž Sharakusonne volí jinou odpověď, jsou do kontroly vyřazeny.",
+ "答えは、対戦ページの「最強」と同じシャラクソンヌ（{name}{when}）で確かめ直したものです。シャラクソンヌは点差ではなく勝つ見込みで考えるAIなので、選択肢ごとにその値も載せています。予想点差は、その前の探索のAIが見積もった値です。シャラクソンヌが別の手を選んだ問題は、見直すまで外しています。": "Odpovědi byly znovu ověřeny nejsilnější AI ze stránky pro hru, Sharakussonne ({name}{when}) – AI s hlubokým učením, která uvažuje v šancích na výhru místo v bodech; její odhad je uveden u každé možnosti. Předpovězené rozdíly pocházejí z naší dřívější prohledávací AI. Úlohy, u nichž Sharakussonne volí jinou odpověď, jsou do kontroly vyřazeny.",
  "答えと点差は、対戦ページと同じ最新のAI（{name}{when}）で確かめ直したものです。AIが強くなるたびに確かめ直し、答えが変わった問題は見直すまで外しています。": "Odpovědi a bodové rozdíly byly znovu ověřeny stejnou nejnovější AI jako na stránce pro hru ({name}{when}). Ověřujeme je pokaždé, když AI zesílí, a úlohy, jejichž odpověď se změnila, jsou do kontroly vyřazeny."
 }

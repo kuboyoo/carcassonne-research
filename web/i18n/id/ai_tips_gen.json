@@ -22,7 +22,7 @@
  "何": "banyak",
  "、{date} 採用": ", dipakai sejak {date}",
  "最強設定のAI": "pengaturan AI terkuat",
- "シャラクソンヌ": "Sharakusonne",
+ "シャラクソンヌ": "Sharakussonne",
  "学習した評価関数＋モンテカルロ木探索12000回＋10手の先読み＋自分の次の手まで読む選び直し": "fungsi evaluasi hasil pembelajaran + 12.000 simulasi Monte Carlo tree search + melihat 10 langkah ke depan + pemeriksaan akhir kandidat teratas yang membaca balasan terbaik lawan dan langkah berikutnya sendiri, dirata-rata atas ubin yang mungkin diambil",
  "手持ちミープル数の推移": "Meeple di tangan sepanjang permainan",
  "山札の残り枚数（左が序盤）": "Ubin tersisa di kantong (awal permainan di kiri)",

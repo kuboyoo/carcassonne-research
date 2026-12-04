@@ -245,7 +245,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <header class="hero">
   <span class="eyebrow">Carcassonne · Gra podstawowa · Dwóch graczy</span>
   <h1>Gdzie silna SI <span class="accent">stawia swoje pionki</span></h1>
-  <p class="lede">Najsilniejsza dziś dostępna SI (Sharakusonne e9-h384-060000, przyjęta 2026-12-01; ta sama SI co "Najsilniejsza" na stronie gry) rozegrała 1191 partii przeciw sobie, a my zapisaliśmy każdy ruch. Do porównania użyliśmy "SI, która wybiera po prostu ruch dający najwięcej punktów w tej turze" (dalej: zachłanna SI). Silna SI wybrała ten sam ruch co zachłanna tylko w 16% przypadków. Pozostałe 84% ruchów jest pełne wskazówek, które początkujący może naśladować.</p>
+  <p class="lede">Najsilniejsza dziś dostępna SI (Sharakussonne e9-h384-060000, przyjęta 2026-12-01; ta sama SI co "Najsilniejsza" na stronie gry) rozegrała 1191 partii przeciw sobie, a my zapisaliśmy każdy ruch. Do porównania użyliśmy "SI, która wybiera po prostu ruch dający najwięcej punktów w tej turze" (dalej: zachłanna SI). Silna SI wybrała ten sam ruch co zachłanna tylko w 16% przypadków. Pozostałe 84% ruchów jest pełne wskazówek, które początkujący może naśladować.</p>
   <ul class="method">
     <li>Silna SI przeciw sobie: <b>1191</b> partii</li>
     <li>Zachłanna SI przeciw sobie: <b>200</b> partii</li>
@@ -288,7 +288,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 </section>
 
 <aside class="note"><details class="umore ufold"><summary><span class="h2">O liczbach na tej stronie</span></summary><div class="in"><ul>
-    <li>Silna SI to ta sama SI co "Najsilniejsza" na stronie gry (Sharakusonne e9-h384-060000, przyjęta 2026-12-01: SI oparta na głębokim uczeniu, stworzona przez kuboyoo: sieć Transformer zwracająca politykę i wartość + przeszukiwanie, w stylu AlphaZero. Zapisy pochodzą tu z jej partii z samą sobą służących do ponownego treningu (800 lub 160 symulacji przeszukiwania na ruch, z pewną różnorodnością w pierwszych 12 ruchach)). Za każdym razem, gdy SI staje się silniejsza, rozgrywamy partie od nowa i odbudowujemy liczby i rysunki na tej stronie. Może mieć nawyki inne niż silni ludzcy gracze.</li>
+    <li>Silna SI to ta sama SI co "Najsilniejsza" na stronie gry (Sharakussonne e9-h384-060000, przyjęta 2026-12-01: SI oparta na głębokim uczeniu, stworzona przez kuboyoo: sieć Transformer zwracająca politykę i wartość + przeszukiwanie, w stylu AlphaZero. Zapisy pochodzą tu z jej partii z samą sobą służących do ponownego treningu (800 lub 160 symulacji przeszukiwania na ruch, z pewną różnorodnością w pierwszych 12 ruchach)). Za każdym razem, gdy SI staje się silniejsza, rozgrywamy partie od nowa i odbudowujemy liczby i rysunki na tej stronie. Może mieć nawyki inne niż silni ludzcy gracze.</li>
     <li>Przy tylko 1191 partiach silnej SI różnice rzędu kilku procent mieszczą się w granicach błędu. Ta strona omawia tylko tendencje z dużymi różnicami.</li>
     <li>Zasady: gra podstawowa, dwóch graczy, chłopi dają 3 punkty za każde ukończone miasto (3. wydanie).</li>
     <li>Odtworzenie: zapis za pomocą <code>scripts/record_habits.py</code>, zestawienie za pomocą <code>scripts/summarize_habits.py</code>, a strona budowana przez <code>scripts/pick_examples.py</code> i <code>scripts/build_tips_page.py</code>.</li>

@@ -245,7 +245,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <header class="hero">
   <span class="eyebrow">Carcassonne · Základní hra · Dva hráči</span>
   <h1>Kam silná AI <span class="accent">umisťuje své figurky</span></h1>
-  <p class="lede">Nejsilnější dnes dostupnou AI (Sharakusonne e9-h384-060000, nasazeno 2026-12-01; stejnou AI jako "Nejsilnější" na stránce pro hru) jsme nechali sehrát 1191 partií proti sobě a zaznamenali každý tah. Pro srovnání jsme použili "AI, která prostě volí tah s nejvíce body v tomto tahu" (níže hladová AI). Silná AI zvolila stejný tah jako hladová AI jen v 16 % případů. Zbylých 84 % tahů je plných tipů, které může začátečník převzít.</p>
+  <p class="lede">Nejsilnější dnes dostupnou AI (Sharakussonne e9-h384-060000, nasazeno 2026-12-01; stejnou AI jako "Nejsilnější" na stránce pro hru) jsme nechali sehrát 1191 partií proti sobě a zaznamenali každý tah. Pro srovnání jsme použili "AI, která prostě volí tah s nejvíce body v tomto tahu" (níže hladová AI). Silná AI zvolila stejný tah jako hladová AI jen v 16 % případů. Zbylých 84 % tahů je plných tipů, které může začátečník převzít.</p>
   <ul class="method">
     <li>Silná AI proti sobě: <b>1191</b> partií</li>
     <li>Hladová AI proti sobě: <b>200</b> partií</li>
@@ -288,7 +288,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 </section>
 
 <aside class="note"><details class="umore ufold"><summary><span class="h2">O číslech na této stránce</span></summary><div class="in"><ul>
-    <li>Silná AI je stejná AI jako "Nejsilnější" na stránce pro hru (Sharakusonne e9-h384-060000, nasazeno 2026-12-01: AI s hlubokým učením, kterou vytvořil kuboyoo: síť Transformer, která vrací strategii (policy) a hodnotu, + prohledávání ve stylu AlphaZero. Záznamy zde pocházejí z jejích partií sama se sebou určených k dalšímu učení (800 nebo 160 simulací prohledávání na tah, prvních 12 tahů s jistou rozmanitostí)). Pokaždé, když AI zesílí, partie znovu odehrajeme a čísla i obrázky na této stránce sestavíme znovu. Může mít zvyky, které se liší od hry silných lidských hráčů.</li>
+    <li>Silná AI je stejná AI jako "Nejsilnější" na stránce pro hru (Sharakussonne e9-h384-060000, nasazeno 2026-12-01: AI s hlubokým učením, kterou vytvořil kuboyoo: síť Transformer, která vrací strategii (policy) a hodnotu, + prohledávání ve stylu AlphaZero. Záznamy zde pocházejí z jejích partií sama se sebou určených k dalšímu učení (800 nebo 160 simulací prohledávání na tah, prvních 12 tahů s jistou rozmanitostí)). Pokaždé, když AI zesílí, partie znovu odehrajeme a čísla i obrázky na této stránce sestavíme znovu. Může mít zvyky, které se liší od hry silných lidských hráčů.</li>
     <li>Při pouhých 1191 partiích silné AI jsou rozdíly několika procent v rámci statistické chyby. Tato stránka uvádí jen trendy s velkými rozdíly.</li>
     <li>Pravidla: základní hra, dva hráči, sedláci získávají 3 body za každé uzavřené město (3. vydání).</li>
     <li>Postup pro zopakování: zaznamenat pomocí <code>scripts/record_habits.py</code>, shrnout pomocí <code>scripts/summarize_habits.py</code> a tuto stránku sestavit pomocí <code>scripts/pick_examples.py</code> a <code>scripts/build_tips_page.py</code>.</li>

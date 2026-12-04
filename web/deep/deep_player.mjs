@@ -1,5 +1,6 @@
 // シャラクソンヌの1手（docs/PLAY_DEEP.md）。局面・探索は ccarcassonne の WASM、網の計算は呼び出し側が渡す infer が行う。
 // ブラウザ（deep_worker.js）と node（tests/play_deep_harness.mjs）の両方から使うので、画面や網の読み込みはここに入れない。
+import { TIMEOUT } from "./ccarcassonne.mjs";
 import { ResearchBridge } from "./research.mjs";
 
 export class DeepPlayer {
@@ -143,11 +144,16 @@ export class DeepPlayer {
   // 候補手ごとの評価（対戦ページのヒント・初心者モードの採点・再生の採点）。move と同じ探索で、訪問した手だけを
   // carcassonne_engine.js の analyze と同じ形で返す: [{ cell, g, piece, visits, diff }]（訪問数の多い順）。
   // diff は手番側から見た予想の点差で、根の手ごとの Q（手番側の [-1, 1]）を JS エンジンと同じ式 scale·atanh(Q) で点に直す
-  async analyze({ deck, history, seed = 0 }, { maxSims, maxMs, scale = 30, now = () => performance.now() }) {
-    const g = this.position(deck, history), s = this.session, t0 = now();
+  // 山札の残りが3枚以下なら、探索の前に読み切る（solveMs が 0 なら読み切らない）: 勝つ確率が最善の手と、played（人が指した手
+  // [マス, 向きID, 断片]。採点のとき）の2手だけを { ..., diff: 50 × 勝つ確率, exact: true, win: 勝つ確率 } で返す
+  async analyze({ deck, history, played = null, seed = 0 }, { maxSims, maxMs, solveMs = 0, scale = 30, now = () => performance.now() }) {
+    const g = this.position(deck, history), s = this.session;
     try {
       const type = g.info().curType, legal = g.legalMoves();
       if (legal.length === 1) return [{ ...this.moveDict(legal[0], type), visits: 1, diff: 0 }];
+      const solved = solveMs > 0 ? this.solved(g, type, legal, played, solveMs, now) : null;
+      if (solved) return solved;
+      const t0 = now();  // 読み切れなかったときも、探索の持ち時間は maxMs まるごと
       s.setRoot(0, g, maxSims, { noise: false, seed });
       let evals = 0;
       while (!s.allDone() && (evals === 0 || now() - t0 < maxMs)) {
@@ -166,6 +172,23 @@ export class DeepPlayer {
     } finally {
       g.free();
     }
+  }
+
+  // 読み切りの答え（analyze の説明）。山札が4枚以上、または時間内（2手合わせて maxMs）に読み切れなければ null（探索で出す）
+  solved(g, type, legal, played, maxMs, now) {
+    const { cc } = this, left = g.info().remaining.reduce((a, b) => a + b, 0), t0 = now();
+    if (left > 3) return null;
+    const best = cc.solve(g, { maxMs, scoreDiff: left <= 2 });
+    if (best.status === TIMEOUT) return null;
+    const entry = (move, win) => ({ ...this.moveDict(move, type), visits: 1, diff: 50 * win, exact: true, win });
+    const out = [entry(best.bestMove, best.winProb)];
+    const mine = played ? this.bridge.toMove(played) : -1;
+    if (mine !== best.bestMove && legal.includes(mine)) {
+      const r = cc.solve(g, { moves: [mine], scoreDiff: false, maxMs: Math.max(1, maxMs - (now() - t0)) });
+      if (r.status === TIMEOUT) return null;  // 物差しを混ぜない: 人の手が読み切れなければ、最善手も探索の値で比べる
+      out.push(entry(mine, r.winProb));
+    }
+    return out;
   }
 
   moveDict(move, type) {

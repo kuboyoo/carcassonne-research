@@ -3,5 +3,5 @@
  "、{date} 採用": ", {date} tarihinde benimsendi",
  "標準（NNUE 風の評価つきの軽い探索。1手1秒ほど）": "Standart (NNUE tarzı değerlendirmeli daha hafif arama; hamle başına yaklaşık 1 sn)",
  "やさしい（目先の点だけを見る練習相手）": "Kolay (yalnızca anlık puanlara bakan alıştırma rakibi)",
- "最強: シャラクソンヌ（深層強化学習AI。WebGPU が必要、1手10秒以内）": "En güçlü: Sharakusonne (derin pekiştirmeli öğrenme YZ’si; WebGPU gerekir, hamle başına 10 sn’den az)"
+ "最強: シャラクソンヌ（深層強化学習AI。WebGPU が必要、1手10秒以内）": "En güçlü: Sharakussonne (derin pekiştirmeli öğrenme YZ’si; WebGPU gerekir, hamle başına 10 sn’den az)"
 }

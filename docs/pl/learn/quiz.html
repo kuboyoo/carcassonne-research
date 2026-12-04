@@ -203,7 +203,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <footer>
     Ocena SI to końcowa różnica punktów (ty − przeciwnik) po wybraniu tego ruchu, oszacowana przez przeszukiwanie drzewa Monte Carlo z funkcją oceny tego projektu (ok. 60 000 symulacji na sytuację).
     Zakłada ona, że kolejność pozostałych płytek jest nieznana, więc prawdziwa partia może potoczyć się inaczej, niż przewiduje SI. Różnicę kilku punktów traktuj jako „oba ruchy są w porządku”.
-    Odpowiedzi sprawdziliśmy ponownie najsilniejszą SI ze strony gry, Sharakusonne (e9-h384-060000, przyjęta 2026-12-01) – SI opartą na uczeniu głębokim, która myśli szansą na wygraną, a nie punktami; jej ocenę podajemy przy każdej opcji. Przewidywane różnice punktów pochodzą z naszej wcześniejszej SI przeszukującej. Zadania, w których Sharakusonne wybiera inną odpowiedź, są usunięte do czasu przeglądu.
+    Odpowiedzi sprawdziliśmy ponownie najsilniejszą SI ze strony gry, Sharakussonne (e9-h384-060000, przyjęta 2026-12-01) – SI opartą na uczeniu głębokim, która myśli szansą na wygraną, a nie punktami; jej ocenę podajemy przy każdej opcji. Przewidywane różnice punktów pochodzą z naszej wcześniejszej SI przeszukującej. Zadania, w których Sharakussonne wybiera inną odpowiedź, są usunięte do czasu przeglądu.
      Szanse na wygraną (i końcowe różnice punktów) w końcówkach nie są szacunkami SI: policzyliśmy do końca gry każdą możliwą kolejność dobierania pozostałych płytek i każdy ruch obu graczy (kolejność dobierania jest nieznana, więc każda pozostała płytka jest równie prawdopodobna).
   </footer>
   <nav class="nextread" aria-label="Poprzednia i następna strona"><a class="prev" href="ai_tips.html"><span class="k">Wstecz</span><span class="t">Lekcje od SI</span><span class="d">Jak gra silna SI – sprawdzone liczbami.</span></a><a class="next" href="../play.html"><span class="k">Dalej</span><span class="t">Zagraj z SI</span><span class="d">Zagraj z silną SI prosto w przeglądarce.</span></a></nav>
@@ -680,7 +680,7 @@ function render() {
         ? `<small>Szansa na wygraną (policzone do końca) <b>${Math.round(val(o))}%</b>${i === P.best ? " (najlepszy)" : ` (o ${Math.round(Math.abs(gap))} punktów mniej od najlepszego)`}${i === ans ? " ← twoja odpowiedź" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`
         : `<small>Przewidywana różnica wg SI <b>${fmt(o.diff)}</b>${i === P.best ? " (najlepszy)" : ` (o ${Math.abs(gap).toFixed(1)} gorzej od najlepszego)`}${i === ans ? " ← twoja odpowiedź" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`;
       // 最強のAI（シャラクソンヌ）が見積もった勝つ見込み（scripts/recheck_puzzles.py --deep。答えもこのAIで確かめている）
-      if (o.ai_win != null) html += `<small>Szansa na wygraną wg Sharakusonne <b>${Math.round(o.ai_win * 100)}%</b></small>`;
+      if (o.ai_win != null) html += `<small>Szansa na wygraną wg Sharakussonne <b>${Math.round(o.ai_win * 100)}%</b></small>`;
       if (o.note) html += `<small>${o.note}</small>`;
     }
     t.innerHTML = html;

@@ -179,7 +179,7 @@
   #rpGraphWrap { position:relative; }
   #rpGraphWrap .lead { position:absolute; left:4px; font-size:12px; font-weight:600; line-height:1; pointer-events:none; opacity:.85; }
   #rpGraphWrap .up { top:3px; } #rpGraphWrap .dn { bottom:3px; }
-  /* AIの読み（Sharakusonneの網の予測。「読み」ボタンで出す） */
+  /* AIの読み（Sharakussonneの網の予測。「読み」ボタンで出す） */
   /* 勝率のバー（盤の上。lichess・chess.com の評価バーと同じ役割で、どちらが有利かを一目で。読みを出している間だけ） */
   #evalBar { flex:none; display:flex; align-items:center; gap:8px; padding:4px 12px; background:var(--panel); border-bottom:1px solid var(--line); font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; }
   #evalBar[hidden] { display:none; }
@@ -406,13 +406,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnHint" disabled title="AI라면 어디에 놓을지 임시로 놓아 보여 줌">힌트</button>
     <button id="btnBack" disabled title="직전의 내 수와 AI의 응수를 취소">무르기</button>
   </span><button type="button" id="btnRematchBar" hidden title="타일 순서는 그대로, AI와 선·후를 바꿔 한 번 더"><span aria-hidden="true">🔁</span> 같은 타일 더미로 자리 바꿔 재대전</button><button type="button" id="btnEndOpen" class="primary" hidden>결과와 다음 대국</button></div>
-  <div id="evalBar" hidden title="Sharakusonne가 본 승률 (왼쪽: 나, 오른쪽: AI)"><span id="ebMe"></span><span id="ebTag"></span><div class="tr" role="img" id="ebTrack"><div id="ebFill"></div><i></i></div><span id="ebAi"></span></div>
+  <div id="evalBar" hidden title="Sharakussonne가 본 승률 (왼쪽: 나, 오른쪽: AI)"><span id="ebMe"></span><span id="ebTag"></span><div class="tr" role="img" id="ebTrack"><div id="ebFill"></div><i></i></div><span id="ebAi"></span></div>
   <canvas id="board" dir="ltr"></canvas>
   <div id="viewBtns">
     <button id="btnZoomIn" title="확대" aria-label="확대">+</button>
     <button id="btnZoomOut" title="축소" aria-label="축소">−</button>
     <button id="btnAreas" aria-pressed="false" title="미플이 올라간 도시·길·들판 등을 주인의 색으로 칠하기">영역</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Sharakusonne(딥러닝 AI)의 읽기: 승률·예상 점수 차와, 도시·길·들판·수도원을 마지막에 누가 차지할지">읽기</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonne(딥러닝 AI)의 읽기: 승률·예상 점수 차와, 도시·길·들판·수도원을 마지막에 누가 차지할지">읽기</button>
     <button id="btnFit">전체 보기</button>
   </div>
   <div id="pieceDock"></div>
@@ -453,15 +453,15 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </div>
   </div>
   <div id="readSec" hidden>
-    <div><b>승률 흐름</b> (Sharakusonne의 읽기)</div>
+    <div><b>승률 흐름</b> (Sharakussonne의 읽기)</div>
     <div id="readLine" aria-live="polite"></div>
-    <div id="readGraphWrap"><svg id="readGraph" viewBox="0 0 300 72" preserveAspectRatio="none" role="img" aria-label="Sharakusonne의 읽기 추이"></svg><span class="lead up" id="readUp"></span><span class="lead dn" id="readDn"></span></div>
+    <div id="readGraphWrap"><svg id="readGraph" viewBox="0 0 300 72" preserveAspectRatio="none" role="img" aria-label="Sharakussonne의 읽기 추이"></svg><span class="lead up" id="readUp"></span><span class="lead dn" id="readDn"></span></div>
     <div id="readAxis"><span>1수</span><span>점선 = 승률 50%</span><span id="readAxEnd"></span></div>
     <div id="readMove" aria-live="polite"></div>
     <div id="readSum"></div>
     <div id="readKey"></div>
     <details id="readHelp"><summary>보는 법</summary>
-      <p>Sharakusonne(딥러닝 AI)가 지금 보드를 한눈에 보고 낸 예측입니다(앞을 읽지 않으므로 AI가 실제로 고르는 수의 평가와는 조금 다를 수 있습니다).</p>
+      <p>Sharakussonne(딥러닝 AI)가 지금 보드를 한눈에 보고 낸 예측입니다(앞을 읽지 않으므로 AI가 실제로 고르는 수의 평가와는 조금 다를 수 있습니다).</p>
       <p><b>승률</b>은 앞으로 양쪽이 잘 두었을 때 당신이 이길 가능성. <b>예상 점수 차</b>는 게임이 끝났을 때의 점수 차 예상으로, 바둑의 “집 차이”에 해당합니다. 그래프는 수마다의 추이입니다.</p>
       <p><b>보드의 색</b>은 각 도시·길·들판·수도원의 점수를 마지막에 누가 차지할지(바둑의 “집” 예상). 당신의 색·AI의 색은 그 사람, 노랑은 양쪽이 나눔, 색 없음은 아무도 차지하지 않을 예상. 진할수록 확신이 높은 예측입니다. 아직 미플이 없는 곳에 색이 칠해지면 “앞으로 차지하러 갈 수 있다”는 읽기입니다.</p>
       <p>자기 판단과 비교해 봅시다. 한 수로 색이나 점수 차가 크게 움직인 곳이 그 수의 승부처입니다.</p>
@@ -487,9 +487,9 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div id="coachBox" hidden></div>
   <!-- 추천・힌트を出すAIの紹介（札の名前を見て気になったときに開く。2026-12 satou） -->
   <details id="aboutAi" hidden>
-    <summary>Sharakusonne와 코에도 군란?</summary>
-    <p><b>Sharakusonne</b>: 심층 강화학습으로 배운 AI(신경망과 앞을 내다보는 탐색). 이 사이트에서 가장 강한 AI로, 추천 수를 고르기 위해 한 수에 최대 3200가지를 읽습니다. WebGPU를 쓸 수 있는 브라우저에서 동작합니다.</p>
-    <p><b>코에도 군</b>: 이 사이트가 만든, 자기 대국으로 배운 선형 평가 AI(강도 '강함'과 같음). Sharakusonne를 기기에서 돌릴 수 없거나 계산에 실패하면 대신 추천합니다.</p>
+    <summary>Sharakussonne와 코에도 군란?</summary>
+    <p><b>Sharakussonne</b>: 심층 강화학습으로 배운 AI(신경망과 앞을 내다보는 탐색). 이 사이트에서 가장 강한 AI로, 추천 수를 고르기 위해 한 수에 최대 3200가지를 읽습니다. WebGPU를 쓸 수 있는 브라우저에서 동작합니다.</p>
+    <p><b>코에도 군</b>: 이 사이트가 만든, 자기 대국으로 배운 선형 평가 AI(강도 '강함'과 같음). Sharakussonne를 기기에서 돌릴 수 없거나 계산에 실패하면 대신 추천합니다.</p>
   </details>
   <div id="infoTabs" role="tablist">
     <button type="button" role="tab" id="tabLog" data-tab="log">기보</button>
@@ -600,9 +600,9 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <script src="play_features.js?v=9902783343"></script>
 <script src="tile_art.js?v=436151d265"></script>
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
-<script src="play_data.js?v=101e0bac6d"></script>
+<script src="play_data.js?v=9d8cb4484d"></script>
 <script src="carcassonne_engine.js?v=11fe4fd458"></script>
-<script src="play_local.js?v=18208a6aed"></script>
+<script src="play_local.js?v=6a3d8b94f4"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -749,7 +749,7 @@ function tag(x, y, text, color, row = 0) {
 
 // 추천・힌트を出したAIの名前を札の下に出す（画面を見ただけでどのAI의 수か分かるように。2026-12 satou）
 function coachByTag(c) {
-  if (c.by === "deep") tag(c.x, c.y, "Sharakusonne", COACH, 1);
+  if (c.by === "deep") tag(c.x, c.y, "Sharakussonne", COACH, 1);
   else if (c.by === "js") tag(c.x, c.y, "코에도 군", COACH, 1);
 }
 
@@ -987,7 +987,7 @@ function setAreas(on) {
   showAreas = on; $("btnAreas").setAttribute("aria-pressed", on ? "true" : "false");
   store.set("cc_areas", on ? "1" : "0"); requestDraw();
 }
-// ---------- AIの読み（Sharakusonneの網が見た局面。web/play_local.js の DEEP_READ、docs/PLAY_DEEP.md「AIの読み」） ----------
+// ---------- AIの読み（Sharakussonneの網が見た局面。web/play_local.js の DEEP_READ、docs/PLAY_DEEP.md「AIの読み」） ----------
 // 勝率・예상 점수 차（囲碁の目数差にあたる）と、地物ごとに最後に誰が点を取りそうか（囲碁の地にあたる）を見せる。
 // 網が예상 점수 차・帰属を出さないときは勝率だけを出す。公開ページだけの機能（ローカルサーバー版には DEEP_READ が無い）
 let showRead = false, readNow = null, readKeyNow = null, readCurve = [], readFeat = null;
@@ -1030,7 +1030,7 @@ function refreshRead() {
   const key = readKeyOf();
   if (key === readKeyNow) return renderRead();
   readKeyNow = key;
-  if (!readNow || readNow.key !== key) $("readLine").textContent = "Sharakusonne가 보드를 읽는 중…";
+  if (!readNow || readNow.key !== key) $("readLine").textContent = "Sharakussonne가 보드를 읽는 중…";
   window.DEEP_READ.now().then(r => {
     if (readKeyNow !== key) return;
     readNow = {key, read: r ? r.read : null};
@@ -1554,7 +1554,7 @@ function stopThinking() {
   thinkT0 = 0; clearInterval(thinkTimer); thinkTimer = null;
   $("boxAi").classList.remove("thinking");
 }
-// 公開ページの「Sharakusonne」の読み込み中の案内（web/play_local.js が知らせる。null で元の案内に돌아가기）
+// 公開ページの「Sharakussonne」の読み込み中の案内（web/play_local.js が知らせる。null で元の案内に돌아가기）
 let localStatus = null;
 window.onLocalStatus = t => {
   localStatus = t; if (busy) setHint(t || thinkingText());
@@ -2283,7 +2283,7 @@ async function replayOpen(record, ply) {
   catch (err) { alert("기보를 열지 못했습니다: " + err.message); if (keep) setState(keep); }
   busy = false; refresh();
 }
-// AI同士の기보（기보の ai_vs_ai。Sharakusonne同士の解説動画など）の再生では、사람・AIでなく先手・後手と呼ぶ
+// AI同士の기보（기보の ai_vs_ai。Sharakussonne同士の解説動画など）の再生では、사람・AIでなく先手・後手と呼ぶ
 function isAva() { return !!(G && G.replay && G.replay.ava); }
 function sideName(p) {
   if (isAva()) return p === 0 ? "선(빨강)" : "후(파랑)";
@@ -2344,7 +2344,7 @@ function replayNote(r) {
   if (a.loss < 1) return now + `이 수(${who}): AI의 최선수와 거의 같은 좋은 수입니다.` + by;
   return now + `이 수(${who}): AI의 추정으로는 최선보다 약 ${a.loss.toFixed(0)}점 손해. ${ai}.` + by;
 }
-// 今の手の採点を頼む（Sharakusonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
+// 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
 async function replayAnalyze() {
   if (!G || !G.replay || !G.replay.ply || G.replay.analysis || !$("rpEval").checked) return;
   const ply = G.replay.ply;
@@ -2448,7 +2448,7 @@ async function init() {
   const lv = store.get("cc_level");
   $("fLevel").value = lv && LEVELS[lv] && !off[lv] ? lv : (LEVELS.greedy ? "greedy" : Object.keys(LEVELS)[0]);
   setAreas(store.get("cc_areas") === "1");
-  // 「読み」はSharakusonneを動かせる端末だけ（押したときに網を読み込む）
+  // 「読み」はSharakussonneを動かせる端末だけ（押したときに網を読み込む）
   $("btnRead").hidden = !(window.DEEP_READ && LEVELS.deep && !off.deep);
   if (!$("btnRead").hidden && store.get("cc_read") === "1") setRead(true);
   if (store.get("cc_coach") !== null) $("fCoach").checked = store.get("cc_coach") === "1";

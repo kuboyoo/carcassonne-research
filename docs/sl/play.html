@@ -179,7 +179,7 @@
   #rpGraphWrap { position:relative; }
   #rpGraphWrap .lead { position:absolute; left:4px; font-size:12px; font-weight:600; line-height:1; pointer-events:none; opacity:.85; }
   #rpGraphWrap .up { top:3px; } #rpGraphWrap .dn { bottom:3px; }
-  /* AIの読み（Sharakusonneの網の予測。「読み」ボタンで出す） */
+  /* AIの読み（Sharakussonneの網の予測。「読み」ボタンで出す） */
   /* 勝率のバー（盤の上。lichess・chess.com の評価バーと同じ役割で、どちらが有利かを一目で。読みを出している間だけ） */
   #evalBar { flex:none; display:flex; align-items:center; gap:8px; padding:4px 12px; background:var(--panel); border-bottom:1px solid var(--line); font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; }
   #evalBar[hidden] { display:none; }
@@ -406,13 +406,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnHint" disabled title="Predogled, kam bi položila UI">Namig</button>
     <button id="btnBack" disabled title="Razveljavi svojo zadnjo potezo in odgovor UI">Razveljavi</button>
   </span><button type="button" id="btnRematchBar" hidden title="Enak vrstni red ploščic: z UI zamenjajte prvega in drugega igralca ter igrajte znova"><span aria-hidden="true">🔁</span> Revanša, iste ploščice, zamenjana sedeža</button><button type="button" id="btnEndOpen" class="primary" hidden>Rezultat in naslednja igra</button></div>
-  <div id="evalBar" hidden title="Možnost zmage po Sharakusonne (levo: vi, desno: UI)"><span id="ebMe"></span><span id="ebTag"></span><div class="tr" role="img" id="ebTrack"><div id="ebFill"></div><i></i></div><span id="ebAi"></span></div>
+  <div id="evalBar" hidden title="Možnost zmage po Sharakussonne (levo: vi, desno: UI)"><span id="ebMe"></span><span id="ebTag"></span><div class="tr" role="img" id="ebTrack"><div id="ebFill"></div><i></i></div><span id="ebAi"></span></div>
   <canvas id="board" dir="ltr"></canvas>
   <div id="viewBtns">
     <button id="btnZoomIn" title="Povečaj" aria-label="Povečaj">+</button>
     <button id="btnZoomOut" title="Pomanjšaj" aria-label="Pomanjšaj">−</button>
     <button id="btnAreas" aria-pressed="false" title="Obarvaj vsako mesto, cesto, travnik ali samostan z možici v barvi lastnika">Območja</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Branje Sharakusonne (UI z globokim učenjem): možnost zmage, napovedana razlika in kdo bo verjetno dobil točke za vsako mesto, cesto, travnik in samostan">Branje</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Branje Sharakussonne (UI z globokim učenjem): možnost zmage, napovedana razlika in kdo bo verjetno dobil točke za vsako mesto, cesto, travnik in samostan">Branje</button>
     <button id="btnFit">Prilagodi ploščo</button>
   </div>
   <div id="pieceDock"></div>
@@ -453,15 +453,15 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </div>
   </div>
   <div id="readSec" hidden>
-    <div><b>Možnost zmage med partijo</b> (branje Sharakusonne)</div>
+    <div><b>Možnost zmage med partijo</b> (branje Sharakussonne)</div>
     <div id="readLine" aria-live="polite"></div>
-    <div id="readGraphWrap"><svg id="readGraph" viewBox="0 0 300 72" preserveAspectRatio="none" role="img" aria-label="Kako se je spreminjalo branje Sharakusonne"></svg><span class="lead up" id="readUp"></span><span class="lead dn" id="readDn"></span></div>
+    <div id="readGraphWrap"><svg id="readGraph" viewBox="0 0 300 72" preserveAspectRatio="none" role="img" aria-label="Kako se je spreminjalo branje Sharakussonne"></svg><span class="lead up" id="readUp"></span><span class="lead dn" id="readDn"></span></div>
     <div id="readAxis"><span>Poteza 1</span><span>pikčasta črta = 50 %</span><span id="readAxEnd"></span></div>
     <div id="readMove" aria-live="polite"></div>
     <div id="readSum"></div>
     <div id="readKey"></div>
     <details id="readHelp"><summary>Kako brati</summary>
-      <p>To Sharakusonne (UI z globokim učenjem) napove na prvi pogled iz trenutne plošče. Ne išče vnaprej, zato se lahko nekoliko razlikuje od tega, kako UI oceni poteze, ki jih dejansko igra.</p>
+      <p>To Sharakussonne (UI z globokim učenjem) napove na prvi pogled iz trenutne plošče. Ne išče vnaprej, zato se lahko nekoliko razlikuje od tega, kako UI oceni poteze, ki jih dejansko igra.</p>
       <p><b>Možnost zmage</b> pove, kako verjetno boste zmagali, če obe strani od tu naprej igrata dobro. <b>Napovedana razlika</b> je pričakovana razlika v točkah ob koncu igre, podobno kot štetje točk pri goju. Graf kaže, kako sta se spreminjali iz poteze v potezo.</p>
       <p><b>Barve na plošči</b> kažejo, kdo bo verjetno dobil točke za vsako mesto, cesto, travnik in samostan (kot ozemlje pri goju). Vaša barva ali barva UI pomeni tega igralca, rumena pomeni, da si ga delita, brez barve pa, da ga verjetno ne bo točkoval nihče. Temnejše pomeni bolj zanesljivo. Barva na elementu, kjer še ni možica, pomeni, da UI pričakuje, da ga bo nekdo zasedel pozneje.</p>
       <p>Primerjajte to s svojo presojo. Kjer ena poteza močno spremeni barve ali razliko, je bila ta poteza prelomna.</p>
@@ -487,9 +487,9 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div id="coachBox" hidden></div>
   <!-- priporočeno・Namigを出すAIの紹介（札の名前を見て気になったときに開く。2026-12 satou） -->
   <details id="aboutAi" hidden>
-    <summary>Kaj sta Sharakusonne in Koedo-kun?</summary>
-    <p><b>Sharakusonne</b>: UI, naučena z globokim spodbujevanim učenjem (nevronska mreža in iskanje naprej). Je najmočnejša UI na strani in za predlog preveri do 3200 različic na potezo. Deluje v brskalnikih z WebGPU.</p>
-    <p><b>Koedo-kun</b>: lastna UI strani z linearno oceno, naučeno z igro proti sebi (enako kot raven »Močna«). Predloge da, ko Sharakusonne na napravi ne deluje ali izračun spodleti.</p>
+    <summary>Kaj sta Sharakussonne in Koedo-kun?</summary>
+    <p><b>Sharakussonne</b>: UI, naučena z globokim spodbujevanim učenjem (nevronska mreža in iskanje naprej). Je najmočnejša UI na strani in za predlog preveri do 3200 različic na potezo. Deluje v brskalnikih z WebGPU.</p>
+    <p><b>Koedo-kun</b>: lastna UI strani z linearno oceno, naučeno z igro proti sebi (enako kot raven »Močna«). Predloge da, ko Sharakussonne na napravi ne deluje ali izračun spodleti.</p>
   </details>
   <div id="infoTabs" role="tablist">
     <button type="button" role="tab" id="tabLog" data-tab="log">Poteze</button>
@@ -600,9 +600,9 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <script src="play_features.js?v=9902783343"></script>
 <script src="tile_art.js?v=436151d265"></script>
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
-<script src="play_data.js?v=6707851f6c"></script>
+<script src="play_data.js?v=36679bdd49"></script>
 <script src="carcassonne_engine.js?v=11fe4fd458"></script>
-<script src="play_local.js?v=fc121465f4"></script>
+<script src="play_local.js?v=0f90811329"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -749,7 +749,7 @@ function tag(x, y, text, color, row = 0) {
 
 // priporočeno・Namigを出したAIの名前を札の下に出す（画面を見ただけでどのPoteza UIか分かるように。2026-12 satou）
 function coachByTag(c) {
-  if (c.by === "deep") tag(c.x, c.y, "Sharakusonne", COACH, 1);
+  if (c.by === "deep") tag(c.x, c.y, "Sharakussonne", COACH, 1);
   else if (c.by === "js") tag(c.x, c.y, "Koedo-kun", COACH, 1);
 }
 
@@ -987,7 +987,7 @@ function setAreas(on) {
   showAreas = on; $("btnAreas").setAttribute("aria-pressed", on ? "true" : "false");
   store.set("cc_areas", on ? "1" : "0"); requestDraw();
 }
-// ---------- AIの読み（Sharakusonneの網が見た局面。web/play_local.js の DEEP_READ、docs/PLAY_DEEP.md「AIの読み」） ----------
+// ---------- AIの読み（Sharakussonneの網が見た局面。web/play_local.js の DEEP_READ、docs/PLAY_DEEP.md「AIの読み」） ----------
 // 勝率・Napovedana razlika（囲碁の目数差にあたる）と、地物ごとに最後に誰が点を取りそうか（囲碁の地にあたる）を見せる。
 // 網がNapovedana razlika・帰属を出さないときは勝率だけを出す。公開ページだけの機能（ローカルサーバー版には DEEP_READ が無い）
 let showRead = false, readNow = null, readKeyNow = null, readCurve = [], readFeat = null;
@@ -1030,7 +1030,7 @@ function refreshRead() {
   const key = readKeyOf();
   if (key === readKeyNow) return renderRead();
   readKeyNow = key;
-  if (!readNow || readNow.key !== key) $("readLine").textContent = "Sharakusonne bere ploščo …";
+  if (!readNow || readNow.key !== key) $("readLine").textContent = "Sharakussonne bere ploščo …";
   window.DEEP_READ.now().then(r => {
     if (readKeyNow !== key) return;
     readNow = {key, read: r ? r.read : null};
@@ -1554,7 +1554,7 @@ function stopThinking() {
   thinkT0 = 0; clearInterval(thinkTimer); thinkTimer = null;
   $("boxAi").classList.remove("thinking");
 }
-// 公開ページの「Sharakusonne」の読み込み中の案内（web/play_local.js が知らせる。null で元の案内にNazaj）
+// 公開ページの「Sharakussonne」の読み込み中の案内（web/play_local.js が知らせる。null で元の案内にNazaj）
 let localStatus = null;
 window.onLocalStatus = t => {
   localStatus = t; if (busy) setHint(t || thinkingText());
@@ -2283,7 +2283,7 @@ async function replayOpen(record, ply) {
   catch (err) { alert("Zapisa partije ni bilo mogoče odpreti: " + err.message); if (keep) setState(keep); }
   busy = false; refresh();
 }
-// AI同士のPoteze（Potezeの ai_vs_ai。Sharakusonne同士の解説動画など）の再生では、Človek・AIでなく先手・後手と呼ぶ
+// AI同士のPoteze（Potezeの ai_vs_ai。Sharakussonne同士の解説動画など）の再生では、Človek・AIでなく先手・後手と呼ぶ
 function isAva() { return !!(G && G.replay && G.replay.ava); }
 function sideName(p) {
   if (isAva()) return p === 0 ? "Prvi (rdeči)" : "Drugi (modri)";
@@ -2344,7 +2344,7 @@ function replayNote(r) {
   if (a.loss < 1) return now + `Ta poteza (${who}): približno tako dobra kot najboljša poteza UI. Lepo.` + by;
   return now + `Ta poteza (${who}): po oceni UI približno ${a.loss.toFixed(0)} točk slabša od najboljše; ${ai}.` + by;
 }
-// 今の手の採点を頼む（Sharakusonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
+// 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
 async function replayAnalyze() {
   if (!G || !G.replay || !G.replay.ply || G.replay.analysis || !$("rpEval").checked) return;
   const ply = G.replay.ply;
@@ -2448,7 +2448,7 @@ async function init() {
   const lv = store.get("cc_level");
   $("fLevel").value = lv && LEVELS[lv] && !off[lv] ? lv : (LEVELS.greedy ? "greedy" : Object.keys(LEVELS)[0]);
   setAreas(store.get("cc_areas") === "1");
-  // 「読み」はSharakusonneを動かせる端末だけ（押したときに網を読み込む）
+  // 「読み」はSharakussonneを動かせる端末だけ（押したときに網を読み込む）
   $("btnRead").hidden = !(window.DEEP_READ && LEVELS.deep && !off.deep);
   if (!$("btnRead").hidden && store.get("cc_read") === "1") setRead(true);
   if (store.get("cc_coach") !== null) $("fCoach").checked = store.get("cc_coach") === "1";

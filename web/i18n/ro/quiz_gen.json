@@ -4,6 +4,6 @@
  "草原": "câmpie",
  "修道院": "mănăstire",
  "、{date} 採用": ", adoptat la {date}",
- "答えは、対戦ページの「最強」と同じシャラクソンヌ（{name}{when}）で確かめ直したものです。シャラクソンヌは点差ではなく勝つ見込みで考えるAIなので、選択肢ごとにその値も載せています。予想点差は、その前の探索のAIが見積もった値です。シャラクソンヌが別の手を選んだ問題は、見直すまで外しています。": "Răspunsurile au fost reverificate cu cel mai puternic AI de pe pagina de joc, Sharakusonne ({name}{when}), un AI cu învățare profundă care gândește în șanse de câștig, nu în puncte; estimarea lui apare la fiecare variantă. Diferențele de puncte prognozate provin de la AI-ul nostru anterior bazat pe căutare. Problemele la care Sharakusonne alege alt răspuns sunt scoase până la reanalizare.",
+ "答えは、対戦ページの「最強」と同じシャラクソンヌ（{name}{when}）で確かめ直したものです。シャラクソンヌは点差ではなく勝つ見込みで考えるAIなので、選択肢ごとにその値も載せています。予想点差は、その前の探索のAIが見積もった値です。シャラクソンヌが別の手を選んだ問題は、見直すまで外しています。": "Răspunsurile au fost reverificate cu cel mai puternic AI de pe pagina de joc, Sharakussonne ({name}{when}), un AI cu învățare profundă care gândește în șanse de câștig, nu în puncte; estimarea lui apare la fiecare variantă. Diferențele de puncte prognozate provin de la AI-ul nostru anterior bazat pe căutare. Problemele la care Sharakussonne alege alt răspuns sunt scoase până la reanalizare.",
  "答えと点差は、対戦ページと同じ最新のAI（{name}{when}）で確かめ直したものです。AIが強くなるたびに確かめ直し、答えが変わった問題は見直すまで外しています。": "Răspunsurile și diferențele de puncte au fost reverificate cu același AI, cel mai nou, ca pe pagina de joc ({name}{when}). Reverificăm de fiecare dată când AI-ul devine mai puternic, iar problemele al căror răspuns s-a schimbat sunt scoase până la reanalizare."
 }

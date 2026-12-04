@@ -3,5 +3,5 @@
  "、{date} 採用": ", kasutusel alates {date}",
  "標準（NNUE 風の評価つきの軽い探索。1手1秒ほど）": "Tavaline (kergem otsing NNUE-laadse hindamisega; umbes 1 s käigu kohta)",
  "やさしい（目先の点だけを見る練習相手）": "Lihtne (harjutusvastane, kes vaatab ainult kohe saadavaid punkte)",
- "最強: シャラクソンヌ（深層強化学習AI。WebGPU が必要、1手10秒以内）": "Kõige tugevam: Sharakusonne (sügava stiimulõppe TI; vajab WebGPU-d, alla 10 s käigu kohta)"
+ "最強: シャラクソンヌ（深層強化学習AI。WebGPU が必要、1手10秒以内）": "Kõige tugevam: Sharakussonne (sügava stiimulõppe TI; vajab WebGPU-d, alla 10 s käigu kohta)"
 }

@@ -203,7 +203,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <footer>
     Hodnocení AI je konečný bodový rozdíl (vy − soupeř), pokud zvolíte tento tah, jak ho odhadlo prohledávání stromu Monte Carlo s hodnoticí funkcí z tohoto projektu (asi 60 000 simulací na pozici).
     Předpokládá, že pořadí zbývajících karet není známé, takže skutečné partie se nemusí vyvíjet podle předpovědi AI. Rozdíl několika bodů berte jako „obojí je v pořádku“.
-    Odpovědi byly znovu ověřeny nejsilnější AI ze stránky pro hru, Sharakusonne (e9-h384-060000, nasazeno 2026-12-01) – AI s hlubokým učením, která uvažuje v šancích na výhru místo v bodech; její odhad je uveden u každé možnosti. Předpovězené rozdíly pocházejí z naší dřívější prohledávací AI. Úlohy, u nichž Sharakusonne volí jinou odpověď, jsou do kontroly vyřazeny.
+    Odpovědi byly znovu ověřeny nejsilnější AI ze stránky pro hru, Sharakussonne (e9-h384-060000, nasazeno 2026-12-01) – AI s hlubokým učením, která uvažuje v šancích na výhru místo v bodech; její odhad je uveden u každé možnosti. Předpovězené rozdíly pocházejí z naší dřívější prohledávací AI. Úlohy, u nichž Sharakussonne volí jinou odpověď, jsou do kontroly vyřazeny.
      Šance na výhru (a konečné bodové rozdíly) v koncovkách nejsou odhady AI: propočítali jsme všechna možná pořadí tažení zbývajících karet a všechny tahy obou hráčů až do konce hry (pořadí tažení není známé, takže každá zbývající karta má stejnou pravděpodobnost).
   </footer>
   <nav class="nextread" aria-label="Předchozí a další stránka"><a class="prev" href="ai_tips.html"><span class="k">Předchozí</span><span class="t">Lekce od AI</span><span class="d">Jak hraje silná AI, ověřeno čísly.</span></a><a class="next" href="../play.html"><span class="k">Další</span><span class="t">Hrát proti AI</span><span class="d">Zahrajte si proti silné AI přímo v prohlížeči.</span></a></nav>
@@ -680,7 +680,7 @@ function render() {
         ? `<small>Šance na výhru (propočteno do konce) <b>${Math.round(val(o))}%</b>${i === P.best ? " (nejlepší)" : ` (o ${Math.round(Math.abs(gap))} bodů méně než nejlepší)`}${i === ans ? " ← vaše odpověď" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`
         : `<small>Rozdíl předpovězený AI <b>${fmt(o.diff)}</b>${i === P.best ? " (nejlepší)" : ` (o ${Math.abs(gap).toFixed(1)} horší než nejlepší)`}${i === ans ? " ← vaše odpověď" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`;
       // 最強のAI（シャラクソンヌ）が見積もった勝つ見込み（scripts/recheck_puzzles.py --deep。答えもこのAIで確かめている）
-      if (o.ai_win != null) html += `<small>Odhad šance na výhru podle Sharakusonne <b>${Math.round(o.ai_win * 100)}%</b></small>`;
+      if (o.ai_win != null) html += `<small>Odhad šance na výhru podle Sharakussonne <b>${Math.round(o.ai_win * 100)}%</b></small>`;
       if (o.note) html += `<small>${o.note}</small>`;
     }
     t.innerHTML = html;

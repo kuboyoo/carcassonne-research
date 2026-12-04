@@ -3,5 +3,5 @@
  "、{date} 採用": ", prijatá {date}",
  "標準（NNUE 風の評価つきの軽い探索。1手1秒ほど）": "Štandardná (ľahšie prehľadávanie s hodnotením v štýle NNUE; asi 1 s na ťah)",
  "やさしい（目先の点だけを見る練習相手）": "Ľahká (cvičný súper, ktorý sleduje len okamžité body)",
- "最強: シャラクソンヌ（深層強化学習AI。WebGPU が必要、1手10秒以内）": "Najsilnejšia: Sharakusonne (AI s hlbokým učením posilňovaním; potrebuje WebGPU, do 10 s na ťah)"
+ "最強: シャラクソンヌ（深層強化学習AI。WebGPU が必要、1手10秒以内）": "Najsilnejšia: Sharakussonne (AI s hlbokým učením posilňovaním; potrebuje WebGPU, do 10 s na ťah)"
 }

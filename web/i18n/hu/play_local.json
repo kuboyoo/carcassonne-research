@@ -28,15 +28,15 @@
  "${k + 1}手目がルール上置けない手です": "A(z) ${k + 1}. lépés szabálytalan",
  "棋譜を開いていません": "Nincs megnyitott játszmalejegyzés",
  "人": "Ember",
- "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Sharakusonne betöltése… (${mb(p.loaded)} / ${mb(p.total)} MB)",
- "シャラクソンヌを準備しています…": "Sharakusonne előkészítése…",
- "シャラクソンヌを動かせませんでした:": "Sharakusonne nem indítható:",
+ "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Sharakussonne betöltése… (${mb(p.loaded)} / ${mb(p.total)} MB)",
+ "シャラクソンヌを準備しています…": "Sharakussonne előkészítése…",
+ "シャラクソンヌを動かせませんでした:": "Sharakussonne nem indítható:",
  "（この端末では使えません: WebGPU が必要です）": " (ezen az eszközön nem érhető el: WebGPU kell)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne ezen az eszközön nem érhető el (WebGPU kell)",
+ "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakussonne ezen az eszközön nem érhető el (WebGPU kell)",
  "先手（赤）": "Kezdő (piros)",
  "後手（青）": "Második (kék)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Az előre húzott lapka sehová sem illik, ezért eldobtuk és újat húztunk",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "A húzott lapka sehová sem illik, ezért eldobtuk és újat húztunk",
- "（おすすめ: シャラクソンヌ）": " (Sharakusonne javaslata)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (Koedo-kun javaslata, mert a Sharakusonne nem fut ezen az eszközön)"
+ "（おすすめ: シャラクソンヌ）": " (Sharakussonne javaslata)",
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (Koedo-kun javaslata, mert a Sharakussonne nem fut ezen az eszközön)"
 }

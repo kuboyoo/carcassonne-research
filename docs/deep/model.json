@@ -1,8 +1,8 @@
 {
- "name": "e9-h384-060000",
+ "name": "e12-h384-060000",
  "file": "model.onnx",
  "bytes": 28920424,
- "sha256": "b81046e5a5998e04d8f20d8fef2d345c0cae1cd85edc8e59cf9b482ecfdda889",
+ "sha256": "d2f050a83c28eb265fab42f618908238dabc8fc6249208e8019d59416bb0c618",
  "observation_version": 1,
  "observation_fingerprint": "17b91db71a60a30e",
  "model": {

@@ -203,7 +203,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <footer>
     DI įvertinimas – tai galutinis taškų skirtumas (jūs − varžovas), jei pasirinksite šį ėjimą, apskaičiuotas šio projekto Monte Karlo medžio paieška su įvertinimo funkcija (apie 60 000 simuliacijų pozicijai).
     Laikoma, kad likusių plytelių tvarka nežinoma, todėl tikros partijos gali klostytis ne taip, kaip numato DI. Kelių taškų skirtumą laikykite „abu variantai geri“.
-    Atsakymai dar kartą patikrinti su stipriausiu žaidimo puslapio DI Sharakusonne (e9-h384-060000, priimtas 2026-12-01) – giliojo mokymosi DI, kuris mąsto pergalės tikimybėmis, o ne taškais; prie kiekvieno varianto rodomas jo įvertis. Numatyti skirtumai gauti iš mūsų ankstesnio paieškos DI. Uždaviniai, kuriuose Sharakusonne renkasi kitą atsakymą, pašalinti, kol bus peržiūrėti.
+    Atsakymai dar kartą patikrinti su stipriausiu žaidimo puslapio DI Sharakussonne (e9-h384-060000, priimtas 2026-12-01) – giliojo mokymosi DI, kuris mąsto pergalės tikimybėmis, o ne taškais; prie kiekvieno varianto rodomas jo įvertis. Numatyti skirtumai gauti iš mūsų ankstesnio paieškos DI. Uždaviniai, kuriuose Sharakussonne renkasi kitą atsakymą, pašalinti, kol bus peržiūrėti.
      Endšpilio uždavinių pergalės tikimybės (ir galutiniai taškų skirtumai) nėra DI įverčiai: išskaičiavome visus būdus, kuriais gali būti ištrauktos likusios plytelės, ir visus abiejų žaidėjų ėjimus iki partijos pabaigos (traukimo tvarka nežinoma, todėl kiekviena likusi plytelė laikoma vienodai tikėtina).
   </footer>
   <nav class="nextread" aria-label="Ankstesnis ir kitas puslapis"><a class="prev" href="ai_tips.html"><span class="k">Atgal</span><span class="t">DI pamokos</span><span class="d">Kaip žaidžia stiprusis DI – patikrinta skaičiais.</span></a><a class="next" href="../play.html"><span class="k">Toliau</span><span class="t">Žaisti su DI</span><span class="d">Žaiskite su stipriuoju DI tiesiog naršyklėje.</span></a></nav>
@@ -680,7 +680,7 @@ function render() {
         ? `<small>Pergalės tikimybė (išskaičiuota iki galo) <b>${Math.round(val(o))}%</b>${i === P.best ? " (geriausias)" : ` (${Math.round(Math.abs(gap))} tšk. mažiau nei geriausias)`}${i === ans ? " ← jūsų atsakymas" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`
         : `<small>DI numatomas skirtumas <b>${fmt(o.diff)}</b>${i === P.best ? " (geriausias)" : ` (${Math.abs(gap).toFixed(1)} blogiau nei geriausias)`}${i === ans ? " ← jūsų atsakymas" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`;
       // 最強のAI（シャラクソンヌ）が見積もった勝つ見込み（scripts/recheck_puzzles.py --deep。答えもこのAIで確かめている）
-      if (o.ai_win != null) html += `<small>Sharakusonne įvertinta pergalės tikimybė <b>${Math.round(o.ai_win * 100)}%</b></small>`;
+      if (o.ai_win != null) html += `<small>Sharakussonne įvertinta pergalės tikimybė <b>${Math.round(o.ai_win * 100)}%</b></small>`;
       if (o.note) html += `<small>${o.note}</small>`;
     }
     t.innerHTML = html;

@@ -29,7 +29,7 @@ below follow the most common current Taiwanese board-game usage and are used eve
 | Red / Blue | 赤 / 青 | 紅方 / 藍方 | |
 | the strong AI | 強いAI | 強力AI | |
 | the greedy AI | 目先の点だけのAI | 只看眼前分數的AI | |
-| Sharakusonne | シャラクソンヌ | Sharakusonne | kept in Latin script, as instructed |
+| Sharakussonne | シャラクソンヌ | Sharakussonne | kept in Latin script, as instructed |
 | undo | 待った | 悔棋 | |
 | Reading (AI evaluation button) | 読み | 判讀 | |
 | komi | コミ | 貼目 | Go term in Taiwan |

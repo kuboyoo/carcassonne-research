@@ -167,3 +167,37 @@ def test_page_data_has_the_analyze_budget():
     """おすすめの手の探索の上限（回数・時間）が公開ページのデータにある。"""
     lv = play_data()["levels"]["deep"]["deep"]
     assert lv["analyzeSims"] == 3200 and 0 < lv["analyzeMs"] <= lv["maxMs"]
+
+
+def test_analyze_solves_the_last_three_tiles():
+    """山札の残りが3枚以下なら、おすすめの手は読み切りの最善手で、人の手と2手だけを勝つ確率つきで返す（docs/PLAY_DEEP.md）。"""
+    res = run_js({"cmd": "solve", "seeds": [5, 6, 7], "left": [0, 1, 2, 3]})
+    assert len(res["cases"]) >= 6 and {c["left"] for c in res["cases"]} >= {1, 2, 3}
+    for c in res["cases"]:
+        assert c["exact"] and not c["offExact"] and c["legalBest"]
+        assert c["bestWin"] == c["maxWin"]
+        assert c["hintN"] == 1 and c["n"] in (1, 2)  # 人の手が最善手そのものなら1手だけ
+        assert c["mineWin"] == c["minWin"] and (c["n"] == 2 or c["minWin"] == c["maxWin"])
+        assert c["diff"] == [50 * w for w in [c["bestWin"], c["mineWin"]][: c["n"]]]
+        assert c["keys"] == ["cell", "diff", "exact", "g", "piece", "visits", "win"]
+        # 時間切れなら読み切りの手を返さず、探索で出す（人の手だけ時間切れでも、物差しを混ぜない）
+        assert not c["timedOut"]["best"]["exact"] and c["timedOut"]["best"]["finite"]
+        assert c["timedOut"]["mine"]["finite"] and c["timedOut"]["mine"]["exact"] == (
+            not c["twoSolves"]
+        )
+    assert any(c["twoSolves"] for c in res["cases"])
+
+
+def test_page_data_has_the_solve_budget():
+    """おすすめの手の読み切りの上限（1回1秒）が公開ページのデータにある。"""
+    assert play_data()["levels"]["deep"]["deep"]["solveMs"] == 1000
+
+
+def test_the_page_passes_the_played_move_to_the_worker_and_reads_the_model_by_its_hash():
+    """採点では人の手を Worker に渡す（渡さないと読み切りの損が出ない）。網の URL は中身ごとに変わる（差し替えたあと、ブラウザに残った前の網を読まない）。"""
+    assert "played: job.played || null" in (ROOT / "web" / "play_local.js").read_text(
+        encoding="utf-8"
+    )
+    assert "${model.file}?v=${model.sha256.slice(0, 16)}" in (
+        ROOT / "web" / "deep" / "deep_worker.js"
+    ).read_text(encoding="utf-8")

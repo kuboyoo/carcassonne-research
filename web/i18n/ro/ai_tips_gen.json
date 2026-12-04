@@ -22,7 +22,7 @@
  "何": "multe",
  "、{date} 採用": ", adoptat la {date}",
  "最強設定のAI": "nivelul cel mai puternic al AI-ului",
- "シャラクソンヌ": "Sharakusonne",
+ "シャラクソンヌ": "Sharakussonne",
  "学習した評価関数＋モンテカルロ木探索12000回＋10手の先読み＋自分の次の手まで読む選び直し": "o funcție de evaluare învățată + 12.000 de simulări de căutare Monte Carlo în arbore + anticipare pe 10 mutări + o verificare finală a celor mai buni candidați, care citește cel mai bun răspuns al adversarului și propria mutare următoare, mediată pe plăcuțele care pot fi trase",
  "手持ちミープル数の推移": "Omuleți în rezervă pe parcursul partidei",
  "山札の残り枚数（左が序盤）": "Plăcuțe rămase în sac (deschiderea în stânga)",

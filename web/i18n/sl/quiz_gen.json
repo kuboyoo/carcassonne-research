@@ -4,6 +4,6 @@
  "草原": "travnik",
  "修道院": "samostan",
  "、{date} 採用": ", sprejeta {date}",
- "答えは、対戦ページの「最強」と同じシャラクソンヌ（{name}{when}）で確かめ直したものです。シャラクソンヌは点差ではなく勝つ見込みで考えるAIなので、選択肢ごとにその値も載せています。予想点差は、その前の探索のAIが見積もった値です。シャラクソンヌが別の手を選んだ問題は、見直すまで外しています。": "Odgovore smo ponovno preverili z najmočnejšo UI s strani za igro, Sharakusonne ({name}{when}) – UI z globokim učenjem, ki razmišlja v možnostih za zmago, ne v točkah; njena ocena je navedena pri vsaki možnosti. Predvidene razlike v točkah so od naše prejšnje iskalne UI. Naloge, pri katerih Sharakusonne izbere drug odgovor, so umaknjene do pregleda.",
+ "答えは、対戦ページの「最強」と同じシャラクソンヌ（{name}{when}）で確かめ直したものです。シャラクソンヌは点差ではなく勝つ見込みで考えるAIなので、選択肢ごとにその値も載せています。予想点差は、その前の探索のAIが見積もった値です。シャラクソンヌが別の手を選んだ問題は、見直すまで外しています。": "Odgovore smo ponovno preverili z najmočnejšo UI s strani za igro, Sharakussonne ({name}{when}) – UI z globokim učenjem, ki razmišlja v možnostih za zmago, ne v točkah; njena ocena je navedena pri vsaki možnosti. Predvidene razlike v točkah so od naše prejšnje iskalne UI. Naloge, pri katerih Sharakussonne izbere drug odgovor, so umaknjene do pregleda.",
  "答えと点差は、対戦ページと同じ最新のAI（{name}{when}）で確かめ直したものです。AIが強くなるたびに確かめ直し、答えが変わった問題は見直すまで外しています。": "Odgovore in razlike v točkah smo ponovno preverili z isto najnovejšo UI kot na strani za igro ({name}{when}). Preverimo jih vsakič, ko se UI okrepi, naloge s spremenjenim odgovorom pa umaknemo do pregleda."
 }

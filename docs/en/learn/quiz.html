@@ -203,7 +203,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <footer>
     The AI's evaluation is the final point difference (you − opponent) if you choose this move, as estimated by this project's Monte Carlo tree search with an evaluation function (about 60,000 simulations per position).
     It assumes the order of the remaining tiles is unknown, so real games may not go as the AI predicts. Treat a gap of a few points as “both are fine”.
-    The answers were rechecked with the strongest AI on the play page, Sharakusonne (e9-h384-060000, adopted 2026-12-01), a deep-learning AI that thinks in chances to win rather than points; its estimate is shown for each option. The predicted margins are from our earlier search AI. Problems where Sharakusonne picks another answer are removed until reviewed.
+    The answers were rechecked with the strongest AI on the play page, Sharakussonne (e9-h384-060000, adopted 2026-12-01), a deep-learning AI that thinks in chances to win rather than points; its estimate is shown for each option. The predicted margins are from our earlier search AI. Problems where Sharakussonne picks another answer are removed until reviewed.
      The chances to win (and final point gaps) in the endgame problems are not AI estimates: we solved every way the remaining tiles can be drawn and every move by both players to the end of the game (the draw order is unknown, so each remaining tile is treated as equally likely).
   </footer>
   <nav class="nextread" aria-label="Previous and next pages"><a class="prev" href="ai_tips.html"><span class="k">Previous</span><span class="t">Lessons from the AI</span><span class="d">How the strong AI plays, checked with numbers.</span></a><a class="next" href="../play.html"><span class="k">Next</span><span class="t">Play the AI</span><span class="d">Play the strong AI right in your browser.</span></a></nav>
@@ -680,7 +680,7 @@ function render() {
         ? `<small>Chance to win (solved to the end) <b>${Math.round(val(o))}%</b>${i === P.best ? " (best)" : ` (${Math.round(Math.abs(gap))} points lower than best)`}${i === ans ? " ← your answer" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`
         : `<small>AI's predicted margin <b>${fmt(o.diff)}</b>${i === P.best ? " (best)" : ` (${Math.abs(gap).toFixed(1)} worse than best)`}${i === ans ? " ← your answer" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`;
       // 最強のAI（シャラクソンヌ）が見積もった勝つ見込み（scripts/recheck_puzzles.py --deep。答えもこのAIで確かめている）
-      if (o.ai_win != null) html += `<small>Sharakusonne's estimated chance to win <b>${Math.round(o.ai_win * 100)}%</b></small>`;
+      if (o.ai_win != null) html += `<small>Sharakussonne's estimated chance to win <b>${Math.round(o.ai_win * 100)}%</b></small>`;
       if (o.note) html += `<small>${o.note}</small>`;
     }
     t.innerHTML = html;

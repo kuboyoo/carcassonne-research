@@ -245,7 +245,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <header class="hero">
   <span class="eyebrow">Carcassonne · Juego básico · Dos jugadores</span>
   <h1>Dónde coloca una IA fuerte <span class="accent">sus piezas</span></h1>
-  <p class="lede">Hicimos que la IA más fuerte disponible hoy (Sharakusonne e9-h384-060000, adoptada el 2026-12-01; la misma IA que "La más fuerte" de la página de juego) jugara 1191 partidas contra sí misma y registramos cada jugada. Para comparar usamos "una IA que solo elige la jugada que más puntos da en este turno" (la IA de puntos inmediatos de abajo). La IA fuerte eligió la misma jugada que la IA de puntos inmediatos solo el 16% de las veces. El otro 84% de las jugadas está lleno de consejos que un principiante puede copiar.</p>
+  <p class="lede">Hicimos que la IA más fuerte disponible hoy (Sharakussonne e9-h384-060000, adoptada el 2026-12-01; la misma IA que "La más fuerte" de la página de juego) jugara 1191 partidas contra sí misma y registramos cada jugada. Para comparar usamos "una IA que solo elige la jugada que más puntos da en este turno" (la IA de puntos inmediatos de abajo). La IA fuerte eligió la misma jugada que la IA de puntos inmediatos solo el 16% de las veces. El otro 84% de las jugadas está lleno de consejos que un principiante puede copiar.</p>
   <ul class="method">
     <li>IA fuerte contra sí misma: <b>1191</b> partidas</li>
     <li>IA de puntos inmediatos contra sí misma: <b>200</b> partidas</li>
@@ -288,7 +288,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 </section>
 
 <aside class="note"><details class="umore ufold"><summary><span class="h2">Sobre los números de esta página</span></summary><div class="in"><ul>
-    <li>La IA fuerte es la misma IA que "La más fuerte" de la página de juego (Sharakusonne e9-h384-060000, adoptada el 2026-12-01: una IA de aprendizaje profundo creada por kuboyoo: una red Transformer que da una política y un valor + búsqueda, al estilo AlphaZero. Los registros de aquí vienen de sus partidas contra sí misma para reentrenarla (800 o 160 simulaciones de búsqueda por jugada, con algo de variedad en las 12 primeras jugadas)). Cada vez que la IA mejora, volvemos a jugar las partidas y regeneramos los números y diagramas de esta página. Puede tener hábitos distintos de los de los jugadores humanos fuertes.</li>
+    <li>La IA fuerte es la misma IA que "La más fuerte" de la página de juego (Sharakussonne e9-h384-060000, adoptada el 2026-12-01: una IA de aprendizaje profundo creada por kuboyoo: una red Transformer que da una política y un valor + búsqueda, al estilo AlphaZero. Los registros de aquí vienen de sus partidas contra sí misma para reentrenarla (800 o 160 simulaciones de búsqueda por jugada, con algo de variedad en las 12 primeras jugadas)). Cada vez que la IA mejora, volvemos a jugar las partidas y regeneramos los números y diagramas de esta página. Puede tener hábitos distintos de los de los jugadores humanos fuertes.</li>
     <li>Con solo 1191 partidas de la IA fuerte, las diferencias de pocos puntos porcentuales están dentro del margen de error. Esta página solo trata tendencias con diferencias grandes.</li>
     <li>Reglas: juego básico, dos jugadores, los granjeros puntúan 3 puntos por ciudad completada (3.ª edición).</li>
     <li>Para reproducirlo: registra con <code>scripts/record_habits.py</code>, agrega con <code>scripts/summarize_habits.py</code> y genera esta página con <code>scripts/pick_examples.py</code> y <code>scripts/build_tips_page.py</code>.</li>

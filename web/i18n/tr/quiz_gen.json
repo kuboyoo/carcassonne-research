@@ -4,6 +4,6 @@
  "草原": "tarla",
  "修道院": "manastır",
  "、{date} 採用": ", {date} tarihinde benimsendi",
- "答えは、対戦ページの「最強」と同じシャラクソンヌ（{name}{when}）で確かめ直したものです。シャラクソンヌは点差ではなく勝つ見込みで考えるAIなので、選択肢ごとにその値も載せています。予想点差は、その前の探索のAIが見積もった値です。シャラクソンヌが別の手を選んだ問題は、見直すまで外しています。": "Cevaplar, oyun sayfasındaki en güçlü YZ Sharakusonne ({name}{when}) ile yeniden doğrulandı. Sharakusonne puan yerine kazanma şansıyla düşünen bir derin öğrenme YZ’sidir; her seçenek için onun tahmini de gösterilir. Beklenen puan farkları önceki arama YZ’mizden gelir. Sharakusonne’un başka bir hamle seçtiği sorular, gözden geçirilene kadar kaldırılmıştır.",
+ "答えは、対戦ページの「最強」と同じシャラクソンヌ（{name}{when}）で確かめ直したものです。シャラクソンヌは点差ではなく勝つ見込みで考えるAIなので、選択肢ごとにその値も載せています。予想点差は、その前の探索のAIが見積もった値です。シャラクソンヌが別の手を選んだ問題は、見直すまで外しています。": "Cevaplar, oyun sayfasındaki en güçlü YZ Sharakussonne ({name}{when}) ile yeniden doğrulandı. Sharakussonne puan yerine kazanma şansıyla düşünen bir derin öğrenme YZ’sidir; her seçenek için onun tahmini de gösterilir. Beklenen puan farkları önceki arama YZ’mizden gelir. Sharakussonne’un başka bir hamle seçtiği sorular, gözden geçirilene kadar kaldırılmıştır.",
  "答えと点差は、対戦ページと同じ最新のAI（{name}{when}）で確かめ直したものです。AIが強くなるたびに確かめ直し、答えが変わった問題は見直すまで外しています。": "Cevaplar ve puan farkları, oyun sayfasındakiyle aynı en yeni YZ ({name}{when}) ile yeniden doğrulandı. YZ her güçlendiğinde yeniden kontrol ediyoruz; cevabı değişen sorular gözden geçirilene kadar kaldırılmıştır."
 }

@@ -179,8 +179,8 @@
     if (!root.onLocalStatus) return;
     const mb = n => (n / 1e6).toFixed(0);
     if (p.stage === "ready") root.onLocalStatus(null);
-    else if (p.stage === "model") root.onLocalStatus(`Φόρτωση Sharakusonne… (${mb(p.loaded)} / ${mb(p.total)} MB)`);
-    else root.onLocalStatus("Προετοιμασία Sharakusonne…");
+    else if (p.stage === "model") root.onLocalStatus(`Φόρτωση Sharakussonne… (${mb(p.loaded)} / ${mb(p.total)} MB)`);
+    else root.onLocalStatus("Προετοιμασία Sharakussonne…");
   }
   // job.kind は "move"（AIの手）か "read"（局面の読み。下の「AIの読み」）。結果は deep_worker.js の result
   function deepCompute(job, retried = false) {
@@ -188,7 +188,7 @@
       if (!deepWorker) deepWorker = startDeepWorker(DATA.levels.deep.deep.base);
       const id = ++deepId;
       deepJobs.set(id, { job, retried, resolve, reject });
-      deepWorker.postMessage({ id, kind: job.kind, deck: job.deck, history: job.history, seed: job.seed, after: !!job.after });
+      deepWorker.postMessage({ id, kind: job.kind, deck: job.deck, history: job.history, seed: job.seed, after: !!job.after, played: job.played || null });
     });
   }
   function startDeepWorker(base) {
@@ -202,7 +202,7 @@
       const pend = Array.from(deepJobs.values());
       deepJobs.clear();
       for (const j of pend) {
-        if (j.retried) j.reject(new Error("Η Sharakusonne δεν μπόρεσε να εκτελεστεί: " + detail));
+        if (j.retried) j.reject(new Error("Η Sharakussonne δεν μπόρεσε να εκτελεστεί: " + detail));
         else deepCompute(j.job, true).then(j.resolve, j.reject);
       }
     };
@@ -220,8 +220,8 @@
 
   // おすすめの手を出したAIの名前（候補手の by。古い保存の手には無いので空）
   function byText(b) {
-    if (b.by === "deep") return " (πρόταση του Sharakusonne)";
-    if (b.by === "js") return " (πρόταση του Κοέντο-κουν, επειδή το Sharakusonne δεν τρέχει σε αυτή τη συσκευή)";
+    if (b.by === "deep") return " (πρόταση του Sharakussonne)";
+    if (b.by === "js") return " (πρόταση του Κοέντο-κουν, επειδή το Sharakussonne δεν τρέχει σε αυτή τη συσκευή)";
     return "";
   }
   function coachText(c) {
@@ -288,7 +288,7 @@
       this.last_coach = null;
       this.hint = null;
       // コーチの解析（置く前の局面）とAIの返し手を同時に計算し始める
-      const coachJob = this.coach ? compute({ kind: "analyze", deck: this.deck, history: this.history, seed: this.seed * 1000 + this.history.length }) : null;
+      const coachJob = this.coach ? compute({ kind: "analyze", deck: this.deck, history: this.history, played: [cell, g, p], seed: this.seed * 1000 + this.history.length }) : null;
       this.play(cell, g, p);
       saveLive(this);  // AIが考えている間に閉じられても、自分の手は残す
       const aiJob = this.startAiJob();
@@ -469,7 +469,7 @@
       ply = ply | 0;
       if (ply < 1 || ply > this.plays.length || this.analysis[ply]) return;
       const [cell, g, piece] = this.plays[ply - 1];
-      const opts = await compute({ kind: "analyze", deck: this.deck, history: this.plays.slice(0, ply - 1), seed: 7000 + ply });
+      const opts = await compute({ kind: "analyze", deck: this.deck, history: this.plays.slice(0, ply - 1), played: [cell, g, piece], seed: 7000 + ply });
       const best = opts[0], mine = opts.find(o => o.cell === cell && o.g === g && o.piece === piece);
       const S = eng.newGame(this.deck);
       for (const m of this.plays.slice(0, ply - 1)) eng.applyMove(S, m[0], m[1], m[2]);
@@ -625,7 +625,7 @@
     }
     if (path === "/api/new") {
       if (!DATA.levels[body.level]) throw new Error("Άγνωστη δύναμη");
-      if (DATA.levels[body.level].deep && !(await deepSupport())) throw new Error("Η Sharakusonne δεν είναι διαθέσιμη σε αυτή τη συσκευή (χρειάζεται WebGPU)");
+      if (DATA.levels[body.level].deep && !(await deepSupport())) throw new Error("Η Sharakussonne δεν είναι διαθέσιμη σε αυτή τη συσκευή (χρειάζεται WebGPU)");
       game = new LocalGame(Number(body.seed), Number(body.human_seat), body.level, String(body.name || "").slice(0, 40), !!body.coach, Array.isArray(body.deck) ? body.deck : null);
       await game.advanceAi();
       saveLive(game);

@@ -204,7 +204,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     AI의 평가는 이 프로젝트의 평가 함수를 쓴 몬테카를로 트리 탐색(상황 하나당 약 6만 회 탐색)이 추정한
     “이 수를 골랐을 때의 최종 점수 차(나 − 상대)”입니다. 타일 더미의 순서는 모른다는 전제로 계산하므로,
     실제 대국에서는 AI의 예상대로 되지 않을 수도 있습니다. 몇 점 차이는 “둘 다 나쁘지 않다” 정도로 받아들여 주세요.
-    정답은 대전 페이지의 “최강”과 같은 Sharakusonne(e9-h384-060000, 2026-12-01 채택)로 다시 확인한 것입니다. Sharakusonne는 점수 차가 아니라 이길 가능성으로 생각하는 AI이므로, 선택지마다 그 값도 실었습니다. 예상 점수 차는 그 이전의 탐색 AI가 추정한 값입니다. Sharakusonne가 다른 수를 고른 문제는 재검토할 때까지 빼 두었습니다.
+    정답은 대전 페이지의 “최강”과 같은 Sharakussonne(e9-h384-060000, 2026-12-01 채택)로 다시 확인한 것입니다. Sharakussonne는 점수 차가 아니라 이길 가능성으로 생각하는 AI이므로, 선택지마다 그 값도 실었습니다. 예상 점수 차는 그 이전의 탐색 AI가 추정한 값입니다. Sharakussonne가 다른 수를 고른 문제는 재검토할 때까지 빼 두었습니다.
      종반편의 이길 확률(과 최종 점수 차)은 AI의 예상이 아니라, 남은 타일의 모든 뽑는 순서와 양쪽의 모든 수를 끝까지 완전 탐색한 값입니다(타일 더미의 순서는 모르므로 남은 타일은 모두 같은 확률로 나온다고 보고 계산).
   </footer>
   <nav class="nextread" aria-label="이전·다음 페이지"><a class="prev" href="ai_tips.html"><span class="k">이전</span><span class="t">강한 AI의 요령</span><span class="d">강한 AI의 플레이를 숫자로 확인한 요령.</span></a><a class="next" href="../play.html"><span class="k">다음</span><span class="t">AI와 대전</span><span class="d">브라우저에서 바로 강한 AI와 대전합니다.</span></a></nav>
@@ -681,7 +681,7 @@ function render() {
         ? `<small>이길 확률(끝까지 완전 탐색) <b>${Math.round(val(o))}%</b>${i === P.best ? " (최선)" : ` (최선보다 ${Math.round(Math.abs(gap))}%p 낮음)`}${i === ans ? " ← 내 답" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`
         : `<small>AI의 예상 점수 차 <b>${fmt(o.diff)}</b>${i === P.best ? " (최선)" : ` (최선보다 ${Math.abs(gap).toFixed(1)}점 손해)`}${i === ans ? " ← 내 답" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`;
       // 最強のAI（シャラクソンヌ）が見積もった勝つ見込み（scripts/recheck_puzzles.py --deep。答えもこのAIで確かめている）
-      if (o.ai_win != null) html += `<small>Sharakusonne의 승리 예상 <b>${Math.round(o.ai_win * 100)}%</b></small>`;
+      if (o.ai_win != null) html += `<small>Sharakussonne의 승리 예상 <b>${Math.round(o.ai_win * 100)}%</b></small>`;
       if (o.note) html += `<small>${o.note}</small>`;
     }
     t.innerHTML = html;

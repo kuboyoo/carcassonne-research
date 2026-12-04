@@ -12,7 +12,7 @@
   {"id": "lose-big", "theme": ["#ebe6f5", "#5b3fa0"], "ja": ["完敗…", "AIの壁は厚かった"], "en": ["Crushed…", "The AI was too strong this time"]}
  ],
  "levels": [
-  {"id": "deep", "stars": 4, "ja": "最強AI「シャラクソンヌ」", "en": "Strongest AI \"Sharakusonne\""},
+  {"id": "deep", "stars": 4, "ja": "最強AI「シャラクソンヌ」", "en": "Strongest AI \"Sharakussonne\""},
   {"id": "strong", "stars": 3, "ja": "強いAI", "en": "Strong AI"},
   {"id": "standard", "stars": 2, "ja": "標準のAI", "en": "Standard AI"},
   {"id": "greedy", "stars": 1, "ja": "やさしいAI", "en": "Easy AI"}

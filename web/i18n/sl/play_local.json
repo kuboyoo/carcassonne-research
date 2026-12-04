@@ -28,15 +28,15 @@
  "${k + 1}手目がルール上置けない手です": "Poteza ${k + 1} ni veljavna",
  "棋譜を開いていません": "Noben zapis igre ni odprt",
  "人": "Človek",
- "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Nalagam Sharakusonne … (${mb(p.loaded)} / ${mb(p.total)} MB)",
- "シャラクソンヌを準備しています…": "Pripravljam Sharakusonne …",
- "シャラクソンヌを動かせませんでした:": "Sharakusonne ni bilo mogoče zagnati:",
+ "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Nalagam Sharakussonne … (${mb(p.loaded)} / ${mb(p.total)} MB)",
+ "シャラクソンヌを準備しています…": "Pripravljam Sharakussonne …",
+ "シャラクソンヌを動かせませんでした:": "Sharakussonne ni bilo mogoče zagnati:",
  "（この端末では使えません: WebGPU が必要です）": " (na tej napravi ni na voljo: potrebuje WebGPU)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne na tej napravi ni na voljo (potrebuje WebGPU)",
+ "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakussonne na tej napravi ni na voljo (potrebuje WebGPU)",
  "先手（赤）": "Prvi (rdeči)",
  "後手（青）": "Drugi (modri)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Vnaprej izvlečene ploščice ni mogoče nikamor položiti, zato je bila zavržena in izvlečena nova",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "Izvlečene ploščice ni mogoče nikamor položiti, zato je bila zavržena in izvlečena nova",
- "（おすすめ: シャラクソンヌ）": " (predlog Sharakusonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (predlog Koedo-kun, ker Sharakusonne na tej napravi ne deluje)"
+ "（おすすめ: シャラクソンヌ）": " (predlog Sharakussonne)",
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (predlog Koedo-kun, ker Sharakussonne na tej napravi ne deluje)"
 }

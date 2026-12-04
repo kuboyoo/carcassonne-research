@@ -203,7 +203,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <footer>
     YZ’nin değerlendirmesi, bu hamleyi seçerseniz oluşacak son puan farkıdır (siz − rakip); bu projenin değerlendirme fonksiyonlu Monte Carlo ağaç aramasıyla (pozisyon başına yaklaşık 60.000 simülasyon) tahmin edilir.
     Kalan karoların sırasının bilinmediği varsayılır, bu yüzden gerçek oyunlar YZ’nin tahmin ettiği gibi gitmeyebilir. Birkaç puanlık farkı “ikisi de iyi” diye yorumlayın.
-    Cevaplar, oyun sayfasındaki en güçlü YZ Sharakusonne (e9-h384-060000, 2026-12-01 tarihinde benimsendi) ile yeniden doğrulandı. Sharakusonne puan yerine kazanma şansıyla düşünen bir derin öğrenme YZ’sidir; her seçenek için onun tahmini de gösterilir. Beklenen puan farkları önceki arama YZ’mizden gelir. Sharakusonne’un başka bir hamle seçtiği sorular, gözden geçirilene kadar kaldırılmıştır.
+    Cevaplar, oyun sayfasındaki en güçlü YZ Sharakussonne (e9-h384-060000, 2026-12-01 tarihinde benimsendi) ile yeniden doğrulandı. Sharakussonne puan yerine kazanma şansıyla düşünen bir derin öğrenme YZ’sidir; her seçenek için onun tahmini de gösterilir. Beklenen puan farkları önceki arama YZ’mizden gelir. Sharakussonne’un başka bir hamle seçtiği sorular, gözden geçirilene kadar kaldırılmıştır.
      Oyun sonu sorularındaki kazanma şansları (ve son puan farkları) YZ tahmini değildir: kalan karoların çekilebileceği her sırayı ve iki oyuncunun her hamlesini oyunun sonuna kadar çözdük (çekiliş sırası bilinmediği için kalan her karo eşit olasılıklı sayılır).
   </footer>
   <nav class="nextread" aria-label="Önceki ve sonraki sayfalar"><a class="prev" href="ai_tips.html"><span class="k">Önceki</span><span class="t">YZ’den dersler</span><span class="d">Güçlü YZ’nin oyun tarzı, rakamlarla doğrulanmış olarak.</span></a><a class="next" href="../play.html"><span class="k">Sonraki</span><span class="t">YZ’ye karşı oyna</span><span class="d">Güçlü YZ’ye doğrudan tarayıcınızda karşı oynayın.</span></a></nav>
@@ -680,7 +680,7 @@ function render() {
         ? `<small>Kazanma şansı (sonuna kadar çözüldü) <b>${Math.round(val(o))}%</b>${i === P.best ? " (en iyi)" : ` (en iyiden ${Math.round(Math.abs(gap))} puan düşük)`}${i === ans ? " ← cevabınız" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`
         : `<small>YZ’nin beklediği fark <b>${fmt(o.diff)}</b>${i === P.best ? " (en iyi)" : ` (en iyiden ${Math.abs(gap).toFixed(1)} kötü)`}${i === ans ? " ← cevabınız" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`;
       // 最強のAI（シャラクソンヌ）が見積もった勝つ見込み（scripts/recheck_puzzles.py --deep。答えもこのAIで確かめている）
-      if (o.ai_win != null) html += `<small>Sharakusonne’un tahmini kazanma şansı <b>${Math.round(o.ai_win * 100)}%</b></small>`;
+      if (o.ai_win != null) html += `<small>Sharakussonne’un tahmini kazanma şansı <b>${Math.round(o.ai_win * 100)}%</b></small>`;
       if (o.note) html += `<small>${o.note}</small>`;
     }
     t.innerHTML = html;

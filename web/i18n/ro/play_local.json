@@ -28,15 +28,15 @@
  "${k + 1}手目がルール上置けない手です": "Mutarea ${k + 1} nu este permisă",
  "棋譜を開いていません": "Nicio înregistrare de partidă deschisă",
  "人": "Om",
- "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Se încarcă Sharakusonne… (${mb(p.loaded)} / ${mb(p.total)} MB)",
- "シャラクソンヌを準備しています…": "Se pregătește Sharakusonne…",
- "シャラクソンヌを動かせませんでした:": "Nu s-a putut rula Sharakusonne:",
+ "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Se încarcă Sharakussonne… (${mb(p.loaded)} / ${mb(p.total)} MB)",
+ "シャラクソンヌを準備しています…": "Se pregătește Sharakussonne…",
+ "シャラクソンヌを動かせませんでした:": "Nu s-a putut rula Sharakussonne:",
  "（この端末では使えません: WebGPU が必要です）": " (indisponibil pe acest dispozitiv: necesită WebGPU)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne nu este disponibil pe acest dispozitiv (necesită WebGPU)",
+ "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakussonne nu este disponibil pe acest dispozitiv (necesită WebGPU)",
  "先手（赤）": "Primul (roșu)",
  "後手（青）": "Al doilea (albastru)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Plăcuța trasă în avans nu se potrivește nicăieri, așa că a fost aruncată și s-a tras alta",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "Plăcuța trasă nu se potrivește nicăieri, așa că a fost aruncată și s-a tras alta",
- "（おすすめ: シャラクソンヌ）": " (sugestia lui Sharakusonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (sugestia lui Koedo-kun, deoarece Sharakusonne nu rulează pe acest dispozitiv)"
+ "（おすすめ: シャラクソンヌ）": " (sugestia lui Sharakussonne)",
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (sugestia lui Koedo-kun, deoarece Sharakussonne nu rulează pe acest dispozitiv)"
 }

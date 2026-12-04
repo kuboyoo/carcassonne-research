@@ -188,7 +188,7 @@
       if (!deepWorker) deepWorker = startDeepWorker(DATA.levels.deep.deep.base);
       const id = ++deepId;
       deepJobs.set(id, { job, retried, resolve, reject });
-      deepWorker.postMessage({ id, kind: job.kind, deck: job.deck, history: job.history, seed: job.seed, after: !!job.after });
+      deepWorker.postMessage({ id, kind: job.kind, deck: job.deck, history: job.history, seed: job.seed, after: !!job.after, played: job.played || null });
     });
   }
   function startDeepWorker(base) {
@@ -288,7 +288,7 @@
       this.last_coach = null;
       this.hint = null;
       // コーチの解析（置く前の局面）とAIの返し手を同時に計算し始める
-      const coachJob = this.coach ? compute({ kind: "analyze", deck: this.deck, history: this.history, seed: this.seed * 1000 + this.history.length }) : null;
+      const coachJob = this.coach ? compute({ kind: "analyze", deck: this.deck, history: this.history, played: [cell, g, p], seed: this.seed * 1000 + this.history.length }) : null;
       this.play(cell, g, p);
       saveLive(this);  // AIが考えている間に閉じられても、自分の手は残す
       const aiJob = this.startAiJob();
@@ -469,7 +469,7 @@
       ply = ply | 0;
       if (ply < 1 || ply > this.plays.length || this.analysis[ply]) return;
       const [cell, g, piece] = this.plays[ply - 1];
-      const opts = await compute({ kind: "analyze", deck: this.deck, history: this.plays.slice(0, ply - 1), seed: 7000 + ply });
+      const opts = await compute({ kind: "analyze", deck: this.deck, history: this.plays.slice(0, ply - 1), played: [cell, g, piece], seed: 7000 + ply });
       const best = opts[0], mine = opts.find(o => o.cell === cell && o.g === g && o.piece === piece);
       const S = eng.newGame(this.deck);
       for (const m of this.plays.slice(0, ply - 1)) eng.applyMove(S, m[0], m[1], m[2]);

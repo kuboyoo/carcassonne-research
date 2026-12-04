@@ -28,15 +28,15 @@
  "${k + 1}手目がルール上置けない手です": "Ťah ${k + 1} nie je povolený ťah",
  "棋譜を開いていません": "Nie je otvorený žiadny záznam partie",
  "人": "Človek",
- "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Načítava sa Sharakusonne… (${mb(p.loaded)} / ${mb(p.total)} MB)",
- "シャラクソンヌを準備しています…": "Pripravuje sa Sharakusonne…",
- "シャラクソンヌを動かせませんでした:": "Sharakusonne sa nepodarilo spustiť:",
+ "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Načítava sa Sharakussonne… (${mb(p.loaded)} / ${mb(p.total)} MB)",
+ "シャラクソンヌを準備しています…": "Pripravuje sa Sharakussonne…",
+ "シャラクソンヌを動かせませんでした:": "Sharakussonne sa nepodarilo spustiť:",
  "（この端末では使えません: WebGPU が必要です）": " (na tomto zariadení nie je dostupná: potrebuje WebGPU)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakusonne nie je na tomto zariadení dostupná (potrebuje WebGPU)",
+ "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakussonne nie je na tomto zariadení dostupná (potrebuje WebGPU)",
  "先手（赤）": "Prvý (červený)",
  "後手（青）": "Druhý (modrý)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Kartičku potiahnutú vopred nemožno nikam priložiť, preto bola odložená a potiahnutá nová",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "Potiahnutú kartičku nemožno nikam priložiť, preto bola odložená a potiahnutá nová",
- "（おすすめ: シャラクソンヌ）": " (odporúča Sharakusonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (odporúča Koedo-kun, pretože Sharakusonne na tomto zariadení nefunguje)"
+ "（おすすめ: シャラクソンヌ）": " (odporúča Sharakussonne)",
+ "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (odporúča Koedo-kun, pretože Sharakussonne na tomto zariadení nefunguje)"
 }

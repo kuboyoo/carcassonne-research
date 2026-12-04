@@ -22,7 +22,7 @@
  "何": "daug",
  "、{date} 採用": ", priimtas {date}",
  "最強設定のAI": "stipriausias DI nustatymas",
- "シャラクソンヌ": "Sharakusonne",
+ "シャラクソンヌ": "Sharakussonne",
  "学習した評価関数＋モンテカルロ木探索12000回＋10手の先読み＋自分の次の手まで読む選び直し": "išmokta įvertinimo funkcija + 12 000 Monte Karlo medžio paieškos simuliacijų + 10 ėjimų į priekį + galutinis geriausių kandidatų patikrinimas, įvertinantis geriausią varžovo atsaką ir savo kitą ėjimą, suvidurkinus pagal galimas ištraukti plyteles",
  "手持ちミープル数の推移": "Žmogeliukai atsargoje per partiją",
  "山札の残り枚数（左が序盤）": "Likusios plytelės maišelyje (pradžia kairėje)",

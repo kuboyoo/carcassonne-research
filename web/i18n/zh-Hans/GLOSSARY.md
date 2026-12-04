@@ -32,4 +32,4 @@
 | 割り込み（合流） | joining | 插入（合并） |
 | コミ | komi | 贴目（围棋）/ 贴分（本游戏） |
 | カルカソンヌ入門 | Carcassonne Primer | 卡卡颂入门 |
-| シャラクソンヌ | Sharakusonne | Sharakusonne（不译） |
+| シャラクソンヌ | Sharakussonne | Sharakussonne（不译） |

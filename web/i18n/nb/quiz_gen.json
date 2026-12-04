@@ -4,6 +4,6 @@
  "草原": "eng",
  "修道院": "kloster",
  "、{date} 採用": ", tatt i bruk {date}",
- "答えは、対戦ページの「最強」と同じシャラクソンヌ（{name}{when}）で確かめ直したものです。シャラクソンヌは点差ではなく勝つ見込みで考えるAIなので、選択肢ごとにその値も載せています。予想点差は、その前の探索のAIが見積もった値です。シャラクソンヌが別の手を選んだ問題は、見直すまで外しています。": "Svarene er kontrollert på nytt med den sterkeste KI-en på spillesiden, Sharakusonne ({name}{when}), en dyplærings-KI som tenker i vinnersjanse i stedet for poeng; dens anslag vises for hvert alternativ. Den forventede poengforskjellen kommer fra vår tidligere søke-KI. Oppgaver der Sharakusonne velger et annet svar, er fjernet til de er gjennomgått.",
+ "答えは、対戦ページの「最強」と同じシャラクソンヌ（{name}{when}）で確かめ直したものです。シャラクソンヌは点差ではなく勝つ見込みで考えるAIなので、選択肢ごとにその値も載せています。予想点差は、その前の探索のAIが見積もった値です。シャラクソンヌが別の手を選んだ問題は、見直すまで外しています。": "Svarene er kontrollert på nytt med den sterkeste KI-en på spillesiden, Sharakussonne ({name}{when}), en dyplærings-KI som tenker i vinnersjanse i stedet for poeng; dens anslag vises for hvert alternativ. Den forventede poengforskjellen kommer fra vår tidligere søke-KI. Oppgaver der Sharakussonne velger et annet svar, er fjernet til de er gjennomgått.",
  "答えと点差は、対戦ページと同じ最新のAI（{name}{when}）で確かめ直したものです。AIが強くなるたびに確かめ直し、答えが変わった問題は見直すまで外しています。": "Svarene og poengforskjellene er kontrollert på nytt med den samme nyeste KI-en som på spillesiden ({name}{when}). Vi kontrollerer på nytt hver gang KI-en blir sterkere, og oppgaver der svaret endret seg, er fjernet til de er gjennomgått."
 }

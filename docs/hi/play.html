@@ -179,7 +179,7 @@
   #rpGraphWrap { position:relative; }
   #rpGraphWrap .lead { position:absolute; left:4px; font-size:12px; font-weight:600; line-height:1; pointer-events:none; opacity:.85; }
   #rpGraphWrap .up { top:3px; } #rpGraphWrap .dn { bottom:3px; }
-  /* AIの読み（Sharakusonneの網の予測。「読み」ボタンで出す） */
+  /* AIの読み（Sharakussonneの網の予測。「読み」ボタンで出す） */
   /* 勝率のバー（盤の上。lichess・chess.com の評価バーと同じ役割で、どちらが有利かを一目で。読みを出している間だけ） */
   #evalBar { flex:none; display:flex; align-items:center; gap:8px; padding:4px 12px; background:var(--panel); border-bottom:1px solid var(--line); font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; }
   #evalBar[hidden] { display:none; }
@@ -406,13 +406,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnHint" disabled title="देखें AI कहाँ रखता">संकेत</button>
     <button id="btnBack" disabled title="अपनी पिछली चाल और AI का जवाब वापस लें">वापस</button>
   </span><button type="button" id="btnRematchBar" hidden title="टाइलों का वही क्रम: AI के साथ पहला और दूसरा खिलाड़ी बदलें और फिर से खेलें"><span aria-hidden="true">🔁</span> फिर से खेलें, वही टाइलें, सीटें बदलकर</button><button type="button" id="btnEndOpen" class="primary" hidden>नतीजा और अगला खेल</button></div>
-  <div id="evalBar" hidden title="Sharakusonne के अनुसार जीत की संभावना (बाएँ: आप, दाएँ: AI)"><span id="ebMe"></span><span id="ebTag"></span><div class="tr" role="img" id="ebTrack"><div id="ebFill"></div><i></i></div><span id="ebAi"></span></div>
+  <div id="evalBar" hidden title="Sharakussonne के अनुसार जीत की संभावना (बाएँ: आप, दाएँ: AI)"><span id="ebMe"></span><span id="ebTag"></span><div class="tr" role="img" id="ebTrack"><div id="ebFill"></div><i></i></div><span id="ebAi"></span></div>
   <canvas id="board" dir="ltr"></canvas>
   <div id="viewBtns">
     <button id="btnZoomIn" title="ज़ूम इन" aria-label="ज़ूम इन">+</button>
     <button id="btnZoomOut" title="ज़ूम आउट" aria-label="ज़ूम आउट">−</button>
     <button id="btnAreas" aria-pressed="false" title="मीपल वाले हर शहर, सड़क, मैदान या मठ को मालिक के रंग में रँगें">इलाके</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Sharakusonne (डीप-लर्निंग AI) का आकलन: जीत की संभावना, अनुमानित अंक-अंतर, और हर शहर, सड़क, मैदान व मठ के अंक आखिर में किसे मिलने की संभावना है">आकलन</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonne (डीप-लर्निंग AI) का आकलन: जीत की संभावना, अनुमानित अंक-अंतर, और हर शहर, सड़क, मैदान व मठ के अंक आखिर में किसे मिलने की संभावना है">आकलन</button>
     <button id="btnFit">पूरा बोर्ड</button>
   </div>
   <div id="pieceDock"></div>
@@ -453,15 +453,15 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </div>
   </div>
   <div id="readSec" hidden>
-    <div><b>खेल के दौरान जीत की संभावना</b> (Sharakusonne का आकलन)</div>
+    <div><b>खेल के दौरान जीत की संभावना</b> (Sharakussonne का आकलन)</div>
     <div id="readLine" aria-live="polite"></div>
-    <div id="readGraphWrap"><svg id="readGraph" viewBox="0 0 300 72" preserveAspectRatio="none" role="img" aria-label="Sharakusonne का आकलन कैसे बदला"></svg><span class="lead up" id="readUp"></span><span class="lead dn" id="readDn"></span></div>
+    <div id="readGraphWrap"><svg id="readGraph" viewBox="0 0 300 72" preserveAspectRatio="none" role="img" aria-label="Sharakussonne का आकलन कैसे बदला"></svg><span class="lead up" id="readUp"></span><span class="lead dn" id="readDn"></span></div>
     <div id="readAxis"><span>चाल 1</span><span>बिंदीदार रेखा = 50%</span><span id="readAxEnd"></span></div>
     <div id="readMove" aria-live="polite"></div>
     <div id="readSum"></div>
     <div id="readKey"></div>
     <details id="readHelp"><summary>इसे कैसे पढ़ें</summary>
-      <p>यह Sharakusonne (डीप-लर्निंग AI) का मौजूदा बोर्ड को एक नज़र में देखकर किया गया अनुमान है। यह आगे की चालें नहीं खोजता, इसलिए असल में खेली गई चालों के AI के मूल्यांकन से थोड़ा अलग हो सकता है।</p>
+      <p>यह Sharakussonne (डीप-लर्निंग AI) का मौजूदा बोर्ड को एक नज़र में देखकर किया गया अनुमान है। यह आगे की चालें नहीं खोजता, इसलिए असल में खेली गई चालों के AI के मूल्यांकन से थोड़ा अलग हो सकता है।</p>
       <p><b>जीत की संभावना</b> बताती है कि अगर यहाँ से दोनों पक्ष अच्छा खेलें तो आपके जीतने की कितनी संभावना है। <b>अनुमानित अंतर</b> खेल के अंत में अंकों का अपेक्षित फ़र्क है, जैसे गो में अंकों की गिनती। ग्राफ़ दिखाता है कि ये बारी-दर-बारी कैसे बदले।</p>
       <p><b>बोर्ड के रंग</b> दिखाते हैं कि हर शहर, सड़क, मैदान और मठ के अंक आखिर में किसे मिलने की संभावना है (जैसे गो में इलाका)। आपका रंग या AI का रंग उस खिलाड़ी को दिखाता है, पीला मतलब दोनों बाँटेंगे, और कोई रंग नहीं मतलब किसी को अंक मिलने की उम्मीद नहीं। गहरा रंग मतलब ज़्यादा भरोसा। बिना मीपल वाले हिस्से पर रंग का मतलब है कि AI को उम्मीद है कि कोई बाद में उस पर कब्ज़ा करेगा।</p>
       <p>इसकी तुलना अपने आकलन से करें। जहाँ एक ही चाल रंगों या अंतर को बहुत बदल दे, वह चाल खेल का निर्णायक मोड़ थी।</p>
@@ -487,9 +487,9 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div id="coachBox" hidden></div>
   <!-- सुझाया गया・संकेतを出すAIの紹介（札の名前を見て気になったときに開く。2026-12 satou） -->
   <details id="aboutAi" hidden>
-    <summary>Sharakusonne और कोएदो-कुन क्या हैं?</summary>
-    <p><b>Sharakusonne</b>: डीप रीइन्फ़ोर्समेंट लर्निंग से सीखा AI (न्यूरल नेटवर्क और आगे की खोज)। यह साइट का सबसे मज़बूत AI है और सुझाव के लिए हर चाल पर 3200 तक विकल्प देखता है। WebGPU वाले ब्राउज़र में चलता है।</p>
-    <p><b>कोएदो-कुन</b>: साइट का अपना AI, जिसका रैखिक मूल्यांकन खुद से खेलकर सीखा गया (स्तर “मज़बूत” जैसा)। जब Sharakusonne डिवाइस पर न चले या गणना विफल हो, तब यह सुझाव देता है।</p>
+    <summary>Sharakussonne और कोएदो-कुन क्या हैं?</summary>
+    <p><b>Sharakussonne</b>: डीप रीइन्फ़ोर्समेंट लर्निंग से सीखा AI (न्यूरल नेटवर्क और आगे की खोज)। यह साइट का सबसे मज़बूत AI है और सुझाव के लिए हर चाल पर 3200 तक विकल्प देखता है। WebGPU वाले ब्राउज़र में चलता है।</p>
+    <p><b>कोएदो-कुन</b>: साइट का अपना AI, जिसका रैखिक मूल्यांकन खुद से खेलकर सीखा गया (स्तर “मज़बूत” जैसा)। जब Sharakussonne डिवाइस पर न चले या गणना विफल हो, तब यह सुझाव देता है।</p>
   </details>
   <div id="infoTabs" role="tablist">
     <button type="button" role="tab" id="tabLog" data-tab="log">चालें</button>
@@ -600,9 +600,9 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <script src="play_features.js?v=9902783343"></script>
 <script src="tile_art.js?v=436151d265"></script>
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
-<script src="play_data.js?v=3cb81bc6b3"></script>
+<script src="play_data.js?v=9534c6d89c"></script>
 <script src="carcassonne_engine.js?v=11fe4fd458"></script>
-<script src="play_local.js?v=602d3acb54"></script>
+<script src="play_local.js?v=6fd69d311c"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -749,7 +749,7 @@ function tag(x, y, text, color, row = 0) {
 
 // सुझाया गया・संकेतを出したAIの名前を札の下に出す（画面を見ただけでどのAI की चालか分かるように。2026-12 satou）
 function coachByTag(c) {
-  if (c.by === "deep") tag(c.x, c.y, "Sharakusonne", COACH, 1);
+  if (c.by === "deep") tag(c.x, c.y, "Sharakussonne", COACH, 1);
   else if (c.by === "js") tag(c.x, c.y, "कोएदो-कुन", COACH, 1);
 }
 
@@ -987,7 +987,7 @@ function setAreas(on) {
   showAreas = on; $("btnAreas").setAttribute("aria-pressed", on ? "true" : "false");
   store.set("cc_areas", on ? "1" : "0"); requestDraw();
 }
-// ---------- AIの読み（Sharakusonneの網が見た局面。web/play_local.js の DEEP_READ、docs/PLAY_DEEP.md「AIの読み」） ----------
+// ---------- AIの読み（Sharakussonneの網が見た局面。web/play_local.js の DEEP_READ、docs/PLAY_DEEP.md「AIの読み」） ----------
 // 勝率・अनुमानित अंतर（囲碁の目数差にあたる）と、地物ごとに最後に誰が点を取りそうか（囲碁の地にあたる）を見せる。
 // 網がअनुमानित अंतर・帰属を出さないときは勝率だけを出す。公開ページだけの機能（ローカルサーバー版には DEEP_READ が無い）
 let showRead = false, readNow = null, readKeyNow = null, readCurve = [], readFeat = null;
@@ -1030,7 +1030,7 @@ function refreshRead() {
   const key = readKeyOf();
   if (key === readKeyNow) return renderRead();
   readKeyNow = key;
-  if (!readNow || readNow.key !== key) $("readLine").textContent = "Sharakusonne बोर्ड का आकलन कर रहा है…";
+  if (!readNow || readNow.key !== key) $("readLine").textContent = "Sharakussonne बोर्ड का आकलन कर रहा है…";
   window.DEEP_READ.now().then(r => {
     if (readKeyNow !== key) return;
     readNow = {key, read: r ? r.read : null};
@@ -1554,7 +1554,7 @@ function stopThinking() {
   thinkT0 = 0; clearInterval(thinkTimer); thinkTimer = null;
   $("boxAi").classList.remove("thinking");
 }
-// 公開ページの「Sharakusonne」の読み込み中の案内（web/play_local.js が知らせる。null で元の案内にवापस）
+// 公開ページの「Sharakussonne」の読み込み中の案内（web/play_local.js が知らせる。null で元の案内にवापस）
 let localStatus = null;
 window.onLocalStatus = t => {
   localStatus = t; if (busy) setHint(t || thinkingText());
@@ -2283,7 +2283,7 @@ async function replayOpen(record, ply) {
   catch (err) { alert("खेल रिकॉर्ड नहीं खुल सका: " + err.message); if (keep) setState(keep); }
   busy = false; refresh();
 }
-// AI同士のचालें（चालेंの ai_vs_ai。Sharakusonne同士の解説動画など）の再生では、इंसान・AIでなく先手・後手と呼ぶ
+// AI同士のचालें（चालेंの ai_vs_ai。Sharakussonne同士の解説動画など）の再生では、इंसान・AIでなく先手・後手と呼ぶ
 function isAva() { return !!(G && G.replay && G.replay.ava); }
 function sideName(p) {
   if (isAva()) return p === 0 ? "पहला (लाल)" : "दूसरा (नीला)";
@@ -2344,7 +2344,7 @@ function replayNote(r) {
   if (a.loss < 1) return now + `यह चाल (${who}): लगभग AI की सबसे अच्छी चाल जितनी अच्छी। बढ़िया।` + by;
   return now + `यह चाल (${who}): AI के अपने अनुमान से उसकी सबसे अच्छी चाल से लगभग ${a.loss.toFixed(0)} अंक खराब; ${ai}।` + by;
 }
-// 今の手の採点を頼む（Sharakusonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
+// 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
 async function replayAnalyze() {
   if (!G || !G.replay || !G.replay.ply || G.replay.analysis || !$("rpEval").checked) return;
   const ply = G.replay.ply;
@@ -2448,7 +2448,7 @@ async function init() {
   const lv = store.get("cc_level");
   $("fLevel").value = lv && LEVELS[lv] && !off[lv] ? lv : (LEVELS.greedy ? "greedy" : Object.keys(LEVELS)[0]);
   setAreas(store.get("cc_areas") === "1");
-  // 「読み」はSharakusonneを動かせる端末だけ（押したときに網を読み込む）
+  // 「読み」はSharakussonneを動かせる端末だけ（押したときに網を読み込む）
   $("btnRead").hidden = !(window.DEEP_READ && LEVELS.deep && !off.deep);
   if (!$("btnRead").hidden && store.get("cc_read") === "1") setRead(true);
   if (store.get("cc_coach") !== null) $("fCoach").checked = store.get("cc_coach") === "1";

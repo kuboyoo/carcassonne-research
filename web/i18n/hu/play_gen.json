@@ -3,5 +3,5 @@
  "、{date} 採用": ", bevezetve: {date}",
  "標準（NNUE 風の評価つきの軽い探索。1手1秒ほど）": "Normál (könnyebb keresés NNUE-szerű értékeléssel; lépésenként kb. 1 mp)",
  "やさしい（目先の点だけを見る練習相手）": "Könnyű (gyakorló ellenfél, csak az azonnali pontokat nézi)",
- "最強: シャラクソンヌ（深層強化学習AI。WebGPU が必要、1手10秒以内）": "Legerősebb: Sharakusonne (mély megerősítéses tanulású MI; WebGPU kell, lépésenként 10 mp alatt)"
+ "最強: シャラクソンヌ（深層強化学習AI。WebGPU が必要、1手10秒以内）": "Legerősebb: Sharakussonne (mély megerősítéses tanulású MI; WebGPU kell, lépésenként 10 mp alatt)"
 }

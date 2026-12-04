@@ -4,6 +4,6 @@
  "草原": "fält",
  "修道院": "kloster",
  "、{date} 採用": ", antagen {date}",
- "答えは、対戦ページの「最強」と同じシャラクソンヌ（{name}{when}）で確かめ直したものです。シャラクソンヌは点差ではなく勝つ見込みで考えるAIなので、選択肢ごとにその値も載せています。予想点差は、その前の探索のAIが見積もった値です。シャラクソンヌが別の手を選んだ問題は、見直すまで外しています。": "Svaren har kontrollerats igen med spelsidans starkaste AI, Sharakusonne ({name}{when}), en djupinlärnings-AI som tänker i vinstchans snarare än poäng; dess bedömning visas för varje alternativ. Den förväntade poängskillnaden kommer från vår tidigare sök-AI. Uppgifter där Sharakusonne väljer ett annat svar tas bort tills de granskats.",
+ "答えは、対戦ページの「最強」と同じシャラクソンヌ（{name}{when}）で確かめ直したものです。シャラクソンヌは点差ではなく勝つ見込みで考えるAIなので、選択肢ごとにその値も載せています。予想点差は、その前の探索のAIが見積もった値です。シャラクソンヌが別の手を選んだ問題は、見直すまで外しています。": "Svaren har kontrollerats igen med spelsidans starkaste AI, Sharakussonne ({name}{when}), en djupinlärnings-AI som tänker i vinstchans snarare än poäng; dess bedömning visas för varje alternativ. Den förväntade poängskillnaden kommer från vår tidigare sök-AI. Uppgifter där Sharakussonne väljer ett annat svar tas bort tills de granskats.",
  "答えと点差は、対戦ページと同じ最新のAI（{name}{when}）で確かめ直したものです。AIが強くなるたびに確かめ直し、答えが変わった問題は見直すまで外しています。": "Svaren och poängskillnaderna har kontrollerats igen med samma senaste AI som på spelsidan ({name}{when}). Vi kontrollerar igen varje gång AI:n blir starkare, och uppgifter vars svar ändrats tas bort tills de granskats."
 }

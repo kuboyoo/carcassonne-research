@@ -83,5 +83,5 @@
  "${streak}日続けて解いています": "${streak} giorni di fila",
  "（最長${daily.best}日）": " (record: ${daily.best} giorni)",
  "毎日1問、日付で変わります": "Un nuovo problema ogni giorno",
- "シャラクソンヌの勝つ見込み": "Probabilità di vittoria stimata da Sharakusonne"
+ "シャラクソンヌの勝つ見込み": "Probabilità di vittoria stimata da Sharakussonne"
 }

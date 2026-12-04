@@ -204,7 +204,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     AI的評估，是本專案附評估函數的蒙地卡羅樹搜尋（每個局面約 6 萬次模擬）所估計的
     「選擇這一手時最終的分差（你 − 對手）」。計算時假設不知道牌堆的順序，
     因此實際對局不一定會照AI的預測發展。差幾分請當作「兩手都不錯」。
-    答案已用與對戰頁面「最強」相同的 Sharakusonne（e9-h384-060000，2026-12-01 採用）重新確認。Sharakusonne 是以獲勝機率而非分差來思考的AI，因此每個選項也附上這個數值。預測分差則是先前搜尋型AI估計的數值。Sharakusonne 選了其他手的題目，在重新檢討前暫不收錄。
+    答案已用與對戰頁面「最強」相同的 Sharakussonne（e9-h384-060000，2026-12-01 採用）重新確認。Sharakussonne 是以獲勝機率而非分差來思考的AI，因此每個選項也附上這個數值。預測分差則是先前搜尋型AI估計的數值。Sharakussonne 選了其他手的題目，在重新檢討前暫不收錄。
     終局篇的獲勝機率（與終局分差）不是AI的預測，而是把剩餘板塊的所有抽法與雙方的所有手都讀到終局所得的數值（由於不知道牌堆順序，假設每片剩餘板塊出現的機率相同）。
   </footer>
   <nav class="nextread" aria-label="前後頁面"><a class="prev" href="ai_tips.html"><span class="k">上一頁</span><span class="t">強力AI的訣竅</span><span class="d">用數字驗證過的強力AI下法訣竅。</span></a><a class="next" href="../play.html"><span class="k">下一頁</span><span class="t">與AI對戰</span><span class="d">直接在瀏覽器裡與強力AI對戰。</span></a></nav>
@@ -681,7 +681,7 @@ function render() {
         ? `<small>獲勝機率（讀到終局） <b>${Math.round(val(o))}%</b>${i === P.best ? "（最佳）" : `（比最佳低 ${Math.round(Math.abs(gap))} 個百分點）`}${i === ans ? " ← 你的答案" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`
         : `<small>AI的預測分差 <b>${fmt(o.diff)}</b>${i === P.best ? "（最佳）" : `（比最佳少 ${Math.abs(gap).toFixed(1)} 分）`}${i === ans ? " ← 你的答案" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`;
       // 最強のAI（シャラクソンヌ）が見積もった勝つ見込み（scripts/recheck_puzzles.py --deep。答えもこのAIで確かめている）
-      if (o.ai_win != null) html += `<small>Sharakusonne 的獲勝機率 <b>${Math.round(o.ai_win * 100)}%</b></small>`;
+      if (o.ai_win != null) html += `<small>Sharakussonne 的獲勝機率 <b>${Math.round(o.ai_win * 100)}%</b></small>`;
       if (o.note) html += `<small>${o.note}</small>`;
     }
     t.innerHTML = html;

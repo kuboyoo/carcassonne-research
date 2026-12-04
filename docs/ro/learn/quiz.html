@@ -203,7 +203,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <footer>
     Evaluarea AI-ului este diferența finală de puncte (tu − adversarul) dacă alegi această mutare, estimată de căutarea Monte Carlo în arbore a proiectului, cu o funcție de evaluare (circa 60.000 de simulări pe poziție).
     Presupune că ordinea plăcuțelor rămase este necunoscută, așa că partidele reale pot decurge altfel decât prevede AI-ul. O diferență de câteva puncte înseamnă „ambele sunt bune”.
-    Răspunsurile au fost reverificate cu cel mai puternic AI de pe pagina de joc, Sharakusonne (e9-h384-060000, adoptat la 2026-12-01), un AI cu învățare profundă care gândește în șanse de câștig, nu în puncte; estimarea lui apare la fiecare variantă. Diferențele de puncte prognozate provin de la AI-ul nostru anterior bazat pe căutare. Problemele la care Sharakusonne alege alt răspuns sunt scoase până la reanalizare.
+    Răspunsurile au fost reverificate cu cel mai puternic AI de pe pagina de joc, Sharakussonne (e9-h384-060000, adoptat la 2026-12-01), un AI cu învățare profundă care gândește în șanse de câștig, nu în puncte; estimarea lui apare la fiecare variantă. Diferențele de puncte prognozate provin de la AI-ul nostru anterior bazat pe căutare. Problemele la care Sharakussonne alege alt răspuns sunt scoase până la reanalizare.
      Șansele de câștig (și diferențele finale de puncte) din problemele de final nu sunt estimări ale AI-ului: am calculat toate felurile în care pot fi trase plăcuțele rămase și toate mutările ambilor jucători până la finalul partidei (ordinea tragerii e necunoscută, deci fiecare plăcuță rămasă e considerată la fel de probabilă).
   </footer>
   <nav class="nextread" aria-label="Pagina anterioară și următoarea"><a class="prev" href="ai_tips.html"><span class="k">Înapoi</span><span class="t">Lecții de la AI</span><span class="d">Cum joacă AI-ul puternic, verificat cu cifre.</span></a><a class="next" href="../play.html"><span class="k">Înainte</span><span class="t">Joacă cu AI-ul</span><span class="d">Joacă împotriva AI-ului puternic direct în browser.</span></a></nav>
@@ -680,7 +680,7 @@ function render() {
         ? `<small>Șansa de câștig (calculată până la final) <b>${Math.round(val(o))}%</b>${i === P.best ? " (cea mai bună)" : ` (cu ${Math.round(Math.abs(gap))} puncte mai puțin decât cea mai bună)`}${i === ans ? " ← răspunsul tău" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`
         : `<small>Diferența prognozată de AI <b>${fmt(o.diff)}</b>${i === P.best ? " (cea mai bună)" : ` (cu ${Math.abs(gap).toFixed(1)} mai slabă decât cea mai bună)`}${i === ans ? " ← răspunsul tău" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`;
       // 最強のAI（シャラクソンヌ）が見積もった勝つ見込み（scripts/recheck_puzzles.py --deep。答えもこのAIで確かめている）
-      if (o.ai_win != null) html += `<small>Șansa de câștig estimată de Sharakusonne <b>${Math.round(o.ai_win * 100)}%</b></small>`;
+      if (o.ai_win != null) html += `<small>Șansa de câștig estimată de Sharakussonne <b>${Math.round(o.ai_win * 100)}%</b></small>`;
       if (o.note) html += `<small>${o.note}</small>`;
     }
     t.innerHTML = html;

@@ -4,6 +4,6 @@
  "草原": "prat",
  "修道院": "monestir",
  "、{date} 採用": ", adoptada el {date}",
- "答えは、対戦ページの「最強」と同じシャラクソンヌ（{name}{when}）で確かめ直したものです。シャラクソンヌは点差ではなく勝つ見込みで考えるAIなので、選択肢ごとにその値も載せています。予想点差は、その前の探索のAIが見積もった値です。シャラクソンヌが別の手を選んだ問題は、見直すまで外しています。": "Les respostes s’han tornat a comprovar amb la IA més forta de la pàgina de joc, Sharakusonne ({name}{when}), una IA d’aprenentatge profund que pensa en possibilitats de guanyar i no en punts; se’n mostra l’estimació per a cada opció. Les diferències previstes provenen de la nostra IA de cerca anterior. Els problemes en què Sharakusonne tria una altra resposta es retiren fins que es revisin.",
+ "答えは、対戦ページの「最強」と同じシャラクソンヌ（{name}{when}）で確かめ直したものです。シャラクソンヌは点差ではなく勝つ見込みで考えるAIなので、選択肢ごとにその値も載せています。予想点差は、その前の探索のAIが見積もった値です。シャラクソンヌが別の手を選んだ問題は、見直すまで外しています。": "Les respostes s’han tornat a comprovar amb la IA més forta de la pàgina de joc, Sharakussonne ({name}{when}), una IA d’aprenentatge profund que pensa en possibilitats de guanyar i no en punts; se’n mostra l’estimació per a cada opció. Les diferències previstes provenen de la nostra IA de cerca anterior. Els problemes en què Sharakussonne tria una altra resposta es retiren fins que es revisin.",
  "答えと点差は、対戦ページと同じ最新のAI（{name}{when}）で確かめ直したものです。AIが強くなるたびに確かめ直し、答えが変わった問題は見直すまで外しています。": "Les respostes i les diferències de punts s’han tornat a comprovar amb la mateixa IA més recent de la pàgina de joc ({name}{when}). Les tornem a comprovar cada vegada que la IA es fa més forta, i els problemes la resposta dels quals canvia es retiren fins que es revisin."
 }

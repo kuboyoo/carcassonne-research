@@ -245,7 +245,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <header class="hero">
   <span class="eyebrow">Carcassonne · Temel oyun · İki oyuncu</span>
   <h1>Güçlü bir YZ <span class="accent">taşlarını nereye koyar</span></h1>
-  <p class="lede">Bugün elimizdeki en güçlü YZ’ye (Sharakusonne e9-h384-060000, 2026-12-01 tarihinde benimsendi; oyun sayfasındaki "En güçlü" ile aynı YZ) kendine karşı 1191 oyun oynattık ve her hamleyi kaydettik. Karşılaştırma için "bu turda en çok puan getiren hamleyi seçen bir YZ" kullandık (aşağıda açgözlü YZ). Güçlü YZ, açgözlü YZ ile aynı hamleyi yalnızca %16 oranında seçti. Hamlelerin geri kalan %84 kadarı, yeni başlayanların taklit edebileceği ipuçlarıyla dolu.</p>
+  <p class="lede">Bugün elimizdeki en güçlü YZ’ye (Sharakussonne e9-h384-060000, 2026-12-01 tarihinde benimsendi; oyun sayfasındaki "En güçlü" ile aynı YZ) kendine karşı 1191 oyun oynattık ve her hamleyi kaydettik. Karşılaştırma için "bu turda en çok puan getiren hamleyi seçen bir YZ" kullandık (aşağıda açgözlü YZ). Güçlü YZ, açgözlü YZ ile aynı hamleyi yalnızca %16 oranında seçti. Hamlelerin geri kalan %84 kadarı, yeni başlayanların taklit edebileceği ipuçlarıyla dolu.</p>
   <ul class="method">
     <li>Güçlü YZ kendine karşı: <b>1191</b> oyun</li>
     <li>Açgözlü YZ kendine karşı: <b>200</b> oyun</li>
@@ -288,7 +288,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 </section>
 
 <aside class="note"><details class="umore ufold"><summary><span class="h2">Bu sayfadaki rakamlar hakkında</span></summary><div class="in"><ul>
-    <li>Güçlü YZ, oyun sayfasındaki "En güçlü" ile aynı YZ’dir (Sharakusonne e9-h384-060000, 2026-12-01 tarihinde benimsendi: kuboyoo’nun geliştirdiği derin öğrenmeli bir YZ: politika ve değer çıkaran bir Transformer ağı + arama, AlphaZero tarzı. Buradaki kayıtlar, yeniden eğitim için kendine karşı oynadığı oyunlardan gelir (hamle başına 800 ya da 160 arama simülasyonu, ilk 12 hamlede biraz çeşitlilikle)). YZ her güçlendiğinde oyunları yeniden oynatıp bu sayfadaki rakamları ve şemaları yeniden oluşturuyoruz. Güçlü insan oyuncuların oyun tarzından farklı alışkanlıkları olabilir.</li>
+    <li>Güçlü YZ, oyun sayfasındaki "En güçlü" ile aynı YZ’dir (Sharakussonne e9-h384-060000, 2026-12-01 tarihinde benimsendi: kuboyoo’nun geliştirdiği derin öğrenmeli bir YZ: politika ve değer çıkaran bir Transformer ağı + arama, AlphaZero tarzı. Buradaki kayıtlar, yeniden eğitim için kendine karşı oynadığı oyunlardan gelir (hamle başına 800 ya da 160 arama simülasyonu, ilk 12 hamlede biraz çeşitlilikle)). YZ her güçlendiğinde oyunları yeniden oynatıp bu sayfadaki rakamları ve şemaları yeniden oluşturuyoruz. Güçlü insan oyuncuların oyun tarzından farklı alışkanlıkları olabilir.</li>
     <li>Yalnızca 1191 güçlü YZ oyunuyla birkaç yüzdelik farklar hata payı içindedir. Bu sayfa yalnızca büyük farklı eğilimleri ele alır.</li>
     <li>Kurallar: temel oyun, iki oyuncu, çiftçiler tamamlanmış şehir başına 3 puan alır (3. baskı).</li>
     <li>Yeniden üretmek için: <code>scripts/record_habits.py</code> ile kaydedin, <code>scripts/summarize_habits.py</code> ile toplayın ve bu sayfayı <code>scripts/pick_examples.py</code> ile <code>scripts/build_tips_page.py</code> ile oluşturun.</li>

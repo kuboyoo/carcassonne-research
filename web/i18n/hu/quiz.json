@@ -83,5 +83,5 @@
  "${streak}日続けて解いています": "${streak} napos sorozat",
  "（最長${daily.best}日）": " (rekord: ${daily.best} nap)",
  "毎日1問、日付で変わります": "Minden nap új feladat",
- "シャラクソンヌの勝つ見込み": "Sharakusonne becsült nyerési esélye"
+ "シャラクソンヌの勝つ見込み": "Sharakussonne becsült nyerési esélye"
 }

@@ -203,7 +203,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <footer>
     A avaliação da IA é a diferença final de pontos (você − adversário) se você escolher esta jogada, estimada pela busca em árvore Monte Carlo com função de avaliação deste projeto (cerca de 60.000 simulações por posição).
     Ela supõe que a ordem das peças restantes é desconhecida, então partidas reais podem não sair como a IA prevê. Trate uma diferença de poucos pontos como “as duas servem”.
-    As respostas foram reconferidas com a IA mais forte da página de jogo, Sharakusonne (e9-h384-060000, adotada em 2026-12-01), uma IA de aprendizado profundo que pensa em chances de vitória em vez de pontos; a estimativa dela aparece em cada opção. As diferenças previstas são da nossa IA de busca anterior. Problemas em que a Sharakusonne escolhe outra resposta ficam fora até serem revistos.
+    As respostas foram reconferidas com a IA mais forte da página de jogo, Sharakussonne (e9-h384-060000, adotada em 2026-12-01), uma IA de aprendizado profundo que pensa em chances de vitória em vez de pontos; a estimativa dela aparece em cada opção. As diferenças previstas são da nossa IA de busca anterior. Problemas em que a Sharakussonne escolhe outra resposta ficam fora até serem revistos.
      As chances de vitória (e as diferenças finais de pontos) dos problemas de final não são estimativas da IA: calculamos todas as ordens possíveis de compra das peças restantes e todas as jogadas dos dois jogadores até o fim da partida (a ordem de compra é desconhecida, então cada peça restante é tratada como igualmente provável).
   </footer>
   <nav class="nextread" aria-label="Páginas anterior e seguinte"><a class="prev" href="ai_tips.html"><span class="k">Anterior</span><span class="t">Lições da IA</span><span class="d">Como a IA forte joga, conferido com números.</span></a><a class="next" href="../play.html"><span class="k">Próxima</span><span class="t">Jogar contra a IA</span><span class="d">Jogue contra a IA forte direto no navegador.</span></a></nav>
@@ -680,7 +680,7 @@ function render() {
         ? `<small>Chance de vitória (calculada até o fim) <b>${Math.round(val(o))}%</b>${i === P.best ? " (melhor)" : ` (${Math.round(Math.abs(gap))} pontos abaixo da melhor)`}${i === ans ? " ← sua resposta" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`
         : `<small>Diferença prevista pela IA <b>${fmt(o.diff)}</b>${i === P.best ? " (melhor)" : ` (${Math.abs(gap).toFixed(1)} pior que a melhor)`}${i === ans ? " ← sua resposta" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`;
       // 最強のAI（シャラクソンヌ）が見積もった勝つ見込み（scripts/recheck_puzzles.py --deep。答えもこのAIで確かめている）
-      if (o.ai_win != null) html += `<small>Chance de vitória estimada pela Sharakusonne <b>${Math.round(o.ai_win * 100)}%</b></small>`;
+      if (o.ai_win != null) html += `<small>Chance de vitória estimada pela Sharakussonne <b>${Math.round(o.ai_win * 100)}%</b></small>`;
       if (o.note) html += `<small>${o.note}</small>`;
     }
     t.innerHTML = html;

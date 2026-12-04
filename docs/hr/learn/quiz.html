@@ -203,7 +203,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <footer>
     Procjena AI-ja je konačna razlika bodova (vi − protivnik) ako odaberete taj potez, kako ju je procijenilo Monte Carlo pretraživanje stabla s funkcijom procjene ovog projekta (oko 60 000 simulacija po stanju).
     Pretpostavlja se da redoslijed preostalih pločica nije poznat, pa stvarne partije ne moraju ići kako AI predviđa. Razliku od nekoliko bodova shvatite kao „oba su dobra”.
-    Odgovori su ponovno provjereni najjačim AI-jem sa stranice za igru, Sharakusonneom (e9-h384-060000, uveden 2026-12-01), AI-jem s dubokim učenjem koji razmišlja o izgledima za pobjedu, a ne o bodovima; njegova procjena prikazana je za svaku mogućnost. Predviđene razlike bodova potječu od našeg ranijeg AI-ja s pretraživanjem. Zadaci u kojima Sharakusonne bira drugi odgovor uklonjeni su do provjere.
+    Odgovori su ponovno provjereni najjačim AI-jem sa stranice za igru, Sharakussonneom (e9-h384-060000, uveden 2026-12-01), AI-jem s dubokim učenjem koji razmišlja o izgledima za pobjedu, a ne o bodovima; njegova procjena prikazana je za svaku mogućnost. Predviđene razlike bodova potječu od našeg ranijeg AI-ja s pretraživanjem. Zadaci u kojima Sharakussonne bira drugi odgovor uklonjeni su do provjere.
      Izgledi za pobjedu (i konačne razlike bodova) u završnicama nisu procjene AI-ja: izračunali smo svaki mogući redoslijed izvlačenja preostalih pločica i svaki potez obaju igrača do kraja igre (redoslijed izvlačenja nije poznat, pa se svaka preostala pločica smatra jednako vjerojatnom).
   </footer>
   <nav class="nextread" aria-label="Prethodna i sljedeća stranica"><a class="prev" href="ai_tips.html"><span class="k">Natrag</span><span class="t">Savjeti od AI-ja</span><span class="d">Kako igra jaki AI, provjereno brojkama.</span></a><a class="next" href="../play.html"><span class="k">Dalje</span><span class="t">Igraj protiv AI-ja</span><span class="d">Igrajte protiv jakog AI-ja izravno u pregledniku.</span></a></nav>
@@ -680,7 +680,7 @@ function render() {
         ? `<small>Izgledi za pobjedu (izračunato do kraja) <b>${Math.round(val(o))}%</b>${i === P.best ? " (najbolje)" : ` (${Math.round(Math.abs(gap))} postotnih bodova niže od najboljeg)`}${i === ans ? " ← vaš odgovor" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`
         : `<small>Predviđena razlika (AI) <b>${fmt(o.diff)}</b>${i === P.best ? " (najbolje)" : ` (${Math.abs(gap).toFixed(1)} lošije od najboljeg)`}${i === ans ? " ← vaš odgovor" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`;
       // 最強のAI（シャラクソンヌ）が見積もった勝つ見込み（scripts/recheck_puzzles.py --deep。答えもこのAIで確かめている）
-      if (o.ai_win != null) html += `<small>Sharakusonneova procjena izgleda za pobjedu <b>${Math.round(o.ai_win * 100)}%</b></small>`;
+      if (o.ai_win != null) html += `<small>Sharakussonneova procjena izgleda za pobjedu <b>${Math.round(o.ai_win * 100)}%</b></small>`;
       if (o.note) html += `<small>${o.note}</small>`;
     }
     t.innerHTML = html;

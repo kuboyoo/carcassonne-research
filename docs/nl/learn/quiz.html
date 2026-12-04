@@ -203,7 +203,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <footer>
     De evaluatie van de AI is het uiteindelijke puntverschil (jij − tegenstander) als je deze zet kiest, geschat door de Monte-Carlo-boomzoektocht met evaluatiefunctie van dit project (ongeveer 60.000 simulaties per positie).
     De volgorde van de resterende tegels wordt als onbekend aangenomen, dus echte partijen lopen niet altijd zoals de AI voorspelt. Zie een verschil van een paar punten als „allebei prima”.
-    De antwoorden zijn opnieuw gecontroleerd met de sterkste AI van de speelpagina, Sharakusonne (e9-h384-060000, in gebruik sinds 2026-12-01), een deep-learning-AI die in winkansen denkt in plaats van punten; zijn inschatting staat bij elke optie. De voorspelde verschillen komen van onze eerdere zoek-AI. Opgaven waarbij Sharakusonne een ander antwoord kiest, zijn weggehaald tot ze opnieuw bekeken zijn.
+    De antwoorden zijn opnieuw gecontroleerd met de sterkste AI van de speelpagina, Sharakussonne (e9-h384-060000, in gebruik sinds 2026-12-01), een deep-learning-AI die in winkansen denkt in plaats van punten; zijn inschatting staat bij elke optie. De voorspelde verschillen komen van onze eerdere zoek-AI. Opgaven waarbij Sharakussonne een ander antwoord kiest, zijn weggehaald tot ze opnieuw bekeken zijn.
      De winkansen (en uiteindelijke puntverschillen) in de eindspelopgaven zijn geen AI-schattingen: we hebben elke volgorde waarin de resterende tegels getrokken kunnen worden en elke zet van beide spelers tot het einde van de partij doorgerekend (de trekvolgorde is onbekend, dus elke resterende tegel geldt als even waarschijnlijk).
   </footer>
   <nav class="nextread" aria-label="Vorige en volgende pagina"><a class="prev" href="ai_tips.html"><span class="k">Vorige</span><span class="t">Lessen van de AI</span><span class="d">Hoe de sterke AI speelt, onderbouwd met cijfers.</span></a><a class="next" href="../play.html"><span class="k">Volgende</span><span class="t">Speel tegen de AI</span><span class="d">Speel direct in je browser tegen de sterke AI.</span></a></nav>
@@ -680,7 +680,7 @@ function render() {
         ? `<small>Winkans (tot het einde uitgerekend) <b>${Math.round(val(o))}%</b>${i === P.best ? " (beste)" : ` (${Math.round(Math.abs(gap))} punten lager dan de beste)`}${i === ans ? " ← jouw antwoord" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`
         : `<small>Voorspeld verschil volgens de AI <b>${fmt(o.diff)}</b>${i === P.best ? " (beste)" : ` (${Math.abs(gap).toFixed(1)} slechter dan de beste)`}${i === ans ? " ← jouw antwoord" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`;
       // 最強のAI（シャラクソンヌ）が見積もった勝つ見込み（scripts/recheck_puzzles.py --deep。答えもこのAIで確かめている）
-      if (o.ai_win != null) html += `<small>Geschatte winkans volgens Sharakusonne <b>${Math.round(o.ai_win * 100)}%</b></small>`;
+      if (o.ai_win != null) html += `<small>Geschatte winkans volgens Sharakussonne <b>${Math.round(o.ai_win * 100)}%</b></small>`;
       if (o.note) html += `<small>${o.note}</small>`;
     }
     t.innerHTML = html;

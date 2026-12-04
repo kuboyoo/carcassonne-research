@@ -203,7 +203,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <footer>
     KI-ens vurdering er den endelige poengforskjellen (du − motstander) hvis du velger dette trekket, anslått med Monte Carlo-tresøket med evalueringsfunksjon i dette prosjektet (omtrent 60 000 simuleringer per stilling).
     Den går ut fra at rekkefølgen på de gjenværende brikkene er ukjent, så ekte partier går ikke alltid slik KI-en spår. Se på en forskjell på noen få poeng som «begge er bra».
-    Svarene er kontrollert på nytt med den sterkeste KI-en på spillesiden, Sharakusonne (e9-h384-060000, tatt i bruk 2026-12-01), en dyplærings-KI som tenker i vinnersjanse i stedet for poeng; dens anslag vises for hvert alternativ. Den forventede poengforskjellen kommer fra vår tidligere søke-KI. Oppgaver der Sharakusonne velger et annet svar, er fjernet til de er gjennomgått.
+    Svarene er kontrollert på nytt med den sterkeste KI-en på spillesiden, Sharakussonne (e9-h384-060000, tatt i bruk 2026-12-01), en dyplærings-KI som tenker i vinnersjanse i stedet for poeng; dens anslag vises for hvert alternativ. Den forventede poengforskjellen kommer fra vår tidligere søke-KI. Oppgaver der Sharakussonne velger et annet svar, er fjernet til de er gjennomgått.
      Vinnersjansene (og de endelige poengforskjellene) i sluttspilloppgavene er ikke KI-anslag: vi regnet gjennom alle måter de gjenværende brikkene kan trekkes på og alle trekk fra begge spillere til partiet er slutt (trekkrekkefølgen er ukjent, så hver gjenværende brikke regnes som like sannsynlig).
   </footer>
   <nav class="nextread" aria-label="Forrige og neste side"><a class="prev" href="ai_tips.html"><span class="k">Forrige</span><span class="t">Lærdom fra KI-en</span><span class="d">Hvordan den sterke KI-en spiller, kontrollert med tall.</span></a><a class="next" href="../play.html"><span class="k">Neste</span><span class="t">Spill mot KI</span><span class="d">Spill mot den sterke KI-en rett i nettleseren.</span></a></nav>
@@ -680,7 +680,7 @@ function render() {
         ? `<small>Vinnersjanse (regnet ut til slutten) <b>${Math.round(val(o))}%</b>${i === P.best ? " (best)" : ` (${Math.round(Math.abs(gap))} poeng lavere enn beste)`}${i === ans ? " ← ditt svar" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`
         : `<small>KI-ens forventede poengforskjell <b>${fmt(o.diff)}</b>${i === P.best ? " (best)" : ` (${Math.abs(gap).toFixed(1)} dårligere enn beste)`}${i === ans ? " ← ditt svar" : ""}</small><span class="bar"><i style="width:${w}%"></i></span>`;
       // 最強のAI（シャラクソンヌ）が見積もった勝つ見込み（scripts/recheck_puzzles.py --deep。答えもこのAIで確かめている）
-      if (o.ai_win != null) html += `<small>Sharakusonne sitt anslag for vinnersjanse <b>${Math.round(o.ai_win * 100)}%</b></small>`;
+      if (o.ai_win != null) html += `<small>Sharakussonne sitt anslag for vinnersjanse <b>${Math.round(o.ai_win * 100)}%</b></small>`;
       if (o.note) html += `<small>${o.note}</small>`;
     }
     t.innerHTML = html;
