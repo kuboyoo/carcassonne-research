@@ -90,9 +90,7 @@
  "記録を保存しました。": "Đã lưu biên bản.",
  "対局を準備中…（AI先手の場合は初手を考えます）": "Đang chuẩn bị ván… (nếu AI đi trước, nó đang chọn nước đầu tiên)",
  "「新しい対局」を押してください": "Hãy bấm “Ván mới”",
- "向きを変える（R）": "Xoay (R)",
  "回転": "Xoay",
- "仮置きをやめる（Esc）": "Hủy đặt thử (Esc)",
  "やめる": "Hủy",
  "この置き方で確定（Enter）": "Xác nhận cách đặt này (Enter)",
  "Ko-fiでこのサイトを応援する": "Ủng hộ trang này trên Ko-fi",
@@ -295,7 +293,6 @@
  "引き分け（同点のため後手の勝ち）": "Hòa (bên đi sau thắng)",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "Tôi hòa AI Carcassonne (${lv}) ${me} − ${ai} và thắng vì là bên đi sau! Bạn có thắng được không?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "Tôi hòa AI Carcassonne (${lv}) ${me} − ${ai}, nên AI thắng vì là bên đi sau… Bạn có thắng được không?",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押すか ⟳ で向きを変える（置ける向きだけを順に回ります） → ✓確定 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。✕ で仮置きをやめ、↩ でタイルの置き方に戻れます。": "Cách chơi (giống Board Game Arena): chạm vào ô xanh lá để đặt thử mảnh → xoay bằng cách chạm lại vào mảnh hoặc bằng ⟳ (chỉ các hướng hợp lệ) → ✓ Xác nhận → chạm vào vòng tròn muốn đặt meeple (meeple được đặt ngay và lượt của bạn kết thúc; không đặt thì chạm “Không đặt”). ✕ để hủy đặt thử, ↩ để quay lại đặt mảnh.",
  "タイルを確定すると、ミープルを置く場所を選べます。": "Xác nhận mảnh rồi chọn chỗ đặt meeple.",
  "円を押すと、そこにミープルを置いて手番が終わります（寝かせた形は草原の農民）。": "Chạm vào vòng tròn để đặt meeple ở đó và kết thúc lượt (meeple nằm là nông dân trên cánh đồng).",
  "ヒント: AIは紫の輪の円にミープルを置きます。": "Gợi ý: AI đặt meeple vào vòng tròn có viền tím.",
@@ -305,7 +302,6 @@
  "ミープルを置かずに手番を終える（Enter）": "Kết thúc lượt mà không đặt meeple (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Chạm vào vòng tròn muốn đặt meeple. Không đặt thì chạm “Không đặt”",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Không đặt, Esc: quay lại)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Xoay bằng ⟳ hoặc chạm vào mảnh, rồi ✓ Xác nhận${keys}",
  "ハンドルネーム（任意）": "Biệt danh (không bắt buộc)",
  "空欄なら匿名": "Để trống = ẩn danh",
  "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "Tên bạn nhập sẽ được công khai ở Ván của mọi người và khi xem lại. Đừng nhập tên thật, email hay ID mạng xã hội.",
@@ -331,5 +327,9 @@
  "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Đây là nước hỏng (mất khoảng ${loss} điểm)",
  "⚠ 悪手: 約${loss}点の損": "⚠ Nước hỏng: mất khoảng ${loss} điểm",
  "紫の点線がAIのおすすめの置き方です": "Ô viền chấm tím là cách đặt AI đề xuất",
- "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Chênh lệch vài điểm cũng có thể xuất hiện vì câu trả lời của AI thay đổi chút ít mỗi lần kiểm tra lại."
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Chênh lệch vài điểm cũng có thể xuất hiện vì câu trả lời của AI thay đổi chút ít mỗi lần kiểm tra lại.",
+ "配置を確定": "Xác nhận đặt",
+ "戻る": "Quay lại",
+ "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Chạm vào mảnh để xoay. Khi đã ổn, chạm “Xác nhận đặt”${keys}",
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Điều khiển (giống Board Game Arena): chạm ô xanh để đặt mảnh → chạm lại vào mảnh để xoay (chỉ các hướng hợp lệ) → “Xác nhận đặt” trên thanh phía trên → chạm vào vòng tròn nơi muốn đặt meeple (đặt ngay và hết lượt; không đặt thì chạm “Không đặt”). “Quay lại” trở về bước đặt mảnh."
 }

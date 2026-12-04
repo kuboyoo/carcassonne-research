@@ -90,9 +90,7 @@
  "記録を保存しました。": "Záznam uložený.",
  "対局を準備中…（AI先手の場合は初手を考えます）": "Pripravuje sa partia… (ak začína AI, vyberá svoj prvý ťah)",
  "「新しい対局」を押してください": "Stlačte „Nová hra“",
- "向きを変える（R）": "Otočiť (R)",
  "回転": "Otočiť",
- "仮置きをやめる（Esc）": "Zrušiť umiestnenie (Esc)",
  "やめる": "Zrušiť",
  "この置き方で確定（Enter）": "Potvrdiť toto umiestnenie (Enter)",
  "Ko-fiでこのサイトを応援する": "Podporte tento web na Ko-fi",
@@ -295,7 +293,6 @@
  "引き分け（同点のため後手の勝ち）": "Remíza (vyhráva druhý hráč)",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "Remíza s AI v Carcassonne (${lv}) ${me} − ${ai} – ako druhý hráč som vyhral! Dokážeš ju poraziť?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "Remíza s AI v Carcassonne (${lv}) ${me} − ${ai} – AI vyhrala ako druhý hráč… Dokážeš ju poraziť?",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押すか ⟳ で向きを変える（置ける向きだけを順に回ります） → ✓確定 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。✕ で仮置きをやめ、↩ でタイルの置き方に戻れます。": "Ovládanie (rovnako ako na Board Game Arena): ťuknite na zelené pole a priložte kartičku → otočte ju ďalším ťuknutím na kartičku alebo tlačidlom ⟳ (strieda sa len medzi povolenými otočeniami) → ✓ Potvrdiť → ťuknite na krúžok, kam chcete figúrku (umiestni sa hneď a váš ťah skončí; bez figúrky ťuknite na „Nič“). ✕ umiestnenie zruší, ↩ vráti k prikladaniu kartičky.",
  "タイルを確定すると、ミープルを置く場所を選べます。": "Potvrďte kartičku a potom vyberte miesto pre figúrku.",
  "円を押すと、そこにミープルを置いて手番が終わります（寝かせた形は草原の農民）。": "Ťuknutím na krúžok tam umiestnite figúrku a ukončíte ťah (ležiaca figúrka je sedliak na lúke).",
  "ヒント: AIは紫の輪の円にミープルを置きます。": "Nápoveda: AI umiestni figúrku na krúžok s fialovým kruhom.",
@@ -305,7 +302,6 @@
  "ミープルを置かずに手番を終える（Enter）": "Ukončiť ťah bez figúrky (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Ťuknite na krúžok, kam chcete figúrku. Bez figúrky: „Nič“",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Nič, Esc: späť)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Otočte tlačidlom ⟳ alebo ťuknutím na kartičku, potom ✓ Potvrdiť${keys}",
  "ハンドルネーム（任意）": "Prezývka (nepovinné)",
  "空欄なら匿名": "Prázdne = anonymne",
  "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "Zadaná prezývka sa zverejní v „Partiách komunity“ a pri prehrávaní. Nezadávajte skutočné meno, e-mail ani ID zo sociálnych sietí.",
@@ -331,5 +327,9 @@
  "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Tu bola hrubá chyba (strata asi ${loss} bodov)",
  "⚠ 悪手: 約${loss}点の損": "⚠ Hrubá chyba: strata asi ${loss} bodov",
  "紫の点線がAIのおすすめの置き方です": "Fialové bodkované pole ukazuje ťah odporúčaný AI",
- "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Rozdiel niekoľkých bodov môže vzniknúť aj tým, že sa odpoveď AI pri každej novej kontrole trochu mení."
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Rozdiel niekoľkých bodov môže vzniknúť aj tým, že sa odpoveď AI pri každej novej kontrole trochu mení.",
+ "配置を確定": "Potvrdiť umiestnenie",
+ "戻る": "Späť",
+ "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Ťuknutím na kartičku ju otočíte. Keď sedí, ťuknite na „Potvrdiť umiestnenie“${keys}",
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Ovládanie (ako na Board Game Arena): ťuknite na zelené pole a položte kartičku → ďalším ťuknutím na kartičku ju otočíte (len povolené smery) → „Potvrdiť umiestnenie“ v lište hore → ťuknite na krúžok, kam chcete figúrku (položí sa hneď a ťah sa skončí; bez figúrky ťuknite na „Nič“). „Späť“ vráti k prikladaniu kartičky."
 }

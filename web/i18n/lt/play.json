@@ -90,9 +90,7 @@
  "記録を保存しました。": "Įrašas išsaugotas.",
  "対局を準備中…（AI先手の場合は初手を考えます）": "Ruošiama partija… (jei DI eina pirmas, jis renkasi pirmąjį ėjimą)",
  "「新しい対局」を押してください": "Paspauskite „Nauja partija“",
- "向きを変える（R）": "Pasukti (R)",
  "回転": "Pasukti",
- "仮置きをやめる（Esc）": "Atšaukti padėjimą (Esc)",
  "やめる": "Atšaukti",
  "この置き方で確定（Enter）": "Patvirtinti šį padėjimą (Enter)",
  "Ko-fiでこのサイトを応援する": "Paremkite šią svetainę per Ko-fi",
@@ -295,7 +293,6 @@
  "引き分け（同点のため後手の勝ち）": "Lygiosios (laimi antrasis žaidėjas)",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "Sužaidžiau lygiosiomis su Carcassonne DI (${lv}) ${me} − ${ai} ir laimėjau kaip antrasis žaidėjas! Ar jūs jį įveiksite?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "Sužaidžiau lygiosiomis su Carcassonne DI (${lv}) ${me} − ${ai}, todėl DI laimėjo kaip antrasis žaidėjas… Ar jūs jį įveiksite?",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押すか ⟳ で向きを変える（置ける向きだけを順に回ります） → ✓確定 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。✕ で仮置きをやめ、↩ でタイルの置き方に戻れます。": "Valdymas (kaip Board Game Arena): bakstelėkite žalią langelį, kad padėtumėte plytelę → pasukite dar kartą bakstelėdami plytelę arba ⟳ mygtuku (tik leistinos padėtys) → ✓ Patvirtinti → bakstelėkite apskritimą, kur norite žmogeliuko (jis pastatomas iš karto ir jūsų ėjimas baigiasi; be žmogeliuko bakstelėkite „Nėra“). ✕ atšaukia padėjimą, ↩ grąžina prie plytelės dėjimo.",
  "タイルを確定すると、ミープルを置く場所を選べます。": "Patvirtinkite plytelę, tada pasirinkite žmogeliuko vietą.",
  "円を押すと、そこにミープルを置いて手番が終わります（寝かせた形は草原の農民）。": "Bakstelėkite apskritimą, kad ten pastatytumėte žmogeliuką ir baigtumėte ėjimą (gulintis žmogeliukas – valstietis lauke).",
  "ヒント: AIは紫の輪の円にミープルを置きます。": "Užuomina: DI stato žmogeliuką ant apskritimo su violetiniu žiedu.",
@@ -305,7 +302,6 @@
  "ミープルを置かずに手番を終える（Enter）": "Baigti ėjimą be žmogeliuko (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Bakstelėkite apskritimą, kur norite žmogeliuko. Be žmogeliuko: „Nėra“",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Nėra, Esc: atgal)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Pasukite ⟳ mygtuku arba bakstelėdami plytelę, tada ✓ Patvirtinti${keys}",
  "ハンドルネーム（任意）": "Slapyvardis (nebūtina)",
  "空欄なら匿名": "Tuščia – anonimiškai",
  "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "Įvestas vardas skelbiamas „Žaidėjų partijose“ ir peržiūrose. Neįveskite tikrojo vardo, el. pašto ar socialinių tinklų ID.",
@@ -331,5 +327,9 @@
  "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Čia buvo šiurkšti klaida (prarasta apie ${loss} tšk.)",
  "⚠ 悪手: 約${loss}点の損": "⚠ Šiurkšti klaida: prarasta apie ${loss} tšk.",
  "紫の点線がAIのおすすめの置き方です": "Violetinis taškuotas langelis rodo DI rekomenduojamą padėjimą",
- "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Kelių taškų skirtumas gali atsirasti ir todėl, kad DI atsakymas kiekvieną kartą tikrinant šiek tiek keičiasi."
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Kelių taškų skirtumas gali atsirasti ir todėl, kad DI atsakymas kiekvieną kartą tikrinant šiek tiek keičiasi.",
+ "配置を確定": "Patvirtinti padėjimą",
+ "戻る": "Atgal",
+ "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Bakstelėkite plytelę, kad ją pasuktumėte. Kai tinka, bakstelėkite „Patvirtinti padėjimą“${keys}",
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Valdymas (kaip Board Game Arena): bakstelėkite žalią langelį, kad padėtumėte plytelę → bakstelėkite plytelę dar kartą, kad ją pasuktumėte (tik leistinos kryptys) → viršutinėje juostoje „Patvirtinti padėjimą“ → bakstelėkite apskritimą, kur norite figūrėlės (ji padedama iš karto ir ėjimas baigiasi; kad praleistumėte, bakstelėkite „Nėra“). „Atgal“ grąžina prie plytelės dėjimo."
 }

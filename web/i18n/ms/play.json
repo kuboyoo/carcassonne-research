@@ -90,9 +90,7 @@
  "記録を保存しました。": "Rekod disimpan.",
  "対局を準備中…（AI先手の場合は初手を考えます）": "Menyediakan permainan… (jika AI mula dahulu, ia sedang memilih langkah pertamanya)",
  "「新しい対局」を押してください": "Tekan “Permainan baharu”",
- "向きを変える（R）": "Putar (R)",
  "回転": "Putar",
- "仮置きをやめる（Esc）": "Batal peletakan (Esc)",
  "やめる": "Batal",
  "この置き方で確定（Enter）": "Sahkan peletakan ini (Enter)",
  "Ko-fiでこのサイトを応援する": "Sokong laman ini di Ko-fi",
@@ -295,7 +293,6 @@
  "引き分け（同点のため後手の勝ち）": "Seri (pemain kedua menang)",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "Saya seri dengan AI Carcassonne (${lv}) ${me} − ${ai} dan menang sebagai pemain kedua! Bolehkah anda menewaskannya?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "Saya seri dengan AI Carcassonne (${lv}) ${me} − ${ai}, jadi AI menang sebagai pemain kedua… Bolehkah anda menewaskannya?",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押すか ⟳ で向きを変える（置ける向きだけを順に回ります） → ✓確定 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。✕ で仮置きをやめ、↩ でタイルの置き方に戻れます。": "Kawalan (sama seperti Board Game Arena): ketik petak hijau untuk meletakkan jubin → putar dengan mengetik jubin sekali lagi atau dengan ⟳ (hanya putaran yang sah) → ✓ Sahkan → ketik bulatan tempat anda mahu meeple (ia diletakkan serta-merta dan giliran anda tamat; tanpa meeple, ketik “Tiada”). ✕ membatalkan peletakan, ↩ kembali ke peletakan jubin.",
  "タイルを確定すると、ミープルを置く場所を選べます。": "Sahkan jubin, kemudian pilih tempat meeple.",
  "円を押すと、そこにミープルを置いて手番が終わります（寝かせた形は草原の農民）。": "Ketik bulatan untuk meletakkan meeple di situ dan menamatkan giliran (meeple yang berbaring ialah petani di padang).",
  "ヒント: AIは紫の輪の円にミープルを置きます。": "Petunjuk: AI meletakkan meeple pada bulatan bercincin ungu.",
@@ -305,7 +302,6 @@
  "ミープルを置かずに手番を終える（Enter）": "Tamatkan giliran tanpa meeple (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Ketik bulatan tempat anda mahu meeple. Tanpa meeple: “Tiada”",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Tiada, Esc: kembali)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Putar dengan ⟳ atau mengetik jubin, kemudian ✓ Sahkan${keys}",
  "ハンドルネーム（任意）": "Nama samaran (pilihan)",
  "空欄なら匿名": "Kosongkan untuk tanpa nama",
  "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "Nama yang anda masukkan diterbitkan di Permainan Komuniti dan dalam ulang tayang. Jangan masukkan nama sebenar, alamat e-mel atau ID media sosial.",
@@ -331,5 +327,9 @@
  "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Di sini berlaku kesilapan besar (rugi kira-kira ${loss} mata)",
  "⚠ 悪手: 約${loss}点の損": "⚠ Kesilapan besar: rugi kira-kira ${loss} mata",
  "紫の点線がAIのおすすめの置き方です": "Petak bertitik ungu menunjukkan letakan yang disyorkan AI",
- "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Perbezaan beberapa mata juga boleh timbul kerana jawapan AI berubah sedikit setiap kali disemak semula."
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Perbezaan beberapa mata juga boleh timbul kerana jawapan AI berubah sedikit setiap kali disemak semula.",
+ "配置を確定": "Sahkan peletakan",
+ "戻る": "Kembali",
+ "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Ketik jubin untuk memutarnya. Jika sudah betul, ketik “Sahkan peletakan”${keys}",
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Kawalan (sama seperti Board Game Arena): ketik petak hijau untuk meletakkan jubin → ketik jubin sekali lagi untuk memutarnya (hanya arah yang sah) → “Sahkan peletakan” di bar atas → ketik bulatan tempat meeple (diletakkan serta-merta dan giliran tamat; untuk tidak meletakkan, ketik “Tiada”). “Kembali” membawa semula ke peletakan jubin."
 }

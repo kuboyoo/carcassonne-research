@@ -90,9 +90,7 @@
  "記録を保存しました。": "Kayıt saklandı.",
  "対局を準備中…（AI先手の場合は初手を考えます）": "Oyun hazırlanıyor… (YZ başlıyorsa ilk hamlesini seçiyor)",
  "「新しい対局」を押してください": "“Yeni oyun”a basın",
- "向きを変える（R）": "Döndür (R)",
  "回転": "Döndür",
- "仮置きをやめる（Esc）": "Yerleştirmeyi iptal et (Esc)",
  "やめる": "İptal",
  "この置き方で確定（Enter）": "Bu yerleştirmeyi onayla (Enter)",
  "Ko-fiでこのサイトを応援する": "Bu siteye Ko-fi’de destek ol",
@@ -295,7 +293,6 @@
  "引き分け（同点のため後手の勝ち）": "Berabere (ikinci oyuncu kazanır)",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "Carcassonne YZ’siyle (${lv}) ${me} − ${ai} berabere kaldım ve ikinci oyuncu olarak kazandım! Sen yenebilir misin?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "Carcassonne YZ’siyle (${lv}) ${me} − ${ai} berabere kaldım, yani ikinci oyuncu olarak YZ kazandı… Sen yenebilir misin?",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押すか ⟳ で向きを変える（置ける向きだけを順に回ります） → ✓確定 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。✕ で仮置きをやめ、↩ でタイルの置き方に戻れます。": "Kontroller (Board Game Arena’daki gibi): karoyu koymak için yeşil bir kareye dokunun → karoya yeniden dokunarak ya da ⟳ ile döndürün (yalnızca kurala uygun yönler) → ✓ Onayla → piyon koymak istediğiniz daireye dokunun (hemen konur ve sıranız biter; piyonsuz geçmek için “Yok”a dokunun). ✕ yerleştirmeyi iptal eder, ↩ karo yerleştirmeye geri döner.",
  "タイルを確定すると、ミープルを置く場所を選べます。": "Karoyu onaylayın, sonra piyonun yerini seçin.",
  "円を押すと、そこにミープルを置いて手番が終わります（寝かせた形は草原の農民）。": "Oraya piyon koyup sıranızı bitirmek için bir daireye dokunun (yatan piyon tarladaki bir çiftçidir).",
  "ヒント: AIは紫の輪の円にミープルを置きます。": "İpucu: YZ piyonu mor halkalı daireye koyar.",
@@ -305,7 +302,6 @@
  "ミープルを置かずに手番を終える（Enter）": "Sırayı piyonsuz bitir (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Piyon koymak istediğiniz daireye dokunun. Piyonsuz: “Yok”",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Yok, Esc: geri)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "⟳ ile ya da karoya dokunarak döndürün, sonra ✓ Onayla${keys}",
  "ハンドルネーム（任意）": "Takma ad (isteğe bağlı)",
  "空欄なら匿名": "Boş = anonim",
  "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "Yazdığınız ad Topluluk Oyunları sayfasında ve tekrar izlemede yayımlanır. Gerçek adınızı, e-posta adresinizi veya sosyal medya kimliğinizi yazmayın.",
@@ -331,5 +327,9 @@
  "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Burada büyük bir hata vardı (yaklaşık ${loss} puan kayıp)",
  "⚠ 悪手: 約${loss}点の損": "⚠ Büyük hata: yaklaşık ${loss} puan kayıp",
  "紫の点線がAIのおすすめの置き方です": "Mor noktalı kare, yapay zekânın önerdiği yerleştirmeyi gösterir",
- "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Birkaç puanlık fark, yapay zekânın cevabının her yeni kontrolde biraz değişmesinden de kaynaklanabilir."
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Birkaç puanlık fark, yapay zekânın cevabının her yeni kontrolde biraz değişmesinden de kaynaklanabilir.",
+ "配置を確定": "Yerleştirmeyi onayla",
+ "戻る": "Geri",
+ "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Döndürmek için karoya dokunun. Uygunsa “Yerleştirmeyi onayla”ya dokunun${keys}",
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Kontroller (Board Game Arena ile aynı akış): karoyu koymak için yeşil bir kareye dokunun → döndürmek için karoya yeniden dokunun (yalnızca geçerli yönler) → üstteki çubukta “Yerleştirmeyi onayla” → meeple koymak istediğiniz daireye dokunun (hemen konur ve sıranız biter; koymamak için “Yok”a dokunun). “Geri” karo yerleştirmeye döndürür."
 }

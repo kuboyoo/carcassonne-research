@@ -29,15 +29,15 @@
   #viewBtns { position:absolute; right:12px; bottom:12px; display:flex; gap:6px; z-index:1; }
   #viewBtns button { background:var(--panel); padding:4px 10px; }
   #viewBtns button[aria-pressed="true"] { background:var(--accent); color:#fff; border-color:var(--accent); }
-  /* 仮置きしたタイルのすぐ下に出す操作（回転・やめる・確定）。盤から目と指を離さずに置ける */
-  #tileBar { position:absolute; z-index:2; display:flex; gap:6px; padding:5px; background:var(--panel); border:1px solid var(--line); border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.25); }
-  #tileBar[hidden] { display:none; }
+  /* 仮置き中の操作（配置を確定・置かない・戻る）は BGA と同じく上の帯の中のボタン。盤の上には記号を出さない（2026-12 satou） */
+  #tileBar { flex:none; display:flex; gap:8px; }
+  #tileBar[hidden], #tileBar button[hidden] { display:none; }
   /* ミープル選びは盤の下の端に重ねた1行（PC もスマホも同じ場所） */
   #pieceDock { display:flex; position:absolute; left:0; right:0; bottom:0; z-index:2; gap:6px; padding:6px 8px; overflow-x:auto; background:color-mix(in srgb, var(--panel) 92%, transparent); border-top:1px solid var(--line); box-shadow:0 -2px 8px rgba(0,0,0,.12); }
   #pieceDock:empty { display:none; }
   #pieceDock button { flex:none; min-height:40px; font-size:14px; padding:4px 12px; white-space:nowrap; }
   #stage:has(#pieceDock:not(:empty)) #viewBtns { display:none; }
-  #tileBar button { min-width:40px; min-height:36px; font-size:15px; padding:4px 10px; }
+  #tileBar button { min-height:40px; padding:6px 14px; white-space:nowrap; }
   #tileBar button.primary { font-weight:600; }
   aside { width:360px; background:var(--panel); border-left:1px solid var(--line); padding:12px; overflow-y:auto; display:flex; flex-direction:column; gap:12px; }
   h2 { font-size:13px; margin:0 0 6px; color:var(--muted); font-weight:600; }
@@ -315,7 +315,7 @@
   summary { padding-block:6px; cursor:pointer; }
   .touch .kbd-only { display:none; }
   @media (pointer: coarse) {
-    #tileBar button { min-width:48px; min-height:44px; font-size:17px; }
+    #tileBar button { min-height:44px; }
     #tileCtl button, #viewBtns button { min-height:44px; }
   }
   /* 指で押す端末とスマホ幅では、押す部品の高さを 44px 以上にそろえる（Apple HIG の目安。scripts/ui_check.mjs が対戦ページで確かめる） */
@@ -337,7 +337,8 @@
     /* 盤と操作欄（得点・引いたタイル）で1画面に収める。高さは操作欄に合わせて画面側で決める */
     #stage { height:calc(100vh - var(--barh, 220px)); height:calc(100dvh - var(--barh, 220px)); min-height:240px; flex:none; display:flex; flex-direction:column; }
     /* 案内文は2行の高さに決める（行数が変わると盤が上下に動き、押そうとしたマスが指の下からずれる） */
-    #turnBar { padding:4px 10px; min-height:0; height:auto; gap:8px; border-top-width:3px; }
+    /* 高さは決めておく（仮置き中に「配置を確定」が出ても帯の高さが変わらず、盤が動かない） */
+    #turnBar { padding:4px 10px; min-height:0; height:56px; gap:8px; border-top-width:3px; }
     /* スマホは案内文を2行に収めるため札（あなたの番）は出さない。手番は帯の色・札の枠・札の中のタイルで分かる */
     #turnTag { display:none !important; }
     #turnActs { display:none; }
@@ -374,11 +375,12 @@
     #tileSec[data-who] { padding-left:10px; }
     #tileSec h2 { margin-bottom:4px; }
     #cur { width:60px !important; height:60px !important; }
-    /* スマホでは回転・確定は盤の上（#tileBar）で行うので、操作欄の同じボタンは隠して盤を広く取る */
+    /* スマホでは確定は上の帯（#tileBar）、回転はタイルを押して行うので、操作欄の同じボタンは隠して盤を広く取る */
     .dupctl { display:none !important; }
     #pieceDock button { min-height:44px; }
-    /* 仮置き・ミープルを選ぶ間は、右下の盤のボタンを隠す（タイルの操作バーやミープル選びと重ならないように） */
-    #stage:has(#pieceDock:not(:empty)) #viewBtns, #stage:has(#tileBar:not([hidden])) #viewBtns { display:none; }
+    /* ミープルを選ぶ間は、右下の盤のボタンを隠す（ミープル選びと重ならないように） */
+    #stage:has(#pieceDock:not(:empty)) #viewBtns { display:none; }
+    #tileBar { gap:6px; } #tileBar button { padding:4px 10px; font-size:13px; }
     /* 細い画面でも「ヒント」「待った」を1行に並べ、操作欄を低くする */
     #tileCtl .row:not(#pieceBtns) { gap:6px; flex-wrap:nowrap; } #tileCtl .row:not(#pieceBtns) button { padding:6px 9px; white-space:nowrap; }
     #featInfo, #featInfo:empty { display:block; height:54px; min-height:0; overflow-y:auto; font-size:12px; line-height:1.45; margin-top:2px; }
@@ -413,7 +415,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <body>
 <div id="stage">
   <!-- 手番の帯: 誰の番か・次にやること・ヒントと待った（Board Game Arena の上の帯と同じ役割） -->
-  <div id="turnBar"><span id="turnTag" hidden></span><div id="hint">読み込み中…</div><span id="turnActs">
+  <div id="turnBar"><span id="turnTag" hidden></span><div id="hint">読み込み中…</div><span id="tileBar" hidden><button id="tbCancel" type="button" hidden title="タイルの置き方に戻る（Esc）">戻る</button><button id="tbOk" type="button" class="primary" title="この置き方で確定（Enter）">配置を確定</button></span><span id="turnActs">
     <button id="btnHint" disabled title="AIならどこに置くかを仮置きで見せる">ヒント</button>
     <button id="btnBack" disabled title="直前の自分の手とAIの返し手を取り消す">待った</button>
   </span><button type="button" id="btnRematchBar" hidden title="タイルの出る順番はそのままで、AIと先手・後手を入れ替えてもう一度"><span aria-hidden="true">🔁</span> 同じ山札で席替え再戦</button><button type="button" id="btnEndOpen" class="primary" hidden>結果と次の対局</button></div>
@@ -428,11 +430,6 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnFit">全体を表示</button>
   </div>
   <div id="pieceDock"></div>
-  <div id="tileBar" hidden>
-    <button id="tbRot" type="button" title="向きを変える（R）" aria-label="回転">⟳</button>
-    <button id="tbCancel" type="button" title="仮置きをやめる（Esc）" aria-label="やめる">✕</button>
-    <button id="tbOk" type="button" class="primary" title="この置き方で確定（Enter）">✓ 確定</button>
-  </div>
 </div>
 <aside>
   <div class="row" id="newRow">
@@ -527,7 +524,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <li>盤のミープル: 立っているのは都市・道・修道院、寝ているのは草原の農民（実物のゲームと同じ置き方）。「陣地」ボタンで、ミープルが乗っている範囲を持ち主の色（同数は黄色）で塗り分けます。</li>
       <li>置けないタイルは捨てて引き直し（手番は変わらない）。</li>
       <li>先引き（よく遊ばれるハウスルール。公式ルールでは手番の初めに引きます）: 自分の手を確定するとすぐ次の自分のタイルを引き、AIの番の間にあなたの札に出ます。AIには見せず、AIも自分の次のタイルを伏せて持つのと同じなので、公式ルールと有利不利は変わりません。新しい対局の窓で切り替えられます。</li>
-      <li>操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押すか ⟳ で向きを変える（置ける向きだけを順に回ります） → ✓確定 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。✕ で仮置きをやめ、↩ でタイルの置き方に戻れます。</li>
+      <li>操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。</li>
       <li>「ヒント」でAIならどう置くかを仮置きで見られます。「待った」で直前の自分の手を取り消せます（ローカル版の記録には回数が残り、強さの集計からは除かれます）。</li>
       <li>「同じ山札で席替え再戦」は、タイルの出る順番をそのままに、AIと先手・後手を入れ替えてもう一度指します。終局の窓と「新しい対局」の窓から選べます。同じタイルをAIならどう使ったかと比べると、運に左右されずに上達できます。</li>
       <li>棋譜の再生中は「この山札で対局する」で、その棋譜と同じタイルの順番で指せます（みんなの対局の棋譜でも使えます）。終局すると元の棋譜の点数と並べて出ます。</li>
@@ -945,18 +942,10 @@ function drawOffMarks(W, H) {
   const t = offMarks.length ? (vis ? `緑のマスを押して仮置き。画面の外にもあります（緑の矢印を押すと移動）` : `置ける緑のマスは画面の外です。緑の矢印を押すと移動します`) : "緑のマスを押してタイルを仮置き（向きは置いてから変えられます）";
   if ($("hint").textContent !== t) setHint(t);
 }
-// 仮置きしたタイルの下（入らなければ上）に操作バーを出す。盤の外にはみ出さないよう寄せる
+// 仮置き中だけ、上の帯に「配置を確定」などのボタンを出す（BGA と同じく盤の上には操作の記号を出さない）
 function placeTileBar() {
   const bar = $("tileBar"), show = !!(G && pending && myTurn());
   if (bar.hidden === show) bar.hidden = !show;
-  if (!show) return;
-  // 盤に重なる案内文・拡大ボタンの場所（safeArea）は避ける
-  const a = safeArea(), s = view.s, W = a.w, bw = bar.offsetWidth, bh = bar.offsetHeight, gap = 8;
-  const L = cellLeft(pending.x), T = cellTop(pending.y);
-  let x = L + s/2 - bw/2, y = T + s + gap;
-  if (y + bh > a.bottom - 4) y = T - bh - gap;
-  x = Math.max(4, Math.min(W - bw - 4, x)); y = Math.max(a.top + 4, Math.min(a.bottom - bh - 4, y));
-  bar.style.left = (cv.offsetLeft + x) + "px"; bar.style.top = (cv.offsetTop + y) + "px";
 }
 // 仮置きのタイルの上の「押すと回る」印（BGA と同じく、タイルそのものを押して回せることを示す）
 function rotateMark(x, y, r) {
@@ -1498,8 +1487,8 @@ function startPending(p) {
   pending = {x: p.x, y: p.y, v: p.v, pieces: p.pieces, piece: null, stage: "tile", spin: null}; selV = p.v; hoverPiece = null; inspect = null; cellInfo = null;
   refresh();
   // スマホで盤が小さいときは、仮置きしたマスに寄って拡大する（ミープルの円を押しやすくする）。
-  // スマホでは、タイルとその下の操作バーが下のミープル選び（#pieceDock）や画面の端に隠れるときも、見える所へ寄せる
-  const big = TOUCH && view.s < 72, a = safeArea(), ns = big ? 84 : view.s, barH = 60;
+  // スマホでは、タイルが下のミープル選び（#pieceDock）や画面の端に隠れるときも、見える所へ寄せる
+  const big = TOUCH && view.s < 72, a = safeArea(), ns = big ? 84 : view.s, barH = 0;
   const L = cellLeft(p.x), T = cellTop(p.y);
   const hidden = isMobile() && (L < 0 || L + ns > a.w || T < a.top || T + ns + barH > a.bottom);
   if (big || hidden) {
@@ -1530,7 +1519,7 @@ function onClick(e) {
   if (mine && pending) {
     if (cx === pending.x && cy === pending.y) return rotate();  // タイル自体を押すと向きを変える
     if (cellPlacements(cx, cy).length) return startPending(preferred(cx, cy));
-    return;  // 置けないマスを押しても仮置きは消さない（盤を動かそうとして押し間違えても消えない。やめるのは ✕）
+    return;  // 置けないマスを押しても仮置きは消さない（盤を動かそうとして押し間違えても消えない。やめるのは Esc か、置けるマスを押し直す）
   }
   if (mine && cellPlacements(cx, cy).length) return startPending(preferred(cx, cy));
   // 置いてあるミープルを押すと、その特徴の範囲と点数を出す。空きマスなら合うタイルの残り枚数
@@ -1539,7 +1528,7 @@ function onClick(e) {
   setCellInfo(m ? null : cx, cy);
 }
 function cancelPending() { if (pending) { pending = null; hoverPiece = null; refresh(); } }
-// Esc・✕: ミープルを選んでいる段なら、タイルの置き方に戻る。タイルの段なら仮置きをやめる
+// Esc・戻る: ミープルを選んでいる段なら、タイルの置き方に戻る。タイルの段なら仮置きをやめる
 function backOrCancel() {
   if (!pending) return;
   if (pending.stage === "meeple") { pending.stage = "tile"; pending.piece = null; hoverPiece = null; return refresh(); }
@@ -1565,7 +1554,7 @@ function rotate() {
   }
   selV = (selV + 1) % curVariants(); refresh();
 }
-// ✓確定・Enter: タイルの段ならタイルを確定してミープルの段へ（置ける場所が無い・手持ちが無いならそのまま手番を終える）。
+// 配置を確定・Enter: タイルの段ならタイルを確定してミープルの段へ（置ける場所が無い・手持ちが無いならそのまま手番を終える）。
 // ミープルの段なら「置かない」で手番を終える
 function confirmMove() {
   if (!pending || !myTurn()) return;
@@ -1575,7 +1564,7 @@ function confirmMove() {
   if (pending.stage === "meeple" && tooSoon()) return;
   sendMove(pending.x, pending.y, pending.v, null);
 }
-// ✓確定を2回続けて押した（ダブルタップ）ときに、2回目が同じ場所に出る「置かない」に当たって手番が終わらないよう、
+// 配置を確定を2回続けて押した（ダブルタップ）ときに、2回目が同じ場所に出る「置かない」に当たって手番が終わらないよう、
 // ミープルの段に入ってすぐ（0.35秒）の操作は受け付けない
 function tooSoon() { return performance.now() - (pending.at || 0) < 350; }
 function placeMeeple(pi) {
@@ -1585,7 +1574,6 @@ function placeMeeple(pi) {
 $("btnRot").onclick = rotate;
 $("btnUndo").onclick = backOrCancel;
 $("btnOk").onclick = confirmMove;
-$("tbRot").onclick = rotate;
 $("tbCancel").onclick = backOrCancel;
 $("tbOk").onclick = confirmMove;
 // 置く前のヒント: AIの最善手を受け取り、その手を仮置きにする
@@ -1830,15 +1818,11 @@ function refresh() {
   $("btnOk").disabled = !(mine && pending);
   $("btnHint").disabled = !mine || G.current === null;
   $("btnBack").disabled = !(G.can_undo && !busy && G.player === h);
-  $("tbRot").disabled = $("btnRot").disabled;
   $("navHint").disabled = $("btnHint").disabled; $("navBack").disabled = $("btnBack").disabled;
-  // 操作バーと操作欄のボタン: タイルの段は ⟳・✕・✓確定、ミープルの段は ↩（タイルに戻る）・置かない
+  // 上の帯のボタン: タイルの段は「配置を確定」だけ（回転はタイルを押す）、ミープルの段は「戻る」（タイルに戻る）・「置かない」
   const meepleStage = !!(mine && pending && pending.stage === "meeple");
-  $("tbRot").hidden = meepleStage;
-  $("tbCancel").textContent = meepleStage ? "↩" : "✕";
-  $("tbCancel").title = meepleStage ? "タイルの置き方に戻る（Esc）" : "仮置きをやめる（Esc）";
-  $("tbCancel").setAttribute("aria-label", meepleStage ? "戻す" : "やめる");
-  $("tbOk").textContent = meepleStage ? "置かない" : "✓ 確定";
+  $("tbCancel").hidden = !meepleStage;
+  $("tbOk").textContent = meepleStage ? "置かない" : "配置を確定";
   $("tbOk").classList.toggle("primary", !meepleStage);  // 「置かない」は目立たせない（確定と同じ緑だと続けて押しやすい）
   $("tbOk").title = meepleStage ? "ミープルを置かずに手番を終える（Enter）" : "この置き方で確定（Enter）";
   $("btnOk").firstChild.textContent = meepleStage ? "置かない" : "確定";
@@ -1905,7 +1889,7 @@ function refresh() {
     if (busy) setHint(thinkingText());
     else if (G.player !== h) setHint("AIの手番です");
     else if (pending && pending.stage === "meeple") setHint("ミープルを置く場所の円を押します。置かないときは「置かない」" + (TOUCH ? "" : "（Enter: 置かない、Esc: 戻る）"));
-    else if (pending) setHint(`向きは ⟳ かタイルを押して変更し、✓確定${keys}`);
+    else if (pending) setHint(`タイルを押すと向きが変わります。よければ「配置を確定」${keys}`);
     else setHint("緑のマスを押してタイルを仮置き（向きは置いてから変えられます）");
   }
   const cb = $("coachBox");

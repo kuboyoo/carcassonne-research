@@ -90,9 +90,7 @@
  "記録を保存しました。": "Zapis zachowany.",
  "対局を準備中…（AI先手の場合は初手を考えます）": "Przygotowanie partii… (jeśli SI zaczyna, wybiera pierwszy ruch)",
  "「新しい対局」を押してください": "Naciśnij „Nowa partia”",
- "向きを変える（R）": "Obróć (R)",
  "回転": "Obróć",
- "仮置きをやめる（Esc）": "Anuluj położenie (Esc)",
  "やめる": "Anuluj",
  "この置き方で確定（Enter）": "Zatwierdź to położenie (Enter)",
  "Ko-fiでこのサイトを応援する": "Wesprzyj ten serwis na Ko-fi",
@@ -295,7 +293,6 @@
  "引き分け（同点のため後手の勝ち）": "Remis (wygrywa drugi gracz)",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "Remis z SI w Carcassonne (${lv}) ${me} − ${ai} – jako drugi gracz wygrałem! A ty ją pokonasz?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "Remis z SI w Carcassonne (${lv}) ${me} − ${ai} – SI wygrała jako drugi gracz… A ty ją pokonasz?",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押すか ⟳ で向きを変える（置ける向きだけを順に回ります） → ✓確定 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。✕ で仮置きをやめ、↩ でタイルの置き方に戻れます。": "Sterowanie (tak jak na Board Game Arena): dotknij zielonego miejsca, aby położyć płytkę → obróć ją ponownym dotknięciem płytki lub przyciskiem ⟳ (tylko dozwolone obroty) → ✓ Zatwierdź → dotknij kółka, na którym chcesz postawić podwładnego (stanie od razu i twoja tura się kończy; bez podwładnego dotknij „Brak”). ✕ anuluje położenie, ↩ wraca do kładzenia płytki.",
  "タイルを確定すると、ミープルを置く場所を選べます。": "Zatwierdź płytkę, a potem wybierz miejsce dla podwładnego.",
  "円を押すと、そこにミープルを置いて手番が終わります（寝かせた形は草原の農民）。": "Dotknij kółka, aby postawić tam podwładnego i zakończyć turę (leżący podwładny to chłop na polu).",
  "ヒント: AIは紫の輪の円にミープルを置きます。": "Podpowiedź: SI stawia podwładnego na kółku z fioletowym pierścieniem.",
@@ -305,7 +302,6 @@
  "ミープルを置かずに手番を終える（Enter）": "Zakończ turę bez podwładnego (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Dotknij kółka, na którym chcesz postawić podwładnego. Bez podwładnego: „Brak”",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Brak, Esc: wróć)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Obróć przyciskiem ⟳ lub dotykając płytki, potem ✓ Zatwierdź${keys}",
  "ハンドルネーム（任意）": "Pseudonim (opcjonalnie)",
  "空欄なら匿名": "Puste = anonimowo",
  "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "Wpisany pseudonim zostanie opublikowany w „Partiach graczy” i w odtwarzaniu. Nie wpisuj prawdziwego imienia i nazwiska, e-maila ani identyfikatora z mediów społecznościowych.",
@@ -331,5 +327,9 @@
  "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Tu był błąd (około ${loss} pkt straty)",
  "⚠ 悪手: 約${loss}点の損": "⚠ Błąd: około ${loss} pkt straty",
  "紫の点線がAIのおすすめの置き方です": "Fioletowe kropkowane pole pokazuje ruch polecany przez SI",
- "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Różnica kilku punktów może też wynikać z tego, że odpowiedź SI przy każdym ponownym sprawdzeniu trochę się zmienia."
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Różnica kilku punktów może też wynikać z tego, że odpowiedź SI przy każdym ponownym sprawdzeniu trochę się zmienia.",
+ "配置を確定": "Zatwierdź ułożenie",
+ "戻る": "Wróć",
+ "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Dotknij płytki, aby ją obrócić. Gdy pasuje, dotknij „Zatwierdź ułożenie”${keys}",
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Sterowanie (jak w Board Game Arena): dotknij zielonego pola, aby położyć płytkę → dotknij płytki ponownie, aby ją obrócić (tylko dozwolone kierunki) → „Zatwierdź ułożenie” na pasku u góry → dotknij kółka, gdzie chcesz postawić meepla (stawia się od razu i tura się kończy; aby pominąć, dotknij „Brak”). „Wróć” wraca do kładzenia płytki."
 }

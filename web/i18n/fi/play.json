@@ -90,9 +90,7 @@
  "記録を保存しました。": "Tallenne tallennettu.",
  "対局を準備中…（AI先手の場合は初手を考えます）": "Valmistellaan peliä… (jos tekoäly aloittaa, se valitsee ensimmäistä siirtoaan)",
  "「新しい対局」を押してください": "Paina ”Uusi peli”",
- "向きを変える（R）": "Käännä (R)",
  "回転": "Käännä",
- "仮置きをやめる（Esc）": "Peru asettaminen (Esc)",
  "やめる": "Peru",
  "この置き方で確定（Enter）": "Vahvista tämä asettaminen (Enter)",
  "Ko-fiでこのサイトを応援する": "Tue tätä sivustoa Ko-fissä",
@@ -295,7 +293,6 @@
  "引き分け（同点のため後手の勝ち）": "Tasapeli (toinen pelaaja voittaa)",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "Pelasin tasan Carcassonne-tekoälyn kanssa (${lv}) ${me} − ${ai} ja voitin toisena pelaajana! Pystytkö voittamaan sen?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "Pelasin tasan Carcassonne-tekoälyn kanssa (${lv}) ${me} − ${ai}, joten tekoäly voitti toisena pelaajana… Pystytkö voittamaan sen?",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押すか ⟳ で向きを変える（置ける向きだけを順に回ります） → ✓確定 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。✕ で仮置きをやめ、↩ でタイルの置き方に戻れます。": "Ohjaus (kuten Board Game Arenassa): napauta vihreää ruutua asettaaksesi laatan → käännä napauttamalla laattaa uudelleen tai ⟳-painikkeella (vain sallitut asennot) → ✓ Vahvista → napauta ympyrää, johon haluat seuraajan (se asetetaan heti ja vuorosi päättyy; ilman seuraajaa napauta ”Ei mitään”). ✕ peruu asettamisen, ↩ palaa laatan asettamiseen.",
  "タイルを確定すると、ミープルを置く場所を選べます。": "Vahvista laatta ja valitse sitten seuraajan paikka.",
  "円を押すと、そこにミープルを置いて手番が終わります（寝かせた形は草原の農民）。": "Napauta ympyrää asettaaksesi siihen seuraajan ja päättääksesi vuoron (makaava seuraaja on talonpoika pellolla).",
  "ヒント: AIは紫の輪の円にミープルを置きます。": "Vihje: tekoäly asettaa seuraajan violetilla renkaalla merkittyyn ympyrään.",
@@ -305,7 +302,6 @@
  "ミープルを置かずに手番を終える（Enter）": "Päätä vuoro ilman seuraajaa (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Napauta ympyrää, johon haluat seuraajan. Ilman seuraajaa: ”Ei mitään”",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Ei mitään, Esc: takaisin)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Käännä ⟳-painikkeella tai napauttamalla laattaa, sitten ✓ Vahvista${keys}",
  "ハンドルネーム（任意）": "Nimimerkki (vapaaehtoinen)",
  "空欄なら匿名": "Tyhjä = nimettömänä",
  "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "Kirjoittamasi nimi julkaistaan Yhteisön pelit -sivulla ja toistossa. Älä kirjoita oikeaa nimeäsi, sähköpostiosoitetta tai somen tunnusta.",
@@ -331,5 +327,9 @@
  "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Tässä tehtiin virhe (noin ${loss} pisteen menetys)",
  "⚠ 悪手: 約${loss}点の損": "⚠ Virhe: noin ${loss} pisteen menetys",
  "紫の点線がAIのおすすめの置き方です": "Violetti pisteviivaruutu näyttää tekoälyn suositteleman sijoituksen",
- "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Muutaman pisteen ero voi syntyä myös siksi, että tekoälyn vastaus vaihtelee hieman jokaisella tarkistuskerralla."
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Muutaman pisteen ero voi syntyä myös siksi, että tekoälyn vastaus vaihtelee hieman jokaisella tarkistuskerralla.",
+ "配置を確定": "Vahvista sijoitus",
+ "戻る": "Takaisin",
+ "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Napauta laattaa kääntääksesi sitä. Kun se on oikein, napauta ”Vahvista sijoitus”${keys}",
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Ohjaus (kuten Board Game Arenassa): napauta vihreää ruutua asettaaksesi laatan → napauta laattaa uudelleen kääntääksesi sitä (vain sallitut suunnat) → ”Vahvista sijoitus” yläpalkissa → napauta ympyrää, johon haluat nappulan (se asetetaan heti ja vuorosi päättyy; ohittaaksesi napauta ”Ei mitään”). ”Takaisin” palaa laatan asettamiseen."
 }

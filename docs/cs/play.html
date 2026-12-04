@@ -29,15 +29,15 @@
   #viewBtns { position:absolute; right:12px; bottom:12px; display:flex; gap:6px; z-index:1; }
   #viewBtns button { background:var(--panel); padding:4px 10px; }
   #viewBtns button[aria-pressed="true"] { background:var(--accent); color:#fff; border-color:var(--accent); }
-  /* 仮置きしたタイルのすぐ下に出すAkce（Otočit・Zrušit・Potvrdit）。盤から目と指を離さずに置ける */
-  #tileBar { position:absolute; z-index:2; display:flex; gap:6px; padding:5px; background:var(--panel); border:1px solid var(--line); border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.25); }
-  #tileBar[hidden] { display:none; }
+  /* 仮置き中のAkce（Potvrdit umístění・Žádná・Zpět）は BGA と同じく上の帯の中のボタン。盤の上には記号を出さない（2026-12 satou） */
+  #tileBar { flex:none; display:flex; gap:8px; }
+  #tileBar[hidden], #tileBar button[hidden] { display:none; }
   /* ミープル選びは盤の下の端に重ねた1行（PC もスマホも同じ場所） */
   #pieceDock { display:flex; position:absolute; left:0; right:0; bottom:0; z-index:2; gap:6px; padding:6px 8px; overflow-x:auto; background:color-mix(in srgb, var(--panel) 92%, transparent); border-top:1px solid var(--line); box-shadow:0 -2px 8px rgba(0,0,0,.12); }
   #pieceDock:empty { display:none; }
   #pieceDock button { flex:none; min-height:40px; font-size:14px; padding:4px 12px; white-space:nowrap; }
   #stage:has(#pieceDock:not(:empty)) #viewBtns { display:none; }
-  #tileBar button { min-width:40px; min-height:36px; font-size:15px; padding:4px 10px; }
+  #tileBar button { min-height:40px; padding:6px 14px; white-space:nowrap; }
   #tileBar button.primary { font-weight:600; }
   aside { width:360px; background:var(--panel); border-left:1px solid var(--line); padding:12px; overflow-y:auto; display:flex; flex-direction:column; gap:12px; }
   h2 { font-size:13px; margin:0 0 6px; color:var(--muted); font-weight:600; }
@@ -315,7 +315,7 @@
   summary { padding-block:6px; cursor:pointer; }
   .touch .kbd-only { display:none; }
   @media (pointer: coarse) {
-    #tileBar button { min-width:48px; min-height:44px; font-size:17px; }
+    #tileBar button { min-height:44px; }
     #tileCtl button, #viewBtns button { min-height:44px; }
   }
   /* 指で押す端末とスマホ幅では、押す部品の高さを 44px 以上にそろえる（Apple HIG の目安。scripts/ui_check.mjs が対戦ページで確かめる） */
@@ -337,7 +337,8 @@
     /* 盤とAkce欄（Skóre・Tažená karta）で1画面に収める。高さはAkce欄に合わせて画面側で決める */
     #stage { height:calc(100vh - var(--barh, 220px)); height:calc(100dvh - var(--barh, 220px)); min-height:240px; flex:none; display:flex; flex-direction:column; }
     /* 案内文は2行の高さに決める（行数が変わると盤が上下に動き、押そうとしたマスが指の下からずれる） */
-    #turnBar { padding:4px 10px; min-height:0; height:auto; gap:8px; border-top-width:3px; }
+    /* 高さは決めておく（仮置き中に「Potvrdit umístění」が出ても帯の高さが変わらず、盤が動かない） */
+    #turnBar { padding:4px 10px; min-height:0; height:56px; gap:8px; border-top-width:3px; }
     /* スマホは案内文を2行に収めるため札（Jste na tahu）は出さない。手番は帯の色・札の枠・札の中のタイルで分かる */
     #turnTag { display:none !important; }
     #turnActs { display:none; }
@@ -374,11 +375,12 @@
     #tileSec[data-who] { padding-left:10px; }
     #tileSec h2 { margin-bottom:4px; }
     #cur { width:60px !important; height:60px !important; }
-    /* スマホではOtočit・Potvrditは盤の上（#tileBar）で行うので、Akce欄の同じボタンは隠して盤を広く取る */
+    /* スマホではPotvrditは上の帯（#tileBar）、Otočitはタイルを押して行うので、Akce欄の同じボタンは隠して盤を広く取る */
     .dupctl { display:none !important; }
     #pieceDock button { min-height:44px; }
-    /* 仮置き・ミープルを選ぶ間は、右下の盤のボタンを隠す（タイルのAkceバーやミープル選びと重ならないように） */
-    #stage:has(#pieceDock:not(:empty)) #viewBtns, #stage:has(#tileBar:not([hidden])) #viewBtns { display:none; }
+    /* ミープルを選ぶ間は、右下の盤のボタンを隠す（ミープル選びと重ならないように） */
+    #stage:has(#pieceDock:not(:empty)) #viewBtns { display:none; }
+    #tileBar { gap:6px; } #tileBar button { padding:4px 10px; font-size:13px; }
     /* 細い画面でも「Nápověda」「Zpět」を1行に並べ、Akce欄を低くする */
     #tileCtl .row:not(#pieceBtns) { gap:6px; flex-wrap:nowrap; } #tileCtl .row:not(#pieceBtns) button { padding:6px 9px; white-space:nowrap; }
     #featInfo, #featInfo:empty { display:block; height:54px; min-height:0; overflow-y:auto; font-size:12px; line-height:1.45; margin-top:2px; }
@@ -413,7 +415,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <body>
 <div id="stage">
   <!-- 手番の帯: 誰の番か・次にやること・NápovědaとZpět（Board Game Arena の上の帯と同じ役割） -->
-  <div id="turnBar"><span id="turnTag" hidden></span><div id="hint">Načítám…</div><span id="turnActs">
+  <div id="turnBar"><span id="turnTag" hidden></span><div id="hint">Načítám…</div><span id="tileBar" hidden><button id="tbCancel" type="button" hidden title="Zpět ke kladení karty (Esc)">Zpět</button><button id="tbOk" type="button" class="primary" title="Potvrdit toto položení (Enter)">Potvrdit umístění</button></span><span id="turnActs">
     <button id="btnHint" disabled title="Ukázat, kam by kartu položila AI">Nápověda</button>
     <button id="btnBack" disabled title="Vrátit váš poslední tah a odpověď AI">Zpět</button>
   </span><button type="button" id="btnRematchBar" hidden title="Stejné pořadí karet: prohoďte si s AI začínajícího a druhého hráče a hrajte znovu"><span aria-hidden="true">🔁</span> Odveta: stejné karty, prohozená místa</button><button type="button" id="btnEndOpen" class="primary" hidden>Výsledek a další hra</button></div>
@@ -428,11 +430,6 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnFit">Přizpůsobit plochu</button>
   </div>
   <div id="pieceDock"></div>
-  <div id="tileBar" hidden>
-    <button id="tbRot" type="button" title="Otočit (R)" aria-label="Otočit">⟳</button>
-    <button id="tbCancel" type="button" title="Zrušit položení (Esc)" aria-label="Zrušit">✕</button>
-    <button id="tbOk" type="button" class="primary" title="Potvrdit toto položení (Enter)">✓ Potvrdit</button>
-  </div>
 </div>
 <aside>
   <div class="row" id="newRow">
@@ -527,7 +524,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <li>Figurky na ploše: stojící jsou na městech, cestách a klášterech; ležící jsou sedláci na loukách (jako ve skutečné hře). Tlačítko Oblasti vybarví každou obsazenou stavbu barvou vlastníka (žlutě při shodě).</li>
       <li>Karta, kterou nelze nikam položit, se odloží a táhne se nová (tah stejného hráče).</li>
       <li>Tažení předem (běžné domácí pravidlo; podle oficiálních pravidel se táhne na začátku vlastního tahu): hned po potvrzení tahu si táhnete další kartu, která se během tahu AI ukáže na vašem panelu. AI ji nevidí a svou další kartu drží také skrytou, takže oproti oficiálním pravidlům nezíská výhodu žádná strana. Přepíná se v okně Nová hra.</li>
-      <li>Ovládání (stejně jako na Board Game Arena): klepnutím na zelené pole položíte kartu → otočíte ji dalším klepnutím na kartu nebo tlačítkem ⟳ (střídají se jen povolená natočení) → ✓ Potvrdit → klepněte na kroužek, kam chcete figurku (položí se hned a váš tah skončí; bez figurky klepněte na „Žádná“). ✕ položení zruší, ↩ vrátí ke kladení karty.</li>
+      <li>Ovládání (jako na Board Game Arena): klepněte na zelené pole a položte kartu → dalším klepnutím na kartu ji otočíte (jen povolené směry) → „Potvrdit umístění“ v liště nahoře → klepněte na kroužek, kam chcete figurku (položí se hned a tah končí; bez figurky klepněte na „Žádná“). „Zpět“ vrátí ke kladení karty.</li>
       <li>„Nápověda“ ukáže, jak by kartu položila AI. „Zpět“ vrátí váš poslední tah (lokální verze zaznamenává, kolikrát, a takové partie se nezapočítávají do statistik síly).</li>
       <li>„Odveta: stejné karty, prohozená místa“ odehraje stejné pořadí karet znovu, jen si vy a AI prohodíte začínajícího a druhého hráče. Vyberte ji v okně na konci hry nebo v okně „Nová hra“. Když porovnáte, jak AI použila stejné karty, zlepšíte se bez štěstí při tahu.</li>
       <li>Při přehrávání hry vám „Hrát s tímto balíčkem“ umožní zahrát si stejné pořadí karet (funguje i s partiemi všech). Na konci se vedle vašeho výsledku ukáže výsledek původní hry.</li>
@@ -945,18 +942,10 @@ function drawOffMarks(W, H) {
   const t = offMarks.length ? (vis ? `Klepněte na zelené pole a položte kartu. Další jsou mimo obrazovku: klepněte na zelenou šipku` : `Pole, kam karta pasuje, jsou mimo obrazovku. Klepněte na zelenou šipku a přejděte tam`) : "Klepněte na zelené pole a položte kartu (otočit ji můžete potom)";
   if ($("hint").textContent !== t) setHint(t);
 }
-// 仮置きしたタイルの下（入らなければ上）にAkceバーを出す。盤の外にはみ出さないよう寄せる
+// 仮置き中だけ、上の帯に「Potvrdit umístění」などのボタンを出す（BGA と同じく盤の上にはAkceの記号を出さない）
 function placeTileBar() {
   const bar = $("tileBar"), show = !!(G && pending && myTurn());
   if (bar.hidden === show) bar.hidden = !show;
-  if (!show) return;
-  // 盤に重なる案内文・Přiblížitボタンの場所（safeArea）は避ける
-  const a = safeArea(), s = view.s, W = a.w, bw = bar.offsetWidth, bh = bar.offsetHeight, gap = 8;
-  const L = cellLeft(pending.x), T = cellTop(pending.y);
-  let x = L + s/2 - bw/2, y = T + s + gap;
-  if (y + bh > a.bottom - 4) y = T - bh - gap;
-  x = Math.max(4, Math.min(W - bw - 4, x)); y = Math.max(a.top + 4, Math.min(a.bottom - bh - 4, y));
-  bar.style.left = (cv.offsetLeft + x) + "px"; bar.style.top = (cv.offsetTop + y) + "px";
 }
 // 仮置きのタイルの上の「押すと回る」印（BGA と同じく、タイルそのものを押して回せることを示す）
 function rotateMark(x, y, r) {
@@ -1498,8 +1487,8 @@ function startPending(p) {
   pending = {x: p.x, y: p.y, v: p.v, pieces: p.pieces, piece: null, stage: "tile", spin: null}; selV = p.v; hoverPiece = null; inspect = null; cellInfo = null;
   refresh();
   // スマホで盤が小さいときは、仮置きしたマスに寄ってPřiblížitする（ミープルの円を押しやすくする）。
-  // スマホでは、タイルとその下のAkceバーが下のミープル選び（#pieceDock）や画面の端に隠れるときも、見える所へ寄せる
-  const big = TOUCH && view.s < 72, a = safeArea(), ns = big ? 84 : view.s, barH = 60;
+  // スマホでは、タイルが下のミープル選び（#pieceDock）や画面の端に隠れるときも、見える所へ寄せる
+  const big = TOUCH && view.s < 72, a = safeArea(), ns = big ? 84 : view.s, barH = 0;
   const L = cellLeft(p.x), T = cellTop(p.y);
   const hidden = isMobile() && (L < 0 || L + ns > a.w || T < a.top || T + ns + barH > a.bottom);
   if (big || hidden) {
@@ -1530,7 +1519,7 @@ function onClick(e) {
   if (mine && pending) {
     if (cx === pending.x && cy === pending.y) return rotate();  // タイル自体を押すと向きを変える
     if (cellPlacements(cx, cy).length) return startPending(preferred(cx, cy));
-    return;  // 置けないマスを押しても仮置きは消さない（盤を動かそうとして押し間違えても消えない。Zrušitのは ✕）
+    return;  // 置けないマスを押しても仮置きは消さない（盤を動かそうとして押し間違えても消えない。Zrušitのは Esc か、置けるマスを押し直す）
   }
   if (mine && cellPlacements(cx, cy).length) return startPending(preferred(cx, cy));
   // 置いてあるミープルを押すと、その特徴の範囲と点数を出す。空きマスなら合うタイルの残り枚数
@@ -1539,7 +1528,7 @@ function onClick(e) {
   setCellInfo(m ? null : cx, cy);
 }
 function cancelPending() { if (pending) { pending = null; hoverPiece = null; refresh(); } }
-// Esc・✕: ミープルを選んでいる段なら、タイルの置き方に戻る。タイルの段なら仮置きをZrušit
+// Esc・Zpět: ミープルを選んでいる段なら、タイルの置き方にZpět。タイルの段なら仮置きをZrušit
 function backOrCancel() {
   if (!pending) return;
   if (pending.stage === "meeple") { pending.stage = "tile"; pending.piece = null; hoverPiece = null; return refresh(); }
@@ -1565,7 +1554,7 @@ function rotate() {
   }
   selV = (selV + 1) % curVariants(); refresh();
 }
-// ✓Potvrdit・Enter: タイルの段ならタイルをPotvrditしてミープルの段へ（置ける場所が無い・手持ちが無いならそのまま手番を終える）。
+// Potvrdit umístění・Enter: タイルの段ならタイルをPotvrditしてミープルの段へ（置ける場所が無い・手持ちが無いならそのまま手番を終える）。
 // ミープルの段なら「Žádná」で手番を終える
 function confirmMove() {
   if (!pending || !myTurn()) return;
@@ -1575,7 +1564,7 @@ function confirmMove() {
   if (pending.stage === "meeple" && tooSoon()) return;
   sendMove(pending.x, pending.y, pending.v, null);
 }
-// ✓Potvrditを2回続けて押した（ダブルタップ）ときに、2回目が同じ場所に出る「Žádná」に当たって手番が終わらないよう、
+// Potvrdit umístěníを2回続けて押した（ダブルタップ）ときに、2回目が同じ場所に出る「Žádná」に当たって手番が終わらないよう、
 // ミープルの段に入ってすぐ（0.35秒）のAkceは受け付けない
 function tooSoon() { return performance.now() - (pending.at || 0) < 350; }
 function placeMeeple(pi) {
@@ -1585,7 +1574,6 @@ function placeMeeple(pi) {
 $("btnRot").onclick = rotate;
 $("btnUndo").onclick = backOrCancel;
 $("btnOk").onclick = confirmMove;
-$("tbRot").onclick = rotate;
 $("tbCancel").onclick = backOrCancel;
 $("tbOk").onclick = confirmMove;
 // 置く前のNápověda: AIの最善手を受け取り、その手を仮置きにする
@@ -1830,15 +1818,11 @@ function refresh() {
   $("btnOk").disabled = !(mine && pending);
   $("btnHint").disabled = !mine || G.current === null;
   $("btnBack").disabled = !(G.can_undo && !busy && G.player === h);
-  $("tbRot").disabled = $("btnRot").disabled;
   $("navHint").disabled = $("btnHint").disabled; $("navBack").disabled = $("btnBack").disabled;
-  // AkceバーとAkce欄のボタン: タイルの段は ⟳・✕・✓Potvrdit、ミープルの段は ↩（タイルに戻る）・Žádná
+  // 上の帯のボタン: タイルの段は「Potvrdit umístění」だけ（Otočitはタイルを押す）、ミープルの段は「Zpět」（タイルにZpět）・「Žádná」
   const meepleStage = !!(mine && pending && pending.stage === "meeple");
-  $("tbRot").hidden = meepleStage;
-  $("tbCancel").textContent = meepleStage ? "↩" : "✕";
-  $("tbCancel").title = meepleStage ? "Zpět ke kladení karty (Esc)" : "Zrušit položení (Esc)";
-  $("tbCancel").setAttribute("aria-label", meepleStage ? "Zpět" : "Zrušit");
-  $("tbOk").textContent = meepleStage ? "Žádná" : "✓ Potvrdit";
+  $("tbCancel").hidden = !meepleStage;
+  $("tbOk").textContent = meepleStage ? "Žádná" : "Potvrdit umístění";
   $("tbOk").classList.toggle("primary", !meepleStage);  // 「Žádná」は目立たせない（Potvrditと同じ緑だと続けて押しやすい）
   $("tbOk").title = meepleStage ? "Ukončit tah bez figurky (Enter)" : "Potvrdit toto položení (Enter)";
   $("btnOk").firstChild.textContent = meepleStage ? "Žádná" : "Potvrdit";
@@ -1905,7 +1889,7 @@ function refresh() {
     if (busy) setHint(thinkingText());
     else if (G.player !== h) setHint("Tah AI");
     else if (pending && pending.stage === "meeple") setHint("Klepněte na kroužek, kam chcete figurku. Bez figurky: „Žádná“" + (TOUCH ? "" : " (Enter: Žádná, Esc: zpět)"));
-    else if (pending) setHint(`Otočte tlačítkem ⟳ nebo klepnutím na kartu, pak ✓ Potvrdit${keys}`);
+    else if (pending) setHint(`Klepnutím na kartu ji otočíte. Až bude správně, klepněte na „Potvrdit umístění“${keys}`);
     else setHint("Klepněte na zelené pole a položte kartu (otočit ji můžete potom)");
   }
   const cb = $("coachBox");
@@ -2306,7 +2290,7 @@ $("btnNew").onclick = () => {
   recDeck = recDeckNext; recDeckNext = null;
   $("fRecLbl").hidden = !recDeck; $("fRec").checked = true;
   // 対局の途中なら、消えることを知らせ、Zrušitを選んだ状態で開く（「Potvrdit」のつもりの押し間違いで対局を消さない）
-  // Přehrávání中でも、裏に途中の対局が残っていれば同じ（Ukončit přehráváníと戻るが、新しく始めると消える）
+  // Přehrávání中でも、裏に途中の対局が残っていれば同じ（Ukončit přehráváníとZpětが、新しく始めると消える）
   const mid = playing() || liveKept;
   $("newWarn").hidden = !mid;
   dlg.showModal();
@@ -2370,7 +2354,7 @@ async function copyReplayLink(rec, btn) {
 // 送ってもらったTahy（scripts/human_games.py report が docs/human_games/ に100局ずつ書く。英語版 docs/en/ からは一つ上）
 const PUBLIC_GAMES = document.documentElement.lang !== "ja" ? "../human_games/" : "human_games/";
 const PUBLIC_CHUNK = 100;  // src/carcassonne/human_games.py の CHUNK と同じ
-let liveKept = false;  // Přehrávání中、裏に途中の対局が残っているか（Ukončit přehráváníと戻る）
+let liveKept = false;  // Přehrávání中、裏に途中の対局が残っているか（Ukončit přehráváníとZpět）
 let replayRec = null;  // 再生中のTahy（再生リンク用）。play_local.js は検査済みのTahyしか開かない
 async function replayOpen(record, ply) {
   const keep = G;

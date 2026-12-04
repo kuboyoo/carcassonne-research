@@ -90,9 +90,7 @@
  "記録を保存しました。": "Partiet er lagret.",
  "対局を準備中…（AI先手の場合は初手を考えます）": "Klargjør partiet … (hvis KI-en starter, velger den sitt første trekk)",
  "「新しい対局」を押してください": "Trykk «Nytt parti»",
- "向きを変える（R）": "Snu (R)",
  "回転": "Snu",
- "仮置きをやめる（Esc）": "Avbryt plasseringen (Esc)",
  "やめる": "Avbryt",
  "この置き方で確定（Enter）": "Bekreft denne plasseringen (Enter)",
  "Ko-fiでこのサイトを応援する": "Støtt dette nettstedet på Ko-fi",
@@ -295,7 +293,6 @@
  "引き分け（同点のため後手の勝ち）": "Uavgjort (andrespilleren vinner)",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "Jeg spilte uavgjort mot Carcassonne-KI-en (${lv}) ${me} − ${ai} og vant som andrespiller! Klarer du å slå den?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "Jeg spilte uavgjort mot Carcassonne-KI-en (${lv}) ${me} − ${ai}, så KI-en vant som andrespiller… Klarer du å slå den?",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押すか ⟳ で向きを変える（置ける向きだけを順に回ります） → ✓確定 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。✕ で仮置きをやめ、↩ でタイルの置き方に戻れます。": "Slik spiller du (som på Board Game Arena): trykk på en grønn rute for å legge brikken → snu ved å trykke på brikken igjen eller med ⟳ (bare gyldige retninger) → ✓ Bekreft → trykk på sirkelen der du vil ha en følgesvenn (den settes med en gang og turen din slutter; uten følgesvenn trykker du «Ingen»). ✕ avbryter plasseringen, ↩ går tilbake til å legge brikken.",
  "タイルを確定すると、ミープルを置く場所を選べます。": "Bekreft brikken, og velg så hvor en følgesvenn skal stå.",
  "円を押すと、そこにミープルを置いて手番が終わります（寝かせた形は草原の農民）。": "Trykk på en sirkel for å sette en følgesvenn der og avslutte turen (en liggende følgesvenn er en bonde på en eng).",
  "ヒント: AIは紫の輪の円にミープルを置きます。": "Tips: KI-en setter en følgesvenn på sirkelen med den lilla ringen.",
@@ -305,7 +302,6 @@
  "ミープルを置かずに手番を終える（Enter）": "Avslutt turen uten følgesvenn (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Trykk på sirkelen der du vil ha en følgesvenn. Uten følgesvenn: «Ingen»",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Ingen, Esc: tilbake)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Snu med ⟳ eller ved å trykke på brikken, så ✓ Bekreft${keys}",
  "ハンドルネーム（任意）": "Kallenavn (valgfritt)",
  "空欄なら匿名": "Tomt = anonymt",
  "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "Navnet du skriver, publiseres i «Andres partier» og i avspillinger. Ikke skriv ditt virkelige navn, e-postadresse eller ID fra sosiale medier.",
@@ -331,5 +327,9 @@
  "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Her var et bukk (ca. ${loss} poeng tapt)",
  "⚠ 悪手: 約${loss}点の損": "⚠ Bukk: ca. ${loss} poeng tapt",
  "紫の点線がAIのおすすめの置き方です": "Den lilla stiplede ruten viser AI-ens anbefalte plassering",
- "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " En forskjell på noen få poeng kan også oppstå fordi AI-ens svar varierer litt hver gang den sjekker på nytt."
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " En forskjell på noen få poeng kan også oppstå fordi AI-ens svar varierer litt hver gang den sjekker på nytt.",
+ "配置を確定": "Bekreft plassering",
+ "戻る": "Tilbake",
+ "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Trykk på brikken for å snu den. Når den passer, trykk «Bekreft plassering»${keys}",
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Styring (som på Board Game Arena): trykk på en grønn rute for å legge brikken → trykk på brikken igjen for å snu den (bare lovlige retninger) → «Bekreft plassering» i linjen øverst → trykk på sirkelen der du vil ha en meeple (den settes straks, og turen din slutter; trykk «Ingen» for å hoppe over). «Tilbake» går tilbake til å legge brikken."
 }

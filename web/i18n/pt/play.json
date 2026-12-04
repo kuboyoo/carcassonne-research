@@ -90,9 +90,7 @@
  "記録を保存しました。": "Registro salvo.",
  "対局を準備中…（AI先手の場合は初手を考えます）": "Preparando a partida… (se a IA começa, ela está escolhendo a primeira jogada)",
  "「新しい対局」を押してください": "Toque em “Nova partida”",
- "向きを変える（R）": "Girar (R)",
  "回転": "Girar",
- "仮置きをやめる（Esc）": "Cancelar colocação (Esc)",
  "やめる": "Cancelar",
  "この置き方で確定（Enter）": "Confirmar esta colocação (Enter)",
  "Ko-fiでこのサイトを応援する": "Apoie este site no Ko-fi",
@@ -295,7 +293,6 @@
  "引き分け（同点のため後手の勝ち）": "Empate (vence o segundo jogador)",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "Empatei com a IA de Carcassonne (${lv}) em ${me} − ${ai} e venci como segundo jogador! Você consegue vencê-la?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "Empatei com a IA de Carcassonne (${lv}) em ${me} − ${ai}, então a IA venceu como segundo jogador… Você consegue vencê-la?",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押すか ⟳ で向きを変える（置ける向きだけを順に回ります） → ✓確定 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。✕ で仮置きをやめ、↩ でタイルの置き方に戻れます。": "Controles (como no Board Game Arena): toque num espaço verde para colocar a peça → gire tocando a peça de novo ou com ⟳ (só passa pelas rotações válidas) → ✓ Confirmar → toque no círculo onde quer um meeple (ele é colocado na hora e seu turno termina; para não colocar, toque em “Nenhum”). ✕ cancela a colocação e ↩ volta a colocar a peça.",
  "タイルを確定すると、ミープルを置く場所を選べます。": "Confirme a peça e depois escolha onde colocar um meeple.",
  "円を押すと、そこにミープルを置いて手番が終わります（寝かせた形は草原の農民）。": "Toque num círculo para colocar um meeple ali e terminar o turno (um meeple deitado é um camponês num campo).",
  "ヒント: AIは紫の輪の円にミープルを置きます。": "Dica: a IA coloca um meeple no círculo com o anel roxo.",
@@ -305,7 +302,6 @@
  "ミープルを置かずに手番を終える（Enter）": "Terminar o turno sem meeple (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Toque no círculo onde quer um meeple. Para não colocar, toque em “Nenhum”",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Nenhum, Esc: voltar)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Gire com ⟳ ou tocando a peça e depois ✓ Confirmar${keys}",
  "ハンドルネーム（任意）": "Apelido (opcional)",
  "空欄なら匿名": "Em branco = anônimo",
  "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "O nome que você digitar é publicado em “Partidas da comunidade” e nos replays. Não use seu nome real, e-mail nem ID de rede social.",
@@ -331,5 +327,9 @@
  "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Aqui houve um erro grave (cerca de ${loss} pontos perdidos)",
  "⚠ 悪手: 約${loss}点の損": "⚠ Erro grave: cerca de ${loss} pontos perdidos",
  "紫の点線がAIのおすすめの置き方です": "A casa pontilhada roxa mostra a colocação recomendada pela IA",
- "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Uma diferença de poucos pontos também pode surgir porque a resposta da IA muda um pouco a cada nova verificação."
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Uma diferença de poucos pontos também pode surgir porque a resposta da IA muda um pouco a cada nova verificação.",
+ "配置を確定": "Confirmar colocação",
+ "戻る": "Voltar",
+ "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Toque na peça para girá-la. Quando estiver certa, toque em “Confirmar colocação”${keys}",
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Controles (igual ao Board Game Arena): toque numa casa verde para colocar a peça → toque nela de novo para girá-la (só passa pelas orientações válidas) → “Confirmar colocação” na barra de cima → toque no círculo onde quer um meeple (ele é colocado na hora e seu turno termina; para não colocar, toque em “Nenhum”). “Voltar” retorna à colocação da peça."
 }

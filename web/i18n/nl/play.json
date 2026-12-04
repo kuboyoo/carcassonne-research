@@ -90,9 +90,7 @@
  "記録を保存しました。": "Verslag opgeslagen.",
  "対局を準備中…（AI先手の場合は初手を考えます）": "Partij voorbereiden… (als de AI begint, kiest hij zijn eerste zet)",
  "「新しい対局」を押してください": "Druk op „Nieuwe partij”",
- "向きを変える（R）": "Draaien (R)",
  "回転": "Draaien",
- "仮置きをやめる（Esc）": "Plaatsing annuleren (Esc)",
  "やめる": "Annuleren",
  "この置き方で確定（Enter）": "Deze plaatsing bevestigen (Enter)",
  "Ko-fiでこのサイトを応援する": "Steun deze site via Ko-fi",
@@ -295,7 +293,6 @@
  "引き分け（同点のため後手の勝ち）": "Gelijkspel (de tweede speler wint)",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "Gelijkspel tegen de Carcassonne-AI (${lv}): ${me} − ${ai}, en als tweede speler heb ik gewonnen! Kun jij hem verslaan?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "Gelijkspel tegen de Carcassonne-AI (${lv}): ${me} − ${ai}, dus de AI won als tweede speler… Kun jij hem verslaan?",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押すか ⟳ で向きを変える（置ける向きだけを順に回ります） → ✓確定 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。✕ で仮置きをやめ、↩ でタイルの置き方に戻れます。": "Bediening (zoals op Board Game Arena): tik op een groen vak om de tegel te leggen → draai door nog eens op de tegel te tikken of met ⟳ (alleen geldige draaiingen) → ✓ Bevestigen → tik op de cirkel waar je een meeple wilt (die wordt meteen gezet en je beurt eindigt; zonder meeple tik je op „Geen”). ✕ annuleert de plaatsing, ↩ gaat terug naar het leggen van de tegel.",
  "タイルを確定すると、ミープルを置く場所を選べます。": "Bevestig de tegel en kies daarna waar je een meeple zet.",
  "円を押すと、そこにミープルを置いて手番が終わります（寝かせた形は草原の農民）。": "Tik op een cirkel om daar een meeple te zetten en je beurt te beëindigen (een liggende meeple is een boer in een weiland).",
  "ヒント: AIは紫の輪の円にミープルを置きます。": "Hint: de AI zet een meeple op de cirkel met de paarse ring.",
@@ -305,7 +302,6 @@
  "ミープルを置かずに手番を終える（Enter）": "Beurt beëindigen zonder meeple (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Tik op de cirkel waar je een meeple wilt. Zonder meeple: „Geen”",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Geen, Esc: terug)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Draai met ⟳ of door op de tegel te tikken, dan ✓ Bevestigen${keys}",
  "ハンドルネーム（任意）": "Schuilnaam (optioneel)",
  "空欄なら匿名": "Leeg = anoniem",
  "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "De naam die je invult wordt gepubliceerd bij ‘Partijen van spelers’ en in herhalingen. Vul geen echte naam, e-mailadres of social-media-ID in.",
@@ -331,5 +327,9 @@
  "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Dit was een blunder (ongeveer ${loss} punten verlies)",
  "⚠ 悪手: 約${loss}点の損": "⚠ Blunder: ongeveer ${loss} punten verlies",
  "紫の点線がAIのおすすめの置き方です": "Het paarse gestippelde vak toont de aanbevolen plaatsing van de AI",
- "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Een verschil van een paar punten kan ook ontstaan doordat het antwoord van de AI bij elke nieuwe controle iets verschilt."
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Een verschil van een paar punten kan ook ontstaan doordat het antwoord van de AI bij elke nieuwe controle iets verschilt.",
+ "配置を確定": "Plaatsing bevestigen",
+ "戻る": "Terug",
+ "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Tik op de tegel om hem te draaien. Klopt het, tik dan op ‘Plaatsing bevestigen’${keys}",
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Bediening (zoals op Board Game Arena): tik op een groen vak om de tegel te leggen → tik opnieuw op de tegel om hem te draaien (alleen toegestane richtingen) → ‘Plaatsing bevestigen’ in de balk bovenaan → tik op de cirkel waar je een horige wilt (hij wordt meteen gezet en je beurt eindigt; tik op ‘Geen’ om over te slaan). ‘Terug’ brengt je terug naar het leggen van de tegel."
 }

@@ -90,9 +90,7 @@
  "記録を保存しました。": "Zapis shranjen.",
  "対局を準備中…（AI先手の場合は初手を考えます）": "Pripravljam igro … (če UI začne, izbira prvo potezo)",
  "「新しい対局」を押してください": "Pritisnite „Nova igra“",
- "向きを変える（R）": "Zavrti (R)",
  "回転": "Zavrti",
- "仮置きをやめる（Esc）": "Prekliči postavitev (Esc)",
  "やめる": "Prekliči",
  "この置き方で確定（Enter）": "Potrdi to postavitev (Enter)",
  "Ko-fiでこのサイトを応援する": "Podprite to spletišče na Ko-fi",
@@ -295,7 +293,6 @@
  "引き分け（同点のため後手の勝ち）": "Neodločeno (zmaga drugi igralec)",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "Z UI za Carcassonne (${lv}) sem igral neodločeno ${me} − ${ai} in kot drugi igralec zmagal! Jo lahko premagate?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "Z UI za Carcassonne (${lv}) sem igral neodločeno ${me} − ${ai}, zato je kot drugi igralec zmagala UI … Jo lahko premagate?",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押すか ⟳ で向きを変える（置ける向きだけを順に回ります） → ✓確定 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。✕ で仮置きをやめ、↩ でタイルの置き方に戻れます。": "Upravljanje (kot na Board Game Areni): tapnite zeleno polje, da položite ploščico → zavrtite jo z vnovičnim tapom na ploščico ali s ⟳ (le dovoljeni zasuki) → ✓ Potrdi → tapnite krog, kamor želite možica (postavi se takoj in vaša poteza se konča; brez možica tapnite »Brez«). ✕ prekliče postavitev, ↩ vrne na polaganje ploščice.",
  "タイルを確定すると、ミープルを置く場所を選べます。": "Potrdite ploščico, nato izberite mesto za možica.",
  "円を押すと、そこにミープルを置いて手番が終わります（寝かせた形は草原の農民）。": "Tapnite krog, da tja postavite možica in končate potezo (ležeč možic je kmet na travniku).",
  "ヒント: AIは紫の輪の円にミープルを置きます。": "Namig: UI postavi možica na krog z vijoličnim obročem.",
@@ -305,7 +302,6 @@
  "ミープルを置かずに手番を終える（Enter）": "Končaj potezo brez možica (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Tapnite krog, kamor želite možica. Brez možica: »Brez«",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Brez, Esc: nazaj)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Zavrtite s ⟳ ali s tapom na ploščico, nato ✓ Potrdi${keys}",
  "ハンドルネーム（任意）": "Vzdevek (neobvezno)",
  "空欄なら匿名": "Prazno = anonimno",
  "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "Vneseni vzdevek je objavljen v »Partijah igralcev« in pri predvajanju. Ne vnašajte pravega imena, e-pošte ali ID-ja iz družbenih omrežij.",
@@ -331,5 +327,9 @@
  "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Tu je bila huda napaka (izguba približno ${loss} točk)",
  "⚠ 悪手: 約${loss}点の損": "⚠ Huda napaka: izguba približno ${loss} točk",
  "紫の点線がAIのおすすめの置き方です": "Vijolično črtkano polje kaže potezo, ki jo priporoča UI",
- "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Razlika nekaj točk lahko nastane tudi zato, ker se odgovor UI ob vsakem novem preverjanju malo spremeni."
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Razlika nekaj točk lahko nastane tudi zato, ker se odgovor UI ob vsakem novem preverjanju malo spremeni.",
+ "配置を確定": "Potrdi postavitev",
+ "戻る": "Nazaj",
+ "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Tapnite ploščico, da jo zavrtite. Ko je prav, tapnite »Potrdi postavitev«${keys}",
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Upravljanje (kot na Board Game Arena): tapnite zeleno polje, da položite ploščico → ploščico tapnite znova, da jo zavrtite (samo dovoljene smeri) → »Potrdi postavitev« v vrstici zgoraj → tapnite krog, kamor želite figuro (postavi se takoj in poteza se konča; za preskok tapnite »Brez«). »Nazaj« vas vrne na polaganje ploščice."
 }

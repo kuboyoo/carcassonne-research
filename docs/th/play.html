@@ -29,15 +29,15 @@
   #viewBtns { position:absolute; right:12px; bottom:12px; display:flex; gap:6px; z-index:1; }
   #viewBtns button { background:var(--panel); padding:4px 10px; }
   #viewBtns button[aria-pressed="true"] { background:var(--accent); color:#fff; border-color:var(--accent); }
-  /* 仮置きしたタイルのすぐ下に出すการกระทำ（หมุน・ยกเลิก・ยืนยัน）。盤から目と指を離さずに置ける */
-  #tileBar { position:absolute; z-index:2; display:flex; gap:6px; padding:5px; background:var(--panel); border:1px solid var(--line); border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.25); }
-  #tileBar[hidden] { display:none; }
+  /* 仮置き中のการกระทำ（ยืนยันการวาง・ไม่มี・ย้อนกลับ）は BGA と同じく上の帯の中のボタン。盤の上には記号を出さない（2026-12 satou） */
+  #tileBar { flex:none; display:flex; gap:8px; }
+  #tileBar[hidden], #tileBar button[hidden] { display:none; }
   /* ミープル選びは盤の下の端に重ねた1行（PC もスマホも同じ場所） */
   #pieceDock { display:flex; position:absolute; left:0; right:0; bottom:0; z-index:2; gap:6px; padding:6px 8px; overflow-x:auto; background:color-mix(in srgb, var(--panel) 92%, transparent); border-top:1px solid var(--line); box-shadow:0 -2px 8px rgba(0,0,0,.12); }
   #pieceDock:empty { display:none; }
   #pieceDock button { flex:none; min-height:40px; font-size:14px; padding:4px 12px; white-space:nowrap; }
   #stage:has(#pieceDock:not(:empty)) #viewBtns { display:none; }
-  #tileBar button { min-width:40px; min-height:36px; font-size:15px; padding:4px 10px; }
+  #tileBar button { min-height:40px; padding:6px 14px; white-space:nowrap; }
   #tileBar button.primary { font-weight:600; }
   aside { width:360px; background:var(--panel); border-left:1px solid var(--line); padding:12px; overflow-y:auto; display:flex; flex-direction:column; gap:12px; }
   h2 { font-size:13px; margin:0 0 6px; color:var(--muted); font-weight:600; }
@@ -315,7 +315,7 @@
   summary { padding-block:6px; cursor:pointer; }
   .touch .kbd-only { display:none; }
   @media (pointer: coarse) {
-    #tileBar button { min-width:48px; min-height:44px; font-size:17px; }
+    #tileBar button { min-height:44px; }
     #tileCtl button, #viewBtns button { min-height:44px; }
   }
   /* 指で押す端末とスマホ幅では、押す部品の高さを 44px 以上にそろえる（Apple HIG の目安。scripts/ui_check.mjs が対戦ページで確かめる） */
@@ -337,7 +337,8 @@
     /* 盤とการกระทำ欄（คะแนน・ไทล์ที่จั่วได้）で1画面に収める。高さはการกระทำ欄に合わせて画面側で決める */
     #stage { height:calc(100vh - var(--barh, 220px)); height:calc(100dvh - var(--barh, 220px)); min-height:240px; flex:none; display:flex; flex-direction:column; }
     /* 案内文は2行の高さに決める（行数が変わると盤が上下に動き、押そうとしたマスが指の下からずれる） */
-    #turnBar { padding:4px 10px; min-height:0; height:auto; gap:8px; border-top-width:3px; }
+    /* 高さは決めておく（仮置き中に「ยืนยันการวาง」が出ても帯の高さが変わらず、盤が動かない） */
+    #turnBar { padding:4px 10px; min-height:0; height:56px; gap:8px; border-top-width:3px; }
     /* スマホは案内文を2行に収めるため札（ตาของคุณ）は出さない。手番は帯の色・札の枠・札の中のタイルで分かる */
     #turnTag { display:none !important; }
     #turnActs { display:none; }
@@ -374,11 +375,12 @@
     #tileSec[data-who] { padding-left:10px; }
     #tileSec h2 { margin-bottom:4px; }
     #cur { width:60px !important; height:60px !important; }
-    /* スマホではหมุน・ยืนยันは盤の上（#tileBar）で行うので、การกระทำ欄の同じボタンは隠して盤を広く取る */
+    /* スマホではยืนยันは上の帯（#tileBar）、หมุนはタイルを押して行うので、การกระทำ欄の同じボタンは隠して盤を広く取る */
     .dupctl { display:none !important; }
     #pieceDock button { min-height:44px; }
-    /* 仮置き・ミープルを選ぶ間は、右下の盤のボタンを隠す（タイルのการกระทำバーやミープル選びと重ならないように） */
-    #stage:has(#pieceDock:not(:empty)) #viewBtns, #stage:has(#tileBar:not([hidden])) #viewBtns { display:none; }
+    /* ミープルを選ぶ間は、右下の盤のボタンを隠す（ミープル選びと重ならないように） */
+    #stage:has(#pieceDock:not(:empty)) #viewBtns { display:none; }
+    #tileBar { gap:6px; } #tileBar button { padding:4px 10px; font-size:13px; }
     /* 細い画面でも「คำใบ้」「ย้อนกลับ」を1行に並べ、การกระทำ欄を低くする */
     #tileCtl .row:not(#pieceBtns) { gap:6px; flex-wrap:nowrap; } #tileCtl .row:not(#pieceBtns) button { padding:6px 9px; white-space:nowrap; }
     #featInfo, #featInfo:empty { display:block; height:54px; min-height:0; overflow-y:auto; font-size:12px; line-height:1.45; margin-top:2px; }
@@ -413,7 +415,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <body>
 <div id="stage">
   <!-- 手番の帯: 誰の番か・次にやること・คำใบ้とย้อนกลับ（Board Game Arena の上の帯と同じ役割） -->
-  <div id="turnBar"><span id="turnTag" hidden></span><div id="hint">กำลังโหลด…</div><span id="turnActs">
+  <div id="turnBar"><span id="turnTag" hidden></span><div id="hint">กำลังโหลด…</div><span id="tileBar" hidden><button id="tbCancel" type="button" hidden title="กลับไปวางไทล์ (Esc)">ย้อนกลับ</button><button id="tbOk" type="button" class="primary" title="ยืนยันการวางนี้ (Enter)">ยืนยันการวาง</button></span><span id="turnActs">
     <button id="btnHint" disabled title="ดูตัวอย่างว่า AI จะวางตรงไหน">คำใบ้</button>
     <button id="btnBack" disabled title="ย้อนตาล่าสุดของคุณและตาที่ AI ตอบ">ย้อนกลับ</button>
   </span><button type="button" id="btnRematchBar" hidden title="ลำดับไทล์เดิม: สลับผู้เล่นก่อนและหลังกับ AI แล้วเล่นอีกครั้ง"><span aria-hidden="true">🔁</span> แข่งใหม่ ไทล์ชุดเดิม สลับที่นั่ง</button><button type="button" id="btnEndOpen" class="primary" hidden>ผลลัพธ์และเกมถัดไป</button></div>
@@ -428,11 +430,6 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnFit">พอดีกระดาน</button>
   </div>
   <div id="pieceDock"></div>
-  <div id="tileBar" hidden>
-    <button id="tbRot" type="button" title="หมุน (R)" aria-label="หมุน">⟳</button>
-    <button id="tbCancel" type="button" title="ยกเลิกการวาง (Esc)" aria-label="ยกเลิก">✕</button>
-    <button id="tbOk" type="button" class="primary" title="ยืนยันการวางนี้ (Enter)">✓ ยืนยัน</button>
-  </div>
 </div>
 <aside>
   <div class="row" id="newRow">
@@ -527,7 +524,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <li>มีเพิลบนกระดาน: ตัวที่ยืนอยู่บนเมือง ถนน และอาราม ตัวที่นอนคือชาวนาบนทุ่งหญ้า (เหมือนเกมจริง) ปุ่มพื้นที่จะแรเงาสิ่งก่อสร้างที่มีเจ้าของด้วยสีของเจ้าของ (สีเหลืองเมื่อเสมอ)</li>
       <li>ไทล์ที่วางไม่ได้เลยจะถูกทิ้งแล้วจั่วใหม่ (ยังเป็นตาของผู้เล่นคนเดิม)</li>
       <li>จั่วล่วงหน้า (กติกาบ้านที่นิยมเล่น กติกาทางการให้จั่วตอนเริ่มตาของตัวเอง): ทันทีที่ยืนยันตา คุณจะจั่วไทล์ถัดไป ซึ่งแสดงบนการ์ดของคุณระหว่างตาของ AI โดย AI มองไม่เห็น และ AI เองก็ถือไทล์ถัดไปแบบคว่ำไว้เช่นกัน จึงไม่มีฝ่ายใดได้เปรียบกว่ากติกาทางการ เปลี่ยนได้ในหน้าต่าง เกมใหม่</li>
-      <li>วิธีเล่น (เหมือน Board Game Arena): แตะช่องสีเขียวเพื่อวางไทล์ → หมุนโดยแตะไทล์อีกครั้งหรือกด ⟳ (วนเฉพาะทิศที่วางได้) → ✓ ยืนยัน → แตะวงกลมที่จะวางมีเพิล (วางทันทีและจบตาของคุณ ถ้าไม่วางให้แตะ “ไม่มี”) ✕ ยกเลิกการวาง ↩ กลับไปวางไทล์</li>
+      <li>วิธีเล่น (ลำดับเดียวกับ Board Game Arena): แตะช่องสีเขียวเพื่อวางไทล์ → แตะไทล์อีกครั้งเพื่อหมุน (หมุนเฉพาะทิศที่วางได้) → “ยืนยันการวาง” ที่แถบด้านบน → แตะวงกลมที่ต้องการวางมีเปิ้ล (วางทันทีและจบตา ถ้าไม่วางให้แตะ “ไม่มี”) “ย้อนกลับ” จะกลับไปวางไทล์</li>
       <li>“คำใบ้” แสดงตัวอย่างว่า AI จะวางอย่างไร “ย้อนกลับ” ถอนตาล่าสุดของคุณ (เวอร์ชันในเครื่องบันทึกจำนวนครั้ง และเกมเหล่านั้นไม่นับในสถิติความเก่ง)</li>
       <li>“แข่งใหม่ ไทล์ชุดเดิม สลับที่นั่ง” จะเล่นลำดับไทล์เดิมอีกครั้ง โดยคุณกับ AI สลับกันเป็นผู้เล่นก่อนและหลัง เลือกได้จากหน้าต่างจบเกมหรือหน้าต่าง “เกมใหม่” การเทียบว่า AI ใช้ไทล์ชุดเดียวกันอย่างไรช่วยให้เก่งขึ้นโดยไม่มีเรื่องดวง</li>
       <li>ระหว่างดูเกมย้อนหลัง “เล่นด้วยกองนี้” ให้คุณเล่นลำดับไทล์เดียวกันเองได้ (ใช้กับเกมของทุกคนได้ด้วย) เมื่อจบ คะแนนของเกมต้นฉบับจะแสดงข้างคะแนนของคุณ</li>
@@ -945,18 +942,10 @@ function drawOffMarks(W, H) {
   const t = offMarks.length ? (vis ? `แตะช่องสีเขียวเพื่อวางไทล์ ยังมีช่องอื่นนอกจอ: แตะลูกศรสีเขียว` : `ช่องที่วางไทล์ได้อยู่นอกจอ แตะลูกศรสีเขียวเพื่อไปที่นั่น`) : "แตะช่องสีเขียวเพื่อวางไทล์ (หมุนได้ภายหลัง)";
   if ($("hint").textContent !== t) setHint(t);
 }
-// 仮置きしたタイルの下（入らなければ上）にการกระทำバーを出す。盤の外にはみ出さないよう寄せる
+// 仮置き中だけ、上の帯に「ยืนยันการวาง」などのボタンを出す（BGA と同じく盤の上にはการกระทำの記号を出さない）
 function placeTileBar() {
   const bar = $("tileBar"), show = !!(G && pending && myTurn());
   if (bar.hidden === show) bar.hidden = !show;
-  if (!show) return;
-  // 盤に重なる案内文・ซูมเข้าボタンの場所（safeArea）は避ける
-  const a = safeArea(), s = view.s, W = a.w, bw = bar.offsetWidth, bh = bar.offsetHeight, gap = 8;
-  const L = cellLeft(pending.x), T = cellTop(pending.y);
-  let x = L + s/2 - bw/2, y = T + s + gap;
-  if (y + bh > a.bottom - 4) y = T - bh - gap;
-  x = Math.max(4, Math.min(W - bw - 4, x)); y = Math.max(a.top + 4, Math.min(a.bottom - bh - 4, y));
-  bar.style.left = (cv.offsetLeft + x) + "px"; bar.style.top = (cv.offsetTop + y) + "px";
 }
 // 仮置きのタイルの上の「押すと回る」印（BGA と同じく、タイルそのものを押して回せることを示す）
 function rotateMark(x, y, r) {
@@ -1498,8 +1487,8 @@ function startPending(p) {
   pending = {x: p.x, y: p.y, v: p.v, pieces: p.pieces, piece: null, stage: "tile", spin: null}; selV = p.v; hoverPiece = null; inspect = null; cellInfo = null;
   refresh();
   // スマホで盤が小さいときは、仮置きしたマスに寄ってซูมเข้าする（ミープルの円を押しやすくする）。
-  // スマホでは、タイルとその下のการกระทำバーが下のミープル選び（#pieceDock）や画面の端に隠れるときも、見える所へ寄せる
-  const big = TOUCH && view.s < 72, a = safeArea(), ns = big ? 84 : view.s, barH = 60;
+  // スマホでは、タイルが下のミープル選び（#pieceDock）や画面の端に隠れるときも、見える所へ寄せる
+  const big = TOUCH && view.s < 72, a = safeArea(), ns = big ? 84 : view.s, barH = 0;
   const L = cellLeft(p.x), T = cellTop(p.y);
   const hidden = isMobile() && (L < 0 || L + ns > a.w || T < a.top || T + ns + barH > a.bottom);
   if (big || hidden) {
@@ -1530,7 +1519,7 @@ function onClick(e) {
   if (mine && pending) {
     if (cx === pending.x && cy === pending.y) return rotate();  // タイル自体を押すと向きを変える
     if (cellPlacements(cx, cy).length) return startPending(preferred(cx, cy));
-    return;  // 置けないマスを押しても仮置きは消さない（盤を動かそうとして押し間違えても消えない。ยกเลิกのは ✕）
+    return;  // 置けないマスを押しても仮置きは消さない（盤を動かそうとして押し間違えても消えない。ยกเลิกのは Esc か、置けるマスを押し直す）
   }
   if (mine && cellPlacements(cx, cy).length) return startPending(preferred(cx, cy));
   // 置いてあるミープルを押すと、その特徴の範囲と点数を出す。空きマスなら合うタイルの残り枚数
@@ -1539,7 +1528,7 @@ function onClick(e) {
   setCellInfo(m ? null : cx, cy);
 }
 function cancelPending() { if (pending) { pending = null; hoverPiece = null; refresh(); } }
-// Esc・✕: ミープルを選んでいる段なら、タイルの置き方に戻る。タイルの段なら仮置きをยกเลิก
+// Esc・ย้อนกลับ: ミープルを選んでいる段なら、タイルの置き方にย้อนกลับ。タイルの段なら仮置きをยกเลิก
 function backOrCancel() {
   if (!pending) return;
   if (pending.stage === "meeple") { pending.stage = "tile"; pending.piece = null; hoverPiece = null; return refresh(); }
@@ -1565,7 +1554,7 @@ function rotate() {
   }
   selV = (selV + 1) % curVariants(); refresh();
 }
-// ✓ยืนยัน・Enter: タイルの段ならタイルをยืนยันしてミープルの段へ（置ける場所が無い・手持ちが無いならそのまま手番を終える）。
+// ยืนยันการวาง・Enter: タイルの段ならタイルをยืนยันしてミープルの段へ（置ける場所が無い・手持ちが無いならそのまま手番を終える）。
 // ミープルの段なら「ไม่มี」で手番を終える
 function confirmMove() {
   if (!pending || !myTurn()) return;
@@ -1575,7 +1564,7 @@ function confirmMove() {
   if (pending.stage === "meeple" && tooSoon()) return;
   sendMove(pending.x, pending.y, pending.v, null);
 }
-// ✓ยืนยันを2回続けて押した（ダブルタップ）ときに、2回目が同じ場所に出る「ไม่มี」に当たって手番が終わらないよう、
+// ยืนยันการวางを2回続けて押した（ダブルタップ）ときに、2回目が同じ場所に出る「ไม่มี」に当たって手番が終わらないよう、
 // ミープルの段に入ってすぐ（0.35秒）のการกระทำは受け付けない
 function tooSoon() { return performance.now() - (pending.at || 0) < 350; }
 function placeMeeple(pi) {
@@ -1585,7 +1574,6 @@ function placeMeeple(pi) {
 $("btnRot").onclick = rotate;
 $("btnUndo").onclick = backOrCancel;
 $("btnOk").onclick = confirmMove;
-$("tbRot").onclick = rotate;
 $("tbCancel").onclick = backOrCancel;
 $("tbOk").onclick = confirmMove;
 // 置く前のคำใบ้: AIの最善手を受け取り、その手を仮置きにする
@@ -1830,15 +1818,11 @@ function refresh() {
   $("btnOk").disabled = !(mine && pending);
   $("btnHint").disabled = !mine || G.current === null;
   $("btnBack").disabled = !(G.can_undo && !busy && G.player === h);
-  $("tbRot").disabled = $("btnRot").disabled;
   $("navHint").disabled = $("btnHint").disabled; $("navBack").disabled = $("btnBack").disabled;
-  // การกระทำバーとการกระทำ欄のボタン: タイルの段は ⟳・✕・✓ยืนยัน、ミープルの段は ↩（タイルに戻る）・ไม่มี
+  // 上の帯のボタン: タイルの段は「ยืนยันการวาง」だけ（หมุนはタイルを押す）、ミープルの段は「ย้อนกลับ」（タイルにย้อนกลับ）・「ไม่มี」
   const meepleStage = !!(mine && pending && pending.stage === "meeple");
-  $("tbRot").hidden = meepleStage;
-  $("tbCancel").textContent = meepleStage ? "↩" : "✕";
-  $("tbCancel").title = meepleStage ? "กลับไปวางไทล์ (Esc)" : "ยกเลิกการวาง (Esc)";
-  $("tbCancel").setAttribute("aria-label", meepleStage ? "กลับ" : "ยกเลิก");
-  $("tbOk").textContent = meepleStage ? "ไม่มี" : "✓ ยืนยัน";
+  $("tbCancel").hidden = !meepleStage;
+  $("tbOk").textContent = meepleStage ? "ไม่มี" : "ยืนยันการวาง";
   $("tbOk").classList.toggle("primary", !meepleStage);  // 「ไม่มี」は目立たせない（ยืนยันと同じ緑だと続けて押しやすい）
   $("tbOk").title = meepleStage ? "จบตาโดยไม่วางมีเพิล (Enter)" : "ยืนยันการวางนี้ (Enter)";
   $("btnOk").firstChild.textContent = meepleStage ? "ไม่มี" : "ยืนยัน";
@@ -1905,7 +1889,7 @@ function refresh() {
     if (busy) setHint(thinkingText());
     else if (G.player !== h) setHint("ตาของ AI");
     else if (pending && pending.stage === "meeple") setHint("แตะวงกลมที่จะวางมีเพิล ถ้าไม่วางให้แตะ “ไม่มี”" + (TOUCH ? "" : " (Enter: ไม่มี, Esc: กลับ)"));
-    else if (pending) setHint(`หมุนด้วย ⟳ หรือแตะไทล์ แล้ว ✓ ยืนยัน${keys}`);
+    else if (pending) setHint(`แตะไทล์เพื่อหมุน เมื่อพอใจแล้วแตะ “ยืนยันการวาง”${keys}`);
     else setHint("แตะช่องสีเขียวเพื่อวางไทล์ (หมุนได้ภายหลัง)");
   }
   const cb = $("coachBox");
@@ -2306,7 +2290,7 @@ $("btnNew").onclick = () => {
   recDeck = recDeckNext; recDeckNext = null;
   $("fRecLbl").hidden = !recDeck; $("fRec").checked = true;
   // 対局の途中なら、消えることを知らせ、ยกเลิกを選んだ状態で開く（「ยืนยัน」のつもりの押し間違いで対局を消さない）
-  // ดูย้อนหลัง中でも、裏に途中の対局が残っていれば同じ（หยุดดูย้อนหลังと戻るが、新しく始めると消える）
+  // ดูย้อนหลัง中でも、裏に途中の対局が残っていれば同じ（หยุดดูย้อนหลังとย้อนกลับが、新しく始めると消える）
   const mid = playing() || liveKept;
   $("newWarn").hidden = !mid;
   dlg.showModal();
@@ -2370,7 +2354,7 @@ async function copyReplayLink(rec, btn) {
 // 送ってもらったตาเดิน（scripts/human_games.py report が docs/human_games/ に100局ずつ書く。英語版 docs/en/ からは一つ上）
 const PUBLIC_GAMES = document.documentElement.lang !== "ja" ? "../human_games/" : "human_games/";
 const PUBLIC_CHUNK = 100;  // src/carcassonne/human_games.py の CHUNK と同じ
-let liveKept = false;  // ดูย้อนหลัง中、裏に途中の対局が残っているか（หยุดดูย้อนหลังと戻る）
+let liveKept = false;  // ดูย้อนหลัง中、裏に途中の対局が残っているか（หยุดดูย้อนหลังとย้อนกลับ）
 let replayRec = null;  // 再生中のตาเดิน（再生リンク用）。play_local.js は検査済みのตาเดินしか開かない
 async function replayOpen(record, ply) {
   const keep = G;

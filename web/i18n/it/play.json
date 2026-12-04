@@ -90,9 +90,7 @@
  "記録を保存しました。": "Partita salvata.",
  "対局を準備中…（AI先手の場合は初手を考えます）": "Preparazione della partita… (se l’IA gioca per prima, sta scegliendo la sua prima mossa)",
  "「新しい対局」を押してください": "Premi “Nuova partita”",
- "向きを変える（R）": "Ruota (R)",
  "回転": "Ruota",
- "仮置きをやめる（Esc）": "Annulla il piazzamento (Esc)",
  "やめる": "Annulla",
  "この置き方で確定（Enter）": "Conferma questo piazzamento (Enter)",
  "Ko-fiでこのサイトを応援する": "Sostieni questo sito su Ko-fi",
@@ -295,7 +293,6 @@
  "引き分け（同点のため後手の勝ち）": "Pareggio (vince il secondo giocatore)",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "Ho pareggiato con l’IA di Carcassonne (${lv}) ${me} − ${ai} e ho vinto come secondo giocatore! Riesci a batterla?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "Ho pareggiato con l’IA di Carcassonne (${lv}) ${me} − ${ai}, quindi ha vinto l’IA come secondo giocatore… Riesci a batterla?",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押すか ⟳ で向きを変える（置ける向きだけを順に回ります） → ✓確定 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。✕ で仮置きをやめ、↩ でタイルの置き方に戻れます。": "Comandi (come su Board Game Arena): tocca una casella verde per piazzare la tessera → ruotala toccandola di nuovo o con ⟳ (passa solo tra le rotazioni valide) → ✓ Conferma → tocca il cerchio dove vuoi un meeple (viene piazzato subito e il tuo turno finisce; per non piazzarlo, tocca «Nessuno»). ✕ annulla il piazzamento, ↩ torna al piazzamento della tessera.",
  "タイルを確定すると、ミープルを置く場所を選べます。": "Conferma la tessera, poi scegli dove piazzare un meeple.",
  "円を押すと、そこにミープルを置いて手番が終わります（寝かせた形は草原の農民）。": "Tocca un cerchio per piazzarci un meeple e finire il turno (un meeple sdraiato è un contadino in un campo).",
  "ヒント: AIは紫の輪の円にミープルを置きます。": "Suggerimento: l’IA piazza un meeple sul cerchio con l’anello viola.",
@@ -305,7 +302,6 @@
  "ミープルを置かずに手番を終える（Enter）": "Finisci il turno senza meeple (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Tocca il cerchio dove vuoi un meeple. Per non piazzarlo, tocca «Nessuno»",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Nessuno, Esc: indietro)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Ruota con ⟳ o toccando la tessera, poi ✓ Conferma${keys}",
  "ハンドルネーム（任意）": "Nickname (facoltativo)",
  "空欄なら匿名": "Vuoto = anonimo",
  "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "Il nome inserito viene pubblicato in «Partite della community» e nei replay. Non inserire il tuo vero nome, l’email o un ID social.",
@@ -331,5 +327,9 @@
  "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Qui c’è stato un errore grave (circa ${loss} punti persi)",
  "⚠ 悪手: 約${loss}点の損": "⚠ Errore grave: circa ${loss} punti persi",
  "紫の点線がAIのおすすめの置き方です": "La casella tratteggiata viola mostra il piazzamento consigliato dall’IA",
- "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Una differenza di pochi punti può nascere anche perché la risposta dell’IA cambia un po’ a ogni nuovo controllo."
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Una differenza di pochi punti può nascere anche perché la risposta dell’IA cambia un po’ a ogni nuovo controllo.",
+ "配置を確定": "Conferma piazzamento",
+ "戻る": "Indietro",
+ "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Tocca la tessera per ruotarla. Quando va bene, tocca «Conferma piazzamento»${keys}",
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Comandi (come su Board Game Arena): tocca una casella verde per piazzare la tessera → toccala di nuovo per ruotarla (solo tra gli orientamenti validi) → «Conferma piazzamento» nella barra in alto → tocca il cerchio dove vuoi un meeple (viene piazzato subito e il turno finisce; per non piazzarlo tocca «Nessuno»). «Indietro» torna al piazzamento della tessera."
 }

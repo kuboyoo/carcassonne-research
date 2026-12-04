@@ -90,9 +90,7 @@
  "記録を保存しました。": "Record saved.",
  "対局を準備中…（AI先手の場合は初手を考えます）": "Preparing the game… (if the AI goes first, it is choosing its first move)",
  "「新しい対局」を押してください": "Press “New game”",
- "向きを変える（R）": "Rotate (R)",
  "回転": "Rotate",
- "仮置きをやめる（Esc）": "Cancel placement (Esc)",
  "やめる": "Cancel",
  "この置き方で確定（Enter）": "Confirm this placement (Enter)",
  "Ko-fiでこのサイトを応援する": "Support this site on Ko-fi",
@@ -295,7 +293,6 @@
  "引き分け（同点のため後手の勝ち）": "Draw (ties go to the second player)",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "I tied the Carcassonne AI (${lv}) ${me} − ${ai}, and won as the second player! Can you beat it?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "I tied the Carcassonne AI (${lv}) ${me} − ${ai}, so the AI won as the second player… Can you beat it?",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押すか ⟳ で向きを変える（置ける向きだけを順に回ります） → ✓確定 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。✕ で仮置きをやめ、↩ でタイルの置き方に戻れます。": "Controls (same flow as Board Game Arena): tap a green square to place the tile → rotate by tapping the tile again or with ⟳ (it cycles through legal rotations only) → ✓ Confirm → tap the circle where you want a meeple (it is placed at once and your turn ends; to skip, tap “None”). ✕ cancels the placement, ↩ goes back to placing the tile.",
  "タイルを確定すると、ミープルを置く場所を選べます。": "Confirm the tile, then choose where to place a meeple.",
  "円を押すと、そこにミープルを置いて手番が終わります（寝かせた形は草原の農民）。": "Tap a circle to place a meeple there and end your turn (a lying meeple is a farmer on a field).",
  "ヒント: AIは紫の輪の円にミープルを置きます。": "Hint: the AI places a meeple on the circle with the purple ring.",
@@ -305,7 +302,6 @@
  "ミープルを置かずに手番を終える（Enter）": "End your turn without a meeple (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Tap the circle where you want a meeple. To skip, tap “None”",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: None, Esc: back)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Rotate with ⟳ or by tapping the tile, then ✓ Confirm${keys}",
  "ハンドルネーム（任意）": "Handle name (optional)",
  "空欄なら匿名": "Blank = anonymous",
  "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "The name you enter is published on Community Games and in replays. Do not enter your real name, email address or social media ID.",
@@ -331,5 +327,9 @@
  "⚠ ここが悪手でした（約${loss}点の損）": "⚠ This was a blunder (about ${loss} points lost)",
  "⚠ 悪手: 約${loss}点の損": "⚠ Blunder: about ${loss} points lost",
  "紫の点線がAIのおすすめの置き方です": "The purple dotted square shows the AI's recommended placement",
- "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " A gap of a few points can also appear simply because the AI's answer varies a little each time it checks again."
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " A gap of a few points can also appear simply because the AI's answer varies a little each time it checks again.",
+ "配置を確定": "Confirm placement",
+ "戻る": "Back",
+ "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Tap the tile to rotate it. When it looks right, tap “Confirm placement”${keys}",
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Controls (same flow as Board Game Arena): tap a green square to place the tile → tap the tile again to rotate it (it cycles through legal rotations only) → “Confirm placement” in the bar at the top → tap the circle where you want a meeple (it is placed at once and your turn ends; to skip, tap “None”). “Back” returns to placing the tile."
 }

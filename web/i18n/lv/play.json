@@ -90,9 +90,7 @@
  "記録を保存しました。": "Ieraksts saglabāts.",
  "対局を準備中…（AI先手の場合は初手を考えます）": "Sagatavo spēli… (ja MI sāk pirmais, tas izvēlas pirmo gājienu)",
  "「新しい対局」を押してください": "Nospied „Jauna spēle”",
- "向きを変える（R）": "Pagriezt (R)",
  "回転": "Pagriezt",
- "仮置きをやめる（Esc）": "Atcelt izlikšanu (Esc)",
  "やめる": "Atcelt",
  "この置き方で確定（Enter）": "Apstiprināt šo izvietojumu (Enter)",
  "Ko-fiでこのサイトを応援する": "Atbalstīt šo vietni Ko-fi",
@@ -295,7 +293,6 @@
  "引き分け（同点のため後手の勝ち）": "Neizšķirts (uzvar otrais spēlētājs)",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "Mans neizšķirts ar Carcassonne MI (${lv}): ${me} − ${ai}, un kā otrais spēlētājs es uzvarēju! Vai tu vari uzvarēt?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "Mans neizšķirts ar Carcassonne MI (${lv}): ${me} − ${ai}, tāpēc MI uzvarēja kā otrais spēlētājs… Vai tu vari uzvarēt?",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押すか ⟳ で向きを変える（置ける向きだけを順に回ります） → ✓確定 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。✕ で仮置きをやめ、↩ でタイルの置き方に戻れます。": "Vadība (kā Board Game Arena): pieskaries zaļam laukam, lai izliktu lauciņu → pagriez, vēlreiz pieskaroties lauciņam vai ar ⟳ (tikai atļautie pagriezieni) → ✓ Apstiprināt → pieskaries aplim, kur gribi sekotāju (tas tiek novietots uzreiz, un tavs gājiens beidzas; bez sekotāja pieskaries “Nav”). ✕ atceļ izlikšanu, ↩ atgriež pie lauciņa izlikšanas.",
  "タイルを確定すると、ミープルを置く場所を選べます。": "Apstiprini lauciņu un tad izvēlies sekotāja vietu.",
  "円を押すと、そこにミープルを置いて手番が終わります（寝かせた形は草原の農民）。": "Pieskaries aplim, lai tur novietotu sekotāju un beigtu gājienu (guļošs sekotājs ir zemnieks tīrumā).",
  "ヒント: AIは紫の輪の円にミープルを置きます。": "Padoms: MI novieto sekotāju uz apļa ar violeto gredzenu.",
@@ -305,7 +302,6 @@
  "ミープルを置かずに手番を終える（Enter）": "Beigt gājienu bez sekotāja (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Pieskaries aplim, kur gribi sekotāju. Bez sekotāja: “Nav”",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Nav, Esc: atpakaļ)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Pagriez ar ⟳ vai pieskaroties lauciņam, tad ✓ Apstiprināt${keys}",
  "ハンドルネーム（任意）": "Segvārds (nav obligāts)",
  "空欄なら匿名": "Tukšs = anonīmi",
  "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "Ievadītais vārds tiek publicēts sadaļā “Kopienas spēles” un atskaņojumos. Neievadi īsto vārdu, e-pasta adresi vai sociālo tīklu ID.",
@@ -331,5 +327,9 @@
  "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Šeit bija rupja kļūda (zaudēti aptuveni ${loss} punkti)",
  "⚠ 悪手: 約${loss}点の損": "⚠ Rupja kļūda: zaudēti aptuveni ${loss} punkti",
  "紫の点線がAIのおすすめの置き方です": "Violetais punktētais lauciņš rāda MI ieteikto novietojumu",
- "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Dažu punktu starpība var rasties arī tāpēc, ka MI atbilde katrā jaunā pārbaudē nedaudz mainās."
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Dažu punktu starpība var rasties arī tāpēc, ka MI atbilde katrā jaunā pārbaudē nedaudz mainās.",
+ "配置を確定": "Apstiprināt izvietojumu",
+ "戻る": "Atpakaļ",
+ "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Pieskaries lauciņam, lai to pagrieztu. Kad der, pieskaries “Apstiprināt izvietojumu”${keys}",
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Vadība (kā Board Game Arena): pieskaries zaļam laukumam, lai noliktu lauciņu → pieskaries lauciņam vēlreiz, lai to pagrieztu (tikai atļautie virzieni) → augšējā joslā “Apstiprināt izvietojumu” → pieskaries aplim, kur gribi kauliņu (tas tiek nolikts uzreiz un gājiens beidzas; lai izlaistu, pieskaries “Nav”). “Atpakaļ” atgriež pie lauciņa izlikšanas."
 }

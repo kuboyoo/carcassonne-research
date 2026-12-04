@@ -90,9 +90,7 @@
  "記録を保存しました。": "Partida desada.",
  "対局を準備中…（AI先手の場合は初手を考えます）": "Preparant la partida… (si la IA comença, està triant la primera jugada)",
  "「新しい対局」を押してください": "Premeu «Partida nova»",
- "向きを変える（R）": "Gira (R)",
  "回転": "Gira",
- "仮置きをやめる（Esc）": "Cancel·la la col·locació (Esc)",
  "やめる": "Cancel·la",
  "この置き方で確定（Enter）": "Confirma aquesta col·locació (Enter)",
  "Ko-fiでこのサイトを応援する": "Doneu suport a aquest lloc a Ko-fi",
@@ -295,7 +293,6 @@
  "引き分け（同点のため後手の勝ち）": "Empat (guanya el segon jugador)",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "He empatat amb la IA de Carcassonne (${lv}) ${me} − ${ai} i he guanyat com a segon jugador! La pots guanyar?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "He empatat amb la IA de Carcassonne (${lv}) ${me} − ${ai}, així que la IA ha guanyat com a segon jugador… La pots guanyar?",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押すか ⟳ で向きを変える（置ける向きだけを順に回ります） → ✓確定 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。✕ で仮置きをやめ、↩ でタイルの置き方に戻れます。": "Controls (com a Board Game Arena): toqueu una casella verda per col·locar la peça → gireu-la tocant-la un altre cop o amb ⟳ (només passa per les rotacions permeses) → ✓ Confirma → toqueu el cercle on voleu un seguidor (es col·loca de seguida i acaba el vostre torn; per no col·locar-ne, toqueu «Cap»). ✕ cancel·la la col·locació i ↩ torna a col·locar la peça.",
  "タイルを確定すると、ミープルを置く場所を選べます。": "Confirmeu la peça i després trieu on col·locar un seguidor.",
  "円を押すと、そこにミープルを置いて手番が終わります（寝かせた形は草原の農民）。": "Toqueu un cercle per col·locar-hi un seguidor i acabar el torn (un seguidor estirat és un pagès en un prat).",
  "ヒント: AIは紫の輪の円にミープルを置きます。": "Pista: la IA col·loca un seguidor al cercle amb l’anell morat.",
@@ -305,7 +302,6 @@
  "ミープルを置かずに手番を終える（Enter）": "Acaba el torn sense seguidor (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Toqueu el cercle on voleu un seguidor. Per no col·locar-ne, toqueu «Cap»",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Cap, Esc: torna)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Gireu amb ⟳ o tocant la peça i després ✓ Confirma${keys}",
  "ハンドルネーム（任意）": "Àlies (opcional)",
  "空欄なら匿名": "Buit = anònim",
  "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "El nom que escriviu es publica a «Partides de la comunitat» i a les reproduccions. No hi poseu el nom real, el correu ni un identificador de xarxes socials.",
@@ -331,5 +327,9 @@
  "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Aquí hi va haver un error greu (uns ${loss} punts perduts)",
  "⚠ 悪手: 約${loss}点の損": "⚠ Error greu: uns ${loss} punts perduts",
  "紫の点線がAIのおすすめの置き方です": "La casella puntejada lila mostra la col·locació que recomana la IA",
- "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Una diferència de pocs punts també pot sortir perquè la resposta de la IA canvia una mica cada vegada que torna a comprovar."
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Una diferència de pocs punts també pot sortir perquè la resposta de la IA canvia una mica cada vegada que torna a comprovar.",
+ "配置を確定": "Confirma la col·locació",
+ "戻る": "Torna",
+ "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Toca la peça per girar-la. Quan estigui bé, toca «Confirma la col·locació»${keys}",
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Controls (igual que a Board Game Arena): toca una casella verda per col·locar la peça → toca-la de nou per girar-la (només passa per les orientacions vàlides) → «Confirma la col·locació» a la barra de dalt → toca el cercle on vulguis un meeple (es col·loca al moment i el torn s’acaba; per no col·locar-lo, toca «Cap»). «Torna» et retorna a col·locar la peça."
 }

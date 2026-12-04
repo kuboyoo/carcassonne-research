@@ -90,9 +90,7 @@
  "記録を保存しました。": "Lejegyzés mentve.",
  "対局を準備中…（AI先手の場合は初手を考えます）": "Játszma előkészítése… (ha az MI kezd, most választja az első lépését)",
  "「新しい対局」を押してください": "Nyomd meg az „Új játszma” gombot",
- "向きを変える（R）": "Forgatás (R)",
  "回転": "Forgatás",
- "仮置きをやめる（Esc）": "Lerakás megszakítása (Esc)",
  "やめる": "Mégse",
  "この置き方で確定（Enter）": "Lerakás megerősítése (Enter)",
  "Ko-fiでこのサイトを応援する": "Támogasd az oldalt a Ko-fin",
@@ -295,7 +293,6 @@
  "引き分け（同点のため後手の勝ち）": "Döntetlen (a második játékos nyer)",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "Döntetlen a Carcassonne MI-vel (${lv}) ${me} − ${ai}, így második játékosként én nyertem! Te le tudod győzni?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "Döntetlen a Carcassonne MI-vel (${lv}) ${me} − ${ai}, így második játékosként az MI nyert… Te le tudod győzni?",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押すか ⟳ で向きを変える（置ける向きだけを順に回ります） → ✓確定 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。✕ で仮置きをやめ、↩ でタイルの置き方に戻れます。": "Kezelés (mint a Board Game Arenán): koppints egy zöld mezőre a lapka lerakásához → forgasd a lapkára újra koppintva vagy a ⟳ gombbal (csak a szabályos forgatások) → ✓ Megerősítés → koppints arra a körre, ahová követőt szeretnél (azonnal lekerül, és véget ér a köröd; követő nélkül koppints a „Nincs” gombra). A ✕ megszakítja a lerakást, a ↩ visszavisz a lapka lerakásához.",
  "タイルを確定すると、ミープルを置く場所を選べます。": "Erősítsd meg a lapkát, aztán válaszd ki a követő helyét.",
  "円を押すと、そこにミープルを置いて手番が終わります（寝かせた形は草原の農民）。": "Koppints egy körre, hogy oda követőt tegyél, és véget érjen a köröd (a fekvő követő földműves a mezőn).",
  "ヒント: AIは紫の輪の円にミープルを置きます。": "Tipp: az MI a lila gyűrűs körre tesz követőt.",
@@ -305,7 +302,6 @@
  "ミープルを置かずに手番を終える（Enter）": "Kör befejezése követő nélkül (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Koppints arra a körre, ahová követőt szeretnél. Követő nélkül: „Nincs”",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Nincs, Esc: vissza)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Forgass a ⟳ gombbal vagy a lapkára koppintva, majd ✓ Megerősítés${keys}",
  "ハンドルネーム（任意）": "Becenév (nem kötelező)",
  "空欄なら匿名": "Üresen = névtelenül",
  "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "A beírt név megjelenik a „Közösségi játszmák” oldalon és a visszajátszásban. Ne írd be a valódi neved, e-mail-címed vagy közösségimédia-azonosítód.",
@@ -331,5 +327,9 @@
  "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Itt durva hiba volt (kb. ${loss} pont veszteség)",
  "⚠ 悪手: 約${loss}点の損": "⚠ Durva hiba: kb. ${loss} pont veszteség",
  "紫の点線がAIのおすすめの置き方です": "A lila pontozott mező az MI által ajánlott lerakást mutatja",
- "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Néhány pontos különbség abból is adódhat, hogy az MI válasza minden újabb ellenőrzéskor kicsit változik."
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Néhány pontos különbség abból is adódhat, hogy az MI válasza minden újabb ellenőrzéskor kicsit változik.",
+ "配置を確定": "Lerakás megerősítése",
+ "戻る": "Vissza",
+ "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Koppints a lapkára a forgatáshoz. Ha jó, koppints a „Lerakás megerősítése” gombra${keys}",
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Irányítás (mint a Board Game Arenán): koppints egy zöld mezőre a lapka lerakásához → koppints újra a lapkára a forgatáshoz (csak a szabályos irányok) → a felső sávban „Lerakás megerősítése” → koppints a körre, ahová alattvalót szeretnél (azonnal lekerül, és a köröd véget ér; kihagyáshoz koppints a „Nincs” gombra). A „Vissza” visszavisz a lapka lerakásához."
 }

@@ -90,9 +90,7 @@
  "記録を保存しました。": "Aufzeichnung gespeichert.",
  "対局を準備中…（AI先手の場合は初手を考えます）": "Partie wird vorbereitet … (beginnt die KI, wählt sie gerade ihren ersten Zug)",
  "「新しい対局」を押してください": "Drücke „Neue Partie“",
- "向きを変える（R）": "Drehen (R)",
  "回転": "Drehen",
- "仮置きをやめる（Esc）": "Platzierung abbrechen (Esc)",
  "やめる": "Abbrechen",
  "この置き方で確定（Enter）": "Diese Platzierung bestätigen (Enter)",
  "Ko-fiでこのサイトを応援する": "Diese Seite auf Ko-fi unterstützen",
@@ -295,7 +293,6 @@
  "引き分け（同点のため後手の勝ち）": "Unentschieden (bei Gleichstand gewinnt der Zweite)",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "Gleichstand gegen die Carcassonne-KI (${lv}): ${me} − ${ai} – als Zweiter habe ich gewonnen! Kannst du sie schlagen?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "Gleichstand gegen die Carcassonne-KI (${lv}): ${me} − ${ai} – die KI hat als Zweite gewonnen… Kannst du sie schlagen?",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押すか ⟳ で向きを変える（置ける向きだけを順に回ります） → ✓確定 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。✕ で仮置きをやめ、↩ でタイルの置き方に戻れます。": "Bedienung (wie bei Board Game Arena): Tippe auf ein grünes Feld, um die Karte zu legen → drehe sie durch erneutes Tippen auf die Karte oder mit ⟳ (nur erlaubte Drehungen) → ✓ Bestätigen → tippe auf den Kreis, auf den ein Gefolgsmann soll (er wird sofort eingesetzt und dein Zug endet; ohne Gefolgsmann tippe auf „Keiner“). ✕ bricht die Platzierung ab, ↩ führt zurück zum Legen der Karte.",
  "タイルを確定すると、ミープルを置く場所を選べます。": "Bestätige die Karte, dann wählst du den Platz für einen Gefolgsmann.",
  "円を押すと、そこにミープルを置いて手番が終わります（寝かせた形は草原の農民）。": "Tippe auf einen Kreis, um dort einen Gefolgsmann einzusetzen und den Zug zu beenden (ein liegender Gefolgsmann ist ein Bauer auf einer Wiese).",
  "ヒント: AIは紫の輪の円にミープルを置きます。": "Tipp: Die KI setzt einen Gefolgsmann auf den Kreis mit dem violetten Ring.",
@@ -305,7 +302,6 @@
  "ミープルを置かずに手番を終える（Enter）": "Zug ohne Gefolgsmann beenden (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Tippe auf den Kreis, auf den ein Gefolgsmann soll. Ohne Gefolgsmann: „Keiner“",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Keiner, Esc: zurück)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Drehe mit ⟳ oder durch Tippen auf die Karte, dann ✓ Bestätigen${keys}",
  "ハンドルネーム（任意）": "Spitzname (freiwillig)",
  "空欄なら匿名": "Leer lassen = anonym",
  "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "Der eingegebene Name wird in „Partien der Community“ und in Wiedergaben veröffentlicht. Gib keinen echten Namen, keine E-Mail-Adresse und keine Social-Media-ID ein.",
@@ -331,5 +327,9 @@
  "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Hier war ein Fehler (etwa ${loss} Punkte Verlust)",
  "⚠ 悪手: 約${loss}点の損": "⚠ Fehler: etwa ${loss} Punkte Verlust",
  "紫の点線がAIのおすすめの置き方です": "Das lila gestrichelte Feld zeigt die Empfehlung der KI",
- "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Ein Unterschied von wenigen Punkten kann auch entstehen, weil die Antwort der KI bei jeder neuen Prüfung etwas schwankt."
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Ein Unterschied von wenigen Punkten kann auch entstehen, weil die Antwort der KI bei jeder neuen Prüfung etwas schwankt.",
+ "配置を確定": "Platzierung bestätigen",
+ "戻る": "Zurück",
+ "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Tippe auf die Karte, um sie zu drehen. Passt es, tippe auf „Platzierung bestätigen“${keys}",
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Bedienung (wie bei Board Game Arena): Tippe auf ein grünes Feld, um die Karte zu legen → tippe erneut auf die Karte, um sie zu drehen (nur erlaubte Drehungen) → „Platzierung bestätigen“ in der Leiste oben → tippe auf den Kreis, auf den ein Gefolgsmann soll (er wird sofort eingesetzt und dein Zug endet; ohne Gefolgsmann tippe auf „Keiner“). „Zurück“ führt zurück zum Legen der Karte."
 }

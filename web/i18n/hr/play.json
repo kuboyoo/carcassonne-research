@@ -90,9 +90,7 @@
  "記録を保存しました。": "Zapis spremljen.",
  "対局を準備中…（AI先手の場合は初手を考えます）": "Pripremam partiju… (ako AI igra prvi, bira svoj prvi potez)",
  "「新しい対局」を押してください": "Pritisnite „Nova partija”",
- "向きを変える（R）": "Okreni (R)",
  "回転": "Okreni",
- "仮置きをやめる（Esc）": "Odustani od postavljanja (Esc)",
  "やめる": "Odustani",
  "この置き方で確定（Enter）": "Potvrdi ovo postavljanje (Enter)",
  "Ko-fiでこのサイトを応援する": "Podržite ovu stranicu na Ko-fiju",
@@ -295,7 +293,6 @@
  "引き分け（同点のため後手の勝ち）": "Neriješeno (pobjeđuje drugi igrač)",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "Neriješeno protiv AI-ja za Carcassonne (${lv}) ${me} − ${ai}, a kao drugi igrač ja sam pobijedio! Možete li ga pobijediti?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "Neriješeno protiv AI-ja za Carcassonne (${lv}) ${me} − ${ai}, pa je AI pobijedio kao drugi igrač… Možete li ga pobijediti?",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押すか ⟳ で向きを変える（置ける向きだけを順に回ります） → ✓確定 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。✕ で仮置きをやめ、↩ でタイルの置き方に戻れます。": "Upravljanje (kao na Board Game Areni): dodirnite zeleno polje da postavite pločicu → okrenite je ponovnim dodirom pločice ili s ⟳ (samo dopušteni okreti) → ✓ Potvrdi → dodirnite krug na koji želite sljedbenika (postavlja se odmah i vaš potez završava; bez sljedbenika dodirnite „Ništa”). ✕ poništava postavljanje, ↩ vraća na postavljanje pločice.",
  "タイルを確定すると、ミープルを置く場所を選べます。": "Potvrdite pločicu, a zatim odaberite mjesto za sljedbenika.",
  "円を押すと、そこにミープルを置いて手番が終わります（寝かせた形は草原の農民）。": "Dodirnite krug da tamo postavite sljedbenika i završite potez (ležeći sljedbenik je seljak na livadi).",
  "ヒント: AIは紫の輪の円にミープルを置きます。": "Savjet: AI postavlja sljedbenika na krug s ljubičastim prstenom.",
@@ -305,7 +302,6 @@
  "ミープルを置かずに手番を終える（Enter）": "Završi potez bez sljedbenika (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Dodirnite krug na koji želite sljedbenika. Bez sljedbenika: „Ništa”",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Ništa, Esc: natrag)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Okrenite s ⟳ ili dodirom pločice, zatim ✓ Potvrdi${keys}",
  "ハンドルネーム（任意）": "Nadimak (neobavezno)",
  "空欄なら匿名": "Prazno = anonimno",
  "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "Upisani nadimak objavljuje se u „Partijama zajednice” i pri reprodukciji. Ne upisujte pravo ime, e-poštu ni ID s društvenih mreža.",
@@ -331,5 +327,9 @@
  "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Ovdje je bila gruba pogreška (gubitak oko ${loss} bodova)",
  "⚠ 悪手: 約${loss}点の損": "⚠ Gruba pogreška: gubitak oko ${loss} bodova",
  "紫の点線がAIのおすすめの置き方です": "Ljubičasto iscrtkano polje pokazuje potez koji preporučuje UI",
- "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Razlika od nekoliko bodova može nastati i zato što se odgovor UI malo mijenja pri svakoj novoj provjeri."
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Razlika od nekoliko bodova može nastati i zato što se odgovor UI malo mijenja pri svakoj novoj provjeri.",
+ "配置を確定": "Potvrdi postavljanje",
+ "戻る": "Natrag",
+ "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Dodirnite pločicu da je okrenete. Kad je dobro, dodirnite „Potvrdi postavljanje”${keys}",
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Upravljanje (kao na Board Game Areni): dodirnite zeleno polje da postavite pločicu → ponovno dodirnite pločicu da je okrenete (samo dopušteni smjerovi) → „Potvrdi postavljanje” na traci gore → dodirnite krug gdje želite figuricu (postavlja se odmah i potez završava; za preskok dodirnite „Ništa”). „Natrag” vraća na postavljanje pločice."
 }

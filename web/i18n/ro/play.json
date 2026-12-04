@@ -90,9 +90,7 @@
  "記録を保存しました。": "Înregistrare salvată.",
  "対局を準備中…（AI先手の場合は初手を考えます）": "Se pregătește partida… (dacă AI-ul începe, își alege prima mutare)",
  "「新しい対局」を押してください": "Apasă „Partidă nouă”",
- "向きを変える（R）": "Rotește (R)",
  "回転": "Rotește",
- "仮置きをやめる（Esc）": "Anulează plasarea (Esc)",
  "やめる": "Anulează",
  "この置き方で確定（Enter）": "Confirmă această plasare (Enter)",
  "Ko-fiでこのサイトを応援する": "Susține acest site pe Ko-fi",
@@ -295,7 +293,6 @@
  "引き分け（同点のため後手の勝ち）": "Egalitate (câștigă al doilea jucător)",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "Egalitate cu AI-ul de Carcassonne (${lv}) ${me} − ${ai}, iar eu am câștigat ca al doilea jucător! Îl poți învinge?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "Egalitate cu AI-ul de Carcassonne (${lv}) ${me} − ${ai}, așa că AI-ul a câștigat ca al doilea jucător… Îl poți învinge?",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押すか ⟳ で向きを変える（置ける向きだけを順に回ります） → ✓確定 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。✕ で仮置きをやめ、↩ でタイルの置き方に戻れます。": "Comenzi (ca pe Board Game Arena): atinge un pătrat verde ca să pui plăcuța → rotește atingând din nou plăcuța sau cu ⟳ (doar rotațiile permise) → ✓ Confirmă → atinge cercul unde vrei un omuleț (se pune imediat și tura ta se încheie; fără omuleț atinge „Nimic”). ✕ anulează plasarea, ↩ te întoarce la plasarea plăcuței.",
  "タイルを確定すると、ミープルを置く場所を選べます。": "Confirmă plăcuța, apoi alege unde pui un omuleț.",
  "円を押すと、そこにミープルを置いて手番が終わります（寝かせた形は草原の農民）。": "Atinge un cerc ca să pui acolo un omuleț și să închei tura (un omuleț culcat este fermier pe o câmpie).",
  "ヒント: AIは紫の輪の円にミープルを置きます。": "Indiciu: AI-ul pune un omuleț pe cercul cu inel mov.",
@@ -305,7 +302,6 @@
  "ミープルを置かずに手番を終える（Enter）": "Încheie tura fără omuleț (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Atinge cercul unde vrei un omuleț. Fără omuleț: „Nimic”",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Nimic, Esc: înapoi)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Rotește cu ⟳ sau atingând plăcuța, apoi ✓ Confirmă${keys}",
  "ハンドルネーム（任意）": "Pseudonim (opțional)",
  "空欄なら匿名": "Gol = anonim",
  "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "Numele introdus se publică în „Partidele comunității” și la reluări. Nu introduce numele real, e-mailul sau un ID de rețea socială.",
@@ -331,5 +327,9 @@
  "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Aici a fost o greșeală gravă (circa ${loss} puncte pierdute)",
  "⚠ 悪手: 約${loss}点の損": "⚠ Greșeală gravă: circa ${loss} puncte pierdute",
  "紫の点線がAIのおすすめの置き方です": "Căsuța punctată mov arată plasarea recomandată de IA",
- "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " O diferență de câteva puncte poate apărea și pentru că răspunsul IA se schimbă puțin la fiecare nouă verificare."
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " O diferență de câteva puncte poate apărea și pentru că răspunsul IA se schimbă puțin la fiecare nouă verificare.",
+ "配置を確定": "Confirmă plasarea",
+ "戻る": "Înapoi",
+ "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Atinge plăcuța ca s-o rotești. Când e bine, atinge „Confirmă plasarea”${keys}",
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Comenzi (ca pe Board Game Arena): atinge un pătrat verde ca să pui plăcuța → atinge plăcuța din nou ca s-o rotești (doar orientările permise) → „Confirmă plasarea” în bara de sus → atinge cercul unde vrei un meeple (se pune imediat și tura se încheie; ca să sari, atinge „Nimic”). „Înapoi” te întoarce la plasarea plăcuței."
 }

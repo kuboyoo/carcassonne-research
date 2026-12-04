@@ -90,9 +90,7 @@
  "記録を保存しました。": "Registro guardado.",
  "対局を準備中…（AI先手の場合は初手を考えます）": "Preparando la partida… (si la IA empieza, está eligiendo su primera jugada)",
  "「新しい対局」を押してください": "Pulsa “Nueva partida”",
- "向きを変える（R）": "Girar (R)",
  "回転": "Girar",
- "仮置きをやめる（Esc）": "Cancelar colocación (Esc)",
  "やめる": "Cancelar",
  "この置き方で確定（Enter）": "Confirmar esta colocación (Enter)",
  "Ko-fiでこのサイトを応援する": "Apoya este sitio en Ko-fi",
@@ -295,7 +293,6 @@
  "引き分け（同点のため後手の勝ち）": "Empate (gana el segundo jugador)",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "¡Empaté con la IA de Carcassonne (${lv}) ${me} − ${ai} y gané por ser el segundo jugador! ¿Puedes ganarle?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "Empaté con la IA de Carcassonne (${lv}) ${me} − ${ai}, así que ganó la IA por ser el segundo jugador… ¿Puedes ganarle?",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押すか ⟳ で向きを変える（置ける向きだけを順に回ります） → ✓確定 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。✕ で仮置きをやめ、↩ でタイルの置き方に戻れます。": "Controles (igual que en Board Game Arena): toca una casilla verde para colocar la loseta → gírala tocándola de nuevo o con ⟳ (solo pasa por los giros válidos) → ✓ Confirmar → toca el círculo donde quieras un seguidor (se coloca al instante y termina tu turno; para no colocar, toca «Ninguno»). ✕ cancela la colocación y ↩ vuelve a colocar la loseta.",
  "タイルを確定すると、ミープルを置く場所を選べます。": "Confirma la loseta y luego elige dónde colocar un seguidor.",
  "円を押すと、そこにミープルを置いて手番が終わります（寝かせた形は草原の農民）。": "Toca un círculo para colocar ahí un seguidor y terminar tu turno (un seguidor tumbado es un granjero en un campo).",
  "ヒント: AIは紫の輪の円にミープルを置きます。": "Pista: la IA coloca un seguidor en el círculo con el anillo morado.",
@@ -305,7 +302,6 @@
  "ミープルを置かずに手番を終える（Enter）": "Terminar el turno sin seguidor (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Toca el círculo donde quieras un seguidor. Para no colocar, toca «Ninguno»",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Ninguno, Esc: volver)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Gira con ⟳ o tocando la loseta y luego ✓ Confirmar${keys}",
  "ハンドルネーム（任意）": "Alias (opcional)",
  "空欄なら匿名": "Vacío = anónimo",
  "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "El nombre que escribas se publica en «Partidas de la comunidad» y en las repeticiones. No pongas tu nombre real, tu correo ni tu usuario de redes sociales.",
@@ -331,5 +327,9 @@
  "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Aquí hubo un error grave (unos ${loss} puntos perdidos)",
  "⚠ 悪手: 約${loss}点の損": "⚠ Error grave: unos ${loss} puntos perdidos",
  "紫の点線がAIのおすすめの置き方です": "La casilla punteada morada muestra la colocación que recomienda la IA",
- "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Una diferencia de pocos puntos también puede aparecer porque la respuesta de la IA cambia un poco cada vez que vuelve a comprobar."
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Una diferencia de pocos puntos también puede aparecer porque la respuesta de la IA cambia un poco cada vez que vuelve a comprobar.",
+ "配置を確定": "Confirmar colocación",
+ "戻る": "Volver",
+ "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Toca la loseta para girarla. Cuando esté bien, toca «Confirmar colocación»${keys}",
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Controles (igual que en Board Game Arena): toca una casilla verde para colocar la loseta → tócala otra vez para girarla (solo pasa por las orientaciones válidas) → «Confirmar colocación» en la barra superior → toca el círculo donde quieras un meeple (se coloca al instante y termina tu turno; para no colocarlo, toca «Ninguno»). «Volver» regresa a colocar la loseta."
 }

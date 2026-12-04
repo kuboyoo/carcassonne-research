@@ -245,8 +245,10 @@ async function exercisePlay(page, shotDir, vpName, moveProblems = []) {
   // 仮置きしても盤の高さが変わらないこと（変わると、押そうとしたタイルや円が指の下から動く）
   const h1 = await boardH();
   if (Math.abs(h1 - h0) > 2) moveProblems.push(`仮置きすると盤の高さが ${h0}px → ${h1}px に変わる`);
-  // 仮置きすると、タイルのすぐ下に操作バー（回転・やめる・確定）が出る
-  if (!(await page.locator("#tileBar:not([hidden]) #tbOk").count())) return false;
+  // 仮置きすると、上の帯に「配置を確定」が出る（BGA と同じ。盤の上には ⟳・✕・✓ などの操作の印を重ねない。2026-12 satou「BGA に無い印で違和感」）
+  if (!(await page.locator("#turnBar #tileBar:not([hidden]) #tbOk").count())) return false;
+  const marks = await page.evaluate(() => [...document.querySelectorAll("#stage button")].filter(b => b.offsetParent && !b.closest("#turnBar, #viewBtns, #pieceDock")).map(b => b.id || b.textContent));
+  if (marks.length) moveProblems.push(`仮置き中に盤の上へ操作のボタンが重なっている: ${marks.join(", ")}`);
   if (shotDir) await page.screenshot({ path: path.join(shotDir, `play_pending_${vpName}.png`) });
   // タイルを押すと向きが変わり、仮置きは消えない（BGA と同じ「タイルを押して回す」）
   const rot = await page.evaluate(() => {
@@ -259,13 +261,13 @@ async function exercisePlay(page, shotDir, vpName, moveProblems = []) {
     const after = await page.evaluate(() => (pending ? pending.v : null));
     if (after === null || after === rot.v) moveProblems.push("仮置きのタイルを押しても向きが変わらない");
   }
-  // ✓確定はタイルだけを確定し、ミープルの段（↩・置かない、円を押すと置いて手番が終わる）に進む（BGA と同じ2段階）
+  // 「配置を確定」はタイルだけを確定し、ミープルの段（戻る・置かない、円を押すと置いて手番が終わる）に進む（BGA と同じ2段階）
   await page.click("#tbOk");
   await page.waitForTimeout(300);
   const stage = await page.evaluate(() => (pending ? pending.stage : null));
   if (stage === "meeple") {
-    const bar = await page.evaluate(() => ({ rot: getComputedStyle($("tbRot")).display, ok: $("tbOk").textContent, dock: $("pieceDock").childElementCount }));
-    if (bar.rot !== "none") moveProblems.push("ミープルの段でも回転ボタンが出ている");
+    const bar = await page.evaluate(() => ({ back: !!$("tbCancel").offsetParent, ok: $("tbOk").textContent, dock: $("pieceDock").childElementCount }));
+    if (!bar.back) moveProblems.push("ミープルの段で「戻る」（タイルの置き方に戻る）が出ない");
     if (!bar.dock) moveProblems.push("ミープルの段で、置く場所のボタン（都市・道…・置かない）が出ない");
     if (shotDir) await page.screenshot({ path: path.join(shotDir, `play_meeple_${vpName}.png`) });
     // 置かない（ミープルの段に入って 0.35 秒は二度押し対策で受け付けないので待つ）

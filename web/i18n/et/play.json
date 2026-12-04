@@ -90,9 +90,7 @@
  "記録を保存しました。": "Salvestis salvestatud.",
  "対局を準備中…（AI先手の場合は初手を考えます）": "Valmistan mängu ette… (kui TI alustab, valib see oma esimest käiku)",
  "「新しい対局」を押してください": "Vajuta „Uus mäng“",
- "向きを変える（R）": "Pööra (R)",
  "回転": "Pööra",
- "仮置きをやめる（Esc）": "Tühista paigutus (Esc)",
  "やめる": "Tühista",
  "この置き方で確定（Enter）": "Kinnita see paigutus (Enter)",
  "Ko-fiでこのサイトを応援する": "Toeta seda saiti Ko-fis",
@@ -295,7 +293,6 @@
  "引き分け（同点のため後手の勝ち）": "Viik (võidab teine mängija)",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "Mängisin Carcassonne’i TI-ga (${lv}) viiki ${me} − ${ai} ja võitsin teise mängijana! Kas sina suudad võita?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "Mängisin Carcassonne’i TI-ga (${lv}) viiki ${me} − ${ai}, nii et TI võitis teise mängijana… Kas sina suudad võita?",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押すか ⟳ で向きを変える（置ける向きだけを順に回ります） → ✓確定 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。✕ で仮置きをやめ、↩ でタイルの置き方に戻れます。": "Juhtimine (nagu Board Game Arenas): puuduta rohelist ruutu, et plaat panna → pööra plaati uuesti puudutades või ⟳ abil (ainult lubatud pöörded) → ✓ Kinnita → puuduta ringi, kuhu tahad nuppu (see pannakse kohe ja su käik lõpeb; nuputa lõpetamiseks puuduta „Puudub“). ✕ tühistab paigutuse, ↩ viib tagasi plaadi panemise juurde.",
  "タイルを確定すると、ミープルを置く場所を選べます。": "Kinnita plaat ja vali siis nupu koht.",
  "円を押すと、そこにミープルを置いて手番が終わります（寝かせた形は草原の農民）。": "Puuduta ringi, et panna sinna nupp ja käik lõpetada (pikali nupp on põllul olev talupoeg).",
  "ヒント: AIは紫の輪の円にミープルを置きます。": "Vihje: TI paneb nupu lilla rõngaga ringile.",
@@ -305,7 +302,6 @@
  "ミープルを置かずに手番を終える（Enter）": "Lõpeta käik ilma nuputa (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Puuduta ringi, kuhu tahad nuppu. Ilma nuputa: „Puudub“",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Puudub, Esc: tagasi)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Pööra ⟳ abil või plaati puudutades, siis ✓ Kinnita${keys}",
  "ハンドルネーム（任意）": "Hüüdnimi (vabatahtlik)",
  "空欄なら匿名": "Tühi = anonüümne",
  "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "Sisestatud nimi avaldatakse lehel „Kogukonna mängud“ ja taasesituses. Ära sisesta oma päris nime, e-posti aadressi ega sotsiaalmeedia ID-d.",
@@ -331,5 +327,9 @@
  "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Siin oli viga (umbes ${loss} punkti kaotust)",
  "⚠ 悪手: 約${loss}点の損": "⚠ Viga: umbes ${loss} punkti kaotust",
  "紫の点線がAIのおすすめの置き方です": "Lilla punktiirruut näitab tehisintellekti soovitatud asetust",
- "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Mõnepunktiline vahe võib tekkida ka sellest, et tehisintellekti vastus muutub iga uue kontrolliga veidi."
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Mõnepunktiline vahe võib tekkida ka sellest, et tehisintellekti vastus muutub iga uue kontrolliga veidi.",
+ "配置を確定": "Kinnita paigutus",
+ "戻る": "Tagasi",
+ "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Puuduta plaati, et seda pöörata. Kui sobib, puuduta „Kinnita paigutus“${keys}",
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Juhtimine (nagu Board Game Arenas): puuduta rohelist ruutu, et plaat panna → puuduta plaati uuesti, et seda pöörata (ainult lubatud suunad) → ülemisel ribal „Kinnita paigutus“ → puuduta ringi, kuhu soovid nupu (see pannakse kohe ja käik lõpeb; vahelejätmiseks puuduta „Puudub“). „Tagasi“ viib tagasi plaadi panemise juurde."
 }

@@ -90,9 +90,7 @@
  "記録を保存しました。": "Protokollet sparat.",
  "対局を準備中…（AI先手の場合は初手を考えます）": "Förbereder partiet… (om AI:n börjar väljer den sitt första drag)",
  "「新しい対局」を押してください": "Tryck på ”Nytt parti”",
- "向きを変える（R）": "Vrid (R)",
  "回転": "Vrid",
- "仮置きをやめる（Esc）": "Avbryt placeringen (Esc)",
  "やめる": "Avbryt",
  "この置き方で確定（Enter）": "Bekräfta placeringen (Enter)",
  "Ko-fiでこのサイトを応援する": "Stöd webbplatsen på Ko-fi",
@@ -295,7 +293,6 @@
  "引き分け（同点のため後手の勝ち）": "Oavgjort (andre spelaren vinner)",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手の私の勝ちでした！あなたも挑戦してみませんか？": "Jag spelade oavgjort mot Carcassonne-AI:n (${lv}) ${me} − ${ai} och vann som andre spelare! Kan du slå den?",
  "カルカソンヌのAI（${lv}）と対戦して ${me} − ${ai} の同点、後手のAIの勝ちでした…あなたも挑戦してみませんか？": "Jag spelade oavgjort mot Carcassonne-AI:n (${lv}) ${me} − ${ai}, så AI:n vann som andre spelare… Kan du slå den?",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押すか ⟳ で向きを変える（置ける向きだけを順に回ります） → ✓確定 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。✕ で仮置きをやめ、↩ でタイルの置き方に戻れます。": "Så spelar du (som på Board Game Arena): tryck på en grön ruta för att lägga brickan → vrid genom att trycka på brickan igen eller med ⟳ (bara tillåtna vridningar) → ✓ Bekräfta → tryck på cirkeln där du vill ha en meeple (den placeras direkt och din tur slutar; utan meeple trycker du på ”Ingen”). ✕ avbryter placeringen, ↩ går tillbaka till att lägga brickan.",
  "タイルを確定すると、ミープルを置く場所を選べます。": "Bekräfta brickan och välj sedan var en meeple ska stå.",
  "円を押すと、そこにミープルを置いて手番が終わります（寝かせた形は草原の農民）。": "Tryck på en cirkel för att placera en meeple där och avsluta turen (en liggande meeple är en bonde på ett fält).",
  "ヒント: AIは紫の輪の円にミープルを置きます。": "Tips: AI:n placerar en meeple på cirkeln med den lila ringen.",
@@ -305,7 +302,6 @@
  "ミープルを置かずに手番を終える（Enter）": "Avsluta turen utan meeple (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Tryck på cirkeln där du vill ha en meeple. Utan meeple: ”Ingen”",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Ingen, Esc: tillbaka)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Vrid med ⟳ eller genom att trycka på brickan, sedan ✓ Bekräfta${keys}",
  "ハンドルネーム（任意）": "Smeknamn (valfritt)",
  "空欄なら匿名": "Tomt = anonymt",
  "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "Namnet du skriver publiceras i ”Spelarnas partier” och i uppspelningar. Skriv inte ditt riktiga namn, e-postadress eller ID från sociala medier.",
@@ -331,5 +327,9 @@
  "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Här blev det en blunder (cirka ${loss} poäng förlorade)",
  "⚠ 悪手: 約${loss}点の損": "⚠ Blunder: cirka ${loss} poäng förlorade",
  "紫の点線がAIのおすすめの置き方です": "Den lila prickade rutan visar AI:ns rekommenderade placering",
- "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " En skillnad på några poäng kan också uppstå för att AI:ns svar varierar lite varje gång den kontrollerar igen."
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " En skillnad på några poäng kan också uppstå för att AI:ns svar varierar lite varje gång den kontrollerar igen.",
+ "配置を確定": "Bekräfta placering",
+ "戻る": "Tillbaka",
+ "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Tryck på brickan för att vrida den. När den ligger rätt, tryck på ”Bekräfta placering”${keys}",
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Styrning (som på Board Game Arena): tryck på en grön ruta för att lägga brickan → tryck på brickan igen för att vrida den (bara tillåtna riktningar) → ”Bekräfta placering” i fältet högst upp → tryck på cirkeln där du vill ha en meeple (den sätts direkt och din tur slutar; tryck på ”Ingen” för att hoppa över). ”Tillbaka” går tillbaka till att lägga brickan."
 }
