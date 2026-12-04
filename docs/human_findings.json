@@ -88,6 +88,38 @@
   }
  ],
  "trend": true,
+ "deep": {
+  "level": "deep",
+  "games": 31,
+  "human_wins": 9,
+  "margin": -8.5,
+  "points": {
+   "C": [
+    40.6,
+    41.6
+   ],
+   "R": [
+    17.5,
+    19.6
+   ],
+   "F": [
+    14.0,
+    19.8
+   ],
+   "M": [
+    16.4,
+    15.9
+   ]
+  },
+  "gap_kind": "F",
+  "bad_rate": {
+   "early": 2,
+   "middle": 7,
+   "late": 19
+  },
+  "top_cat": "no_meeple",
+  "trend": true
+ },
  "pending": 0,
  "ai": [
   "gen1144",

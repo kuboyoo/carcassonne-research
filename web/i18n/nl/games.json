@@ -95,5 +95,12 @@
  "再生の画面の「🔁 この山札で対局する」で、その対局と同じタイルの順番で自分もAIと指せます。ほかの人がどう指したか、自分ならどうするかを、運の差なしで比べられます。": "Met “🔁 Speel met deze stapel” in het terugkijkscherm speel je zelf tegen de AI met dezelfde tegelvolgorde als die partij. Vergelijk hoe de ander speelde met wat jij zou doen, zonder trekgeluk.",
  "引き分け（同点のため後手の勝ち）": "Gelijkspel (de tweede speler wint)",
  "名前で探す": "Zoeken op naam",
- "名前なし": "Geen naam"
+ "名前なし": "Geen naam",
+ "シャラクソンヌ（いちばん強いAI）との対局": "Partijen tegen Sharakussonne (de sterkste AI)",
+ "1局あたりの得点源（人とAI、終局の得点も含む）": "Punten per bron per partij (mens en AI, inclusief eindtelling)",
+ "${d.games}局で人の勝ちは${d.human_wins}局、人から見た1局の平均の点差は${sign}${d.margin}点でした。得点源でいちばん差がついたのは${KIND[d.gap_kind]}です。悪手の割合は序盤${d.bad_rate.early}%・中盤${d.bad_rate.middle}%・終盤${d.bad_rate.late}%で、いちばん多い種類は「${CAT[d.top_cat]}」でした。": "In ${d.games} partijen won de mens er ${d.human_wins}; het gemiddelde verschil vanuit de mens was ${sign}${d.margin} punten. Het grootste verschil per puntenbron zat bij ${KIND[d.gap_kind]}. Fouten waren ${d.bad_rate.early}% van de zetten in de opening, ${d.bad_rate.middle}% in het middenspel en ${d.bad_rate.late}% in het eindspel; het meest voorkomende soort was ‘${CAT[d.top_cat]}’.",
+ "${KIND[k]}（人）": "${KIND[k]} (mens)",
+ "${KIND[k]}（AI）": "${KIND[k]} (AI)",
+ "${h}点": "${h}",
+ "${a}点": "${a}"
 }

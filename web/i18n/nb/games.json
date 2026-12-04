@@ -95,5 +95,12 @@
  "再生の画面の「🔁 この山札で対局する」で、その対局と同じタイルの順番で自分もAIと指せます。ほかの人がどう指したか、自分ならどうするかを、運の差なしで比べられます。": "Med «🔁 Spill med denne bunken» på avspillingsskjermen spiller du selv mot KI-en med samme brikkerekkefølge som det partiet. Sammenlign hvordan den andre spilte med hva du ville gjort, uten trekkflaks.",
  "引き分け（同点のため後手の勝ち）": "Uavgjort (andrespilleren vinner)",
  "名前で探す": "Søk etter navn",
- "名前なし": "Uten navn"
+ "名前なし": "Uten navn",
+ "シャラクソンヌ（いちばん強いAI）との対局": "Partier mot Sharakussonne (den sterkeste KI-en)",
+ "1局あたりの得点源（人とAI、終局の得点も含む）": "Poeng per kilde per parti (menneske og KI, inkludert sluttelling)",
+ "${d.games}局で人の勝ちは${d.human_wins}局、人から見た1局の平均の点差は${sign}${d.margin}点でした。得点源でいちばん差がついたのは${KIND[d.gap_kind]}です。悪手の割合は序盤${d.bad_rate.early}%・中盤${d.bad_rate.middle}%・終盤${d.bad_rate.late}%で、いちばん多い種類は「${CAT[d.top_cat]}」でした。": "I ${d.games} partier vant mennesket ${d.human_wins}; den gjennomsnittlige forskjellen fra menneskets side var ${sign}${d.margin} poeng. Størst forskjell per poengkilde var det for ${KIND[d.gap_kind]}. Feil utgjorde ${d.bad_rate.early} % av trekkene i åpningen, ${d.bad_rate.middle} % i midtspillet og ${d.bad_rate.late} % i sluttspillet; den vanligste typen var «${CAT[d.top_cat]}».",
+ "${KIND[k]}（人）": "${KIND[k]} (menneske)",
+ "${KIND[k]}（AI）": "${KIND[k]} (KI)",
+ "${h}点": "${h}",
+ "${a}点": "${a}"
 }

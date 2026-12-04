@@ -95,5 +95,12 @@
  "再生の画面の「🔁 この山札で対局する」で、その対局と同じタイルの順番で自分もAIと指せます。ほかの人がどう指したか、自分ならどうするかを、運の差なしで比べられます。": "Toistonäkymän ”🔁 Pelaa tällä pinolla” -painikkeella pelaat itse tekoälyä vastaan samalla laattajärjestyksellä kuin siinä pelissä. Vertaa toisen pelaajan siirtoja omiisi ilman nostotuuria.",
  "引き分け（同点のため後手の勝ち）": "Tasapeli (toinen pelaaja voittaa)",
  "名前で探す": "Hae nimellä",
- "名前なし": "Ei nimeä"
+ "名前なし": "Ei nimeä",
+ "シャラクソンヌ（いちばん強いAI）との対局": "Pelit Sharakussonnea (vahvin tekoäly) vastaan",
+ "1局あたりの得点源（人とAI、終局の得点も含む）": "Pisteet lähteittäin per peli (ihminen ja tekoäly, loppupisteytys mukaan lukien)",
+ "${d.games}局で人の勝ちは${d.human_wins}局、人から見た1局の平均の点差は${sign}${d.margin}点でした。得点源でいちばん差がついたのは${KIND[d.gap_kind]}です。悪手の割合は序盤${d.bad_rate.early}%・中盤${d.bad_rate.middle}%・終盤${d.bad_rate.late}%で、いちばん多い種類は「${CAT[d.top_cat]}」でした。": "${d.games} pelissä ihminen voitti ${d.human_wins}; keskimääräinen ero ihmisen kannalta oli ${sign}${d.margin} pistettä. Suurin ero pistelähteittäin oli kohdassa ${KIND[d.gap_kind]}. Virheitä oli ${d.bad_rate.early} % siirroista alussa, ${d.bad_rate.middle} % keskipelissä ja ${d.bad_rate.late} % lopussa; yleisin laji oli ”${CAT[d.top_cat]}”.",
+ "${KIND[k]}（人）": "${KIND[k]} (ihminen)",
+ "${KIND[k]}（AI）": "${KIND[k]} (tekoäly)",
+ "${h}点": "${h}",
+ "${a}点": "${a}"
 }

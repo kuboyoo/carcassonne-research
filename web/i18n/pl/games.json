@@ -95,5 +95,12 @@
  "再生の画面の「🔁 この山札で対局する」で、その対局と同じタイルの順番で自分もAIと指せます。ほかの人がどう指したか、自分ならどうするかを、運の差なしで比べられます。": "Przyciskiem „🔁 Zagraj tym stosem” na ekranie odtwarzania zagrasz z SI tą samą kolejnością płytek co w tamtej partii. Porównaj, jak grała inna osoba, z tym, co zrobiłbyś ty – bez szczęścia w dobieraniu.",
  "引き分け（同点のため後手の勝ち）": "Remis (wygrywa drugi gracz)",
  "名前で探す": "Szukaj po nazwie",
- "名前なし": "Bez nazwy"
+ "名前なし": "Bez nazwy",
+ "シャラクソンヌ（いちばん強いAI）との対局": "Partie przeciw Sharakussonne (najsilniejszej SI)",
+ "1局あたりの得点源（人とAI、終局の得点も含む）": "Punkty według źródła na partię (człowiek i SI, z punktacją końcową)",
+ "${d.games}局で人の勝ちは${d.human_wins}局、人から見た1局の平均の点差は${sign}${d.margin}点でした。得点源でいちばん差がついたのは${KIND[d.gap_kind]}です。悪手の割合は序盤${d.bad_rate.early}%・中盤${d.bad_rate.middle}%・終盤${d.bad_rate.late}%で、いちばん多い種類は「${CAT[d.top_cat]}」でした。": "W ${d.games} partiach człowiek wygrał ${d.human_wins}; średnia różnica z perspektywy człowieka wyniosła ${sign}${d.margin} pkt. Największa różnica według źródła punktów dotyczyła: ${KIND[d.gap_kind]}. Błędy stanowiły ${d.bad_rate.early}% ruchów w otwarciu, ${d.bad_rate.middle}% w środkowej fazie i ${d.bad_rate.late}% w końcówce; najczęstszy rodzaj to „${CAT[d.top_cat]}”.",
+ "${KIND[k]}（人）": "${KIND[k]} (człowiek)",
+ "${KIND[k]}（AI）": "${KIND[k]} (SI)",
+ "${h}点": "${h}",
+ "${a}点": "${a}"
 }

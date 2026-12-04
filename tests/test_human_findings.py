@@ -79,3 +79,24 @@ def test_x_posts_fit_and_milestone():
     assert "届いた対局10局" in posts[0] and "#replay=" in posts[1]
     body = hf.x_issue_body(s)
     assert body.count("```") == 4 and "投稿は人が" in body
+
+
+def test_versus_deep_only_counts_deep_games():
+    recs = [make_record(5), make_record(6, human_seat=1), make_record(7)]
+    recs[0]["level"] = recs[1]["level"] = "deep"
+    recs[2]["level"] = "strong"
+    moves = [hf.analyze_game(r, fake_coach(lambda ply: 9.0 if ply > 50 else 0.5), TS) for r in recs]
+    d = hf.versus(recs, moves)
+    assert d["games"] == 2 and d["trend"] is False
+    # 得点源の合計（人とAIの1局平均×局数）は最終得点と一致する
+    total = sum(r["scores"][0] + r["scores"][1] for r in recs[:2])
+    assert abs(sum(h + a for h, a in d["points"].values()) * 2 - total) < 1
+    assert d["bad_rate"]["late"] > d["bad_rate"]["early"] == 0
+    assert d["gap_kind"] in hf.KINDS and d["top_cat"] in hf.CATS
+    assert hf.versus(recs[2:], moves[2:]) is None
+
+
+def test_score_sources_match_final_scores():
+    rec = make_record(8)
+    src = hf.score_sources(rec, TS)
+    assert [sum(s.values()) for s in src] == rec["scores"]

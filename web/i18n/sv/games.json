@@ -95,5 +95,12 @@
  "再生の画面の「🔁 この山札で対局する」で、その対局と同じタイルの順番で自分もAIと指せます。ほかの人がどう指したか、自分ならどうするかを、運の差なしで比べられます。": "Med ”🔁 Spela med denna hög” på uppspelningsskärmen spelar du själv mot AI:n med samma brickordning som i det partiet. Jämför hur den andra spelade med vad du skulle göra, utan dragtur.",
  "引き分け（同点のため後手の勝ち）": "Oavgjort (andre spelaren vinner)",
  "名前で探す": "Sök på namn",
- "名前なし": "Inget namn"
+ "名前なし": "Inget namn",
+ "シャラクソンヌ（いちばん強いAI）との対局": "Partier mot Sharakussonne (den starkaste AI:n)",
+ "1局あたりの得点源（人とAI、終局の得点も含む）": "Poäng per källa och parti (människa och AI, inklusive slutpoäng)",
+ "${d.games}局で人の勝ちは${d.human_wins}局、人から見た1局の平均の点差は${sign}${d.margin}点でした。得点源でいちばん差がついたのは${KIND[d.gap_kind]}です。悪手の割合は序盤${d.bad_rate.early}%・中盤${d.bad_rate.middle}%・終盤${d.bad_rate.late}%で、いちばん多い種類は「${CAT[d.top_cat]}」でした。": "På ${d.games} partier vann människan ${d.human_wins}; den genomsnittliga skillnaden från människans sida var ${sign}${d.margin} poäng. Störst skillnad per poängkälla var det för ${KIND[d.gap_kind]}. Misstag var ${d.bad_rate.early} % av dragen i öppningen, ${d.bad_rate.middle} % i mittspelet och ${d.bad_rate.late} % i slutspelet; vanligaste sorten var ”${CAT[d.top_cat]}”.",
+ "${KIND[k]}（人）": "${KIND[k]} (människa)",
+ "${KIND[k]}（AI）": "${KIND[k]} (AI)",
+ "${h}点": "${h}",
+ "${a}点": "${a}"
 }

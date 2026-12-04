@@ -95,5 +95,12 @@
  "再生の画面の「🔁 この山札で対局する」で、その対局と同じタイルの順番で自分もAIと指せます。ほかの人がどう指したか、自分ならどうするかを、運の差なしで比べられます。": "Cu „🔁 Joacă cu acest teanc” din ecranul de revedere joci tu împotriva AI-ului cu aceeași ordine a plăcuțelor ca în acea partidă. Compară cum a jucat celălalt cu ce ai face tu, fără norocul tragerii.",
  "引き分け（同点のため後手の勝ち）": "Egalitate (câștigă al doilea jucător)",
  "名前で探す": "Caută după nume",
- "名前なし": "Fără nume"
+ "名前なし": "Fără nume",
+ "シャラクソンヌ（いちばん強いAI）との対局": "Partide împotriva Sharakussonne (cea mai puternică IA)",
+ "1局あたりの得点源（人とAI、終局の得点も含む）": "Puncte pe sursă pe partidă (om și IA, inclusiv punctajul final)",
+ "${d.games}局で人の勝ちは${d.human_wins}局、人から見た1局の平均の点差は${sign}${d.margin}点でした。得点源でいちばん差がついたのは${KIND[d.gap_kind]}です。悪手の割合は序盤${d.bad_rate.early}%・中盤${d.bad_rate.middle}%・終盤${d.bad_rate.late}%で、いちばん多い種類は「${CAT[d.top_cat]}」でした。": "În ${d.games} partide omul a câștigat ${d.human_wins}; diferența medie din partea omului a fost de ${sign}${d.margin} puncte. Cea mai mare diferență pe sursă de puncte a fost la ${KIND[d.gap_kind]}. Greșelile au fost ${d.bad_rate.early}% din mutări la început, ${d.bad_rate.middle}% la mijloc și ${d.bad_rate.late}% la final; cel mai des tip a fost „${CAT[d.top_cat]}”.",
+ "${KIND[k]}（人）": "${KIND[k]} (om)",
+ "${KIND[k]}（AI）": "${KIND[k]} (IA)",
+ "${h}点": "${h}",
+ "${a}点": "${a}"
 }

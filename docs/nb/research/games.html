@@ -80,6 +80,7 @@ h3 { font-size: 17px; margin: 8px 0 0; }
 .bar { display: grid; grid-template-columns: minmax(0, 15em) 1fr auto; gap: 10px; align-items: center; font-size: 14.5px; }
 .bar .track { display: block; height: 12px; background: var(--line); border-radius: 999px; overflow: hidden; }
 .bar .fill { display: block; height: 100%; background: var(--bar); border-radius: 999px; }
+.bar .fill.ai { opacity: .45; }
 .bar .v { font-family: var(--font-num); font-size: 14px; min-width: 4.5em; text-align: right; }
 .lead { font-weight: 700; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -132,6 +133,9 @@ details.fold > .body { display: grid; gap: 14px; padding-block: 4px 18px; }
 @media (min-width: 1000px) {
   .cols { width: min(1140px, calc(100vw - 48px)); margin-inline-start: calc((min(760px, 100vw - 32px) - min(1140px, 100vw - 48px)) / 2); display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; }
   .cols .side { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; }
+  /* 横の欄（360px）では、棒グラフを見出しの下に置いて棒の長さを見えるようにする */
+  .cols .side .bar { grid-template-columns: 1fr auto; }
+  .cols .side .bar .track { grid-column: 1 / -1; grid-row: 2; }
 }
 @media (max-width: 999px) { .side { margin-top: 24px; } }
 
@@ -251,6 +255,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div class="bars" id="fCats"></div>
   <h3>Andel feil etter fase i partiet</h3>
   <div class="bars" id="fPhases"></div>
+  <div id="fDeepBox" hidden>
+  <h3>Partier mot Sharakussonne (den sterkeste KI-en)</h3>
+  <p id="fDeep"></p>
+  <p class="note">Poeng per kilde per parti (menneske og KI, inkludert sluttelling)</p>
+  <div class="bars" id="fDeepPts"></div>
+  </div>
   <h3>Dyreste trekk (trykk for å spille av fra rett før trekket)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>På jakt etter KI-ens svake punkter</h3>
@@ -417,6 +427,16 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const pmax = Math.max(...Object.values(s.by_phase).map(rate));
     $("fPhases").innerHTML = Object.entries(s.by_phase).map(([k, p]) =>
       bar(PHASE[k], rate(p), pmax, `${p.bad}/${p.moves} trekk`)).join("");
+    // Sharakussonneと対戦した局だけ（10局たまってから出す）
+    const d = s.deep;
+    if (d && d.trend) {
+      const sign = d.margin > 0 ? "+" : "";
+      $("fDeep").textContent = `I ${d.games} partier vant mennesket ${d.human_wins}; den gjennomsnittlige forskjellen fra menneskets side var ${sign}${d.margin} poeng. Størst forskjell per poengkilde var det for ${KIND[d.gap_kind]}. Feil utgjorde ${d.bad_rate.early} % av trekkene i åpningen, ${d.bad_rate.middle} % i midtspillet og ${d.bad_rate.late} % i sluttspillet; den vanligste typen var «${CAT[d.top_cat]}».`;
+      const vmax = Math.max(...Object.values(d.points).flat());
+      $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
+        bar(`${KIND[k]} (menneske)`, h, vmax, `${h}`) + bar(`${KIND[k]} (KI)`, a, vmax, `${a}`).replace('class="fill"', 'class="fill ai"')).join("");
+      $("fDeepBox").hidden = false;
+    }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `omtrent ${w.loss} poeng tapt`, `trekk ${w.ply} · ${CAT[w.cat]} (menneske: ${meeple(w.mine)} / KI: ${meeple(w.best)})`)).join("");
     $("fAi").textContent = `Mennesket vant: ${s.human_wins} av ${n} partier. Stillinger der KI-ens anslag falt kraftig etter et menneskelig trekk, er kandidater der KI-en undervurderte det trekket. Det er her vi leter etter KI-ens svake punkter.`;

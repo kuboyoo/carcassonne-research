@@ -95,5 +95,12 @@
  "再生の画面の「🔁 この山札で対局する」で、その対局と同じタイルの順番で自分もAIと指せます。ほかの人がどう指したか、自分ならどうするかを、運の差なしで比べられます。": "Con «🔁 Gioca con questa pila» nella schermata di rivisione puoi sfidare l’IA con lo stesso ordine di tessere di quella partita. Confronta come ha giocato l’altra persona con ciò che faresti tu, senza la fortuna della pesca.",
  "引き分け（同点のため後手の勝ち）": "Pareggio (vince il secondo giocatore)",
  "名前で探す": "Cerca per nome",
- "名前なし": "Senza nome"
+ "名前なし": "Senza nome",
+ "シャラクソンヌ（いちばん強いAI）との対局": "Partite contro Sharakussonne (l’IA più forte)",
+ "1局あたりの得点源（人とAI、終局の得点も含む）": "Punti per fonte a partita (umano e IA, punteggio finale incluso)",
+ "${d.games}局で人の勝ちは${d.human_wins}局、人から見た1局の平均の点差は${sign}${d.margin}点でした。得点源でいちばん差がついたのは${KIND[d.gap_kind]}です。悪手の割合は序盤${d.bad_rate.early}%・中盤${d.bad_rate.middle}%・終盤${d.bad_rate.late}%で、いちばん多い種類は「${CAT[d.top_cat]}」でした。": "In ${d.games} partite l’umano ne ha vinte ${d.human_wins}; lo scarto medio dal lato umano è stato di ${sign}${d.margin} punti. La differenza più grande per fonte di punti è stata in ${KIND[d.gap_kind]}. Gli errori sono stati il ${d.bad_rate.early}% delle mosse in apertura, il ${d.bad_rate.middle}% a metà partita e il ${d.bad_rate.late}% nel finale; il tipo più comune è stato «${CAT[d.top_cat]}».",
+ "${KIND[k]}（人）": "${KIND[k]} (umano)",
+ "${KIND[k]}（AI）": "${KIND[k]} (IA)",
+ "${h}点": "${h}",
+ "${a}点": "${a}"
 }

@@ -95,5 +95,12 @@
  "再生の画面の「🔁 この山札で対局する」で、その対局と同じタイルの順番で自分もAIと指せます。ほかの人がどう指したか、自分ならどうするかを、運の差なしで比べられます。": "Với “🔁 Chơi với chồng mảnh này” ở màn hình xem lại, bạn tự đấu với AI bằng cùng thứ tự mảnh như ván đó. Hãy so cách người kia chơi với cách bạn sẽ chơi, không phụ thuộc may rủi.",
  "引き分け（同点のため後手の勝ち）": "Hòa (bên đi sau thắng)",
  "名前で探す": "Tìm theo tên",
- "名前なし": "Không tên"
+ "名前なし": "Không tên",
+ "シャラクソンヌ（いちばん強いAI）との対局": "Các ván đấu với Sharakussonne (AI mạnh nhất)",
+ "1局あたりの得点源（人とAI、終局の得点も含む）": "Điểm theo nguồn mỗi ván (người và AI, gồm cả điểm cuối ván)",
+ "${d.games}局で人の勝ちは${d.human_wins}局、人から見た1局の平均の点差は${sign}${d.margin}点でした。得点源でいちばん差がついたのは${KIND[d.gap_kind]}です。悪手の割合は序盤${d.bad_rate.early}%・中盤${d.bad_rate.middle}%・終盤${d.bad_rate.late}%で、いちばん多い種類は「${CAT[d.top_cat]}」でした。": "Trong ${d.games} ván, người thắng ${d.human_wins} ván; chênh lệch trung bình tính từ phía người là ${sign}${d.margin} điểm. Nguồn điểm chênh lệch nhiều nhất là ${KIND[d.gap_kind]}. Nước sai chiếm ${d.bad_rate.early}% số nước ở đầu ván, ${d.bad_rate.middle}% ở giữa ván và ${d.bad_rate.late}% ở cuối ván; loại thường gặp nhất là “${CAT[d.top_cat]}”.",
+ "${KIND[k]}（人）": "${KIND[k]} (người)",
+ "${KIND[k]}（AI）": "${KIND[k]} (AI)",
+ "${h}点": "${h}",
+ "${a}点": "${a}"
 }

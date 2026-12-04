@@ -95,5 +95,12 @@
  "再生の画面の「🔁 この山札で対局する」で、その対局と同じタイルの順番で自分もAIと指せます。ほかの人がどう指したか、自分ならどうするかを、運の差なしで比べられます。": "Tlačidlom „🔁 Hrať s týmto balíčkom“ na obrazovke prehrávania si zahráte proti AI s rovnakým poradím kartičiek ako v tej hre. Porovnajte, ako hral druhý hráč, s tým, čo by ste urobili vy – bez šťastia pri ťahaní.",
  "引き分け（同点のため後手の勝ち）": "Remíza (vyhráva druhý hráč)",
  "名前で探す": "Hľadať podľa mena",
- "名前なし": "Bez mena"
+ "名前なし": "Bez mena",
+ "シャラクソンヌ（いちばん強いAI）との対局": "Hry proti Sharakussonne (najsilnejšia AI)",
+ "1局あたりの得点源（人とAI、終局の得点も含む）": "Body podľa zdroja na hru (človek a AI, vrátane záverečného bodovania)",
+ "${d.games}局で人の勝ちは${d.human_wins}局、人から見た1局の平均の点差は${sign}${d.margin}点でした。得点源でいちばん差がついたのは${KIND[d.gap_kind]}です。悪手の割合は序盤${d.bad_rate.early}%・中盤${d.bad_rate.middle}%・終盤${d.bad_rate.late}%で、いちばん多い種類は「${CAT[d.top_cat]}」でした。": "V ${d.games} hrách človek vyhral ${d.human_wins}; priemerný rozdiel z pohľadu človeka bol ${sign}${d.margin} bodu. Najväčší rozdiel podľa zdroja bodov bol pri: ${KIND[d.gap_kind]}. Chyby tvorili ${d.bad_rate.early} % ťahov na začiatku, ${d.bad_rate.middle} % v strede a ${d.bad_rate.late} % na konci hry; najčastejší druh bol „${CAT[d.top_cat]}“.",
+ "${KIND[k]}（人）": "${KIND[k]} (človek)",
+ "${KIND[k]}（AI）": "${KIND[k]} (AI)",
+ "${h}点": "${h}",
+ "${a}点": "${a}"
 }

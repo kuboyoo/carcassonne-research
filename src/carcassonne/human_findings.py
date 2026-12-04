@@ -26,6 +26,8 @@ PHASES = (
 )  # 盤面全体の手数（71手）で3つに分ける
 # 人の手とAIの最善手の違い方
 CATS = ("no_meeple", "extra_meeple", "other_feature", "placement", "unexplored")
+KINDS = ("C", "R", "F", "M")  # 得点源: 都市・道・草原・修道院
+DEEP = "deep"  # 対戦ページの強さの名前で、シャラクソンヌ（深層学習のAI）
 
 
 def phase(ply: int) -> str:
@@ -76,6 +78,63 @@ def analyze_game(rec: dict, coach, ts: TileSet | None = None) -> list[dict]:
             )
         st.apply(m)
     return out
+
+
+def score_sources(rec: dict, ts: TileSet | None = None) -> list[dict[str, int]]:
+    """1局を並べ直し、席ごとに得点源（C 都市・R 道・F 草原・M 修道院）の点を数える（終局の得点も含む）。"""
+    st = State(rec["deck"], ts or load_tileset())
+    out: list[dict[str, int]] = [dict.fromkeys(KINDS, 0), dict.fromkeys(KINDS, 0)]
+    award = st._award
+
+    def counted(root: int, points: int) -> None:
+        m = st.meeples[root]
+        top = max(m)
+        for p in (0, 1):
+            if top > 0 and m[p] == top:
+                out[p][st.kind[root]] += points
+        award(root, points)
+
+    st._award = counted  # この局面だけ数える（探索はしないので複製は出ない）
+    for x, y, v, p in rec["moves"]:
+        st.apply(Move(x, y, v, None if p < 0 else p))
+    return out
+
+
+def versus(games: list[dict], moves: list[list[dict]], level: str = DEEP) -> dict | None:
+    """ある強さのAI（既定はシャラクソンヌ）と対戦した局だけの集計: 勝ち・点差・得点源・悪手の時期と種類。"""
+    pick = [(r, ms) for r, ms in zip(games, moves) if r.get("level") == level]
+    if not pick:
+        return None
+    n = len(pick)
+    pts = {k: [0, 0] for k in KINDS}  # 人, AI
+    margin = 0
+    for r, _ in pick:
+        h = r["human_seat"]
+        margin += r["scores"][h] - r["scores"][1 - h]
+        src = score_sources(r)
+        for k in KINDS:
+            pts[k][0] += src[h][k]
+            pts[k][1] += src[1 - h][k]
+    all_moves = [m for _, ms in pick for m in ms]
+    bad = [m for m in all_moves if m["loss"] is None or m["loss"] >= BAD]
+    cats = Counter(m["cat"] for m in bad)
+    rate = {}
+    for name, _, _ in PHASES:
+        total = sum(phase(m["ply"]) == name for m in all_moves)
+        hit = sum(phase(m["ply"]) == name for m in bad)
+        rate[name] = round(100 * hit / total) if total else 0
+    per = {k: [round(a / n, 1), round(b / n, 1)] for k, (a, b) in pts.items()}
+    return {
+        "level": level,
+        "games": n,
+        "human_wins": int(sum(human_won(r["scores"], r["human_seat"]) for r, _ in pick)),
+        "margin": round(margin / n, 1),  # 人から見た1局の平均の点差
+        "points": per,  # 1局あたりの得点源 [人, AI]
+        "gap_kind": max(KINDS, key=lambda k: (per[k][1] - per[k][0], -KINDS.index(k))),
+        "bad_rate": rate,  # 時期ごとの悪手の割合（%）
+        "top_cat": max(CATS, key=lambda c: (cats.get(c, 0), -CATS.index(c))) if bad else None,
+        "trend": n >= TREND_GAMES,
+    }
 
 
 def summarize(
@@ -137,6 +196,7 @@ def summarize(
             if s["drop"] >= BAD
         ][:3],
         "trend": n_games >= TREND_GAMES,
+        "deep": versus(games, moves),  # シャラクソンヌと対戦した局だけ
     }
 
 

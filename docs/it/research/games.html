@@ -80,6 +80,7 @@ h3 { font-size: 17px; margin: 8px 0 0; }
 .bar { display: grid; grid-template-columns: minmax(0, 15em) 1fr auto; gap: 10px; align-items: center; font-size: 14.5px; }
 .bar .track { display: block; height: 12px; background: var(--line); border-radius: 999px; overflow: hidden; }
 .bar .fill { display: block; height: 100%; background: var(--bar); border-radius: 999px; }
+.bar .fill.ai { opacity: .45; }
 .bar .v { font-family: var(--font-num); font-size: 14px; min-width: 4.5em; text-align: right; }
 .lead { font-weight: 700; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -132,6 +133,9 @@ details.fold > .body { display: grid; gap: 14px; padding-block: 4px 18px; }
 @media (min-width: 1000px) {
   .cols { width: min(1140px, calc(100vw - 48px)); margin-inline-start: calc((min(760px, 100vw - 32px) - min(1140px, 100vw - 48px)) / 2); display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; }
   .cols .side { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; }
+  /* 横の欄（360px）では、棒グラフを見出しの下に置いて棒の長さを見えるようにする */
+  .cols .side .bar { grid-template-columns: 1fr auto; }
+  .cols .side .bar .track { grid-column: 1 / -1; grid-row: 2; }
 }
 @media (max-width: 999px) { .side { margin-top: 24px; } }
 
@@ -251,6 +255,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div class="bars" id="fCats"></div>
   <h3>Quota di errori per fase della partita</h3>
   <div class="bars" id="fPhases"></div>
+  <div id="fDeepBox" hidden>
+  <h3>Partite contro Sharakussonne (l’IA più forte)</h3>
+  <p id="fDeep"></p>
+  <p class="note">Punti per fonte a partita (umano e IA, punteggio finale incluso)</p>
+  <div class="bars" id="fDeepPts"></div>
+  </div>
   <h3>Mosse più costose (tocca per rivedere da poco prima della mossa)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Alla ricerca dei punti deboli dell’IA</h3>
@@ -417,6 +427,16 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const pmax = Math.max(...Object.values(s.by_phase).map(rate));
     $("fPhases").innerHTML = Object.entries(s.by_phase).map(([k, p]) =>
       bar(PHASE[k], rate(p), pmax, `${p.bad}/${p.moves} mosse`)).join("");
+    // Sharakussonneと対戦した局だけ（10局たまってから出す）
+    const d = s.deep;
+    if (d && d.trend) {
+      const sign = d.margin > 0 ? "+" : "";
+      $("fDeep").textContent = `In ${d.games} partite l’umano ne ha vinte ${d.human_wins}; lo scarto medio dal lato umano è stato di ${sign}${d.margin} punti. La differenza più grande per fonte di punti è stata in ${KIND[d.gap_kind]}. Gli errori sono stati il ${d.bad_rate.early}% delle mosse in apertura, il ${d.bad_rate.middle}% a metà partita e il ${d.bad_rate.late}% nel finale; il tipo più comune è stato «${CAT[d.top_cat]}».`;
+      const vmax = Math.max(...Object.values(d.points).flat());
+      $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
+        bar(`${KIND[k]} (umano)`, h, vmax, `${h}`) + bar(`${KIND[k]} (IA)`, a, vmax, `${a}`).replace('class="fill"', 'class="fill ai"')).join("");
+      $("fDeepBox").hidden = false;
+    }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `circa ${w.loss} punti persi`, `mossa ${w.ply} · ${CAT[w.cat]} (persona: ${meeple(w.mine)} / IA: ${meeple(w.best)})`)).join("");
     $("fAi").textContent = `Vittorie della persona: ${s.human_wins} su ${n} partite. Le posizioni in cui la stima dell’IA è crollata dopo una mossa umana sono casi in cui l’IA potrebbe aver sottovalutato quella mossa. È qui che cerchiamo i punti deboli dell’IA.`;

@@ -95,5 +95,12 @@
  "再生の画面の「🔁 この山札で対局する」で、その対局と同じタイルの順番で自分もAIと指せます。ほかの人がどう指したか、自分ならどうするかを、運の差なしで比べられます。": "Atkārtojuma ekrānā ar “🔁 Spēlēt ar šo kavu” tu pats spēlē pret MI ar to pašu lauciņu secību kā tajā spēlē. Salīdzini, kā spēlēja otrs, ar to, ko darītu tu, bez vilkšanas veiksmes.",
  "引き分け（同点のため後手の勝ち）": "Neizšķirts (uzvar otrais spēlētājs)",
  "名前で探す": "Meklēt pēc vārda",
- "名前なし": "Bez vārda"
+ "名前なし": "Bez vārda",
+ "シャラクソンヌ（いちばん強いAI）との対局": "Spēles pret Sharakussonne (spēcīgāko MI)",
+ "1局あたりの得点源（人とAI、終局の得点も含む）": "Punkti pēc avota vienā spēlē (cilvēks un MI, ieskaitot beigu punktus)",
+ "${d.games}局で人の勝ちは${d.human_wins}局、人から見た1局の平均の点差は${sign}${d.margin}点でした。得点源でいちばん差がついたのは${KIND[d.gap_kind]}です。悪手の割合は序盤${d.bad_rate.early}%・中盤${d.bad_rate.middle}%・終盤${d.bad_rate.late}%で、いちばん多い種類は「${CAT[d.top_cat]}」でした。": "${d.games} spēlēs cilvēks uzvarēja ${d.human_wins}; vidējā starpība no cilvēka puses bija ${sign}${d.margin} punkti. Lielākā starpība pēc punktu avota bija: ${KIND[d.gap_kind]}. Kļūdas bija ${d.bad_rate.early}% gājienu sākumā, ${d.bad_rate.middle}% vidū un ${d.bad_rate.late}% beigās; biežākais veids bija “${CAT[d.top_cat]}”.",
+ "${KIND[k]}（人）": "${KIND[k]} (cilvēks)",
+ "${KIND[k]}（AI）": "${KIND[k]} (MI)",
+ "${h}点": "${h}",
+ "${a}点": "${a}"
 }
