@@ -455,6 +455,12 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
   if (endPos !== "ok") problems.push(`${endMsg[endPos.split(" ")[0]] || endPos}（${endPos}）`);
   // 同じ山札で席替え再戦は、終局の窓に説明つきで見える（2026-12 satou「いい機能なのに気づいていない人もいそう」）
   if (await page.evaluate(() => $("endDlg").open) && !(await page.locator("#endRematch").isVisible())) problems.push("終局の窓に「同じ山札で席替え再戦」が出ない");
+  // 終局の窓にも「Xでシェア」（右の結果欄と同じ投稿リンク。bragButtons を使い回す）
+  if (await page.evaluate(() => $("endDlg").open)) {
+    const ex = page.locator("#endBragX");
+    if (!(await ex.isVisible())) problems.push("終局の窓に「Xでシェア」が出ない");
+    else if ((await ex.getAttribute("href")) !== (await page.evaluate(() => bragXUrl()))) problems.push("終局の窓の「Xでシェア」が結果欄と違うリンク");
+  }
   // 応援（Ko-fi）は終局の窓の下の控えめな1行（公開版だけ）。行き先と ✕ を確かめる
   const kofi = await page.evaluate(() => { const k = document.getElementById("btnKofi"); return !k || !k.offsetParent ? "none" : /^https:\/\/ko-fi\.com\//.test(k.href) ? "ok" : "href"; });
   if (kofi === "none") problems.push("終局の窓に応援（Ko-fi）の1行が出ない");
