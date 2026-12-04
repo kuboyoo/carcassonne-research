@@ -191,3 +191,13 @@ def test_analyze_solves_the_last_three_tiles():
 def test_page_data_has_the_solve_budget():
     """おすすめの手の読み切りの上限（1回1秒）が公開ページのデータにある。"""
     assert play_data()["levels"]["deep"]["deep"]["solveMs"] == 1000
+
+
+def test_the_page_passes_the_played_move_to_the_worker_and_reads_the_model_by_its_hash():
+    """採点では人の手を Worker に渡す（渡さないと読み切りの損が出ない）。網の URL は中身ごとに変わる（差し替えたあと、ブラウザに残った前の網を読まない）。"""
+    assert "played: job.played || null" in (ROOT / "web" / "play_local.js").read_text(
+        encoding="utf-8"
+    )
+    assert "${model.file}?v=${model.sha256.slice(0, 16)}" in (
+        ROOT / "web" / "deep" / "deep_worker.js"
+    ).read_text(encoding="utf-8")

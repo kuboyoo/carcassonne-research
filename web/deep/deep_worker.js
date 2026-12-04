@@ -1,6 +1,6 @@
 // 「シャラクソンヌ」のAIの思考を画面とは別のスレッドで行う（docs/PLAY_DEEP.md。web/play_local.js が作る）。
 // 局面と探索は ccarcassonne の WASM（deep_player.mjs）、網の計算は ONNX Runtime Web（WebGPU）。
-// 受け取る: { id, kind: "move" | "read" | "analyze", deck, history, seed }（read は探索なしの局面の読み、analyze は候補手ごとの評価）。返す: 途中経過 { id, progress } と、結果 { id, result } か { id, error }。
+// 受け取る: { id, kind: "move" | "read" | "analyze", deck, history, seed, played }（read は探索なしの局面の読み、analyze は候補手ごとの評価）。返す: 途中経過 { id, progress } と、結果 { id, result } か { id, error }。
 // 画面に出す文はここに書かない（言語ごとの文は play_local.js が持つ）。
 "use strict";
 importScripts("../play_data.js", "../carcassonne_engine.js");
@@ -42,7 +42,8 @@ async function load(report) {
   URL.revokeObjectURL(blob);
   ort.env.wasm.numThreads = 1;
   ort.env.wasm.wasmBinary = ortWasm.buffer;
-  const weights = await fetchChecked(new URL(model.file, self.location.href), model.sha256, (loaded) => report({ stage: "model", loaded, total: model.bytes }));
+  // 網を差し替えてもファイル名は同じなので、URL に SHA-256 の頭を付ける（付けないと、前の網がブラウザに残っている間は照合に失敗して動かない）
+  const weights = await fetchChecked(new URL(`${model.file}?v=${model.sha256.slice(0, 16)}`, self.location.href), model.sha256, (loaded) => report({ stage: "model", loaded, total: model.bytes }));
   report({ stage: "start" });
   const session = await ort.InferenceSession.create(weights, { executionProviders: ["webgpu"] });
   const infer = async (b) => {

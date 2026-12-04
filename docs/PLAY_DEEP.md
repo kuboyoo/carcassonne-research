@@ -82,6 +82,7 @@ python scripts/export_web.py --checkpoint <重み.pt> --name <名前> --out-dir 
 python scripts/build_pages.py
 ```
 
+ページは `model.onnx?v=<SHA-256 の頭 16 桁>` で読むので、網を差し替えてもブラウザに残った前の網は使われない。
 `model.onnx` は約29MB（GitHub の1ファイル 100MB の上限の内。差し替えるたびに履歴が同じだけ増える）。
 
 ## ライセンス
