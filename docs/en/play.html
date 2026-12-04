@@ -269,8 +269,10 @@
   #result .brag { margin-top:8px; padding-top:8px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted); line-height:1.5; }
   #result .brag b { color:var(--ink); }
   #result .brag .row { margin:6px 0 4px; flex-wrap:wrap; }
-  #result .brag button, #result .brag .btnlike { min-height:36px; }
-  #result .brag .btnlike { display:inline-flex; align-items:center; padding:0 14px; border-radius:6px; background:#000; color:#fff; font-weight:bold; text-decoration:none; }
+  #result .brag button, #result .brag .btnlike, #endShare button, #endShare .btnlike { min-height:36px; }
+  #endShare { font-size:13px; }
+  #endShare .row { margin-top:6px; flex-wrap:wrap; }
+  #result .brag .btnlike, #endShare .btnlike { display:inline-flex; align-items:center; padding:0 14px; border-radius:6px; background:#000; color:#fff; font-weight:bold; text-decoration:none; }
   .share { margin-top:8px; padding-top:8px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted); line-height:1.5; }
   .share b { color:var(--ink); }
   .share .row { margin:6px 0 4px; flex-wrap:wrap; }
@@ -311,7 +313,7 @@
     summary { padding-block:13px; } /* display を変えると開閉の三角が消えるので、余白で高さを取る */
     label.chk { min-height:44px; }
     label.chk input { width:20px; height:20px; }
-    #home a, #result .brag .btnlike, #endKofi .kofi .btnlike, #endKofi .kofi button, #endKofi .fbline a, .share button, .share p.alt a, .share p.alt button.link, #endActs button, #btnEndOpen { min-height:44px; }
+    #home a, #result .brag .btnlike, #endShare .btnlike, #endKofi .kofi .btnlike, #endKofi .kofi button, #endKofi .fbline a, .share button, .share p.alt a, .share p.alt button.link, #endActs button, #btnEndOpen { min-height:44px; }
     #endKofi .kofi button, #endClose { min-width:44px; }
 
   }
@@ -554,6 +556,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <p class="note">Same tile order, seats swapped: compare with the AI without the luck of the draw</p>
     </div>
     <div class="row" id="endActs"><button type="button" id="endReplay" title="Step through the moves again">Review</button><button type="button" id="endBoard">View the board</button></div>
+    <div id="endShare"></div>
   </div>
   <div class="ecol">
     <div id="recPop" hidden></div>
@@ -1598,6 +1601,7 @@ function syncEnd() {
   const verdict = w === h ? "You win" : "AI wins";
   $("endHead").innerHTML = (tie ? `<span class="tie">${TIE_NOTE}</span>` : "") + `<span class="verdict" style="color:${PCOL[w]}">${verdict}</span>` +
     `<span class="sc">${G.scores[h]} − ${G.scores[1 - h]}</span><span class="sub">AI: ${levelShort(G.record.level)}</span>`;
+  $("endShare").innerHTML = `<b>Share your result</b><div class="row">${bragButtons("end")}</div>`;
   $("endKofi").innerHTML = kofiHtml() + feedbackHtml();
   $("pairSum").textContent = pairText();
 }
@@ -1932,9 +1936,13 @@ function bragImage() {
   return bragImg;
 }
 const BRAG_FILE = "carcassonne-result.png";
+// 「Share on X」と「Share via app」のボタン。右の結果欄（id の頭 btn）とGame overの窓（頭 end）の両方で使う
+function bragButtons(pre) {
+  const sheet = navigator.share ? `<button type="button" id="${pre}BragShare">Share via app</button>` : "";
+  return `<a class="btnlike" id="${pre}BragX" href="${bragXUrl()}" target="_blank" rel="noopener">Share on X</a>${sheet}`;
+}
 function bragHtml() {
-  const sheet = navigator.share ? `<button type="button" id="btnBragShare">Share via app</button>` : "";
-  return `<div class="brag"><b>Share your result</b><div class="row"><a class="btnlike" id="btnBragX" href="${bragXUrl()}" target="_blank" rel="noopener">Share on X</a>${sheet}` +
+  return `<div class="brag"><b>Share your result</b><div class="row">${bragButtons("btn")}` +
     `<button type="button" id="btnBragSave">Save board image</button></div>` +
     `<details class="fine"><summary>What gets posted</summary>This only opens the post screen; nothing is posted until you press Post. It includes just the score, the AI strength and a link to this game page. The link shows a picture card matched to your result, margin and AI strength (28 kinds). To show this game’s final board, attach the saved image to your post.</details></div>`;
 }
@@ -2128,7 +2136,7 @@ function onResultClick(e) {
   }
   // 再生は盤の上で見るので、スマホ（盤がページの上にある）では上までBack
   const toBoard = () => window.scrollTo({ top: 0, behavior: "smooth" });
-  if (e.target.id === "btnBragShare") bragShare();
+  if (e.target.id === "btnBragShare" || e.target.id === "endBragShare") bragShare();
   if (e.target.id === "btnBragSave") bragSave();
   if (e.target.id === "btnKofiHide") { kofiClosed = recordId(G.record); $("endKofi").innerHTML = ""; }
   if (e.target.id === "btnReplayThis") { replayOpen(G.record, 0); toBoard(); }
