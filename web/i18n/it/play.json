@@ -323,5 +323,13 @@
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Non si può rimuovere dopo l’invio",
  "送る内容・使い道をくわしく": "Cosa si invia e a cosa serve",
- "理由: ${a.why}": "Perché: ${a.why}"
+ "理由: ${a.why}": "Perché: ${a.why}",
+ "次の悪手へ進む": "Vai al prossimo errore grave",
+ "⚠ 次の悪手": "⚠ Prossimo errore grave",
+ "${badTag(LOSS_JUDGES[0])} この対局の悪手 ${bads.length}回": "${badTag(LOSS_JUDGES[0])} Errori gravi in questa partita: ${bads.length}",
+ "損が約10点以上を悪手、約5点以上を疑問手としています。": "Una perdita di circa 10 punti o più è un errore grave, di circa 5 o più una mossa dubbia.",
+ "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Qui c’è stato un errore grave (circa ${loss} punti persi)",
+ "⚠ 悪手: 約${loss}点の損": "⚠ Errore grave: circa ${loss} punti persi",
+ "紫の点線がAIのおすすめの置き方です": "La casella tratteggiata viola mostra il piazzamento consigliato dall’IA",
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Una differenza di pochi punti può nascere anche perché la risposta dell’IA cambia un po’ a ogni nuovo controllo."
 }

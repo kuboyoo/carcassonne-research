@@ -323,5 +323,13 @@
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Đã gửi thì không xóa được",
  "送る内容・使い道をくわしく": "Gửi những gì và dùng để làm gì",
- "理由: ${a.why}": "Lý do: ${a.why}"
+ "理由: ${a.why}": "Lý do: ${a.why}",
+ "次の悪手へ進む": "Đến nước hỏng tiếp theo",
+ "⚠ 次の悪手": "⚠ Nước hỏng tiếp theo",
+ "${badTag(LOSS_JUDGES[0])} この対局の悪手 ${bads.length}回": "${badTag(LOSS_JUDGES[0])} Số nước hỏng trong ván này: ${bads.length}",
+ "損が約10点以上を悪手、約5点以上を疑問手としています。": "Mất khoảng 10 điểm trở lên là nước hỏng, khoảng 5 điểm trở lên là nước đáng ngờ.",
+ "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Đây là nước hỏng (mất khoảng ${loss} điểm)",
+ "⚠ 悪手: 約${loss}点の損": "⚠ Nước hỏng: mất khoảng ${loss} điểm",
+ "紫の点線がAIのおすすめの置き方です": "Ô viền chấm tím là cách đặt AI đề xuất",
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Chênh lệch vài điểm cũng có thể xuất hiện vì câu trả lời của AI thay đổi chút ít mỗi lần kiểm tra lại."
 }

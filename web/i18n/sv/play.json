@@ -323,5 +323,13 @@
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Kan inte tas bort efter att det skickats",
  "送る内容・使い道をくわしく": "Vad som skickas och vad det används till",
- "理由: ${a.why}": "Varför: ${a.why}"
+ "理由: ${a.why}": "Varför: ${a.why}",
+ "次の悪手へ進む": "Till nästa blunder",
+ "⚠ 次の悪手": "⚠ Nästa blunder",
+ "${badTag(LOSS_JUDGES[0])} この対局の悪手 ${bads.length}回": "${badTag(LOSS_JUDGES[0])} Blundrar i det här partiet: ${bads.length}",
+ "損が約10点以上を悪手、約5点以上を疑問手としています。": "En förlust på cirka 10 poäng eller mer räknas som blunder, cirka 5 eller mer som tveksamt.",
+ "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Här blev det en blunder (cirka ${loss} poäng förlorade)",
+ "⚠ 悪手: 約${loss}点の損": "⚠ Blunder: cirka ${loss} poäng förlorade",
+ "紫の点線がAIのおすすめの置き方です": "Den lila prickade rutan visar AI:ns rekommenderade placering",
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " En skillnad på några poäng kan också uppstå för att AI:ns svar varierar lite varje gång den kontrollerar igen."
 }

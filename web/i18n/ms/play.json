@@ -323,5 +323,13 @@
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Tidak boleh dipadam selepas dihantar",
  "送る内容・使い道をくわしく": "Apa yang dihantar dan kegunaannya",
- "理由: ${a.why}": "Sebab: ${a.why}"
+ "理由: ${a.why}": "Sebab: ${a.why}",
+ "次の悪手へ進む": "Ke kesilapan besar seterusnya",
+ "⚠ 次の悪手": "⚠ Kesilapan besar seterusnya",
+ "${badTag(LOSS_JUDGES[0])} この対局の悪手 ${bads.length}回": "${badTag(LOSS_JUDGES[0])} Kesilapan besar dalam permainan ini: ${bads.length}",
+ "損が約10点以上を悪手、約5点以上を疑問手としています。": "Kerugian kira-kira 10 mata atau lebih dikira kesilapan besar, kira-kira 5 atau lebih dikira meragukan.",
+ "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Di sini berlaku kesilapan besar (rugi kira-kira ${loss} mata)",
+ "⚠ 悪手: 約${loss}点の損": "⚠ Kesilapan besar: rugi kira-kira ${loss} mata",
+ "紫の点線がAIのおすすめの置き方です": "Petak bertitik ungu menunjukkan letakan yang disyorkan AI",
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Perbezaan beberapa mata juga boleh timbul kerana jawapan AI berubah sedikit setiap kali disemak semula."
 }

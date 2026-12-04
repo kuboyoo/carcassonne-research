@@ -323,5 +323,13 @@
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Išsiuntus ištrinti nebegalima",
  "送る内容・使い道をくわしく": "Kas siunčiama ir kam naudojama",
- "理由: ${a.why}": "Kodėl: ${a.why}"
+ "理由: ${a.why}": "Kodėl: ${a.why}",
+ "次の悪手へ進む": "Į kitą šiurkščią klaidą",
+ "⚠ 次の悪手": "⚠ Kita šiurkšti klaida",
+ "${badTag(LOSS_JUDGES[0])} この対局の悪手 ${bads.length}回": "${badTag(LOSS_JUDGES[0])} Šiurkščių klaidų šioje partijoje: ${bads.length}",
+ "損が約10点以上を悪手、約5点以上を疑問手としています。": "Maždaug 10 tšk. ar didesnis nuostolis yra šiurkšti klaida, maždaug 5 ar didesnis – abejotinas ėjimas.",
+ "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Čia buvo šiurkšti klaida (prarasta apie ${loss} tšk.)",
+ "⚠ 悪手: 約${loss}点の損": "⚠ Šiurkšti klaida: prarasta apie ${loss} tšk.",
+ "紫の点線がAIのおすすめの置き方です": "Violetinis taškuotas langelis rodo DI rekomenduojamą padėjimą",
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Kelių taškų skirtumas gali atsirasti ir todėl, kad DI atsakymas kiekvieną kartą tikrinant šiek tiek keičiasi."
 }

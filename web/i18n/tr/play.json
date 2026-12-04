@@ -323,5 +323,13 @@
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Gönderdikten sonra silinemez",
  "送る内容・使い道をくわしく": "Ne gönderilir ve ne için kullanılır",
- "理由: ${a.why}": "Neden: ${a.why}"
+ "理由: ${a.why}": "Neden: ${a.why}",
+ "次の悪手へ進む": "Sonraki büyük hataya git",
+ "⚠ 次の悪手": "⚠ Sonraki büyük hata",
+ "${badTag(LOSS_JUDGES[0])} この対局の悪手 ${bads.length}回": "${badTag(LOSS_JUDGES[0])} Bu oyundaki büyük hatalar: ${bads.length}",
+ "損が約10点以上を悪手、約5点以上を疑問手としています。": "Yaklaşık 10 puan veya daha fazla kayıp büyük hata, yaklaşık 5 veya daha fazlası şüpheli hamle sayılır.",
+ "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Burada büyük bir hata vardı (yaklaşık ${loss} puan kayıp)",
+ "⚠ 悪手: 約${loss}点の損": "⚠ Büyük hata: yaklaşık ${loss} puan kayıp",
+ "紫の点線がAIのおすすめの置き方です": "Mor noktalı kare, yapay zekânın önerdiği yerleştirmeyi gösterir",
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Birkaç puanlık fark, yapay zekânın cevabının her yeni kontrolde biraz değişmesinden de kaynaklanabilir."
 }

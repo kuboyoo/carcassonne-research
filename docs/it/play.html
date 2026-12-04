@@ -209,7 +209,17 @@
   #readSum { display:flex; flex-wrap:wrap; gap:4px 12px; font-size:12px; color:var(--muted); }
   #readSum:empty { display:none; }
   #readSum i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-inline-end:3px; vertical-align:-1px; }
-  #log .rdTag { margin-inline-start:6px; font-size:11px; }
+  #log .rdTag { margin-inline-start:6px; font-size:12px; }
+  /* 大きなErrore graveの知らせ（盤の上の中央。初心者モードの採点で約10点以上の損の手） */
+  #badPop { position:absolute; left:0; right:0; margin-inline:auto; width:fit-content; max-width:calc(100% - 24px); z-index:3; display:flex; align-items:center; gap:8px; padding:4px 4px 4px 12px; padding-inline:12px 4px; background:#c62828; color:#fff; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.3); font-size:14px; font-weight:600; line-height:1.35; }
+  #badPop small { font-size:13px; font-weight:400; }
+  @media (max-width: 760px) { #badPop { font-size:13px; padding-block:2px; } #badPop small { display:none; } }
+  #badPop button { flex:none; min-width:36px; min-height:36px; padding:0; background:transparent; border:0; color:#fff; font-size:16px; }
+  #result .review li.bad { background:rgba(198,40,40,.08); border-radius:6px; padding:2px 4px; }
+  #result .review .rvBad { margin-top:4px; display:flex; flex-wrap:wrap; gap:4px 12px; align-items:center; }
+  #result .review .rvBad small { color:var(--muted); font-size:12px; }
+  #endBad { padding:8px 10px; border-inline-start:4px solid #c62828; background:rgba(198,40,40,.08); border-radius:0 8px 8px 0; }
+  #endBad .row { margin-top:6px; }
   #readKey { display:flex; flex-wrap:wrap; gap:4px 10px; font-size:12px; color:var(--muted); }
   #readKey:empty { display:none; }
   #readKey i { display:inline-block; width:11px; height:11px; border-radius:2px; margin-right:3px; vertical-align:-1px; }
@@ -408,6 +418,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnBack" disabled title="Annulla la tua ultima mossa e la risposta dell’IA">Annulla</button>
   </span><button type="button" id="btnRematchBar" hidden title="Stesso ordine delle tessere: scambia primo e secondo giocatore con l’IA e rigioca"><span aria-hidden="true">🔁</span> Rivincita, stesse tessere, posti scambiati</button><button type="button" id="btnEndOpen" class="primary" hidden>Risultato e prossima partita</button></div>
   <div id="evalBar" hidden title="Probabilità di vittoria secondo Sharakussonne (sinistra: tu, destra: IA)"><span id="ebMe"></span><span id="ebTag"></span><div class="tr" role="img" id="ebTrack"><div id="ebFill"></div><i></i></div><span id="ebAi"></span></div>
+  <div id="badPop" hidden role="status"><span><b id="badMsg"></b> <small>La casella tratteggiata viola mostra il piazzamento consigliato dall’IA</small></span><button type="button" id="badClose" aria-label="Chiudi" title="Chiudi">✕</button></div>
   <canvas id="board" dir="ltr"></canvas>
   <div id="viewBtns">
     <button id="btnZoomIn" title="Ingrandisci" aria-label="Ingrandisci">+</button>
@@ -438,7 +449,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <button type="button" id="rpNext" aria-label="Avanti di una mossa" title="Avanti di una mossa (→)">▶</button>
       <button type="button" id="rpLast" aria-label="Alla fine" title="Alla fine">▶|</button>
     </div>
-    <div class="row" id="rpPlayRow"><button type="button" id="rpPlay" aria-pressed="false" title="Scorri le mosse automaticamente (Spazio)">⏵ Auto</button><input id="rpRange" type="range" min="0" value="0" aria-label="Quale mossa mostrare"></div>
+    <div class="row" id="rpPlayRow"><button type="button" id="rpPlay" aria-pressed="false" title="Scorri le mosse automaticamente (Spazio)">⏵ Auto</button><button type="button" id="rpBad" hidden title="Vai al prossimo errore grave">⚠ Prossimo errore grave</button><input id="rpRange" type="range" min="0" value="0" aria-label="Quale mossa mostrare"></div>
     <div id="rpGraphBox"><div class="cap">Andamento: scarto previsto per la persona (se la partita finisse ora). Tocca per saltare a quella mossa</div><div id="rpGraphWrap"><svg id="rpGraph" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="Grafico dell’andamento"></svg><span class="lead up" id="rpLeadUp">▲ Persona in vantaggio</span><span class="lead dn" id="rpLeadDn">▼ IA in vantaggio</span></div></div>
     <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> Mostra la valutazione dell’IA per ogni mossa (dove avrebbe giocato l’IA e quanti punti si sono persi)</label>
     <div id="rpNote" aria-live="polite"></div>
@@ -556,6 +567,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <button type="button" id="endRematch" title="Stesso ordine delle tessere: scambia primo e secondo giocatore con l’IA e rigioca"><span aria-hidden="true">🔁</span> Rivincita, stesse tessere, posti scambiati</button>
       <p class="note">Stesso ordine delle tessere, posti scambiati: confrontati con l’IA senza la fortuna della pesca</p>
     </div>
+    <div id="endBad" hidden></div>
     <div class="row" id="endActs"><button type="button" id="endReplay" title="Rivedi la partita mossa per mossa">Rivedi</button><button type="button" id="endBoard">Guarda il tabellone</button></div>
     <div id="endShare"></div>
   </div>
@@ -603,7 +615,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=29f4ca0875"></script>
 <script src="carcassonne_engine.js?v=11fe4fd458"></script>
-<script src="play_local.js?v=11d75c1b4f"></script>
+<script src="play_local.js?v=c8ee0297e7"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -748,6 +760,14 @@ function tag(x, y, text, color, row = 0) {
   ctx.fillStyle = "#fff"; ctx.fillText(text, L + 4, T + 12);
 }
 
+// マスの下の端に札を出す（consigliatoの手が「nessun meeple」のとき）
+function tagBottom(x, y, text, color) {
+  const L = cellLeft(x) + 3, T = cellTop(y) + view.s - 19;
+  ctx.font = "bold 11px system-ui, sans-serif";
+  const w = ctx.measureText(text).width + 8;
+  ctx.fillStyle = color; ctx.fillRect(L, T, w, 16);
+  ctx.fillStyle = "#fff"; ctx.fillText(text, L + 4, T + 12);
+}
 // consigliato・Suggerimentoを出したAIの名前を札の下に出す（画面を見ただけでどのMossa dell’IAか分かるように。2026-12 satou）
 function coachByTag(c) {
   if (c.by === "deep") tag(c.x, c.y, "Sharakussonne", COACH, 1);
@@ -766,6 +786,7 @@ function draw() {
   ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
   ctx.fillStyle = getComputedStyle(document.body).backgroundColor; ctx.fillRect(0, 0, W, H);
   placeTileBar();
+  syncBadPop();
   if (!G) return;
   const s = view.s;
   const drops = new Map(anims.filter(a => a.type === "drop").map(a => [keyOf(a.x, a.y), a]));
@@ -850,18 +871,36 @@ function draw() {
     ctx.strokeStyle = COACH; ctx.lineWidth = 4; ctx.setLineDash([7, 5]); ctx.strokeRect(cellLeft(c.x)+2, cellTop(c.y)+2, s-4, s-4); ctx.setLineDash([]);
     if (s >= 40) { tag(c.x, c.y, "Suggerimento", COACH); coachByTag(c); }
   } else if (G.last_coach && (G.last_coach.loss === null || G.last_coach.loss >= 1) && (!G.over || G.replay) && !pending) {
-    const c = G.last_coach.best;
-    // consigliatoの置き方（向き・ミープル）もうすく描く。マスの点線だけでは、どう置く手か盤から分からなかった（2026-12 X で指摘）
-    if (c.t !== undefined && c.t !== null && LIB[c.t] && !G.board.some(b => b.x === c.x && b.y === c.y)) {
-      const L = cellLeft(c.x), T = cellTop(c.y);
-      ctx.globalAlpha = .55; ctx.drawImage(tileCanvas(c.t, c.v), L, T, s, s); ctx.globalAlpha = 1;
-      if (c.piece !== null && c.piece !== undefined) {
-        const an = anchors(c.t, c.v)[c.piece];
-        if (an) meepleGlyph(L + an[0]*s, T + an[1]*s, s * .19, PCOL[G.human_seat], LIB[c.t].variants[c.v].pieces[c.piece].kind === "F", .8);
-      }
+    const c = G.last_coach.best, cj = coachJudge();
+    // Errore grave・Dubbiaだった自分の手は、その色の枠と札で示す（consigliatoとの違いを盤で見比べられるように）
+    const pl = cj && coachPlayed();
+    if (pl) {
+      ctx.strokeStyle = cj.color; ctx.lineWidth = 4; ctx.strokeRect(cellLeft(pl.x)+6, cellTop(pl.y)+6, s-12, s-12);
+      if (s >= 40 && !(pl.x === c.x && pl.y === c.y)) tag(pl.x, pl.y, cj.name, cj.color, G.replay ? 1 : 0);
+    }
+    // consigliatoの置き方（向き・ミープル）も描く。マスの点線だけでは、どう置く手か盤から分からなかった（2026-12 X で指摘）。
+    // 本物のタイルと見分けられるよう紫をかぶせ、ミープルも紫（白い輪つき）、Nessuno手は「nessun meeple」と書く（2026-12 satou）。
+    // Errore grave・Dubbiaのときは濃く描く。consigliatoが自分の手と同じマス（向き・ミープルだけ違う）なら、そのマスの中に少し小さく重ねる
+    if (c.t !== undefined && c.t !== null && LIB[c.t]) {
+      // 同じマスのときは右下に寄せて重ね、左上の札と今の手のタイルの端が見えるようにする
+      const occupied = G.board.some(b => b.x === c.x && b.y === c.y), ns = occupied ? s * .6 : s;
+      const L = cellLeft(c.x) + (occupied ? s - ns - 5 : 0), T = cellTop(c.y) + (occupied ? s - ns - 5 : 0);
+      if (occupied) { ctx.fillStyle = "#fff"; ctx.fillRect(L - 3, T - 3, ns + 6, ns + 6); }
+      ctx.globalAlpha = cj || occupied ? .9 : .55; ctx.drawImage(tileCanvas(c.t, c.v), L, T, ns, ns);
+      ctx.globalAlpha = cj ? .22 : .15; ctx.fillStyle = COACH; ctx.fillRect(L, T, ns, ns); ctx.globalAlpha = 1;
+      if (occupied) { ctx.strokeStyle = COACH; ctx.lineWidth = 2; ctx.strokeRect(L, T, ns, ns); }
+      const an = c.piece !== null && c.piece !== undefined ? anchors(c.t, c.v)[c.piece] : null;
+      if (an) {
+        const mx = L + an[0]*ns, my = T + an[1]*ns;
+        ctx.save(); ctx.globalAlpha = .9; ctx.beginPath(); ctx.arc(mx, my, ns * .17, 0, 7); ctx.fillStyle = "#fff"; ctx.fill();
+        ctx.globalAlpha = 1; ctx.strokeStyle = COACH; ctx.lineWidth = 2.5; ctx.stroke(); ctx.restore();
+        meepleGlyph(mx, my, ns * .19, COACH, LIB[c.t].variants[c.v].pieces[c.piece].kind === "F", 1);
+      } else if (s >= 48 && !occupied && (c.piece === null || c.piece === undefined)) tagBottom(c.x, c.y, "nessun meeple", COACH);
     }
     ctx.strokeStyle = COACH; ctx.lineWidth = 4; ctx.setLineDash([7, 5]); ctx.strokeRect(cellLeft(c.x)+2, cellTop(c.y)+2, s-4, s-4); ctx.setLineDash([]);
-    if (s >= 40) { tag(c.x, c.y, "consigliato", COACH); coachByTag(c); }
+    // consigliatoが今の手と同じマスなら、札は今の手の札（Persona）の下に出し、AIの名前は省く（札が重なって読めなかった）
+    const same = pl && pl.x === c.x && pl.y === c.y;
+    if (s >= 40) { tag(c.x, c.y, "consigliato", COACH, same && G.replay ? 1 : 0); if (!same) coachByTag(c); }
   }
   // Punteggioの浮き上がり・Registro delle mosseから示したマス
   for (const a of anims) {
@@ -1051,6 +1090,43 @@ function setBar(on) {
 // Mossa della personaの良し悪し（lichess・chess.com のErrore graveの判定と同じく、勝率の下がり幅で決める）。
 // 手の前の勝率（Personaの番の読み）と、手の直後の勝率（次に引くタイルの全種類で平均した after）を比べる
 const JUDGES = [{min: .15, name: "Errore grave", color: "#c62828"}, {min: .08, name: "Dubbia", color: "#ef6c00"}];
+// 初心者モードの採点（AIの最善手より何点損したか）でのErrore grave・Dubbia。読みの JUDGES と名前・色をそろえ、大きさも互角の局面でほぼ同じ
+// （Scarto previsto = 30·atanh(2×勝率−1) なので、勝率が15%下がる ≈ 9点、8% ≈ 5点）。対局中の知らせ・盤の印・Mosse・振り返り・再生で使う
+const LOSS_JUDGES = [{min: 10, name: JUDGES[0].name, color: JUDGES[0].color}, {min: 5, name: JUDGES[1].name, color: JUDGES[1].color}];
+function lossJudge(loss) { return typeof loss === "number" ? LOSS_JUDGES.find(j => loss >= j.min) || null : null; }
+const isBlunder = loss => lossJudge(loss) === LOSS_JUDGES[0];
+function badTag(j) { return `<span class="rdTag" style="background:${j.color}">${j.name}</span>`; }
+// 直前の採点（G.last_coach）の判定。再生ではMossa della personaだけ（AI同士のMosseは両方）
+function coachJudge() {
+  const c = G && G.last_coach;
+  if (!c || (G.replay && !c.human && !isAva())) return null;
+  return lossJudge(c.loss);
+}
+// 採点した手を置いたマス（再生は今の手、対局中はPersonaの直前の手）
+function coachPlayed() {
+  if (G.replay) return G.replay.last;
+  for (let i = G.events.length - 1; i >= 0; i--) { const e = G.events[i]; if (e.player === G.human_seat && e.ply !== undefined && e.x !== undefined) return e; }
+  return null;
+}
+// 大きなErrore grave（約10点以上の損）は盤の上に知らせを出す（2026-12 satou「すごいErrore graveがあったら表示、振り返りでは見やすく」）。
+// ✕ で閉じた手には出さない。次のタイルを仮置きし始めたら隠す
+let badClosed = null, badShown = null;
+function badKey() {
+  if (!G || pending || !G.last_coach || (G.over && !G.replay) || !isBlunder(G.last_coach.loss) || !coachJudge()) return null;
+  return G.replay ? "r" + G.replay.ply + ":" + G.replay.total : "g" + G.board.length;
+}
+function syncBadPop() {
+  const pop = $("badPop"), key = badKey(), on = key && key !== badClosed;
+  const sig = on ? key + ":" + $("board").offsetTop : null;
+  if (sig === badShown) return;
+  badShown = sig;
+  if (!on) { pop.hidden = true; return; }
+  const loss = Math.round(G.last_coach.loss);
+  $("badMsg").textContent = G.replay ? `⚠ Qui c’è stato un errore grave (circa ${loss} punti persi)` : `⚠ Errore grave: circa ${loss} punti persi`;
+  pop.style.top = ($("board").offsetTop + 8) + "px";
+  pop.hidden = false;
+}
+$("badClose").onclick = () => { badClosed = badKey(); syncBadPop(); };
 function readJudges() {
   const h = G.human_seat, at = new Map(readCurve.map(c => [c.ply, c])), out = new Map();
   for (const c of readCurve) {
@@ -1605,6 +1681,11 @@ function syncEnd() {
   $("endShare").innerHTML = `<b>Condividi il risultato</b><div class="row">${bragButtons("end")}</div>`;
   $("endKofi").innerHTML = kofiHtml() + feedbackHtml();
   $("pairSum").textContent = pairText();
+  // この対局のErrore grave（初心者モードの採点）。押すとその手を置いた盤から再生する
+  const bads = (G.review || []).filter(r => isBlunder(r.loss));
+  $("endBad").hidden = !bads.length;
+  $("endBad").innerHTML = bads.length ? `<b>${badTag(LOSS_JUDGES[0])} Errori gravi in questa partita: ${bads.length}</b><div class="row">` +
+    bads.slice(0, 4).map(r => `<button type="button" class="rvGo" data-ply="${r.ply}">Vedi la mossa ${r.ply}</button>`).join("") + `</div>` : "";
 }
 // 同じ山札のほかの対局と点数を比べる: 元にしたMosse（再生から「Gioca con questa pila」）があればその点、
 // なければこのブラウザの最近の対局から、Postoを入れ替えた局は2局のTotale、同じPostoの局は前回の点
@@ -1715,6 +1796,8 @@ function refresh() {
     const d = document.createElement("div");
     d.className = ev.text.startsWith("Suggerimento") ? "coach" : ev.player === h ? "p" + h : "p" + a;
     d.textContent = ev.text;
+    const lj = ev.text.startsWith("Suggerimento") ? lossJudge(ev.loss) : null;
+    if (lj) d.insertAdjacentHTML("beforeend", badTag(lj));
     if (ev.why) d.classList.add("why");  // Mossa dell’IAの理由（play_local.js の moveWhy）
     if (ev.x !== undefined) { d.dataset.x = ev.x; d.dataset.y = ev.y; d.title = "Mostra sul tabellone"; }
     if (ev.ply !== undefined && !ev.text.startsWith("Suggerimento")) d.dataset.ply = ev.ply;
@@ -1809,6 +1892,9 @@ function refresh() {
     $("rpNext").disabled = $("rpLast").disabled = r.ply === r.total;
     drawCurve(r);
     $("rpNote").textContent = replayNote(r);
+    const rj = r.ply && $("rpEval").checked && r.analysis && (r.analysis.human || isAva()) ? lossJudge(r.analysis.loss) : null;
+    if (rj) $("rpNote").insertAdjacentHTML("afterbegin", badTag(rj) + " ");
+    $("rpBad").hidden = !rpBlunders().length;
   }
   if (G.over) {
     res.hidden = false; res.innerHTML = resultHtml();
@@ -1824,7 +1910,11 @@ function refresh() {
   }
   const cb = $("coachBox");
   cb.hidden = !G.last_coach || !!G.replay;
-  if (G.last_coach) cb.textContent = lastCoachText();
+  if (G.last_coach) {
+    const j = coachJudge();
+    cb.innerHTML = j ? badTag(j) + " " : ""; cb.append(lastCoachText());
+    cb.style.borderLeftColor = j ? j.color : "";
+  }
   $("aboutAi").hidden = !((G.last_coach && G.last_coach.best && G.last_coach.best.by) || (G.hint && G.hint.by));
   $("rpDeck").hidden = !(window.LOCAL_API && G.replay);
   $("btnRematch").hidden = $("btnRematchBar").hidden = $("rematchBox").hidden = !G.over || !!G.replay || !lastForm;
@@ -1967,15 +2057,20 @@ function reviewHtml() {
   if (!scored.length) return `<div class="review"><b>Revisione</b><br>Nessuna mossa ha potuto essere valutata.${more}</div>`;
   const good = scored.filter(r => r.loss < 1).length;
   const total = Math.round(scored.reduce((t, r) => t + r.loss, 0));
-  const top = scored.filter(r => r.loss >= 1).sort((a, b) => b.loss - a.loss || a.ply - b.ply).slice(0, REVIEW_TOP);
+  // Errore grave（約10点以上の損）は全部、ほかは損の大きい順に合わせて REVIEW_TOP 手まで。Errore grave・Dubbiaには印を付ける
+  const nBad = scored.filter(r => isBlunder(r.loss)).length;
+  const top = scored.filter(r => r.loss >= 1).sort((a, b) => b.loss - a.loss || a.ply - b.ply).slice(0, Math.max(REVIEW_TOP, nBad));
   const put = b => b.kind ? `meeple su: ${b.kind}` : "nessun meeple";
-  const items = top.map(r => `<li><button type="button" class="rvGo" data-ply="${r.ply}">Vedi la mossa ${r.ply}</button>Persi circa ${r.loss.toFixed(0)} punti. L’IA: ${put(r.best)}.</li>`).join("");
+  const items = top.map(r => { const j = lossJudge(r.loss);
+    return `<li${j === LOSS_JUDGES[0] ? ' class="bad"' : ""}>${j ? badTag(j) : ""}<button type="button" class="rvGo" data-ply="${r.ply}">Vedi la mossa ${r.ply}</button>Persi circa ${r.loss.toFixed(0)} punti. L’IA: ${put(r.best)}.</li>`; }).join("");
+  const counts = `<div class="rvBad">` + LOSS_JUDGES.map(j => `<span>${badTag(j)} ${scored.filter(r => lossJudge(r.loss) === j).length}</span>`).join("") +
+    `<small>Una perdita di circa 10 punti o più è un errore grave, di circa 5 o più una mossa dubbia.</small></div>`;
   // 損の大きかった手で、AIが勧めた置き方の傾向（2手以上そろったときだけ）
   const kinds = {};
   for (const r of scored.filter(r => r.loss >= 2)) { const k = put(r.best); kinds[k] = (kinds[k] || 0) + 1; }
   const [tk, tn] = Object.entries(kinds).sort((a, b) => b[1] - a[1])[0] || ["", 0];
   const trend = tn >= 2 ? `<br>Nelle tue mosse costose, l’IA ha scelto più spesso “${tk}” (${tn} mosse).` : "";
-  return `<div class="review"><b>Revisione</b> (stima dell’IA)<br>Delle ${scored.length} mosse valutate, ${good} erano buone quasi quanto la migliore dell’IA. Perdita totale: circa ${total} punti.${trend}` +
+  return `<div class="review"><b>Revisione</b> (stima dell’IA)<br>Delle ${scored.length} mosse valutate, ${good} erano buone quasi quanto la migliore dell’IA. Perdita totale: circa ${total} punti.${trend}` + counts +
     (items ? `<div class="sub">Mosse più costose (tocca per rivedere il tabellone subito dopo quella mossa)</div><ol>${items}</ol>` : `<br>Nessuna grande perdita.`) + more + `</div>`;
 }
 // 送った対局はこのブラウザに覚えておき、同じ対局を何度も送らないように「送信済み」と出す（PR: 重複送信を防ぐ）。
@@ -2142,7 +2237,7 @@ function onResultClick(e) {
   if (e.target.id === "btnBragSave") bragSave();
   if (e.target.id === "btnKofiHide") { kofiClosed = recordId(G.record); $("endKofi").innerHTML = ""; }
   if (e.target.id === "btnReplayThis") { replayOpen(G.record, 0); toBoard(); }
-  if (e.target.classList.contains("rvGo")) { replayOpen(G.record, +e.target.dataset.ply); toBoard(); }
+  if (e.target.classList.contains("rvGo")) { if (endDlg.open) endDlg.close(); replayOpen(G.record, +e.target.dataset.ply); toBoard(); }
   if (e.target.id === "btnLinkThis") copyReplayLink(G.record, e.target);
   if (e.target.id === "btnSaveRec") {
     const url = URL.createObjectURL(new Blob([recordJson() + "\n"], {type: "application/json"}));
@@ -2321,8 +2416,19 @@ function drawCurve(r) {
     `<line class="zero" x1="0" y1="30" x2="300" y2="30"/>` +
     `<polyline class="line" points="${pts}"/>` +
     `<line class="cur" x1="${cx}" y1="0" x2="${cx}" y2="60"/>` +
-    `<ellipse cx="${cx}" cy="${cy}" rx="3.2" ry="5" fill="var(--coach)"/>`;
+    `<ellipse cx="${cx}" cy="${cy}" rx="3.2" ry="5" fill="var(--coach)"/>` +
+    // Errore grave・Dubbiaの点（採点が済んだ手だけ。初心者モードで指した対局は全部済んでいる）。点は長さ0の線に丸い線端
+    (r.bad || []).filter(b => b.human || isAva()).map(b => { const j = lossJudge(b.loss), x = X(b.ply).toFixed(1), y = (c.length > b.ply ? Y(c[b.ply]) : 30).toFixed(1);
+      return j ? `<line x1="${x}" y1="${y}" x2="${x}" y2="${y}" stroke="${j.color}" stroke-width="${b.ply === r.ply ? 11 : 7}" stroke-linecap="round" vector-effect="non-scaling-stroke"/>` : ""; }).join("");
 }
+// 再生で採点が済んだErrore grave（Mossa della persona。AI同士のMosseは両方）の手数
+function rpBlunders() { return G && G.replay ? (G.replay.bad || []).filter(b => (b.human || isAva()) && isBlunder(b.loss)).map(b => b.ply) : []; }
+$("rpBad").onclick = () => {
+  const list = rpBlunders();
+  if (!list.length) return;
+  rpStop();
+  replayGoto(list.find(k => k > G.replay.ply) ?? list[0]);
+};
 $("rpGraph").addEventListener("click", e => {
   if (!G || !G.replay) return;
   rpStop();
@@ -2346,7 +2452,9 @@ function replayNote(r) {
   // why: なぜこの手か（play_local.js の moveWhy。AIが比べた候補手との評価の差）
   // スマホでは欄の高さが決まっているので、理由を「どのAIのconsigliatoか」より先に出す（後ろは欄の中でスクロール）
   if (a.loss < 1) return now + `Questa mossa (${who}): buona quasi quanto la migliore dell’IA. Ottimo.` + (a.why ? "\n" + `Perché: ${a.why}` + "\n" : "") + by;
-  return now + `Questa mossa (${who}): circa ${a.loss.toFixed(0)} punti peggio della migliore dell’IA secondo la sua stima; ${ai}.` + by;
+  // Mossa dell’IAの小さな差は、採点が対局とは別に調べ直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
+  const wobble = !a.human && !isAva() && a.loss < 5 ? " Una differenza di pochi punti può nascere anche perché la risposta dell’IA cambia un po’ a ogni nuovo controllo." : "";
+  return now + `Questa mossa (${who}): circa ${a.loss.toFixed(0)} punti peggio della migliore dell’IA secondo la sua stima; ${ai}.` + wobble + by;
 }
 // 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
 async function replayAnalyze() {

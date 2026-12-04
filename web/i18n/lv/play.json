@@ -323,5 +323,13 @@
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Pēc nosūtīšanas nevar izdzēst",
  "送る内容・使い道をくわしく": "Ko sūta un kam to izmanto",
- "理由: ${a.why}": "Kāpēc: ${a.why}"
+ "理由: ${a.why}": "Kāpēc: ${a.why}",
+ "次の悪手へ進む": "Uz nākamo rupjo kļūdu",
+ "⚠ 次の悪手": "⚠ Nākamā rupjā kļūda",
+ "${badTag(LOSS_JUDGES[0])} この対局の悪手 ${bads.length}回": "${badTag(LOSS_JUDGES[0])} Rupjas kļūdas šajā spēlē: ${bads.length}",
+ "損が約10点以上を悪手、約5点以上を疑問手としています。": "Zaudējums aptuveni 10 punktu vai vairāk ir rupja kļūda, aptuveni 5 vai vairāk — apšaubāms gājiens.",
+ "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Šeit bija rupja kļūda (zaudēti aptuveni ${loss} punkti)",
+ "⚠ 悪手: 約${loss}点の損": "⚠ Rupja kļūda: zaudēti aptuveni ${loss} punkti",
+ "紫の点線がAIのおすすめの置き方です": "Violetais punktētais lauciņš rāda MI ieteikto novietojumu",
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Dažu punktu starpība var rasties arī tāpēc, ka MI atbilde katrā jaunā pārbaudē nedaudz mainās."
 }

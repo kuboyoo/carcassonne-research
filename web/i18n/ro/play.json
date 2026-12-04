@@ -323,5 +323,13 @@
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Nu mai poate fi ștearsă după trimitere",
  "送る内容・使い道をくわしく": "Ce se trimite și la ce folosește",
- "理由: ${a.why}": "De ce: ${a.why}"
+ "理由: ${a.why}": "De ce: ${a.why}",
+ "次の悪手へ進む": "Mergi la următoarea greșeală gravă",
+ "⚠ 次の悪手": "⚠ Următoarea greșeală gravă",
+ "${badTag(LOSS_JUDGES[0])} この対局の悪手 ${bads.length}回": "${badTag(LOSS_JUDGES[0])} Greșeli grave în această partidă: ${bads.length}",
+ "損が約10点以上を悪手、約5点以上を疑問手としています。": "O pierdere de circa 10 puncte sau mai mult este o greșeală gravă, de circa 5 sau mai mult o mutare îndoielnică.",
+ "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Aici a fost o greșeală gravă (circa ${loss} puncte pierdute)",
+ "⚠ 悪手: 約${loss}点の損": "⚠ Greșeală gravă: circa ${loss} puncte pierdute",
+ "紫の点線がAIのおすすめの置き方です": "Căsuța punctată mov arată plasarea recomandată de IA",
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " O diferență de câteva puncte poate apărea și pentru că răspunsul IA se schimbă puțin la fiecare nouă verificare."
 }

@@ -209,7 +209,17 @@
   #readSum { display:flex; flex-wrap:wrap; gap:4px 12px; font-size:12px; color:var(--muted); }
   #readSum:empty { display:none; }
   #readSum i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-inline-end:3px; vertical-align:-1px; }
-  #log .rdTag { margin-inline-start:6px; font-size:11px; }
+  #log .rdTag { margin-inline-start:6px; font-size:12px; }
+  /* 大きな악수の知らせ（盤の上の中央。初心者モードの採点で約10点以上の損の手） */
+  #badPop { position:absolute; left:0; right:0; margin-inline:auto; width:fit-content; max-width:calc(100% - 24px); z-index:3; display:flex; align-items:center; gap:8px; padding:4px 4px 4px 12px; padding-inline:12px 4px; background:#c62828; color:#fff; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.3); font-size:14px; font-weight:600; line-height:1.35; }
+  #badPop small { font-size:13px; font-weight:400; }
+  @media (max-width: 760px) { #badPop { font-size:13px; padding-block:2px; } #badPop small { display:none; } }
+  #badPop button { flex:none; min-width:36px; min-height:36px; padding:0; background:transparent; border:0; color:#fff; font-size:16px; }
+  #result .review li.bad { background:rgba(198,40,40,.08); border-radius:6px; padding:2px 4px; }
+  #result .review .rvBad { margin-top:4px; display:flex; flex-wrap:wrap; gap:4px 12px; align-items:center; }
+  #result .review .rvBad small { color:var(--muted); font-size:12px; }
+  #endBad { padding:8px 10px; border-inline-start:4px solid #c62828; background:rgba(198,40,40,.08); border-radius:0 8px 8px 0; }
+  #endBad .row { margin-top:6px; }
   #readKey { display:flex; flex-wrap:wrap; gap:4px 10px; font-size:12px; color:var(--muted); }
   #readKey:empty { display:none; }
   #readKey i { display:inline-block; width:11px; height:11px; border-radius:2px; margin-right:3px; vertical-align:-1px; }
@@ -408,6 +418,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnBack" disabled title="직전의 내 수와 AI의 응수를 취소">무르기</button>
   </span><button type="button" id="btnRematchBar" hidden title="타일 순서는 그대로, AI와 선·후를 바꿔 한 번 더"><span aria-hidden="true">🔁</span> 같은 타일 더미로 자리 바꿔 재대전</button><button type="button" id="btnEndOpen" class="primary" hidden>결과와 다음 대국</button></div>
   <div id="evalBar" hidden title="Sharakussonne가 본 승률 (왼쪽: 나, 오른쪽: AI)"><span id="ebMe"></span><span id="ebTag"></span><div class="tr" role="img" id="ebTrack"><div id="ebFill"></div><i></i></div><span id="ebAi"></span></div>
+  <div id="badPop" hidden role="status"><span><b id="badMsg"></b> <small>보라색 점선 칸이 AI가 추천하는 배치입니다</small></span><button type="button" id="badClose" aria-label="닫기" title="닫기">✕</button></div>
   <canvas id="board" dir="ltr"></canvas>
   <div id="viewBtns">
     <button id="btnZoomIn" title="확대" aria-label="확대">+</button>
@@ -438,7 +449,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <button type="button" id="rpNext" aria-label="한 수 앞으로" title="한 수 앞으로(→)">▶</button>
       <button type="button" id="rpLast" aria-label="마지막으로" title="마지막으로">▶|</button>
     </div>
-    <div class="row" id="rpPlayRow"><button type="button" id="rpPlay" aria-pressed="false" title="자동으로 한 수씩 진행(스페이스)">⏵ 자동</button><input id="rpRange" type="range" min="0" value="0" aria-label="몇 수째를 표시할지"></div>
+    <div class="row" id="rpPlayRow"><button type="button" id="rpPlay" aria-pressed="false" title="자동으로 한 수씩 진행(스페이스)">⏵ 자동</button><button type="button" id="rpBad" hidden title="다음 악수로">⚠ 다음 악수</button><input id="rpRange" type="range" min="0" value="0" aria-label="몇 수째를 표시할지"></div>
     <div id="rpGraphBox"><div class="cap">형세: 사람 기준 예상 점수 차(지금 끝난다면). 누르면 그 수로 이동</div><div id="rpGraphWrap"><svg id="rpGraph" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="형세 그래프"></svg><span class="lead up" id="rpLeadUp">▲ 사람 앞섬</span><span class="lead dn" id="rpLeadDn">▼ AI 앞섬</span></div></div>
     <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> 한 수마다 AI의 평가 표시(AI라면 어디에 놓았을지·몇 점 손해였는지)</label>
     <div id="rpNote" aria-live="polite"></div>
@@ -556,6 +567,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <button type="button" id="endRematch" title="타일 순서는 그대로, AI와 선·후를 바꿔 한 번 더"><span aria-hidden="true">🔁</span> 같은 타일 더미로 자리 바꿔 재대전</button>
       <p class="note">타일 순서는 그대로, 선·후 교체. 운의 차이 없이 AI와 비교할 수 있습니다</p>
     </div>
+    <div id="endBad" hidden></div>
     <div class="row" id="endActs"><button type="button" id="endReplay" title="한 수씩 재생하며 복기">복기</button><button type="button" id="endBoard">판 보기</button></div>
     <div id="endShare"></div>
   </div>
@@ -603,7 +615,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=9d8cb4484d"></script>
 <script src="carcassonne_engine.js?v=11fe4fd458"></script>
-<script src="play_local.js?v=002005e0ec"></script>
+<script src="play_local.js?v=1c58f93c7e"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -748,6 +760,14 @@ function tag(x, y, text, color, row = 0) {
   ctx.fillStyle = "#fff"; ctx.fillText(text, L + 4, T + 12);
 }
 
+// マスの下の端に札を出す（추천の手が「미플 없음」のとき）
+function tagBottom(x, y, text, color) {
+  const L = cellLeft(x) + 3, T = cellTop(y) + view.s - 19;
+  ctx.font = "bold 11px system-ui, sans-serif";
+  const w = ctx.measureText(text).width + 8;
+  ctx.fillStyle = color; ctx.fillRect(L, T, w, 16);
+  ctx.fillStyle = "#fff"; ctx.fillText(text, L + 4, T + 12);
+}
 // 추천・힌트を出したAIの名前を札の下に出す（画面を見ただけでどのAI의 수か分かるように。2026-12 satou）
 function coachByTag(c) {
   if (c.by === "deep") tag(c.x, c.y, "Sharakussonne", COACH, 1);
@@ -766,6 +786,7 @@ function draw() {
   ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
   ctx.fillStyle = getComputedStyle(document.body).backgroundColor; ctx.fillRect(0, 0, W, H);
   placeTileBar();
+  syncBadPop();
   if (!G) return;
   const s = view.s;
   const drops = new Map(anims.filter(a => a.type === "drop").map(a => [keyOf(a.x, a.y), a]));
@@ -850,18 +871,36 @@ function draw() {
     ctx.strokeStyle = COACH; ctx.lineWidth = 4; ctx.setLineDash([7, 5]); ctx.strokeRect(cellLeft(c.x)+2, cellTop(c.y)+2, s-4, s-4); ctx.setLineDash([]);
     if (s >= 40) { tag(c.x, c.y, "힌트", COACH); coachByTag(c); }
   } else if (G.last_coach && (G.last_coach.loss === null || G.last_coach.loss >= 1) && (!G.over || G.replay) && !pending) {
-    const c = G.last_coach.best;
-    // 추천の置き方（向き・ミープル）もうすく描く。マスの点線だけでは、どう置く手か盤から分からなかった（2026-12 X で指摘）
-    if (c.t !== undefined && c.t !== null && LIB[c.t] && !G.board.some(b => b.x === c.x && b.y === c.y)) {
-      const L = cellLeft(c.x), T = cellTop(c.y);
-      ctx.globalAlpha = .55; ctx.drawImage(tileCanvas(c.t, c.v), L, T, s, s); ctx.globalAlpha = 1;
-      if (c.piece !== null && c.piece !== undefined) {
-        const an = anchors(c.t, c.v)[c.piece];
-        if (an) meepleGlyph(L + an[0]*s, T + an[1]*s, s * .19, PCOL[G.human_seat], LIB[c.t].variants[c.v].pieces[c.piece].kind === "F", .8);
-      }
+    const c = G.last_coach.best, cj = coachJudge();
+    // 악수・의문수だった自分の手は、その色の枠と札で示す（추천との違いを盤で見比べられるように）
+    const pl = cj && coachPlayed();
+    if (pl) {
+      ctx.strokeStyle = cj.color; ctx.lineWidth = 4; ctx.strokeRect(cellLeft(pl.x)+6, cellTop(pl.y)+6, s-12, s-12);
+      if (s >= 40 && !(pl.x === c.x && pl.y === c.y)) tag(pl.x, pl.y, cj.name, cj.color, G.replay ? 1 : 0);
+    }
+    // 추천の置き方（向き・ミープル）も描く。マスの点線だけでは、どう置く手か盤から分からなかった（2026-12 X で指摘）。
+    // 本物のタイルと見分けられるよう紫をかぶせ、ミープルも紫（白い輪つき）、놓지 않음手は「미플 없음」と書く（2026-12 satou）。
+    // 악수・의문수のときは濃く描く。추천が自分の手と同じマス（向き・ミープルだけ違う）なら、そのマスの中に少し小さく重ねる
+    if (c.t !== undefined && c.t !== null && LIB[c.t]) {
+      // 同じマスのときは右下に寄せて重ね、左上の札と今の手のタイルの端が見えるようにする
+      const occupied = G.board.some(b => b.x === c.x && b.y === c.y), ns = occupied ? s * .6 : s;
+      const L = cellLeft(c.x) + (occupied ? s - ns - 5 : 0), T = cellTop(c.y) + (occupied ? s - ns - 5 : 0);
+      if (occupied) { ctx.fillStyle = "#fff"; ctx.fillRect(L - 3, T - 3, ns + 6, ns + 6); }
+      ctx.globalAlpha = cj || occupied ? .9 : .55; ctx.drawImage(tileCanvas(c.t, c.v), L, T, ns, ns);
+      ctx.globalAlpha = cj ? .22 : .15; ctx.fillStyle = COACH; ctx.fillRect(L, T, ns, ns); ctx.globalAlpha = 1;
+      if (occupied) { ctx.strokeStyle = COACH; ctx.lineWidth = 2; ctx.strokeRect(L, T, ns, ns); }
+      const an = c.piece !== null && c.piece !== undefined ? anchors(c.t, c.v)[c.piece] : null;
+      if (an) {
+        const mx = L + an[0]*ns, my = T + an[1]*ns;
+        ctx.save(); ctx.globalAlpha = .9; ctx.beginPath(); ctx.arc(mx, my, ns * .17, 0, 7); ctx.fillStyle = "#fff"; ctx.fill();
+        ctx.globalAlpha = 1; ctx.strokeStyle = COACH; ctx.lineWidth = 2.5; ctx.stroke(); ctx.restore();
+        meepleGlyph(mx, my, ns * .19, COACH, LIB[c.t].variants[c.v].pieces[c.piece].kind === "F", 1);
+      } else if (s >= 48 && !occupied && (c.piece === null || c.piece === undefined)) tagBottom(c.x, c.y, "미플 없음", COACH);
     }
     ctx.strokeStyle = COACH; ctx.lineWidth = 4; ctx.setLineDash([7, 5]); ctx.strokeRect(cellLeft(c.x)+2, cellTop(c.y)+2, s-4, s-4); ctx.setLineDash([]);
-    if (s >= 40) { tag(c.x, c.y, "추천", COACH); coachByTag(c); }
+    // 추천が今の手と同じマスなら、札は今の手の札（사람）の下に出し、AIの名前は省く（札が重なって読めなかった）
+    const same = pl && pl.x === c.x && pl.y === c.y;
+    if (s >= 40) { tag(c.x, c.y, "추천", COACH, same && G.replay ? 1 : 0); if (!same) coachByTag(c); }
   }
   // 점수の浮き上がり・기보 로그から示したマス
   for (const a of anims) {
@@ -1051,6 +1090,43 @@ function setBar(on) {
 // 사람의 수の良し悪し（lichess・chess.com の악수の判定と同じく、勝率の下がり幅で決める）。
 // 手の前の勝率（사람の番の読み）と、手の直後の勝率（次に引くタイルの全種類で平均した after）を比べる
 const JUDGES = [{min: .15, name: "악수", color: "#c62828"}, {min: .08, name: "의문수", color: "#ef6c00"}];
+// 初心者モードの採点（AIの最善手より何点損したか）での악수・의문수。読みの JUDGES と名前・色をそろえ、大きさも互角の局面でほぼ同じ
+// （예상 점수 차 = 30·atanh(2×勝率−1) なので、勝率が15%下がる ≈ 9点、8% ≈ 5点）。対局中の知らせ・盤の印・기보・振り返り・再生で使う
+const LOSS_JUDGES = [{min: 10, name: JUDGES[0].name, color: JUDGES[0].color}, {min: 5, name: JUDGES[1].name, color: JUDGES[1].color}];
+function lossJudge(loss) { return typeof loss === "number" ? LOSS_JUDGES.find(j => loss >= j.min) || null : null; }
+const isBlunder = loss => lossJudge(loss) === LOSS_JUDGES[0];
+function badTag(j) { return `<span class="rdTag" style="background:${j.color}">${j.name}</span>`; }
+// 直前の採点（G.last_coach）の判定。再生では사람의 수だけ（AI同士の기보は両方）
+function coachJudge() {
+  const c = G && G.last_coach;
+  if (!c || (G.replay && !c.human && !isAva())) return null;
+  return lossJudge(c.loss);
+}
+// 採点した手を置いたマス（再生は今の手、対局中は사람の直前の手）
+function coachPlayed() {
+  if (G.replay) return G.replay.last;
+  for (let i = G.events.length - 1; i >= 0; i--) { const e = G.events[i]; if (e.player === G.human_seat && e.ply !== undefined && e.x !== undefined) return e; }
+  return null;
+}
+// 大きな악수（約10点以上の損）は盤の上に知らせを出す（2026-12 satou「すごい악수があったら表示、振り返りでは見やすく」）。
+// ✕ で閉じた手には出さない。次のタイルを仮置きし始めたら隠す
+let badClosed = null, badShown = null;
+function badKey() {
+  if (!G || pending || !G.last_coach || (G.over && !G.replay) || !isBlunder(G.last_coach.loss) || !coachJudge()) return null;
+  return G.replay ? "r" + G.replay.ply + ":" + G.replay.total : "g" + G.board.length;
+}
+function syncBadPop() {
+  const pop = $("badPop"), key = badKey(), on = key && key !== badClosed;
+  const sig = on ? key + ":" + $("board").offsetTop : null;
+  if (sig === badShown) return;
+  badShown = sig;
+  if (!on) { pop.hidden = true; return; }
+  const loss = Math.round(G.last_coach.loss);
+  $("badMsg").textContent = G.replay ? `⚠ 여기가 악수였습니다(약 ${loss}점 손해)` : `⚠ 악수: 약 ${loss}점 손해`;
+  pop.style.top = ($("board").offsetTop + 8) + "px";
+  pop.hidden = false;
+}
+$("badClose").onclick = () => { badClosed = badKey(); syncBadPop(); };
 function readJudges() {
   const h = G.human_seat, at = new Map(readCurve.map(c => [c.ply, c])), out = new Map();
   for (const c of readCurve) {
@@ -1605,6 +1681,11 @@ function syncEnd() {
   $("endShare").innerHTML = `<b>결과 공유하기</b><div class="row">${bragButtons("end")}</div>`;
   $("endKofi").innerHTML = kofiHtml() + feedbackHtml();
   $("pairSum").textContent = pairText();
+  // この対局の악수（初心者モードの採点）。押すとその手を置いた盤から再生する
+  const bads = (G.review || []).filter(r => isBlunder(r.loss));
+  $("endBad").hidden = !bads.length;
+  $("endBad").innerHTML = bads.length ? `<b>${badTag(LOSS_JUDGES[0])} 이 대국의 악수 ${bads.length}회</b><div class="row">` +
+    bads.slice(0, 4).map(r => `<button type="button" class="rvGo" data-ply="${r.ply}">${r.ply}수째 보기</button>`).join("") + `</div>` : "";
 }
 // 同じ山札のほかの対局と点数を比べる: 元にした기보（再生から「이 타일 더미로 대국」）があればその点、
 // なければこのブラウザの最近の対局から、자리を入れ替えた局は2局の합계、同じ자리の局は前回の点
@@ -1715,6 +1796,8 @@ function refresh() {
     const d = document.createElement("div");
     d.className = ev.text.startsWith("힌트") ? "coach" : ev.player === h ? "p" + h : "p" + a;
     d.textContent = ev.text;
+    const lj = ev.text.startsWith("힌트") ? lossJudge(ev.loss) : null;
+    if (lj) d.insertAdjacentHTML("beforeend", badTag(lj));
     if (ev.why) d.classList.add("why");  // AI의 수の理由（play_local.js の moveWhy）
     if (ev.x !== undefined) { d.dataset.x = ev.x; d.dataset.y = ev.y; d.title = "보드 위 위치 표시"; }
     if (ev.ply !== undefined && !ev.text.startsWith("힌트")) d.dataset.ply = ev.ply;
@@ -1809,6 +1892,9 @@ function refresh() {
     $("rpNext").disabled = $("rpLast").disabled = r.ply === r.total;
     drawCurve(r);
     $("rpNote").textContent = replayNote(r);
+    const rj = r.ply && $("rpEval").checked && r.analysis && (r.analysis.human || isAva()) ? lossJudge(r.analysis.loss) : null;
+    if (rj) $("rpNote").insertAdjacentHTML("afterbegin", badTag(rj) + " ");
+    $("rpBad").hidden = !rpBlunders().length;
   }
   if (G.over) {
     res.hidden = false; res.innerHTML = resultHtml();
@@ -1824,7 +1910,11 @@ function refresh() {
   }
   const cb = $("coachBox");
   cb.hidden = !G.last_coach || !!G.replay;
-  if (G.last_coach) cb.textContent = lastCoachText();
+  if (G.last_coach) {
+    const j = coachJudge();
+    cb.innerHTML = j ? badTag(j) + " " : ""; cb.append(lastCoachText());
+    cb.style.borderLeftColor = j ? j.color : "";
+  }
   $("aboutAi").hidden = !((G.last_coach && G.last_coach.best && G.last_coach.best.by) || (G.hint && G.hint.by));
   $("rpDeck").hidden = !(window.LOCAL_API && G.replay);
   $("btnRematch").hidden = $("btnRematchBar").hidden = $("rematchBox").hidden = !G.over || !!G.replay || !lastForm;
@@ -1967,15 +2057,20 @@ function reviewHtml() {
   if (!scored.length) return `<div class="review"><b>되돌아보기</b><br>채점할 수 있었던 수가 없습니다.${more}</div>`;
   const good = scored.filter(r => r.loss < 1).length;
   const total = Math.round(scored.reduce((t, r) => t + r.loss, 0));
-  const top = scored.filter(r => r.loss >= 1).sort((a, b) => b.loss - a.loss || a.ply - b.ply).slice(0, REVIEW_TOP);
+  // 악수（約10点以上の損）は全部、ほかは損の大きい順に合わせて REVIEW_TOP 手まで。악수・의문수には印を付ける
+  const nBad = scored.filter(r => isBlunder(r.loss)).length;
+  const top = scored.filter(r => r.loss >= 1).sort((a, b) => b.loss - a.loss || a.ply - b.ply).slice(0, Math.max(REVIEW_TOP, nBad));
   const put = b => b.kind ? `${b.kind}에 미플` : "미플은 놓지 않음";
-  const items = top.map(r => `<li><button type="button" class="rvGo" data-ply="${r.ply}">${r.ply}수째 보기</button>약 ${r.loss.toFixed(0)}점 손해. AI라면 ${put(r.best)}.</li>`).join("");
+  const items = top.map(r => { const j = lossJudge(r.loss);
+    return `<li${j === LOSS_JUDGES[0] ? ' class="bad"' : ""}>${j ? badTag(j) : ""}<button type="button" class="rvGo" data-ply="${r.ply}">${r.ply}수째 보기</button>약 ${r.loss.toFixed(0)}점 손해. AI라면 ${put(r.best)}.</li>`; }).join("");
+  const counts = `<div class="rvBad">` + LOSS_JUDGES.map(j => `<span>${badTag(j)} ${scored.filter(r => lossJudge(r.loss) === j).length}</span>`).join("") +
+    `<small>약 10점 이상 손해를 악수, 약 5점 이상을 의문수로 봅니다.</small></div>`;
   // 損の大きかった手で、AIが勧めた置き方の傾向（2手以上そろったときだけ）
   const kinds = {};
   for (const r of scored.filter(r => r.loss >= 2)) { const k = put(r.best); kinds[k] = (kinds[k] || 0) + 1; }
   const [tk, tn] = Object.entries(kinds).sort((a, b) => b[1] - a[1])[0] || ["", 0];
   const trend = tn >= 2 ? `<br>손해가 컸던 수에서 AI의 답은 “${tk}”가 많은 편(${tn}수).` : "";
-  return `<div class="review"><b>되돌아보기</b>(AI의 추정)<br>채점한 ${scored.length}수 중 AI의 최선수와 거의 같은 좋은 수는 ${good}수. 손해는 합계 약 ${total}점.${trend}` +
+  return `<div class="review"><b>되돌아보기</b>(AI의 추정)<br>채점한 ${scored.length}수 중 AI의 최선수와 거의 같은 좋은 수는 ${good}수. 손해는 합계 약 ${total}점.${trend}` + counts +
     (items ? `<div class="sub">손해가 컸던 수(누르면 그 수를 놓은 보드부터 재생)</div><ol>${items}</ol>` : `<br>큰 손해는 없었습니다.`) + more + `</div>`;
 }
 // 送った対局はこのブラウザに覚えておき、同じ対局を何度も送らないように「送信済み」と出す（PR: 重複送信を防ぐ）。
@@ -2142,7 +2237,7 @@ function onResultClick(e) {
   if (e.target.id === "btnBragSave") bragSave();
   if (e.target.id === "btnKofiHide") { kofiClosed = recordId(G.record); $("endKofi").innerHTML = ""; }
   if (e.target.id === "btnReplayThis") { replayOpen(G.record, 0); toBoard(); }
-  if (e.target.classList.contains("rvGo")) { replayOpen(G.record, +e.target.dataset.ply); toBoard(); }
+  if (e.target.classList.contains("rvGo")) { if (endDlg.open) endDlg.close(); replayOpen(G.record, +e.target.dataset.ply); toBoard(); }
   if (e.target.id === "btnLinkThis") copyReplayLink(G.record, e.target);
   if (e.target.id === "btnSaveRec") {
     const url = URL.createObjectURL(new Blob([recordJson() + "\n"], {type: "application/json"}));
@@ -2321,8 +2416,19 @@ function drawCurve(r) {
     `<line class="zero" x1="0" y1="30" x2="300" y2="30"/>` +
     `<polyline class="line" points="${pts}"/>` +
     `<line class="cur" x1="${cx}" y1="0" x2="${cx}" y2="60"/>` +
-    `<ellipse cx="${cx}" cy="${cy}" rx="3.2" ry="5" fill="var(--coach)"/>`;
+    `<ellipse cx="${cx}" cy="${cy}" rx="3.2" ry="5" fill="var(--coach)"/>` +
+    // 악수・의문수の点（採点が済んだ手だけ。初心者モードで指した対局は全部済んでいる）。点は長さ0の線に丸い線端
+    (r.bad || []).filter(b => b.human || isAva()).map(b => { const j = lossJudge(b.loss), x = X(b.ply).toFixed(1), y = (c.length > b.ply ? Y(c[b.ply]) : 30).toFixed(1);
+      return j ? `<line x1="${x}" y1="${y}" x2="${x}" y2="${y}" stroke="${j.color}" stroke-width="${b.ply === r.ply ? 11 : 7}" stroke-linecap="round" vector-effect="non-scaling-stroke"/>` : ""; }).join("");
 }
+// 再生で採点が済んだ악수（사람의 수。AI同士の기보は両方）の手数
+function rpBlunders() { return G && G.replay ? (G.replay.bad || []).filter(b => (b.human || isAva()) && isBlunder(b.loss)).map(b => b.ply) : []; }
+$("rpBad").onclick = () => {
+  const list = rpBlunders();
+  if (!list.length) return;
+  rpStop();
+  replayGoto(list.find(k => k > G.replay.ply) ?? list[0]);
+};
 $("rpGraph").addEventListener("click", e => {
   if (!G || !G.replay) return;
   rpStop();
@@ -2346,7 +2452,9 @@ function replayNote(r) {
   // why: なぜこの手か（play_local.js の moveWhy。AIが比べた候補手との評価の差）
   // スマホでは欄の高さが決まっているので、理由を「どのAIの추천か」より先に出す（後ろは欄の中でスクロール）
   if (a.loss < 1) return now + `이 수(${who}): AI의 최선수와 거의 같은 좋은 수입니다.` + (a.why ? "\n" + `이유: ${a.why}` + "\n" : "") + by;
-  return now + `이 수(${who}): AI의 추정으로는 최선보다 약 ${a.loss.toFixed(0)}점 손해. ${ai}.` + by;
+  // AI의 수の小さな差は、採点が対局とは別に調べ直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
+  const wobble = !a.human && !isAva() && a.loss < 5 ? " 몇 점 차이는 AI가 다시 확인할 때마다 답이 조금씩 달라지는 것으로도 생깁니다." : "";
+  return now + `이 수(${who}): AI의 추정으로는 최선보다 약 ${a.loss.toFixed(0)}점 손해. ${ai}.` + wobble + by;
 }
 // 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
 async function replayAnalyze() {

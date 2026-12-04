@@ -323,5 +323,13 @@
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Po odoslaní ju nemožno vymazať",
  "送る内容・使い道をくわしく": "Čo sa odosiela a na čo",
- "理由: ${a.why}": "Prečo: ${a.why}"
+ "理由: ${a.why}": "Prečo: ${a.why}",
+ "次の悪手へ進む": "Na ďalšiu hrubú chybu",
+ "⚠ 次の悪手": "⚠ Ďalšia hrubá chyba",
+ "${badTag(LOSS_JUDGES[0])} この対局の悪手 ${bads.length}回": "${badTag(LOSS_JUDGES[0])} Hrubé chyby v tejto partii: ${bads.length}",
+ "損が約10点以上を悪手、約5点以上を疑問手としています。": "Strata asi 10 bodov a viac je hrubá chyba, asi 5 a viac pochybný ťah.",
+ "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Tu bola hrubá chyba (strata asi ${loss} bodov)",
+ "⚠ 悪手: 約${loss}点の損": "⚠ Hrubá chyba: strata asi ${loss} bodov",
+ "紫の点線がAIのおすすめの置き方です": "Fialové bodkované pole ukazuje ťah odporúčaný AI",
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Rozdiel niekoľkých bodov môže vzniknúť aj tým, že sa odpoveď AI pri každej novej kontrole trochu mení."
 }

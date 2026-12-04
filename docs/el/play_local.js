@@ -414,7 +414,7 @@
           const mine = opts.find(o => o.cell === cell && o.g === g && o.piece === p);
           if (mine) this.last_coach.loss = Math.round(Math.max(0, best.diff - mine.diff) * 10) / 10;
           this.reviews.push({ ply: this.history.length, loss: this.last_coach.loss, best: this.last_coach.best });
-          this.events.push({ player: this.human_seat, text: coachText(this.last_coach), x: this.last_coach.best.x, y: this.last_coach.best.y });
+          this.events.push({ player: this.human_seat, text: coachText(this.last_coach), x: this.last_coach.best.x, y: this.last_coach.best.y, loss: this.last_coach.loss });  // loss: 棋譜の行に悪手・疑問手の印を付ける
         }
       }
       if (root.onInterimState) root.onInterimState(this.view());
@@ -576,6 +576,10 @@
       for (const [cell, g, piece] of this.plays) { eng.applyMove(S2, cell, g, piece); curve.push(diff()); }
       this.curve = curve;
       this.analysis = {};  // 手数 → その手の採点（AIの最善手と何点損したか）
+      // 初心者モードで指した対局は、対局中の採点（reviews）をそのまま使う（振り返りの悪手の印がすぐ出る・調べ直さない）
+      for (const r of Array.isArray(rec.reviews) ? rec.reviews : []) {
+        if (r && r.best && r.ply >= 1 && r.ply <= this.plays.length && (r.loss === null || typeof r.loss === "number")) this.analysis[r.ply] = { human: true, best: r.best, loss: r.loss };
+      }
       this.ply = 0;
       this.goto(0);
     }
@@ -619,8 +623,10 @@
       const a = this.analysis[this.ply] || null;
       // ava: AI同士の棋譜（ai_vs_ai。ページはΆνθρωπος・AIでなく先手・後手と呼ぶ）
       v.next = null;  // 再生では先引きを出さない
-      v.replay = { ply: this.ply, total: this.plays.length, last: last && { x: last[0], y: last[1], p: this.last_who }, curve: this.curve, analysis: a, ava: !!this.rec.ai_vs_ai };
-      v.last_coach = a && (a.loss === null || a.loss >= 1) ? { best: a.best, loss: a.loss } : null;
+      // bad: 採点が済んだ手のうち損の大きい手（手数・損・Άνθρωποςの手か）。形勢グラフの印と「次の悪手へ」に使う
+      const bad = Object.entries(this.analysis).filter(([, x]) => x.loss !== null && x.loss >= 5).map(([k, x]) => ({ ply: +k, loss: x.loss, human: x.human })).sort((p, q) => p.ply - q.ply);
+      v.replay = { ply: this.ply, total: this.plays.length, last: last && { x: last[0], y: last[1], p: this.last_who }, curve: this.curve, analysis: a, ava: !!this.rec.ai_vs_ai, bad };
+      v.last_coach = a && (a.loss === null || a.loss >= 1) ? { best: a.best, loss: a.loss, human: a.human } : null;
       return v;
     }
   }

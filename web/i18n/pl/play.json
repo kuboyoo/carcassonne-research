@@ -323,5 +323,13 @@
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Po wysłaniu nie można jej usunąć",
  "送る内容・使い道をくわしく": "Co jest wysyłane i do czego służy",
- "理由: ${a.why}": "Dlaczego: ${a.why}"
+ "理由: ${a.why}": "Dlaczego: ${a.why}",
+ "次の悪手へ進む": "Przejdź do następnego błędu",
+ "⚠ 次の悪手": "⚠ Następny błąd",
+ "${badTag(LOSS_JUDGES[0])} この対局の悪手 ${bads.length}回": "${badTag(LOSS_JUDGES[0])} Błędy w tej partii: ${bads.length}",
+ "損が約10点以上を悪手、約5点以上を疑問手としています。": "Strata około 10 pkt lub więcej to błąd, około 5 lub więcej – ruch wątpliwy.",
+ "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Tu był błąd (około ${loss} pkt straty)",
+ "⚠ 悪手: 約${loss}点の損": "⚠ Błąd: około ${loss} pkt straty",
+ "紫の点線がAIのおすすめの置き方です": "Fioletowe kropkowane pole pokazuje ruch polecany przez SI",
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Różnica kilku punktów może też wynikać z tego, że odpowiedź SI przy każdym ponownym sprawdzeniu trochę się zmienia."
 }

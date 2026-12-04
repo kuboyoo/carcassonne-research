@@ -323,5 +323,13 @@
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Kan ikke fjernes efter afsendelse",
  "送る内容・使い道をくわしく": "Hvad der sendes, og hvad det bruges til",
- "理由: ${a.why}": "Hvorfor: ${a.why}"
+ "理由: ${a.why}": "Hvorfor: ${a.why}",
+ "次の悪手へ進む": "Til næste bukk",
+ "⚠ 次の悪手": "⚠ Næste bukk",
+ "${badTag(LOSS_JUDGES[0])} この対局の悪手 ${bads.length}回": "${badTag(LOSS_JUDGES[0])} Bukke i dette parti: ${bads.length}",
+ "損が約10点以上を悪手、約5点以上を疑問手としています。": "Et tab på ca. 10 point eller mere er et bukk, ca. 5 eller mere tvivlsomt.",
+ "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Her var et bukk (ca. ${loss} point tabt)",
+ "⚠ 悪手: 約${loss}点の損": "⚠ Bukk: ca. ${loss} point tabt",
+ "紫の点線がAIのおすすめの置き方です": "Det lilla stiplede felt viser AI’ens anbefalede placering",
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " En forskel på få point kan også opstå, fordi AI’ens svar varierer lidt, hver gang den tjekker igen."
 }

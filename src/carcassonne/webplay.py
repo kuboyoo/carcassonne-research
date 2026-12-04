@@ -272,6 +272,7 @@ class HumanGame:
                     "text": coach_text(self.last_coach),
                     "x": b["x"],
                     "y": b["y"],
+                    "loss": self.last_coach["loss"],  # 棋譜の行に悪手・疑問手の印を付ける
                 }
             )
         self._advance_ai()

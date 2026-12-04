@@ -323,5 +323,13 @@
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Beküldés után nem törölhető",
  "送る内容・使い道をくわしく": "Mit küldünk és mire használjuk",
- "理由: ${a.why}": "Miért: ${a.why}"
+ "理由: ${a.why}": "Miért: ${a.why}",
+ "次の悪手へ進む": "Ugrás a következő durva hibára",
+ "⚠ 次の悪手": "⚠ Következő durva hiba",
+ "${badTag(LOSS_JUDGES[0])} この対局の悪手 ${bads.length}回": "${badTag(LOSS_JUDGES[0])} Durva hibák ebben a játszmában: ${bads.length}",
+ "損が約10点以上を悪手、約5点以上を疑問手としています。": "Kb. 10 pont vagy több veszteség durva hiba, kb. 5 vagy több kétes lépés.",
+ "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Itt durva hiba volt (kb. ${loss} pont veszteség)",
+ "⚠ 悪手: 約${loss}点の損": "⚠ Durva hiba: kb. ${loss} pont veszteség",
+ "紫の点線がAIのおすすめの置き方です": "A lila pontozott mező az MI által ajánlott lerakást mutatja",
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Néhány pontos különbség abból is adódhat, hogy az MI válasza minden újabb ellenőrzéskor kicsit változik."
 }

@@ -323,5 +323,13 @@
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Po pošiljanju je ni mogoče odstraniti",
  "送る内容・使い道をくわしく": "Kaj se pošlje in za kaj se uporabi",
- "理由: ${a.why}": "Zakaj: ${a.why}"
+ "理由: ${a.why}": "Zakaj: ${a.why}",
+ "次の悪手へ進む": "Na naslednjo hudo napako",
+ "⚠ 次の悪手": "⚠ Naslednja huda napaka",
+ "${badTag(LOSS_JUDGES[0])} この対局の悪手 ${bads.length}回": "${badTag(LOSS_JUDGES[0])} Hude napake v tej igri: ${bads.length}",
+ "損が約10点以上を悪手、約5点以上を疑問手としています。": "Izguba približno 10 točk ali več je huda napaka, približno 5 ali več dvomljiva poteza.",
+ "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Tu je bila huda napaka (izguba približno ${loss} točk)",
+ "⚠ 悪手: 約${loss}点の損": "⚠ Huda napaka: izguba približno ${loss} točk",
+ "紫の点線がAIのおすすめの置き方です": "Vijolično črtkano polje kaže potezo, ki jo priporoča UI",
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Razlika nekaj točk lahko nastane tudi zato, ker se odgovor UI ob vsakem novem preverjanju malo spremeni."
 }

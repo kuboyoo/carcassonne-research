@@ -323,5 +323,13 @@
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Nach dem Senden nicht löschbar",
  "送る内容・使い道をくわしく": "Was gesendet wird und wofür",
- "理由: ${a.why}": "Grund: ${a.why}"
+ "理由: ${a.why}": "Grund: ${a.why}",
+ "次の悪手へ進む": "Zum nächsten Fehler",
+ "⚠ 次の悪手": "⚠ Nächster Fehler",
+ "${badTag(LOSS_JUDGES[0])} この対局の悪手 ${bads.length}回": "${badTag(LOSS_JUDGES[0])} Fehler in dieser Partie: ${bads.length}",
+ "損が約10点以上を悪手、約5点以上を疑問手としています。": "Ein Verlust ab etwa 10 Punkten gilt als Fehler, ab etwa 5 als fragwürdig.",
+ "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Hier war ein Fehler (etwa ${loss} Punkte Verlust)",
+ "⚠ 悪手: 約${loss}点の損": "⚠ Fehler: etwa ${loss} Punkte Verlust",
+ "紫の点線がAIのおすすめの置き方です": "Das lila gestrichelte Feld zeigt die Empfehlung der KI",
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Ein Unterschied von wenigen Punkten kann auch entstehen, weil die Antwort der KI bei jeder neuen Prüfung etwas schwankt."
 }
