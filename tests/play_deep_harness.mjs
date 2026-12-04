@@ -2,7 +2,7 @@
 //   node tests/play_deep_harness.mjs '{"cmd":"replay","seeds":[1,2]}'
 // 網は使わず、決まった評価（方策は一様、価値は 0）を渡す。結果は JSON で標準出力に出す。
 import { createRequire } from "node:module";
-import { loadCcarcassonne } from "../web/deep/ccarcassonne.mjs";
+import { loadCcarcassonne, TIMEOUT } from "../web/deep/ccarcassonne.mjs";
 import { DeepPlayer } from "../web/deep/deep_player.mjs";
 
 const require = createRequire(import.meta.url);
@@ -79,6 +79,40 @@ if (args.cmd === "replay") {
   out.finite = opts.every((o) => Number.isFinite(o.diff));
   const js = engine.analyze(S, { sims: 50, depth: 1, c: 0.5, scale: 30, meepleProb: 0.3, w: Float64Array.from(data.eval.w), rsel: 0, rk: 6, rr: 0, rb: 3, rb2: 1, rsm: 0 });
   out.jsKeys = Object.keys(js[0]).sort();
+} else if (args.cmd === "solve") {
+  // おすすめの手の読み切り: 山札の残りが left 枚の局面（手番に合法手が2つ以上）で、analyze が読み切りの2手だけを返すか
+  out.cases = [];
+  for (const seed of args.seeds) {
+    const { deck, history: all } = randomGame(seed, 999);
+    for (const left of args.left) {
+      const history = all.slice(0, all.length - 1 - left), g = player.position(deck, history), S = engine.newGame(deck);
+      for (const m of history) engine.applyMove(S, ...m);
+      const legal = engine.legalMoves(S), info = g.info(), stack = info.remaining.reduce((a, b) => a + b, 0);
+      if (legal.length < 2 || stack !== left) { g.free(); continue; }
+      const key = (m) => [m.cell ?? m[0], m.g ?? m[1], m.piece ?? m[2]].join();
+      const wins = legal.map((m) => cc.solve(g, { moves: [player.bridge.toMove(m)], scoreDiff: false }).winProb);
+      const worst = legal[wins.indexOf(Math.min(...wins))];
+      const opts = await player.analyze({ deck, history, played: worst, seed: 1 }, { maxSims: 50, maxMs: 1e9, solveMs: 60000 });
+      const hint = await player.analyze({ deck, history, seed: 1 }, { maxSims: 50, maxMs: 1e9, solveMs: 60000 });
+      const off = await player.analyze({ deck, history, played: worst, seed: 1 }, { maxSims: 50, maxMs: 1e9 });
+      const mine = opts.find((o) => key(o) === key(worst));
+      // 時間切れ: 最善手の読み切り（slow "best"）か人の手の読み切り（"mine"）が TIMEOUT なら、読み切りの手は1つも返さず探索で出す
+      const timedOut = {};
+      for (const slow of ["best", "mine"]) {
+        const solve = (game, o = {}) => ((o.moves || []).length ? slow === "mine" : slow === "best")
+          ? { status: TIMEOUT, bestMove: -1, winProb: NaN, expectedScoreDiff: NaN } : cc.solve(game, o);
+        const p = new DeepPlayer({ cc: { ...cc, solve }, api, engine, search: args.search || {}, infer });
+        const r = await p.analyze({ deck, history, played: worst, seed: 1 }, { maxSims: 50, maxMs: 1e9, solveMs: 60000 });
+        timedOut[slow] = { exact: r.some((o) => o.exact), finite: r.every((o) => Number.isFinite(o.diff)), n: r.length };
+      }
+      out.cases.push({
+        seed, left, timedOut, twoSolves: key(worst) !== key(opts[0]), n: opts.length, hintN: hint.length, exact: opts.every((o) => o.exact === true), offExact: off.some((o) => o.exact),
+        bestWin: opts[0].win, maxWin: Math.max(...wins), mineWin: mine ? mine.win : null, minWin: Math.min(...wins),
+        legalBest: legal.some((m) => key(m) === key(opts[0])), diff: opts.map((o) => o.diff), keys: Object.keys(opts[0]).sort(),
+      });
+      g.free();
+    }
+  }
 } else if (args.cmd === "read") {
   // 局面の読み（read）。網の代わりに、補助の出力の中身が分かる値を返す:
   // owner はトークン k の欄 j で「(k + j) % 4」の類が確率最大、score は [自分 10, 相手 3]、value は 0.5（手番の勝率 0.75）

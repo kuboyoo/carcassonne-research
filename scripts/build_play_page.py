@@ -77,6 +77,8 @@ DEEP = {
     # （初心者モードではAIの返し手より先に計算するので、相手もシャラクソンヌなら待ち時間が足し算になる）
     "analyzeSims": 3200,
     "analyzeMs": 5000,
+    # おすすめの手は、山札の残りが3枚以下なら探索の前に読み切る。その1回の上限（ミリ秒）
+    "solveMs": 1000,
     # ONNX Runtime Web（WebGPU 版）。版を固定して CDN から読み、SHA-256 が合うときだけ動かす
     "ort": {
         "base": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/",

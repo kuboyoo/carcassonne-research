@@ -72,7 +72,7 @@ self.onmessage = (e) => {
       const p = await player;
       const result = job.kind === "move" ? await p.move(job, { maxSims: CONFIG.maxSims, maxMs: CONFIG.maxMs })
         : job.kind === "read" ? await p.read(job)
-        : job.kind === "analyze" ? await p.analyze(job, { maxSims: CONFIG.analyzeSims, maxMs: CONFIG.analyzeMs }) : null;
+        : job.kind === "analyze" ? await p.analyze(job, { maxSims: CONFIG.analyzeSims, maxMs: CONFIG.analyzeMs, solveMs: CONFIG.solveMs }) : null;
       self.postMessage({ id, result });
     } catch (err) {
       // 失敗したら play_local.js がこの Worker を捨てて作り直す

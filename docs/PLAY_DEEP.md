@@ -35,7 +35,15 @@ AlphaZero 型のAIで、別リポジトリ（dlcarcassonne・ccarcassonne）で�
 - 計算に失敗したら（読み込めない・GPU のエラーなど）、Worker を作り直して同じ手をもう一度だけ計算する。それでもだめなら
   エラーを出す（自分の手は残っているので、ページを開き直すと続きから指せる）。
 - 探索の設定は `model.json` の `search`（学習側のベンチマークと同じ値）をそのまま使う。回数と時間の上限は
-  `scripts/build_play_page.py` の `DEEP`。読み切りは使わない。
+  `scripts/build_play_page.py` の `DEEP`。AIの指し手に読み切りは使わない。
+- **おすすめの手だけ、山札の残りが3枚以下なら読み切る**（2026-12。X で「おすすめが悪手では」と指摘された局を調べ、終盤に探索の
+  見落としがあると分かったため。指摘の局面そのもの（残り6枚）は読み切りが間に合わず、この変更では直らない）。`deep_player.mjs` の
+  `analyze` が、探索の前に WASM の読み切り `cc.solve` を呼ぶ（残り2枚以下は期待得点差まで、3枚は勝つ確率だけ。上限 `DEEP["solveMs"]`＝1秒）。
+  時間内に読み切れたら、勝つ確率が最善の手と、採点のときは人が指した手（`analyze` に `played` で渡す）の2手だけを返す。手ごとの `diff` は
+  50 × 勝つ確率（勝率2ポイント ≒ 1点の換算。探索の `diff` とは物差しが違うので、同じ一覧に混ぜない）で、`exact: true` と `win`（勝つ確率）を
+  付ける。最善手か人の手のどちらかが時間切れなら、今までどおり探索で出す。残り3枚では、同じ勝つ確率の手の中で得点差が最大とは限らない。
+  node での計測（WASM・1スレッド、自己対戦の局面）: 1秒以内に読み切れたのは残り1枚 100%・2枚 100%・3枚 96.5%、返した手の勝つ確率は
+  全局面で最善と同じ（別リポジトリ ccarcassonne の `docs/WASM.md`）。
 - ONNX Runtime Web は版を固定して CDN（jsDelivr）から読み、SHA-256 が `DEEP["ort"]` の値と同じときだけ動かす。
   自分のサイトに置きたいときは、同じ2つのファイルを `docs/deep/` などに置いて `DEEP["ort"]["base"]` を変える。
 - 棋譜（研究用に送ってもらう形）の `level` は `"deep"`、`ai` は網の名前（`model.json` の `name`）。
@@ -59,7 +67,7 @@ AlphaZero 型のAIで、別リポジトリ（dlcarcassonne・ccarcassonne）で�
   `play_local.js` が覚える（`DEEP_READ`）。ローカルサーバー版（`scripts/play_human.py`）には無い。
 - 網の出力: `policy`・`value` のほかに、補助のヘッドを書き出した網なら `owner`（[n,t,13,4] の logit。観測と同じトークン順で、13 は
   辺4→半辺8→修道院1、4 は 誰もいない／自分／相手／両方。ccarcassonne の docs/OBSERVATION.md「補助の教師」）と `score`（[n,2] の最終得点の
-  予測。自分・相手。[n] なら自分から見た点差）を読む。無ければ勝率だけを出す（2026-12 時点の e9-h384-060000 は value だけ）。
+  予測。自分・相手。[n] なら自分から見た点差）を読む。無ければ勝率だけを出す（2026-12 時点の e12-h384-060000 は value だけ）。
   タイルのトークンは frontier の後に置いた順に並び、こちらの断片 → slot は `cc.slotOfPiece`、欄は slot − 1。
   `tests/test_play_deep.py` の `test_read_maps_aux_outputs_to_the_board` が、この対応と先手・後手への向きの直しを確かめる。
 
