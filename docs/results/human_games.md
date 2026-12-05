@@ -2,19 +2,22 @@
 
 対戦ページから送ってもらった棋譜（data/human_games.jsonl）の集計。`python scripts/human_games.py report` で作り直す。
 
-受け取った対局: 88局
+受け取った対局: 91局
 
 | AIの強さ | 局数 | 人の勝ち（同点は後手の勝ち） | うち同点 | 人から見た平均得点差 | うちヒント等あり |
 |---|---:|---:|---:|---:|---:|
 | strong | 46 | 22 | 1 | -1.8 | 44 |
 | standard | 10 | 7 | 1 | +4.5 | 9 |
 | greedy | 1 | 1 | 0 | +37.0 | 1 |
-| deep | 31 | 9 | 1 | -8.5 | 21 |
+| deep | 34 | 10 | 1 | -7.7 | 24 |
 
 ## 対局の一覧（押すと一手ずつ再生）
 
 新しい50局だけ。全部は [みんなの対局](https://satou-aaaaa.github.io/carcassonne-research/research/games.html) で見られる。
 
+- [91局目](https://satou-aaaaa.github.io/carcassonne-research/play.html#replay=91): 人（先手）88 − AI 90（deep、71手）
+- [90局目](https://satou-aaaaa.github.io/carcassonne-research/play.html#replay=90): 人（先手）85 − AI 102（deep、71手）
+- [89局目](https://satou-aaaaa.github.io/carcassonne-research/play.html#replay=89): 人（先手）112 − AI 93（deep、71手）
 - [88局目](https://satou-aaaaa.github.io/carcassonne-research/play.html#replay=88): 人（先手）82 − AI 98（deep、71手）
 - [87局目](https://satou-aaaaa.github.io/carcassonne-research/play.html#replay=87): 人（先手）98 − AI 82（strong、71手）
 - [86局目](https://satou-aaaaa.github.io/carcassonne-research/play.html#replay=86): 人（先手）109 − AI 110（deep、71手）
@@ -62,9 +65,6 @@
 - [44局目](https://satou-aaaaa.github.io/carcassonne-research/play.html#replay=44): 人（後手）97 − AI 94（strong、71手）
 - [43局目](https://satou-aaaaa.github.io/carcassonne-research/play.html#replay=43): 人（後手）104 − AI 117（strong、71手）
 - [42局目](https://satou-aaaaa.github.io/carcassonne-research/play.html#replay=42): 人（先手）106 − AI 93（strong、71手）
-- [41局目](https://satou-aaaaa.github.io/carcassonne-research/play.html#replay=41): 人（先手）72 − AI 95（strong、71手）
-- [40局目](https://satou-aaaaa.github.io/carcassonne-research/play.html#replay=40): 人（先手）92 − AI 77（strong、71手）
-- [39局目](https://satou-aaaaa.github.io/carcassonne-research/play.html#replay=39): 人（先手）108 − AI 105（strong、71手）
 
 ## AIの読みが外れた人の手（AIの見積もりが大きく下がった順）
 
