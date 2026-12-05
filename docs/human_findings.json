@@ -1,14 +1,14 @@
 {
- "games": 91,
- "human_moves": 3249,
+ "games": 92,
+ "human_moves": 3284,
  "human_wins": 40,
  "mean_loss": 1.0,
- "loss_bad_per_game": 17.8,
- "loss_small_per_game": 19.3,
- "bad_moves": 324,
- "bad_per_game": 3.6,
+ "loss_bad_per_game": 17.7,
+ "loss_small_per_game": 19.2,
+ "bad_moves": 326,
+ "bad_per_game": 3.5,
  "by_cat": {
-  "no_meeple": 176,
+  "no_meeple": 178,
   "extra_meeple": 23,
   "other_feature": 55,
   "placement": 70,
@@ -17,15 +17,15 @@
  "by_phase": {
   "early": {
    "bad": 24,
-   "moves": 1092
+   "moves": 1104
   },
   "middle": {
-   "bad": 99,
-   "moves": 1092
+   "bad": 101,
+   "moves": 1104
   },
   "late": {
    "bad": 201,
-   "moves": 1065
+   "moves": 1076
   }
  },
  "worst": [
@@ -90,25 +90,25 @@
  "trend": true,
  "deep": {
   "level": "deep",
-  "games": 34,
+  "games": 35,
   "human_wins": 10,
-  "margin": -7.7,
+  "margin": -8.1,
   "points": {
    "C": [
-    40.9,
-    41.0
+    40.7,
+    41.3
    ],
    "R": [
-    17.0,
-    19.7
+    16.7,
+    19.8
    ],
    "F": [
-    14.6,
-    20.2
+    14.3,
+    20.1
    ],
    "M": [
-    16.6,
-    15.9
+    17.1,
+    15.7
    ]
   },
   "gap_kind": "F",
