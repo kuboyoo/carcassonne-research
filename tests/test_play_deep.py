@@ -11,6 +11,10 @@ from pathlib import Path
 
 import pytest
 
+from carcassonne import Move, State, load_tileset
+
+from .test_joined_fields import POSITIONS, full_deck
+
 ROOT = Path(__file__).resolve().parents[1]
 NODE = shutil.which("node")
 pytestmark = pytest.mark.skipif(NODE is None, reason="node が必要")
@@ -35,6 +39,21 @@ def test_wasm_positions_match_js_engine():
     res = run_js({"cmd": "replay", "seeds": [1, 2, 3]})
     assert res["positions"] > 150
     assert res["mismatches"] == []
+
+
+@pytest.mark.parametrize("ids, moves, forbidden", POSITIONS)
+def test_wasm_agrees_on_fields_joined_around_the_board(ids, moves, forbidden):
+    """同じタイルの2つの草原が盤を回り込んで繋がる局面（docs/RULES.md「手番」3）でも、WASM と JS エンジンの合法手は同じ。
+    直す前の棋譜にありうる置けない農民の手を含む着手列も、止まらずに再生できる。"""
+    ts = load_tileset()
+    deck = full_deck(ids)
+    st, history = State(deck, ts), []
+    for x, y, vi, piece in moves:
+        history.append([x, y, st.current, vi, piece])
+        st.apply(Move(x, y, vi, piece))
+    bad = [[x, y, st.current, vi, piece] for x, y, vi, piece in forbidden]
+    res = run_js({"cmd": "joined", "deck": deck, "history": history, "forbidden": bad})
+    assert res["same"] and res["after"] == [True] * len(bad)
 
 
 def test_move_is_legal_and_stops_at_the_limits():
