@@ -85,6 +85,9 @@
   直した場所: `src/carcassonne/state.py` の `_occupied`、`src/carcassonne/fast.py` の `piece_free`、`web/carcassonne_engine.js` の
   `pieceFree`、対戦ページの WASM（ccarcassonne）。オラクルに「置いた後の盤をたどり直して、ミープルのいない地物の断片を返す」
   判定（`free_pieces`）を足し、合法手の集合もエンジンと比べるようにした。
+  直す前の棋譜はそのまま再生できる: `State.apply` と再生ページ（`web/play_local.js` の `recordedMoveOk`）は、直す前に置けた
+  農民の手（じかに接する草原には誰もいない）を通す。受け取り済みの人との対局94局のうち1局に、AI が指したこの手が1手ある
+  （`data/human_games.jsonl` は足すだけで、直さない）。新しく指せる手（`legal_moves`・画面・AI・棋譜の受け取り）は直したルールどおり。
 
 ## 未解決事項
 1. 72枚の種別表の照合（得点規則の照合は上の表）: 参照実装（wingedsheep/carcassonne）および Wikipedia の枚数表

@@ -336,7 +336,11 @@ class State:
         if move.piece is not None:
             if self.supply[self.player] <= 0:
                 raise ValueError("ミープルが残っていない")
-            if not (0 <= move.piece < len(v.pieces)) or self._occupied(pos, v, move.piece):
+            # 棋譜の再生にも使うので、ここでは断片がじかに接する隣の特徴だけを見る。2026-12-06 より前の対局には、
+            # 盤を回り込んで繋がる草原の農民（いまは置けない。docs/RULES.md「検証の状況」）がある。指せる手は legal_moves() で確かめる
+            if not (0 <= move.piece < len(v.pieces)) or any(
+                any(self.meeples[r]) for r in self._touched(pos, v, move.piece)
+            ):
                 raise ValueError(f"不正なミープル配置: {move}")
         self.history.append((move.x, move.y, ti, move.variant, move.piece))
         self._put_tile(pos, ti, move.variant)

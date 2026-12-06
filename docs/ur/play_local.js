@@ -363,6 +363,15 @@
   // 引いたタイルがどこにも置けないときの棋譜ログ（web/i18n/*/play_local.json に訳がある）
   const DISCARD_PREDRAW = "پہلے سے کھینچی گئی ٹائل کہیں نہیں لگ سکتی، اس لیے اسے ہٹا کر نئی کھینچی گئی";
   const DISCARD_DRAW = "کھینچی گئی ٹائل کہیں نہیں لگ سکتی، اس لیے اسے ہٹا کر نئی کھینچی گئی";
+  // 棋譜の手として通すか。合法手のほかに、2026-12-06 より前のページが置かせていた農民の手（同じタイルの別のکھیتを経て、
+  // 盤を回り込んで農民のいるکھیتに繋がる。docs/RULES.md「検証の状況」）も通す: じかに接するکھیتには誰もいない農民
+  function recordedMoveOk(S, cell, g, piece) {
+    const moves = eng.legalMoves(S), at = p => moves.some(m => m[0] === cell && m[1] === g && m[2] === p);
+    if (at(piece)) return true;
+    return piece >= 0 && piece < eng.npc[g] && eng.pkind[g * eng.P + piece] === 2 && at(-1)
+      && S.sc[C.SC_SUP0 + S.sc[C.SC_PL]] > 0 && eng.fieldTouchFree(S, cell, g, piece);
+  }
+
   class LocalGame {
     // deck を渡すと、その山札の並びで始める（棋譜と同じ山札で対局する。渡さなければ seed から作る）
     constructor(seed, humanSeat, level, name, coach, deck = null) {
@@ -565,7 +574,7 @@
       this.plays = rec.moves.map(([x, y, v, p], k) => {
         if (S.sc[C.SC_OVER]) throw new Error(`چال ${k + 1}: کھیل پہلے ہی ختم ہو چکا ہے`);
         const cell = C.cellOf(x, y), g = eng.vbase[S.sc[C.SC_CUR]] + v, piece = p === null || p < 0 ? -1 : p;
-        if (!eng.legalMoves(S).some(m => m[0] === cell && m[1] === g && m[2] === piece)) throw new Error(`چال ${k + 1} قواعد کے مطابق جائز نہیں`);
+        if (!recordedMoveOk(S, cell, g, piece)) throw new Error(`چال ${k + 1} قواعد کے مطابق جائز نہیں`);
         eng.applyMove(S, cell, g, piece);
         return [cell, g, piece];
       });
@@ -659,7 +668,7 @@
       const g = new LocalGame(Number(s.seed), s.human_seat === 1 ? 1 : 0, s.level, String(s.name || "").slice(0, 40), !!s.coach, Array.isArray(s.deck) ? s.deck : null);
       for (const m of s.moves) {
         const [cell, gi, piece] = m.map(Number), S = g.S, who = S.sc[C.SC_PL];
-        if (S.sc[C.SC_OVER] || !eng.legalMoves(S).some(q => q[0] === cell && q[1] === gi && q[2] === piece)) throw new Error("bad move");
+        if (S.sc[C.SC_OVER] || !recordedMoveOk(S, cell, gi, piece)) throw new Error("bad move");
         if (who === g.human_seat) g.snaps.push({ n: g.history.length, meeples: g.meeples.slice(), events: g.events.slice(), last_ai: g.last_ai, last_coach: null, mid: g.mid });
         g.play(cell, gi, piece);
         const [x, y] = C.xyOf(cell);

@@ -12,8 +12,8 @@ from pathlib import Path
 
 import pytest
 
-from carcassonne import Move, State, load_tileset
-from carcassonne.fast import C0, Fast, G, piece_free
+from carcassonne import Move, State, human_games, load_tileset
+from carcassonne.fast import C0, Fast, G, field_touch_free, piece_free
 from carcassonne.tiles import CITY, FIELD, ROAD
 
 from .oracle import Oracle
@@ -108,8 +108,51 @@ def test_farmer_cannot_join_an_occupied_field_around_the_board(ids, moves, forbi
     assert legal(st) == oracle_legal(st, oracle) == fast_legal(st, fast, S)
     for x, y, vi, piece in forbidden:
         assert (x, y, vi, None) in legal(st)  # タイルは置ける。置けないのはその草原の農民だけ
-        with pytest.raises(ValueError):
-            st.apply(Move(x, y, vi, piece))
+        # 棋譜の再生（apply）は、直す前のページが置かせたこの手を通す（Numba の apply_move は元から検査しない）
+        again, _, _, _ = play(full_deck(ids), [*moves, (x, y, vi, piece)])
+        assert len(again.history) == len(moves) + 1
+
+
+def test_apply_still_rejects_a_farmer_next_to_an_occupied_field():
+    """棋譜の再生で通すのは、じかに接する草原に誰もいない農民だけ。農民のいる草原にじかに繋がる断片は、再生でも置けない。"""
+    ids, moves, forbidden = POSITIONS[0]
+    st, _, fast, S = play(full_deck(ids), moves)
+    x, y, vi, piece = forbidden[0]
+    pieces = TS.types[st.current].variants[vi].pieces
+    cell, g = (x + C0) * G + (y + C0), int(fast.T[11][st.current]) + vi
+    direct = [
+        pi for pi, p in enumerate(pieces) if p.kind == FIELD and not field_touch_free(S, fast.T, fast.P, cell, g, pi)
+    ]  # fmt: skip
+    assert direct and piece not in direct
+    with pytest.raises(ValueError):
+        st.apply(Move(x, y, vi, direct[0]))
+
+
+def test_stored_human_games_still_replay():
+    """受け取り済みの人との対局は、直したあとも Python のエンジンと再生ページの両方で最後まで再生できる。
+    2026-12-06 より前の対局には、いまは置けない農民の手を含むものがある（data/human_games.jsonl は足すだけで、直さない）。"""
+    games = human_games.load(ROOT / "data" / "human_games.jsonl")
+    old_rule = 0
+    for rec in games:
+        st = State(rec["deck"], TS)
+        for x, y, v, p in rec["moves"]:
+            m = Move(x, y, v, None if p < 0 else p)
+            old_rule += m not in st.legal_moves()
+            st.apply(m)
+        assert st.over and list(st.scores) == rec["scores"]
+    assert old_rule >= 1  # 実際に、いまは置けない手を含む対局がある
+    if NODE is None:
+        return
+    for k in range(0, len(games), 20):  # 棋譜は引数で渡すので、長くなりすぎないよう分ける
+        part = games[k : k + 20]
+        r = subprocess.run(
+            [NODE, str(ROOT / "tests" / "play_js_harness.js"),
+             json.dumps({"cmd": "replay", "records": part, "ply": 0})],
+            capture_output=True, text=True, check=True, timeout=600,
+        )  # fmt: skip
+        out = json.loads(r.stdout)["out"]
+        assert [o.get("error") for o in out] == [None] * len(part)
+        assert [o["end"]["scores"] for o in out] == [rec["scores"] for rec in part]
 
 
 @pytest.mark.parametrize("seed", range(8))
