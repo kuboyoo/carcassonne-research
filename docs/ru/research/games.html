@@ -261,6 +261,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p class="note">Очки по источникам за партию (человек и ИИ, включая финальный подсчёт)</p>
   <div class="bars" id="fDeepPts"></div>
   </div>
+  <div id="fLuckBox" hidden>
+  <h3>Когда человек обыгрывает Sharakussonne: удачные тайлы или лучшие ходы?</h3>
+  <p id="fLuck"></p>
+  <p class="note">Мы выстраиваем по ходам оценку шансов на победу от Sharakussonne (ту же, что «оценка» на странице игры), изменение после сделанного хода считаем «ходами», изменение после вытягивания следующего тайла — «тайлами», и складываем по каждой партии. У оценки тоже есть погрешность, так что это ориентир.</p>
+  </div>
   <h3>Самые дорогие ходы (нажмите, чтобы смотреть с хода перед ошибкой)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Ищем слабые места ИИ</h3>
@@ -436,6 +441,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
         bar(`${KIND[k]} (человек)`, h, vmax, `${h}`) + bar(`${KIND[k]} (ИИ)`, a, vmax, `${a}`).replace('class="fill"', 'class="fill ai"')).join("");
       $("fDeepBox").hidden = false;
+    }
+    // 人が勝った局は運か腕か（scripts/luck_skill.py、5局たまってから出す）
+    const L = s.luck;
+    if (L && L.human_wins + L.draws >= 5) {
+      $("fLuck").textContent = `Из ${L.human_wins + L.draws} партий, которые человек выиграл или свёл вничью, исход решили вытянутые тайлы в ${L.win_kinds.luck} и лучшие ходы в ${L.win_kinds.skill}. В этих партиях ${L.turned_win}% сомнительных ходов человека (снизивших шанс на победу на 8% и более) были отыграны тайлами за следующие 6 ходов (в проигранных партиях — ${L.turned_loss}%).`;
+      $("fLuckBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `потеряно около ${w.loss} очк.`, `ход ${w.ply} · ${CAT[w.cat]} (человек: ${meeple(w.mine)} / ИИ: ${meeple(w.best)})`)).join("");

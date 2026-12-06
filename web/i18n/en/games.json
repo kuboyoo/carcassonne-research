@@ -102,5 +102,8 @@
  "${KIND[k]}（人）": "${KIND[k]} (human)",
  "${KIND[k]}（AI）": "${KIND[k]} (AI)",
  "${h}点": "${h}",
- "${a}点": "${a}"
+ "${a}点": "${a}",
+ "シャラクソンヌに人が勝てたのは、タイルの引きか、手の良さか": "When humans beat Sharakussonne: lucky draws or better moves?",
+ "シャラクソンヌの勝率の読み（対戦ページの「読み」と同じ）を1手ずつ並べ、手を指して動いた分を「手」、次のタイルを引いて動いた分を「引き」として、1局ずつ足し合わせました。読みにも誤差があるので目安です。": "We line up Sharakussonne’s win-chance reading (the same as the “reading” on the play page) move by move, count the change when a move is played as “moves” and the change when the next tile is drawn as “draws”, and add them up for each game. The reading has errors too, so treat this as a rough guide.",
+ "人が勝った・引き分けた${L.human_wins + L.draws}局のうち、タイルの引きの差が決め手だったのは${L.win_kinds.luck}局、手の良さで上回ったのは${L.win_kinds.skill}局でした。勝った・引き分けた局では、人の疑問手（勝率が8%以上下がった手）の${L.turned_win}%が、そのあと6手のうちのタイルの引きで取り返されていました（人が負けた局では${L.turned_loss}%）。": "Of the ${L.human_wins + L.draws} games the human won or drew, the tile draws made the difference in ${L.win_kinds.luck} and better moves in ${L.win_kinds.skill}. In the games won or drawn, ${L.turned_win}% of the human’s dubious moves (moves that lowered the win chance by 8% or more) were made up for by tile draws within the next 6 moves (${L.turned_loss}% in the games the human lost)."
 }

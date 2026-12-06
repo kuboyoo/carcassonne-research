@@ -261,6 +261,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p class="note">Πόντοι ανά πηγή ανά παρτίδα (άνθρωπος και ΤΝ, μαζί με την τελική βαθμολόγηση)</p>
   <div class="bars" id="fDeepPts"></div>
   </div>
+  <div id="fLuckBox" hidden>
+  <h3>Όταν άνθρωποι νικούν το Sharakussonne: τύχη στο τράβηγμα ή καλύτερες κινήσεις;</h3>
+  <p id="fLuck"></p>
+  <p class="note">Παραθέτουμε κίνηση προς κίνηση την πιθανότητα νίκης που διαβάζει το Sharakussonne (ίδια με την «ανάγνωση» της σελίδας παιχνιδιού), μετράμε τη μεταβολή όταν παίζεται μια κίνηση ως «κινήσεις» και τη μεταβολή όταν τραβιέται το επόμενο πλακίδιο ως «τραβήγματα», και τα αθροίζουμε ανά παρτίδα. Και η ανάγνωση έχει σφάλματα, οπότε είναι ενδεικτικό.</p>
+  </div>
   <h3>Οι πιο ακριβές κινήσεις (πατήστε για επανάληψη από λίγο πριν)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Αναζητώντας τις αδυναμίες της ΤΝ</h3>
@@ -436,6 +441,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
         bar(`${KIND[k]} (άνθρωπος)`, h, vmax, `${h}`) + bar(`${KIND[k]} (ΤΝ)`, a, vmax, `${a}`).replace('class="fill"', 'class="fill ai"')).join("");
       $("fDeepBox").hidden = false;
+    }
+    // 人が勝った局は運か腕か（scripts/luck_skill.py、5局たまってから出す）
+    const L = s.luck;
+    if (L && L.human_wins + L.draws >= 5) {
+      $("fLuck").textContent = `Από τις ${L.human_wins + L.draws} παρτίδες που ο άνθρωπος κέρδισε ή έφερε ισοπαλία, το τράβηγμα πλακιδίων έκρινε τις ${L.win_kinds.luck} και οι καλύτερες κινήσεις τις ${L.win_kinds.skill}. Σε αυτές τις παρτίδες, το ${L.turned_win} % των αμφίβολων κινήσεων του ανθρώπου (κινήσεων που μείωσαν την πιθανότητα νίκης κατά 8 % ή περισσότερο) αναπληρώθηκε από τα πλακίδια των επόμενων 6 κινήσεων (${L.turned_loss} % στις χαμένες παρτίδες).`;
+      $("fLuckBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `περίπου ${w.loss} πόντοι χαμένοι`, `κίνηση ${w.ply} · ${CAT[w.cat]} (άνθρωπος: ${meeple(w.mine)} / ΤΝ: ${meeple(w.best)})`)).join("");

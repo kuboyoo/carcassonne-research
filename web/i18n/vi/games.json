@@ -102,5 +102,8 @@
  "${KIND[k]}（人）": "${KIND[k]} (người)",
  "${KIND[k]}（AI）": "${KIND[k]} (AI)",
  "${h}点": "${h}",
- "${a}点": "${a}"
+ "${a}点": "${a}",
+ "シャラクソンヌに人が勝てたのは、タイルの引きか、手の良さか": "Khi người thắng Sharakussonne: nhờ may mắn khi rút hay nước đi tốt hơn?",
+ "シャラクソンヌの勝率の読み（対戦ページの「読み」と同じ）を1手ずつ並べ、手を指して動いた分を「手」、次のタイルを引いて動いた分を「引き」として、1局ずつ足し合わせました。読みにも誤差があるので目安です。": "Chúng tôi xếp đánh giá cơ hội thắng của Sharakussonne (giống “đánh giá” ở trang chơi) theo từng nước, tính thay đổi khi đi một nước là “nước đi” và thay đổi khi rút mảnh tiếp theo là “rút”, rồi cộng lại cho mỗi ván. Đánh giá cũng có sai số nên chỉ mang tính tham khảo.",
+ "人が勝った・引き分けた${L.human_wins + L.draws}局のうち、タイルの引きの差が決め手だったのは${L.win_kinds.luck}局、手の良さで上回ったのは${L.win_kinds.skill}局でした。勝った・引き分けた局では、人の疑問手（勝率が8%以上下がった手）の${L.turned_win}%が、そのあと6手のうちのタイルの引きで取り返されていました（人が負けた局では${L.turned_loss}%）。": "Trong ${L.human_wins + L.draws} ván người thắng hoặc hòa, việc rút mảnh quyết định ${L.win_kinds.luck} ván và nước đi tốt hơn quyết định ${L.win_kinds.skill} ván. Ở các ván này, ${L.turned_win}% nước đáng ngờ của người (nước làm cơ hội thắng giảm 8% trở lên) đã được bù lại nhờ các lần rút trong 6 nước tiếp theo (${L.turned_loss}% ở các ván thua)."
 }

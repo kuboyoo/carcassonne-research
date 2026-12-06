@@ -102,5 +102,8 @@
  "${KIND[k]}（人）": "${KIND[k]} (insan)",
  "${KIND[k]}（AI）": "${KIND[k]} (YZ)",
  "${h}点": "${h}",
- "${a}点": "${a}"
+ "${a}点": "${a}",
+ "シャラクソンヌに人が勝てたのは、タイルの引きか、手の良さか": "İnsanlar Sharakussonne’u yendiğinde: çekiş şansı mı, daha iyi hamleler mi?",
+ "シャラクソンヌの勝率の読み（対戦ページの「読み」と同じ）を1手ずつ並べ、手を指して動いた分を「手」、次のタイルを引いて動いた分を「引き」として、1局ずつ足し合わせました。読みにも誤差があるので目安です。": "Sharakussonne’un kazanma şansı okumasını (oyun sayfasındaki “okuma” ile aynı) hamle hamle sıralıyor, hamle yapılınca oluşan değişimi “hamleler”, sonraki karo çekilince oluşan değişimi “çekişler” olarak sayıyor ve her oyun için topluyoruz. Okumanın da hatası var; yaklaşık bir gösterge olarak görün.",
+ "人が勝った・引き分けた${L.human_wins + L.draws}局のうち、タイルの引きの差が決め手だったのは${L.win_kinds.luck}局、手の良さで上回ったのは${L.win_kinds.skill}局でした。勝った・引き分けた局では、人の疑問手（勝率が8%以上下がった手）の${L.turned_win}%が、そのあと6手のうちのタイルの引きで取り返されていました（人が負けた局では${L.turned_loss}%）。": "İnsanın kazandığı ya da berabere kaldığı ${L.human_wins + L.draws} oyunun ${L.win_kinds.luck} tanesinde karo çekişleri, ${L.win_kinds.skill} tanesinde daha iyi hamleler belirleyici oldu. Bu oyunlarda insanın şüpheli hamlelerinin (kazanma şansını %8 veya daha fazla düşüren hamleler) %${L.turned_win} kadarı sonraki 6 hamledeki karo çekişleriyle telafi edildi (kaybedilen oyunlarda %${L.turned_loss})."
 }

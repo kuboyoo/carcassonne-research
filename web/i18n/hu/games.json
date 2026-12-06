@@ -102,5 +102,8 @@
  "${KIND[k]}（人）": "${KIND[k]} (ember)",
  "${KIND[k]}（AI）": "${KIND[k]} (MI)",
  "${h}点": "${h}",
- "${a}点": "${a}"
+ "${a}点": "${a}",
+ "シャラクソンヌに人が勝てたのは、タイルの引きか、手の良さか": "Amikor ember győzi le a Sharakussonne-t: húzási szerencse vagy jobb lépések?",
+ "シャラクソンヌの勝率の読み（対戦ページの「読み」と同じ）を1手ずつ並べ、手を指して動いた分を「手」、次のタイルを引いて動いた分を「引き」として、1局ずつ足し合わせました。読みにも誤差があるので目安です。": "A Sharakussonne nyerési esélyre vonatkozó becslését (ugyanaz, mint a játékoldal „becslése”) lépésenként sorba rakjuk, a lépés megtételekor bekövetkező változást „lépésnek”, a következő lapka húzásakor bekövetkezőt „húzásnak” számítjuk, és játszmánként összeadjuk. A becslésnek is van hibája, ezért csak tájékoztató jellegű.",
+ "人が勝った・引き分けた${L.human_wins + L.draws}局のうち、タイルの引きの差が決め手だったのは${L.win_kinds.luck}局、手の良さで上回ったのは${L.win_kinds.skill}局でした。勝った・引き分けた局では、人の疑問手（勝率が8%以上下がった手）の${L.turned_win}%が、そのあと6手のうちのタイルの引きで取り返されていました（人が負けた局では${L.turned_loss}%）。": "Az ember által megnyert vagy döntetlenre hozott ${L.human_wins + L.draws} játszmából ${L.win_kinds.luck}-ban a lapkahúzás, ${L.win_kinds.skill}-ban a jobb lépések döntöttek. Ezekben a játszmákban az ember kétes lépéseinek (amelyek 8%-kal vagy többel csökkentették a nyerési esélyt) ${L.turned_win}%-át a következő 6 lépés húzásai ellensúlyozták (az elvesztett játszmákban ${L.turned_loss}%)."
 }

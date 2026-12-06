@@ -261,6 +261,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p class="note">Body podle zdroje na hru (člověk a AI, včetně závěrečného bodování)</p>
   <div class="bars" id="fDeepPts"></div>
   </div>
+  <div id="fLuckBox" hidden>
+  <h3>Když lidé porazí Sharakussonne: štěstí při tahání, nebo lepší tahy?</h3>
+  <p id="fLuck"></p>
+  <p class="note">Odhad šance na výhru od Sharakussonne (stejný jako „odhad“ na stránce hry) řadíme tah po tahu, změnu po zahrání tahu počítáme jako „tahy“ a změnu po vytažení dalšího dílku jako „tažení“ a sčítáme je za každou hru. I odhad má chyby, berte to jako orientační.</p>
+  </div>
   <h3>Nejdražší tahy (klepnutím přehrajete od pozice těsně před tahem)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Hledání slabin AI</h3>
@@ -436,6 +441,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
         bar(`${KIND[k]} (člověk)`, h, vmax, `${h}`) + bar(`${KIND[k]} (AI)`, a, vmax, `${a}`).replace('class="fill"', 'class="fill ai"')).join("");
       $("fDeepBox").hidden = false;
+    }
+    // 人が勝った局は運か腕か（scripts/luck_skill.py、5局たまってから出す）
+    const L = s.luck;
+    if (L && L.human_wins + L.draws >= 5) {
+      $("fLuck").textContent = `Z ${L.human_wins + L.draws} her, které člověk vyhrál nebo remizoval, rozhodlo tažení dílků v ${L.win_kinds.luck} a lepší tahy v ${L.win_kinds.skill}. V těchto hrách bylo ${L.turned_win} % pochybných tahů člověka (tahů, které snížily šanci na výhru o 8 % a více) vyrovnáno taženými dílky během dalších 6 tahů (v prohraných hrách ${L.turned_loss} %).`;
+      $("fLuckBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `ztráta asi ${w.loss} bodů`, `tah ${w.ply} · ${CAT[w.cat]} (člověk: ${meeple(w.mine)} / AI: ${meeple(w.best)})`)).join("");

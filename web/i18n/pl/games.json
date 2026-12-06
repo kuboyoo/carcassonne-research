@@ -102,5 +102,8 @@
  "${KIND[k]}（人）": "${KIND[k]} (człowiek)",
  "${KIND[k]}（AI）": "${KIND[k]} (SI)",
  "${h}点": "${h}",
- "${a}点": "${a}"
+ "${a}点": "${a}",
+ "シャラクソンヌに人が勝てたのは、タイルの引きか、手の良さか": "Gdy człowiek wygrywa z Sharakussonne: szczęście w dobieraniu czy lepsze ruchy?",
+ "シャラクソンヌの勝率の読み（対戦ページの「読み」と同じ）を1手ずつ並べ、手を指して動いた分を「手」、次のタイルを引いて動いた分を「引き」として、1局ずつ足し合わせました。読みにも誤差があるので目安です。": "Ustawiamy ruch po ruchu szansę na wygraną odczytaną przez Sharakussonne (tę samą „ocenę” co na stronie gry), zmianę po wykonaniu ruchu liczymy jako „ruchy”, a zmianę po dobraniu następnego kafelka jako „dobieranie”, i sumujemy dla każdej partii. Ocena też ma błędy, więc to tylko orientacyjne.",
+ "人が勝った・引き分けた${L.human_wins + L.draws}局のうち、タイルの引きの差が決め手だったのは${L.win_kinds.luck}局、手の良さで上回ったのは${L.win_kinds.skill}局でした。勝った・引き分けた局では、人の疑問手（勝率が8%以上下がった手）の${L.turned_win}%が、そのあと6手のうちのタイルの引きで取り返されていました（人が負けた局では${L.turned_loss}%）。": "Z ${L.human_wins + L.draws} partii wygranych lub zremisowanych przez człowieka o wyniku zdecydowało dobieranie kafelków w ${L.win_kinds.luck}, a lepsze ruchy w ${L.win_kinds.skill}. W tych partiach ${L.turned_win}% wątpliwych ruchów człowieka (obniżających szansę na wygraną o 8% lub więcej) zostało odrobionych dobieraniem w ciągu następnych 6 ruchów (${L.turned_loss}% w partiach przegranych)."
 }

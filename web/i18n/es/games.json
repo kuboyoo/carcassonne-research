@@ -102,5 +102,8 @@
  "${KIND[k]}（人）": "${KIND[k]} (humano)",
  "${KIND[k]}（AI）": "${KIND[k]} (IA)",
  "${h}点": "${h}",
- "${a}点": "${a}"
+ "${a}点": "${a}",
+ "シャラクソンヌに人が勝てたのは、タイルの引きか、手の良さか": "Cuando un humano vence a Sharakussonne: ¿suerte al robar o mejores jugadas?",
+ "シャラクソンヌの勝率の読み（対戦ページの「読み」と同じ）を1手ずつ並べ、手を指して動いた分を「手」、次のタイルを引いて動いた分を「引き」として、1局ずつ足し合わせました。読みにも誤差があるので目安です。": "Ordenamos jugada a jugada la probabilidad de ganar que lee Sharakussonne (la misma «lectura» de la página de juego), contamos el cambio al hacer una jugada como «jugadas» y el cambio al robar la siguiente loseta como «robos», y lo sumamos en cada partida. La lectura también tiene errores, así que tómalo como orientación.",
+ "人が勝った・引き分けた${L.human_wins + L.draws}局のうち、タイルの引きの差が決め手だったのは${L.win_kinds.luck}局、手の良さで上回ったのは${L.win_kinds.skill}局でした。勝った・引き分けた局では、人の疑問手（勝率が8%以上下がった手）の${L.turned_win}%が、そのあと6手のうちのタイルの引きで取り返されていました（人が負けた局では${L.turned_loss}%）。": "De las ${L.human_wins + L.draws} partidas que el humano ganó o empató, la suerte al robar losetas decidió en ${L.win_kinds.luck} y las mejores jugadas en ${L.win_kinds.skill}. En esas partidas, el ${L.turned_win} % de las jugadas dudosas del humano (las que bajaron la probabilidad de ganar un 8 % o más) se compensaron con los robos de las 6 jugadas siguientes (${L.turned_loss} % en las partidas que perdió)."
 }

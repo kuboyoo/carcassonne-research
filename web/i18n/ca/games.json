@@ -102,5 +102,8 @@
  "${KIND[k]}（人）": "${KIND[k]} (humà)",
  "${KIND[k]}（AI）": "${KIND[k]} (IA)",
  "${h}点": "${h}",
- "${a}点": "${a}"
+ "${a}点": "${a}",
+ "シャラクソンヌに人が勝てたのは、タイルの引きか、手の良さか": "Quan un humà guanya Sharakussonne: sort en robar o millors jugades?",
+ "シャラクソンヌの勝率の読み（対戦ページの「読み」と同じ）を1手ずつ並べ、手を指して動いた分を「手」、次のタイルを引いて動いた分を「引き」として、1局ずつ足し合わせました。読みにも誤差があるので目安です。": "Ordenem jugada a jugada la probabilitat de guanyar que llegeix Sharakussonne (la mateixa «lectura» de la pàgina de joc), comptem el canvi en fer una jugada com a «jugades» i el canvi en robar la peça següent com a «robatoris», i ho sumem per a cada partida. La lectura també té errors, així que preneu-ho com a orientació.",
+ "人が勝った・引き分けた${L.human_wins + L.draws}局のうち、タイルの引きの差が決め手だったのは${L.win_kinds.luck}局、手の良さで上回ったのは${L.win_kinds.skill}局でした。勝った・引き分けた局では、人の疑問手（勝率が8%以上下がった手）の${L.turned_win}%が、そのあと6手のうちのタイルの引きで取り返されていました（人が負けた局では${L.turned_loss}%）。": "De les ${L.human_wins + L.draws} partides que l’humà va guanyar o empatar, la sort en robar peces va decidir en ${L.win_kinds.luck} i les millors jugades en ${L.win_kinds.skill}. En aquestes partides, el ${L.turned_win} % de les jugades dubtoses de l’humà (les que van baixar la probabilitat de guanyar un 8 % o més) es van compensar amb els robatoris de les 6 jugades següents (${L.turned_loss} % en les partides perdudes)."
 }

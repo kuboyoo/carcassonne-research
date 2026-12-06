@@ -102,5 +102,8 @@
  "${KIND[k]}（人）": "${KIND[k]} (čovjek)",
  "${KIND[k]}（AI）": "${KIND[k]} (UI)",
  "${h}点": "${h}",
- "${a}点": "${a}"
+ "${a}点": "${a}",
+ "シャラクソンヌに人が勝てたのは、タイルの引きか、手の良さか": "Kad ljudi pobijede Sharakussonne: sreća pri izvlačenju ili bolji potezi?",
+ "シャラクソンヌの勝率の読み（対戦ページの「読み」と同じ）を1手ずつ並べ、手を指して動いた分を「手」、次のタイルを引いて動いた分を「引き」として、1局ずつ足し合わせました。読みにも誤差があるので目安です。": "Procjenu šanse za pobjedu koju čita Sharakussonne (istu kao „procjena” na stranici za igru) slažemo potez po potez, promjenu pri odigranom potezu brojimo kao „poteze”, a promjenu pri izvlačenju sljedeće pločice kao „izvlačenje”, i zbrajamo za svaku partiju. I procjena ima pogrešaka, pa je ovo okvirno.",
+ "人が勝った・引き分けた${L.human_wins + L.draws}局のうち、タイルの引きの差が決め手だったのは${L.win_kinds.luck}局、手の良さで上回ったのは${L.win_kinds.skill}局でした。勝った・引き分けた局では、人の疑問手（勝率が8%以上下がった手）の${L.turned_win}%が、そのあと6手のうちのタイルの引きで取り返されていました（人が負けた局では${L.turned_loss}%）。": "Od ${L.human_wins + L.draws} partija koje je čovjek dobio ili remizirao, izvlačenje pločica odlučilo je u ${L.win_kinds.luck}, a bolji potezi u ${L.win_kinds.skill}. U tim je partijama ${L.turned_win} % sumnjivih poteza čovjeka (poteza koji su smanjili šansu za pobjedu za 8 % ili više) nadoknađeno izvučenim pločicama u sljedećih 6 poteza (${L.turned_loss} % u izgubljenim partijama)."
 }

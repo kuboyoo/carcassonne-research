@@ -261,6 +261,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p class="note">Oyun başına kaynağa göre puan (insan ve YZ, oyun sonu puanlaması dahil)</p>
   <div class="bars" id="fDeepPts"></div>
   </div>
+  <div id="fLuckBox" hidden>
+  <h3>İnsanlar Sharakussonne’u yendiğinde: çekiş şansı mı, daha iyi hamleler mi?</h3>
+  <p id="fLuck"></p>
+  <p class="note">Sharakussonne’un kazanma şansı okumasını (oyun sayfasındaki “okuma” ile aynı) hamle hamle sıralıyor, hamle yapılınca oluşan değişimi “hamleler”, sonraki karo çekilince oluşan değişimi “çekişler” olarak sayıyor ve her oyun için topluyoruz. Okumanın da hatası var; yaklaşık bir gösterge olarak görün.</p>
+  </div>
   <h3>En pahalı hamleler (hamleden hemen öncesinden izlemek için dokunun)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>YZ’nin zayıf noktalarını aramak</h3>
@@ -436,6 +441,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
         bar(`${KIND[k]} (insan)`, h, vmax, `${h}`) + bar(`${KIND[k]} (YZ)`, a, vmax, `${a}`).replace('class="fill"', 'class="fill ai"')).join("");
       $("fDeepBox").hidden = false;
+    }
+    // 人が勝った局は運か腕か（scripts/luck_skill.py、5局たまってから出す）
+    const L = s.luck;
+    if (L && L.human_wins + L.draws >= 5) {
+      $("fLuck").textContent = `İnsanın kazandığı ya da berabere kaldığı ${L.human_wins + L.draws} oyunun ${L.win_kinds.luck} tanesinde karo çekişleri, ${L.win_kinds.skill} tanesinde daha iyi hamleler belirleyici oldu. Bu oyunlarda insanın şüpheli hamlelerinin (kazanma şansını %8 veya daha fazla düşüren hamleler) %${L.turned_win} kadarı sonraki 6 hamledeki karo çekişleriyle telafi edildi (kaybedilen oyunlarda %${L.turned_loss}).`;
+      $("fLuckBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `yaklaşık ${w.loss} puan kayıp`, `hamle ${w.ply} · ${CAT[w.cat]} (insan: ${meeple(w.mine)} / YZ: ${meeple(w.best)})`)).join("");

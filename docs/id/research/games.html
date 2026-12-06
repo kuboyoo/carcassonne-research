@@ -261,6 +261,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p class="note">Poin per sumber per permainan (manusia dan AI, termasuk skor akhir)</p>
   <div class="bars" id="fDeepPts"></div>
   </div>
+  <div id="fLuckBox" hidden>
+  <h3>Saat manusia mengalahkan Sharakussonne: untung saat menarik atau langkah lebih baik?</h3>
+  <p id="fLuck"></p>
+  <p class="note">Kami menjajarkan bacaan peluang menang dari Sharakussonne (sama dengan “bacaan” di halaman bermain) langkah demi langkah, menghitung perubahan saat langkah dimainkan sebagai “langkah” dan perubahan saat ubin berikutnya ditarik sebagai “tarikan”, lalu menjumlahkannya per permainan. Bacaan juga punya galat, jadi anggap ini perkiraan.</p>
+  </div>
   <h3>Langkah paling merugikan (ketuk untuk memutar ulang dari tepat sebelum langkah itu)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Mencari kelemahan AI</h3>
@@ -436,6 +441,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
         bar(`${KIND[k]} (manusia)`, h, vmax, `${h}`) + bar(`${KIND[k]} (AI)`, a, vmax, `${a}`).replace('class="fill"', 'class="fill ai"')).join("");
       $("fDeepBox").hidden = false;
+    }
+    // 人が勝った局は運か腕か（scripts/luck_skill.py、5局たまってから出す）
+    const L = s.luck;
+    if (L && L.human_wins + L.draws >= 5) {
+      $("fLuck").textContent = `Dari ${L.human_wins + L.draws} permainan yang dimenangkan atau diseri manusia, tarikan ubin menentukan ${L.win_kinds.luck} dan langkah yang lebih baik menentukan ${L.win_kinds.skill}. Dalam permainan ini, ${L.turned_win}% langkah meragukan manusia (langkah yang menurunkan peluang menang 8% atau lebih) tertutup oleh tarikan ubin dalam 6 langkah berikutnya (${L.turned_loss}% dalam permainan yang kalah).`;
+      $("fLuckBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `sekitar ${w.loss} poin hilang`, `langkah ${w.ply} · ${CAT[w.cat]} (manusia: ${meeple(w.mine)} / AI: ${meeple(w.best)})`)).join("");

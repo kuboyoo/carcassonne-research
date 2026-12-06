@@ -102,5 +102,8 @@
  "${KIND[k]}（人）": "${KIND[k]} (umano)",
  "${KIND[k]}（AI）": "${KIND[k]} (IA)",
  "${h}点": "${h}",
- "${a}点": "${a}"
+ "${a}点": "${a}",
+ "シャラクソンヌに人が勝てたのは、タイルの引きか、手の良さか": "Quando un umano batte Sharakussonne: fortuna nelle pescate o mosse migliori?",
+ "シャラクソンヌの勝率の読み（対戦ページの「読み」と同じ）を1手ずつ並べ、手を指して動いた分を「手」、次のタイルを引いて動いた分を「引き」として、1局ずつ足し合わせました。読みにも誤差があるので目安です。": "Allineiamo mossa per mossa la probabilità di vittoria letta da Sharakussonne (la stessa «lettura» della pagina di gioco), contiamo la variazione dovuta alla mossa giocata come «mosse» e quella dovuta alla tessera pescata dopo come «pescate», e sommiamo per ogni partita. Anche la lettura ha degli errori, quindi è solo un’indicazione.",
+ "人が勝った・引き分けた${L.human_wins + L.draws}局のうち、タイルの引きの差が決め手だったのは${L.win_kinds.luck}局、手の良さで上回ったのは${L.win_kinds.skill}局でした。勝った・引き分けた局では、人の疑問手（勝率が8%以上下がった手）の${L.turned_win}%が、そのあと6手のうちのタイルの引きで取り返されていました（人が負けた局では${L.turned_loss}%）。": "Delle ${L.human_wins + L.draws} partite vinte o pareggiate dall’umano, la pesca delle tessere ha deciso in ${L.win_kinds.luck} e le mosse migliori in ${L.win_kinds.skill}. In queste partite il ${L.turned_win} % delle mosse dubbie dell’umano (mosse che hanno abbassato la probabilità di vittoria dell’8 % o più) è stato recuperato dalle pescate delle 6 mosse successive (${L.turned_loss} % nelle partite perse)."
 }

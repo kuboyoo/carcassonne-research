@@ -261,6 +261,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p class="note">প্রতি খেলায় উৎস অনুযায়ী পয়েন্ট (মানুষ ও AI, খেলার শেষের গণনাসহ)</p>
   <div class="bars" id="fDeepPts"></div>
   </div>
+  <div id="fLuckBox" hidden>
+  <h3>মানুষ যখন Sharakussonne-কে হারায়: টাইল টানার ভাগ্য নাকি ভালো চাল?</h3>
+  <p id="fLuck"></p>
+  <p class="note">আমরা Sharakussonne-এর জয়ের সম্ভাবনার অনুমান (খেলার পাতার “অনুমান”-এর মতোই) চাল ধরে ধরে সাজাই, চাল দেওয়ায় যে পরিবর্তন তাকে “চাল” আর পরের টাইল টানায় যে পরিবর্তন তাকে “টানা” ধরে প্রতিটি খেলায় যোগ করি। অনুমানেও ভুল থাকে, তাই এটি মোটামুটি ধারণা।</p>
+  </div>
   <h3>সবচেয়ে ব্যয়বহুল চাল (চালের ঠিক আগে থেকে রিপ্লে দেখতে চাপুন)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>AI-এর দুর্বলতা খোঁজা</h3>
@@ -436,6 +441,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
         bar(`${KIND[k]} (মানুষ)`, h, vmax, `${h}`) + bar(`${KIND[k]} (AI)`, a, vmax, `${a}`).replace('class="fill"', 'class="fill ai"')).join("");
       $("fDeepBox").hidden = false;
+    }
+    // 人が勝った局は運か腕か（scripts/luck_skill.py、5局たまってから出す）
+    const L = s.luck;
+    if (L && L.human_wins + L.draws >= 5) {
+      $("fLuck").textContent = `মানুষ যে ${L.human_wins + L.draws}টি খেলা জিতেছে বা ড্র করেছে, তার ${L.win_kinds.luck}টিতে টাইল টানা আর ${L.win_kinds.skill}টিতে ভালো চাল ফল ঠিক করেছে। এই খেলাগুলোতে মানুষের সন্দেহজনক চালের (যা জয়ের সম্ভাবনা 8% বা তার বেশি কমিয়েছে) ${L.turned_win}% পরের 6 চালের টাইল টানায় পুষিয়ে গেছে (হেরে যাওয়া খেলায় ${L.turned_loss}%)।`;
+      $("fLuckBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `প্রায় ${w.loss} পয়েন্ট ক্ষতি`, `চাল ${w.ply} · ${CAT[w.cat]} (মানুষ: ${meeple(w.mine)} / AI: ${meeple(w.best)})`)).join("");

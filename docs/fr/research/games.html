@@ -261,6 +261,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p class="note">Points par source et par partie (humain et IA, décompte final compris)</p>
   <div class="bars" id="fDeepPts"></div>
   </div>
+  <div id="fLuckBox" hidden>
+  <h3>Quand l’humain bat Sharakussonne : chance au tirage ou meilleurs coups ?</h3>
+  <p id="fLuck"></p>
+  <p class="note">Nous alignons coup par coup la chance de gain lue par Sharakussonne (la même que la « lecture » de la page de jeu), comptons la variation due au coup joué comme « coups » et celle due à la tuile piochée ensuite comme « tirage », puis additionnons pour chaque partie. La lecture a aussi des erreurs : c’est une indication approximative.</p>
+  </div>
   <h3>Coups les plus coûteux (touchez pour rejouer depuis juste avant le coup)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>À la recherche des faiblesses de l’IA</h3>
@@ -436,6 +441,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
         bar(`${KIND[k]} (humain)`, h, vmax, `${h}`) + bar(`${KIND[k]} (IA)`, a, vmax, `${a}`).replace('class="fill"', 'class="fill ai"')).join("");
       $("fDeepBox").hidden = false;
+    }
+    // 人が勝った局は運か腕か（scripts/luck_skill.py、5局たまってから出す）
+    const L = s.luck;
+    if (L && L.human_wins + L.draws >= 5) {
+      $("fLuck").textContent = `Sur les ${L.human_wins + L.draws} parties gagnées ou nulles par l’humain, le tirage des tuiles a fait la différence dans ${L.win_kinds.luck} et de meilleurs coups dans ${L.win_kinds.skill}. Dans ces parties, ${L.turned_win} % des coups douteux de l’humain (coups ayant fait baisser la chance de gain de 8 % ou plus) ont été rattrapés par le tirage dans les 6 coups suivants (${L.turned_loss} % dans les parties perdues).`;
+      $("fLuckBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `environ ${w.loss} points perdus`, `coup ${w.ply} · ${CAT[w.cat]} (humain : ${meeple(w.mine)} / IA : ${meeple(w.best)})`)).join("");

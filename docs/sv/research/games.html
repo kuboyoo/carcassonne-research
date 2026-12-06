@@ -261,6 +261,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p class="note">Poäng per källa och parti (människa och AI, inklusive slutpoäng)</p>
   <div class="bars" id="fDeepPts"></div>
   </div>
+  <div id="fLuckBox" hidden>
+  <h3>När människor slår Sharakussonne: dragtur eller bättre drag?</h3>
+  <p id="fLuck"></p>
+  <p class="note">Vi ställer upp vinstchansen som Sharakussonne läser (samma som ”bedömningen” på spelsidan) drag för drag, räknar förändringen när ett drag görs som ”drag” och förändringen när nästa bricka dras som ”dragning”, och summerar per parti. Bedömningen har också fel, så se det som en fingervisning.</p>
+  </div>
   <h3>Dyraste dragen (tryck för att spela upp från strax före draget)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Jakten på AI:ns svagheter</h3>
@@ -436,6 +441,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
         bar(`${KIND[k]} (människa)`, h, vmax, `${h}`) + bar(`${KIND[k]} (AI)`, a, vmax, `${a}`).replace('class="fill"', 'class="fill ai"')).join("");
       $("fDeepBox").hidden = false;
+    }
+    // 人が勝った局は運か腕か（scripts/luck_skill.py、5局たまってから出す）
+    const L = s.luck;
+    if (L && L.human_wins + L.draws >= 5) {
+      $("fLuck").textContent = `Av de ${L.human_wins + L.draws} partier som människan vann eller spelade oavgjort avgjorde brickdragningen ${L.win_kinds.luck} och bättre drag ${L.win_kinds.skill}. I dessa partier togs ${L.turned_win} % av människans tveksamma drag (drag som sänkte vinstchansen med 8 % eller mer) igen av brickdragningen inom de följande 6 dragen (${L.turned_loss} % i förlorade partier).`;
+      $("fLuckBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `cirka ${w.loss} poäng förlorade`, `drag ${w.ply} · ${CAT[w.cat]} (människa: ${meeple(w.mine)} / AI: ${meeple(w.best)})`)).join("");

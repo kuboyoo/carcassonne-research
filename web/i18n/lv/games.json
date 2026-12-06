@@ -102,5 +102,8 @@
  "${KIND[k]}（人）": "${KIND[k]} (cilvēks)",
  "${KIND[k]}（AI）": "${KIND[k]} (MI)",
  "${h}点": "${h}",
- "${a}点": "${a}"
+ "${a}点": "${a}",
+ "シャラクソンヌに人が勝てたのは、タイルの引きか、手の良さか": "Kad cilvēki pārspēj Sharakussonne: vilkšanas veiksme vai labāki gājieni?",
+ "シャラクソンヌの勝率の読み（対戦ページの「読み」と同じ）を1手ずつ並べ、手を指して動いた分を「手」、次のタイルを引いて動いた分を「引き」として、1局ずつ足し合わせました。読みにも誤差があるので目安です。": "Mēs sakārtojam Sharakussonne uzvaras iespēju vērtējumu (tādu pašu kā spēles lapas „vērtējums”) gājienu pa gājienam, izmaiņu pēc gājiena izdarīšanas skaitām kā „gājienus”, bet izmaiņu pēc nākamās plāksnītes izvilkšanas kā „vilkšanu”, un saskaitām katrai spēlei. Arī vērtējumam ir kļūdas, tāpēc tas ir aptuvens.",
+ "人が勝った・引き分けた${L.human_wins + L.draws}局のうち、タイルの引きの差が決め手だったのは${L.win_kinds.luck}局、手の良さで上回ったのは${L.win_kinds.skill}局でした。勝った・引き分けた局では、人の疑問手（勝率が8%以上下がった手）の${L.turned_win}%が、そのあと6手のうちのタイルの引きで取り返されていました（人が負けた局では${L.turned_loss}%）。": "No ${L.human_wins + L.draws} spēlēm, ko cilvēks uzvarēja vai nospēlēja neizšķirti, ${L.win_kinds.luck} izšķīra plāksnīšu vilkšana un ${L.win_kinds.skill} labāki gājieni. Šajās spēlēs ${L.turned_win}% cilvēka apšaubāmo gājienu (kas samazināja uzvaras iespēju par 8% vai vairāk) atguva ar plāksnītēm nākamo 6 gājienu laikā (zaudētajās spēlēs ${L.turned_loss}%)."
 }

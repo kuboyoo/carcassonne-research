@@ -102,5 +102,8 @@
  "${KIND[k]}（人）": "${KIND[k]} (žmogus)",
  "${KIND[k]}（AI）": "${KIND[k]} (DI)",
  "${h}点": "${h}",
- "${a}点": "${a}"
+ "${a}点": "${a}",
+ "シャラクソンヌに人が勝てたのは、タイルの引きか、手の良さか": "Kai žmonės nugali Sharakussonne: traukimo sėkmė ar geresni ėjimai?",
+ "シャラクソンヌの勝率の読み（対戦ページの「読み」と同じ）を1手ずつ並べ、手を指して動いた分を「手」、次のタイルを引いて動いた分を「引き」として、1局ずつ足し合わせました。読みにも誤差があるので目安です。": "Sharakussonne pergalės tikimybės įvertį (tokį patį kaip žaidimo puslapio „įvertis“) rikiuojame ėjimas po ėjimo, pokytį atlikus ėjimą skaičiuojame kaip „ėjimus“, o pokytį ištraukus kitą plytelę – kaip „traukimą“, ir sudedame kiekvienai partijai. Įvertis irgi turi paklaidų, tad tai apytikslis rodiklis.",
+ "人が勝った・引き分けた${L.human_wins + L.draws}局のうち、タイルの引きの差が決め手だったのは${L.win_kinds.luck}局、手の良さで上回ったのは${L.win_kinds.skill}局でした。勝った・引き分けた局では、人の疑問手（勝率が8%以上下がった手）の${L.turned_win}%が、そのあと6手のうちのタイルの引きで取り返されていました（人が負けた局では${L.turned_loss}%）。": "Iš ${L.human_wins + L.draws} partijų, kurias žmogus laimėjo ar sužaidė lygiosiomis, ${L.win_kinds.luck} lėmė plytelių traukimas, o ${L.win_kinds.skill} – geresni ėjimai. Šiose partijose ${L.turned_win} % žmogaus abejotinų ėjimų (sumažinusių pergalės tikimybę 8 % ar daugiau) atpirko per kitus 6 ėjimus ištrauktos plytelės (pralaimėtose partijose ${L.turned_loss} %)."
 }

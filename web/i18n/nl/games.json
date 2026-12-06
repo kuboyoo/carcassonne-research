@@ -102,5 +102,8 @@
  "${KIND[k]}（人）": "${KIND[k]} (mens)",
  "${KIND[k]}（AI）": "${KIND[k]} (AI)",
  "${h}点": "${h}",
- "${a}点": "${a}"
+ "${a}点": "${a}",
+ "シャラクソンヌに人が勝てたのは、タイルの引きか、手の良さか": "Als mensen Sharakussonne verslaan: geluk bij het trekken of betere zetten?",
+ "シャラクソンヌの勝率の読み（対戦ページの「読み」と同じ）を1手ずつ並べ、手を指して動いた分を「手」、次のタイルを引いて動いた分を「引き」として、1局ずつ足し合わせました。読みにも誤差があるので目安です。": "We zetten de winkans die Sharakussonne leest (dezelfde als de ‘inschatting’ op de speelpagina) zet voor zet op een rij, tellen de verandering bij het spelen van een zet als ‘zetten’ en de verandering bij het trekken van de volgende tegel als ‘trekken’, en tellen dat per partij op. Ook de inschatting heeft fouten, dus zie het als richtlijn.",
+ "人が勝った・引き分けた${L.human_wins + L.draws}局のうち、タイルの引きの差が決め手だったのは${L.win_kinds.luck}局、手の良さで上回ったのは${L.win_kinds.skill}局でした。勝った・引き分けた局では、人の疑問手（勝率が8%以上下がった手）の${L.turned_win}%が、そのあと6手のうちのタイルの引きで取り返されていました（人が負けた局では${L.turned_loss}%）。": "Van de ${L.human_wins + L.draws} partijen die de mens won of gelijk speelde, gaf het trekken van tegels de doorslag in ${L.win_kinds.luck} en betere zetten in ${L.win_kinds.skill}. In die partijen werd ${L.turned_win}% van de twijfelachtige zetten van de mens (zetten die de winkans met 8% of meer verlaagden) binnen de volgende 6 zetten goedgemaakt door getrokken tegels (${L.turned_loss}% in verloren partijen)."
 }

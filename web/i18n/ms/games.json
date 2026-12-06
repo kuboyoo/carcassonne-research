@@ -102,5 +102,8 @@
  "${KIND[k]}（人）": "${KIND[k]} (manusia)",
  "${KIND[k]}（AI）": "${KIND[k]} (AI)",
  "${h}点": "${h}",
- "${a}点": "${a}"
+ "${a}点": "${a}",
+ "シャラクソンヌに人が勝てたのは、タイルの引きか、手の良さか": "Apabila manusia menewaskan Sharakussonne: tuah menarik atau langkah lebih baik?",
+ "シャラクソンヌの勝率の読み（対戦ページの「読み」と同じ）を1手ずつ並べ、手を指して動いた分を「手」、次のタイルを引いて動いた分を「引き」として、1局ずつ足し合わせました。読みにも誤差があるので目安です。": "Kami menyusun bacaan peluang menang Sharakussonne (sama seperti “bacaan” di halaman bermain) langkah demi langkah, mengira perubahan apabila langkah dimainkan sebagai “langkah” dan perubahan apabila jubin seterusnya ditarik sebagai “tarikan”, lalu menjumlahkannya bagi setiap permainan. Bacaan juga ada ralat, jadi anggap ini anggaran.",
+ "人が勝った・引き分けた${L.human_wins + L.draws}局のうち、タイルの引きの差が決め手だったのは${L.win_kinds.luck}局、手の良さで上回ったのは${L.win_kinds.skill}局でした。勝った・引き分けた局では、人の疑問手（勝率が8%以上下がった手）の${L.turned_win}%が、そのあと6手のうちのタイルの引きで取り返されていました（人が負けた局では${L.turned_loss}%）。": "Daripada ${L.human_wins + L.draws} permainan yang dimenangi atau diseri oleh manusia, tarikan jubin menentukan ${L.win_kinds.luck} dan langkah yang lebih baik menentukan ${L.win_kinds.skill}. Dalam permainan ini, ${L.turned_win}% langkah meragukan manusia (langkah yang menurunkan peluang menang sebanyak 8% atau lebih) ditebus oleh tarikan jubin dalam 6 langkah berikutnya (${L.turned_loss}% dalam permainan yang kalah)."
 }

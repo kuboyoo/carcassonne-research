@@ -261,6 +261,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p class="note">Pontos por fonte em cada partida (humano e IA, incluindo a pontuação final)</p>
   <div class="bars" id="fDeepPts"></div>
   </div>
+  <div id="fLuckBox" hidden>
+  <h3>Quando um humano vence a Sharakussonne: sorte na compra ou jogadas melhores?</h3>
+  <p id="fLuck"></p>
+  <p class="note">Alinhamos jogada a jogada a chance de vitória lida pela Sharakussonne (a mesma «leitura» da página de jogo), contamos a mudança ao fazer uma jogada como «jogadas» e a mudança ao comprar o próximo tile como «compras», e somamos em cada partida. A leitura também tem erros, então é só uma referência.</p>
+  </div>
   <h3>Jogadas mais caras (toque para rever a partir de logo antes da jogada)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Procurando os pontos fracos da IA</h3>
@@ -436,6 +441,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
         bar(`${KIND[k]} (humano)`, h, vmax, `${h}`) + bar(`${KIND[k]} (IA)`, a, vmax, `${a}`).replace('class="fill"', 'class="fill ai"')).join("");
       $("fDeepBox").hidden = false;
+    }
+    // 人が勝った局は運か腕か（scripts/luck_skill.py、5局たまってから出す）
+    const L = s.luck;
+    if (L && L.human_wins + L.draws >= 5) {
+      $("fLuck").textContent = `Das ${L.human_wins + L.draws} partidas que o humano venceu ou empatou, a sorte na compra de tiles decidiu ${L.win_kinds.luck} e as jogadas melhores ${L.win_kinds.skill}. Nessas partidas, ${L.turned_win} % das jogadas duvidosas do humano (jogadas que baixaram a chance de vitória em 8 % ou mais) foram compensadas pelas compras das 6 jogadas seguintes (${L.turned_loss} % nas partidas que perdeu).`;
+      $("fLuckBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `cerca de ${w.loss} pontos perdidos`, `jogada ${w.ply} · ${CAT[w.cat]} (pessoa: ${meeple(w.mine)} / IA: ${meeple(w.best)})`)).join("");

@@ -133,5 +133,16 @@
   "gen1518",
   "gen1726"
  ],
- "updated": "2026-12-06"
+ "updated": "2026-12-06",
+ "luck": {
+  "games": 38,
+  "human_wins": 9,
+  "draws": 1,
+  "win_kinds": {
+   "luck": 9,
+   "skill": 1
+  },
+  "turned_win": 50,
+  "turned_loss": 12
+ }
 }

@@ -261,6 +261,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p class="note">Точки по източник на партия (човек и ИИ, с крайното точкуване)</p>
   <div class="bars" id="fDeepPts"></div>
   </div>
+  <div id="fLuckBox" hidden>
+  <h3>Когато хора побеждават Sharakussonne: късмет при теглене или по-добри ходове?</h3>
+  <p id="fLuck"></p>
+  <p class="note">Подреждаме ход по ход оценката на Sharakussonne за шанса за победа (същата като „оценката“ на страницата за игра), промяната при изиграване на ход броим като „ходове“, а промяната при теглене на следващата плочка — като „теглене“, и сумираме за всяка партия. Оценката също има грешки, така че е ориентировъчно.</p>
+  </div>
   <h3>Най-скъпите ходове (докоснете, за да прегледате от точно преди хода)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Търсене на слабите места на ИИ</h3>
@@ -436,6 +441,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
         bar(`${KIND[k]} (човек)`, h, vmax, `${h}`) + bar(`${KIND[k]} (ИИ)`, a, vmax, `${a}`).replace('class="fill"', 'class="fill ai"')).join("");
       $("fDeepBox").hidden = false;
+    }
+    // 人が勝った局は運か腕か（scripts/luck_skill.py、5局たまってから出す）
+    const L = s.luck;
+    if (L && L.human_wins + L.draws >= 5) {
+      $("fLuck").textContent = `От ${L.human_wins + L.draws} партии, които човекът спечели или завърши наравно, тегленето на плочки реши ${L.win_kinds.luck}, а по-добрите ходове — ${L.win_kinds.skill}. В тези партии ${L.turned_win}% от съмнителните ходове на човека (ходове, намалили шанса за победа с 8% или повече) бяха наваксани с изтеглените плочки в следващите 6 хода (${L.turned_loss}% в загубените партии).`;
+      $("fLuckBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `загубени около ${w.loss} точки`, `ход ${w.ply} · ${CAT[w.cat]} (човек: ${meeple(w.mine)} / ИИ: ${meeple(w.best)})`)).join("");

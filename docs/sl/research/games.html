@@ -261,6 +261,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p class="note">Točke po viru na igro (človek in UI, vključno s končnim točkovanjem)</p>
   <div class="bars" id="fDeepPts"></div>
   </div>
+  <div id="fLuckBox" hidden>
+  <h3>Ko ljudje premagajo Sharakussonne: sreča pri vlečenju ali boljše poteze?</h3>
+  <p id="fLuck"></p>
+  <p class="note">Oceno možnosti za zmago, ki jo bere Sharakussonne (enako kot »ocena« na strani za igro), razvrstimo potezo za potezo, spremembo ob odigrani potezi štejemo kot »poteze«, spremembo ob vlečenju naslednje ploščice pa kot »vlečenje«, in seštejemo za vsako igro. Tudi ocena ima napake, zato je to okvirno.</p>
+  </div>
   <h3>Najdražje poteze (tapnite za predvajanje tik pred potezo)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Iskanje slabosti UI</h3>
@@ -436,6 +441,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
         bar(`${KIND[k]} (človek)`, h, vmax, `${h}`) + bar(`${KIND[k]} (UI)`, a, vmax, `${a}`).replace('class="fill"', 'class="fill ai"')).join("");
       $("fDeepBox").hidden = false;
+    }
+    // 人が勝った局は運か腕か（scripts/luck_skill.py、5局たまってから出す）
+    const L = s.luck;
+    if (L && L.human_wins + L.draws >= 5) {
+      $("fLuck").textContent = `Od ${L.human_wins + L.draws} iger, ki jih je človek dobil ali remiziral, je vlečenje ploščic odločilo v ${L.win_kinds.luck}, boljše poteze pa v ${L.win_kinds.skill}. V teh igrah je bilo ${L.turned_win} % dvomljivih potez človeka (potez, ki so znižale možnost za zmago za 8 % ali več) nadomeščenih z vlečenjem v naslednjih 6 potezah (${L.turned_loss} % v izgubljenih igrah).`;
+      $("fLuckBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `približno ${w.loss} izgubljenih točk`, `poteza ${w.ply} · ${CAT[w.cat]} (človek: ${meeple(w.mine)} / UI: ${meeple(w.best)})`)).join("");

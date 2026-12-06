@@ -261,6 +261,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p class="note">Punkty według źródła na partię (człowiek i SI, z punktacją końcową)</p>
   <div class="bars" id="fDeepPts"></div>
   </div>
+  <div id="fLuckBox" hidden>
+  <h3>Gdy człowiek wygrywa z Sharakussonne: szczęście w dobieraniu czy lepsze ruchy?</h3>
+  <p id="fLuck"></p>
+  <p class="note">Ustawiamy ruch po ruchu szansę na wygraną odczytaną przez Sharakussonne (tę samą „ocenę” co na stronie gry), zmianę po wykonaniu ruchu liczymy jako „ruchy”, a zmianę po dobraniu następnego kafelka jako „dobieranie”, i sumujemy dla każdej partii. Ocena też ma błędy, więc to tylko orientacyjne.</p>
+  </div>
   <h3>Najkosztowniejsze ruchy (dotknij, aby odtworzyć od chwili przed ruchem)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Szukanie słabości SI</h3>
@@ -436,6 +441,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
         bar(`${KIND[k]} (człowiek)`, h, vmax, `${h}`) + bar(`${KIND[k]} (SI)`, a, vmax, `${a}`).replace('class="fill"', 'class="fill ai"')).join("");
       $("fDeepBox").hidden = false;
+    }
+    // 人が勝った局は運か腕か（scripts/luck_skill.py、5局たまってから出す）
+    const L = s.luck;
+    if (L && L.human_wins + L.draws >= 5) {
+      $("fLuck").textContent = `Z ${L.human_wins + L.draws} partii wygranych lub zremisowanych przez człowieka o wyniku zdecydowało dobieranie kafelków w ${L.win_kinds.luck}, a lepsze ruchy w ${L.win_kinds.skill}. W tych partiach ${L.turned_win}% wątpliwych ruchów człowieka (obniżających szansę na wygraną o 8% lub więcej) zostało odrobionych dobieraniem w ciągu następnych 6 ruchów (${L.turned_loss}% w partiach przegranych).`;
+      $("fLuckBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `ok. ${w.loss} pkt straty`, `ruch ${w.ply} · ${CAT[w.cat]} (człowiek: ${meeple(w.mine)} / SI: ${meeple(w.best)})`)).join("");

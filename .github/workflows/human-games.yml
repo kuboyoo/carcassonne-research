@@ -75,10 +75,13 @@ jobs:
         run: |
           status=$(python -c "import json;print(json.load(open('result.json'))['status'])")
           [ "$status" = "added" ] || exit 0
+          # 運か腕か（シャラクソンヌの網の読み、新しい局だけ1局約45秒。失敗しても棋譜の受け取りは止めない）
+          (npm i --no-save --ignore-scripts onnxruntime-node@1.22.0 && python scripts/luck_skill.py reads) || echo "::warning title=運か腕か::網の読みに失敗（次の回にまとめて読む）"
+          python scripts/luck_skill.py report
           python scripts/human_games.py report
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/human_games.jsonl data/human_game_names.json docs/results/human_games.md docs/human_games.json docs/human_games docs/human_findings.json docs/results/human_findings_cache.json
+          git add data/human_games.jsonl data/human_game_names.json docs/results/human_games.md docs/human_games.json docs/human_games docs/human_findings.json docs/results/human_findings_cache.json docs/results/luck_skill.json docs/results/luck_skill_reads.jsonl
           git commit -q -m "人との対局の棋譜を受け取る（Issue #$ISSUE、自動）"
           bash scripts/merge_via_pr.sh human-games "人との対局の棋譜を受け取る（Issue #$ISSUE、自動）"
       - name: Issue に結果を書いて閉じる
@@ -128,10 +131,13 @@ jobs:
         run: |
           added=$(python -c "import json;print(json.load(open('result.json'))['added'])")
           [ "$added" -gt 0 ] || exit 0
+          # 運か腕か（シャラクソンヌの網の読み、新しい局だけ1局約45秒。失敗しても棋譜の受け取りは止めない）
+          (npm i --no-save --ignore-scripts onnxruntime-node@1.22.0 && python scripts/luck_skill.py reads) || echo "::warning title=運か腕か::網の読みに失敗（次の回にまとめて読む）"
+          python scripts/luck_skill.py report
           python scripts/human_games.py report
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/human_games.jsonl data/human_game_names.json docs/results/human_games.md docs/human_games.json docs/human_games docs/human_findings.json docs/results/human_findings_cache.json
+          git add data/human_games.jsonl data/human_game_names.json docs/results/human_games.md docs/human_games.json docs/human_games docs/human_findings.json docs/results/human_findings_cache.json docs/results/luck_skill.json docs/results/luck_skill_reads.jsonl
           git commit -q -m "人との対局の棋譜をフォームから $added 局受け取る（自動）"
           bash scripts/merge_via_pr.sh human-games "人との対局の棋譜をフォームから $added 局受け取る（自動）"
       - name: 10局たまったら X 投稿の下書きを Issue で届ける

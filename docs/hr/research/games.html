@@ -261,6 +261,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p class="note">Bodovi po izvoru po partiji (čovjek i UI, uključujući završno bodovanje)</p>
   <div class="bars" id="fDeepPts"></div>
   </div>
+  <div id="fLuckBox" hidden>
+  <h3>Kad ljudi pobijede Sharakussonne: sreća pri izvlačenju ili bolji potezi?</h3>
+  <p id="fLuck"></p>
+  <p class="note">Procjenu šanse za pobjedu koju čita Sharakussonne (istu kao „procjena” na stranici za igru) slažemo potez po potez, promjenu pri odigranom potezu brojimo kao „poteze”, a promjenu pri izvlačenju sljedeće pločice kao „izvlačenje”, i zbrajamo za svaku partiju. I procjena ima pogrešaka, pa je ovo okvirno.</p>
+  </div>
   <h3>Najskuplji potezi (dodirnite za pregled od trenutka prije poteza)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Traženje slabosti AI-ja</h3>
@@ -436,6 +441,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
         bar(`${KIND[k]} (čovjek)`, h, vmax, `${h}`) + bar(`${KIND[k]} (UI)`, a, vmax, `${a}`).replace('class="fill"', 'class="fill ai"')).join("");
       $("fDeepBox").hidden = false;
+    }
+    // 人が勝った局は運か腕か（scripts/luck_skill.py、5局たまってから出す）
+    const L = s.luck;
+    if (L && L.human_wins + L.draws >= 5) {
+      $("fLuck").textContent = `Od ${L.human_wins + L.draws} partija koje je čovjek dobio ili remizirao, izvlačenje pločica odlučilo je u ${L.win_kinds.luck}, a bolji potezi u ${L.win_kinds.skill}. U tim je partijama ${L.turned_win} % sumnjivih poteza čovjeka (poteza koji su smanjili šansu za pobjedu za 8 % ili više) nadoknađeno izvučenim pločicama u sljedećih 6 poteza (${L.turned_loss} % u izgubljenim partijama).`;
+      $("fLuckBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `izgubljeno oko ${w.loss} bodova`, `potez ${w.ply} · ${CAT[w.cat]} (čovjek: ${meeple(w.mine)} / AI: ${meeple(w.best)})`)).join("");

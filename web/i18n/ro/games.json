@@ -102,5 +102,8 @@
  "${KIND[k]}（人）": "${KIND[k]} (om)",
  "${KIND[k]}（AI）": "${KIND[k]} (IA)",
  "${h}点": "${h}",
- "${a}点": "${a}"
+ "${a}点": "${a}",
+ "シャラクソンヌに人が勝てたのは、タイルの引きか、手の良さか": "Când oamenii o înving pe Sharakussonne: noroc la tras sau mutări mai bune?",
+ "シャラクソンヌの勝率の読み（対戦ページの「読み」と同じ）を1手ずつ並べ、手を指して動いた分を「手」、次のタイルを引いて動いた分を「引き」として、1局ずつ足し合わせました。読みにも誤差があるので目安です。": "Aliniem mutare cu mutare șansa de câștig citită de Sharakussonne (aceeași cu „citirea” de pe pagina de joc), numărăm schimbarea la jucarea unei mutări drept „mutări” și schimbarea la tragerea plăcii următoare drept „trageri”, apoi adunăm pentru fiecare partidă. Și citirea are erori, deci e doar orientativ.",
+ "人が勝った・引き分けた${L.human_wins + L.draws}局のうち、タイルの引きの差が決め手だったのは${L.win_kinds.luck}局、手の良さで上回ったのは${L.win_kinds.skill}局でした。勝った・引き分けた局では、人の疑問手（勝率が8%以上下がった手）の${L.turned_win}%が、そのあと6手のうちのタイルの引きで取り返されていました（人が負けた局では${L.turned_loss}%）。": "Din cele ${L.human_wins + L.draws} partide câștigate sau remizate de om, tragerea plăcilor a decis în ${L.win_kinds.luck} și mutările mai bune în ${L.win_kinds.skill}. În aceste partide, ${L.turned_win} % din mutările îndoielnice ale omului (mutări care au scăzut șansa de câștig cu 8 % sau mai mult) au fost recuperate prin plăcile trase în următoarele 6 mutări (${L.turned_loss} % în partidele pierdute)."
 }

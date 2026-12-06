@@ -102,5 +102,8 @@
  "${KIND[k]}（人）": "${KIND[k]} (človek)",
  "${KIND[k]}（AI）": "${KIND[k]} (AI)",
  "${h}点": "${h}",
- "${a}点": "${a}"
+ "${a}点": "${a}",
+ "シャラクソンヌに人が勝てたのは、タイルの引きか、手の良さか": "Keď ľudia porazia Sharakussonne: šťastie pri ťahaní, alebo lepšie ťahy?",
+ "シャラクソンヌの勝率の読み（対戦ページの「読み」と同じ）を1手ずつ並べ、手を指して動いた分を「手」、次のタイルを引いて動いた分を「引き」として、1局ずつ足し合わせました。読みにも誤差があるので目安です。": "Odhad šance na výhru od Sharakussonne (rovnaký ako „odhad“ na stránke hry) radíme ťah po ťahu, zmenu po zahratí ťahu počítame ako „ťahy“ a zmenu po vytiahnutí ďalšej kartičky ako „ťahanie“ a sčítame ich za každú hru. Aj odhad má chyby, berte to ako orientačné.",
+ "人が勝った・引き分けた${L.human_wins + L.draws}局のうち、タイルの引きの差が決め手だったのは${L.win_kinds.luck}局、手の良さで上回ったのは${L.win_kinds.skill}局でした。勝った・引き分けた局では、人の疑問手（勝率が8%以上下がった手）の${L.turned_win}%が、そのあと6手のうちのタイルの引きで取り返されていました（人が負けた局では${L.turned_loss}%）。": "Z ${L.human_wins + L.draws} hier, ktoré človek vyhral alebo remizoval, rozhodlo ťahanie kartičiek v ${L.win_kinds.luck} a lepšie ťahy v ${L.win_kinds.skill}. V týchto hrách bolo ${L.turned_win} % pochybných ťahov človeka (ťahov, ktoré znížili šancu na výhru o 8 % a viac) vyrovnaných vytiahnutými kartičkami počas ďalších 6 ťahov (v prehratých hrách ${L.turned_loss} %)."
 }

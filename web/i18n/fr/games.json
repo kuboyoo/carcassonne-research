@@ -102,5 +102,8 @@
  "${KIND[k]}（人）": "${KIND[k]} (humain)",
  "${KIND[k]}（AI）": "${KIND[k]} (IA)",
  "${h}点": "${h}",
- "${a}点": "${a}"
+ "${a}点": "${a}",
+ "シャラクソンヌに人が勝てたのは、タイルの引きか、手の良さか": "Quand l’humain bat Sharakussonne : chance au tirage ou meilleurs coups ?",
+ "シャラクソンヌの勝率の読み（対戦ページの「読み」と同じ）を1手ずつ並べ、手を指して動いた分を「手」、次のタイルを引いて動いた分を「引き」として、1局ずつ足し合わせました。読みにも誤差があるので目安です。": "Nous alignons coup par coup la chance de gain lue par Sharakussonne (la même que la « lecture » de la page de jeu), comptons la variation due au coup joué comme « coups » et celle due à la tuile piochée ensuite comme « tirage », puis additionnons pour chaque partie. La lecture a aussi des erreurs : c’est une indication approximative.",
+ "人が勝った・引き分けた${L.human_wins + L.draws}局のうち、タイルの引きの差が決め手だったのは${L.win_kinds.luck}局、手の良さで上回ったのは${L.win_kinds.skill}局でした。勝った・引き分けた局では、人の疑問手（勝率が8%以上下がった手）の${L.turned_win}%が、そのあと6手のうちのタイルの引きで取り返されていました（人が負けた局では${L.turned_loss}%）。": "Sur les ${L.human_wins + L.draws} parties gagnées ou nulles par l’humain, le tirage des tuiles a fait la différence dans ${L.win_kinds.luck} et de meilleurs coups dans ${L.win_kinds.skill}. Dans ces parties, ${L.turned_win} % des coups douteux de l’humain (coups ayant fait baisser la chance de gain de 8 % ou plus) ont été rattrapés par le tirage dans les 6 coups suivants (${L.turned_loss} % dans les parties perdues)."
 }

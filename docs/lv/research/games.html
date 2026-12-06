@@ -261,6 +261,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p class="note">Punkti pēc avota vienā spēlē (cilvēks un MI, ieskaitot beigu punktus)</p>
   <div class="bars" id="fDeepPts"></div>
   </div>
+  <div id="fLuckBox" hidden>
+  <h3>Kad cilvēki pārspēj Sharakussonne: vilkšanas veiksme vai labāki gājieni?</h3>
+  <p id="fLuck"></p>
+  <p class="note">Mēs sakārtojam Sharakussonne uzvaras iespēju vērtējumu (tādu pašu kā spēles lapas „vērtējums”) gājienu pa gājienam, izmaiņu pēc gājiena izdarīšanas skaitām kā „gājienus”, bet izmaiņu pēc nākamās plāksnītes izvilkšanas kā „vilkšanu”, un saskaitām katrai spēlei. Arī vērtējumam ir kļūdas, tāpēc tas ir aptuvens.</p>
+  </div>
   <h3>Dārgākie gājieni (pieskaries, lai atkārtotu no brīža pirms gājiena)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>MI vājo vietu meklēšana</h3>
@@ -436,6 +441,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
         bar(`${KIND[k]} (cilvēks)`, h, vmax, `${h}`) + bar(`${KIND[k]} (MI)`, a, vmax, `${a}`).replace('class="fill"', 'class="fill ai"')).join("");
       $("fDeepBox").hidden = false;
+    }
+    // 人が勝った局は運か腕か（scripts/luck_skill.py、5局たまってから出す）
+    const L = s.luck;
+    if (L && L.human_wins + L.draws >= 5) {
+      $("fLuck").textContent = `No ${L.human_wins + L.draws} spēlēm, ko cilvēks uzvarēja vai nospēlēja neizšķirti, ${L.win_kinds.luck} izšķīra plāksnīšu vilkšana un ${L.win_kinds.skill} labāki gājieni. Šajās spēlēs ${L.turned_win}% cilvēka apšaubāmo gājienu (kas samazināja uzvaras iespēju par 8% vai vairāk) atguva ar plāksnītēm nākamo 6 gājienu laikā (zaudētajās spēlēs ${L.turned_loss}%).`;
+      $("fLuckBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `zaudēti apmēram ${w.loss} punkti`, `${w.ply}. gājiens · ${CAT[w.cat]} (cilvēks: ${meeple(w.mine)} / MI: ${meeple(w.best)})`)).join("");

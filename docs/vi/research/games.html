@@ -261,6 +261,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p class="note">Điểm theo nguồn mỗi ván (người và AI, gồm cả điểm cuối ván)</p>
   <div class="bars" id="fDeepPts"></div>
   </div>
+  <div id="fLuckBox" hidden>
+  <h3>Khi người thắng Sharakussonne: nhờ may mắn khi rút hay nước đi tốt hơn?</h3>
+  <p id="fLuck"></p>
+  <p class="note">Chúng tôi xếp đánh giá cơ hội thắng của Sharakussonne (giống “đánh giá” ở trang chơi) theo từng nước, tính thay đổi khi đi một nước là “nước đi” và thay đổi khi rút mảnh tiếp theo là “rút”, rồi cộng lại cho mỗi ván. Đánh giá cũng có sai số nên chỉ mang tính tham khảo.</p>
+  </div>
   <h3>Những nước mất nhiều điểm nhất (chạm để xem lại từ ngay trước nước đó)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Tìm điểm yếu của AI</h3>
@@ -436,6 +441,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
         bar(`${KIND[k]} (người)`, h, vmax, `${h}`) + bar(`${KIND[k]} (AI)`, a, vmax, `${a}`).replace('class="fill"', 'class="fill ai"')).join("");
       $("fDeepBox").hidden = false;
+    }
+    // 人が勝った局は運か腕か（scripts/luck_skill.py、5局たまってから出す）
+    const L = s.luck;
+    if (L && L.human_wins + L.draws >= 5) {
+      $("fLuck").textContent = `Trong ${L.human_wins + L.draws} ván người thắng hoặc hòa, việc rút mảnh quyết định ${L.win_kinds.luck} ván và nước đi tốt hơn quyết định ${L.win_kinds.skill} ván. Ở các ván này, ${L.turned_win}% nước đáng ngờ của người (nước làm cơ hội thắng giảm 8% trở lên) đã được bù lại nhờ các lần rút trong 6 nước tiếp theo (${L.turned_loss}% ở các ván thua).`;
+      $("fLuckBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `mất khoảng ${w.loss} điểm`, `nước ${w.ply} · ${CAT[w.cat]} (người: ${meeple(w.mine)} / AI: ${meeple(w.best)})`)).join("");

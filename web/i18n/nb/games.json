@@ -102,5 +102,8 @@
  "${KIND[k]}（人）": "${KIND[k]} (menneske)",
  "${KIND[k]}（AI）": "${KIND[k]} (KI)",
  "${h}点": "${h}",
- "${a}点": "${a}"
+ "${a}点": "${a}",
+ "シャラクソンヌに人が勝てたのは、タイルの引きか、手の良さか": "Når mennesker slår Sharakussonne: trekkeflaks eller bedre trekk?",
+ "シャラクソンヌの勝率の読み（対戦ページの「読み」と同じ）を1手ずつ並べ、手を指して動いた分を「手」、次のタイルを引いて動いた分を「引き」として、1局ずつ足し合わせました。読みにも誤差があるので目安です。": "Vi stiller opp vinnersjansen Sharakussonne leser (den samme som «vurderingen» på spillsiden) trekk for trekk, teller endringen når et trekk spilles som «trekk» og endringen når neste brikke trekkes som «trekking», og legger dem sammen for hvert parti. Vurderingen har også feil, så se det som en pekepinn.",
+ "人が勝った・引き分けた${L.human_wins + L.draws}局のうち、タイルの引きの差が決め手だったのは${L.win_kinds.luck}局、手の良さで上回ったのは${L.win_kinds.skill}局でした。勝った・引き分けた局では、人の疑問手（勝率が8%以上下がった手）の${L.turned_win}%が、そのあと6手のうちのタイルの引きで取り返されていました（人が負けた局では${L.turned_loss}%）。": "Av de ${L.human_wins + L.draws} partiene mennesket vant eller spilte uavgjort, avgjorde brikketrekkingen ${L.win_kinds.luck} og bedre trekk ${L.win_kinds.skill}. I disse partiene ble ${L.turned_win} % av menneskets tvilsomme trekk (trekk som senket vinnersjansen med 8 % eller mer) tatt igjen av brikketrekkingen innen de neste 6 trekkene (${L.turned_loss} % i tapte partier)."
 }

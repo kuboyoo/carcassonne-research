@@ -261,6 +261,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p class="note">대국당 득점원별 점수(사람과 AI, 종료 시 점수 포함)</p>
   <div class="bars" id="fDeepPts"></div>
   </div>
+  <div id="fLuckBox" hidden>
+  <h3>사람이 Sharakussonne을 이긴 건 타일 운일까, 더 좋은 수일까</h3>
+  <p id="fLuck"></p>
+  <p class="note">Sharakussonne의 승률 판단(대전 페이지의 ‘판단’과 같음)을 한 수씩 늘어놓고, 수를 두어 변한 만큼을 ‘수’, 다음 타일을 뽑아 변한 만큼을 ‘뽑기’로 하여 대국마다 더했습니다. 판단에도 오차가 있으니 참고용입니다.</p>
+  </div>
   <h3>크게 손해 본 수(누르면 그 수 직전부터 재생)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>AI의 약점 찾기</h3>
@@ -436,6 +441,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
         bar(`${KIND[k]} (사람)`, h, vmax, `${h}`) + bar(`${KIND[k]} (AI)`, a, vmax, `${a}`).replace('class="fill"', 'class="fill ai"')).join("");
       $("fDeepBox").hidden = false;
+    }
+    // 人が勝った局は運か腕か（scripts/luck_skill.py、5局たまってから出す）
+    const L = s.luck;
+    if (L && L.human_wins + L.draws >= 5) {
+      $("fLuck").textContent = `사람이 이기거나 비긴 ${L.human_wins + L.draws}국 중 타일 뽑기가 승부를 가른 것은 ${L.win_kinds.luck}국, 더 좋은 수로 앞선 것은 ${L.win_kinds.skill}국이었습니다. 이 대국들에서 사람의 의문수(승률을 8% 이상 떨어뜨린 수) 중 ${L.turned_win}%가 이후 6수 안의 타일 뽑기로 만회되었습니다(사람이 진 대국에서는 ${L.turned_loss}%).`;
+      $("fLuckBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `약 ${w.loss}점 손해`, `${w.ply}수째 · ${CAT[w.cat]}(사람: ${meeple(w.mine)} / AI: ${meeple(w.best)})`)).join("");
