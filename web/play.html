@@ -803,9 +803,15 @@ function draw() {
   }
   if (inflight && inflight.piece !== null) drawMeeple(cellLeft(inflight.x), cellTop(inflight.y), inflight.piece, G.human_seat, inflight);
   if (myTurn() && G.current !== null) {
-    if (!pending) {
+    if (!pending || pending.stage === "tile") {
       ctx.fillStyle = "rgba(46,125,50,.28)"; ctx.strokeStyle = "rgba(46,125,50,.9)"; ctx.lineWidth = 2;
-      for (const p of placeCells()) { ctx.fillRect(cellLeft(p.x), cellTop(p.y), s, s); ctx.strokeRect(cellLeft(p.x)+1, cellTop(p.y)+1, s-2, s-2); }
+      for (const p of placeCells()) {
+        if (pending && p.x === pending.x && p.y === pending.y) continue;
+        ctx.fillRect(cellLeft(p.x), cellTop(p.y), s, s);
+        ctx.strokeRect(cellLeft(p.x)+1, cellTop(p.y)+1, s-2, s-2);
+      }
+    }
+    if (!pending) {
       drawOffMarks(W, H);
       if (hover) {
         const p = cellPlacements(hover[0], hover[1]).length ? preferred(hover[0], hover[1]) : null;

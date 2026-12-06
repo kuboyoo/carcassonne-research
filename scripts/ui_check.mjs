@@ -226,6 +226,8 @@ async function exercisePlay(page, shotDir, vpName, moveProblems = []) {
     await page.click("#btnNew");
     dlg = page.locator("dialog[open]");
   }
+  // 山札1の初手は3マスに置けるので、仮置きしていない候補の表示も確かめられる。
+  await dlg.locator("#fSeed").evaluate(el => { el.value = "1"; });
   await dlg.locator("button.primary").click();
   // 先手なので自分の番から始まる
   await page.waitForTimeout(1000);
@@ -239,12 +241,21 @@ async function exercisePlay(page, shotDir, vpName, moveProblems = []) {
     return { x: r.left + cellLeft(p.x) + view.s / 2, y: r.top + cellTop(p.y) + view.s / 2 };
   });
   const boardH = () => page.evaluate(() => Math.round(document.getElementById("board").getBoundingClientRect().height));
+  const otherColor = () => page.evaluate(() => {
+    const [, { x, y }] = placeCells();
+    const px = Math.floor((cellLeft(x) + view.s / 2) * devicePixelRatio);
+    const py = Math.floor((cellTop(y) + view.s / 2) * devicePixelRatio);
+    return ctx.getImageData(px, py, 1, 1).data.join(",");
+  });
+  const highlight = await otherColor();
   const h0 = await boardH();
-  await page.mouse.click(pt.x, pt.y);
+  if (vpName === "mobile") await page.touchscreen.tap(pt.x, pt.y);
+  else await page.mouse.click(pt.x, pt.y);
   await page.waitForTimeout(300);
   // 仮置きしても盤の高さが変わらないこと（変わると、押そうとしたタイルや円が指の下から動く）
   const h1 = await boardH();
   if (Math.abs(h1 - h0) > 2) moveProblems.push(`仮置きすると盤の高さが ${h0}px → ${h1}px に変わる`);
+  if (await otherColor() !== highlight) moveProblems.push("仮置きすると他の候補マスの色が消える");
   // 仮置きすると、上の帯に「配置を確定」が出る（BGA と同じ。盤の上には ⟳・✕・✓ などの操作の印を重ねない。2026-12 satou「BGA に無い印で違和感」）
   if (!(await page.locator("#turnBar #tileBar:not([hidden]) #tbOk").count())) return false;
   const marks = await page.evaluate(() => [...document.querySelectorAll("#stage button")].filter(b => b.offsetParent && !b.closest("#turnBar, #viewBtns, #pieceDock")).map(b => b.id || b.textContent));
@@ -266,6 +277,7 @@ async function exercisePlay(page, shotDir, vpName, moveProblems = []) {
   await page.waitForTimeout(300);
   const stage = await page.evaluate(() => (pending ? pending.stage : null));
   if (stage === "meeple") {
+    if (await otherColor() === highlight) moveProblems.push("ミープルの段でもタイルの候補マスの色が残っている");
     const bar = await page.evaluate(() => ({ back: !!$("tbCancel").offsetParent, ok: $("tbOk").textContent, dock: $("pieceDock").childElementCount }));
     if (!bar.back) moveProblems.push("ミープルの段で「戻る」（タイルの置き方に戻る）が出ない");
     if (!bar.dock) moveProblems.push("ミープルの段で、置く場所のボタン（都市・道…・置かない）が出ない");
