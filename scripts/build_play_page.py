@@ -86,6 +86,9 @@ DEEP = {
         "jsSha256": "c90275ffcd0e74e8929f527840ce9339399bfd45f11a74887e4b81a893907b70",
         "wasm": "ort-wasm-simd-threaded.asyncify.wasm",
         "wasmSha256": "ca319e9539cd0f1e291cf56074760121eaf39650f5dbf84b6e52c07f4b2944ec",
+        # WebGPU の実行の設定（deep_worker.js）。作業用バッファを計算ごとに返し、対局中にメモリが増え続けないように
+        # （2026-12-07 iPhone 16 で思考中に Safari が落ちた。docs/PLAY_DEEP.md「メモリ」）
+        "ep": {"storageBufferCacheMode": "lazyRelease"},
     },
 }
 DEEP_LABEL = {
@@ -293,6 +296,13 @@ def versioned(html: str, out: Path) -> str:
     return re.sub(r'<script src="([\w.-]+\.js)"></script>', tag, html)
 
 
+def write_diag() -> None:
+    """動作点検のページ（scripts/ios_sim/selftest.html）を docs/diag/ へ写す。iPhone シミュレーターの点検（ios-sim.yml）と、
+    実機で開いて1手の時間・落ちたかを見るのに使う（2026-12-07 iPhone 16 で思考中に落ちた件）。"""
+    (DOCS / "diag").mkdir(exist_ok=True)
+    shutil.copyfile(ROOT / "scripts" / "ios_sim" / "selftest.html", DOCS / "diag" / "selftest.html")
+
+
 def write_deep() -> None:
     """web/deep/（シャラクソンヌのスクリプトと WASM）を docs/deep/ へ写す。網は docs/deep/ に置いたまま。"""
     (DOCS / "deep").mkdir(exist_ok=True)
@@ -302,6 +312,7 @@ def write_deep() -> None:
 
 def build() -> None:
     write_deep()
+    write_diag()
     write_scripts(DOCS, "ja")
     for lang in ("en", *EXTRA):
         write_scripts(DOCS / ldir(lang), lang)

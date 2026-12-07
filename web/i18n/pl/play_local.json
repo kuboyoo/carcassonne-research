@@ -58,5 +58,7 @@
  "入力を始めていません": "Nie wprowadzasz żadnej partii",
  "最後まで入力済みです": "Partia jest już wprowadzona w całości",
  "そのタイルはもう残っていません": "Nie zostało już płytek tego rodzaju",
- "このタイルは今の盤に置ける場所がありません": "Tej płytki nie da się nigdzie położyć na planszy"
+ "このタイルは今の盤に置ける場所がありません": "Tej płytki nie da się nigdzie położyć na planszy",
+ "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne nie mógł działać na tym urządzeniu, więc od teraz gra Koedo-kun",
+ "（この端末ではメモリが足りず使えません）": " (niedostępna na tym urządzeniu: za mało pamięci)"
 }

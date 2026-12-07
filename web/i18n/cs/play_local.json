@@ -58,5 +58,7 @@
  "入力を始めていません": "Žádná partie se nezadává",
  "最後まで入力済みです": "Partie je už zadaná celá",
  "そのタイルはもう残っていません": "Karty tohoto druhu už nezbyly",
- "このタイルは今の盤に置ける場所がありません": "Tuto kartu nelze na herní ploše nikam položit"
+ "このタイルは今の盤に置ける場所がありません": "Tuto kartu nelze na herní ploše nikam položit",
+ "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne na tomto zařízení nešlo spustit, a tak od teď hraje Koedo-kun",
+ "（この端末ではメモリが足りず使えません）": " (na tomto zařízení není k dispozici: nedostatek paměti)"
 }

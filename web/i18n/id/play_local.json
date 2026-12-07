@@ -58,5 +58,7 @@
  "入力を始めていません": "Tidak ada permainan yang sedang dimasukkan",
  "最後まで入力済みです": "Permainan sudah dimasukkan seluruhnya",
  "そのタイルはもう残っていません": "Ubin jenis ini sudah habis",
- "このタイルは今の盤に置ける場所がありません": "Ubin ini tidak bisa diletakkan di mana pun di papan"
+ "このタイルは今の盤に置ける場所がありません": "Ubin ini tidak bisa diletakkan di mana pun di papan",
+ "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne tidak bisa berjalan di perangkat ini, jadi mulai sekarang Koedo-kun yang bermain",
+ "（この端末ではメモリが足りず使えません）": " (tidak tersedia di perangkat ini: memori tidak cukup)"
 }

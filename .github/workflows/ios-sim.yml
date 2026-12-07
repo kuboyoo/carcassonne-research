@@ -1,0 +1,32 @@
+name: ios-sim
+
+# iPhone シミュレーターの本物の Safari で、対戦ページをシャラクソンヌ相手に30手指してメモリを測る（scripts/ios_sim/run.sh）。
+# 2026-12-07 iPhone 16 で思考中に Safari がページを落とした（メモリ超過）。Linux の WebKit（ui-iphone）では WebGPU も
+# iOS のメモリの上限も再現できないための、実機にいちばん近い点検。公開リポジトリなので Mac のランナーは無料
+on:
+  pull_request:
+    paths: ["web/deep/**", "web/play_local.js", "web/play.html", "docs/deep/**", "scripts/build_play_page.py", "scripts/ios_sim/**", ".github/workflows/ios-sim.yml"]
+  workflow_dispatch:
+    inputs:
+      moves:
+        description: "指す手数"
+        default: "30"
+
+permissions:
+  contents: read
+
+jobs:
+  ios-sim:
+    runs-on: macos-26
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: "確認: iPhone シミュレーターの Safari でシャラクソンヌと指してメモリを測る"
+        run: bash scripts/ios_sim/run.sh "${{ inputs.moves || '30' }}" 1400
+      - name: "結果（メモリの推移・最後の画面）"
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ios-sim
+          path: ios-sim-out/
+          retention-days: 14

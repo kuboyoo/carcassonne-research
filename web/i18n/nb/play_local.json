@@ -58,5 +58,7 @@
  "入力を始めていません": "Ingen parti blir lagt inn",
  "最後まで入力済みです": "Partiet er allerede lagt inn helt",
  "そのタイルはもう残っていません": "Det er ingen brikker av denne typen igjen",
- "このタイルは今の盤に置ける場所がありません": "Denne brikken kan ikke legges noe sted på brettet"
+ "このタイルは今の盤に置ける場所がありません": "Denne brikken kan ikke legges noe sted på brettet",
+ "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne kunne ikke kjøre på denne enheten, så Koedo-kun spiller herfra",
+ "（この端末ではメモリが足りず使えません）": " (ikke tilgjengelig på denne enheten: for lite minne)"
 }

@@ -247,13 +247,15 @@
   #nextBox[hidden] { display:none; }
   body.over #btnNew { display:none; }  /* Spēle beigusies後は「次の対局」の欄から始める（「Citi iestatījumi」で同じ窓も開ける） */
   #nextBox .nrow { display:flex; gap:8px; }
-  #nextBox .nrow label { flex:1; margin:0; min-width:0; }
+  #nextBox .nrow label { flex:1; margin:0; min-width:0; overflow:hidden; }  /* Safari は選択欄の中の長い文字で label の中身が広がる（2026-12-07 ui-iphone） */
   #nextBox label.chk { margin-top:0; color:var(--ink); }
   #result .again { margin-top:8px; }
   #endDlg { width:760px; max-width:calc(100vw - 24px); max-height:calc(100dvh - 24px); padding:18px; overflow:auto; }
-  #endDlg[open] { display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:start; }
+  #endDlg[open] { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; align-items:start; }
   #endDlg #nextBox { order:0; }
   #endDlg .ecol { display:flex; flex-direction:column; gap:10px; min-width:0; }
+  /* Safari は select の幅を一番長い選択肢（強さの説明）に合わせ、窓が横にはみ出した（2026-12-07 ui-iphone） */
+  #endDlg .ecol > *, #endDlg select { min-width:0; max-width:100%; }
   #endClose { position:absolute; top:6px; right:6px; min-width:40px; min-height:40px; padding:0; background:transparent; border-color:transparent; font-size:18px; color:var(--muted); }
   #endHead { grid-column:1 / -1; padding-right:40px; }
   #endHead .verdict { display:block; font-size:24px; font-weight:700; }
@@ -341,7 +343,7 @@
 
   }
   @media (max-width: 760px) {
-    #endDlg[open] { grid-template-columns:1fr; width:calc(100vw - 16px); max-width:none; padding:14px 12px; gap:12px; }
+    #endDlg[open] { grid-template-columns:minmax(0,1fr); width:calc(100vw - 16px); max-width:none; padding:14px 12px; gap:12px; }
     #endHead .verdict { font-size:20px; } #endHead .sc { font-size:26px; }
     #btnEndOpen { padding:4px 10px; font-size:13px; }
     #btnRematchBar { display:none; }  /* スマホは帯が狭いので、Spēle beigusiesの窓と下のDarbības欄（#btnRematch）から */
@@ -430,7 +432,7 @@
 // 名前・メールは聞かず、盤の外の個Cilvēksの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"40e23f95"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"a941beed"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -756,9 +758,9 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <script src="play_features.js?v=9902783343"></script>
 <script src="tile_art.js?v=436151d265"></script>
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
-<script src="play_data.js?v=cee7a465f8"></script>
+<script src="play_data.js?v=f6bd8e55b5"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=c3bbdf026e"></script>
+<script src="play_local.js?v=2d6a64f275"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -1849,7 +1851,8 @@ function endClosed() { if (G && G.over && !G.replay) $("btnEndOpen").hidden = fa
 endDlg.addEventListener("close", endClosed);
 $("endClose").onclick = $("endBoard").onclick = () => { endDlg.close(); endClosed(); };
 $("btnEndOpen").onclick = () => { syncEnd(); endDlg.showModal(); $("btnEndOpen").hidden = true; };
-$("endReplay").onclick = () => { endDlg.close(); replayOpen(G.record, 0); window.scrollTo({ top: 0, behavior: "smooth" }); };
+// 盤までAtpakaļのは再生の盤ができてから（先に動かすと、Safari では盤を作り直す間に滑らかなスクロールが止まり、盤が画面の上に出ない）
+$("endReplay").onclick = () => { endDlg.close(); replayOpen(G.record, 0).then(() => window.scrollTo({ top: 0, behavior: "smooth" })); };
 function animateDiff(prev, next, sent) {
   const had = new Set(prev.board.map(b => keyOf(b.x, b.y)));
   const fresh = next.board.filter(b => !had.has(keyOf(b.x, b.y)));
@@ -2388,8 +2391,8 @@ function onResultClick(e) {
   const fbLink = e.target.closest && e.target.closest("#btnFeedback");
   if (fbLink) feedbackClick(e, fbLink);
   if (e.target.id === "btnKofiHide") { kofiClosed = recordId(G.record); $("endKofi").innerHTML = ""; }
-  if (e.target.id === "btnReplayThis") { replayOpen(G.record, 0); toBoard(); }
-  if (e.target.classList.contains("rvGo")) { if (endDlg.open) endDlg.close(); replayOpen(G.record, +e.target.dataset.ply); toBoard(); }
+  if (e.target.id === "btnReplayThis") replayOpen(G.record, 0).then(toBoard);
+  if (e.target.classList.contains("rvGo")) { if (endDlg.open) endDlg.close(); replayOpen(G.record, +e.target.dataset.ply).then(toBoard); }
   if (e.target.id === "btnLinkThis") copyReplayLink(G.record, e.target);
   if (e.target.id === "btnSaveRec") {
     const url = URL.createObjectURL(new Blob([recordJson() + "\n"], {type: "application/json"}));

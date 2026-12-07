@@ -58,5 +58,7 @@
  "入力を始めていません": "Es wird keine Partie eingegeben",
  "最後まで入力済みです": "Die Partie ist schon vollständig eingegeben",
  "そのタイルはもう残っていません": "Von dieser Karte ist keine mehr übrig",
- "このタイルは今の盤に置ける場所がありません": "Diese Karte kann nirgends auf dem Spielfeld angelegt werden"
+ "このタイルは今の盤に置ける場所がありません": "Diese Karte kann nirgends auf dem Spielfeld angelegt werden",
+ "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne konnte auf diesem Gerät nicht laufen, daher spielt ab jetzt Koedo-kun",
+ "（この端末ではメモリが足りず使えません）": " (auf diesem Gerät nicht verfügbar: zu wenig Speicher)"
 }

@@ -58,5 +58,7 @@
  "入力を始めていません": "Ühtegi mängu ei sisestata",
  "最後まで入力済みです": "Mäng on juba täielikult sisestatud",
  "そのタイルはもう残っていません": "Seda plaati pole enam järel",
- "このタイルは今の盤に置ける場所がありません": "Seda plaati ei saa laual kuhugi asetada"
+ "このタイルは今の盤に置ける場所がありません": "Seda plaati ei saa laual kuhugi asetada",
+ "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne ei saanud selles seadmes töötada, nii et edasi mängib Koedo-kun",
+ "（この端末ではメモリが足りず使えません）": " (pole selles seadmes saadaval: mälu ei jätku)"
 }

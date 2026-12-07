@@ -58,5 +58,7 @@
  "入力を始めていません": "Er wordt geen partij ingevoerd",
  "最後まで入力済みです": "De partij is al volledig ingevoerd",
  "そのタイルはもう残っていません": "Van deze tegel is er geen meer over",
- "このタイルは今の盤に置ける場所がありません": "Deze tegel past nergens op het bord"
+ "このタイルは今の盤に置ける場所がありません": "Deze tegel past nergens op het bord",
+ "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne kon niet op dit apparaat draaien, dus vanaf nu speelt Koedo-kun",
+ "（この端末ではメモリが足りず使えません）": " (niet beschikbaar op dit apparaat: te weinig geheugen)"
 }

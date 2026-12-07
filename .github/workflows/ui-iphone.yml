@@ -1,0 +1,37 @@
+name: ui-iphone
+
+# iPhone の Safari（WebKit・iPhone 16 の画面と UA）で対戦ページを点検する（scripts/ui_check.mjs --browser webkit）。
+# 2026-12-07「iPhone 16 だとエラーが多く動かない」が Chromium だけの ui 点検では見つからなかったための再発防止
+on:
+  pull_request:
+    paths: ["docs/**", "web/**", "scripts/ui_check.mjs", "scripts/build_*.py", ".github/workflows/ui-iphone.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ui-iphone:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: "準備: Playwright と WebKit"
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          for i in 1 2 3; do
+            sudo apt-get update -o Acquire::Retries=3 || true
+            if npx playwright install --with-deps webkit; then exit 0; fi
+            echo "::warning::Playwright の依存パッケージを入れられませんでした（${i}回目）"
+            sleep $((i * 20))
+          done
+          npx playwright install webkit
+      - name: "確認: iPhone 16（WebKit）で対戦ページ（日本語・英語）"
+        run: mkdir -p ui-shots && node scripts/ui_check.mjs --browser webkit --device "iPhone 16" --shots ui-shots play.html en/play.html
+      - name: "スクリーンショット"
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ui-iphone-shots
+          path: ui-shots/
+          retention-days: 7

@@ -58,5 +58,7 @@
  "入力を始めていません": "Mitään peliä ei syötetä",
  "最後まで入力済みです": "Peli on jo syötetty kokonaan",
  "そのタイルはもう残っていません": "Tätä laattaa ei ole enää jäljellä",
- "このタイルは今の盤に置ける場所がありません": "Tätä laattaa ei voi asettaa mihinkään pelialueelle"
+ "このタイルは今の盤に置ける場所がありません": "Tätä laattaa ei voi asettaa mihinkään pelialueelle",
+ "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne ei toiminut tällä laitteella, joten tästä eteenpäin pelaa Koedo-kun",
+ "（この端末ではメモリが足りず使えません）": " (ei käytettävissä tällä laitteella: muisti ei riitä)"
 }

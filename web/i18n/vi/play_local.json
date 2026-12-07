@@ -58,5 +58,7 @@
  "入力を始めていません": "Không có ván nào đang nhập",
  "最後まで入力済みです": "Ván đã được nhập hết",
  "そのタイルはもう残っていません": "Không còn mảnh loại này",
- "このタイルは今の盤に置ける場所がありません": "Không thể đặt mảnh này ở đâu trên bàn"
+ "このタイルは今の盤に置ける場所がありません": "Không thể đặt mảnh này ở đâu trên bàn",
+ "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne không chạy được trên thiết bị này, nên từ đây Koedo-kun sẽ chơi",
+ "（この端末ではメモリが足りず使えません）": " (không dùng được trên thiết bị này: không đủ bộ nhớ)"
 }

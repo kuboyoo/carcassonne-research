@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- 対戦ページ（play.html）を自動で指し、1手の時間と途中で落ちたかを調べる点検用のページ。
+     - CI: scripts/ios_sim/run.sh が iPhone シミュレーターの Safari で開き、進み具合を /log?… でサーバーのログに残す
+     - 実機: 公開ページの diag/selftest.html を iPhone などで開くと、結果を画面に出す（ログの送り先が無くても動く）
+     scripts/build_play_page.py が docs/diag/selftest.html に写す。同じサイトの iframe なので、中の G・sendMove などを呼べる -->
+<html lang="ja">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>対戦ページの動作点検</title>
+<style>
+  html,body{margin:0;height:100%;font:14px/1.5 system-ui,sans-serif;background:#15171c;color:#eee}
+  #wrap{display:flex;flex-direction:column;height:100%}
+  #out{padding:8px 12px;max-height:38%;overflow:auto;white-space:pre-wrap;border-bottom:1px solid #444}
+  iframe{border:0;width:100%;flex:1}
+</style>
+<div id="wrap"><div id="out">点検を始めます…（シャラクソンヌが使えればシャラクソンヌと、使えなければ小江戸くんと指します）</div><iframe id="f" src="../play.html" title="対戦ページ"></iframe></div>
+<script>
+const P = new URLSearchParams(location.search), MOVES = +(P.get("moves") || 30);
+const out = document.getElementById("out");
+const log = (k, v) => {
+  out.textContent += `\n${k}: ${v}`;
+  out.scrollTop = out.scrollHeight;
+  fetch(`../log?${k}=${encodeURIComponent(v)}&t=${Date.now()}`).catch(() => {});
+};
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+// 前回の点検の途中でページが落ちて開き直されたら、それを知らせる（Safari は落ちたページを自動で読み込み直す）
+const before = sessionStorage.getItem("selftest_running");
+if (before) log("reloaded", `前回は ${before} 手目の途中でページが落ちました`);
+(async () => {
+  const f = document.getElementById("f");
+  await new Promise(r => f.onload = r);
+  // play.html の let の変数（G など）は window に載らないので eval で読む
+  const w = f.contentWindow, ev = (x) => w.eval(x), $ = (id) => w.document.getElementById(id);
+  const until = async (fn, ms) => { const t0 = Date.now(); while (!fn()) { if (Date.now() - t0 > ms) throw new Error("timeout"); await sleep(200); } };
+  try {
+    w.addEventListener("error", (e) => log("error", e.message));
+    const gpu = !!(w.navigator.gpu && await w.navigator.gpu.requestAdapter());
+    log("gpu", gpu);
+    log("ua", w.navigator.userAgent + " cores=" + w.navigator.hardwareConcurrency);
+    if (gpu) { const a = await w.navigator.gpu.requestAdapter(); log("adapter", JSON.stringify({ info: a.info && { vendor: a.info.vendor, architecture: a.info.architecture }, maxBuffer: a.limits.maxBufferSize, maxStorage: a.limits.maxStorageBufferBindingSize })); }
+    await until(() => w.document.querySelector("#dlg[open]"), 30000);
+    const opt = w.document.querySelector('#fLevel option[value="deep"]');
+    const level = opt && !opt.disabled ? "deep" : "strong";
+    log("deep_option", opt ? (opt.disabled ? "disabled" : "enabled") : "none");
+    log("level", level);
+    $("fSeed").value = "5"; $("fSeat").value = "0"; $("fLevel").value = level; $("fCoach").checked = true;
+    w.document.querySelector("#dlg button.primary").click();
+    const b = $("btnRead"); if (b && !b.hidden) b.click();  // 勝率表示も出す（利用者の動画と同じ使い方）
+    const times = [];
+    for (let k = 0; k < MOVES; k++) {
+      sessionStorage.setItem("selftest_running", String(k));
+      const t0 = performance.now();
+      await until(() => ev("G && G.board && (G.over || myTurn())"), 180000);
+      const aiMs = Math.round(performance.now() - t0);
+      if (ev("G.over")) break;
+      if (k > 0) times.push(aiMs);
+      await sleep(1500);
+      log("move", `${k} ai_ms=${aiMs} level=${ev("lastForm && lastForm.level")} fallback=${/小江戸くんが指します/.test(w.document.body.innerText)}`);
+      ev(`(() => { const ps = G.placements, p = ps[(${k} * 7) % ps.length]; sendMove(p.x, p.y, p.v, null); })()`);
+    }
+    sessionStorage.removeItem("selftest_running");
+    times.sort((a, b) => a - b);
+    if (times.length) log("summary", `AIの手 ${times.length} 回: 中央 ${(times[times.length >> 1] / 1000).toFixed(1)}秒・最長 ${(times[times.length - 1] / 1000).toFixed(1)}秒`);
+    log("done", "ok");
+  } catch (e) { log("error", String(e && e.message || e)); log("done", "error"); }
+})();
+</script>
+</html>

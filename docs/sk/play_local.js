@@ -277,10 +277,37 @@
 
   // ---- シャラクソンヌ（docs/PLAY_DEEP.md） ---------------------------------------
   // AIの手だけを専用の Worker（deep/deep_worker.js。WASM の探索と WebGPU の網）で計算する。Worker は最初の手で作る
-  let deepOk = null, deepWorker = null, deepId = 0;
+  // deepBroken: この端末で一度動かせなかったら、開いている間は使わない（失敗のたびに 29MB の網を読み直し、エラーを出し続けないように）
+  let deepOk = null, deepWorker = null, deepId = 0, deepBroken = false;
+  // Worker から何も届かないまま DEEP_SILENT_MS たったら、止まったとみなして作り直す
+  // （iOS では GPU の処理が落ちても Worker にエラーが来ず、AIの手番のまま止まることがある）
+  const DEEP_SILENT_MS = 60000;
   const deepJobs = new Map();
   // この端末で動かせるか（Worker と WebGPU があるか）
+  // この端末では動かさない理由（null なら動かしてよい）。"memory": メモリが足りずブラウザごと落ちる端末。
+  // 2026-12-07 iPhone 16 で、シャラクソンヌの思考中に Safari がページを落として読み込み直した（利用者の動画で確認。
+  // 網と WebGPU で数百MB 使う。docs/PLAY_DEEP.md「メモリ」）。計算の途中でページが落ちたら（DEEP_BUSY が残ったまま
+  // 開き直されたら）、その端末ではしばらく使わない（落ちては読み込み直すのを繰り返さないように）
+  const DEEP_BUSY = "cc_deep_busy", DEEP_OFF = "cc_deep_off";
+  function deepBlocked() {
+    try {
+      const st = root.localStorage;
+      if (st.getItem(DEEP_BUSY)) { st.removeItem(DEEP_BUSY); st.setItem(DEEP_OFF, String(Date.now())); }
+      const off = Number(st.getItem(DEEP_OFF) || 0);
+      if (off && Date.now() - off < 14 * 864e5) return "memory";  // 2週間たったら（ブラウザが新しくなっているかもしれないので）また試す
+    } catch (err) { /* 保存できないブラウザでは見張らない */ }
+    return null;
+  }
+  const deepBlock = deepBlocked();
+  function markDeepBusy(on) {
+    try { if (on) root.localStorage.setItem(DEEP_BUSY, String(Date.now())); else root.localStorage.removeItem(DEEP_BUSY); } catch (err) { /* 同上 */ }
+  }
+  // 閉じる・移るのは落ちたのではないので消す（落ちたときは pagehide が来ない）
+  // 裏に回したときも消す（裏のタブは OS がメモリのために閉じることがあり、それは計算で落ちたのではない）
+  if (root.addEventListener) root.addEventListener("pagehide", () => markDeepBusy(false));
+  if (root.document && root.document.addEventListener) root.document.addEventListener("visibilitychange", () => markDeepBusy(root.document.visibilityState === "visible" && deepJobs.size > 0));
   function deepSupport() {
+    if (deepBroken || deepBlock) return Promise.resolve(false);
     if (!deepOk) deepOk = (async () => {
       try { return typeof Worker !== "undefined" && !!root.navigator.gpu && !!(await root.navigator.gpu.requestAdapter()); }
       catch (err) { return false; }
@@ -298,34 +325,44 @@
   // job.kind は "move"（AIの手）か "read"（局面の読み。下の「AIの読み」）。結果は deep_worker.js の result
   function deepCompute(job, retried = false) {
     return new Promise((resolve, reject) => {
+      if (deepBroken) return reject(new Error("disabled on this device"));
       if (!deepWorker) deepWorker = startDeepWorker(DATA.levels.deep.deep.base);
       const id = ++deepId;
+      if (!deepJobs.size) { deepWorker.heard = Date.now(); markDeepBusy(true); }
       deepJobs.set(id, { job, retried, resolve, reject });
       deepWorker.postMessage({ id, kind: job.kind, deck: job.deck, history: job.history, seed: job.seed, after: !!job.after, played: job.played || null });
     });
   }
   function startDeepWorker(base) {
     const w = new Worker(base + "deep_worker.js");
-    // 失敗したら（読み込めない・GPU のエラーなど）Worker を捨て、待っている手を新しい Worker でもう一度だけ計算する
+    w.heard = Date.now();  // 最後に Worker から届いた時刻（待つ手が無い間に頼んだときも、頼んだ時刻にする）
+    const watch = setInterval(() => { if (deepJobs.size && Date.now() - w.heard > DEEP_SILENT_MS) fail("timeout"); }, 5000);
+    // 失敗したら（読み込めない・GPU のエラーなど）Worker を捨て、待っている手を新しい Worker でもう一度だけ計算する。
+    // 2回目も失敗したら、この端末ではシャラクソンヌを使わない（呼び出し側が小江戸くんで出す）
     const fail = detail => {
       if (deepWorker !== w) return;
+      clearInterval(watch);
       if (typeof window !== "undefined" && window.bugNote) window.bugNote("deep", "deep_worker: " + detail);
       w.terminate();
       deepWorker = null;
       deepStatus({ stage: "ready" });
       const pend = Array.from(deepJobs.values());
       deepJobs.clear();
+      markDeepBusy(false);
+      if (pend.some(j => j.retried)) deepBroken = true;
       for (const j of pend) {
-        if (j.retried) j.reject(new Error("Sharakussonne sa nepodarilo spustiť: " + detail));
+        if (j.retried || deepBroken) j.reject(new Error("Sharakussonne sa nepodarilo spustiť: " + detail));
         else deepCompute(j.job, true).then(j.resolve, j.reject);
       }
     };
     w.onmessage = e => {
+      w.heard = Date.now();
       const j = deepJobs.get(e.data.id);
       if (!j) return;
       if (e.data.error) return fail(e.data.error);
       if (e.data.progress) return deepStatus(e.data.progress);
       deepJobs.delete(e.data.id);
+      if (!deepJobs.size) markDeepBusy(false);
       j.resolve(e.data.result);
     };
     w.onerror = e => fail(e.message || "worker");
@@ -365,6 +402,7 @@
   // 引いたタイルがどこにも置けないときの棋譜ログ（web/i18n/*/play_local.json に訳がある）
   const DISCARD_PREDRAW = "Kartičku potiahnutú vopred nemožno nikam priložiť, preto bola odložená a potiahnutá nová";
   const DISCARD_DRAW = "Potiahnutú kartičku nemožno nikam priložiť, preto bola odložená a potiahnutá nová";
+  const DEEP_FALLBACK = "Sharakussonne sa na tomto zariadení nepodarilo spustiť, preto odteraz hrá Koedo-kun";
   // 棋譜の手として通すか。合法手のほかに、2026-12-06 より前のページが置かせていた農民の手（同じタイルの別のlúkaを経て、
   // 盤を回り込んで農民のいるlúkaに繋がる。docs/RULES.md「検証の状況」）も通す: じかに接するlúkaには誰もいない農民
   function recordedMoveOk(S, cell, g, piece) {
@@ -437,7 +475,16 @@
       const S = this.S;
       if (S.sc[C.SC_OVER] || S.sc[C.SC_PL] === this.human_seat) return null;
       const ply = this.history.length;
-      return { ply, promise: compute({ kind: "move", deck: this.deck, history: this.history, level: this.level, seed: (this.seed * 2 + 1 - this.human_seat) * 1000 + ply }) };
+      const job = { kind: "move", deck: this.deck, history: this.history, level: this.level, seed: (this.seed * 2 + 1 - this.human_seat) * 1000 + ply };
+      // シャラクソンヌを動かせなかったら（iPhone などで WebGPU の計算に失敗した）、対局を止めずに小江戸くん（JS の「強い」）に替えて続ける。
+      // 棋譜の強さも替える（2026-12-07 iPhone 16 で「エラーが多く動かない」: 失敗のたびに画面にエラーが出て対局が止まっていた）
+      const promise = compute(job).catch(err => {
+        if (!DATA.levels[this.level].deep || !DATA.levels.strong) throw err;
+        if (this.level !== "strong") this.events.push({ player: 1 - this.human_seat, text: DEEP_FALLBACK });
+        this.level = "strong";
+        return compute({ ...job, level: "strong" });
+      });
+      return { ply, promise };
     }
 
     // 待った: 直前の自分の手（とそれに続くAIの手）を取り消す。局面は山札と着手列から作り直す
@@ -780,7 +827,11 @@
   // このブラウザに残した途中の対局を読み込む（AIの手番で閉じられていたら、AIの手を進める）
   async function loadLive() {
     let g = restoreLive();
-    if (g && DATA.levels[g.level].deep && !(await deepSupport())) g = null;  // シャラクソンヌを動かせない端末では続けられない
+    // シャラクソンヌを動かせない端末（途中で落ちた端末を含む）では、途中の対局を小江戸くんで続ける
+    if (g && DATA.levels[g.level].deep && DATA.levels.strong && !(await deepSupport())) {
+      g.level = "strong";
+      g.events.push({ player: 1 - g.human_seat, text: DEEP_FALLBACK });
+    } else if (g && DATA.levels[g.level].deep && !(await deepSupport())) g = null;
     if (g && !g.S.sc[C.SC_OVER] && g.S.sc[C.SC_PL] !== g.human_seat) { await g.advanceAi(); saveLive(g); }
     return g;
   }
@@ -873,7 +924,7 @@
       for (const [k, v] of Object.entries(DATA.levels)) levels[k] = v.label;
       // unavailable: この端末では選べない強さと、選択肢に添える理由
       const unavailable = {};
-      if (DATA.levels.deep && !(await deepSupport())) unavailable.deep = " (na tomto zariadení nie je dostupná: potrebuje WebGPU)";
+      if (DATA.levels.deep && !(await deepSupport())) unavailable.deep = deepBlock ? " (na tomto zariadení nie je dostupná: nedostatok pamäte)" : " (na tomto zariadení nie je dostupná: potrebuje WebGPU)";
       return { tiles: LIB, levels, unavailable };
     }
     if (path === "/api/state") {
@@ -882,6 +933,11 @@
     }
     if (path === "/api/new") {
       if (!DATA.levels[body.level]) throw new Error("Neznáma sila");
+      // 開いている間に一度動かせなかったなら、次の対局も止めずに小江戸くんで始める（同じ設定で再戦したとき）
+      const fellBack = DATA.levels[body.level].deep && (deepBroken || deepBlock) && DATA.levels.strong;
+      if (DATA.levels[body.level].deep && !fellBack && !(await deepSupport())) throw new Error("Sharakussonne nie je na tomto zariadení dostupná (potrebuje WebGPU)");
+      game = new LocalGame(Number(body.seed), Number(body.human_seat), fellBack ? "strong" : body.level, String(body.name || "").slice(0, 40), !!body.coach, Array.isArray(body.deck) ? body.deck : null);
+      if (fellBack) game.events.push({ player: 1 - game.human_seat, text: DEEP_FALLBACK });
       if (DATA.levels[body.level].deep && !(await deepSupport())) throw new Error("Sharakussonne nie je na tomto zariadení dostupná (potrebuje WebGPU)");
       editBack = null;
       game = new LocalGame(Number(body.seed), Number(body.human_seat), body.level, String(body.name || "").slice(0, 40), !!body.coach, Array.isArray(body.deck) ? body.deck : null);

@@ -58,5 +58,7 @@
  "入力を始めていません": "Aucune partie en cours de saisie",
  "最後まで入力済みです": "La partie est déjà entièrement saisie",
  "そのタイルはもう残っていません": "Il ne reste plus de tuile de ce type",
- "このタイルは今の盤に置ける場所がありません": "Cette tuile ne peut être posée nulle part sur le plateau"
+ "このタイルは今の盤に置ける場所がありません": "Cette tuile ne peut être posée nulle part sur le plateau",
+ "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne n’a pas pu fonctionner sur cet appareil, Koedo-kun joue donc à partir d’ici",
+ "（この端末ではメモリが足りず使えません）": " (indisponible sur cet appareil : mémoire insuffisante)"
 }

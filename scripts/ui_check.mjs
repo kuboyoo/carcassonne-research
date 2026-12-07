@@ -49,7 +49,7 @@ function loadPlaywright() {
   process.exit(2);
 }
 
-const VIEWPORTS = [
+let VIEWPORTS = [
   { name: "mobile", width: 390, height: 844, isMobile: true, hasTouch: true },
   { name: "pc", width: 1280, height: 800, isMobile: false, hasTouch: false },
 ];
@@ -89,7 +89,7 @@ function listPages(prefix) {
     for (const e of fs.readdirSync(path.join(DOCS, prefix, rel), { withFileTypes: true })) {
       const r = rel + e.name;
       if (e.isDirectory()) {
-        if (!LANG_DIRS.includes(r) && r !== "human_games" && r !== "results" && r !== "share") walk(r + "/");
+        if (!LANG_DIRS.includes(r) && r !== "human_games" && r !== "results" && r !== "share" && r !== "diag") walk(r + "/");
       } else if (e.name.endsWith(".html")) {
         const text = fs.readFileSync(path.join(DOCS, prefix, r), "utf8");
         if (!text.includes('http-equiv="refresh"')) out.push(prefix + r);
@@ -343,6 +343,55 @@ async function exercisePlay(page, shotDir, vpName, moveProblems = []) {
 //   - 案内文の行数が変わるたびに盤が上下に動く（押そうとしたマスが指の下からずれる）／案内文が切れる
 //   - 読み込み直す（スマホでアプリを切り替えるとよく起きる）と、途中の対局が消える
 const MID_TURNS = 24;
+// シャラクソンヌ（WebGPU の網）を動かせない端末でも対局が止まらない（2026-12-07 iPhone 16 で「エラーが多く動かない」）。
+// 画面では WebGPU があるように見せ、Worker の中では失敗させる（iOS の Safari で起きたことの再現）。
+// AIの手は小江戸くんで出て、エラーの窓（alert）は出ず、棋譜の欄に替えたことの1行が出る
+async function exerciseDeepFallback(browser, base, file) {
+  const problems = [];
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, locale: localeOf(file) });
+  await ctx.addInitScript(() => {
+    Object.defineProperty(navigator, "gpu", { configurable: true, value: { requestAdapter: async () => ({}) } });
+  });
+  await ctx.route(/\/deep\/deep_worker\.js$/, (r) =>
+    r.fulfill({ contentType: "text/javascript", body: 'self.onmessage = (e) => self.postMessage({ id: e.data.id, error: "WebGPU is not available in the worker" });' }));
+  const page = await ctx.newPage();
+  page.on("pageerror", (e) => problems.push(`スクリプトエラー: ${String(e).slice(0, 160)}`));
+  page.on("dialog", (d) => { problems.push(`エラーの窓が出た: ${d.message().slice(0, 120)}`); d.dismiss().catch(() => {}); });
+  await page.goto(base + file, { waitUntil: "load" });
+  await page.waitForSelector("#dlg[open]");
+  const hasDeep = await page.evaluate(() => { const o = $("fLevel").querySelector('option[value="deep"]'); return !!o && !o.disabled; });
+  if (!hasDeep) { await ctx.close(); return problems; }  // シャラクソンヌの無い版
+  await page.evaluate(() => { $("fSeed").value = "3"; $("fSeat").value = "1"; $("fLevel").value = "deep"; $("fCoach").checked = true; });
+  await page.locator("#dlg button.primary").click();
+  for (let t = 0; t < 2; t++) {
+    try {
+      await page.waitForFunction(() => G && G.board && (G.over || myTurn()), null, { timeout: 60000 });
+    } catch {
+      problems.push(`シャラクソンヌが動かないとき、AIの${t + 1}手目が出ず対局が止まる`);
+      break;
+    }
+    await page.evaluate(() => { const p = G.placements[0]; sendMove(p.x, p.y, p.v, null); });
+  }
+  const log = await page.evaluate(() => document.body.innerText);
+  if (!/小江戸くんが指します|Koedo-kun plays from here/.test(log)) problems.push("シャラクソンヌから小江戸くんに替えたことが棋譜の欄に出ない");
+  await ctx.close();
+  // 前回シャラクソンヌの計算中にページが落ちた端末（cc_deep_busy が残っている）では、シャラクソンヌを選べない（WebGPU があっても）
+  for (const [what, opts, init] of [
+    ["前回計算中に落ちた端末", {}, () => { if (!sessionStorage.getItem("x")) { sessionStorage.setItem("x", "1"); localStorage.setItem("cc_deep_busy", "1"); } }],
+  ]) {
+    const c = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, locale: localeOf(file), ...opts });
+    await c.addInitScript(() => Object.defineProperty(navigator, "gpu", { configurable: true, value: { requestAdapter: async () => ({}) } }));
+    await c.addInitScript(init);
+    const p = await c.newPage();
+    await p.goto(base + file, { waitUntil: "load" });
+    await p.waitForSelector("#dlg[open]");
+    const off = await p.evaluate(() => { const o = $("fLevel").querySelector('option[value="deep"]'); return !o || o.disabled; });
+    if (!off) problems.push(`${what}でシャラクソンヌを選べてしまう（メモリが足りずブラウザが落ちる）`);
+    await c.close();
+  }
+  return problems;
+}
+
 async function exerciseMidGame(browser, base, file) {
   const problems = [];
   const ctx = await browser.newContext({
@@ -512,7 +561,25 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
     if (!k || !k.offsetParent) return "rec";
     if (!document.querySelector('#recPop .alt a[href*="terms"]')) return "terms";
     if (innerHeight >= 700 && !inView(k)) return "recout";
-    if (d.scrollWidth > d.clientWidth + 1) return "wide";
+    if (d.scrollWidth > d.clientWidth + 1) {
+      // どの部品がはみ出しているかも書く（Safari だけで起きたときに、手元で開けなくても直せるように）
+      const dr = d.getBoundingClientRect().right;
+      const over = [...d.querySelectorAll("*")].filter((el) => el.getBoundingClientRect().right > dr + 1 && el.getClientRects().length)
+        .slice(0, 3).map((el) => `${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""}${el.className && typeof el.className === "string" ? "." + el.className.split(" ")[0] : ""} ${Math.round(el.getBoundingClientRect().width)}px`);
+      // 部品の箱は収まっていて文字だけがはみ出すこともあるので、文字も調べる
+      const tw = document.createTreeWalker(d, NodeFilter.SHOW_TEXT);
+      for (let n; (n = tw.nextNode()) && over.length < 4;) {
+        const r = document.createRange(); r.selectNodeContents(n);
+        const b = r.getBoundingClientRect();
+        if (b.width && b.right > dr + 1) over.push(`文字「${n.textContent.trim().slice(0, 24)}」(${n.parentElement.tagName.toLowerCase()}${n.parentElement.id ? "#" + n.parentElement.id : ""}) ${Math.round(b.width)}px`);
+      }
+      const kids = [...d.children].map((el) => `${el.id || el.tagName.toLowerCase()}:${el.scrollWidth}/${Math.round(el.getBoundingClientRect().width)}`).join(" ");
+      // 中身が自分の幅より広い部品のうち、いちばん内側のもの（どこで広がっているか）
+      const wideEls = [...d.querySelectorAll("*")].filter((el) => el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0);
+      const inner = wideEls.filter((el) => !wideEls.some((o) => o !== el && el.contains(o))).slice(0, 3)
+        .map((el) => `${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""}${typeof el.className === "string" && el.className ? "." + el.className.split(" ")[0] : ""}:${el.scrollWidth}/${el.clientWidth} [${[...el.children].map((c) => `${c.tagName.toLowerCase()}${c.id ? "#" + c.id : ""} ${Math.round(c.getBoundingClientRect().width)}`).slice(0, 6).join(", ")}]`);
+      return `wide ${d.scrollWidth}/${d.clientWidth} ${over.join(", ")} [${kids}] 内側: ${inner.join(" ; ")}`;
+    }
     return "ok";
   });
   let endPos = await endAt();
@@ -526,7 +593,7 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
   }
   const endMsg = { closed: "終局しても終局の窓が開かない", next: "終局の窓で「この設定で始める」が画面の外", rec: "終局の窓に棋譜を送るボタンが無い",
     terms: "棋譜を送る欄に、公開されること・規約の案内が無い", recout: "終局の窓で棋譜を送るボタンが画面の外（スクロールしないと見えない）", wide: "終局の窓が横にはみ出す" };
-  if (endPos !== "ok") problems.push(`${endMsg[endPos.split(" ")[0]] || endPos}（${endPos}）`);
+  if (endPos !== "ok") problems.push(`${endMsg[endPos.split(" ")[0]] || endMsg[endPos.split(/[ @]/)[0]] || endPos}（${endPos}）`);
   // 同じ山札で席替え再戦は、終局の窓に説明つきで見える（2026-12 satou「いい機能なのに気づいていない人もいそう」）
   if (await page.evaluate(() => $("endDlg").open) && !(await page.locator("#endRematch").isVisible())) problems.push("終局の窓に「同じ山札で席替え再戦」が出ない");
   // 終局の窓にも「Xでシェア」（右の結果欄と同じ投稿リンク。bragButtons を使い回す）
@@ -851,7 +918,9 @@ async function exerciseBugReport(browser, base, file, isMobile, shotDir = null) 
   });
   await page.goto(base + file, { waitUntil: "load" });
   if (await page.locator("#bugBar").count()) problems.push("エラーが無いのに不具合の帯が出ている");
-  await page.evaluate(() => setTimeout(() => { throw new Error("ui_check bug probe"); }, 0));
+  // ページのスクリプトのエラーとして起こす（Playwright の evaluate の中で投げると、WebKit ではファイル名が別物になり、
+  // ページのものと数えられない。Safari の実際のエラーはページのファイル名で届く）
+  await page.addScriptTag({ content: 'setTimeout(() => { throw new Error("ui_check bug probe"); }, 0);' });
   const bar = page.locator("#bugBar");
   await bar.waitFor({ timeout: 3000 }).catch(() => problems.push("エラーのあとに「不具合を送る」の帯が出ない"));
   if (!problems.length) {
@@ -909,20 +978,30 @@ async function main() {
         ]
   ).filter((_, i) => i % shardN === shardK);
 
-  const { chromium } = loadPlaywright();
+  const pw = loadPlaywright();
+  // --browser webkit --device "iPhone 16": iPhone の Safari と同じ WebKit・画面・UA で点検する（CI の ui-iphone ジョブ）。
+  // 2026-12-07「iPhone 16 だとエラーが多く対戦ページが動かない」は Chromium だけの点検では見つからなかった
+  const engine = args.includes("--browser") ? args[args.indexOf("--browser") + 1] : "chromium";
+  const deviceName = args.includes("--device") ? args[args.indexOf("--device") + 1] : null;
+  if (deviceName) {
+    const d = pw.devices[deviceName] || pw.devices[deviceName.replace(/16/, "15")];
+    if (!d) throw new Error(`Playwright に端末 ${deviceName} がありません`);
+    const { defaultBrowserType, ...opts } = d;
+    VIEWPORTS = [{ name: deviceName.replace(/\s+/g, ""), width: d.viewport.width, height: d.viewport.height, isMobile: true, hasTouch: true, device: opts }];
+  }
   if (args.includes("--probe")) {
     // Playwright と Chromium が使えるかだけ確かめる（tests/test_ui.py が使う）
-    const b = await chromium.launch();
+    const b = await pw[engine].launch();
     await b.close();
     return;
   }
-  const browser = await chromium.launch();
+  const browser = await pw[engine].launch();
   const server = await serve();
   const base = `http://127.0.0.1:${server.address().port}/`;
   let failed = 0;
 
   // 言語の自動切り替え（初めて来た人。選んだ言語は localStorage に覚える）
-  for (const [locale, from, to] of !firstShard ? [] : [
+  for (const [locale, from, to] of !firstShard || deviceName ? [] : [
     ["en-US", "", "en/"],
     ["en-US", "learn/rules.html", "en/learn/rules.html"],
     ["ja-JP", "en/learn/quiz.html", "learn/quiz.html"],
@@ -964,7 +1043,7 @@ async function main() {
     const ctxs = {};
     const ctxFor = async (locale) => {
       if (ctxs[locale]) return ctxs[locale];
-      const c = await browser.newContext({
+      const c = await browser.newContext(vp.device ? { ...vp.device, deviceScaleFactor: 1, locale } : {
         viewport: { width: vp.width, height: vp.height },
         isMobile: vp.isMobile,
         hasTouch: vp.hasTouch,
@@ -1039,6 +1118,10 @@ async function main() {
         console.log(`${mid.length ? "✗" : "✓"} ${file} 対局の途中 ${MID_TURNS}手 [iPhone SE 320px]`);
         for (const e of mid) console.log(`    ✗ ${e}`);
         failed += mid.length ? 1 : 0;
+        const fb = await exerciseDeepFallback(browser, base, file);
+        console.log(`${fb.length ? "✗" : "✓"} ${file} シャラクソンヌを動かせない端末でも対局が続く [スマホ 390px]`);
+        for (const e of fb) console.log(`    ✗ ${e}`);
+        failed += fb.length ? 1 : 0;
         const ed = await exerciseEditGame(browser, base, file, shotDir);
         console.log(`${ed.length ? "✗" : "✓"} ${file} 対局の入力 [スマホ 390px]`);
         for (const e of ed) console.log(`    ✗ ${e}`);
