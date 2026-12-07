@@ -1,23 +1,23 @@
 {
  "summary": {
   "deep": {
-   "games": 38,
-   "human_wins": 9,
+   "games": 44,
+   "human_wins": 10,
    "draws": 1,
    "win": {
-    "luck": 65.8,
-    "skill": -22.5,
-    "human_moves": -20.7,
-    "ai_moves": -1.8
+    "luck": 65.2,
+    "skill": -22.2,
+    "human_moves": -20.5,
+    "ai_moves": -1.7
    },
    "loss": {
-    "luck": -13.9,
-    "skill": -35.7,
-    "human_moves": -33.5,
-    "ai_moves": -2.2
+    "luck": -12.4,
+    "skill": -36.6,
+    "human_moves": -35.3,
+    "ai_moves": -1.3
    },
    "win_kinds": {
-    "luck": 9,
+    "luck": 10,
     "skill": 1
    },
    "win_after_ai_80": 2,
@@ -25,7 +25,7 @@
    "turned_loss": 12
   },
   "strong_standard": {
-   "games": 56,
+   "games": 58,
    "human_wins": 29,
    "draws": 2,
    "win": {
@@ -35,10 +35,10 @@
     "ai_moves": 76.9
    },
    "loss": {
-    "luck": -6.8,
-    "skill": -45.0,
-    "human_moves": -112.0,
-    "ai_moves": 67.0
+    "luck": -7.2,
+    "skill": -44.6,
+    "human_moves": -108.7,
+    "ai_moves": 64.1
    },
    "win_kinds": {
     "luck": 22,
@@ -46,7 +46,7 @@
    },
    "win_after_ai_80": 6,
    "turned_win": 41,
-   "turned_loss": 14
+   "turned_loss": 13
   }
  },
  "patterns": {
@@ -4084,6 +4084,175 @@
     {
      "ply": 26,
      "pp": 15.9
+    }
+   ],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "0fb4eb04d4413ce5",
+   "ai": "gen1726",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": -28,
+   "start": 51.8,
+   "luck": -16.2,
+   "human_moves": -54.9,
+   "ai_moves": 19.3,
+   "skill": -35.6,
+   "doubt": 1,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "6388ee995f5e5154",
+   "ai": "e12-h384-060000",
+   "level": "deep",
+   "human_seat": 1,
+   "margin": -30,
+   "start": 47.2,
+   "luck": -12.9,
+   "human_moves": -67.0,
+   "ai_moves": 32.7,
+   "skill": -34.3,
+   "doubt": 0,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [
+    {
+     "ply": 15,
+     "pp": -17.2
+    }
+   ],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "f1e14c7f09aff7f4",
+   "ai": "gen1726",
+   "level": "standard",
+   "human_seat": 0,
+   "margin": -30,
+   "start": 51.8,
+   "luck": -8.7,
+   "human_moves": -80.2,
+   "ai_moves": 37.2,
+   "skill": -43.1,
+   "doubt": 3,
+   "turned": 0,
+   "ai_big": [
+    {
+     "ply": 22,
+     "pp": 13.9
+    }
+   ],
+   "luck_big": [],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "aff1be3f9c390e50",
+   "ai": "e12-h384-060000",
+   "level": "deep",
+   "human_seat": 0,
+   "margin": 22,
+   "start": 60.3,
+   "luck": 59.0,
+   "human_moves": -18.6,
+   "ai_moves": -0.7,
+   "skill": -19.2,
+   "doubt": 0,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [],
+   "peak_ai": 53.5,
+   "swings": []
+  },
+  {
+   "gid": "00d3dcef40bbcbf5",
+   "ai": "e12-h384-060000",
+   "level": "deep",
+   "human_seat": 1,
+   "margin": -3,
+   "start": 47.2,
+   "luck": 19.4,
+   "human_moves": -53.6,
+   "ai_moves": -13.0,
+   "skill": -66.6,
+   "doubt": 4,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [
+    {
+     "ply": 49,
+     "pp": -21.4
+    },
+    {
+     "ply": 65,
+     "pp": -17.7
+    },
+    {
+     "ply": 67,
+     "pp": -22.9
+    }
+   ],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "2cd54253f5a90064",
+   "ai": "e12-h384-060000",
+   "level": "deep",
+   "human_seat": 1,
+   "margin": -34,
+   "start": 39.3,
+   "luck": 8.9,
+   "human_moves": -31.8,
+   "ai_moves": -16.4,
+   "skill": -48.2,
+   "doubt": 1,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "2fb9ef3e62704897",
+   "ai": "e12-h384-060000",
+   "level": "deep",
+   "human_seat": 1,
+   "margin": -12,
+   "start": 41.0,
+   "luck": -24.5,
+   "human_moves": 0.1,
+   "ai_moves": -16.7,
+   "skill": -16.6,
+   "doubt": 0,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "eb439d3058146252",
+   "ai": "e12-h384-060000",
+   "level": "deep",
+   "human_seat": 0,
+   "margin": -23,
+   "start": 51.7,
+   "luck": -11.1,
+   "human_moves": -73.3,
+   "ai_moves": 32.6,
+   "skill": -40.7,
+   "doubt": 2,
+   "turned": 1,
+   "ai_big": [],
+   "luck_big": [
+    {
+     "ply": 33,
+     "pp": 15.6
+    },
+    {
+     "ply": 42,
+     "pp": -36.0
     }
    ],
    "peak_ai": 100.0
