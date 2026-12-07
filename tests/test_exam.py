@@ -156,3 +156,14 @@ def test_intro_video_is_shown_only_after_it_goes_public():
     )
     assert exam.parse_time(v["from"]) >= exam.parse_time(EXAM["open"])
     assert "EX.video.from" in exam.TEMPLATE.read_text(encoding="utf-8")
+
+
+def test_answers_are_sent_inside_the_page():
+    """答えはページの中で formResponse へ直接送る。フォームを開いただけで「送りました」にしない（2026-12-07 の不具合）。"""
+    src = (ROOT / "web" / "exam_template.html").read_text(encoding="utf-8")
+    send = src[src.index('const send = $("btnSend")') : src.index("function renderProgress()")]
+    assert "/formResponse" in send and 'mode: "no-cors"' in send
+    assert "window.open" not in send
+    # 送信済みにするのは POST が届いたあと（then の中）だけ
+    assert send.count("st.sent = true") == 1
+    assert "submitForm(body).then(() => { st.sent = true;" in send

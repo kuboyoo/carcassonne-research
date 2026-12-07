@@ -785,6 +785,10 @@ function renderSummary() {
       <p>${me ? `全国 ${RES.count}人中 <b>${me.rank}位</b>。` : ""}平均 ${RES.mean}点。</p></div>`;
   } else if (locked()) {
     body = `<p class="sent">${st.sent ? "答えを送りました。結果発表をお待ちください。" : "受付の時間外です。"}</p>`;
+    // 前の版は Google フォームを開くだけで「送りました」にしていた。フォームで「送信」を押し忘れた人のために、同じ答えをもう一度送れる
+    // （採点は1人につき最初の1回だけ数えるので、届いていた人が押しても変わらない）
+    if (phase === "open" && st.sent && st.via !== "post") body += `<p class="note" id="sendNote">Google フォームで「送信」を押したか分からないときは、ここから同じ答えをもう一度送れます（2回目は数えません）。</p>
+      <div class="row"><button class="btn" id="btnSend">同じ答えをもう一度送る</button></div>`;
   } else {
     const name = cleanHandle(localStorage.getItem(HANDLE_KEY) || "");
     body = `<p>${left ? `まだ答えていない問題が <b>${left}問</b> あります（未回答は0点）。` : "全部答えました。送る前に見直せます。"}</p>
@@ -792,7 +796,7 @@ function renderSummary() {
         <input id="examName" maxlength="${HANDLE_MAX * 2}" autocomplete="nickname" value="${esc(name)}" placeholder="空欄なら（匿名）">
         <span class="note" id="examNameNote">全国順位に名前と点数が載ります。本名・メールアドレス・SNSのIDは入れないでください。</span></label>
       <div class="row"><button class="btn primary" id="btnSend">規約に同意して送る（アカウント不要）</button></div>
-      <p class="note">Google フォームが開くので、そこで「送信」を押してください。送れるのは1回だけです。答えはAIの研究にも使います（<a href="https://satou-aaaaa.github.io/carcassonne-research/terms.html">規約</a>）。</p>`;
+      <p class="note" id="sendNote">このページの中で Google フォームに送ります（開き直す必要はありません）。送れるのは1回だけです。答えはAIの研究にも使います（<a href="https://satou-aaaaa.github.io/carcassonne-research/terms.html">規約</a>）。</p>`;
   }
   $("card").innerHTML = `<div class="eyebrow">まとめ</div><h2>${esc(EX.title)}</h2>${body}<div class="sumlist">${cells}</div>
     ${phase === "results" ? rankHtml() : ""}`;
@@ -807,12 +811,25 @@ function renderSummary() {
   };
   const send = $("btnSend");
   if (send) send.onclick = () => {
-    const raw = cleanHandle(inp.value), name = handleProblem(raw) ? "" : raw;
+    const raw = cleanHandle(inp ? inp.value : localStorage.getItem(HANDLE_KEY) || ""), name = handleProblem(raw) ? "" : raw;
     try { localStorage.setItem(HANDLE_KEY, raw); } catch (e) {}
     const body = JSON.stringify({exam: EX.id, client: st.client, name, answers});
-    window.open(`${DATA.form.url}?usp=pp_url&${DATA.form.entry}=${encodeURIComponent(body)}`, "_blank", "noopener");
-    st.sent = true; save(); render();
+    send.disabled = true; send.textContent = "送っています…";
+    submitForm(body).then(() => { st.sent = true; st.via = "post"; save(); render(); }, () => {
+      // 送れなかったときだけ、Google フォームを開いて自分で送ってもらう（その場合も送信済みにはしない）
+      send.disabled = false; send.textContent = "もう一度送る";
+      $("sendNote").innerHTML = `送れませんでした。通信を確かめてもう一度押すか、<a href="${esc(formUrl(body))}" target="_blank" rel="noopener">Google フォームを開いて「送信」</a>を押してください。`;
+    });
   };
+}
+// Google フォームの formResponse へ直接 POST する（アカウント不要・ページを離れない）。
+// 返事は別ドメインなので中身は読めない（no-cors）。届けば成功、通信が切れていれば失敗になる。
+function formUrl(body) { return `${DATA.form.url}?usp=pp_url&${DATA.form.entry}=${encodeURIComponent(body)}`; }
+function submitForm(body) {
+  const url = DATA.form.url.replace(/\/viewform.*$/, "/formResponse");
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
+  return fetch(url, {method: "POST", mode: "no-cors", signal: ctl.signal,
+    body: new URLSearchParams({[DATA.form.entry]: body})}).finally(() => clearTimeout(timer));
 }
 function renderProgress() {
   const nav = $("progress"); nav.innerHTML = "";
