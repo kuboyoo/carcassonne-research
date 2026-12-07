@@ -361,5 +361,8 @@
  "${sideName(G.player)}の番: 引いたタイルを一覧から選んでください": "Tocca a ${sideName(G.player)}: scegli la tessera pescata dall’elenco",
  "${sideName(G.player)}の番: 緑のマスを押してタイルを置きます（「ヒント」でAIならどこか）": "Tocca a ${sideName(G.player)}: tocca una casella verde per piazzare la tessera («Suggerimento» mostra la scelta dell’IA)",
  "このタイルを引いた": "È stata pescata questa tessera",
- "もう一度押すと消えます": "Premi di nuovo per cancellare"
+ "もう一度押すと消えます": "Premi di nuovo per cancellare",
+ "▼ ${op}有利": "▼ ${op} in vantaggio",
+ "${op}が取りそう": "${op} probabile",
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})"
 }

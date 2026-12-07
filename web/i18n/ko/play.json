@@ -361,5 +361,8 @@
  "${sideName(G.player)}の番: 引いたタイルを一覧から選んでください": "${sideName(G.player)} 차례: 목록에서 뽑은 타일을 고르세요",
  "${sideName(G.player)}の番: 緑のマスを押してタイルを置きます（「ヒント」でAIならどこか）": "${sideName(G.player)} 차례: 초록 칸을 눌러 타일을 놓으세요 (‘힌트’로 AI의 선택)",
  "このタイルを引いた": "이 타일을 뽑았음",
- "もう一度押すと消えます": "한 번 더 누르면 지워집니다"
+ "もう一度押すと消えます": "한 번 더 누르면 지워집니다",
+ "▼ ${op}有利": "▼ ${op} 우세",
+ "${op}が取りそう": "${op} 우세",
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})"
 }

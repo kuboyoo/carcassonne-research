@@ -449,6 +449,13 @@ async function exerciseEditGame(browser, base, file, shotDir = null) {
     if (await page.evaluate((p0) => G.player === p0, st.player)) problems.push(`${k + 1}手目: 置いたあと手番が替わらない`);
   }
   if (shotDir) await page.screenshot({ path: path.join(shotDir, "play_edit_mobile.png") });
+  // 読みの欄の相手側の呼び名: 入力中は先手・後手で、「AI有利」「AIが取りそう」と出さない（12/8 の見落とし）
+  const rd = await page.evaluate(() => {
+    try { renderRead(); } catch (e) { return { err: String(e).slice(0, 120) }; }
+    return { me: sideName(G.human_seat), op: sideName(1 - G.human_seat), dn: $("readDn").textContent, up: $("readUp").textContent };
+  });
+  if (rd.err) problems.push(`入力中に読みの欄を描けない: ${rd.err}`);
+  else if (!rd.up.includes(rd.me) || !rd.dn.includes(rd.op)) problems.push(`入力中の読みのグラフの札が先手・後手になっていない（「${rd.up}」「${rd.dn}」）`);
   await page.click("#edReview");
   await page.waitForSelector("#replayBar:not([hidden])", { timeout: 15000 }).catch(() => problems.push("「振り返る」で再生が開かない"));
   await page.click("#rpClose");

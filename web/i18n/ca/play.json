@@ -361,5 +361,8 @@
  "${sideName(G.player)}の番: 引いたタイルを一覧から選んでください": "Torn de ${sideName(G.player)}: tria de la llista la peça treta",
  "${sideName(G.player)}の番: 緑のマスを押してタイルを置きます（「ヒント」でAIならどこか）": "Torn de ${sideName(G.player)}: toca una casella verda per col·locar la peça («Pista» mostra l’elecció de la IA)",
  "このタイルを引いた": "S’ha tret aquesta peça",
- "もう一度押すと消えます": "Torna a prémer per esborrar"
+ "もう一度押すと消えます": "Torna a prémer per esborrar",
+ "▼ ${op}有利": "▼ ${op} al davant",
+ "${op}が取りそう": "Probable ${op}",
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})"
 }

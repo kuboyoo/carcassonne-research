@@ -361,5 +361,8 @@
  "${sideName(G.player)}の番: 引いたタイルを一覧から選んでください": "輪到${sideName(G.player)}：請從列表中選擇抽到的板塊",
  "${sideName(G.player)}の番: 緑のマスを押してタイルを置きます（「ヒント」でAIならどこか）": "輪到${sideName(G.player)}：點擊綠色格子放置板塊（「提示」顯示 AI 的選擇）",
  "このタイルを引いた": "抽到了這個板塊",
- "もう一度押すと消えます": "再按一次即清除"
+ "もう一度押すと消えます": "再按一次即清除",
+ "▼ ${op}有利": "▼ ${op}領先",
+ "${op}が取りそう": "${op}可能拿下",
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）"
 }

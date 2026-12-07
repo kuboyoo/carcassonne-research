@@ -361,5 +361,8 @@
  "${sideName(G.player)}の番: 引いたタイルを一覧から選んでください": "Na potezu je ${sideName(G.player)}: odaberi s popisa izvučenu pločicu",
  "${sideName(G.player)}の番: 緑のマスを押してタイルを置きます（「ヒント」でAIならどこか）": "Na potezu je ${sideName(G.player)}: dodirni zeleno polje da postaviš pločicu („Savjet” pokazuje izbor AI-ja)",
  "このタイルを引いた": "Izvučena je ova pločica",
- "もう一度押すと消えます": "Pritisni ponovno za brisanje"
+ "もう一度押すと消えます": "Pritisni ponovno za brisanje",
+ "▼ ${op}有利": "▼ ${op} vodi",
+ "${op}が取りそう": "${op}: vjerojatno",
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})"
 }

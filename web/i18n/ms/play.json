@@ -361,5 +361,8 @@
  "${sideName(G.player)}の番: 引いたタイルを一覧から選んでください": "Giliran ${sideName(G.player)}: pilih jubin yang diambil daripada senarai",
  "${sideName(G.player)}の番: 緑のマスを押してタイルを置きます（「ヒント」でAIならどこか）": "Giliran ${sideName(G.player)}: ketik petak hijau untuk meletakkan jubin (“Petunjuk” menunjukkan pilihan AI)",
  "このタイルを引いた": "Jubin ini yang diambil",
- "もう一度押すと消えます": "Tekan lagi untuk memadam"
+ "もう一度押すと消えます": "Tekan lagi untuk memadam",
+ "▼ ${op}有利": "▼ ${op} di depan",
+ "${op}が取りそう": "Mungkin ${op}",
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})"
 }

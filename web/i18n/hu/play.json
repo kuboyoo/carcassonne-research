@@ -361,5 +361,8 @@
  "${sideName(G.player)}の番: 引いたタイルを一覧から選んでください": "${sideName(G.player)} következik: válaszd ki a listából a húzott lapkát",
  "${sideName(G.player)}の番: 緑のマスを押してタイルを置きます（「ヒント」でAIならどこか）": "${sideName(G.player)} következik: koppints egy zöld mezőre a lapka lerakásához (a „Tipp” a MI választását mutatja)",
  "このタイルを引いた": "Ezt a lapkát húzták",
- "もう一度押すと消えます": "Nyomd meg újra a törléshez"
+ "もう一度押すと消えます": "Nyomd meg újra a törléshez",
+ "▼ ${op}有利": "▼ ${op} vezet",
+ "${op}が取りそう": "${op} valószínű",
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})"
 }

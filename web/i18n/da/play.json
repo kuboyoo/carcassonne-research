@@ -361,5 +361,8 @@
  "${sideName(G.player)}の番: 引いたタイルを一覧から選んでください": "${sideName(G.player)} er i tur: vælg den trukne brik på listen",
  "${sideName(G.player)}の番: 緑のマスを押してタイルを置きます（「ヒント」でAIならどこか）": "${sideName(G.player)} er i tur: tryk på et grønt felt for at lægge brikken (»Tip« viser AI’ens valg)",
  "このタイルを引いた": "Denne brik blev trukket",
- "もう一度押すと消えます": "Tryk igen for at slette"
+ "もう一度押すと消えます": "Tryk igen for at slette",
+ "▼ ${op}有利": "▼ ${op} fører",
+ "${op}が取りそう": "sandsynligvis ${op}",
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})"
 }

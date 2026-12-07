@@ -361,5 +361,8 @@
  "${sideName(G.player)}の番: 引いたタイルを一覧から選んでください": "Sıra ${sideName(G.player)} oyuncusunda: listeden çekilen karoyu seç",
  "${sideName(G.player)}の番: 緑のマスを押してタイルを置きます（「ヒント」でAIならどこか）": "Sıra ${sideName(G.player)} oyuncusunda: karoyu koymak için yeşil bir kareye dokun (“İpucu” YZ’nin seçimini gösterir)",
  "このタイルを引いた": "Bu karo çekildi",
- "もう一度押すと消えます": "Silmek için tekrar bas"
+ "もう一度押すと消えます": "Silmek için tekrar bas",
+ "▼ ${op}有利": "▼ ${op} önde",
+ "${op}が取りそう": "${op} alacak gibi",
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})"
 }

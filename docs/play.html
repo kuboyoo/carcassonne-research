@@ -430,7 +430,7 @@
 // 名前・メールは聞かず、盤の外の個人の情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"0ee9f7e7"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"49119946"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -1283,7 +1283,7 @@ let readPick = null;  // グラフの点を押して選んだ手（手数）。n
 const pct = v => Math.round(v * 100) + "%";
 const dropPct = j => Math.round(j.before * 100) - Math.round(j.after * 100);  // 表示した2つの%の差（丸めの食い違いを出さない）
 function renderRead() {
-  const h = G.human_seat, me = sideName(h), r = readNow && readNow.key === readKeyOf() ? readNow.read : null;
+  const h = G.human_seat, me = sideName(h), op = sideName(1 - h), r = readNow && readNow.key === readKeyOf() ? readNow.read : null;
   const judges = readJudges(), nowPly = G.replay ? G.replay.ply : G.board.length - 1;
   // 勝率のバー（読みが届くまでは前の値のまま）
   const bar = $("evalBar");
@@ -1304,7 +1304,7 @@ function renderRead() {
   else if (r) {
     let t = "";
     if (r.diff !== null) t += `予測点差 <b>${signed(h === 0 ? r.diff : -r.diff)}</b>`;
-    if (r.score) t += `（${me} ${Math.round(r.score[h])} − AI ${Math.round(r.score[1 - h])}）`;
+    if (r.score) t += isAva() ? `（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）` : `（${me} ${Math.round(r.score[h])} − AI ${Math.round(r.score[1 - h])}）`;
     $("readLine").innerHTML = t;
   }
   // 選んだ手（無ければ人の直前の手）の判定と、次にすること
@@ -1324,8 +1324,8 @@ function renderRead() {
   const bad = [...judges.values()].filter(j => j.judge);
   $("readSum").innerHTML = bad.length ? JUDGES.map(j => `<span><i style="background:${j.color}"></i>${j.name} ${bad.filter(b => b.judge === j).length}</span>`).join("") +
     `<span>${G.replay ? "グラフを押すとその手へ" : "グラフの点を押すと、その手を盤で示します"}</span>` : "";
-  $("readKey").innerHTML = readOwner() ? `<span><i style="background:${PCOL[h]}"></i>${me}が取りそう</span><span><i style="background:${PCOL[1 - h]}"></i>AIが取りそう</span><span><i style="background:#ffd600"></i>両方</span><span>濃いほど自信あり</span>` : "";
-  $("readUp").textContent = `▲ ${me}有利`; $("readDn").textContent = "▼ AI有利";
+  $("readKey").innerHTML = readOwner() ? `<span><i style="background:${PCOL[h]}"></i>${me}が取りそう</span><span><i style="background:${PCOL[1 - h]}"></i>${isAva() ? `${op}が取りそう` : "AIが取りそう"}</span><span><i style="background:#ffd600"></i>両方</span><span>濃いほど自信あり</span>` : "";
+  $("readUp").textContent = `▲ ${me}有利`; $("readDn").textContent = isAva() ? `▼ ${op}有利` : "▼ AI有利";
   drawReadGraph(judges);
   markLog(judges);
 }

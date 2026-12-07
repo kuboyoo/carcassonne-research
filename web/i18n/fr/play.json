@@ -361,5 +361,8 @@
  "${sideName(G.player)}の番: 引いたタイルを一覧から選んでください": "Au tour de ${sideName(G.player)} : choisissez la tuile piochée dans la liste",
  "${sideName(G.player)}の番: 緑のマスを押してタイルを置きます（「ヒント」でAIならどこか）": "Au tour de ${sideName(G.player)} : touchez une case verte pour poser la tuile (« Indice » montre le choix de l’IA)",
  "このタイルを引いた": "Cette tuile a été piochée",
- "もう一度押すと消えます": "Appuyez encore pour effacer"
+ "もう一度押すと消えます": "Appuyez encore pour effacer",
+ "▼ ${op}有利": "▼ ${op} devant",
+ "${op}が取りそう": "${op} probable",
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})"
 }

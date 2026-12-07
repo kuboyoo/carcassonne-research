@@ -361,5 +361,8 @@
  "${sideName(G.player)}の番: 引いたタイルを一覧から選んでください": "Na tahu je ${sideName(G.player)}: vyberte ze seznamu taženou kartu",
  "${sideName(G.player)}の番: 緑のマスを押してタイルを置きます（「ヒント」でAIならどこか）": "Na tahu je ${sideName(G.player)}: klepněte na zelené pole a položte kartu („Nápověda“ ukáže volbu AI)",
  "このタイルを引いた": "Byla tažena tato karta",
- "もう一度押すと消えます": "Pro smazání stiskněte znovu"
+ "もう一度押すと消えます": "Pro smazání stiskněte znovu",
+ "▼ ${op}有利": "▼ ${op} vede",
+ "${op}が取りそう": "${op} pravděpodobně",
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})"
 }

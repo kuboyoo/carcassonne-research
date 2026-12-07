@@ -361,5 +361,8 @@
  "${sideName(G.player)}の番: 引いたタイルを一覧から選んでください": "Turno de ${sideName(G.player)}: elige la loseta robada en la lista",
  "${sideName(G.player)}の番: 緑のマスを押してタイルを置きます（「ヒント」でAIならどこか）": "Turno de ${sideName(G.player)}: toca una casilla verde para colocar la loseta («Pista» muestra la elección de la IA)",
  "このタイルを引いた": "Se robó esta loseta",
- "もう一度押すと消えます": "Pulsa otra vez para borrar"
+ "もう一度押すと消えます": "Pulsa otra vez para borrar",
+ "▼ ${op}有利": "▼ ${op} por delante",
+ "${op}が取りそう": "probable: ${op}",
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})"
 }

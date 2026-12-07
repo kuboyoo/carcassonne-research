@@ -361,5 +361,8 @@
  "${sideName(G.player)}の番: 引いたタイルを一覧から選んでください": "${sideName(G.player)} käik: vali loendist tõmmatud plaat",
  "${sideName(G.player)}の番: 緑のマスを押してタイルを置きます（「ヒント」でAIならどこか）": "${sideName(G.player)} käik: puuduta rohelist ruutu, et plaat asetada („Vihje“ näitab TI valikut)",
  "このタイルを引いた": "Tõmmati see plaat",
- "もう一度押すと消えます": "Kustutamiseks vajuta uuesti"
+ "もう一度押すと消えます": "Kustutamiseks vajuta uuesti",
+ "▼ ${op}有利": "▼ ${op} ees",
+ "${op}が取りそう": "tõenäoliselt ${op}",
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})"
 }

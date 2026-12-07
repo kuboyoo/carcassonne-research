@@ -361,5 +361,8 @@
  "${sideName(G.player)}の番: 引いたタイルを一覧から選んでください": "${sideName(G.player)} ist dran: gezogene Karte aus der Liste wählen",
  "${sideName(G.player)}の番: 緑のマスを押してタイルを置きます（「ヒント」でAIならどこか）": "${sideName(G.player)} ist dran: grünes Feld antippen, um die Karte zu legen („Tipp“ zeigt den Zug der KI)",
  "このタイルを引いた": "Diese Karte wurde gezogen",
- "もう一度押すと消えます": "Zum Löschen noch einmal drücken"
+ "もう一度押すと消えます": "Zum Löschen noch einmal drücken",
+ "▼ ${op}有利": "▼ ${op} vorn",
+ "${op}が取りそう": "wohl ${op}",
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})"
 }

@@ -361,5 +361,8 @@
  "${sideName(G.player)}の番: 引いたタイルを一覧から選んでください": "轮到${sideName(G.player)}：请从列表中选择抽到的板块",
  "${sideName(G.player)}の番: 緑のマスを押してタイルを置きます（「ヒント」でAIならどこか）": "轮到${sideName(G.player)}：点击绿色格子放置板块（“提示”显示 AI 的选择）",
  "このタイルを引いた": "抽到了这个板块",
- "もう一度押すと消えます": "再按一次即清除"
+ "もう一度押すと消えます": "再按一次即清除",
+ "▼ ${op}有利": "▼ ${op}领先",
+ "${op}が取りそう": "${op}可能得分",
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）"
 }
