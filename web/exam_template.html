@@ -183,12 +183,14 @@ function choosePiece(pc) { cur.piece = pc; draw(); renderActions(); }
 
 // ---------- 模試の画面 ----------
 const NOW = Date.now(), OPEN = Date.parse(EX.open), CLOSE = Date.parse(EX.close);
-const phase = RES ? "results" : NOW < OPEN ? "before" : NOW < CLOSE ? "open" : "closed";
+// 結果発表の時刻（告知した時刻）。採点が早く済んでも、この時刻まではページに結果を出さない
+const RESULTS_AT = EX.results_at ? Date.parse(EX.results_at) : CLOSE;
+const phase = RES && NOW >= RESULTS_AT ? "results" : NOW < OPEN ? "before" : NOW < CLOSE ? "open" : "closed";
 const fmtDate = t => new Date(t).toLocaleString("ja-JP", {timeZone: "Asia/Tokyo", month: "numeric", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit"});
 // 局面の段階（手数で分ける: 15手目まで序盤、40手目まで中盤、それより後は終盤）
 const stage = P => P.turn <= 15 ? "序盤" : P.turn <= 40 ? "中盤" : "終盤";
 const stageCount = ["序盤", "中盤", "終盤"].map(g => [g, PUZ.filter(p => stage(p) === g).length]).filter(([, n]) => n);
-$("sub").innerHTML = `受付 <span class="period">${fmtDate(OPEN)} 〜 ${fmtDate(CLOSE)}</span>（日本時間）・${stageCount.map(([g, n]) => `${g}${n}問`).join("・")}・100点満点`;
+$("sub").innerHTML = `受付 <span class="period">${fmtDate(OPEN)} 〜 ${fmtDate(CLOSE)}</span>（日本時間）・${EX.results_at ? `結果発表 <span class="period">${fmtDate(RESULTS_AT)}</span>・` : ""}${stageCount.map(([g, n]) => `${g}${n}問`).join("・")}・100点満点`;
 const HANDLE_KEY = "cc_handle", HANDLE_MAX = 16, NG_EN = DATA.ng_en, NG_JA = DATA.ng_ja;
 function cleanHandle(raw) {
   let s = String(raw || "").normalize("NFKC").replace(/[\p{C}]/gu, c => /[ \t\n]/.test(c) ? c : "");
@@ -224,8 +226,8 @@ function renderCover() {
   const me = RES && RES.ranking.find(r => r.client === st.client);
   let body = "";
   if (phase === "before") body = `<p>受付は <b>${fmtDate(OPEN)}</b> からです。始まったらこのページで受験できます。</p>`;
-  else if (phase === "open" && st.sent) body = `<p class="sent">答えを送りました。ありがとうございます！</p><p>結果発表（全国順位・答え・解説）は受付が終わった <b>${fmtDate(CLOSE)}</b> のあとです。このページをもう一度開いてください。</p>`;
-  else if (phase === "closed") body = `<p>受付は終わりました。いま採点しています。結果発表まで少しお待ちください。</p>`;
+  else if (phase === "open" && st.sent) body = `<p class="sent">答えを送りました。ありがとうございます！</p><p>結果発表（全国順位・答え・解説）は <b>${EX.results_at ? fmtDate(RESULTS_AT) : `受付が終わった ${fmtDate(CLOSE)} のあと`}</b> です。このページをもう一度開いてください。</p>`;
+  else if (phase === "closed") body = `<p>受付は終わりました。${EX.results_at ? `結果発表は <b>${fmtDate(RESULTS_AT)}</b> です。` : "いま採点しています。結果発表まで少しお待ちください。"}</p>`;
   else if (phase === "results") body = `<p>結果発表です。受験者 <b>${RES.count}人</b>・平均 <b>${RES.mean}点</b>${me ? `・あなたは <b>${me.points}点・${me.grade}ランク（${me.rank}位）</b>` : ""}。</p>
     <p class="note">ランクの人数: ${Object.entries(RES.grades).map(([g, n]) => `${g} ${n}人`).join("・")}</p>`;
   // 紹介動画は公開時刻（EX.video.from）を過ぎてから出す（それまでは非公開で開けないため）
@@ -238,7 +240,7 @@ function renderCover() {
       <li>AIの一番の手と同じ（見積もりの差が1点未満）なら正解で10点。惜しい手は5点・2点の部分点。100点満点で、S・A・B・Cのランクが付きます。</li>
       <li>運（タイルの引き）は入りません。全員が同じ問題なので、腕だけで比べられます。</li>
       <li>受験は1回だけ。送るまでは答えを直せます。時間制限はありません。</li>
-      <li>答えと解説・全国順位は、受付が終わってから公開します。</li>
+      <li>答えと解説・全国順位は、${EX.results_at ? `<b>${fmtDate(RESULTS_AT)}</b> の結果発表で` : "受付が終わってから"}公開します。</li>
     </ul>${vid}
     <div class="row">${phase === "open" && !st.sent ? `<button class="btn primary" id="btnStart">${nAnswered() ? "続きから解く" : "受験をはじめる"}</button>` : ""}
       ${phase === "results" ? `<button class="btn primary" id="btnStart">答えと解説を見る</button><a class="btn" href="#rank">全国順位</a>` : ""}

@@ -167,3 +167,15 @@ def test_answers_are_sent_inside_the_page():
     # 送信済みにするのは POST が届いたあと（then の中）だけ
     assert send.count("st.sent = true") == 1
     assert "submitForm(body).then(() => { st.sent = true;" in send
+
+
+def test_results_wait_for_announced_time():
+    """X で告知した結果発表の時刻（results_at）より前は、採点が済んでいても結果を出さない（2026-12-07）。"""
+    at = EXAM.get("results_at")
+    if at is None:
+        return
+    assert exam.parse_time(at) > exam.parse_time(EXAM["close"])
+    assert exam.page_data(EXAM, None)["exam"]["results_at"] == at
+    src = exam.TEMPLATE.read_text(encoding="utf-8")
+    assert "RES && NOW >= RESULTS_AT" in src
+    assert exam.jst(at) in exam.banner_html(EXAM, "exam/")

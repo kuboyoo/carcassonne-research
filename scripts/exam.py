@@ -103,7 +103,10 @@ def page_data(exam: dict, results: dict | None) -> dict:
     form = json.loads(FORM.read_text(encoding="utf-8"))
     return {
         # 紹介動画（任意）: from より前は非公開なので、ページは from を過ぎてからリンクを出す
-        "exam": {k: exam[k] for k in ("id", "title", "open", "close", "video") if k in exam},
+        # results_at（任意）: X などで告知した結果発表の時刻。採点が早く済んでも、ページはこの時刻まで結果を出さない
+        "exam": {
+            k: exam[k] for k in ("id", "title", "open", "close", "results_at", "video") if k in exam
+        },
         "tiles": tile_library(),
         "puzzles": puzzles,
         "results": results,
@@ -161,11 +164,14 @@ def jst(s: str) -> str:
 
 def banner_html(exam: dict, href: str) -> str:
     done = (EXAM_DIR / f"{exam['id']}_results.json").exists()
-    text = (
-        f"結果発表！ {exam['title']}の全国順位と解説"
-        if done
-        else f"{exam['title']} 受付 {jst(exam['open'])}〜{jst(exam['close'])}（日本時間）"
-    )
+    at = exam.get("results_at")
+    if done:
+        when = f"（{jst(at)}〜）" if at else ""
+        text = f"結果発表{when}！ {exam['title']}の全国順位と解説"
+    else:
+        text = f"{exam['title']} 受付 {jst(exam['open'])}〜{jst(exam['close'])}（日本時間）"
+        if at:
+            text += f"・結果発表 {jst(at)}"
     return (
         f'{B0}<p style="margin:10px auto;max-width:1180px;padding:0 16px"><a href="{href}" '
         'style="display:block;padding:10px 14px;border:2px solid #d99a1e;border-radius:10px;'
