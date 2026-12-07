@@ -2657,7 +2657,11 @@ async function editPick(t) {
   try { setState(await api("/api/edit_pick", {tile: t})); }
   catch (err) { alert(err.message); }
 }
+// 対局の入力は公開しない（2026-12-08 satou: オンライン対戦中に局面を並べてAIに聞く使い方ができてしまうため）。
+// コードは残し、true に戻せば入口（ボタン・play.html#edit）がまた出る。
+const EDIT_PUBLIC = false;
 async function editOpen() {
+  if (!EDIT_PUBLIC) return;
   clearHash(); replayRec = null; rpStop();
   busy = true; pending = null;
   try { setState(await api("/api/edit_new", {resume: true})); fitAll(false); }
@@ -2753,10 +2757,10 @@ async function init() {
   // 見せ方だけの設定なので、対局の途中でもすぐ切り替える
   $("fPre").addEventListener("change", () => { predraw = $("fPre").checked; store.set("cc_predraw", predraw ? "1" : "0"); if (G) refresh(); });
   $("fName").value = store.get("cc_name") || "";
-  $("btnOpenRec").hidden = $("btnEdit").hidden = !window.LOCAL_API;
+  $("btnOpenRec").hidden = !window.LOCAL_API; $("btnEdit").hidden = !window.LOCAL_API || !EDIT_PUBLIC;
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
   if (await openFromHash()) return;
-  if (window.LOCAL_API && /^#edit$/.test(location.hash)) { await editOpen(); return; }  // play.html#edit: 対局の入力を開く
+  if (EDIT_PUBLIC && window.LOCAL_API && /^#edit$/.test(location.hash)) { await editOpen(); return; }  // play.html#edit: 対局の入力を開く
   const st = await api("/api/state");
   // シェアされたリンク（docs/share/ のカードのページ → play.html#new）から来た人には、新しい対局を始める画面を出す。
   // このブラウザに残る終わった対局（シェアした人なら、その対局や履歴から開いた棋譜の山札の対局）は出さない。

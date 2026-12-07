@@ -425,6 +425,15 @@ async function exerciseEditGame(browser, base, file, shotDir = null) {
   page.on("pageerror", (e) => problems.push(`スクリプトエラー: ${String(e).slice(0, 160)}`));
   page.on("dialog", (d) => { problems.push(`窓が出た: ${d.message().slice(0, 80)}`); d.dismiss(); });
   await page.goto(base + file + "#edit", { waitUntil: "load" });
+  // 対局の入力は非公開（EDIT_PUBLIC = false、2026-12-08）。その間は入口が出ていないことだけ確かめる
+  if (!(await page.evaluate(() => EDIT_PUBLIC))) {
+    await page.waitForTimeout(1500);
+    const leak = await page.evaluate(() => ({ btn: !document.getElementById("btnEdit").hidden, open: !!(G && G.edit) }));
+    if (leak.btn) problems.push("非公開の「対局を入力」ボタンが出ている");
+    if (leak.open) problems.push("非公開なのに play.html#edit で対局の入力が開く");
+    await ctx.close();
+    return problems;
+  }
   try { await page.waitForSelector("#editPick:not([hidden])", { timeout: 15000 }); }
   catch (e) { problems.push("#edit で入力の画面（引いたタイルを選ぶ欄）が開かない"); await ctx.close(); return problems; }
   for (let k = 0; k < 3; k++) {

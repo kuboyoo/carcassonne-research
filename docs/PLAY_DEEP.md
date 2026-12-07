@@ -95,6 +95,10 @@ AlphaZero 型のAIで、別リポジトリ（dlcarcassonne・ccarcassonne）で�
 データの吸い出し・自動の取得を禁じているため、BGA からは取り込まず、人が手で並べ直す形にした
 （BGA には利用者が自分の対局のログを貼る形の許可を問い合わせ中）。
 
+**今は公開していない**（2026-12-08 satou）: オンライン対戦の途中の局面をそのまま並べて AI に聞く使い方（カンニング）が
+できてしまうため。web/play.html の `EDIT_PUBLIC = false` で入口（ボタン・`play.html#edit`）を隠しているだけで、
+コードとテストは残している。公開し直すなら、対局中の局面に使えない工夫（終局まで入れてから採点だけ出す等）を先に決める。
+
 - 入口は対戦ページの「対局を入力」と `play.html#edit`。web/play_local.js の `EditGame`（`/api/edit_*`）。
 - 手番ごとに、引いたタイルを残りのタイルから選び（選んだ順に山札の頭へ並べる）、両方の手を人が置く。
   今の盤に置けないタイル・残っていないタイルは選べない。待ったは終局後も1手ずつ戻せ、戻した手のタイルは選んだまま。
@@ -103,7 +107,7 @@ AlphaZero 型のAIで、別リポジトリ（dlcarcassonne・ccarcassonne）で�
   一手ずつ採点する。再生を終えると入力の続きに戻る。入れた手はこのブラウザ（localStorage `cc_edit_game`）にだけ残り、
   相手の名前は入れない。
 - 対応するのは基本セット・2人・草原は国際ルール（草原ごとに完成した都市1つ3点）。BGA の川・拡張・草原の旧ルールの対局は並べられない。
-- 確かめ方: `tests/test_play_js.py::test_enter_game_by_hand_and_review`、`scripts/ui_check.mjs` の「対局の入力」。
+- 確かめ方: `tests/test_play_js.py::test_enter_game_by_hand_and_review`。`scripts/ui_check.mjs` の「対局の入力」は、非公開の間は入口が出ていないことを確かめる。
 
 ## 網を差し替える
 

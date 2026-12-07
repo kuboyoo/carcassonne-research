@@ -430,7 +430,7 @@
 // 名前・メールは聞かず、盤の外の個Emberの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"a806724c"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"b15ede40"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -2677,7 +2677,11 @@ async function editPick(t) {
   try { setState(await api("/api/edit_pick", {tile: t})); }
   catch (err) { alert(err.message); }
 }
+// Játszma beviteleは公開しない（2026-12-08 satou: オンライン対戦中に局面を並べてAIに聞く使い方ができてしまうため）。
+// コードは残し、true に戻せば入口（ボタン・play.html#edit）がまた出る。
+const EDIT_PUBLIC = false;
 async function editOpen() {
+  if (!EDIT_PUBLIC) return;
   clearHash(); replayRec = null; rpStop();
   busy = true; pending = null;
   try { setState(await api("/api/edit_new", {resume: true})); fitAll(false); }
@@ -2773,10 +2777,10 @@ async function init() {
   // 見せ方だけの設定なので、対局の途中でもすぐ切り替える
   $("fPre").addEventListener("change", () => { predraw = $("fPre").checked; store.set("cc_predraw", predraw ? "1" : "0"); if (G) refresh(); });
   $("fName").value = store.get("cc_name") || "";
-  $("btnOpenRec").hidden = $("btnEdit").hidden = !window.LOCAL_API;
+  $("btnOpenRec").hidden = !window.LOCAL_API; $("btnEdit").hidden = !window.LOCAL_API || !EDIT_PUBLIC;
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
   if (await openFromHash()) return;
-  if (window.LOCAL_API && /^#edit$/.test(location.hash)) { await editOpen(); return; }  // play.html#edit: Játszma beviteleを開く
+  if (EDIT_PUBLIC && window.LOCAL_API && /^#edit$/.test(location.hash)) { await editOpen(); return; }  // play.html#edit: Játszma beviteleを開く
   const st = await api("/api/state");
   // シェアされたリンク（docs/share/ のカードのページ → play.html#new）から来たEmberには、Új játszmaを始める画面を出す。
   // このブラウザに残る終わった対局（シェアしたEmberなら、その対局や履歴から開いたLépésekの山札の対局）は出さない。
