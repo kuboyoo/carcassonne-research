@@ -331,5 +331,22 @@
  "配置を確定": "Confirmă plasarea",
  "戻る": "Înapoi",
  "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Atinge plăcuța ca s-o rotești. Când e bine, atinge „Confirmă plasarea”${keys}",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Comenzi (ca pe Board Game Arena): atinge un pătrat verde ca să pui plăcuța → atinge plăcuța din nou ca s-o rotești (doar orientările permise) → „Confirmă plasarea” în bara de sus → atinge cercul unde vrei un meeple (se pune imediat și tura se încheie; ca să sari, atinge „Nimic”). „Înapoi” te întoarce la plasarea plăcuței."
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Comenzi (ca pe Board Game Arena): atinge un pătrat verde ca să pui plăcuța → atinge plăcuța din nou ca s-o rotești (doar orientările permise) → „Confirmă plasarea” în bara de sus → atinge cercul unde vrei un meeple (se pune imediat și tura se încheie; ca să sari, atinge „Nimic”). „Înapoi” te întoarce la plasarea plăcuței.",
+ "問題が起きました。送ってもらえると直すのに役立ちます。": "Ceva nu a mers bine. Raportarea ne ajută să reparăm.",
+ "不具合を送る": "Raportează o eroare",
+ "ご意見・不具合を送る": "Trimite o părere sau raportează o eroare",
+ "種類": "Tip",
+ "不具合（動かない・表示がおかしい）": "Eroare (nu funcționează / arată greșit)",
+ "感想": "Părere",
+ "要望": "Sugestie",
+ "内容（何をしていたときか、など）": "Detalii (ce făceai etc.)",
+ "名前・メール・連絡先は書かないでください。下の情報も一緒に送ります（誰が送ったかが分かるものは入っていません）。": "Nu scrie numele, e-mailul sau date de contact. Se trimit și informațiile de mai jos (nimic din ele nu arată cine le-a trimis).",
+ "一緒に送る情報を見る": "Arată informațiile trimise",
+ "送る": "Trimite",
+ "内容を書いてください。": "Scrie ceva, te rog.",
+ "送っています…": "Se trimite…",
+ "✓ 送りました。ありがとうございます！": "✓ Trimis. Mulțumim!",
+ "もう一度送る": "Trimite din nou",
+ "送れませんでした。通信を確かめてもう一度押してください。": "Nu s-a putut trimite. Verifică conexiunea și apasă din nou.",
+ "Google フォームを開いて送る": "Deschide Formularul Google și trimite de acolo"
 }

@@ -331,5 +331,22 @@
  "配置を確定": "Confirma la col·locació",
  "戻る": "Torna",
  "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Toca la peça per girar-la. Quan estigui bé, toca «Confirma la col·locació»${keys}",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Controls (igual que a Board Game Arena): toca una casella verda per col·locar la peça → toca-la de nou per girar-la (només passa per les orientacions vàlides) → «Confirma la col·locació» a la barra de dalt → toca el cercle on vulguis un meeple (es col·loca al moment i el torn s’acaba; per no col·locar-lo, toca «Cap»). «Torna» et retorna a col·locar la peça."
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Controls (igual que a Board Game Arena): toca una casella verda per col·locar la peça → toca-la de nou per girar-la (només passa per les orientacions vàlides) → «Confirma la col·locació» a la barra de dalt → toca el cercle on vulguis un meeple (es col·loca al moment i el torn s’acaba; per no col·locar-lo, toca «Cap»). «Torna» et retorna a col·locar la peça.",
+ "問題が起きました。送ってもらえると直すのに役立ちます。": "Alguna cosa ha fallat. Informar-ne ens ajuda a arreglar-ho.",
+ "不具合を送る": "Informa d’un error",
+ "ご意見・不具合を送る": "Envia una opinió o informa d’un error",
+ "種類": "Tipus",
+ "不具合（動かない・表示がおかしい）": "Error (no funciona / es veu malament)",
+ "感想": "Opinió",
+ "要望": "Suggeriment",
+ "内容（何をしていたときか、など）": "Detalls (què estaves fent, etc.)",
+ "名前・メール・連絡先は書かないでください。下の情報も一緒に送ります（誰が送ったかが分かるものは入っていません）。": "No escriguis el nom, el correu ni dades de contacte. També s’envia la informació de sota (no conté res que identifiqui qui l’envia).",
+ "一緒に送る情報を見る": "Mostra la informació que s’enviarà",
+ "送る": "Envia",
+ "内容を書いてください。": "Escriu alguna cosa, si us plau.",
+ "送っています…": "S’està enviant…",
+ "✓ 送りました。ありがとうございます！": "✓ Enviat. Gràcies!",
+ "もう一度送る": "Torna a enviar",
+ "送れませんでした。通信を確かめてもう一度押してください。": "No s’ha pogut enviar. Comprova la connexió i torna a prémer.",
+ "Google フォームを開いて送る": "Obre el formulari de Google i envia’l allà"
 }

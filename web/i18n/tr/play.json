@@ -331,5 +331,22 @@
  "配置を確定": "Yerleştirmeyi onayla",
  "戻る": "Geri",
  "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Döndürmek için karoya dokunun. Uygunsa “Yerleştirmeyi onayla”ya dokunun${keys}",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Kontroller (Board Game Arena ile aynı akış): karoyu koymak için yeşil bir kareye dokunun → döndürmek için karoya yeniden dokunun (yalnızca geçerli yönler) → üstteki çubukta “Yerleştirmeyi onayla” → meeple koymak istediğiniz daireye dokunun (hemen konur ve sıranız biter; koymamak için “Yok”a dokunun). “Geri” karo yerleştirmeye döndürür."
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Kontroller (Board Game Arena ile aynı akış): karoyu koymak için yeşil bir kareye dokunun → döndürmek için karoya yeniden dokunun (yalnızca geçerli yönler) → üstteki çubukta “Yerleştirmeyi onayla” → meeple koymak istediğiniz daireye dokunun (hemen konur ve sıranız biter; koymamak için “Yok”a dokunun). “Geri” karo yerleştirmeye döndürür.",
+ "問題が起きました。送ってもらえると直すのに役立ちます。": "Bir sorun oluştu. Bildirmeniz düzeltmemize yardımcı olur.",
+ "不具合を送る": "Hata bildir",
+ "ご意見・不具合を送る": "Görüş gönder veya hata bildir",
+ "種類": "Tür",
+ "不具合（動かない・表示がおかしい）": "Hata (çalışmıyor / yanlış görünüyor)",
+ "感想": "Görüş",
+ "要望": "İstek",
+ "内容（何をしていたときか、など）": "Ayrıntılar (ne yapıyordunuz vb.)",
+ "名前・メール・連絡先は書かないでください。下の情報も一緒に送ります（誰が送ったかが分かるものは入っていません）。": "Ad, e-posta veya iletişim bilgisi yazmayın. Aşağıdaki bilgiler de gönderilir (gönderenin kim olduğunu gösteren bir şey içermez).",
+ "一緒に送る情報を見る": "Gönderilecek bilgileri göster",
+ "送る": "Gönder",
+ "内容を書いてください。": "Lütfen bir şey yazın.",
+ "送っています…": "Gönderiliyor…",
+ "✓ 送りました。ありがとうございます！": "✓ Gönderildi. Teşekkürler!",
+ "もう一度送る": "Tekrar gönder",
+ "送れませんでした。通信を確かめてもう一度押してください。": "Gönderilemedi. Bağlantınızı kontrol edip tekrar basın.",
+ "Google フォームを開いて送る": "Google Formu’nu açıp oradan gönder"
 }

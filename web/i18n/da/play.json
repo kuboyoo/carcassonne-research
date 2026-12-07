@@ -331,5 +331,22 @@
  "配置を確定": "Bekræft placering",
  "戻る": "Tilbage",
  "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Tryk på brikken for at dreje den. Når den passer, tryk på »Bekræft placering«${keys}",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Betjening (som på Board Game Arena): tryk på et grønt felt for at lægge brikken → tryk på brikken igen for at dreje den (kun tilladte retninger) → »Bekræft placering« i bjælken øverst → tryk på cirklen, hvor du vil have en meeple (den sættes straks, og din tur slutter; tryk på »Ingen« for at springe over). »Tilbage« fører tilbage til at lægge brikken."
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Betjening (som på Board Game Arena): tryk på et grønt felt for at lægge brikken → tryk på brikken igen for at dreje den (kun tilladte retninger) → »Bekræft placering« i bjælken øverst → tryk på cirklen, hvor du vil have en meeple (den sættes straks, og din tur slutter; tryk på »Ingen« for at springe over). »Tilbage« fører tilbage til at lægge brikken.",
+ "問題が起きました。送ってもらえると直すのに役立ちます。": "Noget gik galt. En rapport hjælper os med at rette det.",
+ "不具合を送る": "Rapportér fejl",
+ "ご意見・不具合を送る": "Send feedback eller rapportér fejl",
+ "種類": "Type",
+ "不具合（動かない・表示がおかしい）": "Fejl (virker ikke / ser forkert ud)",
+ "感想": "Feedback",
+ "要望": "Ønske",
+ "内容（何をしていたときか、など）": "Detaljer (hvad du lavede osv.)",
+ "名前・メール・連絡先は書かないでください。下の情報も一緒に送ります（誰が送ったかが分かるものは入っていません）。": "Skriv ikke navn, e-mail eller kontaktoplysninger. Oplysningerne nedenfor sendes også (intet i dem viser, hvem der sendte).",
+ "一緒に送る情報を見る": "Vis de oplysninger, der sendes",
+ "送る": "Send",
+ "内容を書いてください。": "Skriv venligst noget.",
+ "送っています…": "Sender…",
+ "✓ 送りました。ありがとうございます！": "✓ Sendt. Tak!",
+ "もう一度送る": "Send igen",
+ "送れませんでした。通信を確かめてもう一度押してください。": "Kunne ikke sende. Tjek forbindelsen og tryk igen.",
+ "Google フォームを開いて送る": "Åbn Google-formularen og send der"
 }

@@ -331,5 +331,22 @@
  "配置を確定": "Sahkan peletakan",
  "戻る": "Kembali",
  "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Ketik jubin untuk memutarnya. Jika sudah betul, ketik “Sahkan peletakan”${keys}",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Kawalan (sama seperti Board Game Arena): ketik petak hijau untuk meletakkan jubin → ketik jubin sekali lagi untuk memutarnya (hanya arah yang sah) → “Sahkan peletakan” di bar atas → ketik bulatan tempat meeple (diletakkan serta-merta dan giliran tamat; untuk tidak meletakkan, ketik “Tiada”). “Kembali” membawa semula ke peletakan jubin."
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Kawalan (sama seperti Board Game Arena): ketik petak hijau untuk meletakkan jubin → ketik jubin sekali lagi untuk memutarnya (hanya arah yang sah) → “Sahkan peletakan” di bar atas → ketik bulatan tempat meeple (diletakkan serta-merta dan giliran tamat; untuk tidak meletakkan, ketik “Tiada”). “Kembali” membawa semula ke peletakan jubin.",
+ "問題が起きました。送ってもらえると直すのに役立ちます。": "Berlaku masalah. Laporan anda membantu kami membaikinya.",
+ "不具合を送る": "Laporkan pepijat",
+ "ご意見・不具合を送る": "Hantar maklum balas atau laporkan pepijat",
+ "種類": "Jenis",
+ "不具合（動かない・表示がおかしい）": "Pepijat (tidak berfungsi / paparan salah)",
+ "感想": "Maklum balas",
+ "要望": "Permintaan",
+ "内容（何をしていたときか、など）": "Butiran (apa yang anda sedang lakukan, dll.)",
+ "名前・メール・連絡先は書かないでください。下の情報も一緒に送ります（誰が送ったかが分かるものは入っていません）。": "Jangan tulis nama, e-mel atau maklumat hubungan. Maklumat di bawah turut dihantar (tiada apa-apa yang menunjukkan siapa penghantarnya).",
+ "一緒に送る情報を見る": "Lihat maklumat yang dihantar",
+ "送る": "Hantar",
+ "内容を書いてください。": "Sila tulis sesuatu.",
+ "送っています…": "Menghantar…",
+ "✓ 送りました。ありがとうございます！": "✓ Dihantar. Terima kasih!",
+ "もう一度送る": "Hantar semula",
+ "送れませんでした。通信を確かめてもう一度押してください。": "Gagal menghantar. Semak sambungan dan tekan sekali lagi.",
+ "Google フォームを開いて送る": "Buka Borang Google dan hantar di sana"
 }

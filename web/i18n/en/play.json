@@ -331,5 +331,22 @@
  "配置を確定": "Confirm placement",
  "戻る": "Back",
  "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Tap the tile to rotate it. When it looks right, tap “Confirm placement”${keys}",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Controls (same flow as Board Game Arena): tap a green square to place the tile → tap the tile again to rotate it (it cycles through legal rotations only) → “Confirm placement” in the bar at the top → tap the circle where you want a meeple (it is placed at once and your turn ends; to skip, tap “None”). “Back” returns to placing the tile."
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Controls (same flow as Board Game Arena): tap a green square to place the tile → tap the tile again to rotate it (it cycles through legal rotations only) → “Confirm placement” in the bar at the top → tap the circle where you want a meeple (it is placed at once and your turn ends; to skip, tap “None”). “Back” returns to placing the tile.",
+ "問題が起きました。送ってもらえると直すのに役立ちます。": "Something went wrong. Reporting it helps us fix it.",
+ "不具合を送る": "Report a bug",
+ "ご意見・不具合を送る": "Send feedback or report a bug",
+ "種類": "Type",
+ "不具合（動かない・表示がおかしい）": "Bug (doesn’t work / looks wrong)",
+ "感想": "Feedback",
+ "要望": "Request",
+ "内容（何をしていたときか、など）": "Details (what were you doing, etc.)",
+ "名前・メール・連絡先は書かないでください。下の情報も一緒に送ります（誰が送ったかが分かるものは入っていません）。": "Please don’t write your name, email or contact details. The information below is sent too (it contains nothing that identifies who sent it).",
+ "一緒に送る情報を見る": "Show the information that will be sent",
+ "送る": "Send",
+ "内容を書いてください。": "Please write something.",
+ "送っています…": "Sending…",
+ "✓ 送りました。ありがとうございます！": "✓ Sent. Thank you!",
+ "もう一度送る": "Send again",
+ "送れませんでした。通信を確かめてもう一度押してください。": "Couldn’t send. Check your connection and press again.",
+ "Google フォームを開いて送る": "Open the Google Form and send it there"
 }

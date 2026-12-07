@@ -331,5 +331,22 @@
  "配置を確定": "Xác nhận đặt",
  "戻る": "Quay lại",
  "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Chạm vào mảnh để xoay. Khi đã ổn, chạm “Xác nhận đặt”${keys}",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Điều khiển (giống Board Game Arena): chạm ô xanh để đặt mảnh → chạm lại vào mảnh để xoay (chỉ các hướng hợp lệ) → “Xác nhận đặt” trên thanh phía trên → chạm vào vòng tròn nơi muốn đặt meeple (đặt ngay và hết lượt; không đặt thì chạm “Không đặt”). “Quay lại” trở về bước đặt mảnh."
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Điều khiển (giống Board Game Arena): chạm ô xanh để đặt mảnh → chạm lại vào mảnh để xoay (chỉ các hướng hợp lệ) → “Xác nhận đặt” trên thanh phía trên → chạm vào vòng tròn nơi muốn đặt meeple (đặt ngay và hết lượt; không đặt thì chạm “Không đặt”). “Quay lại” trở về bước đặt mảnh.",
+ "問題が起きました。送ってもらえると直すのに役立ちます。": "Đã xảy ra sự cố. Báo lỗi giúp chúng tôi sửa nhanh hơn.",
+ "不具合を送る": "Báo lỗi",
+ "ご意見・不具合を送る": "Gửi ý kiến hoặc báo lỗi",
+ "種類": "Loại",
+ "不具合（動かない・表示がおかしい）": "Lỗi (không hoạt động / hiển thị sai)",
+ "感想": "Cảm nhận",
+ "要望": "Yêu cầu",
+ "内容（何をしていたときか、など）": "Nội dung (bạn đang làm gì, v.v.)",
+ "名前・メール・連絡先は書かないでください。下の情報も一緒に送ります（誰が送ったかが分かるものは入っていません）。": "Đừng ghi tên, email hay thông tin liên lạc. Thông tin bên dưới cũng được gửi kèm (không có gì cho biết ai đã gửi).",
+ "一緒に送る情報を見る": "Xem thông tin được gửi kèm",
+ "送る": "Gửi",
+ "内容を書いてください。": "Vui lòng viết nội dung.",
+ "送っています…": "Đang gửi…",
+ "✓ 送りました。ありがとうございます！": "✓ Đã gửi. Cảm ơn bạn!",
+ "もう一度送る": "Gửi lại",
+ "送れませんでした。通信を確かめてもう一度押してください。": "Không gửi được. Hãy kiểm tra kết nối rồi bấm lại.",
+ "Google フォームを開いて送る": "Mở Google Biểu mẫu và gửi ở đó"
 }

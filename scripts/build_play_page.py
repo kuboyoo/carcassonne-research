@@ -38,7 +38,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from i18n import EXTRA, Translator, lang_link, ldir, leftover, translate, write_pair
 from i18n import T as lang_t
-from site_nav import FEEDBACK_INFO, feedback_url
+from site_nav import FEEDBACK_INFO, feedback_post, feedback_url
 
 from carcassonne.fast import build_tables
 from carcassonne.fast_eval import NF, load_eval
@@ -269,7 +269,14 @@ def page(lang: str) -> str:
         html = tr.page(html)
         tr.finish()
     html = html.replace("__LANG__", lang_link("play.html", lang, "lang"))
-    return versioned(html, DOCS / ldir(lang))
+    html = versioned(html, DOCS / ldir(lang))
+    # 不具合のお知らせ（web/play.html の bugReport）の送り先と、このページの版（ページと読み込むスクリプトの中身のハッシュ。
+    # スクリプトは ?v= に中身のハッシュが入っているので、ページのハッシュだけで全部の版が決まる）
+    marker = "/*BUG_FORM*/null"
+    if html.count(marker) != 1:
+        raise SystemExit("web/play.html の不具合のお知らせ（bugReport）の位置が分かりません")
+    build = hashlib.sha256(html.encode()).hexdigest()[:8]
+    return html.replace(marker, json.dumps(feedback_post(build), separators=(",", ":")))
 
 
 def versioned(html: str, out: Path) -> str:

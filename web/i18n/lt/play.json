@@ -331,5 +331,22 @@
  "配置を確定": "Patvirtinti padėjimą",
  "戻る": "Atgal",
  "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Bakstelėkite plytelę, kad ją pasuktumėte. Kai tinka, bakstelėkite „Patvirtinti padėjimą“${keys}",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Valdymas (kaip Board Game Arena): bakstelėkite žalią langelį, kad padėtumėte plytelę → bakstelėkite plytelę dar kartą, kad ją pasuktumėte (tik leistinos kryptys) → viršutinėje juostoje „Patvirtinti padėjimą“ → bakstelėkite apskritimą, kur norite figūrėlės (ji padedama iš karto ir ėjimas baigiasi; kad praleistumėte, bakstelėkite „Nėra“). „Atgal“ grąžina prie plytelės dėjimo."
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Valdymas (kaip Board Game Arena): bakstelėkite žalią langelį, kad padėtumėte plytelę → bakstelėkite plytelę dar kartą, kad ją pasuktumėte (tik leistinos kryptys) → viršutinėje juostoje „Patvirtinti padėjimą“ → bakstelėkite apskritimą, kur norite figūrėlės (ji padedama iš karto ir ėjimas baigiasi; kad praleistumėte, bakstelėkite „Nėra“). „Atgal“ grąžina prie plytelės dėjimo.",
+ "問題が起きました。送ってもらえると直すのに役立ちます。": "Kažkas nepavyko. Pranešimas padės mums tai ištaisyti.",
+ "不具合を送る": "Pranešti apie klaidą",
+ "ご意見・不具合を送る": "Siųsti atsiliepimą arba pranešti apie klaidą",
+ "種類": "Rūšis",
+ "不具合（動かない・表示がおかしい）": "Klaida (neveikia / atrodo neteisingai)",
+ "感想": "Atsiliepimas",
+ "要望": "Pageidavimas",
+ "内容（何をしていたときか、など）": "Išsami informacija (ką darėte ir pan.)",
+ "名前・メール・連絡先は書かないでください。下の情報も一緒に送ります（誰が送ったかが分かるものは入っていません）。": "Nerašykite vardo, el. pašto ar kontaktų. Kartu siunčiama ir toliau pateikta informacija (iš jos negalima sužinoti, kas siuntė).",
+ "一緒に送る情報を見る": "Rodyti siunčiamą informaciją",
+ "送る": "Siųsti",
+ "内容を書いてください。": "Prašome ką nors parašyti.",
+ "送っています…": "Siunčiama…",
+ "✓ 送りました。ありがとうございます！": "✓ Išsiųsta. Ačiū!",
+ "もう一度送る": "Siųsti dar kartą",
+ "送れませんでした。通信を確かめてもう一度押してください。": "Nepavyko išsiųsti. Patikrinkite ryšį ir paspauskite dar kartą.",
+ "Google フォームを開いて送る": "Atidaryti „Google“ formą ir siųsti ten"
 }

@@ -331,5 +331,22 @@
  "配置を確定": "Platzierung bestätigen",
  "戻る": "Zurück",
  "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Tippe auf die Karte, um sie zu drehen. Passt es, tippe auf „Platzierung bestätigen“${keys}",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Bedienung (wie bei Board Game Arena): Tippe auf ein grünes Feld, um die Karte zu legen → tippe erneut auf die Karte, um sie zu drehen (nur erlaubte Drehungen) → „Platzierung bestätigen“ in der Leiste oben → tippe auf den Kreis, auf den ein Gefolgsmann soll (er wird sofort eingesetzt und dein Zug endet; ohne Gefolgsmann tippe auf „Keiner“). „Zurück“ führt zurück zum Legen der Karte."
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Bedienung (wie bei Board Game Arena): Tippe auf ein grünes Feld, um die Karte zu legen → tippe erneut auf die Karte, um sie zu drehen (nur erlaubte Drehungen) → „Platzierung bestätigen“ in der Leiste oben → tippe auf den Kreis, auf den ein Gefolgsmann soll (er wird sofort eingesetzt und dein Zug endet; ohne Gefolgsmann tippe auf „Keiner“). „Zurück“ führt zurück zum Legen der Karte.",
+ "問題が起きました。送ってもらえると直すのに役立ちます。": "Etwas ist schiefgelaufen. Eine Meldung hilft uns, es zu beheben.",
+ "不具合を送る": "Fehler melden",
+ "ご意見・不具合を送る": "Feedback senden oder Fehler melden",
+ "種類": "Art",
+ "不具合（動かない・表示がおかしい）": "Fehler (funktioniert nicht / sieht falsch aus)",
+ "感想": "Feedback",
+ "要望": "Wunsch",
+ "内容（何をしていたときか、など）": "Beschreibung (was hast du gerade gemacht usw.)",
+ "名前・メール・連絡先は書かないでください。下の情報も一緒に送ります（誰が送ったかが分かるものは入っていません）。": "Bitte keinen Namen, keine E-Mail und keine Kontaktdaten angeben. Die Angaben unten werden mitgesendet (nichts davon verrät, wer sie gesendet hat).",
+ "一緒に送る情報を見る": "Mitgesendete Angaben anzeigen",
+ "送る": "Senden",
+ "内容を書いてください。": "Bitte etwas eingeben.",
+ "送っています…": "Wird gesendet…",
+ "✓ 送りました。ありがとうございます！": "✓ Gesendet. Vielen Dank!",
+ "もう一度送る": "Erneut senden",
+ "送れませんでした。通信を確かめてもう一度押してください。": "Senden fehlgeschlagen. Prüfe die Verbindung und drücke noch einmal.",
+ "Google フォームを開いて送る": "Google-Formular öffnen und dort senden"
 }

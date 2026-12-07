@@ -331,5 +331,22 @@
  "配置を確定": "Potrdi postavitev",
  "戻る": "Nazaj",
  "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Tapnite ploščico, da jo zavrtite. Ko je prav, tapnite »Potrdi postavitev«${keys}",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Upravljanje (kot na Board Game Arena): tapnite zeleno polje, da položite ploščico → ploščico tapnite znova, da jo zavrtite (samo dovoljene smeri) → »Potrdi postavitev« v vrstici zgoraj → tapnite krog, kamor želite figuro (postavi se takoj in poteza se konča; za preskok tapnite »Brez«). »Nazaj« vas vrne na polaganje ploščice."
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Upravljanje (kot na Board Game Arena): tapnite zeleno polje, da položite ploščico → ploščico tapnite znova, da jo zavrtite (samo dovoljene smeri) → »Potrdi postavitev« v vrstici zgoraj → tapnite krog, kamor želite figuro (postavi se takoj in poteza se konča; za preskok tapnite »Brez«). »Nazaj« vas vrne na polaganje ploščice.",
+ "問題が起きました。送ってもらえると直すのに役立ちます。": "Nekaj je šlo narobe. Prijava nam pomaga, da to popravimo.",
+ "不具合を送る": "Prijavi napako",
+ "ご意見・不具合を送る": "Pošlji mnenje ali prijavi napako",
+ "種類": "Vrsta",
+ "不具合（動かない・表示がおかしい）": "Napaka (ne deluje / napačen prikaz)",
+ "感想": "Mnenje",
+ "要望": "Želja",
+ "内容（何をしていたときか、など）": "Podrobnosti (kaj ste počeli ipd.)",
+ "名前・メール・連絡先は書かないでください。下の情報も一緒に送ります（誰が送ったかが分かるものは入っていません）。": "Ne pišite imena, e-pošte ali kontaktnih podatkov. Pošljejo se tudi spodnji podatki (iz njih ni razvidno, kdo jih je poslal).",
+ "一緒に送る情報を見る": "Prikaži podatke, ki se pošljejo",
+ "送る": "Pošlji",
+ "内容を書いてください。": "Prosimo, napišite nekaj.",
+ "送っています…": "Pošiljanje…",
+ "✓ 送りました。ありがとうございます！": "✓ Poslano. Hvala!",
+ "もう一度送る": "Pošlji znova",
+ "送れませんでした。通信を確かめてもう一度押してください。": "Pošiljanje ni uspelo. Preverite povezavo in pritisnite znova.",
+ "Google フォームを開いて送る": "Odpri Google Obrazec in pošlji tam"
 }

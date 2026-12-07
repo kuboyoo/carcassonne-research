@@ -331,5 +331,22 @@
  "配置を確定": "Potvrdit umístění",
  "戻る": "Zpět",
  "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Klepnutím na kartu ji otočíte. Až bude správně, klepněte na „Potvrdit umístění“${keys}",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Ovládání (jako na Board Game Arena): klepněte na zelené pole a položte kartu → dalším klepnutím na kartu ji otočíte (jen povolené směry) → „Potvrdit umístění“ v liště nahoře → klepněte na kroužek, kam chcete figurku (položí se hned a tah končí; bez figurky klepněte na „Žádná“). „Zpět“ vrátí ke kladení karty."
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Ovládání (jako na Board Game Arena): klepněte na zelené pole a položte kartu → dalším klepnutím na kartu ji otočíte (jen povolené směry) → „Potvrdit umístění“ v liště nahoře → klepněte na kroužek, kam chcete figurku (položí se hned a tah končí; bez figurky klepněte na „Žádná“). „Zpět“ vrátí ke kladení karty.",
+ "問題が起きました。送ってもらえると直すのに役立ちます。": "Něco se pokazilo. Nahlášení nám pomůže to opravit.",
+ "不具合を送る": "Nahlásit chybu",
+ "ご意見・不具合を送る": "Poslat názor nebo nahlásit chybu",
+ "種類": "Druh",
+ "不具合（動かない・表示がおかしい）": "Chyba (nefunguje / špatně se zobrazuje)",
+ "感想": "Názor",
+ "要望": "Přání",
+ "内容（何をしていたときか、など）": "Podrobnosti (co jste právě dělali apod.)",
+ "名前・メール・連絡先は書かないでください。下の情報も一緒に送ります（誰が送ったかが分かるものは入っていません）。": "Nepište jméno, e-mail ani kontakt. Odešlou se i informace níže (nic v nich neprozradí, kdo je poslal).",
+ "一緒に送る情報を見る": "Zobrazit odesílané informace",
+ "送る": "Odeslat",
+ "内容を書いてください。": "Napište prosím něco.",
+ "送っています…": "Odesílání…",
+ "✓ 送りました。ありがとうございます！": "✓ Odesláno. Děkujeme!",
+ "もう一度送る": "Odeslat znovu",
+ "送れませんでした。通信を確かめてもう一度押してください。": "Odeslání se nezdařilo. Zkontrolujte připojení a stiskněte znovu.",
+ "Google フォームを開いて送る": "Otevřít Formulář Google a odeslat tam"
 }

@@ -331,5 +331,22 @@
  "配置を確定": "Kinnita paigutus",
  "戻る": "Tagasi",
  "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Puuduta plaati, et seda pöörata. Kui sobib, puuduta „Kinnita paigutus“${keys}",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Juhtimine (nagu Board Game Arenas): puuduta rohelist ruutu, et plaat panna → puuduta plaati uuesti, et seda pöörata (ainult lubatud suunad) → ülemisel ribal „Kinnita paigutus“ → puuduta ringi, kuhu soovid nupu (see pannakse kohe ja käik lõpeb; vahelejätmiseks puuduta „Puudub“). „Tagasi“ viib tagasi plaadi panemise juurde."
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Juhtimine (nagu Board Game Arenas): puuduta rohelist ruutu, et plaat panna → puuduta plaati uuesti, et seda pöörata (ainult lubatud suunad) → ülemisel ribal „Kinnita paigutus“ → puuduta ringi, kuhu soovid nupu (see pannakse kohe ja käik lõpeb; vahelejätmiseks puuduta „Puudub“). „Tagasi“ viib tagasi plaadi panemise juurde.",
+ "問題が起きました。送ってもらえると直すのに役立ちます。": "Midagi läks valesti. Teatamine aitab meil seda parandada.",
+ "不具合を送る": "Teata veast",
+ "ご意見・不具合を送る": "Saada tagasisidet või teata veast",
+ "種類": "Liik",
+ "不具合（動かない・表示がおかしい）": "Viga (ei tööta / näeb vale välja)",
+ "感想": "Tagasiside",
+ "要望": "Soov",
+ "内容（何をしていたときか、など）": "Üksikasjad (mida sa parasjagu tegid jne)",
+ "名前・メール・連絡先は書かないでください。下の情報も一緒に送ります（誰が送ったかが分かるものは入っていません）。": "Ära kirjuta nime, e-posti ega kontaktandmeid. Saadetakse ka allolev teave (sellest ei selgu, kes saatis).",
+ "一緒に送る情報を見る": "Näita saadetavat teavet",
+ "送る": "Saada",
+ "内容を書いてください。": "Palun kirjuta midagi.",
+ "送っています…": "Saadan…",
+ "✓ 送りました。ありがとうございます！": "✓ Saadetud. Aitäh!",
+ "もう一度送る": "Saada uuesti",
+ "送れませんでした。通信を確かめてもう一度押してください。": "Saatmine ebaõnnestus. Kontrolli ühendust ja vajuta uuesti.",
+ "Google フォームを開いて送る": "Ava Google’i vorm ja saada seal"
 }

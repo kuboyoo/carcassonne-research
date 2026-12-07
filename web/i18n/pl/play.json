@@ -331,5 +331,22 @@
  "配置を確定": "Zatwierdź ułożenie",
  "戻る": "Wróć",
  "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Dotknij płytki, aby ją obrócić. Gdy pasuje, dotknij „Zatwierdź ułożenie”${keys}",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Sterowanie (jak w Board Game Arena): dotknij zielonego pola, aby położyć płytkę → dotknij płytki ponownie, aby ją obrócić (tylko dozwolone kierunki) → „Zatwierdź ułożenie” na pasku u góry → dotknij kółka, gdzie chcesz postawić meepla (stawia się od razu i tura się kończy; aby pominąć, dotknij „Brak”). „Wróć” wraca do kładzenia płytki."
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Sterowanie (jak w Board Game Arena): dotknij zielonego pola, aby położyć płytkę → dotknij płytki ponownie, aby ją obrócić (tylko dozwolone kierunki) → „Zatwierdź ułożenie” na pasku u góry → dotknij kółka, gdzie chcesz postawić meepla (stawia się od razu i tura się kończy; aby pominąć, dotknij „Brak”). „Wróć” wraca do kładzenia płytki.",
+ "問題が起きました。送ってもらえると直すのに役立ちます。": "Coś poszło nie tak. Zgłoszenie pomoże nam to naprawić.",
+ "不具合を送る": "Zgłoś błąd",
+ "ご意見・不具合を送る": "Wyślij opinię lub zgłoś błąd",
+ "種類": "Rodzaj",
+ "不具合（動かない・表示がおかしい）": "Błąd (nie działa / źle wygląda)",
+ "感想": "Opinia",
+ "要望": "Prośba",
+ "内容（何をしていたときか、など）": "Szczegóły (co robiłeś itp.)",
+ "名前・メール・連絡先は書かないでください。下の情報も一緒に送ります（誰が送ったかが分かるものは入っていません）。": "Nie podawaj imienia, e-maila ani danych kontaktowych. Poniższe informacje też zostaną wysłane (nic w nich nie wskazuje, kto je wysłał).",
+ "一緒に送る情報を見る": "Pokaż wysyłane informacje",
+ "送る": "Wyślij",
+ "内容を書いてください。": "Napisz coś, proszę.",
+ "送っています…": "Wysyłanie…",
+ "✓ 送りました。ありがとうございます！": "✓ Wysłano. Dziękujemy!",
+ "もう一度送る": "Wyślij ponownie",
+ "送れませんでした。通信を確かめてもう一度押してください。": "Nie udało się wysłać. Sprawdź połączenie i naciśnij ponownie.",
+ "Google フォームを開いて送る": "Otwórz Formularz Google i wyślij tam"
 }

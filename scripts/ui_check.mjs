@@ -772,6 +772,62 @@ async function exerciseManyGames(ctx, base, file, isMobile) {
   return problems;
 }
 
+// 不具合のお知らせ（web/play.html の bugReport）: エラーが起きたら下に帯が出て、押すとページの中の窓から
+// Google フォームの formResponse へ送る。「送りました」は送信が終わってから出す（satou の決まり 2026-12-07）。
+// 送り先は横取りして、本物のフォームには送らない
+async function exerciseBugReport(browser, base, file, isMobile, shotDir = null) {
+  const problems = [];
+  const ctx = await browser.newContext({
+    viewport: isMobile ? { width: 390, height: 844 } : { width: 1280, height: 800 }, isMobile, hasTouch: isMobile,
+    deviceScaleFactor: 1, locale: localeOf(file),
+  });
+  const page = await ctx.newPage();
+  let posted = null, release;
+  const gate = new Promise((r) => (release = r));
+  await page.route("https://docs.google.com/forms/**", async (route) => {
+    posted = { url: route.request().url(), method: route.request().method(), body: route.request().postData() || "" };
+    await gate;
+    await route.fulfill({ status: 200, body: "ok" });
+  });
+  await page.goto(base + file, { waitUntil: "load" });
+  if (await page.locator("#bugBar").count()) problems.push("エラーが無いのに不具合の帯が出ている");
+  await page.evaluate(() => setTimeout(() => { throw new Error("ui_check bug probe"); }, 0));
+  const bar = page.locator("#bugBar");
+  await bar.waitFor({ timeout: 3000 }).catch(() => problems.push("エラーのあとに「不具合を送る」の帯が出ない"));
+  if (!problems.length) {
+    const box = await bar.boundingBox();
+    const W = isMobile ? 390 : 1280;
+    if (box.x < 0 || box.x + box.width > W + 1) problems.push(`不具合の帯が画面からはみ出す（${Math.round(box.x)}〜${Math.round(box.x + box.width)}px）`);
+    if (shotDir) await page.screenshot({ path: path.join(shotDir, `${file.replace(/\//g, "_").replace(".html", "")}_bugbar_${isMobile ? "mobile" : "pc"}.png`) });
+    await page.locator("#bugOpen").click();
+    await page.waitForSelector("#bugDlg[open]");
+    const info = await page.locator("#bugInfo").textContent();
+    for (const w of ["ui_check bug probe", "build ", navigatorUA(isMobile)]) if (!info.includes(w)) problems.push(`一緒に送る情報に「${w}」がない`);
+    await page.locator("#bugText").fill("probe");
+    await page.locator("#bugSend").click();
+    await page.waitForTimeout(300);
+    if (!posted) problems.push("送るを押しても formResponse へ送らない");
+    else {
+      const q = new URLSearchParams(posted.body);
+      if (posted.method !== "POST" || !posted.url.endsWith("/formResponse")) problems.push(`送り先が違う: ${posted.method} ${posted.url}`);
+      const want = { "entry.241861188": "不具合（動かない・表示がおかしい）", "entry.443796210": "カルカソンヌ", "entry.1894161961": "probe" };
+      for (const [k, v] of Object.entries(want)) if (q.get(k) !== v) problems.push(`送る欄 ${k} が「${q.get(k)}」（「${v}」のはず）`);
+      if (!(q.get("entry.1094269478") || "").includes("ui_check bug probe")) problems.push("付属情報にエラーの内容が入っていない");
+    }
+    if (await page.locator("#bugDlg .done").count()) problems.push("送信が終わる前に「送りました」が出ている");
+    release();
+    await page.waitForSelector("#bugDlg .done", { timeout: 3000 }).catch(() => problems.push("送信が終わっても「送りました」が出ない"));
+    if (shotDir) await page.screenshot({ path: path.join(shotDir, `${file.replace(/\//g, "_").replace(".html", "")}_bugsent_${isMobile ? "mobile" : "pc"}.png`) });
+    const dlgBox = await page.locator("#bugDlg").boundingBox();
+    if (dlgBox && dlgBox.x + dlgBox.width > (isMobile ? 390 : 1280) + 1) problems.push("不具合を送る窓が画面からはみ出す");
+    if (await page.locator("#bugBar").count()) problems.push("送ったあとも不具合の帯が残っている");
+  }
+  release();
+  await ctx.close();
+  return problems;
+}
+const navigatorUA = () => "Mozilla/";
+
 async function main() {
   const args = process.argv.slice(2);
   const shotDir = args.includes("--shots") ? args[args.indexOf("--shots") + 1] : null;
@@ -923,6 +979,12 @@ async function main() {
         console.log(`${mid.length ? "✗" : "✓"} ${file} 対局の途中 ${MID_TURNS}手 [iPhone SE 320px]`);
         for (const e of mid) console.log(`    ✗ ${e}`);
         failed += mid.length ? 1 : 0;
+        for (const m of [true, false]) {
+          const bug = await exerciseBugReport(browser, base, file, m, shotDir);
+          console.log(`${bug.length ? "✗" : "✓"} ${file} 不具合のお知らせ [${m ? "スマホ 390px" : "PC 1280px"}]`);
+          for (const e of bug) console.log(`    ✗ ${e}`);
+          failed += bug.length ? 1 : 0;
+        }
         const end = await exerciseEndGame(browser, base, file, shotDir);
         console.log(`${end.length ? "✗" : "✓"} ${file} 終局の振り返り [スマホ 390px]`);
         for (const e of end) console.log(`    ✗ ${e}`);

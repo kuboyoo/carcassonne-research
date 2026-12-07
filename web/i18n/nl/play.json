@@ -331,5 +331,22 @@
  "配置を確定": "Plaatsing bevestigen",
  "戻る": "Terug",
  "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Tik op de tegel om hem te draaien. Klopt het, tik dan op ‘Plaatsing bevestigen’${keys}",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Bediening (zoals op Board Game Arena): tik op een groen vak om de tegel te leggen → tik opnieuw op de tegel om hem te draaien (alleen toegestane richtingen) → ‘Plaatsing bevestigen’ in de balk bovenaan → tik op de cirkel waar je een horige wilt (hij wordt meteen gezet en je beurt eindigt; tik op ‘Geen’ om over te slaan). ‘Terug’ brengt je terug naar het leggen van de tegel."
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Bediening (zoals op Board Game Arena): tik op een groen vak om de tegel te leggen → tik opnieuw op de tegel om hem te draaien (alleen toegestane richtingen) → ‘Plaatsing bevestigen’ in de balk bovenaan → tik op de cirkel waar je een horige wilt (hij wordt meteen gezet en je beurt eindigt; tik op ‘Geen’ om over te slaan). ‘Terug’ brengt je terug naar het leggen van de tegel.",
+ "問題が起きました。送ってもらえると直すのに役立ちます。": "Er ging iets mis. Een melding helpt ons het op te lossen.",
+ "不具合を送る": "Fout melden",
+ "ご意見・不具合を送る": "Feedback sturen of fout melden",
+ "種類": "Soort",
+ "不具合（動かない・表示がおかしい）": "Fout (werkt niet / ziet er verkeerd uit)",
+ "感想": "Feedback",
+ "要望": "Wens",
+ "内容（何をしていたときか、など）": "Details (wat deed je op dat moment enz.)",
+ "名前・メール・連絡先は書かないでください。下の情報も一緒に送ります（誰が送ったかが分かるものは入っていません）。": "Vermeld geen naam, e-mail of contactgegevens. De informatie hieronder wordt meegestuurd (daaruit is niet af te leiden wie het stuurde).",
+ "一緒に送る情報を見る": "Meegestuurde informatie tonen",
+ "送る": "Versturen",
+ "内容を書いてください。": "Schrijf iets, alsjeblieft.",
+ "送っています…": "Bezig met versturen…",
+ "✓ 送りました。ありがとうございます！": "✓ Verstuurd. Bedankt!",
+ "もう一度送る": "Opnieuw versturen",
+ "送れませんでした。通信を確かめてもう一度押してください。": "Versturen mislukt. Controleer de verbinding en druk opnieuw.",
+ "Google フォームを開いて送る": "Google-formulier openen en daar versturen"
 }

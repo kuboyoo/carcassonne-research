@@ -331,5 +331,22 @@
  "配置を確定": "Konfirmasi penempatan",
  "戻る": "Kembali",
  "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Ketuk ubin untuk memutarnya. Jika sudah pas, ketuk “Konfirmasi penempatan”${keys}",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Kontrol (sama seperti Board Game Arena): ketuk kotak hijau untuk menaruh ubin → ketuk ubin lagi untuk memutarnya (hanya arah yang sah) → “Konfirmasi penempatan” di bilah atas → ketuk lingkaran tempat meeple (langsung ditaruh dan giliran berakhir; untuk melewati, ketuk “Tidak ada”). “Kembali” mengembalikan ke penempatan ubin."
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Kontrol (sama seperti Board Game Arena): ketuk kotak hijau untuk menaruh ubin → ketuk ubin lagi untuk memutarnya (hanya arah yang sah) → “Konfirmasi penempatan” di bilah atas → ketuk lingkaran tempat meeple (langsung ditaruh dan giliran berakhir; untuk melewati, ketuk “Tidak ada”). “Kembali” mengembalikan ke penempatan ubin.",
+ "問題が起きました。送ってもらえると直すのに役立ちます。": "Terjadi masalah. Melaporkannya membantu kami memperbaikinya.",
+ "不具合を送る": "Laporkan bug",
+ "ご意見・不具合を送る": "Kirim masukan atau laporkan bug",
+ "種類": "Jenis",
+ "不具合（動かない・表示がおかしい）": "Bug (tidak berfungsi / tampilan salah)",
+ "感想": "Masukan",
+ "要望": "Permintaan",
+ "内容（何をしていたときか、など）": "Detail (apa yang sedang Anda lakukan, dll.)",
+ "名前・メール・連絡先は書かないでください。下の情報も一緒に送ります（誰が送ったかが分かるものは入っていません）。": "Jangan tulis nama, email, atau kontak. Informasi di bawah juga dikirim (tidak berisi apa pun yang menunjukkan siapa pengirimnya).",
+ "一緒に送る情報を見る": "Lihat informasi yang dikirim",
+ "送る": "Kirim",
+ "内容を書いてください。": "Silakan tulis sesuatu.",
+ "送っています…": "Mengirim…",
+ "✓ 送りました。ありがとうございます！": "✓ Terkirim. Terima kasih!",
+ "もう一度送る": "Kirim lagi",
+ "送れませんでした。通信を確かめてもう一度押してください。": "Gagal mengirim. Periksa koneksi dan tekan lagi.",
+ "Google フォームを開いて送る": "Buka Google Formulir dan kirim di sana"
 }

@@ -331,5 +331,22 @@
  "配置を確定": "Confirmar colocación",
  "戻る": "Volver",
  "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Toca la loseta para girarla. Cuando esté bien, toca «Confirmar colocación»${keys}",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Controles (igual que en Board Game Arena): toca una casilla verde para colocar la loseta → tócala otra vez para girarla (solo pasa por las orientaciones válidas) → «Confirmar colocación» en la barra superior → toca el círculo donde quieras un meeple (se coloca al instante y termina tu turno; para no colocarlo, toca «Ninguno»). «Volver» regresa a colocar la loseta."
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Controles (igual que en Board Game Arena): toca una casilla verde para colocar la loseta → tócala otra vez para girarla (solo pasa por las orientaciones válidas) → «Confirmar colocación» en la barra superior → toca el círculo donde quieras un meeple (se coloca al instante y termina tu turno; para no colocarlo, toca «Ninguno»). «Volver» regresa a colocar la loseta.",
+ "問題が起きました。送ってもらえると直すのに役立ちます。": "Algo salió mal. Informarlo nos ayuda a arreglarlo.",
+ "不具合を送る": "Informar de un error",
+ "ご意見・不具合を送る": "Enviar opinión o informar de un error",
+ "種類": "Tipo",
+ "不具合（動かない・表示がおかしい）": "Error (no funciona / se ve mal)",
+ "感想": "Opinión",
+ "要望": "Sugerencia",
+ "内容（何をしていたときか、など）": "Detalles (qué estabas haciendo, etc.)",
+ "名前・メール・連絡先は書かないでください。下の情報も一緒に送ります（誰が送ったかが分かるものは入っていません）。": "No escribas tu nombre, correo ni datos de contacto. También se envía la información de abajo (no contiene nada que identifique a quien la envía).",
+ "一緒に送る情報を見る": "Ver la información que se enviará",
+ "送る": "Enviar",
+ "内容を書いてください。": "Escribe algo, por favor.",
+ "送っています…": "Enviando…",
+ "✓ 送りました。ありがとうございます！": "✓ Enviado. ¡Gracias!",
+ "もう一度送る": "Enviar de nuevo",
+ "送れませんでした。通信を確かめてもう一度押してください。": "No se pudo enviar. Revisa la conexión y vuelve a pulsar.",
+ "Google フォームを開いて送る": "Abrir el formulario de Google y enviarlo allí"
 }

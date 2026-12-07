@@ -331,5 +331,22 @@
  "配置を確定": "Bekräfta placering",
  "戻る": "Tillbaka",
  "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Tryck på brickan för att vrida den. När den ligger rätt, tryck på ”Bekräfta placering”${keys}",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Styrning (som på Board Game Arena): tryck på en grön ruta för att lägga brickan → tryck på brickan igen för att vrida den (bara tillåtna riktningar) → ”Bekräfta placering” i fältet högst upp → tryck på cirkeln där du vill ha en meeple (den sätts direkt och din tur slutar; tryck på ”Ingen” för att hoppa över). ”Tillbaka” går tillbaka till att lägga brickan."
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Styrning (som på Board Game Arena): tryck på en grön ruta för att lägga brickan → tryck på brickan igen för att vrida den (bara tillåtna riktningar) → ”Bekräfta placering” i fältet högst upp → tryck på cirkeln där du vill ha en meeple (den sätts direkt och din tur slutar; tryck på ”Ingen” för att hoppa över). ”Tillbaka” går tillbaka till att lägga brickan.",
+ "問題が起きました。送ってもらえると直すのに役立ちます。": "Något gick fel. En rapport hjälper oss att rätta det.",
+ "不具合を送る": "Rapportera fel",
+ "ご意見・不具合を送る": "Skicka synpunkter eller rapportera fel",
+ "種類": "Typ",
+ "不具合（動かない・表示がおかしい）": "Fel (fungerar inte / ser fel ut)",
+ "感想": "Synpunkt",
+ "要望": "Önskemål",
+ "内容（何をしていたときか、など）": "Detaljer (vad du gjorde osv.)",
+ "名前・メール・連絡先は書かないでください。下の情報も一緒に送ります（誰が送ったかが分かるものは入っていません）。": "Skriv inte namn, e-post eller kontaktuppgifter. Informationen nedan skickas också (inget i den visar vem som skickade).",
+ "一緒に送る情報を見る": "Visa informationen som skickas",
+ "送る": "Skicka",
+ "内容を書いてください。": "Skriv något, tack.",
+ "送っています…": "Skickar…",
+ "✓ 送りました。ありがとうございます！": "✓ Skickat. Tack!",
+ "もう一度送る": "Skicka igen",
+ "送れませんでした。通信を確かめてもう一度押してください。": "Det gick inte att skicka. Kontrollera anslutningen och tryck igen.",
+ "Google フォームを開いて送る": "Öppna Google-formuläret och skicka där"
 }

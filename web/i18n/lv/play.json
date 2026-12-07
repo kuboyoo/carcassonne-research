@@ -331,5 +331,22 @@
  "配置を確定": "Apstiprināt izvietojumu",
  "戻る": "Atpakaļ",
  "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Pieskaries lauciņam, lai to pagrieztu. Kad der, pieskaries “Apstiprināt izvietojumu”${keys}",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Vadība (kā Board Game Arena): pieskaries zaļam laukumam, lai noliktu lauciņu → pieskaries lauciņam vēlreiz, lai to pagrieztu (tikai atļautie virzieni) → augšējā joslā “Apstiprināt izvietojumu” → pieskaries aplim, kur gribi kauliņu (tas tiek nolikts uzreiz un gājiens beidzas; lai izlaistu, pieskaries “Nav”). “Atpakaļ” atgriež pie lauciņa izlikšanas."
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Vadība (kā Board Game Arena): pieskaries zaļam laukumam, lai noliktu lauciņu → pieskaries lauciņam vēlreiz, lai to pagrieztu (tikai atļautie virzieni) → augšējā joslā “Apstiprināt izvietojumu” → pieskaries aplim, kur gribi kauliņu (tas tiek nolikts uzreiz un gājiens beidzas; lai izlaistu, pieskaries “Nav”). “Atpakaļ” atgriež pie lauciņa izlikšanas.",
+ "問題が起きました。送ってもらえると直すのに役立ちます。": "Kaut kas nogāja greizi. Ziņojums mums palīdzēs to labot.",
+ "不具合を送る": "Ziņot par kļūdu",
+ "ご意見・不具合を送る": "Sūtīt atsauksmi vai ziņot par kļūdu",
+ "種類": "Veids",
+ "不具合（動かない・表示がおかしい）": "Kļūda (nedarbojas / izskatās nepareizi)",
+ "感想": "Atsauksme",
+ "要望": "Vēlme",
+ "内容（何をしていたときか、など）": "Sīkāka informācija (ko tu darīji u. c.)",
+ "名前・メール・連絡先は書かないでください。下の情報も一緒に送ります（誰が送ったかが分かるものは入っていません）。": "Nerakstiet vārdu, e-pastu vai kontaktinformāciju. Tiek nosūtīta arī tālāk redzamā informācija (no tās nevar uzzināt, kas to sūtīja).",
+ "一緒に送る情報を見る": "Rādīt nosūtāmo informāciju",
+ "送る": "Sūtīt",
+ "内容を書いてください。": "Lūdzu, uzrakstiet kaut ko.",
+ "送っています…": "Sūta…",
+ "✓ 送りました。ありがとうございます！": "✓ Nosūtīts. Paldies!",
+ "もう一度送る": "Sūtīt vēlreiz",
+ "送れませんでした。通信を確かめてもう一度押してください。": "Neizdevās nosūtīt. Pārbaudiet savienojumu un nospiediet vēlreiz.",
+ "Google フォームを開いて送る": "Atvērt Google veidlapu un sūtīt tur"
 }

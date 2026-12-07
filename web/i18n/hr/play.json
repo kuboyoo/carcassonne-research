@@ -331,5 +331,22 @@
  "配置を確定": "Potvrdi postavljanje",
  "戻る": "Natrag",
  "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Dodirnite pločicu da je okrenete. Kad je dobro, dodirnite „Potvrdi postavljanje”${keys}",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Upravljanje (kao na Board Game Areni): dodirnite zeleno polje da postavite pločicu → ponovno dodirnite pločicu da je okrenete (samo dopušteni smjerovi) → „Potvrdi postavljanje” na traci gore → dodirnite krug gdje želite figuricu (postavlja se odmah i potez završava; za preskok dodirnite „Ništa”). „Natrag” vraća na postavljanje pločice."
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Upravljanje (kao na Board Game Areni): dodirnite zeleno polje da postavite pločicu → ponovno dodirnite pločicu da je okrenete (samo dopušteni smjerovi) → „Potvrdi postavljanje” na traci gore → dodirnite krug gdje želite figuricu (postavlja se odmah i potez završava; za preskok dodirnite „Ništa”). „Natrag” vraća na postavljanje pločice.",
+ "問題が起きました。送ってもらえると直すのに役立ちます。": "Nešto je pošlo po zlu. Prijava nam pomaže da to popravimo.",
+ "不具合を送る": "Prijavi pogrešku",
+ "ご意見・不具合を送る": "Pošalji mišljenje ili prijavi pogrešku",
+ "種類": "Vrsta",
+ "不具合（動かない・表示がおかしい）": "Pogreška (ne radi / krivo se prikazuje)",
+ "感想": "Mišljenje",
+ "要望": "Želja",
+ "内容（何をしていたときか、など）": "Pojedinosti (što ste radili i sl.)",
+ "名前・メール・連絡先は書かないでください。下の情報も一緒に送ります（誰が送ったかが分かるものは入っていません）。": "Ne pišite ime, e-poštu ni kontakt. Šalju se i podaci ispod (iz njih se ne vidi tko ih je poslao).",
+ "一緒に送る情報を見る": "Prikaži podatke koji se šalju",
+ "送る": "Pošalji",
+ "内容を書いてください。": "Molimo napišite nešto.",
+ "送っています…": "Slanje…",
+ "✓ 送りました。ありがとうございます！": "✓ Poslano. Hvala!",
+ "もう一度送る": "Pošalji ponovno",
+ "送れませんでした。通信を確かめてもう一度押してください。": "Slanje nije uspjelo. Provjerite vezu i pritisnite ponovno.",
+ "Google フォームを開いて送る": "Otvori Google obrazac i pošalji ondje"
 }

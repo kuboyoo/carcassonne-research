@@ -331,5 +331,22 @@
  "配置を確定": "Confirmar colocação",
  "戻る": "Voltar",
  "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Toque na peça para girá-la. Quando estiver certa, toque em “Confirmar colocação”${keys}",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Controles (igual ao Board Game Arena): toque numa casa verde para colocar a peça → toque nela de novo para girá-la (só passa pelas orientações válidas) → “Confirmar colocação” na barra de cima → toque no círculo onde quer um meeple (ele é colocado na hora e seu turno termina; para não colocar, toque em “Nenhum”). “Voltar” retorna à colocação da peça."
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Controles (igual ao Board Game Arena): toque numa casa verde para colocar a peça → toque nela de novo para girá-la (só passa pelas orientações válidas) → “Confirmar colocação” na barra de cima → toque no círculo onde quer um meeple (ele é colocado na hora e seu turno termina; para não colocar, toque em “Nenhum”). “Voltar” retorna à colocação da peça.",
+ "問題が起きました。送ってもらえると直すのに役立ちます。": "Algo deu errado. Relatar ajuda a corrigir.",
+ "不具合を送る": "Relatar um erro",
+ "ご意見・不具合を送る": "Enviar opinião ou relatar um erro",
+ "種類": "Tipo",
+ "不具合（動かない・表示がおかしい）": "Erro (não funciona / aparece errado)",
+ "感想": "Opinião",
+ "要望": "Sugestão",
+ "内容（何をしていたときか、など）": "Detalhes (o que você estava fazendo etc.)",
+ "名前・メール・連絡先は書かないでください。下の情報も一緒に送ります（誰が送ったかが分かるものは入っていません）。": "Não escreva nome, e-mail nem contatos. As informações abaixo também são enviadas (nada nelas identifica quem enviou).",
+ "一緒に送る情報を見る": "Ver as informações enviadas",
+ "送る": "Enviar",
+ "内容を書いてください。": "Escreva algo, por favor.",
+ "送っています…": "Enviando…",
+ "✓ 送りました。ありがとうございます！": "✓ Enviado. Obrigado!",
+ "もう一度送る": "Enviar de novo",
+ "送れませんでした。通信を確かめてもう一度押してください。": "Não foi possível enviar. Verifique a conexão e toque de novo.",
+ "Google フォームを開いて送る": "Abrir o Formulário Google e enviar por lá"
 }
