@@ -266,6 +266,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fLuck"></p>
   <p class="note">We line up Sharakussonne’s win-chance reading (the same as the “reading” on the play page) move by move, count the change when a move is played as “moves” and the change when the next tile is drawn as “draws”, and add them up for each game. The reading has errors too, so treat this as a rough guide.</p>
   </div>
+  <div id="fCleanBox" hidden>
+  <h3>Games with few mistakes: where the gap opened</h3>
+  <p id="fClean"></p>
+  <p id="fCleanMeeple"></p>
+  <p id="fCleanWin" hidden></p>
+  <p class="note">We added up each human move's loss (the estimated score difference from the strongest AI's best move) per game, and compared the quarter with the least loss with the quarter with the most (averages per game). For using meeples in the endgame, see also <a href="../learn/ai_tips.html">Strong AI tips</a>.</p>
+  </div>
   <h3>Most costly moves (tap to replay from just before the move)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Looking for the AI's weak spots</h3>
@@ -447,6 +454,18 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `Of the ${L.human_wins + L.draws} games the human won or drew, the tile draws made the difference in ${L.win_kinds.luck} and better moves in ${L.win_kinds.skill}. In the games won or drawn, ${L.turned_win}% of the human’s dubious moves (moves that lowered the win chance by 8% or more) were made up for by tile draws within the next 6 moves (${L.turned_loss}% in the games the human lost).`;
       $("fLuckBox").hidden = false;
+    }
+    // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
+    const C = s.clean;
+    if (C) {
+      $("fClean").textContent = `Between the ${C.quarter} games with the least loss (${C.loss[0]} points per game) and the ${C.quarter} with the most (${C.loss[1]}), the opening loss was almost the same (${C.phase.early[0]} vs ${C.phase.early[1]} points); the gap came in the middle game (${C.phase.middle[0]} vs ${C.phase.middle[1]}) and the endgame (${C.phase.late[0]} vs ${C.phase.late[1]}). Of the endgame loss, not placing a meeple where the AI would have was ${C.no_meeple_late[0]} vs ${C.no_meeple_late[1]} points, and moves losing 5 points or more were ${C.dubious[0]} vs ${C.dubious[1]}.`;
+      $("fCleanMeeple").textContent = `The games with little loss placed ${C.late_put[0]} meeples in the endgame (from move 49), against ${C.late_put[1]} in the games with much loss. Meeples placed on fields in the opening (up to move 24): ${C.early_farm[0]} vs ${C.early_farm[1]}.`;
+      const W = C.win_vs.pct;
+      if (W) {
+        $("fCleanWin").textContent = `Splitting the ${C.win_vs.games} games against Sharakussonne into the half with less loss and the half with more, the human win rate was ${W[0]}% vs ${W[1]}%.`;
+        $("fCleanWin").hidden = false;
+      }
+      $("fCleanBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `about ${w.loss} points lost`, `move ${w.ply} · ${CAT[w.cat]} (human: ${meeple(w.mine)} / AI: ${meeple(w.best)})`)).join("");

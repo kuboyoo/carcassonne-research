@@ -266,6 +266,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fLuck"></p>
   <p class="note">Sharakussonne pergalės tikimybės įvertį (tokį patį kaip žaidimo puslapio „įvertis“) rikiuojame ėjimas po ėjimo, pokytį atlikus ėjimą skaičiuojame kaip „ėjimus“, o pokytį ištraukus kitą plytelę – kaip „traukimą“, ir sudedame kiekvienai partijai. Įvertis irgi turi paklaidų, tad tai apytikslis rodiklis.</p>
   </div>
+  <div id="fCleanBox" hidden>
+  <h3>Partijos su mažai klaidų: kur atsirado skirtumas</h3>
+  <p id="fClean"></p>
+  <p id="fCleanMeeple"></p>
+  <p id="fCleanWin" hidden></p>
+  <p class="note">Kiekvienoje partijoje sudėjome kiekvieno žmogaus ėjimo nuostolį (įvertintą taškų skirtumą nuo stipriausio DI geriausio ėjimo) ir palyginome ketvirtį su mažiausiu nuostoliu su ketvirčiu su didžiausiu (vidurkiai per partiją). Apie žmogeliukų naudojimą pabaigoje žr. ir <a href="../learn/ai_tips.html">Stipriojo DI patarimus</a>.</p>
+  </div>
   <h3>Brangiausiai kainavę ėjimai (bakstelėkite, kad peržiūrėtumėte nuo prieš pat ėjimą)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>DI silpnųjų vietų paieška</h3>
@@ -447,6 +454,18 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `Iš ${L.human_wins + L.draws} partijų, kurias žmogus laimėjo ar sužaidė lygiosiomis, ${L.win_kinds.luck} lėmė plytelių traukimas, o ${L.win_kinds.skill} – geresni ėjimai. Šiose partijose ${L.turned_win} % žmogaus abejotinų ėjimų (sumažinusių pergalės tikimybę 8 % ar daugiau) atpirko per kitus 6 ėjimus ištrauktos plytelės (pralaimėtose partijose ${L.turned_loss} %).`;
       $("fLuckBox").hidden = false;
+    }
+    // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
+    const C = s.clean;
+    if (C) {
+      $("fClean").textContent = `Tarp ${C.quarter} partijų su mažiausiu nuostoliu (${C.loss[0]} taško per partiją) ir ${C.quarter} su didžiausiu (${C.loss[1]}) pradžios nuostolis buvo beveik vienodas (${C.phase.early[0]} ir ${C.phase.early[1]} taško); skirtumas atsirado viduryje (${C.phase.middle[0]} ir ${C.phase.middle[1]}) ir pabaigoje (${C.phase.late[0]} ir ${C.phase.late[1]}). Iš pabaigos nuostolio žmogeliuko nepadėjimas ten, kur DI būtų padėjęs, sudarė ${C.no_meeple_late[0]} ir ${C.no_meeple_late[1]} taško, o ėjimų, praradusių 5 ar daugiau taškų, buvo ${C.dubious[0]} ir ${C.dubious[1]}.`;
+      $("fCleanMeeple").textContent = `Mažo nuostolio partijose pabaigoje (nuo 49 ėjimo) padėta ${C.late_put[0]} žmogeliukų, didelio nuostolio – ${C.late_put[1]}. Pradžioje (iki 24 ėjimo) ant laukų padėti žmogeliukai: ${C.early_farm[0]} ir ${C.early_farm[1]}.`;
+      const W = C.win_vs.pct;
+      if (W) {
+        $("fCleanWin").textContent = `Padalijus ${C.win_vs.games} partijas prieš Sharakussonne į pusę su mažesniu ir pusę su didesniu nuostoliu, žmogaus pergalių dalis buvo ${W[0]} % ir ${W[1]} %.`;
+        $("fCleanWin").hidden = false;
+      }
+      $("fCleanBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `prarasta apie ${w.loss} tšk.`, `${w.ply} ėjimas · ${CAT[w.cat]} (žmogus: ${meeple(w.mine)} / DI: ${meeple(w.best)})`)).join("");

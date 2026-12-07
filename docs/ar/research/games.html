@@ -266,6 +266,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fLuck"></p>
   <p class="note">نرتّب نقلةً بعد نقلة تقدير Sharakussonne لفرصة الفوز (هو نفسه «التقدير» في صفحة اللعب)، ونعدّ التغيّر عند لعب نقلة «نقلات» والتغيّر عند سحب البلاطة التالية «سحبًا»، ثم نجمعهما لكل مباراة. للتقدير أخطاء أيضًا، فاعتبره دليلًا تقريبيًا.</p>
   </div>
+  <div id="fCleanBox" hidden>
+  <h3>المباريات قليلة الأخطاء: أين اتسعت الفجوة</h3>
+  <p id="fClean"></p>
+  <p id="fCleanMeeple"></p>
+  <p id="fCleanWin" hidden></p>
+  <p class="note">جمعنا خسارة كل نقلة للإنسان (فرق النقاط المقدَّر عن أفضل نقلة لأقوى ذكاء اصطناعي) في كل مباراة، وقارنّا الربع الأقل خسارة بالربع الأكثر (متوسطات لكل مباراة). عن استخدام التابعين في نهاية اللعب، انظر أيضًا <a href="../learn/ai_tips.html">نصائح الذكاء الاصطناعي القوي</a>.</p>
+  </div>
   <h3>أكثر النقلات كلفة (اضغط لإعادة المشاهدة من قبل النقلة مباشرة)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>البحث عن نقاط ضعف الذكاء الاصطناعي</h3>
@@ -447,6 +454,18 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `من بين ${L.human_wins + L.draws} مباراة فاز فيها الإنسان أو تعادل، حسم سحبُ البلاطات ${L.win_kinds.luck} منها وحسمت النقلاتُ الأفضل ${L.win_kinds.skill}. في هذه المباريات عوّض سحبُ البلاطات خلال النقلات الست التالية ${L.turned_win}% من النقلات المشكوك فيها للإنسان (النقلات التي خفّضت فرصة الفوز بنسبة 8% أو أكثر)، مقابل ${L.turned_loss}% في المباريات التي خسرها.`;
       $("fLuckBox").hidden = false;
+    }
+    // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
+    const C = s.clean;
+    if (C) {
+      $("fClean").textContent = `بين ${C.quarter} مباراة بأقل خسارة (${C.loss[0]} نقطة لكل مباراة) و${C.quarter} بأكبر خسارة (${C.loss[1]})، كانت خسارة الافتتاح متقاربة جدًا (${C.phase.early[0]} مقابل ${C.phase.early[1]} نقطة)، واتسعت الفجوة في وسط اللعب (${C.phase.middle[0]} مقابل ${C.phase.middle[1]}) ونهاية اللعب (${C.phase.late[0]} مقابل ${C.phase.late[1]}). من خسارة نهاية اللعب، بلغ عدم وضع تابع حيث كان الذكاء الاصطناعي سيضعه ${C.no_meeple_late[0]} مقابل ${C.no_meeple_late[1]} نقطة، وبلغت النقلات التي خسرت 5 نقاط أو أكثر ${C.dubious[0]} مقابل ${C.dubious[1]}.`;
+      $("fCleanMeeple").textContent = `في المباريات قليلة الخسارة وُضع ${C.late_put[0]} تابعًا في نهاية اللعب (من النقلة 49)، مقابل ${C.late_put[1]} في المباريات كثيرة الخسارة. التابعون الموضوعون في الحقول في الافتتاح (حتى النقلة 24): ${C.early_farm[0]} مقابل ${C.early_farm[1]}.`;
+      const W = C.win_vs.pct;
+      if (W) {
+        $("fCleanWin").textContent = `عند تقسيم ${C.win_vs.games} مباراة ضد Sharakussonne إلى النصف الأقل خسارة والنصف الأكثر، كانت نسبة فوز الإنسان ${W[0]}% مقابل ${W[1]}%.`;
+        $("fCleanWin").hidden = false;
+      }
+      $("fCleanBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `نحو ${w.loss} نقطة مفقودة`, `النقلة ${w.ply} · ${CAT[w.cat]} (الإنسان: ${meeple(w.mine)} / الذكاء الاصطناعي: ${meeple(w.best)})`)).join("");

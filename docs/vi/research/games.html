@@ -266,6 +266,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fLuck"></p>
   <p class="note">Chúng tôi xếp đánh giá cơ hội thắng của Sharakussonne (giống “đánh giá” ở trang chơi) theo từng nước, tính thay đổi khi đi một nước là “nước đi” và thay đổi khi rút mảnh tiếp theo là “rút”, rồi cộng lại cho mỗi ván. Đánh giá cũng có sai số nên chỉ mang tính tham khảo.</p>
   </div>
+  <div id="fCleanBox" hidden>
+  <h3>Những ván ít sai lầm: khoảng cách xuất hiện ở đâu</h3>
+  <p id="fClean"></p>
+  <p id="fCleanMeeple"></p>
+  <p id="fCleanWin" hidden></p>
+  <p class="note">Chúng tôi cộng điểm mất của từng nước đi của người (chênh lệch điểm ước tính so với nước tốt nhất của AI mạnh nhất) theo từng ván, rồi so sánh một phần tư mất ít nhất với một phần tư mất nhiều nhất (trung bình mỗi ván). Về cách dùng meeple ở tàn cuộc, xem thêm <a href="../learn/ai_tips.html">Mẹo từ AI mạnh</a>.</p>
+  </div>
   <h3>Những nước mất nhiều điểm nhất (chạm để xem lại từ ngay trước nước đó)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Tìm điểm yếu của AI</h3>
@@ -447,6 +454,18 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `Trong ${L.human_wins + L.draws} ván người thắng hoặc hòa, việc rút mảnh quyết định ${L.win_kinds.luck} ván và nước đi tốt hơn quyết định ${L.win_kinds.skill} ván. Ở các ván này, ${L.turned_win}% nước đáng ngờ của người (nước làm cơ hội thắng giảm 8% trở lên) đã được bù lại nhờ các lần rút trong 6 nước tiếp theo (${L.turned_loss}% ở các ván thua).`;
       $("fLuckBox").hidden = false;
+    }
+    // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
+    const C = s.clean;
+    if (C) {
+      $("fClean").textContent = `Giữa ${C.quarter} ván mất ít nhất (${C.loss[0]} điểm mỗi ván) và ${C.quarter} ván mất nhiều nhất (${C.loss[1]}), điểm mất ở khai cuộc gần như bằng nhau (${C.phase.early[0]} so với ${C.phase.early[1]} điểm); khoảng cách đến ở trung cuộc (${C.phase.middle[0]} so với ${C.phase.middle[1]}) và tàn cuộc (${C.phase.late[0]} so với ${C.phase.late[1]}). Trong điểm mất ở tàn cuộc, việc không đặt meeple ở chỗ AI sẽ đặt chiếm ${C.no_meeple_late[0]} so với ${C.no_meeple_late[1]} điểm, và số nước mất từ 5 điểm trở lên là ${C.dubious[0]} so với ${C.dubious[1]}.`;
+      $("fCleanMeeple").textContent = `Các ván mất ít đã đặt ${C.late_put[0]} meeple ở tàn cuộc (từ nước 49), so với ${C.late_put[1]} ở các ván mất nhiều. Meeple đặt trên cánh đồng ở khai cuộc (đến nước 24): ${C.early_farm[0]} so với ${C.early_farm[1]}.`;
+      const W = C.win_vs.pct;
+      if (W) {
+        $("fCleanWin").textContent = `Chia ${C.win_vs.games} ván đấu với Sharakussonne thành nửa mất ít hơn và nửa mất nhiều hơn, tỉ lệ thắng của người là ${W[0]}% so với ${W[1]}%.`;
+        $("fCleanWin").hidden = false;
+      }
+      $("fCleanBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `mất khoảng ${w.loss} điểm`, `nước ${w.ply} · ${CAT[w.cat]} (người: ${meeple(w.mine)} / AI: ${meeple(w.best)})`)).join("");

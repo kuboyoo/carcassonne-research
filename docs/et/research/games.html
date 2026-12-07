@@ -266,6 +266,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fLuck"></p>
   <p class="note">Reastame Sharakussonne’i võiduvõimaluse hinnangu (sama mis mängulehe „hinnang”) käik-käigult, loeme käigu tegemisel tekkinud muutuse „käikudeks” ja järgmise ruudu tõmbamisel tekkinud muutuse „tõmmeteks” ning liidame need iga mängu kohta kokku. Ka hinnangul on vigu, nii et see on ligikaudne.</p>
   </div>
+  <div id="fCleanBox" hidden>
+  <h3>Vähese veaga mängud: kus vahe tekkis</h3>
+  <p id="fClean"></p>
+  <p id="fCleanMeeple"></p>
+  <p id="fCleanWin" hidden></p>
+  <p class="note">Liitsime iga inimese käigu kaotuse (hinnanguline punktivahe tugevaima TI parima käiguga) mängu kaupa kokku ning võrdlesime väikseima kaotusega veerandit suurima kaotusega veerandiga (keskmised mängu kohta). Nuppude kasutamise kohta lõppmängus vaata ka <a href="../learn/ai_tips.html">Tugeva TI nõuandeid</a>.</p>
+  </div>
   <h3>Kõige kulukamad käigud (puuduta, et vaadata vahetult enne käiku)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>TI nõrkade kohtade otsimine</h3>
@@ -447,6 +454,18 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `Neist ${L.human_wins + L.draws} mängust, mille inimene võitis või viigistas, otsustas ${L.win_kinds.luck} korral ruutude tõmbamine ja ${L.win_kinds.skill} korral paremad käigud. Nendes mängudes korvati ${L.turned_win}% inimese kahtlastest käikudest (mis langetasid võiduvõimalust 8% või rohkem) järgmise 6 käigu tõmmetega (kaotatud mängudes ${L.turned_loss}%).`;
       $("fLuckBox").hidden = false;
+    }
+    // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
+    const C = s.clean;
+    if (C) {
+      $("fClean").textContent = `${C.quarter} kõige väiksema kaotusega mängu (${C.loss[0]} punkti mängu kohta) ja ${C.quarter} kõige suurema kaotusega mängu (${C.loss[1]}) avamängu kaotus oli peaaegu sama (${C.phase.early[0]} vs ${C.phase.early[1]} punkti); vahe tekkis keskmängus (${C.phase.middle[0]} vs ${C.phase.middle[1]}) ja lõppmängus (${C.phase.late[0]} vs ${C.phase.late[1]}). Lõppmängu kaotusest moodustas nupu panemata jätmine kohta, kuhu TI oleks selle pannud, ${C.no_meeple_late[0]} vs ${C.no_meeple_late[1]} punkti ning 5 või enam punkti kaotanud käike oli ${C.dubious[0]} vs ${C.dubious[1]}.`;
+      $("fCleanMeeple").textContent = `Väikese kaotusega mängudes pandi lõppmängus (alates käigust 49) ${C.late_put[0]} nuppu, suure kaotusega mängudes ${C.late_put[1]}. Avamängus (kuni käiguni 24) põldudele pandud nupud: ${C.early_farm[0]} vs ${C.early_farm[1]}.`;
+      const W = C.win_vs.pct;
+      if (W) {
+        $("fCleanWin").textContent = `Kui jagada ${C.win_vs.games} mängu Sharakussonne’i vastu väiksema ja suurema kaotusega pooleks, oli inimese võiduprotsent ${W[0]}% vs ${W[1]}%.`;
+        $("fCleanWin").hidden = false;
+      }
+      $("fCleanBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `umbes ${w.loss} punkti kaotatud`, `käik ${w.ply} · ${CAT[w.cat]} (inimene: ${meeple(w.mine)} / TI: ${meeple(w.best)})`)).join("");

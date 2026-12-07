@@ -266,6 +266,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fLuck"></p>
   <p class="note">Aliniem mutare cu mutare șansa de câștig citită de Sharakussonne (aceeași cu „citirea” de pe pagina de joc), numărăm schimbarea la jucarea unei mutări drept „mutări” și schimbarea la tragerea plăcii următoare drept „trageri”, apoi adunăm pentru fiecare partidă. Și citirea are erori, deci e doar orientativ.</p>
   </div>
+  <div id="fCleanBox" hidden>
+  <h3>Partide cu puține greșeli: unde s-a deschis diferența</h3>
+  <p id="fClean"></p>
+  <p id="fCleanMeeple"></p>
+  <p id="fCleanWin" hidden></p>
+  <p class="note">Am adunat pe fiecare partidă pierderea fiecărei mutări umane (diferența de puncte estimată față de cea mai bună mutare a celei mai puternice IA) și am comparat sfertul cu cea mai mică pierdere cu sfertul cu cea mai mare (medii pe partidă). Despre folosirea omuleților în final, vezi și <a href="../learn/ai_tips.html">Sfaturile IA puternice</a>.</p>
+  </div>
   <h3>Cele mai costisitoare mutări (atinge ca să revezi de dinaintea mutării)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>În căutarea punctelor slabe ale AI-ului</h3>
@@ -447,6 +454,18 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `Din cele ${L.human_wins + L.draws} partide câștigate sau remizate de om, tragerea plăcilor a decis în ${L.win_kinds.luck} și mutările mai bune în ${L.win_kinds.skill}. În aceste partide, ${L.turned_win} % din mutările îndoielnice ale omului (mutări care au scăzut șansa de câștig cu 8 % sau mai mult) au fost recuperate prin plăcile trase în următoarele 6 mutări (${L.turned_loss} % în partidele pierdute).`;
       $("fLuckBox").hidden = false;
+    }
+    // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
+    const C = s.clean;
+    if (C) {
+      $("fClean").textContent = `Între cele ${C.quarter} partide cu cea mai mică pierdere (${C.loss[0]} puncte pe partidă) și cele ${C.quarter} cu cea mai mare (${C.loss[1]}), pierderea din deschidere a fost aproape aceeași (${C.phase.early[0]} față de ${C.phase.early[1]} puncte); diferența a apărut la mijlocul partidei (${C.phase.middle[0]} față de ${C.phase.middle[1]}) și în final (${C.phase.late[0]} față de ${C.phase.late[1]}). Din pierderea din final, neplasarea unui omuleț acolo unde l-ar fi pus IA a însemnat ${C.no_meeple_late[0]} față de ${C.no_meeple_late[1]} puncte, iar mutările care au pierdut 5 puncte sau mai mult au fost ${C.dubious[0]} față de ${C.dubious[1]}.`;
+      $("fCleanMeeple").textContent = `Partidele cu pierdere mică au plasat ${C.late_put[0]} omuleți în final (de la mutarea 49), față de ${C.late_put[1]} în partidele cu pierdere mare. Omuleți puși pe câmpii în deschidere (până la mutarea 24): ${C.early_farm[0]} față de ${C.early_farm[1]}.`;
+      const W = C.win_vs.pct;
+      if (W) {
+        $("fCleanWin").textContent = `Împărțind cele ${C.win_vs.games} partide cu Sharakussonne în jumătatea cu pierdere mai mică și cea cu pierdere mai mare, rata de victorie a oamenilor a fost ${W[0]}% față de ${W[1]}%.`;
+        $("fCleanWin").hidden = false;
+      }
+      $("fCleanBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `circa ${w.loss} puncte pierdute`, `mutarea ${w.ply} · ${CAT[w.cat]} (om: ${meeple(w.mine)} / AI: ${meeple(w.best)})`)).join("");

@@ -266,6 +266,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fLuck"></p>
   <p class="note">برآورد Sharakussonne از شانس برد (همان «برآورد» صفحهٔ بازی) را حرکت به حرکت کنار هم می‌گذاریم، تغییرِ هنگام انجام حرکت را «حرکت‌ها» و تغییرِ هنگام کشیدن کاشی بعدی را «کشیدن» می‌شماریم و برای هر بازی جمع می‌زنیم. برآورد هم خطا دارد، پس آن را تقریبی بدانید.</p>
   </div>
+  <div id="fCleanBox" hidden>
+  <h3>بازی‌های کم‌خطا: فاصله کجا ایجاد شد</h3>
+  <p id="fClean"></p>
+  <p id="fCleanMeeple"></p>
+  <p id="fCleanWin" hidden></p>
+  <p class="note">زیان هر حرکت انسان (اختلاف امتیاز برآوردشده با بهترین حرکت قوی‌ترین هوش مصنوعی) را برای هر بازی جمع زدیم و یک‌چهارمِ کم‌زیان‌ترین را با یک‌چهارمِ پرزیان‌ترین مقایسه کردیم (میانگین هر بازی). دربارهٔ استفاده از میپل در پایان بازی، <a href="../learn/ai_tips.html">نکته‌های هوش مصنوعی قوی</a> را هم ببینید.</p>
+  </div>
   <h3>پرهزینه‌ترین حرکت‌ها (بزنید تا از درست پیش از حرکت بازپخش شود)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>جست‌وجوی نقاط ضعف هوش مصنوعی</h3>
@@ -447,6 +454,18 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `از ${L.human_wins + L.draws} بازی که انسان برد یا مساوی کرد، کشیدن کاشی‌ها در ${L.win_kinds.luck} بازی و حرکت‌های بهتر در ${L.win_kinds.skill} بازی تعیین‌کننده بود. در این بازی‌ها ${L.turned_win}% از حرکت‌های مشکوک انسان (حرکت‌هایی که شانس برد را ۸% یا بیشتر کم کردند) با کاشی‌های ۶ حرکت بعدی جبران شد (در بازی‌های باخته ${L.turned_loss}%).`;
       $("fLuckBox").hidden = false;
+    }
+    // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
+    const C = s.clean;
+    if (C) {
+      $("fClean").textContent = `میان ${C.quarter} بازی با کمترین زیان (${C.loss[0]} امتیاز در هر بازی) و ${C.quarter} بازی با بیشترین زیان (${C.loss[1]})، زیان آغاز بازی تقریباً یکسان بود (${C.phase.early[0]} در برابر ${C.phase.early[1]} امتیاز)؛ فاصله در میانهٔ بازی (${C.phase.middle[0]} در برابر ${C.phase.middle[1]}) و پایان بازی (${C.phase.late[0]} در برابر ${C.phase.late[1]}) ایجاد شد. از زیان پایان بازی، نگذاشتن میپل در جایی که هوش مصنوعی می‌گذاشت ${C.no_meeple_late[0]} در برابر ${C.no_meeple_late[1]} امتیاز بود و حرکت‌هایی که 5 امتیاز یا بیشتر زیان داشتند ${C.dubious[0]} در برابر ${C.dubious[1]}.`;
+      $("fCleanMeeple").textContent = `در بازی‌های کم‌زیان در پایان بازی (از حرکت 49) ${C.late_put[0]} میپل گذاشته شد، در برابر ${C.late_put[1]} در بازی‌های پرزیان. میپل‌های گذاشته‌شده در مزرعه در آغاز بازی (تا حرکت 24): ${C.early_farm[0]} در برابر ${C.early_farm[1]}.`;
+      const W = C.win_vs.pct;
+      if (W) {
+        $("fCleanWin").textContent = `اگر ${C.win_vs.games} بازی در برابر Sharakussonne را به نیمهٔ کم‌زیان‌تر و نیمهٔ پرزیان‌تر تقسیم کنیم، درصد بُرد انسان ${W[0]}% در برابر ${W[1]}% بود.`;
+        $("fCleanWin").hidden = false;
+      }
+      $("fCleanBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `حدود ${w.loss} امتیاز ازدست‌رفته`, `حرکت ${w.ply} · ${CAT[w.cat]} (انسان: ${meeple(w.mine)} / هوش مصنوعی: ${meeple(w.best)})`)).join("");

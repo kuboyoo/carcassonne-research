@@ -266,6 +266,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fLuck"></p>
   <p class="note">Vi stiller opp vinnersjansen Sharakussonne leser (den samme som «vurderingen» på spillsiden) trekk for trekk, teller endringen når et trekk spilles som «trekk» og endringen når neste brikke trekkes som «trekking», og legger dem sammen for hvert parti. Vurderingen har også feil, så se det som en pekepinn.</p>
   </div>
+  <div id="fCleanBox" hidden>
+  <h3>Partier med få feil: hvor forskjellen oppsto</h3>
+  <p id="fClean"></p>
+  <p id="fCleanMeeple"></p>
+  <p id="fCleanWin" hidden></p>
+  <p class="note">Vi summerte tapet for hvert menneskelig trekk (den anslåtte poengforskjellen til det beste trekket til den sterkeste AI-en) per parti og sammenlignet fjerdedelen med minst tap med fjerdedelen med mest (gjennomsnitt per parti). Om bruk av følgesvenner i sluttspillet, se også <a href="../learn/ai_tips.html">Tips fra den sterke AI-en</a>.</p>
+  </div>
   <h3>Dyreste trekk (trykk for å spille av fra rett før trekket)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>På jakt etter KI-ens svake punkter</h3>
@@ -447,6 +454,18 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `Av de ${L.human_wins + L.draws} partiene mennesket vant eller spilte uavgjort, avgjorde brikketrekkingen ${L.win_kinds.luck} og bedre trekk ${L.win_kinds.skill}. I disse partiene ble ${L.turned_win} % av menneskets tvilsomme trekk (trekk som senket vinnersjansen med 8 % eller mer) tatt igjen av brikketrekkingen innen de neste 6 trekkene (${L.turned_loss} % i tapte partier).`;
       $("fLuckBox").hidden = false;
+    }
+    // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
+    const C = s.clean;
+    if (C) {
+      $("fClean").textContent = `Mellom de ${C.quarter} partiene med minst tap (${C.loss[0]} poeng per parti) og de ${C.quarter} med mest (${C.loss[1]}) var tapet i åpningen nesten likt (${C.phase.early[0]} mot ${C.phase.early[1]} poeng); forskjellen kom i midtspillet (${C.phase.middle[0]} mot ${C.phase.middle[1]}) og sluttspillet (${C.phase.late[0]} mot ${C.phase.late[1]}). Av tapet i sluttspillet utgjorde det å ikke sette ut en følgesvenn der AI-en ville gjort det ${C.no_meeple_late[0]} mot ${C.no_meeple_late[1]} poeng, og trekk som tapte 5 poeng eller mer var ${C.dubious[0]} mot ${C.dubious[1]}.`;
+      $("fCleanMeeple").textContent = `Partiene med lite tap satte ut ${C.late_put[0]} følgesvenner i sluttspillet (fra trekk 49), mot ${C.late_put[1]} i partiene med mye tap. Følgesvenner satt på enger i åpningen (til og med trekk 24): ${C.early_farm[0]} mot ${C.early_farm[1]}.`;
+      const W = C.win_vs.pct;
+      if (W) {
+        $("fCleanWin").textContent = `Deler vi de ${C.win_vs.games} partiene mot Sharakussonne i halvdelen med minst tap og halvdelen med mest, var menneskets vinnerandel ${W[0]} % mot ${W[1]} %.`;
+        $("fCleanWin").hidden = false;
+      }
+      $("fCleanBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `omtrent ${w.loss} poeng tapt`, `trekk ${w.ply} · ${CAT[w.cat]} (menneske: ${meeple(w.mine)} / KI: ${meeple(w.best)})`)).join("");

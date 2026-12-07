@@ -266,6 +266,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fLuck"></p>
   <p class="note">Ordenamos jugada a jugada la probabilidad de ganar que lee Sharakussonne (la misma «lectura» de la página de juego), contamos el cambio al hacer una jugada como «jugadas» y el cambio al robar la siguiente loseta como «robos», y lo sumamos en cada partida. La lectura también tiene errores, así que tómalo como orientación.</p>
   </div>
+  <div id="fCleanBox" hidden>
+  <h3>Partidas con pocos errores: dónde se abrió la diferencia</h3>
+  <p id="fClean"></p>
+  <p id="fCleanMeeple"></p>
+  <p id="fCleanWin" hidden></p>
+  <p class="note">Sumamos la pérdida de cada jugada humana (la diferencia de puntos estimada frente a la mejor jugada de la IA más fuerte) por partida y comparamos el cuarto con menos pérdida con el cuarto con más (promedios por partida). Sobre el uso de los seguidores en el final, consulta también <a href="../learn/ai_tips.html">Consejos de la IA fuerte</a>.</p>
+  </div>
   <h3>Jugadas más costosas (toca para revivir desde justo antes)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Buscando los puntos débiles de la IA</h3>
@@ -447,6 +454,18 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `De las ${L.human_wins + L.draws} partidas que el humano ganó o empató, la suerte al robar losetas decidió en ${L.win_kinds.luck} y las mejores jugadas en ${L.win_kinds.skill}. En esas partidas, el ${L.turned_win} % de las jugadas dudosas del humano (las que bajaron la probabilidad de ganar un 8 % o más) se compensaron con los robos de las 6 jugadas siguientes (${L.turned_loss} % en las partidas que perdió).`;
       $("fLuckBox").hidden = false;
+    }
+    // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
+    const C = s.clean;
+    if (C) {
+      $("fClean").textContent = `Entre las ${C.quarter} partidas con menos pérdida (${C.loss[0]} puntos por partida) y las ${C.quarter} con más (${C.loss[1]}), la pérdida en la apertura fue casi igual (${C.phase.early[0]} frente a ${C.phase.early[1]} puntos); la diferencia llegó en el medio juego (${C.phase.middle[0]} frente a ${C.phase.middle[1]}) y en el final (${C.phase.late[0]} frente a ${C.phase.late[1]}). De la pérdida del final, no colocar un seguidor donde la IA lo habría puesto supuso ${C.no_meeple_late[0]} frente a ${C.no_meeple_late[1]} puntos, y las jugadas que perdieron 5 puntos o más fueron ${C.dubious[0]} frente a ${C.dubious[1]}.`;
+      $("fCleanMeeple").textContent = `Las partidas con poca pérdida colocaron ${C.late_put[0]} seguidores en el final (desde la jugada 49), frente a ${C.late_put[1]} en las de mucha pérdida. Seguidores puestos en campos en la apertura (hasta la jugada 24): ${C.early_farm[0]} frente a ${C.early_farm[1]}.`;
+      const W = C.win_vs.pct;
+      if (W) {
+        $("fCleanWin").textContent = `Si dividimos las ${C.win_vs.games} partidas contra Sharakussonne en la mitad con menos pérdida y la mitad con más, el porcentaje de victorias del humano fue ${W[0]} % frente a ${W[1]} %.`;
+        $("fCleanWin").hidden = false;
+      }
+      $("fCleanBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `unos ${w.loss} puntos perdidos`, `jugada ${w.ply} · ${CAT[w.cat]} (humano: ${meeple(w.mine)} / IA: ${meeple(w.best)})`)).join("");

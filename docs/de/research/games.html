@@ -266,6 +266,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fLuck"></p>
   <p class="note">Wir reihen die Gewinnchance, die Sharakussonne liest (wie die „Einschätzung“ auf der Spielseite), Zug für Zug auf, zählen die Änderung beim Ausführen eines Zugs als „Züge“ und die Änderung beim Ziehen des nächsten Plättchens als „Ziehen“ und addieren beides je Partie. Auch die Einschätzung hat Fehler, also nur als grober Anhaltspunkt.</p>
   </div>
+  <div id="fCleanBox" hidden>
+  <h3>Partien mit wenigen Fehlern: Wo der Abstand entstand</h3>
+  <p id="fClean"></p>
+  <p id="fCleanMeeple"></p>
+  <p id="fCleanWin" hidden></p>
+  <p class="note">Wir haben den Verlust jedes menschlichen Zugs (den geschätzten Punktunterschied zum besten Zug der stärksten KI) je Partie addiert und das Viertel mit dem geringsten mit dem Viertel mit dem größten Verlust verglichen (Durchschnitt je Partie). Zum Einsatz der Gefolgsleute im Endspiel siehe auch <a href="../learn/ai_tips.html">Tipps der starken KI</a>.</p>
+  </div>
   <h3>Teuerste Züge (tippen, um ab kurz vor dem Zug nachzuspielen)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Auf der Suche nach den Schwächen der KI</h3>
@@ -447,6 +454,18 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `Von den ${L.human_wins + L.draws} Partien, die der Mensch gewann oder remis spielte, entschied in ${L.win_kinds.luck} das Ziehglück und in ${L.win_kinds.skill} die besseren Züge. In diesen Partien wurden ${L.turned_win} % der fragwürdigen Züge des Menschen (Züge, die die Gewinnchance um 8 % oder mehr senkten) innerhalb der nächsten 6 Züge durch gezogene Plättchen wieder ausgeglichen (in verlorenen Partien ${L.turned_loss} %).`;
       $("fLuckBox").hidden = false;
+    }
+    // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
+    const C = s.clean;
+    if (C) {
+      $("fClean").textContent = `Zwischen den ${C.quarter} Partien mit dem geringsten Verlust (${C.loss[0]} Punkte je Partie) und den ${C.quarter} mit dem größten (${C.loss[1]}) war der Verlust in der Eröffnung fast gleich (${C.phase.early[0]} gegen ${C.phase.early[1]} Punkte); der Abstand entstand im Mittelspiel (${C.phase.middle[0]} gegen ${C.phase.middle[1]}) und im Endspiel (${C.phase.late[0]} gegen ${C.phase.late[1]}). Vom Verlust im Endspiel entfielen auf nicht eingesetzte Gefolgsleute, wo die KI einen eingesetzt hätte, ${C.no_meeple_late[0]} gegen ${C.no_meeple_late[1]} Punkte, und Züge mit 5 oder mehr Punkten Verlust gab es ${C.dubious[0]} gegen ${C.dubious[1]}.`;
+      $("fCleanMeeple").textContent = `Die Partien mit wenig Verlust setzten im Endspiel (ab Zug 49) ${C.late_put[0]} Gefolgsleute ein, die mit viel Verlust ${C.late_put[1]}. Gefolgsleute auf Wiesen in der Eröffnung (bis Zug 24): ${C.early_farm[0]} gegen ${C.early_farm[1]}.`;
+      const W = C.win_vs.pct;
+      if (W) {
+        $("fCleanWin").textContent = `Teilt man die ${C.win_vs.games} Partien gegen Sharakussonne in die Hälfte mit weniger und die mit mehr Verlust, lag die Siegquote der Menschen bei ${W[0]} % gegen ${W[1]} %.`;
+        $("fCleanWin").hidden = false;
+      }
+      $("fCleanBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `etwa ${w.loss} Punkte verloren`, `Zug ${w.ply} · ${CAT[w.cat]} (Mensch: ${meeple(w.mine)} / KI: ${meeple(w.best)})`)).join("");

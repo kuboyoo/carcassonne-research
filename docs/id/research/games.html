@@ -266,6 +266,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fLuck"></p>
   <p class="note">Kami menjajarkan bacaan peluang menang dari Sharakussonne (sama dengan “bacaan” di halaman bermain) langkah demi langkah, menghitung perubahan saat langkah dimainkan sebagai “langkah” dan perubahan saat ubin berikutnya ditarik sebagai “tarikan”, lalu menjumlahkannya per permainan. Bacaan juga punya galat, jadi anggap ini perkiraan.</p>
   </div>
+  <div id="fCleanBox" hidden>
+  <h3>Permainan dengan sedikit kesalahan: di mana selisihnya muncul</h3>
+  <p id="fClean"></p>
+  <p id="fCleanMeeple"></p>
+  <p id="fCleanWin" hidden></p>
+  <p class="note">Kami menjumlahkan kerugian setiap langkah manusia (perkiraan selisih poin dari langkah terbaik AI terkuat) per permainan, lalu membandingkan seperempat dengan kerugian terkecil dan seperempat dengan kerugian terbesar (rata-rata per permainan). Tentang penggunaan meeple di akhir permainan, lihat juga <a href="../learn/ai_tips.html">Tips AI kuat</a>.</p>
+  </div>
   <h3>Langkah paling merugikan (ketuk untuk memutar ulang dari tepat sebelum langkah itu)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Mencari kelemahan AI</h3>
@@ -447,6 +454,18 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `Dari ${L.human_wins + L.draws} permainan yang dimenangkan atau diseri manusia, tarikan ubin menentukan ${L.win_kinds.luck} dan langkah yang lebih baik menentukan ${L.win_kinds.skill}. Dalam permainan ini, ${L.turned_win}% langkah meragukan manusia (langkah yang menurunkan peluang menang 8% atau lebih) tertutup oleh tarikan ubin dalam 6 langkah berikutnya (${L.turned_loss}% dalam permainan yang kalah).`;
       $("fLuckBox").hidden = false;
+    }
+    // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
+    const C = s.clean;
+    if (C) {
+      $("fClean").textContent = `Antara ${C.quarter} permainan dengan kerugian terkecil (${C.loss[0]} poin per permainan) dan ${C.quarter} dengan kerugian terbesar (${C.loss[1]}), kerugian di awal permainan hampir sama (${C.phase.early[0]} vs ${C.phase.early[1]} poin); selisih muncul di pertengahan (${C.phase.middle[0]} vs ${C.phase.middle[1]}) dan akhir permainan (${C.phase.late[0]} vs ${C.phase.late[1]}). Dari kerugian di akhir permainan, tidak menaruh meeple di tempat yang akan dipilih AI bernilai ${C.no_meeple_late[0]} vs ${C.no_meeple_late[1]} poin, dan langkah yang rugi 5 poin atau lebih ada ${C.dubious[0]} vs ${C.dubious[1]}.`;
+      $("fCleanMeeple").textContent = `Permainan dengan kerugian kecil menaruh ${C.late_put[0]} meeple di akhir permainan (mulai langkah 49), dibanding ${C.late_put[1]} pada permainan dengan kerugian besar. Meeple yang ditaruh di padang rumput di awal permainan (sampai langkah 24): ${C.early_farm[0]} vs ${C.early_farm[1]}.`;
+      const W = C.win_vs.pct;
+      if (W) {
+        $("fCleanWin").textContent = `Jika ${C.win_vs.games} permainan melawan Sharakussonne dibagi menjadi separuh dengan kerugian lebih kecil dan separuh dengan kerugian lebih besar, persentase kemenangan manusia adalah ${W[0]}% vs ${W[1]}%.`;
+        $("fCleanWin").hidden = false;
+      }
+      $("fCleanBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `sekitar ${w.loss} poin hilang`, `langkah ${w.ply} · ${CAT[w.cat]} (manusia: ${meeple(w.mine)} / AI: ${meeple(w.best)})`)).join("");

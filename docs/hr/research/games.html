@@ -266,6 +266,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fLuck"></p>
   <p class="note">Procjenu šanse za pobjedu koju čita Sharakussonne (istu kao „procjena” na stranici za igru) slažemo potez po potez, promjenu pri odigranom potezu brojimo kao „poteze”, a promjenu pri izvlačenju sljedeće pločice kao „izvlačenje”, i zbrajamo za svaku partiju. I procjena ima pogrešaka, pa je ovo okvirno.</p>
   </div>
+  <div id="fCleanBox" hidden>
+  <h3>Partije s malo pogrešaka: gdje je nastala razlika</h3>
+  <p id="fClean"></p>
+  <p id="fCleanMeeple"></p>
+  <p id="fCleanWin" hidden></p>
+  <p class="note">Zbrojili smo gubitak svakog ljudskog poteza (procijenjenu razliku u bodovima prema najboljem potezu najjačeg AI-ja) po partiji i usporedili četvrtinu s najmanjim gubitkom s četvrtinom s najvećim (prosjek po partiji). O korištenju sljedbenika u završnici pogledajte i <a href="../learn/ai_tips.html">Savjete jakog AI-ja</a>.</p>
+  </div>
   <h3>Najskuplji potezi (dodirnite za pregled od trenutka prije poteza)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Traženje slabosti AI-ja</h3>
@@ -447,6 +454,18 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `Od ${L.human_wins + L.draws} partija koje je čovjek dobio ili remizirao, izvlačenje pločica odlučilo je u ${L.win_kinds.luck}, a bolji potezi u ${L.win_kinds.skill}. U tim je partijama ${L.turned_win} % sumnjivih poteza čovjeka (poteza koji su smanjili šansu za pobjedu za 8 % ili više) nadoknađeno izvučenim pločicama u sljedećih 6 poteza (${L.turned_loss} % u izgubljenim partijama).`;
       $("fLuckBox").hidden = false;
+    }
+    // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
+    const C = s.clean;
+    if (C) {
+      $("fClean").textContent = `Između ${C.quarter} partija s najmanjim gubitkom (${C.loss[0]} bodova po partiji) i ${C.quarter} s najvećim (${C.loss[1]}) gubitak u otvaranju bio je gotovo jednak (${C.phase.early[0]} prema ${C.phase.early[1]} bodova); razlika je nastala u središnjici (${C.phase.middle[0]} prema ${C.phase.middle[1]}) i završnici (${C.phase.late[0]} prema ${C.phase.late[1]}). Od gubitka u završnici, nepostavljanje sljedbenika ondje gdje bi ga AI postavio iznosilo je ${C.no_meeple_late[0]} prema ${C.no_meeple_late[1]} bodova, a poteza s gubitkom od 5 ili više bodova bilo je ${C.dubious[0]} prema ${C.dubious[1]}.`;
+      $("fCleanMeeple").textContent = `Partije s malim gubitkom postavile su ${C.late_put[0]} sljedbenika u završnici (od 49. poteza), a one s velikim gubitkom ${C.late_put[1]}. Sljedbenici postavljeni na livade u otvaranju (do 24. poteza): ${C.early_farm[0]} prema ${C.early_farm[1]}.`;
+      const W = C.win_vs.pct;
+      if (W) {
+        $("fCleanWin").textContent = `Podijelimo li ${C.win_vs.games} partija protiv Sharakussonnea na polovicu s manjim i polovicu s većim gubitkom, postotak pobjeda čovjeka bio je ${W[0]} % prema ${W[1]} %.`;
+        $("fCleanWin").hidden = false;
+      }
+      $("fCleanBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `izgubljeno oko ${w.loss} bodova`, `potez ${w.ply} · ${CAT[w.cat]} (čovjek: ${meeple(w.mine)} / AI: ${meeple(w.best)})`)).join("");

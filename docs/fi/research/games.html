@@ -266,6 +266,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fLuck"></p>
   <p class="note">Asetamme Sharakussonnen voittotodennäköisyyden arvion (sama kuin pelisivun ”arvio”) siirto siirrolta, laskemme siirron tekemisestä tulevan muutoksen ”siirroiksi” ja seuraavan laatan nostosta tulevan muutoksen ”nostoiksi” ja laskemme ne yhteen pelikohtaisesti. Arviossakin on virhettä, joten tämä on suuntaa antava.</p>
   </div>
+  <div id="fCleanBox" hidden>
+  <h3>Vähävirheiset pelit: missä ero syntyi</h3>
+  <p id="fClean"></p>
+  <p id="fCleanMeeple"></p>
+  <p id="fCleanWin" hidden></p>
+  <p class="note">Laskimme yhteen jokaisen ihmisen siirron tappion (arvioitu piste-ero vahvimman tekoälyn parhaaseen siirtoon) peleittäin ja vertasimme pienimmän tappion neljännestä suurimman tappion neljännekseen (keskiarvot peliä kohden). Seuraajien käytöstä loppupelissä katso myös <a href="../learn/ai_tips.html">Vahvan tekoälyn vinkit</a>.</p>
+  </div>
   <h3>Kalleimmat siirrot (napauta katsoaksesi juuri ennen siirtoa)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Tekoälyn heikkouksia etsimässä</h3>
@@ -447,6 +454,18 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `Niistä ${L.human_wins + L.draws} pelistä, jotka ihminen voitti tai pelasi tasan, laattojen nostot ratkaisivat ${L.win_kinds.luck} ja paremmat siirrot ${L.win_kinds.skill}. Näissä peleissä ihmisen kyseenalaisista siirroista (jotka laskivat voittotodennäköisyyttä 8 % tai enemmän) ${L.turned_win} % korvautui seuraavien 6 siirron nostoilla (hävityissä peleissä ${L.turned_loss} %).`;
       $("fLuckBox").hidden = false;
+    }
+    // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
+    const C = s.clean;
+    if (C) {
+      $("fClean").textContent = `${C.quarter} pienimmän tappion pelin (${C.loss[0]} pistettä peliä kohden) ja ${C.quarter} suurimman tappion pelin (${C.loss[1]}) välillä alkupelin tappio oli lähes sama (${C.phase.early[0]} vs. ${C.phase.early[1]} pistettä); ero syntyi keskipelissä (${C.phase.middle[0]} vs. ${C.phase.middle[1]}) ja loppupelissä (${C.phase.late[0]} vs. ${C.phase.late[1]}). Loppupelin tappiosta seuraajan jättäminen asettamatta paikkaan, johon tekoäly olisi sen asettanut, oli ${C.no_meeple_late[0]} vs. ${C.no_meeple_late[1]} pistettä, ja vähintään 5 pistettä menettäneitä siirtoja oli ${C.dubious[0]} vs. ${C.dubious[1]}.`;
+      $("fCleanMeeple").textContent = `Pienen tappion peleissä asetettiin loppupelissä (siirrosta 49 alkaen) ${C.late_put[0]} seuraajaa, suuren tappion peleissä ${C.late_put[1]}. Alkupelissä (siirtoon 24 asti) pelloille asetetut seuraajat: ${C.early_farm[0]} vs. ${C.early_farm[1]}.`;
+      const W = C.win_vs.pct;
+      if (W) {
+        $("fCleanWin").textContent = `Kun ${C.win_vs.games} peliä Sharakussonnea vastaan jaetaan pienemmän ja suuremman tappion puolikkaisiin, ihmisen voittoprosentti oli ${W[0]} % vs. ${W[1]} %.`;
+        $("fCleanWin").hidden = false;
+      }
+      $("fCleanBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `noin ${w.loss} pistettä menetetty`, `siirto ${w.ply} · ${CAT[w.cat]} (ihminen: ${meeple(w.mine)} / tekoäly: ${meeple(w.best)})`)).join("");

@@ -266,6 +266,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fLuck"></p>
   <p class="note">Mēs sakārtojam Sharakussonne uzvaras iespēju vērtējumu (tādu pašu kā spēles lapas „vērtējums”) gājienu pa gājienam, izmaiņu pēc gājiena izdarīšanas skaitām kā „gājienus”, bet izmaiņu pēc nākamās plāksnītes izvilkšanas kā „vilkšanu”, un saskaitām katrai spēlei. Arī vērtējumam ir kļūdas, tāpēc tas ir aptuvens.</p>
   </div>
+  <div id="fCleanBox" hidden>
+  <h3>Spēles ar maz kļūdām: kur radās starpība</h3>
+  <p id="fClean"></p>
+  <p id="fCleanMeeple"></p>
+  <p id="fCleanWin" hidden></p>
+  <p class="note">Katrā spēlē saskaitījām katra cilvēka gājiena zaudējumu (aprēķināto punktu starpību pret spēcīgākā MI labāko gājienu) un salīdzinājām ceturtdaļu ar mazāko zaudējumu ar ceturtdaļu ar lielāko (vidēji spēlē). Par sekotāju izmantošanu beigu spēlē skatiet arī <a href="../learn/ai_tips.html">Spēcīgā MI padomus</a>.</p>
+  </div>
   <h3>Dārgākie gājieni (pieskaries, lai atkārtotu no brīža pirms gājiena)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>MI vājo vietu meklēšana</h3>
@@ -447,6 +454,18 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `No ${L.human_wins + L.draws} spēlēm, ko cilvēks uzvarēja vai nospēlēja neizšķirti, ${L.win_kinds.luck} izšķīra plāksnīšu vilkšana un ${L.win_kinds.skill} labāki gājieni. Šajās spēlēs ${L.turned_win}% cilvēka apšaubāmo gājienu (kas samazināja uzvaras iespēju par 8% vai vairāk) atguva ar plāksnītēm nākamo 6 gājienu laikā (zaudētajās spēlēs ${L.turned_loss}%).`;
       $("fLuckBox").hidden = false;
+    }
+    // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
+    const C = s.clean;
+    if (C) {
+      $("fClean").textContent = `Starp ${C.quarter} spēlēm ar mazāko zaudējumu (${C.loss[0]} punkti spēlē) un ${C.quarter} ar lielāko (${C.loss[1]}) sākuma zaudējums bija gandrīz vienāds (${C.phase.early[0]} pret ${C.phase.early[1]} punktiem); starpība radās vidusspēlē (${C.phase.middle[0]} pret ${C.phase.middle[1]}) un beigu spēlē (${C.phase.late[0]} pret ${C.phase.late[1]}). No beigu spēles zaudējuma sekotāja nenovietošana vietā, kur MI to būtu novietojis, veidoja ${C.no_meeple_late[0]} pret ${C.no_meeple_late[1]} punktiem, un gājienu, kas zaudēja 5 vai vairāk punktus, bija ${C.dubious[0]} pret ${C.dubious[1]}.`;
+      $("fCleanMeeple").textContent = `Spēlēs ar mazu zaudējumu beigu spēlē (no 49. gājiena) novietoja ${C.late_put[0]} sekotājus, spēlēs ar lielu zaudējumu – ${C.late_put[1]}. Sākumā (līdz 24. gājienam) tīrumos novietotie sekotāji: ${C.early_farm[0]} pret ${C.early_farm[1]}.`;
+      const W = C.win_vs.pct;
+      if (W) {
+        $("fCleanWin").textContent = `Sadalot ${C.win_vs.games} spēles pret Sharakussonne pusē ar mazāku un pusē ar lielāku zaudējumu, cilvēku uzvaru daļa bija ${W[0]} % pret ${W[1]} %.`;
+        $("fCleanWin").hidden = false;
+      }
+      $("fCleanBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `zaudēti apmēram ${w.loss} punkti`, `${w.ply}. gājiens · ${CAT[w.cat]} (cilvēks: ${meeple(w.mine)} / MI: ${meeple(w.best)})`)).join("");

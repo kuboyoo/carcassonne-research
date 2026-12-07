@@ -266,6 +266,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fLuck"></p>
   <p class="note">Sharakussonne의 승률 판단(대전 페이지의 ‘판단’과 같음)을 한 수씩 늘어놓고, 수를 두어 변한 만큼을 ‘수’, 다음 타일을 뽑아 변한 만큼을 ‘뽑기’로 하여 대국마다 더했습니다. 판단에도 오차가 있으니 참고용입니다.</p>
   </div>
+  <div id="fCleanBox" hidden>
+  <h3>실수가 적은 대국: 어디서 차이가 벌어졌나</h3>
+  <p id="fClean"></p>
+  <p id="fCleanMeeple"></p>
+  <p id="fCleanWin" hidden></p>
+  <p class="note">사람의 수 하나하나의 손해(최강 AI의 최선수와 비교한 점수 차 추정)를 대국마다 더하고, 손해가 적은 4분의 1과 많은 4분의 1을 비교했습니다(1국당 평균). 종반의 미플 사용법은 <a href="../learn/ai_tips.html">강한 AI의 요령</a>도 참고하세요.</p>
+  </div>
   <h3>크게 손해 본 수(누르면 그 수 직전부터 재생)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>AI의 약점 찾기</h3>
@@ -447,6 +454,18 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `사람이 이기거나 비긴 ${L.human_wins + L.draws}국 중 타일 뽑기가 승부를 가른 것은 ${L.win_kinds.luck}국, 더 좋은 수로 앞선 것은 ${L.win_kinds.skill}국이었습니다. 이 대국들에서 사람의 의문수(승률을 8% 이상 떨어뜨린 수) 중 ${L.turned_win}%가 이후 6수 안의 타일 뽑기로 만회되었습니다(사람이 진 대국에서는 ${L.turned_loss}%).`;
       $("fLuckBox").hidden = false;
+    }
+    // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
+    const C = s.clean;
+    if (C) {
+      $("fClean").textContent = `손해가 가장 적은 ${C.quarter}국(1국당 ${C.loss[0]}점)과 가장 많은 ${C.quarter}국(${C.loss[1]}점)을 비교하면 초반 손해는 ${C.phase.early[0]}점과 ${C.phase.early[1]}점으로 거의 같고, 차이는 중반(${C.phase.middle[0]}점과 ${C.phase.middle[1]}점)과 종반(${C.phase.late[0]}점과 ${C.phase.late[1]}점)에서 벌어졌습니다. 종반 손해 중 AI라면 놓을 자리에 미플을 놓지 않은 손해는 ${C.no_meeple_late[0]}점과 ${C.no_meeple_late[1]}점, 5점 이상 손해 본 수는 ${C.dubious[0]}수와 ${C.dubious[1]}수입니다.`;
+      $("fCleanMeeple").textContent = `손해가 적은 대국은 종반(49수째부터)에 미플을 ${C.late_put[0]}개 놓았습니다(손해가 많은 대국은 ${C.late_put[1]}개). 초반(24수째까지)에 들판에 놓은 미플은 ${C.early_farm[0]}개와 ${C.early_farm[1]}개입니다.`;
+      const W = C.win_vs.pct;
+      if (W) {
+        $("fCleanWin").textContent = `Sharakussonne과 둔 ${C.win_vs.games}국을 손해가 적은 절반과 많은 절반으로 나누면 사람의 승률은 ${W[0]}%와 ${W[1]}%였습니다.`;
+        $("fCleanWin").hidden = false;
+      }
+      $("fCleanBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `약 ${w.loss}점 손해`, `${w.ply}수째 · ${CAT[w.cat]}(사람: ${meeple(w.mine)} / AI: ${meeple(w.best)})`)).join("");

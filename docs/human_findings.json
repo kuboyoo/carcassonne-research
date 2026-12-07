@@ -120,6 +120,52 @@
   "top_cat": "no_meeple",
   "trend": true
  },
+ "clean": {
+  "games": 104,
+  "quarter": 26,
+  "loss": [
+   24.5,
+   53.8
+  ],
+  "phase": {
+   "early": [
+    6.4,
+    7.2
+   ],
+   "middle": [
+    8.7,
+    16.1
+   ],
+   "late": [
+    9.4,
+    30.4
+   ]
+  },
+  "no_meeple_late": [
+   4.1,
+   17.1
+  ],
+  "dubious": [
+   0.1,
+   1.9
+  ],
+  "late_put": [
+   5.4,
+   4.4
+  ],
+  "early_farm": [
+   0.2,
+   0.5
+  ],
+  "win_vs": {
+   "level": "deep",
+   "games": 44,
+   "pct": [
+    41,
+    9
+   ]
+  }
+ },
  "pending": 0,
  "ai": [
   "gen1144",

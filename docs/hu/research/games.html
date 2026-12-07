@@ -266,6 +266,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fLuck"></p>
   <p class="note">A Sharakussonne nyerési esélyre vonatkozó becslését (ugyanaz, mint a játékoldal „becslése”) lépésenként sorba rakjuk, a lépés megtételekor bekövetkező változást „lépésnek”, a következő lapka húzásakor bekövetkezőt „húzásnak” számítjuk, és játszmánként összeadjuk. A becslésnek is van hibája, ezért csak tájékoztató jellegű.</p>
   </div>
+  <div id="fCleanBox" hidden>
+  <h3>Kevés hibás játszmák: hol nyílt ki a különbség</h3>
+  <p id="fClean"></p>
+  <p id="fCleanMeeple"></p>
+  <p id="fCleanWin" hidden></p>
+  <p class="note">Játszmánként összeadtuk az ember minden lépésének veszteségét (a legerősebb MI legjobb lépéséhez mért becsült pontkülönbséget), és a legkisebb veszteségű negyedet a legnagyobb veszteségű negyeddel vetettük össze (játszmánkénti átlag). A követők végjátékbeli használatáról lásd még: <a href="../learn/ai_tips.html">Az erős MI tippjei</a>.</p>
+  </div>
   <h3>A legdrágább lépések (koppints, hogy közvetlenül előtte kezdődjön a visszajátszás)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Az MI gyenge pontjainak keresése</h3>
@@ -447,6 +454,18 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `Az ember által megnyert vagy döntetlenre hozott ${L.human_wins + L.draws} játszmából ${L.win_kinds.luck}-ban a lapkahúzás, ${L.win_kinds.skill}-ban a jobb lépések döntöttek. Ezekben a játszmákban az ember kétes lépéseinek (amelyek 8%-kal vagy többel csökkentették a nyerési esélyt) ${L.turned_win}%-át a következő 6 lépés húzásai ellensúlyozták (az elvesztett játszmákban ${L.turned_loss}%).`;
       $("fLuckBox").hidden = false;
+    }
+    // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
+    const C = s.clean;
+    if (C) {
+      $("fClean").textContent = `A ${C.quarter} legkisebb veszteségű játszma (játszmánként ${C.loss[0]} pont) és a ${C.quarter} legnagyobb veszteségű (${C.loss[1]}) között a nyitásbeli veszteség szinte azonos volt (${C.phase.early[0]} és ${C.phase.early[1]} pont); a különbség a középjátékban (${C.phase.middle[0]} és ${C.phase.middle[1]}) és a végjátékban (${C.phase.late[0]} és ${C.phase.late[1]}) keletkezett. A végjátékbeli veszteségből ${C.no_meeple_late[0]} és ${C.no_meeple_late[1]} pont jutott arra, hogy nem került követő oda, ahová az MI tette volna, az 5 vagy több pontot vesztő lépések száma pedig ${C.dubious[0]} és ${C.dubious[1]} volt.`;
+      $("fCleanMeeple").textContent = `A kis veszteségű játszmákban a végjátékban (a 49. lépéstől) ${C.late_put[0]} követőt raktak le, a nagy veszteségűekben ${C.late_put[1]}-t. Nyitásban (a 24. lépésig) mezőre tett követők: ${C.early_farm[0]} és ${C.early_farm[1]}.`;
+      const W = C.win_vs.pct;
+      if (W) {
+        $("fCleanWin").textContent = `Ha a Sharakussonne elleni ${C.win_vs.games} játszmát a kisebb és a nagyobb veszteségű felére osztjuk, az ember nyerési aránya ${W[0]}% és ${W[1]}% volt.`;
+        $("fCleanWin").hidden = false;
+      }
+      $("fCleanBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `kb. ${w.loss} pont veszteség`, `${w.ply}. lépés · ${CAT[w.cat]} (ember: ${meeple(w.mine)} / MI: ${meeple(w.best)})`)).join("");
