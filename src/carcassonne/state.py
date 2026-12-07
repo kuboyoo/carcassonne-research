@@ -262,34 +262,51 @@ class State:
                 piece = rng.choice(free)
         return Move(x, y, vi, piece)
 
-    def _occupied(self, pos: tuple[int, int], v, piece_idx: int) -> bool:
-        """pos にvの向きで置いた場合、その断片が連結する特徴に既にミープルがいるか。"""
+    def _touched(self, pos: tuple[int, int], v, piece_idx: int) -> set[int]:
+        """pos にvの向きで置いた場合に、その断片がじかに繋がる隣の特徴（Union-Find の根）。"""
         p = v.pieces[piece_idx]
-        if p.kind == MONASTERY:
-            return False
+        roots: set[int] = set()
         if p.kind in (CITY, ROAD):
             for s in p.sides:
                 dx, dy = DIRS[s]
-                nb = self.board.get((pos[0] + dx, pos[1] + dy))
+                npos = (pos[0] + dx, pos[1] + dy)
+                nb = self.board.get(npos)
+                if nb is not None:
+                    nv = self.ts.types[nb[0]].variants[nb[1]]
+                    roots.add(self._find(self.tile_nodes[npos][nv.side_piece[(s + 2) % 4]]))
+        elif p.kind == FIELD:
+            for hh in p.halves:
+                s, h = divmod(hh, 2)
+                dx, dy = DIRS[s]
+                npos = (pos[0] + dx, pos[1] + dy)
+                nb = self.board.get(npos)
                 if nb is None:
                     continue
                 nv = self.ts.types[nb[0]].variants[nb[1]]
-                node = self.tile_nodes[(pos[0] + dx, pos[1] + dy)][nv.side_piece[(s + 2) % 4]]
-                if any(self.meeples[self._find(node)]):
-                    return True
-            return False
-        for hh in p.halves:
-            s, h = divmod(hh, 2)
-            dx, dy = DIRS[s]
-            npos = (pos[0] + dx, pos[1] + dy)
-            nb = self.board.get(npos)
-            if nb is None:
-                continue
-            nv = self.ts.types[nb[0]].variants[nb[1]]
-            fp = nv.half_piece[((s + 2) % 4) * 2 + (1 - h)]
-            if fp is not None and any(self.meeples[self._find(self.tile_nodes[npos][fp])]):
-                return True
-        return False
+                fp = nv.half_piece[((s + 2) % 4) * 2 + (1 - h)]
+                if fp is not None:
+                    roots.add(self._find(self.tile_nodes[npos][fp]))
+        return roots
+
+    def _occupied(self, pos: tuple[int, int], v, piece_idx: int) -> bool:
+        """pos にvの向きで置いた後、その断片が属する特徴に既にミープルがいるか。
+
+        同じタイルの同じ種類の断片は、隣の同じ特徴に接していれば（盤を回り込んで）1つの特徴になる。
+        その断片が接する特徴もまとめて見る（docs/RULES.md「手番」3。基本セットで起きるのは草原だけ）。
+        """
+        kind = v.pieces[piece_idx].kind
+        roots = self._touched(pos, v, piece_idx)
+        others = [
+            self._touched(pos, v, i)
+            for i, q in enumerate(v.pieces)
+            if i != piece_idx and q.kind == kind
+        ]
+        while True:
+            joined = [r for r in others if r & roots and not r <= roots]
+            if not joined:
+                break
+            roots.update(*joined)
+        return any(any(self.meeples[r]) for r in roots)
 
     def legal_moves(self) -> list[Move]:
         if self.over or self.current is None:
@@ -319,7 +336,11 @@ class State:
         if move.piece is not None:
             if self.supply[self.player] <= 0:
                 raise ValueError("ミープルが残っていない")
-            if not (0 <= move.piece < len(v.pieces)) or self._occupied(pos, v, move.piece):
+            # 棋譜の再生にも使うので、ここでは断片がじかに接する隣の特徴だけを見る。2026-12-06 より前の対局には、
+            # 盤を回り込んで繋がる草原の農民（いまは置けない。docs/RULES.md「検証の状況」）がある。指せる手は legal_moves() で確かめる
+            if not (0 <= move.piece < len(v.pieces)) or any(
+                any(self.meeples[r]) for r in self._touched(pos, v, move.piece)
+            ):
                 raise ValueError(f"不正なミープル配置: {move}")
         self.history.append((move.x, move.y, ti, move.variant, move.piece))
         self._put_tile(pos, ti, move.variant)

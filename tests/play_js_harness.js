@@ -10,6 +10,7 @@
 // replay: 棋譜（records）を再生ページの仕組み（LOCAL_API の /api/replay）で開き、途中と最後の盤・得点
 // endgame: ランダムに残り bag 枚まで進めた局面で、終盤の厳密解（endgameBest）の手と値・かかった時間
 // move:   山札と着手列 [x, y, 種別, 向き, 断片] の局面で、ブラウザ版のAIが選ぶ手
+// legal:  山札と着手列 [x, y, 種別, 向き, 断片] の局面の合法手
 // copy:   局面の写し（copyInto。盤は置いたマスだけ書き直す）が、深い局面・浅い局面のどちらからでも元と同じになるか
 // review: 初心者モードで対局（ランダムに指し、途中で待ったを1回）して終局まで進め、終局の振り返り（view.review）と各手の手番
 // nnue:   NNUE 風の評価（args.nn のJSONファイル）で、ランダムに進めた局面の評価値（両視点）と選び直しの値
@@ -245,6 +246,10 @@ if (args.cmd === "games") {
   const S = eng.newGame(args.deck);
   for (const [x, y, ti, vi, piece] of args.history) eng.applyMove(S, C.cellOf(x, y), eng.vbase[ti] + vi, piece === null ? -1 : piece);
   console.log(JSON.stringify(mv(aiMove(eng, DATA, S, args.level, args.seed))));
+} else if (args.cmd === "legal") {
+  const S = eng.newGame(args.deck);
+  for (const [x, y, ti, vi, piece] of args.history) eng.applyMove(S, C.cellOf(x, y), eng.vbase[ti] + vi, piece === null ? -1 : piece);
+  console.log(JSON.stringify(eng.legalMoves(S).map(mv)));
 } else if (args.cmd === "copy") {
   const KEYS = ["grid", "tg", "tcell", "parent", "kind", "opn", "pen", "t0", "t1", "t2", "meep", "sc", "deck", "fr", "fp"];
   const same = (a, b) => KEYS.every(k => a[k].length === b[k].length && a[k].every((v, i) => v === b[k][i]));

@@ -30,6 +30,9 @@ AlphaZero 型のAIで、別リポジトリ（dlcarcassonne・ccarcassonne）で�
 - 局面の受け渡しは、ほかの強さと同じ「山札と着手列」。Worker の中で JS エンジンと WASM の両方を同じ手順で進め、
   手の表し方（マス・向き・ミープルの位置）は `research.mjs` が変換する。変換の表は読み込み時に `play_data.js` と突き合わせ、
   合わなければ止まる。
+- 着手列の再生は、WASM の検査なしの `Game.applyTrusted` で置く（合法かどうかは、手を受け付けた JS エンジンが見ている）。
+  2026-12-06 より前の棋譜には、いまのルールでは置けない農民の手（docs/RULES.md「検証の状況」）がありうるので、検査つきの
+  `apply` だと再生の途中で止まる。合法手の列挙と AI が選ぶ手は、直したルールどおり。
 - 網へは一度に8局面（探索の葉の束と同じ数）までを渡す。根では全合法手（多いと200手以上）を一度に評価するが、そのまま渡すと
   GPU のバッファの上限を超えて止まり、束の形の種類が増えるほど GPU のメモリも増え続けた（1局で 3GB 超。分けると約 0.3GB）。
 - 計算に失敗したら（読み込めない・GPU のエラーなど）、Worker を作り直して同じ手をもう一度だけ計算する。それでもだめなら
@@ -109,11 +112,12 @@ ccarcassonne の作者（kuboyoo）。このディレクトリの外（サイト
 ## 持ち込んだもの
 
 - `web/deep/ccarcassonne_core.mjs`・`ccarcassonne_core.wasm`・`ccarcassonne.mjs`・`research.mjs`: ccarcassonne の
-  `build/wasm/`（コミット 69e1ae7）の写し。直すときは ccarcassonne の側で直して写し直す（ここで手を入れない）。
+  `build/wasm/`（コミット 4af0348）の写し。直すときは ccarcassonne の側で直して写し直す（ここで手を入れない）。
 - ONNX Runtime Web 1.31.1（MIT License、Microsoft）: リポジトリには入れず、CDN から読む。
 
 ## 確かめ方
 
-- `tests/test_play_deep.py`（node）: 乱択の対局で WASM と JS エンジンの合法手が毎手一致すること、決まった評価（一様な方策）で
+- `tests/test_play_deep.py`（node）: 乱択の対局で WASM と JS エンジンの合法手が毎手一致すること、盤を回り込んで繋がる草原の
+  局面（`tests/test_joined_fields.py` の3局面）でも一致し、置けない農民の手を含む着手列も再生できること、決まった評価（一様な方策）で
   1手が合法手になり回数・時間の上限で止まること、`docs/deep/` の中身（`model.json` の SHA-256 と大きさ）。
 - 網つきの確認（CI では動かさない。GPU とブラウザが要る）は dlcarcassonne の `docs/DESIGN.md` §11 に手順と実測値がある。
