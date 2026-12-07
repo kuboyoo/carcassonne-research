@@ -102,7 +102,8 @@ def page_data(exam: dict, results: dict | None) -> dict:
         puzzles.append(q)
     form = json.loads(FORM.read_text(encoding="utf-8"))
     return {
-        "exam": {k: exam[k] for k in ("id", "title", "open", "close")},
+        # 紹介動画（任意）: from より前は非公開なので、ページは from を過ぎてからリンクを出す
+        "exam": {k: exam[k] for k in ("id", "title", "open", "close", "video") if k in exam},
         "tiles": tile_library(),
         "puzzles": puzzles,
         "results": results,

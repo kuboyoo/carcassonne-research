@@ -47,6 +47,8 @@ main.noboard > .card { margin-top: 0; }
 .rank td.n { text-align: end; }
 .rank tr.me td { background: color-mix(in srgb, var(--gold) 22%, transparent); }
 .sent { color: var(--good); font-weight: 700; }
+.card p.video { margin: 6px 0 0; }
+.video a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 700; }
 </style>
 <div class="wrap">
   <div class="top"><a href="__SITE__">← カルカソンヌ入門（トップ）</a><a href="__SITE__learn/quiz.html">次の一手クイズ</a><a href="__SITE__play.html">AIと対戦</a></div>
@@ -226,6 +228,9 @@ function renderCover() {
   else if (phase === "closed") body = `<p>受付は終わりました。いま採点しています。結果発表まで少しお待ちください。</p>`;
   else if (phase === "results") body = `<p>結果発表です。受験者 <b>${RES.count}人</b>・平均 <b>${RES.mean}点</b>${me ? `・あなたは <b>${me.points}点・${me.grade}ランク（${me.rank}位）</b>` : ""}。</p>
     <p class="note">ランクの人数: ${Object.entries(RES.grades).map(([g, n]) => `${g} ${n}人`).join("・")}</p>`;
+  // 紹介動画は公開時刻（EX.video.from）を過ぎてから出す（それまでは非公開で開けないため）
+  const vid = EX.video && NOW >= Date.parse(EX.video.from) && /^https:\/\/(youtu\.be|www\.youtube\.com)\//.test(EX.video.url)
+    ? `<p class="video"><a href="${esc(EX.video.url)}" target="_blank" rel="noopener">▶ ${esc(EX.video.label)}</a></p>` : "";
   $("card").innerHTML = `<div class="eyebrow">${phase === "results" ? "結果発表" : "受験のきまり"}</div>
     <h2>${esc(EX.title)}</h2>${body}
     <ul class="rules">
@@ -234,7 +239,7 @@ function renderCover() {
       <li>運（タイルの引き）は入りません。全員が同じ問題なので、腕だけで比べられます。</li>
       <li>受験は1回だけ。送るまでは答えを直せます。時間制限はありません。</li>
       <li>答えと解説・全国順位は、受付が終わってから公開します。</li>
-    </ul>
+    </ul>${vid}
     <div class="row">${phase === "open" && !st.sent ? `<button class="btn primary" id="btnStart">${nAnswered() ? "続きから解く" : "受験をはじめる"}</button>` : ""}
       ${phase === "results" ? `<button class="btn primary" id="btnStart">答えと解説を見る</button><a class="btn" href="#rank">全国順位</a>` : ""}
       ${phase === "open" && st.sent ? `<button class="btn" id="btnStart">自分の答えを見る</button>` : ""}</div>

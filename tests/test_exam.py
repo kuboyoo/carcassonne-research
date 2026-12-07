@@ -144,3 +144,15 @@ def test_banner_is_inserted_once(tmp_path):
         exam.put_banner(page, exam.banner_html(EXAM, "exam/"))
     h = page.read_text(encoding="utf-8")
     assert h.count(exam.B0) == 1 and h.index(exam.B0) > h.index("</nav>")
+
+
+def test_intro_video_is_shown_only_after_it_goes_public():
+    # 紹介動画は公開時刻を過ぎてから出す（ページの JS が EX.video.from を見る）。受付より前に公開しない
+    v = exam.page_data(EXAM, None)["exam"].get("video")
+    if v is None:
+        return
+    assert v["url"].startswith("https://youtu.be/") or v["url"].startswith(
+        "https://www.youtube.com/"
+    )
+    assert exam.parse_time(v["from"]) >= exam.parse_time(EXAM["open"])
+    assert "EX.video.from" in exam.TEMPLATE.read_text(encoding="utf-8")
