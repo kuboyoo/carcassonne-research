@@ -53,5 +53,10 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "Piyon koymamaktan yaklaşık ${d} puan daha iyi.",
  "次によい手より約${d}点よい見込み。": "İkinci en iyi hamleden yaklaşık ${d} puan daha iyi.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Diğer hamlelerle neredeyse aynı değerlendirildi – zor bir seçim.",
- "AIの考え: ${why}": "YZ’nin düşüncesi: ${why}"
+ "AIの考え: ${why}": "YZ’nin düşüncesi: ${why}",
+ "先に引いたタイルを選んでください": "Önce çekilen karoyu seç",
+ "入力を始めていません": "Girilen bir oyun yok",
+ "最後まで入力済みです": "Oyun zaten tamamen girildi",
+ "そのタイルはもう残っていません": "Bu türden karo kalmadı",
+ "このタイルは今の盤に置ける場所がありません": "Bu karo tahtada hiçbir yere konamaz"
 }

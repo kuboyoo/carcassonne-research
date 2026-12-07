@@ -348,5 +348,18 @@
  "✓ 送りました。ありがとうございます！": "✓ Dihantar. Terima kasih!",
  "もう一度送る": "Hantar semula",
  "送れませんでした。通信を確かめてもう一度押してください。": "Gagal menghantar. Semak sambungan dan tekan sekali lagi.",
- "Google フォームを開いて送る": "Buka Borang Google dan hantar di sana"
+ "Google フォームを開いて送る": "Buka Borang Google dan hantar di sana",
+ "BGAや盤で遊んだ対局を一手ずつ並べ直して、AIに聞く": "Susun semula langkah demi langkah permainan yang anda main di BGA atau di meja, dan tanya AI",
+ "対局を入力": "Masukkan permainan",
+ "<b>引いたタイルを選ぶ</b> <span id=\"edWho\"></span>": "<b>Pilih jubin yang diambil</b> <span id=\"edWho\"></span>",
+ "入れた手を、AIが一手ずつ採点しながら再生する": "Main semula langkah yang dimasukkan dengan markah AI bagi setiap langkah",
+ "入れた手をすべて消して、最初から入れ直す": "Padam semua langkah yang dimasukkan dan mula semula",
+ "最初から": "Dari mula",
+ "入力を終える": "Tamatkan kemasukan",
+ "BGAや盤で遊んだ対局を、一手ずつ並べ直せます。手番ごとに引いたタイルを選び、両方の手を置いてください。「ヒント」でAIならどこに置くか、「振り返る」で入れた手のAIの採点が見られます。対応するのは基本セット（拡張・川なし）の2人対戦で、草原は1つにつき完成した都市1つごとに3点のルールです。入れた手はこのブラウザにだけ残ります。": "Di sini anda boleh menyusun semula langkah demi langkah permainan yang dimain di BGA atau di meja. Pada setiap giliran, pilih jubin yang diambil dan letakkannya bagi pemain yang bergilir. “Petunjuk” menunjukkan tempat AI akan meletak, dan “Semakan” menunjukkan markah AI bagi setiap langkah yang dimasukkan. Hanya permainan asas (tanpa pengembangan dan sungai) untuk 2 pemain disokong, dengan setiap padang memberi 3 mata bagi setiap bandar yang siap. Kemasukan anda hanya disimpan dalam pelayar ini.",
+ "対局の入力": "Memasukkan permainan",
+ "${sideName(G.player)}の番: 引いたタイルを一覧から選んでください": "Giliran ${sideName(G.player)}: pilih jubin yang diambil daripada senarai",
+ "${sideName(G.player)}の番: 緑のマスを押してタイルを置きます（「ヒント」でAIならどこか）": "Giliran ${sideName(G.player)}: ketik petak hijau untuk meletakkan jubin (“Petunjuk” menunjukkan pilihan AI)",
+ "このタイルを引いた": "Jubin ini yang diambil",
+ "もう一度押すと消えます": "Tekan lagi untuk memadam"
 }

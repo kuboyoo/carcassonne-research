@@ -348,5 +348,18 @@
  "✓ 送りました。ありがとうございます！": "✓ Đã gửi. Cảm ơn bạn!",
  "もう一度送る": "Gửi lại",
  "送れませんでした。通信を確かめてもう一度押してください。": "Không gửi được. Hãy kiểm tra kết nối rồi bấm lại.",
- "Google フォームを開いて送る": "Mở Google Biểu mẫu và gửi ở đó"
+ "Google フォームを開いて送る": "Mở Google Biểu mẫu và gửi ở đó",
+ "BGAや盤で遊んだ対局を一手ずつ並べ直して、AIに聞く": "Bày lại từng nước một ván đã chơi trên BGA hoặc trên bàn và hỏi AI",
+ "対局を入力": "Nhập ván",
+ "<b>引いたタイルを選ぶ</b> <span id=\"edWho\"></span>": "<b>Chọn mảnh vừa rút</b> <span id=\"edWho\"></span>",
+ "入れた手を、AIが一手ずつ採点しながら再生する": "Phát lại các nước đã nhập, kèm điểm của AI cho từng nước",
+ "入れた手をすべて消して、最初から入れ直す": "Xóa mọi nước đã nhập và bắt đầu lại",
+ "最初から": "Làm lại",
+ "入力を終える": "Kết thúc nhập",
+ "BGAや盤で遊んだ対局を、一手ずつ並べ直せます。手番ごとに引いたタイルを選び、両方の手を置いてください。「ヒント」でAIならどこに置くか、「振り返る」で入れた手のAIの採点が見られます。対応するのは基本セット（拡張・川なし）の2人対戦で、草原は1つにつき完成した都市1つごとに3点のルールです。入れた手はこのブラウザにだけ残ります。": "Tại đây bạn có thể bày lại từng nước một ván đã chơi trên BGA hoặc trên bàn. Mỗi lượt, hãy chọn mảnh vừa rút và đặt thay cho người chơi đến lượt. “Gợi ý” cho biết AI sẽ đặt ở đâu, còn “Nhìn lại” cho biết điểm của AI cho từng nước đã nhập. Chỉ hỗ trợ bản cơ bản (không mở rộng, không sông) cho 2 người, mỗi cánh đồng được 3 điểm cho mỗi thành phố hoàn thành. Những gì bạn nhập chỉ lưu trong trình duyệt này.",
+ "対局の入力": "Nhập ván",
+ "${sideName(G.player)}の番: 引いたタイルを一覧から選んでください": "Lượt của ${sideName(G.player)}: chọn mảnh vừa rút trong danh sách",
+ "${sideName(G.player)}の番: 緑のマスを押してタイルを置きます（「ヒント」でAIならどこか）": "Lượt của ${sideName(G.player)}: chạm vào ô xanh để đặt mảnh (“Gợi ý” cho thấy lựa chọn của AI)",
+ "このタイルを引いた": "Đã rút mảnh này",
+ "もう一度押すと消えます": "Nhấn lần nữa để xóa"
 }

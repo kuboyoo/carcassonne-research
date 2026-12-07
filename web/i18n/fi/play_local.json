@@ -53,5 +53,10 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "Noin ${d} pistettä parempi kuin ilman seuraajaa.",
  "次によい手より約${d}点よい見込み。": "Noin ${d} pistettä parempi kuin toiseksi paras siirto.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Arvioitu lähes samaksi kuin muut siirrot – tiukka valinta.",
- "AIの考え: ${why}": "Tekoälyn ajatus: ${why}"
+ "AIの考え: ${why}": "Tekoälyn ajatus: ${why}",
+ "先に引いたタイルを選んでください": "Valitse ensin nostettu laatta",
+ "入力を始めていません": "Mitään peliä ei syötetä",
+ "最後まで入力済みです": "Peli on jo syötetty kokonaan",
+ "そのタイルはもう残っていません": "Tätä laattaa ei ole enää jäljellä",
+ "このタイルは今の盤に置ける場所がありません": "Tätä laattaa ei voi asettaa mihinkään pelialueelle"
 }

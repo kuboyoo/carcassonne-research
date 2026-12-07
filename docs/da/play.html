@@ -153,6 +153,18 @@
   #result tr.sum td { font-weight:700; color:var(--ink); border-bottom:0; }
   #replayBar { border:2px solid var(--accent); border-radius:8px; padding:6px 8px; display:flex; flex-direction:column; gap:4px; }
   #replayBar[hidden] { display:none; }
+  /* Indtastning af parti（BGA や盤で遊んだ対局を並べ直す）: Trukket brikを選ぶ欄と、入力のHandlinger */
+  #editPick { border:2px solid var(--accent); border-radius:8px; padding:6px 8px; }
+  #editPick[hidden], #editBar[hidden] { display:none; }
+  #editPick .head { font-size:13px; margin-bottom:4px; }
+  #edTiles { display:flex; flex-wrap:wrap; gap:4px; }
+  #edTiles button { width:44px; min-height:56px; padding:2px; display:flex; flex-direction:column; align-items:center; font-size:12px; background:var(--panel); border:1px solid var(--line); border-radius:4px; cursor:pointer; color:var(--ink); }
+  #edTiles button canvas { width:38px; height:38px; display:block; }
+  #edTiles button:disabled { opacity:.3; cursor:default; }
+  #edTiles button.on { outline:3px solid var(--accent); }
+  #editBar { display:flex; flex-direction:column; gap:6px; }
+  #editBar .row { flex-wrap:wrap; }
+  #editBar .note { font-size:12.5px; color:var(--muted); line-height:1.5; margin:0; }
   /* 再生中は置く・Tip・Fortrydのボタンを出さない（押せないボタンが並ぶだけになるため） */
   body.replaying #tileCtl { display:none; }
   /* Partiet er slut後（再生でないとき）は、空の「Trukket brik」と押せないTip・Fortrydを隠し、結果の欄を上に寄せる */
@@ -357,6 +369,8 @@
     #scoreSec { order:-3; } #tileSec { order:-2; } #nextBox, #result { order:-1; } #recPop { order:-4; } #foot { order:10; }
     /* 再生中は ◀ ▶ をPointのすぐ下に出し、盤と同じ1画面に収める（Trukket brikの欄は畳む） */
     body.replaying #replayBar { order:-2; } body.replaying #tileSec { display:none; }
+    /* 入力中は、Trukket brikを選ぶ欄をPointのすぐ下に1行で出す（横にSend） */
+    #editPick { order:-2; } #edTiles { flex-wrap:nowrap; overflow-x:auto; } #edTiles button { flex:none; }
     #scoreSec h2, #coachBox { display:none; }
     /* スマホの札は横に2つ（左がDig、右がAI）。手番のMenneskeの札にタイルを出す */
     .score { flex-direction:row; }
@@ -416,7 +430,7 @@
 // 名前・メールは聞かず、盤の外の個Menneskeの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"02b1ee9e"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"9a66f26a"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -562,6 +576,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button class="primary" id="btnNew">Nyt parti</button>
     <button id="btnRematch" hidden title="Samme brikrækkefølge: byt første og anden spiller med AI’en og spil igen"><span aria-hidden="true">🔁</span> Omkamp, samme brikker, byttede pladser</button>
     <button id="btnOpenRec" type="button" hidden title="Genafspil et afsluttet parti eller en gemt protokol træk for træk">Genafspil et parti</button>
+    <button id="btnEdit" type="button" hidden title="Genopbyg træk for træk et parti, du spillede på BGA eller ved bordet, og spørg AI’en">Indtast et parti</button>
     <input id="recFile" type="file" accept=".json,application/json" hidden>
   </div>
   <div id="replayBar" hidden>
@@ -578,6 +593,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="rpNote" aria-live="polite"></div>
     <button type="button" id="rpDeck" hidden title="Spil selv samme brikrækkefølge som dette parti (du vælger plads)"><span aria-hidden="true">🔁</span> Spil med denne bunke</button>
     <div class="row"><button type="button" id="rpLink" title="Kopiér et link, som alle kan bruge til at genafspille partiet">Kopiér link til genafspilning</button><button type="button" id="rpClose">Stop genafspilning</button></div>
+  </div>
+  <div id="editPick" hidden><div class="head"><b>Vælg den trukne brik</b> <span id="edWho"></span></div><div id="edTiles" role="group" aria-label="Trukket brik"></div></div>
+  <div id="editBar" hidden>
+    <div class="row"><button type="button" id="edReview" title="Afspil de indtastede træk med AI’ens vurdering af hvert træk">Gennemgang</button><button type="button" id="edReset" title="Slet alle indtastede træk og begynd forfra">Forfra</button><button type="button" id="edClose">Afslut indtastning</button></div>
+    <p class="note">Her kan du genopbygge et parti, du spillede på BGA eller ved bordet, træk for træk. Vælg i hver tur den trukne brik, og læg den for den spiller, der var i tur. »Tip« viser, hvor AI’en ville lægge, og »Gennemgang« viser AI’ens vurdering af hvert indtastet træk. Kun grundspillet (uden udvidelser og flod) for 2 spillere understøttes, hvor hver mark giver 3 point pr. færdig by. Det, du indtaster, gemmes kun i denne browser.</p>
   </div>
   <div id="result" hidden></div>
   <div id="scoreSec">
@@ -738,7 +758,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=b5a4a13701"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=85227c4f7b"></script>
+<script src="play_local.js?v=6fd18250a3"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -821,7 +841,7 @@ function resize() {
 }
 function cellAt(px, py) { return [Math.floor((px - view.ox)/view.s), -Math.floor((py - view.oy)/view.s)]; }
 function playing() { return !!(G && !G.replay && !G.over); }
-function myTurn() { return G && !G.replay && !G.over && G.player === G.human_seat && !busy; }
+function myTurn() { return G && !G.replay && !G.over && (G.edit ? !G.edit.pick : G.player === G.human_seat) && !busy; }  // 入力中は両方の手を置く
 function curVariants() { return G && G.current !== null ? LIB[G.current].variants.length : 0; }
 // そのマスに置ける向き（置き方）の一覧
 function cellPlacements(x, y) { return G.placements.filter(p => p.x === x && p.y === y); }
@@ -1072,6 +1092,7 @@ function drawOffMarks(W, H) {
   }
   const n = placeCells().length, vis = n - placeCells().filter(p => { const L = cellLeft(p.x), T = cellTop(p.y); return !(L + s > 0 && L < W && T + s > top && T < bottom); }).length;
   const t = offMarks.length ? (vis ? `Tryk på et grønt felt for at lægge brikken. Der er flere uden for skærmen: tryk på en grøn pil` : `Felterne, hvor brikken passer, er uden for skærmen. Tryk på en grøn pil for at gå derhen`) : "Tryk på et grønt felt for at lægge brikken (du kan dreje den bagefter)";
+  if (G.edit && !offMarks.length) return;  // 入力中は「Først (rød)の番: …」の案内（refresh）を残す
   if ($("hint").textContent !== t) setHint(t);
 }
 // 仮置き中だけ、上の帯に「Bekræft placering」などのボタンを出す（BGA と同じく盤の上にはHandlingerの記号を出さない）
@@ -1776,13 +1797,13 @@ function setState(next) {
   if (prev && G && prev.seed === G.seed && prev.human_seat === G.human_seat && G.board.length >= prev.board.length) animateDiff(prev, G, sent);
   refresh();
   if (G && G.over && G.record && !G.replay) rememberGame(G.record);
-  if (G && G.over && !G.replay && (!prev || (!prev.over && !prev.replay))) showEnd();
+  if (G && G.over && !G.replay && !G.edit && (!prev || (!prev.over && !prev.replay))) showEnd();
 }
 // Partiet er slutしたら、盤の正面にPartiet er slutの窓（#endDlg）を出す。最後のタイルが置かれる動きを見せてから開く
 const endDlg = $("endDlg");
 function showEnd(delay = 700) {
   setTimeout(() => {
-    if (!G || !G.over || G.replay || endDlg.open || document.querySelector("dialog[open]")) return;
+    if (!G || !G.over || G.replay || G.edit || endDlg.open || document.querySelector("dialog[open]")) return;
     syncEnd(); endDlg.showModal(); $("btnEndOpen").hidden = true;
     document.body.dataset.endShown = recordId(G.record);
     $("btnNext").focus();
@@ -1931,25 +1952,25 @@ function refresh() {
   if (tileShown) cc.drawImage(tileCanvas(G.current, pending ? pending.v : selV), 0, 0, 192, 192);
   const mine = myTurn();
   // 誰のタイルか（自分の番＝自分の色で「Din brik」、AI’ens tur＝AIの色で「AI’ens brik」。AIが置くタイルも同じ場所に出るので、色と見出しで見分ける）
-  const who = G.over || G.replay ? null : mine && !inflight ? h : a;
+  const who = G.over || G.replay ? null : G.edit ? G.player : mine && !inflight ? h : a;
   const ts = $("tileSec");
   if (who === null) { delete ts.dataset.who; ts.style.removeProperty("--who"); }
   else { ts.dataset.who = who === h ? "me" : "ai"; ts.style.setProperty("--who", PCOL[who]); }
-  $("tileWho").textContent = who === null ? "Trukket brik" : who === h ? "Din brik" : "AI’ens brik";
-  $("curWait").hidden = who !== a || tileShown;  // AI’ens brikがまだ見えないときだけ「Tænker…」
+  $("tileWho").textContent = who === null || G.edit ? "Trukket brik" : who === h ? "Din brik" : "AI’ens brik";
+  $("curWait").hidden = who !== a || tileShown || !!G.edit;  // AI’ens brikがまだ見えないときだけ「Tænker…」
   // Trukket brikは手番のMenneskeの札の中に出す。盤の上の帯にも誰の番かを出す
   const curB = $("curBox"), box = $(who === a ? "boxAi" : "boxMe");
-  curB.hidden = who === null;
+  curB.hidden = who === null || (!!G.edit && G.current === null);  // 入力中にタイルを選ぶ前は空の枠を出さない
   if (curB.parentElement !== box) box.appendChild(curB);
   const tag = $("turnTag"), st = $("stage");
   tag.hidden = !G.replay && who === null && !G.over;
-  tag.textContent = G.replay ? "Genafspilning" : G.over ? "Partiet er slut" : who === h ? "Din tur" : "AI’ens tur";
+  tag.textContent = G.replay ? "Genafspilning" : G.edit ? "Indtastning af parti" : G.over ? "Partiet er slut" : who === h ? "Din tur" : "AI’ens tur";
   if (who === null) st.style.removeProperty("--who"); else st.style.setProperty("--who", PCOL[who]);
   $("btnRot").disabled = !mine || (pending ? cellPlacements(pending.x, pending.y).length <= 1 : curVariants() <= 1);
   $("btnUndo").disabled = !(mine && pending);
   $("btnOk").disabled = !(mine && pending);
   $("btnHint").disabled = !mine || G.current === null;
-  $("btnBack").disabled = !(G.can_undo && !busy && G.player === h);
+  $("btnBack").disabled = !(G.can_undo && !busy && (G.player === h || G.edit));
   $("navHint").disabled = $("btnHint").disabled; $("navBack").disabled = $("btnBack").disabled;
   // 上の帯のボタン: タイルの段は「Bekræft placering」だけ（Drejはタイルを押す）、ミープルの段は「Tilbage」（タイルにTilbage）・「Ingen」
   const meepleStage = !!(mine && pending && pending.stage === "meeple");
@@ -1990,6 +2011,8 @@ function refresh() {
   $("replayBar").hidden = !G.replay;
   document.body.classList.toggle("replaying", !!G.replay);
   document.body.classList.toggle("over", !!(G.over && !G.replay));
+  document.body.classList.toggle("editing", !!G.edit);
+  syncEdit();
   syncRecPop();
   if (G.replay) {
     const r = G.replay;
@@ -2017,6 +2040,12 @@ function refresh() {
     setHint(G.replay ? "Genafspilning: partiet er slut. Brug ◀ for at gå tilbage" : "Partiet er slut. Pointfordelingen står i resultatafsnittet");
   } else if (G.replay) { res.hidden = true;
     setHint(`Genafspilning: efter træk ${G.replay.ply}. Brug ◀ ▶ for at gå et træk ad gangen`);
+  } else if (G.edit) { res.hidden = true;
+    if (busy) setHint("AI’en tænker…");
+    else if (G.edit.pick) setHint(`${sideName(G.player)} er i tur: vælg den trukne brik på listen`);
+    else if (pending && pending.stage === "meeple") setHint("Tryk på cirklen, hvor du vil have en følger. Uden følger: »Ingen«");
+    else if (pending) setHint(`Tryk på brikken for at dreje den. Når den passer, tryk på »Bekræft placering«${keys}`);
+    else setHint(`${sideName(G.player)} er i tur: tryk på et grønt felt for at lægge brikken (»Tip« viser AI’ens valg)`);
   } else { res.hidden = true;
     if (busy) setHint(thinkingText());
     else if (G.player !== h) setHint("AI’ens tur");
@@ -2032,9 +2061,9 @@ function refresh() {
     cb.style.borderLeftColor = j ? j.color : "";
   }
   $("aboutAi").hidden = !((G.last_coach && G.last_coach.best && G.last_coach.best.by) || (G.hint && G.hint.by));
-  $("rpDeck").hidden = !(window.LOCAL_API && G.replay);
+  $("rpDeck").hidden = !(window.LOCAL_API && G.replay && !(replayRec && replayRec.entered));  // 入力した対局の山札は、選んだ手番より先が仮の並び
   $("btnRematch").hidden = $("btnRematchBar").hidden = $("rematchBox").hidden = !G.over || !!G.replay || !lastForm;
-  const nb = $("nextBox"), showNext = !!(G.over && !G.replay);
+  const nb = $("nextBox"), showNext = !!(G.over && !G.replay && !G.edit);
   if (showNext && nb.hidden) {  // 出すたびに前回の設定を入れる（Pladsは前の対局と入れ替えて先後を交互に）
     $("nSeat").value = String(1 - G.human_seat); $("nLevel").value = $("fLevel").value; $("nCoach").checked = $("fCoach").checked;
   }
@@ -2377,7 +2406,7 @@ function layoutMobile() {
   const mob = matchMedia("(max-width: 760px)").matches;
   // 再生中は ◀ ▶・グラフ・説明文までを1画面に入れる（評価の切り替え・リンクのボタンは下へSend）
   const rb = $("replayBar"), rp = rb.hidden ? 0 : $("rpNote").getBoundingClientRect().bottom - rb.getBoundingClientRect().top + 8;
-  const barh = mob ? $("scoreSec").offsetHeight + $("tileSec").offsetHeight + $("botNav").offsetHeight + rp + 30 : 0;
+  const barh = mob ? $("scoreSec").offsetHeight + $("tileSec").offsetHeight + $("editPick").offsetHeight + $("botNav").offsetHeight + rp + 30 : 0;
   const cur = document.documentElement.style.getPropertyValue("--barh");
   if (mob && cur !== barh + "px") {
     document.documentElement.style.setProperty("--barh", barh + "px");
@@ -2504,7 +2533,7 @@ async function replayOpen(record, ply) {
   busy = false; refresh();
 }
 // AI同士のTræk（Trækの ai_vs_ai。Sharakussonne同士の解説動画など）の再生では、Menneske・AIでなく先手・後手と呼ぶ
-function isAva() { return !!(G && G.replay && G.replay.ava); }
+function isAva() { return !!(G && ((G.replay && G.replay.ava) || G.edit)); }  // 入力中（G.edit）も先手・後手と呼ぶ
 function sideName(p) {
   if (isAva()) return p === 0 ? "Først (rød)" : "Som nr. 2 (blå)";
   return p === G.human_seat ? (G.replay ? G.name || "Menneske" : "Dig") : "AI";
@@ -2622,6 +2651,59 @@ $("rpNext").onclick = () => { rpStop(); replayGoto(G.replay.ply + 1); };
 $("rpLast").onclick = () => { rpStop(); replayGoto(G.replay.total); };
 $("rpRange").oninput = e => { rpStop(); replayGoto(+e.target.value); };
 $("btnOpenRec").onclick = showRecent;
+// ---------- Indtastning af parti（公開ページのみ。web/play_local.js の EditGame） ----------
+// BGA や盤で遊んだ対局を一手ずつ並べ直し、「Tip」でAIの一手を聞き、「Gennemgang」でGenafspilningにしてAIに採点させる
+function syncEdit() {
+  const ed = G && G.edit;
+  $("editPick").hidden = $("editBar").hidden = !ed;
+  if (!ed) return;
+  $("editPick").hidden = !!G.over;
+  $("edWho").textContent = sideName(G.player);
+  $("edWho").style.color = PCOL[G.player];
+  const box = $("edTiles"); box.innerHTML = "";
+  LIB.forEach((t, i) => {
+    const n = G.remaining[i] + (G.current === i ? 1 : 0);  // 選んだタイルも選び直せるように数える
+    const b = document.createElement("button");
+    b.type = "button"; b.disabled = !n || busy; b.title = "Denne brik blev trukket"; b.className = G.current === i ? "on" : "";
+    const c = document.createElement("canvas"); c.width = c.height = 76; c.getContext("2d").drawImage(tileCanvas(i, 0), 0, 0, 76, 76);
+    b.appendChild(c); b.appendChild(document.createTextNode("×" + n));
+    b.onclick = () => editPick(i);
+    box.appendChild(b);
+  });
+  $("edReview").disabled = G.edit.ply === 0 || busy;
+}
+async function editPick(t) {
+  if (!G || !G.edit || busy) return;
+  try { setState(await api("/api/edit_pick", {tile: t})); }
+  catch (err) { alert(err.message); }
+}
+async function editOpen() {
+  clearHash(); replayRec = null; rpStop();
+  busy = true; pending = null;
+  try { setState(await api("/api/edit_new", {resume: true})); fitAll(false); }
+  catch (err) { alert(err.message); }
+  busy = false; refresh();
+}
+$("btnEdit").onclick = editOpen;
+$("edReview").onclick = async () => {
+  if (!G || !G.edit || busy) return;
+  const rec = await api("/api/edit_record");
+  await replayOpen(rec, rec.moves.length);
+};
+// 「Forfra」は二度押しで消す（入れた手を間違って消さない）
+let edResetT = 0;
+$("edReset").onclick = async () => {
+  if (!G || !G.edit || busy) return;
+  const b = $("edReset");
+  if (Date.now() - edResetT > 4000) { edResetT = Date.now(); b.textContent = "Tryk igen for at slette"; setTimeout(() => { b.textContent = "Forfra"; }, 4000); return; }
+  edResetT = 0; b.textContent = "Forfra";
+  try { setState(await api("/api/edit_new", {resume: false})); fitAll(false); } catch (err) { alert(err.message); }
+};
+$("edClose").onclick = async () => {
+  const st = await api("/api/edit_close");
+  if (st) { setState(st); fitAll(false, G.last_ai && [G.last_ai]); }
+  else { G = null; $("editPick").hidden = $("editBar").hidden = $("result").hidden = true; document.body.classList.remove("editing"); setHint("Tryk på „Nyt parti“"); draw(); $("btnNew").click(); }
+};
 $("btnRecFile").onclick = () => { $("recDlg").close(); $("recFile").click(); };
 $("rpLink").onclick = e => replayRec && copyReplayLink(replayRec, e.target);
 // Spil med samme bunke som det parti, der afspilles（2026-12 satou「過去のTrækやSpillernes partierから、同じ山札で対戦できるといい」）。
@@ -2691,9 +2773,10 @@ async function init() {
   // 見せ方だけの設定なので、対局の途中でもすぐ切り替える
   $("fPre").addEventListener("change", () => { predraw = $("fPre").checked; store.set("cc_predraw", predraw ? "1" : "0"); if (G) refresh(); });
   $("fName").value = store.get("cc_name") || "";
-  $("btnOpenRec").hidden = !window.LOCAL_API;
+  $("btnOpenRec").hidden = $("btnEdit").hidden = !window.LOCAL_API;
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
   if (await openFromHash()) return;
+  if (window.LOCAL_API && /^#edit$/.test(location.hash)) { await editOpen(); return; }  // play.html#edit: Indtastning af partiを開く
   const st = await api("/api/state");
   // シェアされたリンク（docs/share/ のカードのページ → play.html#new）から来たMenneskeには、Nyt partiを始める画面を出す。
   // このブラウザに残る終わった対局（シェアしたMenneskeなら、その対局や履歴から開いたTrækの山札の対局）は出さない。

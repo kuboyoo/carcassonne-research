@@ -348,5 +348,18 @@
  "✓ 送りました。ありがとうございます！": "✓ Nosūtīts. Paldies!",
  "もう一度送る": "Sūtīt vēlreiz",
  "送れませんでした。通信を確かめてもう一度押してください。": "Neizdevās nosūtīt. Pārbaudiet savienojumu un nospiediet vēlreiz.",
- "Google フォームを開いて送る": "Atvērt Google veidlapu un sūtīt tur"
+ "Google フォームを開いて送る": "Atvērt Google veidlapu un sūtīt tur",
+ "BGAや盤で遊んだ対局を一手ずつ並べ直して、AIに聞く": "Atjaunot gājienu pa gājienam spēli, kas spēlēta BGA vai pie galda, un pajautāt MI",
+ "対局を入力": "Ievadīt spēli",
+ "<b>引いたタイルを選ぶ</b> <span id=\"edWho\"></span>": "<b>Izvēlies paņemto lauciņu</b> <span id=\"edWho\"></span>",
+ "入れた手を、AIが一手ずつ採点しながら再生する": "Atskaņot ievadītos gājienus ar MI vērtējumu katram",
+ "入れた手をすべて消して、最初から入れ直す": "Dzēst visus ievadītos gājienus un sākt no jauna",
+ "最初から": "No sākuma",
+ "入力を終える": "Beigt ievadi",
+ "BGAや盤で遊んだ対局を、一手ずつ並べ直せます。手番ごとに引いたタイルを選び、両方の手を置いてください。「ヒント」でAIならどこに置くか、「振り返る」で入れた手のAIの採点が見られます。対応するのは基本セット（拡張・川なし）の2人対戦で、草原は1つにつき完成した都市1つごとに3点のルールです。入れた手はこのブラウザにだけ残ります。": "Šeit vari gājienu pa gājienam atjaunot spēli, kas spēlēta BGA vai pie galda. Katrā gājienā izvēlies paņemto lauciņu un noliec to tā spēlētāja vietā, kuram bija gājiens. “Padoms” rāda, kur liktu MI, un “Pārskatīt” rāda MI vērtējumu katram ievadītajam gājienam. Atbalstīta ir tikai pamatspēle (bez paplašinājumiem un upes) diviem spēlētājiem, kur katrs tīrums dod 3 punktus par katru pabeigtu pilsētu. Ievadītais paliek tikai šajā pārlūkā.",
+ "対局の入力": "Spēles ievade",
+ "${sideName(G.player)}の番: 引いたタイルを一覧から選んでください": "Gājiens: ${sideName(G.player)} – izvēlies sarakstā paņemto lauciņu",
+ "${sideName(G.player)}の番: 緑のマスを押してタイルを置きます（「ヒント」でAIならどこか）": "Gājiens: ${sideName(G.player)} – pieskaries zaļam laukumam, lai noliktu lauciņu (“Padoms” rāda MI izvēli)",
+ "このタイルを引いた": "Tika paņemts šis lauciņš",
+ "もう一度押すと消えます": "Nospied vēlreiz, lai dzēstu"
 }

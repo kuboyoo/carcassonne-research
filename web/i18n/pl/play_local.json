@@ -53,5 +53,10 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "Ok. ${d} pkt lepszy niż bez stawiania podwładnego.",
  "次によい手より約${d}点よい見込み。": "Ok. ${d} pkt lepszy niż drugi najlepszy ruch.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Oceniony prawie tak samo jak inne ruchy – trudny wybór.",
- "AIの考え: ${why}": "Myśl SI: ${why}"
+ "AIの考え: ${why}": "Myśl SI: ${why}",
+ "先に引いたタイルを選んでください": "Najpierw wybierz dobraną płytkę",
+ "入力を始めていません": "Nie wprowadzasz żadnej partii",
+ "最後まで入力済みです": "Partia jest już wprowadzona w całości",
+ "そのタイルはもう残っていません": "Nie zostało już płytek tego rodzaju",
+ "このタイルは今の盤に置ける場所がありません": "Tej płytki nie da się nigdzie położyć na planszy"
 }

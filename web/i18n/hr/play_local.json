@@ -53,5 +53,10 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "Oko ${d} bodova bolje nego bez sljedbenika.",
  "次によい手より約${d}点よい見込み。": "Oko ${d} bodova bolje od drugog najboljeg poteza.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Ocijenjeno gotovo jednako kao drugi potezi – tijesan izbor.",
- "AIの考え: ${why}": "Razmišljanje AI-ja: ${why}"
+ "AIの考え: ${why}": "Razmišljanje AI-ja: ${why}",
+ "先に引いたタイルを選んでください": "Najprije odaberi izvučenu pločicu",
+ "入力を始めていません": "Ne unosi se nijedna partija",
+ "最後まで入力済みです": "Partija je već unesena cijela",
+ "そのタイルはもう残っていません": "Nema više pločica te vrste",
+ "このタイルは今の盤に置ける場所がありません": "Ova se pločica ne može nigdje postaviti na ploču"
 }

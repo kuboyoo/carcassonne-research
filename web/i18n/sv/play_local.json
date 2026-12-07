@@ -53,5 +53,10 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "Cirka ${d} poäng bättre än att inte placera någon meeple.",
  "次によい手より約${d}点よい見込み。": "Cirka ${d} poäng bättre än det näst bästa draget.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Bedöms ungefär som andra drag – ett jämnt val.",
- "AIの考え: ${why}": "AI:ns tanke: ${why}"
+ "AIの考え: ${why}": "AI:ns tanke: ${why}",
+ "先に引いたタイルを選んでください": "Välj först den dragna brickan",
+ "入力を始めていません": "Inget parti matas in",
+ "最後まで入力済みです": "Partiet är redan helt inmatat",
+ "そのタイルはもう残っていません": "Det finns inga brickor av den sorten kvar",
+ "このタイルは今の盤に置ける場所がありません": "Den här brickan kan inte läggas någonstans på brädet"
 }

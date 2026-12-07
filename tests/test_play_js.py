@@ -338,3 +338,34 @@ def test_replay_logs_discarded_tile():
     ]
     out0 = run_js({"cmd": "replay", "records": [rec], "ply": 0})["out"][0]
     assert out0["discardNotes"] == []
+
+
+def test_enter_game_by_hand_and_review():
+    """対局の入力（docs/play.html「対局を入力」、BGA や盤で遊んだ対局を並べてAIに聞く）: 手番ごとに引いたタイルを
+    選んで両方の手を置くと、元の対局と同じ得点になり、待った・入力の続き（開き直し）・振り返りの再生ができる。"""
+    recs = run_js({"cmd": "record", "seeds": list(range(1, 9))})
+    rec = next(
+        r for r in recs if len(r["moves"]) == 71
+    )  # 捨て札の無い対局（最後まで入れると終局する）
+    for args in ({"n": 20, "resumeAt": 10}, {"resumeAt": 30}):
+        out = run_js({"cmd": "edit", "record": rec, **args})
+        assert "fatal" not in out, out
+        assert out["start"] == {"pick": True, "current": None, "placements": 0, "left": 71}
+        assert out["errors"][0] == "先に引いたタイルを選んでください"
+        assert out["undo"]["ply"] == 4 and not out["undo"]["pick"]  # 戻した手のタイルは選んだまま
+        end, r = out["end"], out["record"]
+        assert end["scores"] == end["want"]
+        assert end["over"] == ("n" not in args)
+        assert all("置ける場所が無い" not in t for t in end["events"])
+        assert all(t.startswith(("先手（赤）", "後手（青）")) for t in end["events"])
+        assert (
+            r["moves"] == rec["moves"][: end["ply"]] and r["deckHead"] == rec["deck"][: end["ply"]]
+        )
+        assert r["ava"] and r["entered"]
+        assert out["replay"]["total"] == end["ply"] and out["replay"]["scores"] == end["scores"]
+        assert out["back"] == end["ply"]  # 振り返りを終えると入力に戻る
+        assert out["closed"] is None  # 入力を終えると、裏の対局（無ければ無し）に戻る
+    assert (
+        "そのタイルはもう残っていません"
+        in run_js({"cmd": "edit", "record": rec, "n": 20})["errors"]
+    )

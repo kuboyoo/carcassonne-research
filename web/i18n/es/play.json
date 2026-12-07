@@ -348,5 +348,18 @@
  "✓ 送りました。ありがとうございます！": "✓ Enviado. ¡Gracias!",
  "もう一度送る": "Enviar de nuevo",
  "送れませんでした。通信を確かめてもう一度押してください。": "No se pudo enviar. Revisa la conexión y vuelve a pulsar.",
- "Google フォームを開いて送る": "Abrir el formulario de Google y enviarlo allí"
+ "Google フォームを開いて送る": "Abrir el formulario de Google y enviarlo allí",
+ "BGAや盤で遊んだ対局を一手ずつ並べ直して、AIに聞く": "Reproducir jugada a jugada una partida jugada en BGA o en mesa y preguntar a la IA",
+ "対局を入力": "Introducir una partida",
+ "<b>引いたタイルを選ぶ</b> <span id=\"edWho\"></span>": "<b>Elige la loseta robada</b> <span id=\"edWho\"></span>",
+ "入れた手を、AIが一手ずつ採点しながら再生する": "Reproducir las jugadas introducidas con la nota de la IA para cada una",
+ "入れた手をすべて消して、最初から入れ直す": "Borrar todas las jugadas introducidas y empezar de nuevo",
+ "最初から": "Empezar de nuevo",
+ "入力を終える": "Terminar",
+ "BGAや盤で遊んだ対局を、一手ずつ並べ直せます。手番ごとに引いたタイルを選び、両方の手を置いてください。「ヒント」でAIならどこに置くか、「振り返る」で入れた手のAIの採点が見られます。対応するのは基本セット（拡張・川なし）の2人対戦で、草原は1つにつき完成した都市1つごとに3点のルールです。入れた手はこのブラウザにだけ残ります。": "Reproduce jugada a jugada una partida jugada en BGA o en mesa. En cada turno, elige la loseta robada y colócala por el jugador que jugó. «Pista» muestra dónde jugaría la IA y «Repasar» muestra la nota de la IA para cada jugada introducida. Solo se admite el juego básico (sin expansiones ni río) para 2 jugadores, y cada campo da 3 puntos por ciudad completada. Lo introducido solo se guarda en este navegador.",
+ "対局の入力": "Introduciendo una partida",
+ "${sideName(G.player)}の番: 引いたタイルを一覧から選んでください": "Turno de ${sideName(G.player)}: elige la loseta robada en la lista",
+ "${sideName(G.player)}の番: 緑のマスを押してタイルを置きます（「ヒント」でAIならどこか）": "Turno de ${sideName(G.player)}: toca una casilla verde para colocar la loseta («Pista» muestra la elección de la IA)",
+ "このタイルを引いた": "Se robó esta loseta",
+ "もう一度押すと消えます": "Pulsa otra vez para borrar"
 }

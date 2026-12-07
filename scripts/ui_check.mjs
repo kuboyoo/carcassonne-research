@@ -414,6 +414,50 @@ async function exerciseMidGame(browser, base, file) {
 //   - 結果の欄（ページの下の方）から再生を始めても画面が下のままで、盤が見えない
 //   - 1手目の盤の欄が空白ばかり（タイルが小さい。MAX_TOUCH_TILE）
 //   - 終局後も「山札に残るタイル」が全部 ×0 のまま場所を取る
+// 対局の入力（play.html#edit、BGA や盤で遊んだ対局を並べ直す）: スマホで、引いたタイルを一覧から選ぶ → 盤の緑のマスを押して
+// 置く → 次の手番の人の番になる、を3手。タイルを選ぶ欄が1画面に見えるか・選ぶ前は置けないか・振り返りから入力に戻れるか
+async function exerciseEditGame(browser, base, file, shotDir = null) {
+  const problems = [];
+  const ctx = await browser.newContext({
+    viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, locale: localeOf(file),
+  });
+  const page = await ctx.newPage();
+  page.on("pageerror", (e) => problems.push(`スクリプトエラー: ${String(e).slice(0, 160)}`));
+  page.on("dialog", (d) => { problems.push(`窓が出た: ${d.message().slice(0, 80)}`); d.dismiss(); });
+  await page.goto(base + file + "#edit", { waitUntil: "load" });
+  try { await page.waitForSelector("#editPick:not([hidden])", { timeout: 15000 }); }
+  catch (e) { problems.push("#edit で入力の画面（引いたタイルを選ぶ欄）が開かない"); await ctx.close(); return problems; }
+  for (let k = 0; k < 3; k++) {
+    const st = await page.evaluate(() => {
+      const r = document.getElementById("editPick").getBoundingClientRect();
+      return { bottom: r.bottom, vh: innerHeight, placements: G.placements.length, player: G.player };
+    });
+    if (st.bottom > st.vh) problems.push(`${k + 1}手目: 引いたタイルを選ぶ欄が1画面に入らない（下端 ${Math.round(st.bottom)}px）`);
+    if (st.placements) problems.push(`${k + 1}手目: タイルを選ぶ前に置ける場所が出ている`);
+    await page.locator("#edTiles button:not([disabled])").first().tap();
+    await page.waitForFunction(() => G && G.edit && !G.edit.pick && G.placements.length, null, { timeout: 10000 }).catch(() => problems.push(`${k + 1}手目: タイルを選んでも置ける場所が出ない`));
+    const pt = await page.evaluate(() => {
+      const p = G.placements[0], r = document.getElementById("board").getBoundingClientRect();
+      return { x: r.left + cellLeft(p.x) + view.s / 2, y: r.top + cellTop(p.y) + view.s / 2 };
+    });
+    await page.touchscreen.tap(pt.x, pt.y);
+    await page.waitForTimeout(300);
+    await page.click("#tbOk");
+    await page.waitForTimeout(450);
+    if (await page.evaluate(() => !!(pending && pending.stage === "meeple"))) await page.click("#tbOk");
+    await page.waitForFunction((n) => G && G.board.length === n, k + 2, { timeout: 10000 }).catch(() => problems.push(`${k + 1}手目: 置いても盤に入らない`));
+    if (await page.evaluate((p0) => G.player === p0, st.player)) problems.push(`${k + 1}手目: 置いたあと手番が替わらない`);
+  }
+  if (shotDir) await page.screenshot({ path: path.join(shotDir, "play_edit_mobile.png") });
+  await page.click("#edReview");
+  await page.waitForSelector("#replayBar:not([hidden])", { timeout: 15000 }).catch(() => problems.push("「振り返る」で再生が開かない"));
+  await page.click("#rpClose");
+  await page.waitForTimeout(400);
+  if (!(await page.evaluate(() => G && G.edit && G.board.length === 4))) problems.push("再生を終えても、入力の続きに戻らない");
+  await ctx.close();
+  return problems;
+}
+
 async function exerciseEndGame(browser, base, file, shotDir = null) {
   const problems = [];
   const ctx = await browser.newContext({
@@ -979,6 +1023,10 @@ async function main() {
         console.log(`${mid.length ? "✗" : "✓"} ${file} 対局の途中 ${MID_TURNS}手 [iPhone SE 320px]`);
         for (const e of mid) console.log(`    ✗ ${e}`);
         failed += mid.length ? 1 : 0;
+        const ed = await exerciseEditGame(browser, base, file, shotDir);
+        console.log(`${ed.length ? "✗" : "✓"} ${file} 対局の入力 [スマホ 390px]`);
+        for (const e of ed) console.log(`    ✗ ${e}`);
+        failed += ed.length ? 1 : 0;
         for (const m of [true, false]) {
           const bug = await exerciseBugReport(browser, base, file, m, shotDir);
           console.log(`${bug.length ? "✗" : "✓"} ${file} 不具合のお知らせ [${m ? "スマホ 390px" : "PC 1280px"}]`);

@@ -53,5 +53,10 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "Približno ${d} točk bolje kot brez možica.",
  "次によい手より約${d}点よい見込み。": "Približno ${d} točk bolje od druge najboljše poteze.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Ocenjeno skoraj enako kot druge poteze – tesna izbira.",
- "AIの考え: ${why}": "Razmislek UI: ${why}"
+ "AIの考え: ${why}": "Razmislek UI: ${why}",
+ "先に引いたタイルを選んでください": "Najprej izberi izvlečeno ploščico",
+ "入力を始めていません": "Nobena partija se ne vnaša",
+ "最後まで入力済みです": "Partija je že v celoti vnesena",
+ "そのタイルはもう残っていません": "Ploščic te vrste ni več",
+ "このタイルは今の盤に置ける場所がありません": "Te ploščice ni mogoče nikamor položiti na igralno površino"
 }

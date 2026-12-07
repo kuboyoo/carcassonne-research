@@ -53,5 +53,10 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "Tốt hơn khoảng ${d} điểm so với không đặt meeple.",
  "次によい手より約${d}点よい見込み。": "Tốt hơn khoảng ${d} điểm so với nước tốt thứ hai.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Được đánh giá gần bằng các nước khác; khó chọn.",
- "AIの考え: ${why}": "Suy nghĩ của AI: ${why}"
+ "AIの考え: ${why}": "Suy nghĩ của AI: ${why}",
+ "先に引いたタイルを選んでください": "Hãy chọn mảnh vừa rút trước",
+ "入力を始めていません": "Không có ván nào đang nhập",
+ "最後まで入力済みです": "Ván đã được nhập hết",
+ "そのタイルはもう残っていません": "Không còn mảnh loại này",
+ "このタイルは今の盤に置ける場所がありません": "Không thể đặt mảnh này ở đâu trên bàn"
 }

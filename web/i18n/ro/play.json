@@ -348,5 +348,18 @@
  "✓ 送りました。ありがとうございます！": "✓ Trimis. Mulțumim!",
  "もう一度送る": "Trimite din nou",
  "送れませんでした。通信を確かめてもう一度押してください。": "Nu s-a putut trimite. Verifică conexiunea și apasă din nou.",
- "Google フォームを開いて送る": "Deschide Formularul Google și trimite de acolo"
+ "Google フォームを開いて送る": "Deschide Formularul Google și trimite de acolo",
+ "BGAや盤で遊んだ対局を一手ずつ並べ直して、AIに聞く": "Refă mutare cu mutare o partidă jucată pe BGA sau la masă și întreabă AI-ul",
+ "対局を入力": "Introdu o partidă",
+ "<b>引いたタイルを選ぶ</b> <span id=\"edWho\"></span>": "<b>Alege plăcuța trasă</b> <span id=\"edWho\"></span>",
+ "入れた手を、AIが一手ずつ採点しながら再生する": "Revezi mutările introduse, cu nota AI-ului pentru fiecare",
+ "入れた手をすべて消して、最初から入れ直す": "Șterge toate mutările introduse și începe din nou",
+ "最初から": "De la capăt",
+ "入力を終える": "Încheie introducerea",
+ "BGAや盤で遊んだ対局を、一手ずつ並べ直せます。手番ごとに引いたタイルを選び、両方の手を置いてください。「ヒント」でAIならどこに置くか、「振り返る」で入れた手のAIの採点が見られます。対応するのは基本セット（拡張・川なし）の2人対戦で、草原は1つにつき完成した都市1つごとに3点のルールです。入れた手はこのブラウザにだけ残ります。": "Aici poți reface mutare cu mutare o partidă jucată pe BGA sau la masă. La fiecare tură alege plăcuța trasă și pune-o pentru jucătorul care a mutat. „Indiciu” arată unde ar juca AI-ul, iar „Analiză” arată nota AI-ului pentru fiecare mutare introdusă. Este acceptat doar jocul de bază (fără extensii și fără râu) pentru 2 jucători, fiecare câmpie aducând 3 puncte pentru fiecare oraș terminat. Ce introduci rămâne doar în acest browser.",
+ "対局の入力": "Introducerea unei partide",
+ "${sideName(G.player)}の番: 引いたタイルを一覧から選んでください": "Mută ${sideName(G.player)}: alege din listă plăcuța trasă",
+ "${sideName(G.player)}の番: 緑のマスを押してタイルを置きます（「ヒント」でAIならどこか）": "Mută ${sideName(G.player)}: atinge un pătrat verde pentru a pune plăcuța („Indiciu” arată alegerea AI-ului)",
+ "このタイルを引いた": "A fost trasă această plăcuță",
+ "もう一度押すと消えます": "Apasă din nou pentru a șterge"
 }

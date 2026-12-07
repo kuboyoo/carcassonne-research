@@ -489,7 +489,7 @@
       // 回収されたミープル（特徴が完成/終局処理された）を除く
       this.meeples = this.meeples.filter(m => eng.meepleAt(S, m.x, m.y, m.piece, m.player));
       const gain = S.sc[C.SC_S0 + player] - before[player], opp = S.sc[C.SC_S0 + 1 - player] - before[1 - player];
-      const who = this.rec && this.rec.ai_vs_ai ? (player === 0 ? "Първи (червен)" : "Втори (син)")  // AI同士の棋譜の再生
+      const who = (this.rec && this.rec.ai_vs_ai) || this.edit ? (player === 0 ? "Първи (червен)" : "Втори (син)")  // AI同士の棋譜の再生
         : player !== this.human_seat ? "AI" : this.plays ? "Човек" : "Вие";  // plays があれば棋譜の再生
       const put = piece >= 0 ? `мийпъл: ${KIND_JA[this.pieceKind(g, piece)]}` : "без мийпъл";
       let text = `${who}: положена плочка, ${put}`;
@@ -497,7 +497,7 @@
       this.events.push({ player, text, x, y, ply: this.history.length });  // ply: この手を指したあとの手数（読みの印を棋譜の行に付ける）
       // この手のあと次の手番のЧовекが引いたタイルが置けず、捨てて引き直した（公式ルール）ことを棋譜ログに出す。
       // Човекの対局でЧовекのタイルなら先引き（AIの番の間に見せたタイル）が置けなくなったということ。終局の残りの捨て札は出さない
-      if (S.sc[C.SC_DISC] > disc && !S.sc[C.SC_OVER]) {
+      if (S.sc[C.SC_DISC] > disc && !S.sc[C.SC_OVER] && !this.edit) {  // 入力中は次のタイルをまだ選んでいない
         const next = S.sc[C.SC_PL];
         this.events.push({ player: next, text: next === this.human_seat && !this.plays ? DISCARD_PREDRAW : DISCARD_DRAW });
       }
@@ -642,13 +642,135 @@
     }
   }
 
+  // ---- 対局の入力（BGA や盤で遊んだ対局を一手ずつ並べ、AIに聞く。docs/PLAY_DEEP.md「対局の入力」） ----
+  // 両方の手をЧовекが置く。手番ごとに、そのとき引いたタイルを残りのタイルから選ぶ（選んだ順に山札の頭へ並べる）。
+  // AIは山札の並びを見ず残りの枚数だけで読むので、選ばれていない残りの並びはAIの答えに影響しない。
+  // 「ヒント」で今の局面のAIの最善手、「振り返る」で入力した手を棋譜の再生（ReplayGame）にして一手ずつ採点する
+  const EDIT_KEY = "cc_edit_game";
+  const FULL_BAG = () => eng.shuffledDeck(0).slice().sort((a, b) => a - b);
+  class EditGame extends LocalGame {
+    constructor() {
+      super(0, 0, "strong", "", false);
+      this.edit = true;
+      this.seat = 0;  // 盤の下の札の並び（先手を左）。手番は両方ともЧовек
+      this.picked = [];  // 手番ごとに選んだタイル（picked[k] が k 手目のタイル）
+      this.setDeck();
+    }
+    needPick() { return !this.S.sc[C.SC_OVER] && this.picked.length <= this.history.length; }
+    // 選んだタイルを頭に、残りをその後ろに並べた山札で、局面を作り直す（それまでの手は変わらない）
+    setDeck() {
+      const rest = FULL_BAG();
+      for (const t of this.picked) rest.splice(rest.indexOf(t), 1);
+      this.deck = this.picked.concat(rest);
+      this.S = eng.newGame(this.deck);
+      for (const [cell, g, piece] of this.history) eng.applyMove(this.S, cell, g, piece);
+      this.human_seat = this.S.sc[C.SC_PL];
+    }
+    // 今の手番で引いたタイルを選ぶ。残りに無いタイル・今の盤に置けないタイルは選べない
+    pick(t) {
+      t = Number(t);
+      const k = this.history.length, old = this.picked;
+      if (this.S.sc[C.SC_OVER]) throw new Error("Партията вече е въведена изцяло");
+      const left = FULL_BAG();
+      for (const u of old.slice(0, k)) left.splice(left.indexOf(u), 1);
+      if (!left.includes(t)) throw new Error("Не са останали плочки от този вид");
+      this.picked = old.slice(0, k).concat([t]);
+      this.setDeck();
+      if (this.S.sc[C.SC_CUR] !== t || this.S.sc[C.SC_DRAW] !== k + 1) {
+        this.picked = old; this.setDeck();
+        throw new Error("Тази плочка не може да се постави никъде на дъската");
+      }
+      this.hint = null;
+      saveEdit(this);
+    }
+    async humanMove(x, y, v, piece) {
+      if (this.needPick()) throw new Error("Първо избери изтеглената плочка");
+      this.human_seat = this.S.sc[C.SC_PL];
+      await super.humanMove(x, y, v, piece);
+      this.human_seat = this.S.sc[C.SC_PL];
+      saveEdit(this);
+    }
+    startAiJob() { return null; }
+    async advanceAi() { /* 両方の手をЧовекが置く */ }
+    async requestHint() {
+      if (this.needPick()) throw new Error("Първо избери изтеглената плочка");
+      await super.requestHint();
+      saveEdit(this);
+    }
+    // 1手戻す（終局後も戻せる）。戻した手のタイルは選んだまま残す（同じタイルで置き直せる）
+    undo() {
+      if (!this.history.length) throw new Error("Няма ход за връщане");
+      this.history.pop();
+      this.snaps.pop();
+      this.setDeck();
+      this.meeples = []; this.mid = 0;
+      const S = eng.newGame(this.deck);
+      for (const [cell, g, piece] of this.history) {
+        const player = S.sc[C.SC_PL], [x, y] = C.xyOf(cell);
+        eng.applyMove(S, cell, g, piece);
+        if (piece >= 0) this.meeples.push({ id: ++this.mid, x, y, piece, player });
+        this.meeples = this.meeples.filter(m => eng.meepleAt(S, m.x, m.y, m.piece, m.player));
+      }
+      this.events = this.events.filter(e => e.ply === undefined || e.ply <= this.history.length);
+      this.end_meeples = [];
+      this.hint = null;
+      this.last_ai = null;
+      saveEdit(this);
+    }
+    record() {
+      return Object.assign(gameRecord(C, eng, DATA, this), { human_seat: this.seat, ai: null, coach: false, hints: 0, undos: 0, ai_vs_ai: true, entered: true });
+    }
+    view() {
+      const v = super.view(), pick = this.needPick(), k = this.history.length;
+      if (pick) { v.current = null; v.placements = []; }
+      // 残りのタイル（選んだぶんを除く。選ぶ前は今の手番のぶんも残りに数える）
+      const left = FULL_BAG();
+      for (const u of this.picked.slice(0, pick ? k : k + 1)) left.splice(left.indexOf(u), 1);
+      v.remaining = LIB.map(() => 0);
+      for (const t of left) v.remaining[t]++;
+      v.deck_left = left.length;
+      v.human_seat = this.seat;
+      v.record = null;
+      v.next = null;
+      v.can_undo = k > 0;
+      v.edit = { pick, ply: k };
+      return v;
+    }
+  }
+  function saveEdit(g) {
+    if (g.loading) return;
+    try { root.localStorage.setItem(EDIT_KEY, JSON.stringify({ v: 1, picked: g.picked, moves: g.history })); } catch (err) { /* 保存できなくても続ける */ }
+  }
+  function restoreEdit() {
+    let s;
+    try { s = JSON.parse(root.localStorage.getItem(EDIT_KEY) || "null"); } catch (err) { return null; }
+    if (!s || s.v !== 1 || !Array.isArray(s.picked) || !Array.isArray(s.moves)) return null;
+    try {
+      const g = new EditGame();
+      g.loading = true;
+      for (const [k, m] of s.moves.entries()) {
+        g.pick(s.picked[k]);
+        const [cell, gi, piece] = m.map(Number);
+        if (!recordedMoveOk(g.S, cell, gi, piece)) throw new Error("bad move");
+        g.snaps.push({ n: g.history.length });
+        g.play(cell, gi, piece);
+        g.human_seat = g.S.sc[C.SC_PL];
+      }
+      if (s.picked.length > s.moves.length) g.pick(s.picked[s.moves.length]);
+      g.loading = false;
+      return g;
+    } catch (err) {
+      return null;  // 作り直せない記録は使わない（消さずに残す）
+    }
+  }
+
   // ---- 途中の対局をこのブラウザに残す ----------------------------------------
   // スマホでは別のアプリに切り替えただけでタブが読み込み直されることがあり、残さないと対局が最初から消える。
   // 山札は seed で決まるので、設定と着手列だけを残し、開き直したら同じ手を順に置いて作り直す（待ったも続けて使える）。
   const LIVE_KEY = "cc_live_game";
   function saveLive(g) {
     try {
-      if (!g || g instanceof ReplayGame) return;
+      if (!g || g instanceof ReplayGame || g instanceof EditGame) return;
       root.localStorage.setItem(LIVE_KEY, JSON.stringify({
         v: 1, seed: g.seed, deck: g.fixedDeck ? Array.from(g.deck) : null, human_seat: g.human_seat, level: g.level, name: g.name, coach: g.coach,
         hints: g.hints, undos: g.undos, moves: g.history, reviews: g.reviews,
@@ -743,7 +865,7 @@
   root.DEEP_READ.done = () => game ? readsOf(game) : [];
 
   // ---- web/play.html からの問い合わせ（scripts/play_human.py の API と同じ形） ----
-  let game = null, live = null;  // live: 再生を開く前の対局（再生を終えたら戻す）
+  let game = null, live = null, editBack = null;  // live: 再生を開く前の対局（再生を終えたら戻す）、editBack: 振り返りを開く前の入力
   root.COACH_BY = byText;  // 再生の採点の説明（web/play.html の replayNote）も同じ言い方にする
   root.LOCAL_API = async function (path, body) {
     if (path === "/api/tiles") {
@@ -761,6 +883,7 @@
     if (path === "/api/new") {
       if (!DATA.levels[body.level]) throw new Error("Непозната сила");
       if (DATA.levels[body.level].deep && !(await deepSupport())) throw new Error("Sharakussonne не е наличен на това устройство (изисква WebGPU)");
+      editBack = null;
       game = new LocalGame(Number(body.seed), Number(body.human_seat), body.level, String(body.name || "").slice(0, 40), !!body.coach, Array.isArray(body.deck) ? body.deck : null);
       await game.advanceAi();
       saveLive(game);
@@ -773,10 +896,32 @@
       finally { saveLive(g); }
       return g.view();
     }
+    if (path === "/api/edit_new") {
+      // 入力を始める（resume なら、このブラウザに残した入力の続きから）。途中の対局は裏に取っておく
+      if (!(game instanceof ReplayGame) && !(game instanceof EditGame)) live = game || await loadLive();
+      game = (body && body.resume && restoreEdit()) || new EditGame();
+      saveEdit(game);
+      return game.view();
+    }
+    if (path === "/api/edit_pick") {
+      if (!(game instanceof EditGame)) throw new Error("Не се въвежда партия");
+      game.pick(body.tile);
+      return game.view();
+    }
+    if (path === "/api/edit_record") {
+      if (!(game instanceof EditGame)) throw new Error("Не се въвежда партия");
+      return game.record();
+    }
+    if (path === "/api/edit_close") {
+      if (game instanceof EditGame) game = live;
+      return game ? game.view() : null;
+    }
     if (path === "/api/replay") {
       const rg = new ReplayGame(body.record);
-      // 再生リンクを開いてページを始めたときも、このブラウザに残した途中の対局を裏に取っておく（再生を終えると戻る）
-      if (!(game instanceof ReplayGame)) live = game || await loadLive();
+      // 再生リンクを開いてページを始めたときも、このブラウザに残した途中の対局を裏に取っておく（再生を終えると戻る）。
+      // 入力中に「振り返る」で開いたときは、再生を終えると入力に戻る
+      if (game instanceof EditGame) editBack = game;
+      else if (!(game instanceof ReplayGame)) { live = game || await loadLive(); editBack = null; }
       game = rg;
       if (body.ply !== undefined) game.goto(Number(body.ply));
       // live_kept: 裏に途中の対局がある（ページ側は「新しい対局」で消える注意を出す）
@@ -794,14 +939,14 @@
       return g === game ? g.view() : null;
     }
     if (path === "/api/replay_close") {
-      if (game instanceof ReplayGame) game = live;
+      if (game instanceof ReplayGame) { game = editBack || live; editBack = null; }
       return game ? game.view() : null;
     }
     if (path === "/api/undo" || path === "/api/hint") {
       if (!game) throw new Error("Няма текуща партия");
       if (path === "/api/undo") game.undo();
       else await game.requestHint();
-      saveLive(game);
+      saveLive(game);  // 入力（EditGame）は自分で残す
       return game.view();
     }
     throw new Error("not found");

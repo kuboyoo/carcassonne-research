@@ -153,6 +153,18 @@
   #result tr.sum td { font-weight:700; color:var(--ink); border-bottom:0; }
   #replayBar { border:2px solid var(--accent); border-radius:8px; padding:6px 8px; display:flex; flex-direction:column; gap:4px; }
   #replayBar[hidden] { display:none; }
+  /* 대국 입력（BGA や盤で遊んだ対局を並べ直す）: 뽑은 타일を選ぶ欄と、入力の조작 */
+  #editPick { border:2px solid var(--accent); border-radius:8px; padding:6px 8px; }
+  #editPick[hidden], #editBar[hidden] { display:none; }
+  #editPick .head { font-size:13px; margin-bottom:4px; }
+  #edTiles { display:flex; flex-wrap:wrap; gap:4px; }
+  #edTiles button { width:44px; min-height:56px; padding:2px; display:flex; flex-direction:column; align-items:center; font-size:12px; background:var(--panel); border:1px solid var(--line); border-radius:4px; cursor:pointer; color:var(--ink); }
+  #edTiles button canvas { width:38px; height:38px; display:block; }
+  #edTiles button:disabled { opacity:.3; cursor:default; }
+  #edTiles button.on { outline:3px solid var(--accent); }
+  #editBar { display:flex; flex-direction:column; gap:6px; }
+  #editBar .row { flex-wrap:wrap; }
+  #editBar .note { font-size:12.5px; color:var(--muted); line-height:1.5; margin:0; }
   /* 再生中は置く・힌트・무르기のボタンを出さない（押せないボタンが並ぶだけになるため） */
   body.replaying #tileCtl { display:none; }
   /* 종국後（再生でないとき）は、空の「뽑은 타일」と押せない힌트・무르기を隠し、結果の欄を上に寄せる */
@@ -357,6 +369,8 @@
     #scoreSec { order:-3; } #tileSec { order:-2; } #nextBox, #result { order:-1; } #recPop { order:-4; } #foot { order:10; }
     /* 再生中は ◀ ▶ を점수のすぐ下に出し、盤と同じ1画面に収める（뽑은 타일の欄は畳む） */
     body.replaying #replayBar { order:-2; } body.replaying #tileSec { display:none; }
+    /* 入力中は、뽑은 타일を選ぶ欄を점수のすぐ下に1行で出す（横に보내기） */
+    #editPick { order:-2; } #edTiles { flex-wrap:nowrap; overflow-x:auto; } #edTiles button { flex:none; }
     #scoreSec h2, #coachBox { display:none; }
     /* スマホの札は横に2つ（左が나、右がAI）。手番の사람の札にタイルを出す */
     .score { flex-direction:row; }
@@ -416,7 +430,7 @@
 // 名前・メールは聞かず、盤の外の個사람の情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"761fc1f9"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"ca9c1d35"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -562,6 +576,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button class="primary" id="btnNew">새 대국</button>
     <button id="btnRematch" hidden title="타일 순서는 그대로, AI와 선·후를 바꿔 한 번 더"><span aria-hidden="true">🔁</span> 같은 타일 더미로 자리 바꿔 재대전</button>
     <button id="btnOpenRec" type="button" hidden title="끝난 대국이나 저장한 기보를 한 수씩 재생">기보 재생</button>
+    <button id="btnEdit" type="button" hidden title="BGA나 실제 보드로 둔 대국을 한 수씩 다시 놓고 AI에게 묻기">대국 입력</button>
     <input id="recFile" type="file" accept=".json,application/json" hidden>
   </div>
   <div id="replayBar" hidden>
@@ -578,6 +593,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="rpNote" aria-live="polite"></div>
     <button type="button" id="rpDeck" hidden title="이 기보와 같은 타일 순서로 직접 두어 보기(자리는 고를 수 있음)"><span aria-hidden="true">🔁</span> 이 타일 더미로 대국</button>
     <div class="row"><button type="button" id="rpLink" title="이 기보를 누구나 재생할 수 있는 링크 복사">재생 링크 복사</button><button type="button" id="rpClose">재생 끝내기</button></div>
+  </div>
+  <div id="editPick" hidden><div class="head"><b>뽑은 타일 고르기</b> <span id="edWho"></span></div><div id="edTiles" role="group" aria-label="뽑은 타일"></div></div>
+  <div id="editBar" hidden>
+    <div class="row"><button type="button" id="edReview" title="입력한 수를 AI가 한 수씩 채점하며 재생">복기</button><button type="button" id="edReset" title="입력한 수를 모두 지우고 처음부터 다시 입력">처음부터</button><button type="button" id="edClose">입력 끝내기</button></div>
+    <p class="note">BGA나 실제 보드로 둔 대국을 한 수씩 다시 놓을 수 있습니다. 차례마다 뽑은 타일을 고르고, 두 사람의 수를 모두 놓으세요. ‘힌트’로 AI라면 어디에 놓을지, ‘복기’로 입력한 수에 대한 AI의 채점을 볼 수 있습니다. 기본판(확장·강 없음) 2인 대전만 지원하며, 들판은 완성된 도시 1개마다 3점입니다. 입력한 수는 이 브라우저에만 남습니다.</p>
   </div>
   <div id="result" hidden></div>
   <div id="scoreSec">
@@ -738,7 +758,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=9d8cb4484d"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=b073509128"></script>
+<script src="play_local.js?v=2b75264e76"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -821,7 +841,7 @@ function resize() {
 }
 function cellAt(px, py) { return [Math.floor((px - view.ox)/view.s), -Math.floor((py - view.oy)/view.s)]; }
 function playing() { return !!(G && !G.replay && !G.over); }
-function myTurn() { return G && !G.replay && !G.over && G.player === G.human_seat && !busy; }
+function myTurn() { return G && !G.replay && !G.over && (G.edit ? !G.edit.pick : G.player === G.human_seat) && !busy; }  // 入力中は両方の手を置く
 function curVariants() { return G && G.current !== null ? LIB[G.current].variants.length : 0; }
 // そのマスに置ける向き（置き方）の一覧
 function cellPlacements(x, y) { return G.placements.filter(p => p.x === x && p.y === y); }
@@ -1072,6 +1092,7 @@ function drawOffMarks(W, H) {
   }
   const n = placeCells().length, vis = n - placeCells().filter(p => { const L = cellLeft(p.x), T = cellTop(p.y); return !(L + s > 0 && L < W && T + s > top && T < bottom); }).length;
   const t = offMarks.length ? (vis ? `초록 칸을 눌러 임시로 놓기. 화면 밖에도 있습니다(초록 화살표를 누르면 이동)` : `놓을 수 있는 초록 칸이 화면 밖에 있습니다. 초록 화살표를 누르면 이동합니다`) : "초록 칸을 눌러 타일을 임시로 놓기(방향은 놓은 뒤에 바꿀 수 있습니다)";
+  if (G.edit && !offMarks.length) return;  // 入力中は「선(빨강)の番: …」の案内（refresh）を残す
   if ($("hint").textContent !== t) setHint(t);
 }
 // 仮置き中だけ、上の帯に「배치 확정」などのボタンを出す（BGA と同じく盤の上には조작の記号を出さない）
@@ -1776,13 +1797,13 @@ function setState(next) {
   if (prev && G && prev.seed === G.seed && prev.human_seat === G.human_seat && G.board.length >= prev.board.length) animateDiff(prev, G, sent);
   refresh();
   if (G && G.over && G.record && !G.replay) rememberGame(G.record);
-  if (G && G.over && !G.replay && (!prev || (!prev.over && !prev.replay))) showEnd();
+  if (G && G.over && !G.replay && !G.edit && (!prev || (!prev.over && !prev.replay))) showEnd();
 }
 // 종국したら、盤の正面に종국の窓（#endDlg）を出す。最後のタイルが置かれる動きを見せてから開く
 const endDlg = $("endDlg");
 function showEnd(delay = 700) {
   setTimeout(() => {
-    if (!G || !G.over || G.replay || endDlg.open || document.querySelector("dialog[open]")) return;
+    if (!G || !G.over || G.replay || G.edit || endDlg.open || document.querySelector("dialog[open]")) return;
     syncEnd(); endDlg.showModal(); $("btnEndOpen").hidden = true;
     document.body.dataset.endShown = recordId(G.record);
     $("btnNext").focus();
@@ -1931,25 +1952,25 @@ function refresh() {
   if (tileShown) cc.drawImage(tileCanvas(G.current, pending ? pending.v : selV), 0, 0, 192, 192);
   const mine = myTurn();
   // 誰のタイルか（自分の番＝自分の色で「내 타일」、AI 차례＝AIの色で「AI의 타일」。AIが置くタイルも同じ場所に出るので、色と見出しで見分ける）
-  const who = G.over || G.replay ? null : mine && !inflight ? h : a;
+  const who = G.over || G.replay ? null : G.edit ? G.player : mine && !inflight ? h : a;
   const ts = $("tileSec");
   if (who === null) { delete ts.dataset.who; ts.style.removeProperty("--who"); }
   else { ts.dataset.who = who === h ? "me" : "ai"; ts.style.setProperty("--who", PCOL[who]); }
-  $("tileWho").textContent = who === null ? "뽑은 타일" : who === h ? "내 타일" : "AI의 타일";
-  $("curWait").hidden = who !== a || tileShown;  // AI의 타일がまだ見えないときだけ「생각 중…」
+  $("tileWho").textContent = who === null || G.edit ? "뽑은 타일" : who === h ? "내 타일" : "AI의 타일";
+  $("curWait").hidden = who !== a || tileShown || !!G.edit;  // AI의 타일がまだ見えないときだけ「생각 중…」
   // 뽑은 타일は手番の사람の札の中に出す。盤の上の帯にも誰の番かを出す
   const curB = $("curBox"), box = $(who === a ? "boxAi" : "boxMe");
-  curB.hidden = who === null;
+  curB.hidden = who === null || (!!G.edit && G.current === null);  // 入力中にタイルを選ぶ前は空の枠を出さない
   if (curB.parentElement !== box) box.appendChild(curB);
   const tag = $("turnTag"), st = $("stage");
   tag.hidden = !G.replay && who === null && !G.over;
-  tag.textContent = G.replay ? "기보 재생" : G.over ? "종국" : who === h ? "내 차례" : "AI 차례";
+  tag.textContent = G.replay ? "기보 재생" : G.edit ? "대국 입력" : G.over ? "종국" : who === h ? "내 차례" : "AI 차례";
   if (who === null) st.style.removeProperty("--who"); else st.style.setProperty("--who", PCOL[who]);
   $("btnRot").disabled = !mine || (pending ? cellPlacements(pending.x, pending.y).length <= 1 : curVariants() <= 1);
   $("btnUndo").disabled = !(mine && pending);
   $("btnOk").disabled = !(mine && pending);
   $("btnHint").disabled = !mine || G.current === null;
-  $("btnBack").disabled = !(G.can_undo && !busy && G.player === h);
+  $("btnBack").disabled = !(G.can_undo && !busy && (G.player === h || G.edit));
   $("navHint").disabled = $("btnHint").disabled; $("navBack").disabled = $("btnBack").disabled;
   // 上の帯のボタン: タイルの段は「배치 확정」だけ（회전はタイルを押す）、ミープルの段は「돌아가기」（タイルに돌아가기）・「놓지 않음」
   const meepleStage = !!(mine && pending && pending.stage === "meeple");
@@ -1990,6 +2011,8 @@ function refresh() {
   $("replayBar").hidden = !G.replay;
   document.body.classList.toggle("replaying", !!G.replay);
   document.body.classList.toggle("over", !!(G.over && !G.replay));
+  document.body.classList.toggle("editing", !!G.edit);
+  syncEdit();
   syncRecPop();
   if (G.replay) {
     const r = G.replay;
@@ -2017,6 +2040,12 @@ function refresh() {
     setHint(G.replay ? "기보 재생: 게임 종료. ◀로 되돌릴 수 있습니다" : "대국 종료. 점수 내역은 결과 칸에 있습니다");
   } else if (G.replay) { res.hidden = true;
     setHint(`기보 재생: ${G.replay.ply}수째까지. ◀ ▶로 한 수씩 볼 수 있습니다`);
+  } else if (G.edit) { res.hidden = true;
+    if (busy) setHint("AI가 생각하는 중…");
+    else if (G.edit.pick) setHint(`${sideName(G.player)} 차례: 목록에서 뽑은 타일을 고르세요`);
+    else if (pending && pending.stage === "meeple") setHint("미플을 놓을 원을 누릅니다. 놓지 않으려면 “놓지 않음”");
+    else if (pending) setHint(`타일을 누르면 방향이 바뀝니다. 괜찮으면 “배치 확정”${keys}`);
+    else setHint(`${sideName(G.player)} 차례: 초록 칸을 눌러 타일을 놓으세요 (‘힌트’로 AI의 선택)`);
   } else { res.hidden = true;
     if (busy) setHint(thinkingText());
     else if (G.player !== h) setHint("AI의 차례입니다");
@@ -2032,9 +2061,9 @@ function refresh() {
     cb.style.borderLeftColor = j ? j.color : "";
   }
   $("aboutAi").hidden = !((G.last_coach && G.last_coach.best && G.last_coach.best.by) || (G.hint && G.hint.by));
-  $("rpDeck").hidden = !(window.LOCAL_API && G.replay);
+  $("rpDeck").hidden = !(window.LOCAL_API && G.replay && !(replayRec && replayRec.entered));  // 入力した対局の山札は、選んだ手番より先が仮の並び
   $("btnRematch").hidden = $("btnRematchBar").hidden = $("rematchBox").hidden = !G.over || !!G.replay || !lastForm;
-  const nb = $("nextBox"), showNext = !!(G.over && !G.replay);
+  const nb = $("nextBox"), showNext = !!(G.over && !G.replay && !G.edit);
   if (showNext && nb.hidden) {  // 出すたびに前回の設定を入れる（자리は前の対局と入れ替えて先後を交互に）
     $("nSeat").value = String(1 - G.human_seat); $("nLevel").value = $("fLevel").value; $("nCoach").checked = $("fCoach").checked;
   }
@@ -2377,7 +2406,7 @@ function layoutMobile() {
   const mob = matchMedia("(max-width: 760px)").matches;
   // 再生中は ◀ ▶・グラフ・説明文までを1画面に入れる（評価の切り替え・リンクのボタンは下へ보내기）
   const rb = $("replayBar"), rp = rb.hidden ? 0 : $("rpNote").getBoundingClientRect().bottom - rb.getBoundingClientRect().top + 8;
-  const barh = mob ? $("scoreSec").offsetHeight + $("tileSec").offsetHeight + $("botNav").offsetHeight + rp + 30 : 0;
+  const barh = mob ? $("scoreSec").offsetHeight + $("tileSec").offsetHeight + $("editPick").offsetHeight + $("botNav").offsetHeight + rp + 30 : 0;
   const cur = document.documentElement.style.getPropertyValue("--barh");
   if (mob && cur !== barh + "px") {
     document.documentElement.style.setProperty("--barh", barh + "px");
@@ -2504,7 +2533,7 @@ async function replayOpen(record, ply) {
   busy = false; refresh();
 }
 // AI同士の기보（기보の ai_vs_ai。Sharakussonne同士の解説動画など）の再生では、사람・AIでなく先手・後手と呼ぶ
-function isAva() { return !!(G && G.replay && G.replay.ava); }
+function isAva() { return !!(G && ((G.replay && G.replay.ava) || G.edit)); }  // 入力中（G.edit）も先手・後手と呼ぶ
 function sideName(p) {
   if (isAva()) return p === 0 ? "선(빨강)" : "후(파랑)";
   return p === G.human_seat ? (G.replay ? G.name || "사람" : "나") : "AI";
@@ -2622,6 +2651,59 @@ $("rpNext").onclick = () => { rpStop(); replayGoto(G.replay.ply + 1); };
 $("rpLast").onclick = () => { rpStop(); replayGoto(G.replay.total); };
 $("rpRange").oninput = e => { rpStop(); replayGoto(+e.target.value); };
 $("btnOpenRec").onclick = showRecent;
+// ---------- 대국 입력（公開ページのみ。web/play_local.js の EditGame） ----------
+// BGA や盤で遊んだ対局を一手ずつ並べ直し、「힌트」でAIの一手を聞き、「복기」で기보 재생にしてAIに採点させる
+function syncEdit() {
+  const ed = G && G.edit;
+  $("editPick").hidden = $("editBar").hidden = !ed;
+  if (!ed) return;
+  $("editPick").hidden = !!G.over;
+  $("edWho").textContent = sideName(G.player);
+  $("edWho").style.color = PCOL[G.player];
+  const box = $("edTiles"); box.innerHTML = "";
+  LIB.forEach((t, i) => {
+    const n = G.remaining[i] + (G.current === i ? 1 : 0);  // 選んだタイルも選び直せるように数える
+    const b = document.createElement("button");
+    b.type = "button"; b.disabled = !n || busy; b.title = "이 타일을 뽑았음"; b.className = G.current === i ? "on" : "";
+    const c = document.createElement("canvas"); c.width = c.height = 76; c.getContext("2d").drawImage(tileCanvas(i, 0), 0, 0, 76, 76);
+    b.appendChild(c); b.appendChild(document.createTextNode("×" + n));
+    b.onclick = () => editPick(i);
+    box.appendChild(b);
+  });
+  $("edReview").disabled = G.edit.ply === 0 || busy;
+}
+async function editPick(t) {
+  if (!G || !G.edit || busy) return;
+  try { setState(await api("/api/edit_pick", {tile: t})); }
+  catch (err) { alert(err.message); }
+}
+async function editOpen() {
+  clearHash(); replayRec = null; rpStop();
+  busy = true; pending = null;
+  try { setState(await api("/api/edit_new", {resume: true})); fitAll(false); }
+  catch (err) { alert(err.message); }
+  busy = false; refresh();
+}
+$("btnEdit").onclick = editOpen;
+$("edReview").onclick = async () => {
+  if (!G || !G.edit || busy) return;
+  const rec = await api("/api/edit_record");
+  await replayOpen(rec, rec.moves.length);
+};
+// 「처음부터」は二度押しで消す（入れた手を間違って消さない）
+let edResetT = 0;
+$("edReset").onclick = async () => {
+  if (!G || !G.edit || busy) return;
+  const b = $("edReset");
+  if (Date.now() - edResetT > 4000) { edResetT = Date.now(); b.textContent = "한 번 더 누르면 지워집니다"; setTimeout(() => { b.textContent = "처음부터"; }, 4000); return; }
+  edResetT = 0; b.textContent = "처음부터";
+  try { setState(await api("/api/edit_new", {resume: false})); fitAll(false); } catch (err) { alert(err.message); }
+};
+$("edClose").onclick = async () => {
+  const st = await api("/api/edit_close");
+  if (st) { setState(st); fitAll(false, G.last_ai && [G.last_ai]); }
+  else { G = null; $("editPick").hidden = $("editBar").hidden = $("result").hidden = true; document.body.classList.remove("editing"); setHint("“새 대국”을 눌러 주세요"); draw(); $("btnNew").click(); }
+};
 $("btnRecFile").onclick = () => { $("recDlg").close(); $("recFile").click(); };
 $("rpLink").onclick = e => replayRec && copyReplayLink(replayRec, e.target);
 // 재생 중인 기보와 같은 타일 더미로 대국（2026-12 satou「過去の기보や모두의 대국から、同じ山札で対戦できるといい」）。
@@ -2691,9 +2773,10 @@ async function init() {
   // 見せ方だけの設定なので、対局の途中でもすぐ切り替える
   $("fPre").addEventListener("change", () => { predraw = $("fPre").checked; store.set("cc_predraw", predraw ? "1" : "0"); if (G) refresh(); });
   $("fName").value = store.get("cc_name") || "";
-  $("btnOpenRec").hidden = !window.LOCAL_API;
+  $("btnOpenRec").hidden = $("btnEdit").hidden = !window.LOCAL_API;
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
   if (await openFromHash()) return;
+  if (window.LOCAL_API && /^#edit$/.test(location.hash)) { await editOpen(); return; }  // play.html#edit: 대국 입력を開く
   const st = await api("/api/state");
   // シェアされたリンク（docs/share/ のカードのページ → play.html#new）から来た사람には、새 대국を始める画面を出す。
   // このブラウザに残る終わった対局（シェアした사람なら、その対局や履歴から開いた기보の山札の対局）は出さない。

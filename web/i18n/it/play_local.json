@@ -53,5 +53,10 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "Circa ${d} punti meglio che non piazzare un meeple.",
  "次によい手より約${d}点よい見込み。": "Circa ${d} punti meglio della seconda mossa migliore.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Valutata quasi come altre mosse: scelta in bilico.",
- "AIの考え: ${why}": "Ragionamento dell’IA: ${why}"
+ "AIの考え: ${why}": "Ragionamento dell’IA: ${why}",
+ "先に引いたタイルを選んでください": "Scegli prima la tessera pescata",
+ "入力を始めていません": "Nessuna partita in inserimento",
+ "最後まで入力済みです": "La partita è già inserita per intero",
+ "そのタイルはもう残っていません": "Non restano tessere di questo tipo",
+ "このタイルは今の盤に置ける場所がありません": "Questa tessera non si può piazzare da nessuna parte sul tavolo"
 }

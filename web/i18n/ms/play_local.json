@@ -53,5 +53,10 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "Kira-kira ${d} mata lebih baik daripada tidak meletakkan meeple.",
  "次によい手より約${d}点よい見込み。": "Kira-kira ${d} mata lebih baik daripada langkah kedua terbaik.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Nilainya hampir sama dengan langkah lain; pilihan yang rapat.",
- "AIの考え: ${why}": "Fikiran AI: ${why}"
+ "AIの考え: ${why}": "Fikiran AI: ${why}",
+ "先に引いたタイルを選んでください": "Pilih jubin yang diambil dahulu",
+ "入力を始めていません": "Tiada permainan sedang dimasukkan",
+ "最後まで入力済みです": "Permainan sudah dimasukkan sepenuhnya",
+ "そのタイルはもう残っていません": "Jubin jenis ini sudah habis",
+ "このタイルは今の盤に置ける場所がありません": "Jubin ini tidak boleh diletakkan di mana-mana di papan"
 }

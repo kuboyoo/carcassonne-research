@@ -53,5 +53,10 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "Apmēram par ${d} punktiem labāk nekā nelikt sekotāju.",
  "次によい手より約${d}点よい見込み。": "Apmēram par ${d} punktiem labāk nekā otrs labākais gājiens.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Novērtēts gandrīz tāpat kā citi gājieni – cieša izvēle.",
- "AIの考え: ${why}": "MI doma: ${why}"
+ "AIの考え: ${why}": "MI doma: ${why}",
+ "先に引いたタイルを選んでください": "Vispirms izvēlies paņemto lauciņu",
+ "入力を始めていません": "Neviena spēle netiek ievadīta",
+ "最後まで入力済みです": "Spēle jau ir ievadīta pilnībā",
+ "そのタイルはもう残っていません": "Šāda lauciņa vairs nav",
+ "このタイルは今の盤に置ける場所がありません": "Šo lauciņu uz galda nekur nevar nolikt"
 }

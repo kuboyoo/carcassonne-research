@@ -348,5 +348,18 @@
  "✓ 送りました。ありがとうございます！": "✓ Odoslané. Ďakujeme!",
  "もう一度送る": "Odoslať znova",
  "送れませんでした。通信を確かめてもう一度押してください。": "Odoslanie zlyhalo. Skontrolujte pripojenie a stlačte znova.",
- "Google フォームを開いて送る": "Otvoriť Formulár Google a odoslať tam"
+ "Google フォームを開いて送る": "Otvoriť Formulár Google a odoslať tam",
+ "BGAや盤で遊んだ対局を一手ずつ並べ直して、AIに聞く": "Prehrať ťah po ťahu partiu hranú na BGA alebo pri stole a opýtať sa AI",
+ "対局を入力": "Zadať partiu",
+ "<b>引いたタイルを選ぶ</b> <span id=\"edWho\"></span>": "<b>Vyberte potiahnutú kartičku</b> <span id=\"edWho\"></span>",
+ "入れた手を、AIが一手ずつ採点しながら再生する": "Prehrať zadané ťahy s hodnotením AI pri každom",
+ "入れた手をすべて消して、最初から入れ直す": "Zmazať všetky zadané ťahy a začať odznova",
+ "最初から": "Odznova",
+ "入力を終える": "Ukončiť zadávanie",
+ "BGAや盤で遊んだ対局を、一手ずつ並べ直せます。手番ごとに引いたタイルを選び、両方の手を置いてください。「ヒント」でAIならどこに置くか、「振り返る」で入れた手のAIの採点が見られます。対応するのは基本セット（拡張・川なし）の2人対戦で、草原は1つにつき完成した都市1つごとに3点のルールです。入れた手はこのブラウザにだけ残ります。": "Tu môžete ťah po ťahu prehrať partiu hranú na BGA alebo pri stole. V každom ťahu vyberte potiahnutú kartičku a položte ju za hráča na ťahu. „Nápoveda“ ukáže, kam by hrala AI, „Rozbor“ ukáže hodnotenie AI pri každom zadanom ťahu. Podporovaná je len základná hra (bez rozšírení a rieky) pre 2 hráčov, kde každá lúka dáva 3 body za každé dokončené mesto. Zadané ťahy zostávajú len v tomto prehliadači.",
+ "対局の入力": "Zadávanie partie",
+ "${sideName(G.player)}の番: 引いたタイルを一覧から選んでください": "Na ťahu je ${sideName(G.player)}: vyberte zo zoznamu potiahnutú kartičku",
+ "${sideName(G.player)}の番: 緑のマスを押してタイルを置きます（「ヒント」でAIならどこか）": "Na ťahu je ${sideName(G.player)}: ťuknite na zelené pole a položte kartičku („Nápoveda“ ukáže voľbu AI)",
+ "このタイルを引いた": "Bola potiahnutá táto kartička",
+ "もう一度押すと消えます": "Na zmazanie stlačte znova"
 }

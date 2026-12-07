@@ -53,5 +53,10 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "About ${d} points better than not placing a meeple.",
  "次によい手より約${d}点よい見込み。": "About ${d} points better than the next-best move.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Rated about the same as other moves; a close call.",
- "AIの考え: ${why}": "AI's thinking: ${why}"
+ "AIの考え: ${why}": "AI's thinking: ${why}",
+ "先に引いたタイルを選んでください": "Pick the tile drawn first",
+ "入力を始めていません": "No game is being entered",
+ "最後まで入力済みです": "The game is already fully entered",
+ "そのタイルはもう残っていません": "No tiles of that kind are left",
+ "このタイルは今の盤に置ける場所がありません": "This tile cannot be placed anywhere on the board"
 }

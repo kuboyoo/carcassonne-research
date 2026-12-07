@@ -89,6 +89,22 @@ AlphaZero 型のAIで、別リポジトリ（dlcarcassonne・ccarcassonne）で�
 - 対局中の理由は `deep_player.mjs` の `move` が返す候補手（`opts`）から作るので、計算は増えない。
 - 確かめ方: `tests/test_play_js.py` の `test_move_why_states_only_what_happened`（書いた点が実際の点と一致）。
 
+## 対局の入力（BGA や盤で遊んだ対局を並べ直す）
+
+2026-12 satou「BGA の対戦履歴を AI で判定する振り返り機能」の調べで、BGA の利用規約は BGA 以外の道具での
+データの吸い出し・自動の取得を禁じているため、BGA からは取り込まず、人が手で並べ直す形にした
+（BGA には利用者が自分の対局のログを貼る形の許可を問い合わせ中）。
+
+- 入口は対戦ページの「対局を入力」と `play.html#edit`。web/play_local.js の `EditGame`（`/api/edit_*`）。
+- 手番ごとに、引いたタイルを残りのタイルから選び（選んだ順に山札の頭へ並べる）、両方の手を人が置く。
+  今の盤に置けないタイル・残っていないタイルは選べない。待ったは終局後も1手ずつ戻せ、戻した手のタイルは選んだまま。
+- AI は山札の並びを見ず残りの枚数だけで読むので、まだ選んでいない残りの並びは「ヒント」や採点に影響しない。
+- 「ヒント」は今の局面の AI の最善手、「振り返る」は入れた手を棋譜の再生（`ReplayGame`、`ai_vs_ai`・`entered`）にして
+  一手ずつ採点する。再生を終えると入力の続きに戻る。入れた手はこのブラウザ（localStorage `cc_edit_game`）にだけ残り、
+  相手の名前は入れない。
+- 対応するのは基本セット・2人・草原は国際ルール（草原ごとに完成した都市1つ3点）。BGA の川・拡張・草原の旧ルールの対局は並べられない。
+- 確かめ方: `tests/test_play_js.py::test_enter_game_by_hand_and_review`、`scripts/ui_check.mjs` の「対局の入力」。
+
 ## 網を差し替える
 
 dlcarcassonne で書き出して `docs/deep/` に置き、ページを作り直す。

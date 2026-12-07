@@ -15,6 +15,7 @@
 // review: 初心者モードで対局（ランダムに指し、途中で待ったを1回）して終局まで進め、終局の振り返り（view.review）と各手の手番
 // nnue:   NNUE 風の評価（args.nn のJSONファイル）で、ランダムに進めた局面の評価値（両視点）と選び直しの値
 // egcap:  時間の上限つきの終盤読み切り（endgameBest の budgetMs）が、時間切れでも合法な手を返すか
+// edit:   対局の入力（LOCAL_API の /api/edit_*）で棋譜（record）を一手ずつ並べ直し、途中の待った・入力の続き・振り返りの再生を確かめる
 // why:    最強設定の解析で選んだ手を指しながら、各手の理由（moveWhy）と、その手で実際に入った点（自分・相手）
 "use strict";
 const path = require("path");
@@ -146,6 +147,57 @@ if (args.cmd === "games") {
     }
     console.log(JSON.stringify({ steps }));
   })();
+} else if (args.cmd === "edit") {
+  const vm = require("vm"), fs = require("fs");
+  const mem = {};
+  const box = { Carcassonne: C, PLAY_DATA: DATA, document: {}, console, setTimeout,
+    localStorage: { getItem: k => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); }, removeItem: k => { delete mem[k]; } } };
+  box.self = box;
+  vm.runInNewContext(fs.readFileSync(path.join(DOCS, "play_local.js"), "utf8"), box);
+  const LOCAL_API = box.LOCAL_API;
+  (async () => {
+    const rec = args.record, out = { errors: [] };
+    let v = await LOCAL_API("/api/edit_new", { resume: false });
+    out.start = { pick: v.edit.pick, current: v.current, placements: v.placements.length, left: v.deck_left };
+    // 選ぶ前に置こうとすると断る
+    try { await LOCAL_API("/api/move", { x: 1, y: 0, variant: 0, piece: null }); } catch (e) { out.errors.push(e.message); }
+    const n = Math.min(rec.moves.length, args.n || rec.moves.length);
+    // 入力の途中でページを開き直した（resume）ことにする手数
+    const S = eng.newGame(rec.deck);
+    for (let k = 0; k < n; k++) {
+      const t = S.sc[C.SC_CUR];
+      v = await LOCAL_API("/api/edit_pick", { tile: t });
+      if (v.current !== t || v.edit.pick) throw new Error("pick failed at " + k);
+      const [x, y, vi, p] = rec.moves[k];
+      v = await LOCAL_API("/api/move", { x, y, variant: vi, piece: p === null || p < 0 ? null : p });
+      eng.applyMove(S, C.cellOf(x, y), eng.vbase[t] + vi, p === null || p < 0 ? -1 : p);
+      if (k === 4) {  // 1手戻して、同じ手を置き直す（タイルは選んだまま）
+        v = await LOCAL_API("/api/undo", {});
+        out.undo = { ply: v.edit.ply, pick: v.edit.pick, current: v.current };
+        v = await LOCAL_API("/api/move", { x, y, variant: vi, piece: p === null || p < 0 ? null : p });
+      }
+      if (k === args.resumeAt) {
+        await LOCAL_API("/api/edit_close", {});
+        v = await LOCAL_API("/api/edit_new", { resume: true });
+        out.resumed = { ply: v.edit.ply, scores: v.scores };
+      }
+    }
+    out.end = { scores: v.scores, over: v.over, ply: v.edit.ply, pick: v.edit.pick, events: v.events.map(e => e.text), want: [S.sc[C.SC_S0], S.sc[C.SC_S0 + 1]] };
+    // 選べないタイル（もう残っていない）
+    const gone = LIB_GONE(rec.deck, n, v.remaining);
+    if (gone !== null && !v.over) { try { await LOCAL_API("/api/edit_pick", { tile: gone }); } catch (e) { out.errors.push(e.message); } }
+    const r = await LOCAL_API("/api/edit_record", {});
+    out.record = { moves: r.moves, deckHead: r.deck.slice(0, n), ava: r.ai_vs_ai, entered: r.entered, human_seat: r.human_seat };
+    const rv = await LOCAL_API("/api/replay", { record: r, ply: 9999 });
+    out.replay = { total: rv.replay.total, scores: rv.scores, ava: rv.replay.ava };
+    const back = await LOCAL_API("/api/replay_close", {});
+    out.back = back && back.edit ? back.edit.ply : null;
+    const closed = await LOCAL_API("/api/edit_close", {});
+    out.closed = closed;
+    console.log(JSON.stringify(out));
+  })().catch(e => { console.log(JSON.stringify({ fatal: e.message })); });
+  // 残りが0枚のタイル（選べない）
+  function LIB_GONE(deck, n, remaining) { const i = remaining.findIndex(c => c === 0); return i < 0 ? null : i; }
 } else if (args.cmd === "ntv") {
   const out = [];
   const w = Float64Array.from(DATA.eval.w);

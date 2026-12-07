@@ -53,5 +53,10 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "Asi o ${d} bodů lepší než bez figurky.",
  "次によい手より約${d}点よい見込み。": "Asi o ${d} bodů lepší než druhý nejlepší tah.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Hodnoceno skoro stejně jako jiné tahy – těsná volba.",
- "AIの考え: ${why}": "Úvaha AI: ${why}"
+ "AIの考え: ${why}": "Úvaha AI: ${why}",
+ "先に引いたタイルを選んでください": "Nejdřív vyberte taženou kartu",
+ "入力を始めていません": "Žádná partie se nezadává",
+ "最後まで入力済みです": "Partie je už zadaná celá",
+ "そのタイルはもう残っていません": "Karty tohoto druhu už nezbyly",
+ "このタイルは今の盤に置ける場所がありません": "Tuto kartu nelze na herní ploše nikam položit"
 }

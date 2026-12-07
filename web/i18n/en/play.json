@@ -348,5 +348,18 @@
  "✓ 送りました。ありがとうございます！": "✓ Sent. Thank you!",
  "もう一度送る": "Send again",
  "送れませんでした。通信を確かめてもう一度押してください。": "Couldn’t send. Check your connection and press again.",
- "Google フォームを開いて送る": "Open the Google Form and send it there"
+ "Google フォームを開いて送る": "Open the Google Form and send it there",
+ "BGAや盤で遊んだ対局を一手ずつ並べ直して、AIに聞く": "Re-enter a game you played on BGA or over the board, move by move, and ask the AI",
+ "対局を入力": "Enter a game",
+ "<b>引いたタイルを選ぶ</b> <span id=\"edWho\"></span>": "<b>Pick the tile drawn</b> <span id=\"edWho\"></span>",
+ "入れた手を、AIが一手ずつ採点しながら再生する": "Replay the entered moves with the AI grading each one",
+ "入れた手をすべて消して、最初から入れ直す": "Clear all entered moves and start over",
+ "最初から": "Start over",
+ "入力を終える": "Stop entering",
+ "BGAや盤で遊んだ対局を、一手ずつ並べ直せます。手番ごとに引いたタイルを選び、両方の手を置いてください。「ヒント」でAIならどこに置くか、「振り返る」で入れた手のAIの採点が見られます。対応するのは基本セット（拡張・川なし）の2人対戦で、草原は1つにつき完成した都市1つごとに3点のルールです。入れた手はこのブラウザにだけ残ります。": "Re-enter a game you played on BGA or over the board, move by move. Each turn, pick the tile that was drawn and place it for the player who moved. “Hint” shows where the AI would play; “Review” shows the AI's grade for each entered move. Only the base game (no expansions, no river) for 2 players is supported, with each field scoring 3 points per completed city. Your entries stay in this browser only.",
+ "対局の入力": "Entering a game",
+ "${sideName(G.player)}の番: 引いたタイルを一覧から選んでください": "${sideName(G.player)} to move: pick the tile drawn from the list",
+ "${sideName(G.player)}の番: 緑のマスを押してタイルを置きます（「ヒント」でAIならどこか）": "${sideName(G.player)} to move: tap a green square to place the tile (“Hint” shows the AI's choice)",
+ "このタイルを引いた": "This tile was drawn",
+ "もう一度押すと消えます": "Press again to clear"
 }

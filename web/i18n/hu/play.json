@@ -348,5 +348,18 @@
  "✓ 送りました。ありがとうございます！": "✓ Elküldve. Köszönjük!",
  "もう一度送る": "Küldés újra",
  "送れませんでした。通信を確かめてもう一度押してください。": "Nem sikerült elküldeni. Ellenőrizd a kapcsolatot, és nyomd meg újra.",
- "Google フォームを開いて送る": "A Google Űrlap megnyitása és küldés ott"
+ "Google フォームを開いて送る": "A Google Űrlap megnyitása és küldés ott",
+ "BGAや盤で遊んだ対局を一手ずつ並べ直して、AIに聞く": "BGA-n vagy asztalnál játszott játszma lépésenkénti újraépítése és a MI megkérdezése",
+ "対局を入力": "Játszma bevitele",
+ "<b>引いたタイルを選ぶ</b> <span id=\"edWho\"></span>": "<b>Válaszd ki a húzott lapkát</b> <span id=\"edWho\"></span>",
+ "入れた手を、AIが一手ずつ採点しながら再生する": "A bevitt lépések visszajátszása, mindegyikhez a MI értékelésével",
+ "入れた手をすべて消して、最初から入れ直す": "Az összes bevitt lépés törlése és újrakezdés",
+ "最初から": "Elölről",
+ "入力を終える": "Bevitel befejezése",
+ "BGAや盤で遊んだ対局を、一手ずつ並べ直せます。手番ごとに引いたタイルを選び、両方の手を置いてください。「ヒント」でAIならどこに置くか、「振り返る」で入れた手のAIの採点が見られます。対応するのは基本セット（拡張・川なし）の2人対戦で、草原は1つにつき完成した都市1つごとに3点のルールです。入れた手はこのブラウザにだけ残ります。": "Itt lépésről lépésre újraépítheted a BGA-n vagy asztalnál játszott játszmát. Minden körben válaszd ki a húzott lapkát, és tedd le a soron lévő játékos helyett. A „Tipp” megmutatja, hova tenne a MI, az „Áttekintés” pedig a MI értékelését minden bevitt lépésre. Csak az alapjáték (kiegészítők és folyó nélkül) 2 főre támogatott, ahol minden mező befejezett városonként 3 pontot ér. A bevitt lépések csak ebben a böngészőben maradnak meg.",
+ "対局の入力": "Játszma bevitele",
+ "${sideName(G.player)}の番: 引いたタイルを一覧から選んでください": "${sideName(G.player)} következik: válaszd ki a listából a húzott lapkát",
+ "${sideName(G.player)}の番: 緑のマスを押してタイルを置きます（「ヒント」でAIならどこか）": "${sideName(G.player)} következik: koppints egy zöld mezőre a lapka lerakásához (a „Tipp” a MI választását mutatja)",
+ "このタイルを引いた": "Ezt a lapkát húzták",
+ "もう一度押すと消えます": "Nyomd meg újra a törléshez"
 }

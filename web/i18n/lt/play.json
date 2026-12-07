@@ -348,5 +348,18 @@
  "✓ 送りました。ありがとうございます！": "✓ Išsiųsta. Ačiū!",
  "もう一度送る": "Siųsti dar kartą",
  "送れませんでした。通信を確かめてもう一度押してください。": "Nepavyko išsiųsti. Patikrinkite ryšį ir paspauskite dar kartą.",
- "Google フォームを開いて送る": "Atidaryti „Google“ formą ir siųsti ten"
+ "Google フォームを開いて送る": "Atidaryti „Google“ formą ir siųsti ten",
+ "BGAや盤で遊んだ対局を一手ずつ並べ直して、AIに聞く": "Atkurti ėjimas po ėjimo partiją, žaistą BGA ar prie stalo, ir paklausti DI",
+ "対局を入力": "Įvesti partiją",
+ "<b>引いたタイルを選ぶ</b> <span id=\"edWho\"></span>": "<b>Pasirinkite ištrauktą plytelę</b> <span id=\"edWho\"></span>",
+ "入れた手を、AIが一手ずつ採点しながら再生する": "Peržiūrėti įvestus ėjimus su DI įvertinimu kiekvienam",
+ "入れた手をすべて消して、最初から入れ直す": "Ištrinti visus įvestus ėjimus ir pradėti iš naujo",
+ "最初から": "Iš naujo",
+ "入力を終える": "Baigti įvedimą",
+ "BGAや盤で遊んだ対局を、一手ずつ並べ直せます。手番ごとに引いたタイルを選び、両方の手を置いてください。「ヒント」でAIならどこに置くか、「振り返る」で入れた手のAIの採点が見られます。対応するのは基本セット（拡張・川なし）の2人対戦で、草原は1つにつき完成した都市1つごとに3点のルールです。入れた手はこのブラウザにだけ残ります。": "Čia galite ėjimas po ėjimo atkurti partiją, žaistą BGA ar prie stalo. Kiekvieną ėjimą pasirinkite ištrauktą plytelę ir padėkite ją už ėjusį žaidėją. „Užuomina“ parodo, kur dėtų DI, o „Apžvalga“ – DI įvertinimą kiekvienam įvestam ėjimui. Palaikomas tik bazinis žaidimas (be papildymų ir upės) dviem žaidėjams, kuriame kiekvienas laukas duoda 3 taškus už kiekvieną užbaigtą miestą. Įvesti duomenys lieka tik šioje naršyklėje.",
+ "対局の入力": "Partijos įvedimas",
+ "${sideName(G.player)}の番: 引いたタイルを一覧から選んでください": "Eina ${sideName(G.player)}: pasirinkite iš sąrašo ištrauktą plytelę",
+ "${sideName(G.player)}の番: 緑のマスを押してタイルを置きます（「ヒント」でAIならどこか）": "Eina ${sideName(G.player)}: bakstelėkite žalią langelį, kad padėtumėte plytelę („Užuomina“ parodo DI pasirinkimą)",
+ "このタイルを引いた": "Ištraukta ši plytelė",
+ "もう一度押すと消えます": "Paspauskite dar kartą, kad ištrintumėte"
 }

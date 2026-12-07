@@ -53,5 +53,10 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "Environ ${d} points de mieux que sans poser de meeple.",
  "次によい手より約${d}点よい見込み。": "Environ ${d} points de mieux que le deuxième meilleur coup.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Évalué presque comme d’autres coups : choix serré.",
- "AIの考え: ${why}": "Raisonnement de l’IA : ${why}"
+ "AIの考え: ${why}": "Raisonnement de l’IA : ${why}",
+ "先に引いたタイルを選んでください": "Choisissez d’abord la tuile piochée",
+ "入力を始めていません": "Aucune partie en cours de saisie",
+ "最後まで入力済みです": "La partie est déjà entièrement saisie",
+ "そのタイルはもう残っていません": "Il ne reste plus de tuile de ce type",
+ "このタイルは今の盤に置ける場所がありません": "Cette tuile ne peut être posée nulle part sur le plateau"
 }

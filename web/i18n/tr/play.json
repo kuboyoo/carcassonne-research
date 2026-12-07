@@ -348,5 +348,18 @@
  "✓ 送りました。ありがとうございます！": "✓ Gönderildi. Teşekkürler!",
  "もう一度送る": "Tekrar gönder",
  "送れませんでした。通信を確かめてもう一度押してください。": "Gönderilemedi. Bağlantınızı kontrol edip tekrar basın.",
- "Google フォームを開いて送る": "Google Formu’nu açıp oradan gönder"
+ "Google フォームを開いて送る": "Google Formu’nu açıp oradan gönder",
+ "BGAや盤で遊んだ対局を一手ずつ並べ直して、AIに聞く": "BGA’da veya masada oynadığın bir oyunu hamle hamle yeniden kur ve YZ’ye sor",
+ "対局を入力": "Oyun gir",
+ "<b>引いたタイルを選ぶ</b> <span id=\"edWho\"></span>": "<b>Çekilen karoyu seç</b> <span id=\"edWho\"></span>",
+ "入れた手を、AIが一手ずつ採点しながら再生する": "Girilen hamleleri, her birine YZ’nin notuyla oynat",
+ "入れた手をすべて消して、最初から入れ直す": "Girilen tüm hamleleri sil ve baştan başla",
+ "最初から": "Baştan",
+ "入力を終える": "Girişi bitir",
+ "BGAや盤で遊んだ対局を、一手ずつ並べ直せます。手番ごとに引いたタイルを選び、両方の手を置いてください。「ヒント」でAIならどこに置くか、「振り返る」で入れた手のAIの採点が見られます。対応するのは基本セット（拡張・川なし）の2人対戦で、草原は1つにつき完成した都市1つごとに3点のルールです。入れた手はこのブラウザにだけ残ります。": "BGA’da veya masada oynadığın bir oyunu burada hamle hamle yeniden kurabilirsin. Her turda çekilen karoyu seç ve sırası gelen oyuncu adına yerleştir. “İpucu” YZ’nin nereye koyacağını, “Gözden geçir” ise girilen her hamle için YZ’nin notunu gösterir. Yalnızca 2 kişilik temel oyun (genişleme ve nehir olmadan) desteklenir; her tarla tamamlanan her şehir için 3 puan verir. Girdiklerin yalnızca bu tarayıcıda kalır.",
+ "対局の入力": "Oyun girişi",
+ "${sideName(G.player)}の番: 引いたタイルを一覧から選んでください": "Sıra ${sideName(G.player)} oyuncusunda: listeden çekilen karoyu seç",
+ "${sideName(G.player)}の番: 緑のマスを押してタイルを置きます（「ヒント」でAIならどこか）": "Sıra ${sideName(G.player)} oyuncusunda: karoyu koymak için yeşil bir kareye dokun (“İpucu” YZ’nin seçimini gösterir)",
+ "このタイルを引いた": "Bu karo çekildi",
+ "もう一度押すと消えます": "Silmek için tekrar bas"
 }

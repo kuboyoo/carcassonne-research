@@ -53,5 +53,10 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "Umbes ${d} punkti parem kui nuppu mitte panna.",
  "次によい手より約${d}点よい見込み。": "Umbes ${d} punkti parem kui paremuselt teine käik.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Hinnatud umbes sama heaks kui teised käigud – napp valik.",
- "AIの考え: ${why}": "TI mõte: ${why}"
+ "AIの考え: ${why}": "TI mõte: ${why}",
+ "先に引いたタイルを選んでください": "Vali kõigepealt tõmmatud plaat",
+ "入力を始めていません": "Ühtegi mängu ei sisestata",
+ "最後まで入力済みです": "Mäng on juba täielikult sisestatud",
+ "そのタイルはもう残っていません": "Seda plaati pole enam järel",
+ "このタイルは今の盤に置ける場所がありません": "Seda plaati ei saa laual kuhugi asetada"
 }

@@ -348,5 +348,18 @@
  "✓ 送りました。ありがとうございます！": "✓ Envoyé. Merci !",
  "もう一度送る": "Renvoyer",
  "送れませんでした。通信を確かめてもう一度押してください。": "Échec de l’envoi. Vérifiez la connexion et réessayez.",
- "Google フォームを開いて送る": "Ouvrir le formulaire Google et l’envoyer"
+ "Google フォームを開いて送る": "Ouvrir le formulaire Google et l’envoyer",
+ "BGAや盤で遊んだ対局を一手ずつ並べ直して、AIに聞く": "Rejouer coup par coup une partie jouée sur BGA ou autour d’une table, et demander à l’IA",
+ "対局を入力": "Saisir une partie",
+ "<b>引いたタイルを選ぶ</b> <span id=\"edWho\"></span>": "<b>Choisir la tuile piochée</b> <span id=\"edWho\"></span>",
+ "入れた手を、AIが一手ずつ採点しながら再生する": "Rejouer les coups saisis avec la note de l’IA pour chacun",
+ "入れた手をすべて消して、最初から入れ直す": "Effacer tous les coups saisis et recommencer",
+ "最初から": "Recommencer",
+ "入力を終える": "Terminer la saisie",
+ "BGAや盤で遊んだ対局を、一手ずつ並べ直せます。手番ごとに引いたタイルを選び、両方の手を置いてください。「ヒント」でAIならどこに置くか、「振り返る」で入れた手のAIの採点が見られます。対応するのは基本セット（拡張・川なし）の2人対戦で、草原は1つにつき完成した都市1つごとに3点のルールです。入れた手はこのブラウザにだけ残ります。": "Rejouez coup par coup une partie jouée sur BGA ou autour d’une table. À chaque tour, choisissez la tuile piochée puis posez-la pour le joueur qui a joué. « Indice » montre où l’IA jouerait, « Revoir » affiche la note de l’IA pour chaque coup saisi. Seul le jeu de base (sans extension ni rivière) à 2 joueurs est pris en charge, chaque pré rapportant 3 points par ville achevée. Vos saisies restent uniquement dans ce navigateur.",
+ "対局の入力": "Saisie d’une partie",
+ "${sideName(G.player)}の番: 引いたタイルを一覧から選んでください": "Au tour de ${sideName(G.player)} : choisissez la tuile piochée dans la liste",
+ "${sideName(G.player)}の番: 緑のマスを押してタイルを置きます（「ヒント」でAIならどこか）": "Au tour de ${sideName(G.player)} : touchez une case verte pour poser la tuile (« Indice » montre le choix de l’IA)",
+ "このタイルを引いた": "Cette tuile a été piochée",
+ "もう一度押すと消えます": "Appuyez encore pour effacer"
 }

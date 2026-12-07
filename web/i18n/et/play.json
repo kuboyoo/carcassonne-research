@@ -348,5 +348,18 @@
  "✓ 送りました。ありがとうございます！": "✓ Saadetud. Aitäh!",
  "もう一度送る": "Saada uuesti",
  "送れませんでした。通信を確かめてもう一度押してください。": "Saatmine ebaõnnestus. Kontrolli ühendust ja vajuta uuesti.",
- "Google フォームを開いて送る": "Ava Google’i vorm ja saada seal"
+ "Google フォームを開いて送る": "Ava Google’i vorm ja saada seal",
+ "BGAや盤で遊んだ対局を一手ずつ並べ直して、AIに聞く": "Lao BGA-s või laua taga mängitud mäng käik-käigult uuesti üles ja küsi TI-lt",
+ "対局を入力": "Sisesta mäng",
+ "<b>引いたタイルを選ぶ</b> <span id=\"edWho\"></span>": "<b>Vali tõmmatud plaat</b> <span id=\"edWho\"></span>",
+ "入れた手を、AIが一手ずつ採点しながら再生する": "Esita sisestatud käigud, iga käigu juures TI hinnang",
+ "入れた手をすべて消して、最初から入れ直す": "Kustuta kõik sisestatud käigud ja alusta otsast",
+ "最初から": "Otsast",
+ "入力を終える": "Lõpeta sisestamine",
+ "BGAや盤で遊んだ対局を、一手ずつ並べ直せます。手番ごとに引いたタイルを選び、両方の手を置いてください。「ヒント」でAIならどこに置くか、「振り返る」で入れた手のAIの採点が見られます。対応するのは基本セット（拡張・川なし）の2人対戦で、草原は1つにつき完成した都市1つごとに3点のルールです。入れた手はこのブラウザにだけ残ります。": "Siin saad BGA-s või laua taga mängitud mängu käik-käigult uuesti üles laduda. Vali igal käigul tõmmatud plaat ja aseta see käigul olnud mängija eest. „Vihje“ näitab, kuhu TI paneks, ja „Ülevaade“ TI hinnangut igale sisestatud käigule. Toetatud on ainult põhimäng (ilma laienduste ja jõeta) kahele mängijale, kus iga põld annab 3 punkti iga valmis linna eest. Sisestatu jääb ainult sellesse brauserisse.",
+ "対局の入力": "Mängu sisestamine",
+ "${sideName(G.player)}の番: 引いたタイルを一覧から選んでください": "${sideName(G.player)} käik: vali loendist tõmmatud plaat",
+ "${sideName(G.player)}の番: 緑のマスを押してタイルを置きます（「ヒント」でAIならどこか）": "${sideName(G.player)} käik: puuduta rohelist ruutu, et plaat asetada („Vihje“ näitab TI valikut)",
+ "このタイルを引いた": "Tõmmati see plaat",
+ "もう一度押すと消えます": "Kustutamiseks vajuta uuesti"
 }

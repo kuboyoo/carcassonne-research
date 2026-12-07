@@ -348,5 +348,18 @@
  "✓ 送りました。ありがとうございます！": "✓ Enviado. Obrigado!",
  "もう一度送る": "Enviar de novo",
  "送れませんでした。通信を確かめてもう一度押してください。": "Não foi possível enviar. Verifique a conexão e toque de novo.",
- "Google フォームを開いて送る": "Abrir o Formulário Google e enviar por lá"
+ "Google フォームを開いて送る": "Abrir o Formulário Google e enviar por lá",
+ "BGAや盤で遊んだ対局を一手ずつ並べ直して、AIに聞く": "Refazer lance a lance uma partida jogada na BGA ou à mesa e perguntar à IA",
+ "対局を入力": "Inserir uma partida",
+ "<b>引いたタイルを選ぶ</b> <span id=\"edWho\"></span>": "<b>Escolha a peça comprada</b> <span id=\"edWho\"></span>",
+ "入れた手を、AIが一手ずつ採点しながら再生する": "Rever os lances inseridos com a nota da IA para cada um",
+ "入れた手をすべて消して、最初から入れ直す": "Apagar todos os lances inseridos e recomeçar",
+ "最初から": "Recomeçar",
+ "入力を終える": "Terminar a inserção",
+ "BGAや盤で遊んだ対局を、一手ずつ並べ直せます。手番ごとに引いたタイルを選び、両方の手を置いてください。「ヒント」でAIならどこに置くか、「振り返る」で入れた手のAIの採点が見られます。対応するのは基本セット（拡張・川なし）の2人対戦で、草原は1つにつき完成した都市1つごとに3点のルールです。入れた手はこのブラウザにだけ残ります。": "Refaça lance a lance uma partida jogada na BGA ou à mesa. Em cada turno, escolha a peça comprada e coloque-a pelo jogador da vez. «Dica» mostra onde a IA jogaria e «Rever» mostra a nota da IA para cada lance inserido. Só o jogo base (sem expansões nem rio) para 2 jogadores é suportado, com cada campo valendo 3 pontos por cidade completa. O que você inserir fica só neste navegador.",
+ "対局の入力": "Inserindo uma partida",
+ "${sideName(G.player)}の番: 引いたタイルを一覧から選んでください": "Vez de ${sideName(G.player)}: escolha na lista a peça comprada",
+ "${sideName(G.player)}の番: 緑のマスを押してタイルを置きます（「ヒント」でAIならどこか）": "Vez de ${sideName(G.player)}: toque numa casa verde para colocar a peça («Dica» mostra a escolha da IA)",
+ "このタイルを引いた": "Esta peça foi comprada",
+ "もう一度押すと消えます": "Toque de novo para apagar"
 }

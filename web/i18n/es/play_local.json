@@ -53,5 +53,10 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "Unos ${d} puntos mejor que no colocar seguidor.",
  "次によい手より約${d}点よい見込み。": "Unos ${d} puntos mejor que la segunda mejor jugada.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Valorada casi igual que otras jugadas: decisión ajustada.",
- "AIの考え: ${why}": "Razonamiento de la IA: ${why}"
+ "AIの考え: ${why}": "Razonamiento de la IA: ${why}",
+ "先に引いたタイルを選んでください": "Primero elige la loseta robada",
+ "入力を始めていません": "No se está introduciendo ninguna partida",
+ "最後まで入力済みです": "La partida ya está introducida entera",
+ "そのタイルはもう残っていません": "No quedan losetas de ese tipo",
+ "このタイルは今の盤に置ける場所がありません": "Esta loseta no se puede colocar en ningún sitio del tablero"
 }

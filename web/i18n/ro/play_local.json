@@ -53,5 +53,10 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "Cu circa ${d} puncte mai bună decât fără omuleț.",
  "次によい手より約${d}点よい見込み。": "Cu circa ${d} puncte mai bună decât a doua cea mai bună mutare.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Evaluată aproape la fel ca alte mutări – alegere strânsă.",
- "AIの考え: ${why}": "Gândul AI-ului: ${why}"
+ "AIの考え: ${why}": "Gândul AI-ului: ${why}",
+ "先に引いたタイルを選んでください": "Alege mai întâi plăcuța trasă",
+ "入力を始めていません": "Nu se introduce nicio partidă",
+ "最後まで入力済みです": "Partida este deja introdusă complet",
+ "そのタイルはもう残っていません": "Nu mai sunt plăcuțe de acest fel",
+ "このタイルは今の盤に置ける場所がありません": "Această plăcuță nu poate fi pusă nicăieri pe tablă"
 }

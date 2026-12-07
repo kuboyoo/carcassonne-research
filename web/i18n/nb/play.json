@@ -348,5 +348,18 @@
  "✓ 送りました。ありがとうございます！": "✓ Sendt. Takk!",
  "もう一度送る": "Send igjen",
  "送れませんでした。通信を確かめてもう一度押してください。": "Kunne ikke sende. Sjekk tilkoblingen og trykk igjen.",
- "Google フォームを開いて送る": "Åpne Google-skjemaet og send der"
+ "Google フォームを開いて送る": "Åpne Google-skjemaet og send der",
+ "BGAや盤で遊んだ対局を一手ずつ並べ直して、AIに聞く": "Legg opp igjen trekk for trekk et parti du spilte på BGA eller ved bordet, og spør KI-en",
+ "対局を入力": "Legg inn et parti",
+ "<b>引いたタイルを選ぶ</b> <span id=\"edWho\"></span>": "<b>Velg den trukne brikken</b> <span id=\"edWho\"></span>",
+ "入れた手を、AIが一手ずつ採点しながら再生する": "Spill av de innlagte trekkene med KI-ens vurdering av hvert trekk",
+ "入れた手をすべて消して、最初から入れ直す": "Slett alle innlagte trekk og begynn på nytt",
+ "最初から": "Fra start",
+ "入力を終える": "Avslutt innlegging",
+ "BGAや盤で遊んだ対局を、一手ずつ並べ直せます。手番ごとに引いたタイルを選び、両方の手を置いてください。「ヒント」でAIならどこに置くか、「振り返る」で入れた手のAIの採点が見られます。対応するのは基本セット（拡張・川なし）の2人対戦で、草原は1つにつき完成した都市1つごとに3点のルールです。入れた手はこのブラウザにだけ残ります。": "Her kan du legge opp igjen trekk for trekk et parti du spilte på BGA eller ved bordet. Velg den trukne brikken hver tur og legg den for spilleren som hadde turen. «Tips» viser hvor KI-en ville lagt, og «Gjennomgang» viser KI-ens vurdering av hvert innlagt trekk. Bare grunnspillet (uten utvidelser og elv) for 2 spillere støttes, der hver eng gir 3 poeng per ferdig by. Det du legger inn, blir bare lagret i denne nettleseren.",
+ "対局の入力": "Legger inn et parti",
+ "${sideName(G.player)}の番: 引いたタイルを一覧から選んでください": "${sideName(G.player)} sin tur: velg den trukne brikken fra listen",
+ "${sideName(G.player)}の番: 緑のマスを押してタイルを置きます（「ヒント」でAIならどこか）": "${sideName(G.player)} sin tur: trykk på en grønn rute for å legge brikken («Tips» viser KI-ens valg)",
+ "このタイルを引いた": "Denne brikken ble trukket",
+ "もう一度押すと消えます": "Trykk igjen for å slette"
 }

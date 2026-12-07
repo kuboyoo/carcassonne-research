@@ -348,5 +348,18 @@
  "✓ 送りました。ありがとうございます！": "✓ Wysłano. Dziękujemy!",
  "もう一度送る": "Wyślij ponownie",
  "送れませんでした。通信を確かめてもう一度押してください。": "Nie udało się wysłać. Sprawdź połączenie i naciśnij ponownie.",
- "Google フォームを開いて送る": "Otwórz Formularz Google i wyślij tam"
+ "Google フォームを開いて送る": "Otwórz Formularz Google i wyślij tam",
+ "BGAや盤で遊んだ対局を一手ずつ並べ直して、AIに聞く": "Odtworzyć ruch po ruchu partię rozegraną na BGA lub przy stole i zapytać SI",
+ "対局を入力": "Wprowadź partię",
+ "<b>引いたタイルを選ぶ</b> <span id=\"edWho\"></span>": "<b>Wybierz dobraną płytkę</b> <span id=\"edWho\"></span>",
+ "入れた手を、AIが一手ずつ採点しながら再生する": "Odtworzyć wprowadzone ruchy z oceną SI dla każdego z nich",
+ "入れた手をすべて消して、最初から入れ直す": "Usunąć wszystkie wprowadzone ruchy i zacząć od nowa",
+ "最初から": "Od nowa",
+ "入力を終える": "Zakończ wprowadzanie",
+ "BGAや盤で遊んだ対局を、一手ずつ並べ直せます。手番ごとに引いたタイルを選び、両方の手を置いてください。「ヒント」でAIならどこに置くか、「振り返る」で入れた手のAIの採点が見られます。対応するのは基本セット（拡張・川なし）の2人対戦で、草原は1つにつき完成した都市1つごとに3点のルールです。入れた手はこのブラウザにだけ残ります。": "Odtwórz ruch po ruchu partię rozegraną na BGA lub przy stole. W każdej turze wybierz dobraną płytkę i połóż ją za gracza, który wykonywał ruch. „Podpowiedź” pokazuje, gdzie zagrałaby SI, a „Przejrzyj” – ocenę SI dla każdego wprowadzonego ruchu. Obsługiwana jest tylko gra podstawowa (bez dodatków i rzeki) dla 2 graczy, w której każde pole daje 3 punkty za każde ukończone miasto. Wprowadzone ruchy zostają tylko w tej przeglądarce.",
+ "対局の入力": "Wprowadzanie partii",
+ "${sideName(G.player)}の番: 引いたタイルを一覧から選んでください": "Ruch: ${sideName(G.player)} – wybierz z listy dobraną płytkę",
+ "${sideName(G.player)}の番: 緑のマスを押してタイルを置きます（「ヒント」でAIならどこか）": "Ruch: ${sideName(G.player)} – dotknij zielonego pola, aby położyć płytkę („Podpowiedź” pokazuje wybór SI)",
+ "このタイルを引いた": "Dobrano tę płytkę",
+ "もう一度押すと消えます": "Naciśnij ponownie, aby usunąć"
 }

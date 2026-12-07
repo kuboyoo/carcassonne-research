@@ -53,5 +53,10 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "Etwa ${d} Punkte besser als ohne Gefolgsmann.",
  "次によい手より約${d}点よい見込み。": "Etwa ${d} Punkte besser als der zweitbeste Zug.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Etwa gleich bewertet wie andere Züge – knappe Entscheidung.",
- "AIの考え: ${why}": "Überlegung der KI: ${why}"
+ "AIの考え: ${why}": "Überlegung der KI: ${why}",
+ "先に引いたタイルを選んでください": "Wähle zuerst die gezogene Karte",
+ "入力を始めていません": "Es wird keine Partie eingegeben",
+ "最後まで入力済みです": "Die Partie ist schon vollständig eingegeben",
+ "そのタイルはもう残っていません": "Von dieser Karte ist keine mehr übrig",
+ "このタイルは今の盤に置ける場所がありません": "Diese Karte kann nirgends auf dem Spielfeld angelegt werden"
 }

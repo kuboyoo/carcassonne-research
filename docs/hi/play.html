@@ -153,6 +153,18 @@
   #result tr.sum td { font-weight:700; color:var(--ink); border-bottom:0; }
   #replayBar { border:2px solid var(--accent); border-radius:8px; padding:6px 8px; display:flex; flex-direction:column; gap:4px; }
   #replayBar[hidden] { display:none; }
+  /* खेल दर्ज करना（BGA や盤で遊んだ対局を並べ直す）: निकाली गई टाइलを選ぶ欄と、入力のक्रियाएँ */
+  #editPick { border:2px solid var(--accent); border-radius:8px; padding:6px 8px; }
+  #editPick[hidden], #editBar[hidden] { display:none; }
+  #editPick .head { font-size:13px; margin-bottom:4px; }
+  #edTiles { display:flex; flex-wrap:wrap; gap:4px; }
+  #edTiles button { width:44px; min-height:56px; padding:2px; display:flex; flex-direction:column; align-items:center; font-size:12px; background:var(--panel); border:1px solid var(--line); border-radius:4px; cursor:pointer; color:var(--ink); }
+  #edTiles button canvas { width:38px; height:38px; display:block; }
+  #edTiles button:disabled { opacity:.3; cursor:default; }
+  #edTiles button.on { outline:3px solid var(--accent); }
+  #editBar { display:flex; flex-direction:column; gap:6px; }
+  #editBar .row { flex-wrap:wrap; }
+  #editBar .note { font-size:12.5px; color:var(--muted); line-height:1.5; margin:0; }
   /* 再生中は置く・संकेत・वापसのボタンを出さない（押せないボタンが並ぶだけになるため） */
   body.replaying #tileCtl { display:none; }
   /* खेल खत्म後（再生でないとき）は、空の「निकाली गई टाइल」と押せないसंकेत・वापसを隠し、結果の欄を上に寄せる */
@@ -357,6 +369,8 @@
     #scoreSec { order:-3; } #tileSec { order:-2; } #nextBox, #result { order:-1; } #recPop { order:-4; } #foot { order:10; }
     /* 再生中は ◀ ▶ をस्कोरのすぐ下に出し、盤と同じ1画面に収める（निकाली गई टाइलの欄は畳む） */
     body.replaying #replayBar { order:-2; } body.replaying #tileSec { display:none; }
+    /* 入力中は、निकाली गई टाइलを選ぶ欄をस्कोरのすぐ下に1行で出す（横にभेजें） */
+    #editPick { order:-2; } #edTiles { flex-wrap:nowrap; overflow-x:auto; } #edTiles button { flex:none; }
     #scoreSec h2, #coachBox { display:none; }
     /* スマホの札は横に2つ（左がआप、右がAI）。手番のइंसानの札にタイルを出す */
     .score { flex-direction:row; }
@@ -416,7 +430,7 @@
 // 名前・メールは聞かず、盤の外の個इंसानの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"6bbc62ae"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"cc86fd7b"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -562,6 +576,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button class="primary" id="btnNew">नया खेल</button>
     <button id="btnRematch" hidden title="टाइलों का वही क्रम: AI के साथ पहला और दूसरा खिलाड़ी बदलें और फिर से खेलें"><span aria-hidden="true">🔁</span> फिर से खेलें, वही टाइलें, सीटें बदलकर</button>
     <button id="btnOpenRec" type="button" hidden title="पूरा हुआ खेल या सहेजा रिकॉर्ड चाल-दर-चाल रीप्ले करें">खेल का रीप्ले</button>
+    <button id="btnEdit" type="button" hidden title="BGA पर या मेज़ पर खेला गया खेल चाल-दर-चाल फिर से जमाएँ और AI से पूछें">खेल दर्ज करें</button>
     <input id="recFile" type="file" accept=".json,application/json" hidden>
   </div>
   <div id="replayBar" hidden>
@@ -578,6 +593,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="rpNote" aria-live="polite"></div>
     <button type="button" id="rpDeck" hidden title="इस खेल वाला टाइलों का क्रम खुद खेलें (सीट आप चुनें)"><span aria-hidden="true">🔁</span> इस ढेर से खेलें</button>
     <div class="row"><button type="button" id="rpLink" title="ऐसा लिंक कॉपी करें जिससे कोई भी यह खेल रीप्ले कर सके">रीप्ले लिंक कॉपी करें</button><button type="button" id="rpClose">रीप्ले बंद करें</button></div>
+  </div>
+  <div id="editPick" hidden><div class="head"><b>निकाली गई टाइल चुनें</b> <span id="edWho"></span></div><div id="edTiles" role="group" aria-label="निकाली गई टाइल"></div></div>
+  <div id="editBar" hidden>
+    <div class="row"><button type="button" id="edReview" title="दर्ज की गई चालें चलाएँ, हर चाल पर AI का अंक">समीक्षा</button><button type="button" id="edReset" title="दर्ज की गई सारी चालें मिटाएँ और शुरू से करें">शुरू से</button><button type="button" id="edClose">दर्ज करना बंद करें</button></div>
+    <p class="note">यहाँ आप BGA पर या मेज़ पर खेला गया खेल चाल-दर-चाल फिर से जमा सकते हैं। हर बारी में निकाली गई टाइल चुनें और जिस खिलाड़ी की बारी थी उसकी ओर से रखें। “संकेत” दिखाता है कि AI कहाँ रखता, और “समीक्षा” हर दर्ज चाल पर AI का अंक दिखाती है। केवल 2 खिलाड़ियों का मूल खेल (विस्तार और नदी के बिना) समर्थित है, जिसमें हर मैदान हर पूरे शहर पर 3 अंक देता है। आपकी प्रविष्टियाँ केवल इसी ब्राउज़र में रहती हैं।</p>
   </div>
   <div id="result" hidden></div>
   <div id="scoreSec">
@@ -738,7 +758,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=9534c6d89c"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=9aba584e04"></script>
+<script src="play_local.js?v=6d1e9cbbe6"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -821,7 +841,7 @@ function resize() {
 }
 function cellAt(px, py) { return [Math.floor((px - view.ox)/view.s), -Math.floor((py - view.oy)/view.s)]; }
 function playing() { return !!(G && !G.replay && !G.over); }
-function myTurn() { return G && !G.replay && !G.over && G.player === G.human_seat && !busy; }
+function myTurn() { return G && !G.replay && !G.over && (G.edit ? !G.edit.pick : G.player === G.human_seat) && !busy; }  // 入力中は両方の手を置く
 function curVariants() { return G && G.current !== null ? LIB[G.current].variants.length : 0; }
 // そのマスに置ける向き（置き方）の一覧
 function cellPlacements(x, y) { return G.placements.filter(p => p.x === x && p.y === y); }
@@ -1072,6 +1092,7 @@ function drawOffMarks(W, H) {
   }
   const n = placeCells().length, vis = n - placeCells().filter(p => { const L = cellLeft(p.x), T = cellTop(p.y); return !(L + s > 0 && L < W && T + s > top && T < bottom); }).length;
   const t = offMarks.length ? (vis ? `टाइल रखने के लिए हरा खाना दबाएँ। कुछ स्क्रीन के बाहर हैं: हरा तीर दबाएँ` : `टाइल फ़िट होने वाले खाने स्क्रीन के बाहर हैं। वहाँ जाने के लिए हरा तीर दबाएँ`) : "टाइल रखने के लिए हरे खाने को दबाएँ (बाद में घुमा सकते हैं)";
+  if (G.edit && !offMarks.length) return;  // 入力中は「पहला (लाल)の番: …」の案内（refresh）を残す
   if ($("hint").textContent !== t) setHint(t);
 }
 // 仮置き中だけ、上の帯に「रखना पक्का करें」などのボタンを出す（BGA と同じく盤の上にはक्रियाएँの記号を出さない）
@@ -1776,13 +1797,13 @@ function setState(next) {
   if (prev && G && prev.seed === G.seed && prev.human_seat === G.human_seat && G.board.length >= prev.board.length) animateDiff(prev, G, sent);
   refresh();
   if (G && G.over && G.record && !G.replay) rememberGame(G.record);
-  if (G && G.over && !G.replay && (!prev || (!prev.over && !prev.replay))) showEnd();
+  if (G && G.over && !G.replay && !G.edit && (!prev || (!prev.over && !prev.replay))) showEnd();
 }
 // खेल खत्मしたら、盤の正面にखेल खत्मの窓（#endDlg）を出す。最後のタイルが置かれる動きを見せてから開く
 const endDlg = $("endDlg");
 function showEnd(delay = 700) {
   setTimeout(() => {
-    if (!G || !G.over || G.replay || endDlg.open || document.querySelector("dialog[open]")) return;
+    if (!G || !G.over || G.replay || G.edit || endDlg.open || document.querySelector("dialog[open]")) return;
     syncEnd(); endDlg.showModal(); $("btnEndOpen").hidden = true;
     document.body.dataset.endShown = recordId(G.record);
     $("btnNext").focus();
@@ -1931,25 +1952,25 @@ function refresh() {
   if (tileShown) cc.drawImage(tileCanvas(G.current, pending ? pending.v : selV), 0, 0, 192, 192);
   const mine = myTurn();
   // 誰のタイルか（自分の番＝自分の色で「आपकी टाइल」、AI की बारी＝AIの色で「AI की टाइल」。AIが置くタイルも同じ場所に出るので、色と見出しで見分ける）
-  const who = G.over || G.replay ? null : mine && !inflight ? h : a;
+  const who = G.over || G.replay ? null : G.edit ? G.player : mine && !inflight ? h : a;
   const ts = $("tileSec");
   if (who === null) { delete ts.dataset.who; ts.style.removeProperty("--who"); }
   else { ts.dataset.who = who === h ? "me" : "ai"; ts.style.setProperty("--who", PCOL[who]); }
-  $("tileWho").textContent = who === null ? "निकाली गई टाइल" : who === h ? "आपकी टाइल" : "AI की टाइल";
-  $("curWait").hidden = who !== a || tileShown;  // AI की टाइलがまだ見えないときだけ「सोच रहा है…」
+  $("tileWho").textContent = who === null || G.edit ? "निकाली गई टाइल" : who === h ? "आपकी टाइल" : "AI की टाइल";
+  $("curWait").hidden = who !== a || tileShown || !!G.edit;  // AI की टाइलがまだ見えないときだけ「सोच रहा है…」
   // निकाली गई टाइलは手番のइंसानの札の中に出す。盤の上の帯にも誰の番かを出す
   const curB = $("curBox"), box = $(who === a ? "boxAi" : "boxMe");
-  curB.hidden = who === null;
+  curB.hidden = who === null || (!!G.edit && G.current === null);  // 入力中にタイルを選ぶ前は空の枠を出さない
   if (curB.parentElement !== box) box.appendChild(curB);
   const tag = $("turnTag"), st = $("stage");
   tag.hidden = !G.replay && who === null && !G.over;
-  tag.textContent = G.replay ? "रीप्ले" : G.over ? "खेल खत्म" : who === h ? "आपकी बारी" : "AI की बारी";
+  tag.textContent = G.replay ? "रीप्ले" : G.edit ? "खेल दर्ज करना" : G.over ? "खेल खत्म" : who === h ? "आपकी बारी" : "AI की बारी";
   if (who === null) st.style.removeProperty("--who"); else st.style.setProperty("--who", PCOL[who]);
   $("btnRot").disabled = !mine || (pending ? cellPlacements(pending.x, pending.y).length <= 1 : curVariants() <= 1);
   $("btnUndo").disabled = !(mine && pending);
   $("btnOk").disabled = !(mine && pending);
   $("btnHint").disabled = !mine || G.current === null;
-  $("btnBack").disabled = !(G.can_undo && !busy && G.player === h);
+  $("btnBack").disabled = !(G.can_undo && !busy && (G.player === h || G.edit));
   $("navHint").disabled = $("btnHint").disabled; $("navBack").disabled = $("btnBack").disabled;
   // 上の帯のボタン: タイルの段は「रखना पक्का करें」だけ（घुमाएँはタイルを押す）、ミープルの段は「वापस」（タイルにवापस）・「कोई नहीं」
   const meepleStage = !!(mine && pending && pending.stage === "meeple");
@@ -1990,6 +2011,8 @@ function refresh() {
   $("replayBar").hidden = !G.replay;
   document.body.classList.toggle("replaying", !!G.replay);
   document.body.classList.toggle("over", !!(G.over && !G.replay));
+  document.body.classList.toggle("editing", !!G.edit);
+  syncEdit();
   syncRecPop();
   if (G.replay) {
     const r = G.replay;
@@ -2017,6 +2040,12 @@ function refresh() {
     setHint(G.replay ? "रीप्ले: खेल खत्म। पीछे जाने के लिए ◀" : "खेल खत्म। अंकों का ब्योरा नतीजे वाले हिस्से में है");
   } else if (G.replay) { res.hidden = true;
     setHint(`रीप्ले: चाल ${G.replay.ply} के बाद। एक-एक चाल के लिए ◀ ▶`);
+  } else if (G.edit) { res.hidden = true;
+    if (busy) setHint("AI सोच रहा है…");
+    else if (G.edit.pick) setHint(`${sideName(G.player)} की बारी: सूची से निकाली गई टाइल चुनें`);
+    else if (pending && pending.stage === "meeple") setHint("जिस गोले पर मीपल चाहिए उसे दबाएँ। न रखना हो तो “कोई नहीं”");
+    else if (pending) setHint(`घुमाने के लिए टाइल पर टैप करें। सही लगे तो “रखना पक्का करें” पर टैप करें${keys}`);
+    else setHint(`${sideName(G.player)} की बारी: टाइल रखने के लिए हरे खाने पर टैप करें (“संकेत” AI की पसंद दिखाता है)`);
   } else { res.hidden = true;
     if (busy) setHint(thinkingText());
     else if (G.player !== h) setHint("AI की बारी");
@@ -2032,9 +2061,9 @@ function refresh() {
     cb.style.borderLeftColor = j ? j.color : "";
   }
   $("aboutAi").hidden = !((G.last_coach && G.last_coach.best && G.last_coach.best.by) || (G.hint && G.hint.by));
-  $("rpDeck").hidden = !(window.LOCAL_API && G.replay);
+  $("rpDeck").hidden = !(window.LOCAL_API && G.replay && !(replayRec && replayRec.entered));  // 入力した対局の山札は、選んだ手番より先が仮の並び
   $("btnRematch").hidden = $("btnRematchBar").hidden = $("rematchBox").hidden = !G.over || !!G.replay || !lastForm;
-  const nb = $("nextBox"), showNext = !!(G.over && !G.replay);
+  const nb = $("nextBox"), showNext = !!(G.over && !G.replay && !G.edit);
   if (showNext && nb.hidden) {  // 出すたびに前回の設定を入れる（सीटは前の対局と入れ替えて先後を交互に）
     $("nSeat").value = String(1 - G.human_seat); $("nLevel").value = $("fLevel").value; $("nCoach").checked = $("fCoach").checked;
   }
@@ -2377,7 +2406,7 @@ function layoutMobile() {
   const mob = matchMedia("(max-width: 760px)").matches;
   // 再生中は ◀ ▶・グラフ・説明文までを1画面に入れる（評価の切り替え・リンクのボタンは下へभेजें）
   const rb = $("replayBar"), rp = rb.hidden ? 0 : $("rpNote").getBoundingClientRect().bottom - rb.getBoundingClientRect().top + 8;
-  const barh = mob ? $("scoreSec").offsetHeight + $("tileSec").offsetHeight + $("botNav").offsetHeight + rp + 30 : 0;
+  const barh = mob ? $("scoreSec").offsetHeight + $("tileSec").offsetHeight + $("editPick").offsetHeight + $("botNav").offsetHeight + rp + 30 : 0;
   const cur = document.documentElement.style.getPropertyValue("--barh");
   if (mob && cur !== barh + "px") {
     document.documentElement.style.setProperty("--barh", barh + "px");
@@ -2504,7 +2533,7 @@ async function replayOpen(record, ply) {
   busy = false; refresh();
 }
 // AI同士のचालें（चालेंの ai_vs_ai。Sharakussonne同士の解説動画など）の再生では、इंसान・AIでなく先手・後手と呼ぶ
-function isAva() { return !!(G && G.replay && G.replay.ava); }
+function isAva() { return !!(G && ((G.replay && G.replay.ava) || G.edit)); }  // 入力中（G.edit）も先手・後手と呼ぶ
 function sideName(p) {
   if (isAva()) return p === 0 ? "पहला (लाल)" : "दूसरा (नीला)";
   return p === G.human_seat ? (G.replay ? G.name || "इंसान" : "आप") : "AI";
@@ -2622,6 +2651,59 @@ $("rpNext").onclick = () => { rpStop(); replayGoto(G.replay.ply + 1); };
 $("rpLast").onclick = () => { rpStop(); replayGoto(G.replay.total); };
 $("rpRange").oninput = e => { rpStop(); replayGoto(+e.target.value); };
 $("btnOpenRec").onclick = showRecent;
+// ---------- खेल दर्ज करना（公開ページのみ。web/play_local.js の EditGame） ----------
+// BGA や盤で遊んだ対局を一手ずつ並べ直し、「संकेत」でAIの一手を聞き、「समीक्षा」でरीप्लेにしてAIに採点させる
+function syncEdit() {
+  const ed = G && G.edit;
+  $("editPick").hidden = $("editBar").hidden = !ed;
+  if (!ed) return;
+  $("editPick").hidden = !!G.over;
+  $("edWho").textContent = sideName(G.player);
+  $("edWho").style.color = PCOL[G.player];
+  const box = $("edTiles"); box.innerHTML = "";
+  LIB.forEach((t, i) => {
+    const n = G.remaining[i] + (G.current === i ? 1 : 0);  // 選んだタイルも選び直せるように数える
+    const b = document.createElement("button");
+    b.type = "button"; b.disabled = !n || busy; b.title = "यह टाइल निकाली गई"; b.className = G.current === i ? "on" : "";
+    const c = document.createElement("canvas"); c.width = c.height = 76; c.getContext("2d").drawImage(tileCanvas(i, 0), 0, 0, 76, 76);
+    b.appendChild(c); b.appendChild(document.createTextNode("×" + n));
+    b.onclick = () => editPick(i);
+    box.appendChild(b);
+  });
+  $("edReview").disabled = G.edit.ply === 0 || busy;
+}
+async function editPick(t) {
+  if (!G || !G.edit || busy) return;
+  try { setState(await api("/api/edit_pick", {tile: t})); }
+  catch (err) { alert(err.message); }
+}
+async function editOpen() {
+  clearHash(); replayRec = null; rpStop();
+  busy = true; pending = null;
+  try { setState(await api("/api/edit_new", {resume: true})); fitAll(false); }
+  catch (err) { alert(err.message); }
+  busy = false; refresh();
+}
+$("btnEdit").onclick = editOpen;
+$("edReview").onclick = async () => {
+  if (!G || !G.edit || busy) return;
+  const rec = await api("/api/edit_record");
+  await replayOpen(rec, rec.moves.length);
+};
+// 「शुरू से」は二度押しで消す（入れた手を間違って消さない）
+let edResetT = 0;
+$("edReset").onclick = async () => {
+  if (!G || !G.edit || busy) return;
+  const b = $("edReset");
+  if (Date.now() - edResetT > 4000) { edResetT = Date.now(); b.textContent = "मिटाने के लिए फिर से दबाएँ"; setTimeout(() => { b.textContent = "शुरू से"; }, 4000); return; }
+  edResetT = 0; b.textContent = "शुरू से";
+  try { setState(await api("/api/edit_new", {resume: false})); fitAll(false); } catch (err) { alert(err.message); }
+};
+$("edClose").onclick = async () => {
+  const st = await api("/api/edit_close");
+  if (st) { setState(st); fitAll(false, G.last_ai && [G.last_ai]); }
+  else { G = null; $("editPick").hidden = $("editBar").hidden = $("result").hidden = true; document.body.classList.remove("editing"); setHint("“नया खेल” दबाएँ"); draw(); $("btnNew").click(); }
+};
 $("btnRecFile").onclick = () => { $("recDlg").close(); $("recFile").click(); };
 $("rpLink").onclick = e => replayRec && copyReplayLink(replayRec, e.target);
 // रीप्ले हो रहे खेल वाले उसी ढेर से खेलें（2026-12 satou「過去のचालेंやसबके खेलから、同じ山札で対戦できるといい」）。
@@ -2691,9 +2773,10 @@ async function init() {
   // 見せ方だけの設定なので、対局の途中でもすぐ切り替える
   $("fPre").addEventListener("change", () => { predraw = $("fPre").checked; store.set("cc_predraw", predraw ? "1" : "0"); if (G) refresh(); });
   $("fName").value = store.get("cc_name") || "";
-  $("btnOpenRec").hidden = !window.LOCAL_API;
+  $("btnOpenRec").hidden = $("btnEdit").hidden = !window.LOCAL_API;
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
   if (await openFromHash()) return;
+  if (window.LOCAL_API && /^#edit$/.test(location.hash)) { await editOpen(); return; }  // play.html#edit: खेल दर्ज करनाを開く
   const st = await api("/api/state");
   // シェアされたリンク（docs/share/ のカードのページ → play.html#new）から来たइंसानには、नया खेलを始める画面を出す。
   // このブラウザに残る終わった対局（シェアしたइंसानなら、その対局や履歴から開いたचालेंの山札の対局）は出さない。

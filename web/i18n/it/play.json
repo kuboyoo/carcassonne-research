@@ -348,5 +348,18 @@
  "✓ 送りました。ありがとうございます！": "✓ Inviato. Grazie!",
  "もう一度送る": "Invia di nuovo",
  "送れませんでした。通信を確かめてもう一度押してください。": "Invio non riuscito. Controlla la connessione e premi di nuovo.",
- "Google フォームを開いて送る": "Apri il modulo Google e invialo da lì"
+ "Google フォームを開いて送る": "Apri il modulo Google e invialo da lì",
+ "BGAや盤で遊んだ対局を一手ずつ並べ直して、AIに聞く": "Ricostruire mossa per mossa una partita giocata su BGA o al tavolo e chiedere all’IA",
+ "対局を入力": "Inserisci una partita",
+ "<b>引いたタイルを選ぶ</b> <span id=\"edWho\"></span>": "<b>Scegli la tessera pescata</b> <span id=\"edWho\"></span>",
+ "入れた手を、AIが一手ずつ採点しながら再生する": "Rivedere le mosse inserite con il voto dell’IA su ognuna",
+ "入れた手をすべて消して、最初から入れ直す": "Cancellare tutte le mosse inserite e ricominciare",
+ "最初から": "Ricomincia",
+ "入力を終える": "Termina l’inserimento",
+ "BGAや盤で遊んだ対局を、一手ずつ並べ直せます。手番ごとに引いたタイルを選び、両方の手を置いてください。「ヒント」でAIならどこに置くか、「振り返る」で入れた手のAIの採点が見られます。対応するのは基本セット（拡張・川なし）の2人対戦で、草原は1つにつき完成した都市1つごとに3点のルールです。入れた手はこのブラウザにだけ残ります。": "Ricostruisci mossa per mossa una partita giocata su BGA o al tavolo. A ogni turno scegli la tessera pescata e piazzala per il giocatore di turno. «Suggerimento» mostra dove giocherebbe l’IA, «Rivedi» mostra il voto dell’IA per ogni mossa inserita. È supportato solo il gioco base (senza espansioni né fiume) a 2 giocatori, con ogni campo che vale 3 punti per città completata. Le mosse inserite restano solo in questo browser.",
+ "対局の入力": "Inserimento di una partita",
+ "${sideName(G.player)}の番: 引いたタイルを一覧から選んでください": "Tocca a ${sideName(G.player)}: scegli la tessera pescata dall’elenco",
+ "${sideName(G.player)}の番: 緑のマスを押してタイルを置きます（「ヒント」でAIならどこか）": "Tocca a ${sideName(G.player)}: tocca una casella verde per piazzare la tessera («Suggerimento» mostra la scelta dell’IA)",
+ "このタイルを引いた": "È stata pescata questa tessera",
+ "もう一度押すと消えます": "Premi di nuovo per cancellare"
 }

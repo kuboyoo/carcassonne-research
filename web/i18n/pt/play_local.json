@@ -53,5 +53,10 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "Cerca de ${d} pontos melhor que não colocar meeple.",
  "次によい手より約${d}点よい見込み。": "Cerca de ${d} pontos melhor que a segunda melhor jogada.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Avaliada quase igual a outras jogadas: escolha apertada.",
- "AIの考え: ${why}": "Raciocínio da IA: ${why}"
+ "AIの考え: ${why}": "Raciocínio da IA: ${why}",
+ "先に引いたタイルを選んでください": "Escolha primeiro a peça comprada",
+ "入力を始めていません": "Nenhuma partida está sendo inserida",
+ "最後まで入力済みです": "A partida já foi inserida por completo",
+ "そのタイルはもう残っていません": "Não restam peças desse tipo",
+ "このタイルは今の盤に置ける場所がありません": "Esta peça não pode ser colocada em nenhum lugar do tabuleiro"
 }

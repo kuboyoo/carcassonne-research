@@ -348,5 +348,18 @@
  "✓ 送りました。ありがとうございます！": "✓ Skickat. Tack!",
  "もう一度送る": "Skicka igen",
  "送れませんでした。通信を確かめてもう一度押してください。": "Det gick inte att skicka. Kontrollera anslutningen och tryck igen.",
- "Google フォームを開いて送る": "Öppna Google-formuläret och skicka där"
+ "Google フォームを開いて送る": "Öppna Google-formuläret och skicka där",
+ "BGAや盤で遊んだ対局を一手ずつ並べ直して、AIに聞く": "Lägg upp ett parti du spelat på BGA eller vid bordet drag för drag och fråga AI:n",
+ "対局を入力": "Mata in ett parti",
+ "<b>引いたタイルを選ぶ</b> <span id=\"edWho\"></span>": "<b>Välj den dragna brickan</b> <span id=\"edWho\"></span>",
+ "入れた手を、AIが一手ずつ採点しながら再生する": "Spela upp de inmatade dragen med AI:ns bedömning av varje drag",
+ "入れた手をすべて消して、最初から入れ直す": "Radera alla inmatade drag och börja om",
+ "最初から": "Börja om",
+ "入力を終える": "Avsluta inmatningen",
+ "BGAや盤で遊んだ対局を、一手ずつ並べ直せます。手番ごとに引いたタイルを選び、両方の手を置いてください。「ヒント」でAIならどこに置くか、「振り返る」で入れた手のAIの採点が見られます。対応するのは基本セット（拡張・川なし）の2人対戦で、草原は1つにつき完成した都市1つごとに3点のルールです。入れた手はこのブラウザにだけ残ります。": "Här kan du lägga upp ett parti du spelat på BGA eller vid bordet drag för drag. Välj varje tur den dragna brickan och lägg den åt spelaren som var på tur. ”Tips” visar var AI:n skulle lägga och ”Genomgång” visar AI:ns bedömning av varje inmatat drag. Bara grundspelet (utan expansioner och flod) för 2 spelare stöds, där varje fält ger 3 poäng per färdig stad. Det du matar in sparas bara i den här webbläsaren.",
+ "対局の入力": "Inmatning av parti",
+ "${sideName(G.player)}の番: 引いたタイルを一覧から選んでください": "${sideName(G.player)} tur: välj den dragna brickan i listan",
+ "${sideName(G.player)}の番: 緑のマスを押してタイルを置きます（「ヒント」でAIならどこか）": "${sideName(G.player)} tur: tryck på en grön ruta för att lägga brickan (”Tips” visar AI:ns val)",
+ "このタイルを引いた": "Den här brickan drogs",
+ "もう一度押すと消えます": "Tryck igen för att radera"
 }
