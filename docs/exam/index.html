@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://satou-aaaaa.github.io/carcassonne-research/exam/">
+<title>第1回 カルカソンヌ模試 | カルカソンヌ模試</title>
+<meta name="description" content="序盤・中盤・終盤の10問。AIの一番の手とどれだけ同じ手を選べるかで採点し、全国順位とS〜Cのランクを出す運のない腕試し。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="第1回 カルカソンヌ模試">
+<meta property="og:description" content="序盤・中盤・終盤の10問。AIの一番の手とどれだけ同じ手を選べるかで採点し、全国順位とS〜Cのランクを出す運のない腕試し。">
+<meta property="og:url" content="https://satou-aaaaa.github.io/carcassonne-research/exam/">
+<meta property="og:image" content="https://satou-aaaaa.github.io/carcassonne-research/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* 次の一手クイズ（web/quiz_template.html）の見た目をそのまま使い、模試の部品だけ足す（scripts/exam.py が組み立てる） */
+
+/* レイアウト: 左に盤面、右に問題カード（狭い画面では縦積み）。盤面が主役、カードは操作盤。 */
+:root {
+  --bg: #e9efe7; --surface: #ffffff; --ink: #1d2820; --muted: #5a6a5e; --line: #cfd9cd;
+  --accent: #2c6a3a; --accent-ink: #ffffff; --good: #23804a; --bad: #b8452c; --gold: #d99a1e;
+  --p0: #d64541; --p1: #2f6fd6; --board: #dfe7dc;
+  --display: "Dela Gothic One", "Hiragino Kaku Gothic StdN", "Yu Gothic", sans-serif;
+  --body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121814; --surface: #1b231d; --ink: #e5ebe3; --muted: #9babA0; --line: #2d392f;
+  --accent: #79c58a; --accent-ink: #0f1a12; --good: #63c486; --bad: #ec8467; --gold: #f0b94a;
+  --p0: #ef6a62; --p1: #6c9bf0; --board: #18201a; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #121814; --surface: #1b231d; --ink: #e5ebe3; --muted: #9babA0; --line: #2d392f;
+  --accent: #79c58a; --accent-ink: #0f1a12; --good: #63c486; --bad: #ec8467; --gold: #f0b94a;
+  --p0: #ef6a62; --p1: #6c9bf0; --board: #18201a; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.7 var(--body); margin: 0; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-inline: 16px; padding-block: 20px 40px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; margin-bottom: 14px; }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(22px, 3.4vw, 30px); margin: 0; letter-spacing: .02em; text-wrap: balance; }
+.sub { color: var(--muted); font-size: 13px; }
+.progress { display: flex; gap: 6px; flex-wrap: wrap; }
+.progress button { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); color: var(--muted); font: 600 12px var(--body); cursor: pointer; font-variant-numeric: tabular-nums; padding: 0; }
+.progress button.cur { border-color: var(--ink); color: var(--ink); }
+.progress button.ok { background: var(--good); border-color: var(--good); color: var(--surface); }
+.progress button.ng { background: var(--bad); border-color: var(--bad); color: var(--surface); }
+/* スマホでは指で押すので問題番号も 44px にする（Apple HIG の目安） */
+@media (pointer: coarse), (max-width: 760px) {
+  .progress button { width: 44px; height: 44px; font-size: 14px; }
+  .btn, .zoom { min-height: 44px; }
+  details summary { padding-block: 13px; }
+}
+main { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 860px) {
+  /* スマホでは盤面を上に貼り付け、選択肢を押したときに置いた形が見えるようにする。
+     グリッドのままだと sticky が盤面の行の中でしか効かないので、縦積みはブロックで組む */
+  main { display: block; }
+  main > .card { margin-top: 14px; }
+  main > .boardbox { position: sticky; top: 0; z-index: 2; box-shadow: 0 6px 14px -10px rgba(0,0,0,.5); }
+  canvas#board { max-height: 42vh; }
+  #after { scroll-margin-top: calc(42vh + 16px); }
+}
+@media (hover: none) { .keys { display: none; } }
+.keys { display: block; }
+.boardbox { background: var(--board); border: 1px solid var(--line); border-radius: 14px; position: relative; overflow: hidden; }
+canvas#board { display: block; width: 100%; aspect-ratio: 1 / 1; max-width: 100%; touch-action: manipulation; }
+.zoom { position: absolute; right: 10px; top: 8px; font: 600 12px var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 3px 10px; cursor: pointer; }
+.legend { position: absolute; left: 10px; bottom: 8px; font-size: 12px; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 2px 8px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.eyebrow { font-size: 12px; letter-spacing: .08em; color: var(--muted); }
+h2 { font-family: var(--display); font-weight: 400; font-size: 21px; margin: 0; line-height: 1.4; text-wrap: balance; }
+.prompt { margin: 0; }
+.situ { display: grid; grid-template-columns: auto 1fr 1fr; gap: 10px; align-items: center; }
+.situ canvas { width: 76px; height: 76px; border-radius: 6px; display: block; }
+.who { border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+.who b { display: block; font-size: 22px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.who.me { border-left: 5px solid var(--me); } .who.op { border-left: 5px solid var(--op); }
+.opts { display: grid; gap: 8px; }
+.opt { display: grid; grid-template-columns: 34px 46px minmax(0, 1fr); gap: 10px; align-items: center; text-align: left; width: 100%; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 10px; padding: 8px 10px; font: inherit; cursor: pointer; }
+.opt:hover:not(:disabled), .opt.sel { border-color: var(--ink); }
+.opt:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.opt:disabled { cursor: default; }
+.opt .k { font-family: var(--display); font-size: 20px; text-align: center; }
+.opt canvas { width: 46px; height: 46px; border-radius: 4px; display: block; }
+.opt .t { font-weight: 500; line-height: 1.45; }
+.opt .t small { display: block; color: var(--muted); font-weight: 400; font-size: 12.5px; }
+.opt.best { border-color: var(--good); }
+.opt.wrong { border-color: var(--bad); }
+.bar { height: 6px; border-radius: 3px; background: var(--line); margin-top: 6px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--muted); }
+.opt.best .bar i { background: var(--good); }
+.verdict { font-family: var(--display); font-size: 22px; }
+.verdict.ok { color: var(--good); } .verdict.ng { color: var(--bad); }
+.explain { display: flex; flex-direction: column; gap: 10px; }
+.explain p { margin: 0; }
+.lesson { border-left: 4px solid var(--gold); padding: 4px 0 4px 12px; font-weight: 500; }
+.note { font-size: 12.5px; color: var(--muted); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.btn { font: 700 14px var(--body); padding: 9px 18px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn:disabled { opacity: .45; cursor: default; }
+details { font-size: 13px; color: var(--muted); }
+details summary { cursor: pointer; }
+#remain { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+#remain div { text-align: center; font-size: 12px; width: 36px; font-variant-numeric: tabular-nums; }
+#remain div.zero { opacity: .3; }
+#remain canvas { width: 32px; height: 32px; display: block; }
+.hintbox { border: 1px dashed var(--gold); border-radius: 10px; padding: 8px 12px; font-size: 13.5px; }
+.hintbox b { color: var(--gold); }
+.opt .t small.hint { color: var(--ink); }
+.score { font-size: 12.5px; color: var(--muted); align-self: center; margin-left: 4px; font-variant-numeric: tabular-nums; }
+kbd { font: 600 11px var(--body); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+.final { text-align: center; padding: 30px 10px; }
+.final .big { font-family: var(--display); font-size: 44px; }
+footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); max-width: 70ch; }
+@media (prefers-reduced-motion: no-preference) { .opt { transition: border-color .15s; } }
+.lvl { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 0 7px; border-radius: 3px; margin-right: 6px; background: var(--line); color: var(--ink); }
+.lvl.easy { background: var(--accent); color: var(--accent-ink); }
+.lvl.end { background: var(--gold); color: #1a1300; }
+.progress button.easy { border-style: dashed; }
+.daily { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 8px; padding: 8px 12px; border: 1.5px solid var(--gold); border-radius: 10px; font-size: 13.5px; }
+.daily b { color: var(--gold); }
+.daily .btn { padding: 6px 14px; font-size: 13px; }
+.daily .done { color: var(--good); font-weight: 700; }
+.daily .streak { color: var(--muted); font-variant-numeric: tabular-nums; }
+nav.site { --paper: var(--surface); --field: var(--accent); }
+
+
+.top { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; margin-bottom: 10px; }
+.top a { color: var(--accent); }
+@media (pointer: coarse), (max-width: 760px) { .top a { display: inline-flex; align-items: center; min-height: 44px; } }
+.rules { margin: 0; padding-inline-start: 1.2em; }
+.rules li { margin: 2px 0; }
+.period { font-variant-numeric: tabular-nums; font-weight: 700; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field input { font: inherit; padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); min-height: 44px; }
+.field .note.bad { color: var(--bad); }
+.progress button.ans { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.sumlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; }
+.sumlist button { font: 600 13px var(--body); border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); padding: 8px 4px; min-height: 44px; cursor: pointer; }
+.sumlist button.miss { border-color: var(--bad); color: var(--bad); }
+.sumlist button.ok { border-color: var(--good); color: var(--good); }
+.steps { display: flex; flex-wrap: wrap; gap: 8px; }
+.steps .btn { min-height: 44px; }
+.pieces { display: flex; flex-wrap: wrap; gap: 6px; }
+.pieces .btn.sel { border-color: var(--ink); background: color-mix(in srgb, var(--gold) 25%, var(--surface)); }
+.stepnote { font-size: 13.5px; }
+/* 盤の説明の札は盤のマスに重なることがあるので、押しても下の盤に届くようにする */
+.legend { pointer-events: none; }
+canvas#board { max-height: 78vh; }
+/* スマホで盤が広い（終盤）と1マスが小さすぎて押せないので、1マス44px以上にして盤を指でずらして見る */
+.scroller { overflow: auto; max-height: 78vh; }
+@media (max-width: 860px) { .scroller { max-height: 50vh; } }
+main.noboard { display: block; max-width: 760px; }
+main.noboard .boardbox { display: none; }
+main.noboard > .card { margin-top: 0; }
+.mine { border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 14px; }
+.mine b { font-variant-numeric: tabular-nums; }
+.pts { font-variant-numeric: tabular-nums; font-weight: 700; }
+.rank { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.rank th, .rank td { padding: 5px 6px; border-bottom: 1px solid var(--line); text-align: start; }
+.rank td.n { text-align: end; }
+.rank tr.me td { background: color-mix(in srgb, var(--gold) 22%, transparent); }
+.sent { color: var(--good); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="https://satou-aaaaa.github.io/carcassonne-research/">← カルカソンヌ入門（トップ）</a><a href="https://satou-aaaaa.github.io/carcassonne-research/learn/quiz.html">次の一手クイズ</a><a href="https://satou-aaaaa.github.io/carcassonne-research/play.html">AIと対戦</a></div>
+  <header>
+    <div>
+      <h1>第1回 カルカソンヌ模試</h1>
+      <div class="sub" id="sub"></div>
+    </div>
+    <nav class="progress" id="progress" aria-label="問題の一覧"></nav>
+  </header>
+  <main id="main">
+    <div class="boardbox">
+      <div class="scroller" id="scroller"><canvas id="board" dir="ltr" aria-label="盤面"></canvas></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <section class="card" id="card"></section>
+  </main>
+  <footer>
+    採点は、AIがその局面で置けるすべての手を1手ずつ読んで見積もった「その手を選んだときの最終的な点差」で行います（正解は対戦ページの「最強」と同じシャラクソンヌでも確かめています）。
+    正解（AIの一番の手と見積もりの差が1点未満）は10点、差が3点未満は5点、6点未満は2点、それより大きい差は0点です。
+    合計90点以上はSランク、70点以上はA、50点以上はB、それ未満はCです。運（タイルの引き）は入らないので、同じ問題を解いた人どうしで腕だけを比べられます。
+    答えと解説は、受付が終わってから公開します。
+  </footer>
+</div>
+<script id="exam-data" type="application/json">{"exam":{"id":"exam1","title":"第1回 カルカソンヌ模試","open":"2026-12-07T18:00:00+09:00","close":"2026-12-14T18:00:00+09:00"},"tiles":[{"id":"bent_road","count":9,"variants":[{"edges":["F","F","R","R"],"pieces":[{"kind":"R","sides":[2,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,2,3,4,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[5,6],"pennant":false,"city_adj":[]}]},{"edges":["R","F","F","R"],"pieces":[{"kind":"R","sides":[0,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[1,2,3,4,5,6],"pennant":false,"city_adj":[]}]},{"edges":["R","R","F","F"],"pieces":[{"kind":"R","sides":[0,1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,3,4,5,6,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[1,2],"pennant":false,"city_adj":[]}]},{"edges":["F","R","R","F"],"pieces":[{"kind":"R","sides":[1,2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,2,5,6,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[3,4],"pennant":false,"city_adj":[]}]}]},{"id":"chapel","count":4,"variants":[{"edges":["F","F","F","F"],"pieces":[{"kind":"F","sides":[],"halves":[0,1,2,3,4,5,6,7],"pennant":false,"city_adj":[]},{"kind":"M","sides":[],"halves":[],"pennant":false,"city_adj":[]}]}]},{"id":"chapel_with_road","count":2,"variants":[{"edges":["R","F","F","F"],"pieces":[{"kind":"R","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,2,3,4,5,6,7],"pennant":false,"city_adj":[]},{"kind":"M","sides":[],"halves":[],"pennant":false,"city_adj":[]}]},{"edges":["F","R","F","F"],"pieces":[{"kind":"R","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,2,3,4,5,6,7],"pennant":false,"city_adj":[]},{"kind":"M","sides":[],"halves":[],"pennant":false,"city_adj":[]}]},{"edges":["F","F","R","F"],"pieces":[{"kind":"R","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,2,3,4,5,6,7],"pennant":false,"city_adj":[]},{"kind":"M","sides":[],"halves":[],"pennant":false,"city_adj":[]}]},{"edges":["F","F","F","R"],"pieces":[{"kind":"R","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,2,3,4,5,6,7],"pennant":false,"city_adj":[]},{"kind":"M","sides":[],"halves":[],"pennant":false,"city_adj":[]}]}]},{"id":"city_bottom_grass","count":3,"variants":[{"edges":["C","C","C","F"],"pieces":[{"kind":"C","sides":[0,1,2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[6,7],"pennant":false,"city_adj":[0]}]},{"edges":["F","C","C","C"],"pieces":[{"kind":"C","sides":[1,2,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1],"pennant":false,"city_adj":[0]}]},{"edges":["C","F","C","C"],"pieces":[{"kind":"C","sides":[0,2,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[2,3],"pennant":false,"city_adj":[0]}]},{"edges":["C","C","F","C"],"pieces":[{"kind":"C","sides":[0,1,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[4,5],"pennant":false,"city_adj":[0]}]}]},{"id":"city_bottom_grass_shield","count":1,"variants":[{"edges":["C","C","C","F"],"pieces":[{"kind":"C","sides":[0,1,2],"halves":[],"pennant":true,"city_adj":[]},{"kind":"F","sides":[],"halves":[6,7],"pennant":false,"city_adj":[0]}]},{"edges":["F","C","C","C"],"pieces":[{"kind":"C","sides":[1,2,3],"halves":[],"pennant":true,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1],"pennant":false,"city_adj":[0]}]},{"edges":["C","F","C","C"],"pieces":[{"kind":"C","sides":[0,2,3],"halves":[],"pennant":true,"city_adj":[]},{"kind":"F","sides":[],"halves":[2,3],"pennant":false,"city_adj":[0]}]},{"edges":["C","C","F","C"],"pieces":[{"kind":"C","sides":[0,1,3],"halves":[],"pennant":true,"city_adj":[]},{"kind":"F","sides":[],"halves":[4,5],"pennant":false,"city_adj":[0]}]}]},{"id":"city_bottom_road","count":1,"variants":[{"edges":["C","C","C","R"],"pieces":[{"kind":"C","sides":[0,1,2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[6],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[7],"pennant":false,"city_adj":[0]}]},{"edges":["R","C","C","C"],"pieces":[{"kind":"C","sides":[1,2,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[1],"pennant":false,"city_adj":[0]}]},{"edges":["C","R","C","C"],"pieces":[{"kind":"C","sides":[0,2,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[2],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[3],"pennant":false,"city_adj":[0]}]},{"edges":["C","C","R","C"],"pieces":[{"kind":"C","sides":[0,1,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[4],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[5],"pennant":false,"city_adj":[0]}]}]},{"id":"city_bottom_road_shield","count":2,"variants":[{"edges":["C","C","C","R"],"pieces":[{"kind":"C","sides":[0,1,2],"halves":[],"pennant":true,"city_adj":[]},{"kind":"R","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[6],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[7],"pennant":false,"city_adj":[0]}]},{"edges":["R","C","C","C"],"pieces":[{"kind":"C","sides":[1,2,3],"halves":[],"pennant":true,"city_adj":[]},{"kind":"R","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[1],"pennant":false,"city_adj":[0]}]},{"edges":["C","R","C","C"],"pieces":[{"kind":"C","sides":[0,2,3],"halves":[],"pennant":true,"city_adj":[]},{"kind":"R","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[2],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[3],"pennant":false,"city_adj":[0]}]},{"edges":["C","C","R","C"],"pieces":[{"kind":"C","sides":[0,1,3],"halves":[],"pennant":true,"city_adj":[]},{"kind":"R","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[4],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[5],"pennant":false,"city_adj":[0]}]}]},{"id":"city_diagonal_top_left_road","count":3,"variants":[{"edges":["C","C","R","R"],"pieces":[{"kind":"C","sides":[0,1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[2,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[4,7],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[5,6],"pennant":false,"city_adj":[]}]},{"edges":["R","C","C","R"],"pieces":[{"kind":"C","sides":[1,2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[0,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[1,6],"pennant":false,"city_adj":[0]}]},{"edges":["R","R","C","C"],"pieces":[{"kind":"C","sides":[2,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[0,1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,3],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[1,2],"pennant":false,"city_adj":[]}]},{"edges":["C","R","R","C"],"pieces":[{"kind":"C","sides":[0,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[1,2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[2,5],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[3,4],"pennant":false,"city_adj":[]}]}]},{"id":"city_diagonal_top_left_shield_road","count":2,"variants":[{"edges":["C","C","R","R"],"pieces":[{"kind":"C","sides":[0,1],"halves":[],"pennant":true,"city_adj":[]},{"kind":"R","sides":[2,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[4,7],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[5,6],"pennant":false,"city_adj":[]}]},{"edges":["R","C","C","R"],"pieces":[{"kind":"C","sides":[1,2],"halves":[],"pennant":true,"city_adj":[]},{"kind":"R","sides":[0,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[1,6],"pennant":false,"city_adj":[0]}]},{"edges":["R","R","C","C"],"pieces":[{"kind":"C","sides":[2,3],"halves":[],"pennant":true,"city_adj":[]},{"kind":"R","sides":[0,1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,3],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[1,2],"pennant":false,"city_adj":[]}]},{"edges":["C","R","R","C"],"pieces":[{"kind":"C","sides":[0,3],"halves":[],"pennant":true,"city_adj":[]},{"kind":"R","sides":[1,2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[2,5],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[3,4],"pennant":false,"city_adj":[]}]}]},{"id":"city_diagonal_top_right","count":3,"variants":[{"edges":["C","C","F","F"],"pieces":[{"kind":"C","sides":[0,1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[4,5,6,7],"pennant":false,"city_adj":[0]}]},{"edges":["F","C","C","F"],"pieces":[{"kind":"C","sides":[1,2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,6,7],"pennant":false,"city_adj":[0]}]},{"edges":["F","F","C","C"],"pieces":[{"kind":"C","sides":[2,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,2,3],"pennant":false,"city_adj":[0]}]},{"edges":["C","F","F","C"],"pieces":[{"kind":"C","sides":[0,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[2,3,4,5],"pennant":false,"city_adj":[0]}]}]},{"id":"city_diagonal_top_right_shield","count":2,"variants":[{"edges":["C","C","F","F"],"pieces":[{"kind":"C","sides":[0,1],"halves":[],"pennant":true,"city_adj":[]},{"kind":"F","sides":[],"halves":[4,5,6,7],"pennant":false,"city_adj":[0]}]},{"edges":["F","C","C","F"],"pieces":[{"kind":"C","sides":[1,2],"halves":[],"pennant":true,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,6,7],"pennant":false,"city_adj":[0]}]},{"edges":["F","F","C","C"],"pieces":[{"kind":"C","sides":[2,3],"halves":[],"pennant":true,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,2,3],"pennant":false,"city_adj":[0]}]},{"edges":["C","F","F","C"],"pieces":[{"kind":"C","sides":[0,3],"halves":[],"pennant":true,"city_adj":[]},{"kind":"F","sides":[],"halves":[2,3,4,5],"pennant":false,"city_adj":[0]}]}]},{"id":"city_left_right","count":3,"variants":[{"edges":["C","F","C","F"],"pieces":[{"kind":"C","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"C","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[2,3,6,7],"pennant":false,"city_adj":[0,1]}]},{"edges":["F","C","F","C"],"pieces":[{"kind":"C","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"C","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,4,5],"pennant":false,"city_adj":[0,1]}]}]},{"id":"city_narrow","count":1,"variants":[{"edges":["C","F","C","F"],"pieces":[{"kind":"C","sides":[0,2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[2,3],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[6,7],"pennant":false,"city_adj":[0]}]},{"edges":["F","C","F","C"],"pieces":[{"kind":"C","sides":[1,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[4,5],"pennant":false,"city_adj":[0]}]}]},{"id":"city_narrow_shield","count":2,"variants":[{"edges":["C","F","C","F"],"pieces":[{"kind":"C","sides":[0,2],"halves":[],"pennant":true,"city_adj":[]},{"kind":"F","sides":[],"halves":[2,3],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[6,7],"pennant":false,"city_adj":[0]}]},{"edges":["F","C","F","C"],"pieces":[{"kind":"C","sides":[1,3],"halves":[],"pennant":true,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[4,5],"pennant":false,"city_adj":[0]}]}]},{"id":"city_top","count":5,"variants":[{"edges":["C","F","F","F"],"pieces":[{"kind":"C","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[2,3,4,5,6,7],"pennant":false,"city_adj":[0]}]},{"edges":["F","C","F","F"],"pieces":[{"kind":"C","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,4,5,6,7],"pennant":false,"city_adj":[0]}]},{"edges":["F","F","C","F"],"pieces":[{"kind":"C","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,2,3,6,7],"pennant":false,"city_adj":[0]}]},{"edges":["F","F","F","C"],"pieces":[{"kind":"C","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,2,3,4,5],"pennant":false,"city_adj":[0]}]}]},{"id":"city_top_crossroads","count":3,"variants":[{"edges":["C","R","R","R"],"pieces":[{"kind":"C","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[2,7],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[3,4],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[5,6],"pennant":false,"city_adj":[]}]},{"edges":["R","C","R","R"],"pieces":[{"kind":"C","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[1,4],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[5,6],"pennant":false,"city_adj":[]}]},{"edges":["R","R","C","R"],"pieces":[{"kind":"C","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[1,2],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[3,6],"pennant":false,"city_adj":[0]}]},{"edges":["R","R","R","C"],"pieces":[{"kind":"C","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,5],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[1,2],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[3,4],"pennant":false,"city_adj":[]}]}]},{"id":"city_top_right","count":2,"variants":[{"edges":["C","C","F","F"],"pieces":[{"kind":"C","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"C","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[4,5,6,7],"pennant":false,"city_adj":[0,1]}]},{"edges":["F","C","C","F"],"pieces":[{"kind":"C","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"C","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,6,7],"pennant":false,"city_adj":[0,1]}]},{"edges":["F","F","C","C"],"pieces":[{"kind":"C","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"C","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,2,3],"pennant":false,"city_adj":[0,1]}]},{"edges":["C","F","F","C"],"pieces":[{"kind":"C","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"C","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[2,3,4,5],"pennant":false,"city_adj":[0,1]}]}]},{"id":"city_top_road_bend_left","count":3,"variants":[{"edges":["C","F","R","R"],"pieces":[{"kind":"C","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[2,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[2,3,4,7],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[5,6],"pennant":false,"city_adj":[]}]},{"edges":["R","C","F","R"],"pieces":[{"kind":"C","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[0,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[1,4,5,6],"pennant":false,"city_adj":[0]}]},{"edges":["R","R","C","F"],"pieces":[{"kind":"C","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[0,1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,3,6,7],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[1,2],"pennant":false,"city_adj":[]}]},{"edges":["F","R","R","C"],"pieces":[{"kind":"C","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[1,2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,2,5],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[3,4],"pennant":false,"city_adj":[]}]}]},{"id":"city_top_road_bend_right","count":3,"variants":[{"edges":["C","R","R","F"],"pieces":[{"kind":"C","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[1,2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[2,5,6,7],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[3,4],"pennant":false,"city_adj":[]}]},{"edges":["F","C","R","R"],"pieces":[{"kind":"C","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[2,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,4,7],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[5,6],"pennant":false,"city_adj":[]}]},{"edges":["R","F","C","R"],"pieces":[{"kind":"C","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[0,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[1,2,3,6],"pennant":false,"city_adj":[0]}]},{"edges":["R","R","F","C"],"pieces":[{"kind":"C","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[0,1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,3,4,5],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[1,2],"pennant":false,"city_adj":[]}]}]},{"id":"city_top_straight_road","count":4,"variants":[{"edges":["C","R","F","R"],"pieces":[{"kind":"C","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[1,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[2,7],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[3,4,5,6],"pennant":false,"city_adj":[]}]},{"edges":["R","C","R","F"],"pieces":[{"kind":"C","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[0,2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,5,6,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[1,4],"pennant":false,"city_adj":[0]}]},{"edges":["F","R","C","R"],"pieces":[{"kind":"C","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[1,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,2,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[3,6],"pennant":false,"city_adj":[0]}]},{"edges":["R","F","R","C"],"pieces":[{"kind":"C","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[0,2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,5],"pennant":false,"city_adj":[0]},{"kind":"F","sides":[],"halves":[1,2,3,4],"pennant":false,"city_adj":[]}]}]},{"id":"crossroads","count":1,"variants":[{"edges":["R","R","R","R"],"pieces":[{"kind":"R","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[1,2],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[3,4],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[5,6],"pennant":false,"city_adj":[]}]}]},{"id":"full_city_with_shield","count":1,"variants":[{"edges":["C","C","C","C"],"pieces":[{"kind":"C","sides":[0,1,2,3],"halves":[],"pennant":true,"city_adj":[]}]}]},{"id":"straight_road","count":8,"variants":[{"edges":["F","R","F","R"],"pieces":[{"kind":"R","sides":[1,3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,2,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[3,4,5,6],"pennant":false,"city_adj":[]}]},{"edges":["R","F","R","F"],"pieces":[{"kind":"R","sides":[0,2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,5,6,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[1,2,3,4],"pennant":false,"city_adj":[]}]}]},{"id":"three_split_road","count":4,"variants":[{"edges":["F","R","R","R"],"pieces":[{"kind":"R","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,1,2,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[3,4],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[5,6],"pennant":false,"city_adj":[]}]},{"edges":["R","F","R","R"],"pieces":[{"kind":"R","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[1,2,3,4],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[5,6],"pennant":false,"city_adj":[]}]},{"edges":["R","R","F","R"],"pieces":[{"kind":"R","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[3],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[1,2],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[3,4,5,6],"pennant":false,"city_adj":[]}]},{"edges":["R","R","R","F"],"pieces":[{"kind":"R","sides":[0],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[1],"halves":[],"pennant":false,"city_adj":[]},{"kind":"R","sides":[2],"halves":[],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[0,5,6,7],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[1,2],"pennant":false,"city_adj":[]},{"kind":"F","sides":[],"halves":[3,4],"pennant":false,"city_adj":[]}]}]}],"puzzles":[{"id":"s278t4","turn":4,"deck_left":67,"player":1,"scores":[0,0],"supply":[5,6],"current":6,"remaining":[9,4,2,3,1,1,1,3,2,3,2,3,1,1,5,3,2,3,3,3,1,1,7,3],"board":[{"x":0,"y":0,"t":19,"v":0},{"x":0,"y":1,"t":13,"v":0},{"x":1,"y":1,"t":23,"v":3},{"x":-1,"y":0,"t":22,"v":0}],"meeples":[{"x":0,"y":1,"piece":0,"player":0},{"x":1,"y":1,"piece":0,"player":1},{"x":-1,"y":0,"piece":0,"player":0}],"moves":[[1,2,3,0],[1,2,3,null],[1,2,3,3],[2,1,0,1],[1,2,3,2],[2,1,0,0],[-2,0,2,0],[0,2,1,1],[2,1,0,null],[0,2,1,null],[2,1,0,3],[2,1,0,2],[0,2,0,1],[0,2,1,2],[-2,0,2,2],[0,2,1,3],[0,2,2,null],[0,2,0,null],[-2,0,2,null],[0,2,2,1],[-2,0,2,3],[0,2,2,2],[0,2,2,3],[0,2,0,2],[0,2,0,3]]},{"id":"s288t9","turn":9,"deck_left":62,"player":0,"scores":[8,0],"supply":[5,3],"current":0,"remaining":[7,4,2,3,1,1,1,3,2,3,2,3,1,2,5,1,1,3,2,2,1,1,7,4],"board":[{"x":0,"y":0,"t":19,"v":0},{"x":0,"y":1,"t":19,"v":2},{"x":1,"y":0,"t":0,"v":0},{"x":-1,"y":1,"t":6,"v":2},{"x":0,"y":2,"t":16,"v":0},{"x":1,"y":2,"t":15,"v":3},{"x":1,"y":-1,"t":18,"v":2},{"x":1,"y":3,"t":15,"v":0},{"x":0,"y":-1,"t":22,"v":0}],"meeples":[{"x":1,"y":0,"piece":0,"player":1},{"x":-1,"y":1,"piece":0,"player":0},{"x":0,"y":2,"piece":0,"player":1},{"x":1,"y":-1,"piece":0,"player":1},{"x":1,"y":3,"piece":0,"player":0},{"x":0,"y":-1,"piece":2,"player":1}],"moves":[[1,1,1,0],[0,-2,3,null],[2,-1,3,null],[2,-1,3,0],[0,-2,3,0],[1,1,1,1],[2,-1,2,null],[2,2,1,0],[0,-2,3,2],[2,3,1,0],[1,1,1,null],[2,0,2,null],[2,2,1,null],[2,2,0,0],[2,-1,3,2],[0,-2,0,null],[2,3,1,null],[2,-1,2,0],[2,0,3,null],[2,2,0,null],[2,3,0,0],[2,-1,2,2],[2,2,1,2],[-1,-1,2,null],[2,0,2,0],[2,3,0,null],[2,3,0,1],[2,3,1,2],[2,0,2,2],[2,3,1,1],[2,0,3,0],[2,2,0,1],[0,-2,0,0],[0,-2,0,2],[-1,-1,3,null],[2,0,3,2],[2,2,0,2],[2,2,1,1],[2,3,0,2],[-1,-1,2,2],[-1,-1,3,1]]},{"id":"s278t14","turn":14,"deck_left":57,"player":1,"scores":[5,2],"supply":[3,3],"current":21,"remaining":[7,3,2,2,1,1,1,3,2,2,2,3,1,1,5,3,1,3,3,2,1,0,6,2],"board":[{"x":0,"y":0,"t":19,"v":0},{"x":0,"y":1,"t":13,"v":0},{"x":1,"y":1,"t":23,"v":3},{"x":-1,"y":0,"t":22,"v":0},{"x":1,"y":2,"t":6,"v":3},{"x":1,"y":0,"t":0,"v":1},{"x":0,"y":2,"t":3,"v":1},{"x":-2,"y":0,"t":23,"v":0},{"x":-1,"y":1,"t":9,"v":3},{"x":-3,"y":0,"t":22,"v":0},{"x":-2,"y":1,"t":16,"v":0},{"x":-4,"y":0,"t":19,"v":0},{"x":-3,"y":1,"t":1,"v":0},{"x":-5,"y":0,"t":0,"v":3}],"meeples":[{"x":0,"y":1,"piece":0,"player":0},{"x":1,"y":2,"piece":0,"player":1},{"x":1,"y":0,"piece":1,"player":0},{"x":-2,"y":0,"piece":2,"player":0},{"x":-1,"y":1,"piece":0,"player":1},{"x":-2,"y":1,"piece":0,"player":1},{"x":-4,"y":0,"piece":0,"player":0},{"x":-3,"y":1,"piece":1,"player":1}],"moves":[[-1,2,0,null],[1,3,0,null],[-2,2,0,null],[2,2,0,null]]},{"id":"s216t18","turn":18,"deck_left":53,"player":1,"scores":[17,17],"supply":[3,3],"current":2,"remaining":[7,1,1,2,1,0,2,3,2,3,2,3,1,1,3,1,1,3,2,3,1,1,7,2],"board":[{"x":0,"y":0,"t":19,"v":0},{"x":1,"y":0,"t":23,"v":0},{"x":2,"y":0,"t":22,"v":0},{"x":-1,"y":0,"t":15,"v":2},{"x":3,"y":0,"t":0,"v":0},{"x":0,"y":1,"t":13,"v":0},{"x":1,"y":1,"t":1,"v":0},{"x":0,"y":2,"t":14,"v":2},{"x":2,"y":1,"t":16,"v":0},{"x":-1,"y":1,"t":23,"v":1},{"x":3,"y":-1,"t":5,"v":1},{"x":3,"y":1,"t":18,"v":3},{"x":2,"y":2,"t":15,"v":2},{"x":0,"y":3,"t":14,"v":0},{"x":1,"y":2,"t":0,"v":2},{"x":0,"y":4,"t":3,"v":2},{"x":0,"y":-1,"t":1,"v":0},{"x":4,"y":0,"t":1,"v":0}],"meeples":[{"x":-1,"y":0,"piece":0,"player":0},{"x":3,"y":0,"piece":1,"player":1},{"x":0,"y":2,"piece":1,"player":0},{"x":3,"y":-1,"piece":0,"player":1},{"x":0,"y":3,"piece":0,"player":0},{"x":1,"y":2,"piece":0,"player":1},{"x":0,"y":-1,"piece":1,"player":1},{"x":4,"y":0,"piece":1,"player":0}],"moves":[[1,3,2,2],[1,4,2,2],[1,3,2,null],[1,-1,0,2],[-1,2,2,2],[-2,0,1,0],[-2,0,1,2],[-1,3,2,2],[-1,3,0,2],[1,-1,0,0],[0,-2,2,2],[0,-2,1,2],[4,1,3,2],[0,-2,3,2],[-1,3,3,2],[-1,2,2,0],[-2,1,1,0],[-2,1,1,2],[1,4,2,null],[0,-2,3,null],[0,-2,1,null],[0,-2,2,null],[-2,0,1,null],[0,-2,2,0],[1,4,2,1],[1,4,0,2],[0,-2,1,0],[-1,3,0,null],[2,3,2,0],[1,4,2,0],[-1,3,2,null],[0,-2,3,0],[0,-2,1,1],[1,4,1,2],[1,-1,0,null],[5,0,0,2],[2,3,2,2],[0,-2,3,1],[-2,0,1,1],[0,-2,2,1],[-2,1,1,null],[-1,3,2,0],[-1,3,3,null],[1,-1,0,1],[-1,2,2,null],[-1,3,3,0],[5,0,2,2],[-1,3,0,0],[1,4,1,null],[1,4,0,null],[4,1,3,0],[4,1,3,null],[5,0,1,2],[2,3,2,null],[5,0,0,null],[1,4,1,0],[1,4,0,0],[5,0,0,0],[-2,1,1,1],[5,0,2,null],[1,4,1,1],[1,4,0,1],[5,0,2,0],[5,0,1,null],[2,3,2,1],[5,0,1,0]]},{"id":"s203t21","turn":21,"deck_left":50,"player":0,"scores":[24,14],"supply":[4,3],"current":1,"remaining":[8,3,1,2,0,1,2,2,1,3,2,1,1,2,3,0,1,3,1,3,1,1,5,3],"board":[{"x":0,"y":0,"t":19,"v":0},{"x":-1,"y":0,"t":22,"v":0},{"x":0,"y":-1,"t":0,"v":3},{"x":0,"y":1,"t":3,"v":0},{"x":1,"y":-1,"t":22,"v":0},{"x":-2,"y":0,"t":15,"v":3},{"x":0,"y":-2,"t":18,"v":2},{"x":1,"y":1,"t":11,"v":1},{"x":-1,"y":-2,"t":15,"v":3},{"x":0,"y":2,"t":7,"v":2},{"x":0,"y":-3,"t":16,"v":3},{"x":1,"y":0,"t":2,"v":3},{"x":-2,"y":1,"t":22,"v":1},{"x":-1,"y":2,"t":14,"v":1},{"x":-1,"y":-3,"t":15,"v":1},{"x":2,"y":1,"t":14,"v":3},{"x":3,"y":1,"t":4,"v":0},{"x":-2,"y":-3,"t":23,"v":2},{"x":-2,"y":-2,"t":18,"v":1},{"x":-3,"y":0,"t":11,"v":1},{"x":3,"y":0,"t":8,"v":0}],"meeples":[{"x":0,"y":-1,"piece":0,"player":1},{"x":1,"y":0,"piece":2,"player":0},{"x":-2,"y":1,"piece":0,"player":1},{"x":2,"y":1,"piece":1,"player":0},{"x":3,"y":1,"piece":0,"player":1},{"x":-2,"y":-2,"piece":1,"player":1},{"x":-3,"y":0,"piece":1,"player":0}],"moves":[[-1,1,0,1],[-3,-1,0,1],[2,2,0,1],[-3,1,0,1],[1,-3,0,1],[1,-2,0,1],[-1,1,0,0],[-1,3,0,1],[-3,-1,0,0],[0,-4,0,1],[1,-3,0,0],[-2,-4,0,1],[0,-4,0,0],[2,2,0,null],[-3,-1,0,null],[-1,1,0,null],[-3,1,0,0],[-3,1,0,null],[1,-3,0,null],[1,-2,0,0],[-1,3,0,0],[-1,3,0,null],[0,-4,0,null],[-2,-4,0,null],[1,-2,0,null],[-2,-4,0,0]]},{"id":"s203t22","turn":22,"deck_left":49,"player":1,"scores":[24,14],"supply":[3,3],"current":2,"remaining":[8,3,0,2,0,1,2,2,1,3,2,1,1,2,3,0,1,3,1,3,1,1,5,3],"board":[{"x":0,"y":0,"t":19,"v":0},{"x":-1,"y":0,"t":22,"v":0},{"x":0,"y":-1,"t":0,"v":3},{"x":0,"y":1,"t":3,"v":0},{"x":1,"y":-1,"t":22,"v":0},{"x":-2,"y":0,"t":15,"v":3},{"x":0,"y":-2,"t":18,"v":2},{"x":1,"y":1,"t":11,"v":1},{"x":-1,"y":-2,"t":15,"v":3},{"x":0,"y":2,"t":7,"v":2},{"x":0,"y":-3,"t":16,"v":3},{"x":1,"y":0,"t":2,"v":3},{"x":-2,"y":1,"t":22,"v":1},{"x":-1,"y":2,"t":14,"v":1},{"x":-1,"y":-3,"t":15,"v":1},{"x":2,"y":1,"t":14,"v":3},{"x":3,"y":1,"t":4,"v":0},{"x":-2,"y":-3,"t":23,"v":2},{"x":-2,"y":-2,"t":18,"v":1},{"x":-3,"y":0,"t":11,"v":1},{"x":3,"y":0,"t":8,"v":0},{"x":-1,"y":1,"t":1,"v":0}],"meeples":[{"x":0,"y":-1,"piece":0,"player":1},{"x":1,"y":0,"piece":2,"player":0},{"x":-2,"y":1,"piece":0,"player":1},{"x":2,"y":1,"piece":1,"player":0},{"x":3,"y":1,"piece":0,"player":1},{"x":-2,"y":-2,"piece":1,"player":1},{"x":-3,"y":0,"piece":1,"player":0},{"x":-1,"y":1,"piece":1,"player":0}],"moves":[[2,-1,3,1],[2,-1,3,null],[-3,-2,1,2],[-1,-1,2,2],[2,-1,3,2],[-3,-2,1,1],[-2,-1,0,1],[-3,-2,1,null],[-2,2,2,1],[1,-2,1,2],[1,2,3,2],[1,-2,2,2],[-2,2,2,2],[-1,-1,2,1],[-3,1,0,2],[-1,-4,0,2],[-2,-4,1,2],[-1,-1,2,0],[-1,-4,0,0],[0,-4,2,2],[1,-3,0,2],[-3,1,3,2],[-3,-1,2,2],[-3,-1,1,2],[2,2,3,2],[1,-3,1,2],[1,-3,0,1],[-2,-4,3,2],[-1,3,0,2],[-3,-1,3,2],[-2,-4,2,2],[0,-4,2,1],[-1,3,1,2],[0,3,2,2],[-2,-1,0,0],[1,-3,2,2],[0,-4,1,2],[0,-4,3,2],[-1,3,3,2],[1,-3,1,1],[-1,-4,0,1],[-1,3,0,1],[1,-3,2,1],[-3,-3,1,0],[-1,3,1,1],[1,2,3,1],[2,2,0,2],[-3,-3,1,2],[2,0,1,2],[2,2,1,2],[-1,3,3,1],[0,-4,1,1],[0,-4,3,1],[1,-2,2,1],[-2,-4,1,null],[1,-3,0,null],[1,-2,1,1],[-3,1,0,1],[0,-4,2,null],[0,3,2,1],[-3,-1,1,1],[-1,-4,0,null],[0,3,2,null],[-3,-1,2,1],[-2,-1,0,2],[3,-1,0,2],[-3,1,3,1],[-1,3,0,null],[-2,2,2,null],[1,-2,2,null],[1,-3,1,null],[-3,1,0,null],[-1,-1,2,null],[-2,-4,3,null],[1,-3,2,null],[0,3,2,0],[-3,-1,2,null],[-3,-1,3,1],[-3,1,3,null],[1,2,3,0],[0,-4,2,0],[-1,3,1,null],[-2,-4,1,0],[-2,-1,0,null],[-1,3,0,0],[1,2,3,null],[2,2,3,null],[-1,3,3,null],[0,-4,3,null],[1,-3,1,0],[0,-4,1,null],[3,-1,0,null],[-3,-1,1,null],[-2,-4,2,null],[1,-2,1,null],[-3,-1,3,null],[-3,1,0,0],[-2,-4,3,0],[1,-2,1,0],[2,2,0,null],[-2,-4,1,1],[1,-3,2,0],[-3,-3,1,null],[-3,-1,3,0],[1,-3,0,0],[2,2,1,null],[-1,3,3,0],[-2,-4,2,0],[-3,1,3,0],[0,-4,1,0],[3,-1,0,0],[0,-4,3,0],[-1,3,1,0],[1,-2,2,0],[-3,-1,2,0],[2,2,3,0],[3,-1,0,1],[-3,-1,1,0],[2,2,0,0],[-2,-4,3,1],[-2,-4,2,1],[2,2,1,0],[-3,-3,1,1],[2,0,1,0],[2,0,1,null]]},{"id":"s245t27","turn":27,"deck_left":44,"player":0,"scores":[0,16],"supply":[0,0],"current":15,"remaining":[7,3,1,2,1,1,1,1,1,1,2,0,1,2,4,2,1,2,2,1,1,1,3,3],"board":[{"x":0,"y":0,"t":19,"v":0},{"x":-1,"y":0,"t":22,"v":0},{"x":-1,"y":-1,"t":2,"v":2},{"x":0,"y":1,"t":6,"v":0},{"x":-2,"y":-1,"t":19,"v":3},{"x":1,"y":0,"t":19,"v":2},{"x":-1,"y":-2,"t":22,"v":1},{"x":-2,"y":0,"t":0,"v":3},{"x":-3,"y":-1,"t":11,"v":1},{"x":-2,"y":-2,"t":22,"v":1},{"x":-4,"y":-1,"t":16,"v":0},{"x":-2,"y":-3,"t":22,"v":1},{"x":-4,"y":0,"t":11,"v":0},{"x":2,"y":0,"t":0,"v":0},{"x":-1,"y":-3,"t":17,"v":2},{"x":-2,"y":-4,"t":22,"v":1},{"x":1,"y":1,"t":3,"v":3},{"x":2,"y":1,"t":11,"v":1},{"x":-1,"y":-4,"t":18,"v":0},{"x":-2,"y":-5,"t":23,"v":1},{"x":0,"y":-3,"t":8,"v":0},{"x":2,"y":-1,"t":7,"v":1},{"x":0,"y":-4,"t":7,"v":1},{"x":-3,"y":0,"t":14,"v":0},{"x":0,"y":-2,"t":9,"v":1},{"x":-3,"y":-2,"t":1,"v":0},{"x":-5,"y":-1,"t":9,"v":2}],"meeples":[{"x":-1,"y":0,"piece":0,"player":0},{"x":-1,"y":-1,"piece":2,"player":1},{"x":0,"y":1,"piece":0,"player":0},{"x":1,"y":0,"piece":0,"player":0},{"x":-1,"y":-2,"piece":0,"player":1},{"x":-2,"y":0,"piece":1,"player":0},{"x":-4,"y":0,"piece":0,"player":1},{"x":2,"y":1,"piece":0,"player":0},{"x":-1,"y":-4,"piece":2,"player":1},{"x":0,"y":-3,"piece":0,"player":1},{"x":2,"y":-1,"piece":0,"player":0},{"x":0,"y":-4,"piece":0,"player":1},{"x":-3,"y":0,"piece":0,"player":0},{"x":-5,"y":-1,"piece":1,"player":1}],"moves":[[1,-1,0,null],[3,1,3,null],[-3,1,2,null],[1,2,2,null],[2,-2,0,null],[3,-1,3,null],[-2,-6,2,null],[-5,-2,0,null],[-6,-1,1,null],[0,2,2,null],[-2,-6,3,null],[-3,-5,3,null],[-2,-6,1,null],[-3,-5,2,null],[-3,-5,0,null],[1,-4,3,null],[1,-3,3,null],[0,-5,0,null],[1,-2,3,null],[-4,1,2,null]]},{"id":"s206t30","turn":30,"deck_left":41,"player":1,"scores":[8,27],"supply":[0,2],"current":0,"remaining":[6,2,1,3,0,1,2,2,0,3,1,2,1,0,3,1,2,1,1,2,1,1,4,1],"board":[{"x":0,"y":0,"t":19,"v":0},{"x":-1,"y":0,"t":22,"v":0},{"x":0,"y":1,"t":14,"v":2},{"x":1,"y":0,"t":17,"v":1},{"x":-2,"y":0,"t":17,"v":3},{"x":-2,"y":-1,"t":8,"v":2},{"x":-1,"y":1,"t":1,"v":0},{"x":1,"y":1,"t":19,"v":1},{"x":-1,"y":2,"t":23,"v":2},{"x":1,"y":2,"t":22,"v":1},{"x":-3,"y":0,"t":8,"v":0},{"x":2,"y":0,"t":13,"v":1},{"x":0,"y":2,"t":2,"v":3},{"x":-1,"y":-1,"t":22,"v":0},{"x":-3,"y":1,"t":11,"v":0},{"x":2,"y":1,"t":13,"v":1},{"x":1,"y":3,"t":0,"v":3},{"x":3,"y":0,"t":15,"v":3},{"x":-1,"y":-2,"t":4,"v":1},{"x":-2,"y":1,"t":1,"v":0},{"x":-2,"y":2,"t":23,"v":2},{"x":0,"y":-1,"t":23,"v":0},{"x":0,"y":3,"t":14,"v":0},{"x":-2,"y":3,"t":0,"v":3},{"x":0,"y":4,"t":15,"v":2},{"x":-2,"y":-2,"t":10,"v":0},{"x":4,"y":0,"t":7,"v":0},{"x":4,"y":-1,"t":22,"v":1},{"x":4,"y":1,"t":18,"v":2},{"x":5,"y":1,"t":18,"v":0}],"meeples":[{"x":-1,"y":0,"piece":0,"player":0},{"x":-2,"y":-1,"piece":0,"player":0},{"x":1,"y":1,"piece":0,"player":0},{"x":-1,"y":2,"piece":5,"player":1},{"x":1,"y":2,"piece":2,"player":0},{"x":0,"y":2,"piece":2,"player":1},{"x":-3,"y":1,"piece":0,"player":1},{"x":3,"y":0,"piece":2,"player":0},{"x":-1,"y":-2,"piece":0,"player":1},{"x":-2,"y":1,"piece":1,"player":0},{"x":0,"y":-1,"piece":1,"player":0},{"x":4,"y":0,"piece":0,"player":1}],"moves":[[-1,3,0,0],[-1,3,0,null],[-1,3,0,2],[2,2,2,null],[5,-1,2,null],[-4,1,0,null],[0,5,3,null],[4,2,3,null],[0,5,3,0],[-4,0,3,null],[2,2,2,0],[-2,-3,0,null],[1,-1,0,0],[-3,-2,1,null],[-4,0,3,1],[2,3,0,null],[4,2,0,null],[-2,4,2,null],[1,-1,0,null],[0,5,0,0],[-4,0,2,null],[-4,1,1,null],[0,5,0,null],[-1,4,2,0],[2,-1,3,null],[2,-1,3,1],[-4,0,2,2],[-1,4,2,null],[4,2,0,1],[4,2,3,2],[-2,4,1,null],[1,4,1,0],[2,-1,0,1],[2,-1,0,null],[5,-1,2,1],[-1,4,2,1],[-3,3,0,null],[1,4,1,null],[-2,-3,0,1],[4,2,3,0],[4,-2,1,null],[4,2,0,0],[-4,0,3,0],[-3,3,1,null],[4,2,3,1],[-3,-2,1,2],[2,2,2,2],[0,5,3,1],[6,1,0,null],[-3,-2,0,null],[3,-1,1,null],[3,-1,1,1],[3,-1,1,0],[-4,0,2,0],[-4,1,0,0],[-2,4,2,1],[-2,-3,0,0],[-2,4,2,0],[-4,0,3,2],[-4,1,0,2],[-4,1,1,0],[4,-2,2,null],[-2,-3,0,2],[5,-1,2,2],[6,1,0,1],[-3,-2,1,0],[-2,-3,3,null],[-2,4,1,0],[-2,4,1,2],[0,5,3,2],[-3,-2,1,1],[0,5,0,1],[-4,0,2,1],[-2,4,2,2],[5,-1,2,0],[4,-2,1,2],[6,1,1,null],[4,2,0,2],[-4,1,1,1],[6,1,0,0],[-2,4,1,1],[1,-1,0,2],[-3,3,0,1],[0,5,0,2],[2,-1,0,0],[2,-1,3,0],[-3,3,1,0],[-3,-2,0,0],[2,-1,3,2],[-3,-2,0,1],[1,4,1,1],[-2,-3,3,1],[-3,3,0,0],[2,-1,0,2],[-3,3,1,2],[-3,3,0,2],[6,1,1,1],[-1,4,2,2],[4,-2,1,1],[6,1,1,0],[-3,-2,0,2],[3,-1,1,2],[4,-2,2,2],[-3,3,1,1],[2,3,1,null],[4,-2,2,1],[-2,-3,3,0],[-1,4,3,null],[6,1,0,2],[-2,-3,3,2],[-1,4,3,2],[-1,4,3,0],[6,1,1,2],[5,-1,3,null],[-1,4,3,1],[5,-1,3,1],[5,-1,3,0],[5,-1,3,2]]},{"id":"s307t60","turn":60,"deck_left":11,"player":1,"scores":[17,28],"supply":[0,0],"current":14,"remaining":[1,0,0,0,0,0,0,1,0,0,0,0,1,1,1,1,0,0,0,1,0,0,4,0],"board":[{"x":0,"y":0,"t":19,"v":0},{"x":0,"y":1,"t":18,"v":2},{"x":0,"y":-1,"t":3,"v":1},{"x":-1,"y":0,"t":0,"v":2},{"x":1,"y":1,"t":9,"v":0},{"x":-2,"y":0,"t":10,"v":3},{"x":1,"y":2,"t":3,"v":0},{"x":-2,"y":1,"t":11,"v":0},{"x":-3,"y":1,"t":9,"v":2},{"x":-2,"y":-1,"t":1,"v":0},{"x":1,"y":3,"t":14,"v":2},{"x":-1,"y":1,"t":0,"v":3},{"x":-1,"y":2,"t":4,"v":3},{"x":-1,"y":3,"t":8,"v":1},{"x":-3,"y":2,"t":1,"v":0},{"x":-1,"y":4,"t":15,"v":0},{"x":-2,"y":3,"t":18,"v":0},{"x":-1,"y":5,"t":19,"v":2},{"x":0,"y":4,"t":23,"v":2},{"x":1,"y":0,"t":2,"v":3},{"x":2,"y":2,"t":11,"v":1},{"x":-2,"y":5,"t":7,"v":2},{"x":2,"y":1,"t":14,"v":3},{"x":-3,"y":5,"t":17,"v":1},{"x":3,"y":2,"t":16,"v":3},{"x":-3,"y":4,"t":0,"v":3},{"x":-2,"y":6,"t":22,"v":1},{"x":2,"y":3,"t":0,"v":2},{"x":0,"y":5,"t":0,"v":0},{"x":-2,"y":-2,"t":10,"v":1},{"x":3,"y":3,"t":19,"v":2},{"x":-3,"y":-2,"t":23,"v":1},{"x":-2,"y":-3,"t":17,"v":0},{"x":-1,"y":-2,"t":6,"v":3},{"x":-4,"y":1,"t":13,"v":1},{"x":2,"y":0,"t":0,"v":3},{"x":-5,"y":1,"t":11,"v":1},{"x":-1,"y":6,"t":1,"v":0},{"x":0,"y":-2,"t":8,"v":3},{"x":-1,"y":7,"t":1,"v":0},{"x":-4,"y":2,"t":14,"v":3},{"x":2,"y":-1,"t":22,"v":1},{"x":-4,"y":3,"t":3,"v":3},{"x":-3,"y":0,"t":6,"v":3},{"x":-2,"y":7,"t":0,"v":0},{"x":1,"y":-2,"t":22,"v":0},{"x":-3,"y":7,"t":18,"v":3},{"x":-4,"y":7,"t":15,"v":1},{"x":-3,"y":8,"t":23,"v":3},{"x":-4,"y":-2,"t":5,"v":2},{"x":-1,"y":-1,"t":16,"v":1},{"x":0,"y":3,"t":9,"v":2},{"x":4,"y":2,"t":17,"v":2},{"x":-3,"y":-1,"t":22,"v":1},{"x":-5,"y":-2,"t":21,"v":0},{"x":-3,"y":9,"t":0,"v":3},{"x":4,"y":3,"t":7,"v":0},{"x":-5,"y":7,"t":23,"v":3},{"x":0,"y":7,"t":2,"v":1},{"x":5,"y":2,"t":20,"v":0}],"meeples":[{"x":0,"y":-1,"piece":0,"player":1},{"x":-1,"y":0,"piece":0,"player":0},{"x":-2,"y":0,"piece":0,"player":0},{"x":-2,"y":1,"piece":0,"player":0},{"x":-3,"y":1,"piece":0,"player":1},{"x":-1,"y":1,"piece":1,"player":0},{"x":-1,"y":3,"piece":0,"player":0},{"x":-3,"y":2,"piece":1,"player":1},{"x":-2,"y":3,"piece":0,"player":1},{"x":1,"y":0,"piece":2,"player":0},{"x":2,"y":1,"piece":1,"player":1},{"x":-2,"y":-3,"piece":0,"player":1},{"x":4,"y":2,"piece":2,"player":1},{"x":-3,"y":9,"piece":1,"player":0}],"moves":[[1,-1,3,null],[-5,2,1,null],[4,1,0,null],[-4,0,1,null],[-5,0,1,null],[0,8,0,null],[3,1,2,null],[3,4,3,null],[-4,4,2,null],[-1,8,3,null],[1,5,1,null],[3,-1,2,null],[-6,7,2,null],[-5,0,3,null],[0,8,3,null],[1,-3,2,null],[1,5,0,null],[1,5,2,null],[3,4,1,null],[-4,9,2,null],[3,-1,0,null],[-5,-1,2,null],[-4,-3,0,null],[3,-1,1,null],[-5,0,2,null],[-1,8,0,null],[-6,1,1,null],[-6,7,3,null],[-4,-1,2,null],[-1,8,1,null],[-6,-2,1,null],[0,6,1,null],[0,8,1,null],[1,-3,1,null],[-6,7,0,null],[-5,-3,0,null],[-5,3,1,null],[3,4,0,null],[1,-3,3,null],[4,4,2,null],[3,1,1,null],[-4,9,3,null],[-3,10,1,null],[-4,9,0,null],[-3,10,0,null],[-3,10,3,null]]},{"id":"s320t61","turn":61,"deck_left":10,"player":0,"scores":[50,57],"supply":[0,1],"current":11,"remaining":[1,1,1,0,0,0,0,0,0,0,0,1,0,0,1,0,1,0,1,1,1,0,1,0],"board":[{"x":0,"y":0,"t":19,"v":0},{"x":0,"y":1,"t":3,"v":2},{"x":-1,"y":0,"t":15,"v":3},{"x":1,"y":0,"t":23,"v":1},{"x":1,"y":-1,"t":22,"v":1},{"x":-1,"y":1,"t":8,"v":0},{"x":-2,"y":0,"t":13,"v":1},{"x":-1,"y":2,"t":11,"v":0},{"x":1,"y":-2,"t":0,"v":2},{"x":-2,"y":-1,"t":9,"v":2},{"x":-3,"y":0,"t":15,"v":1},{"x":0,"y":-1,"t":1,"v":0},{"x":-3,"y":1,"t":22,"v":1},{"x":-2,"y":1,"t":0,"v":2},{"x":-4,"y":1,"t":14,"v":3},{"x":-2,"y":2,"t":22,"v":1},{"x":-3,"y":2,"t":0,"v":0},{"x":-3,"y":-1,"t":7,"v":1},{"x":-4,"y":2,"t":0,"v":2},{"x":-2,"y":3,"t":22,"v":1},{"x":-4,"y":3,"t":5,"v":3},{"x":-2,"y":4,"t":0,"v":0},{"x":2,"y":-2,"t":6,"v":0},{"x":0,"y":2,"t":13,"v":0},{"x":-3,"y":3,"t":14,"v":3},{"x":0,"y":3,"t":19,"v":2},{"x":-5,"y":1,"t":16,"v":1},{"x":-2,"y":5,"t":9,"v":0},{"x":-5,"y":0,"t":6,"v":2},{"x":-3,"y":4,"t":2,"v":1},{"x":-4,"y":4,"t":4,"v":2},{"x":-4,"y":0,"t":22,"v":0},{"x":-5,"y":-1,"t":8,"v":3},{"x":-6,"y":1,"t":0,"v":0},{"x":-6,"y":0,"t":17,"v":1},{"x":2,"y":0,"t":0,"v":3},{"x":-6,"y":-1,"t":9,"v":1},{"x":-1,"y":5,"t":7,"v":3},{"x":-6,"y":-2,"t":18,"v":0},{"x":-3,"y":-2,"t":3,"v":2},{"x":-5,"y":2,"t":1,"v":0},{"x":-1,"y":6,"t":14,"v":2},{"x":1,"y":1,"t":23,"v":3},{"x":-1,"y":-1,"t":22,"v":1},{"x":-1,"y":4,"t":0,"v":2},{"x":-4,"y":-1,"t":23,"v":0},{"x":-5,"y":-2,"t":18,"v":2},{"x":-1,"y":-2,"t":22,"v":1},{"x":3,"y":-2,"t":21,"v":0},{"x":-2,"y":6,"t":10,"v":2},{"x":-3,"y":5,"t":1,"v":0},{"x":-3,"y":6,"t":10,"v":0},{"x":-6,"y":-3,"t":23,"v":3},{"x":-3,"y":7,"t":12,"v":0},{"x":-4,"y":5,"t":3,"v":2},{"x":-3,"y":8,"t":19,"v":2},{"x":-4,"y":6,"t":14,"v":2},{"x":-1,"y":-3,"t":7,"v":2},{"x":-5,"y":-3,"t":17,"v":0},{"x":-2,"y":-3,"t":17,"v":1},{"x":1,"y":3,"t":15,"v":0}],"meeples":[{"x":-1,"y":2,"piece":0,"player":0},{"x":-2,"y":-1,"piece":0,"player":0},{"x":-3,"y":0,"piece":5,"player":1},{"x":0,"y":-1,"piece":1,"player":0},{"x":-4,"y":3,"piece":0,"player":1},{"x":2,"y":-2,"piece":0,"player":1},{"x":0,"y":2,"piece":2,"player":0},{"x":-6,"y":1,"piece":1,"player":0},{"x":-5,"y":2,"piece":1,"player":1},{"x":-1,"y":-2,"piece":0,"player":0},{"x":-6,"y":-3,"piece":3,"player":1},{"x":-1,"y":-3,"piece":0,"player":0},{"x":1,"y":3,"piece":6,"player":1}],"moves":[[-1,-4,0,null],[1,4,0,null],[-7,-1,0,null],[-4,-3,0,null],[-1,7,1,null],[-7,-2,0,null],[4,-2,1,null],[0,6,0,null],[-3,9,1,null],[2,-3,0,null],[-5,5,1,null],[-5,4,1,null],[3,-3,0,null],[-5,3,1,null],[-2,-4,1,null],[3,-1,0,null],[1,-3,1,null],[-5,6,0,null],[-7,-3,0,null]]}],"results":null,"form":{"url":"https://docs.google.com/forms/d/e/1FAIpQLSfZixr0hMZhERUfykLg2zzthjyV0UrvDEyDDdj4xGwbG28ydQ/viewform","entry":"entry.1648260257"},"grades":[[90,"S"],[70,"A"],[50,"B"],[0,"C"]],"ng_en":["fuck","fucker","fucking","shit","bitch","cunt","nigger","nigga","faggot","porn","rape","hitler","nazi"],"ng_ja":["死ね","殺す","ちんこ","ちんぽ","まんこ","セックス","レイプ","きちがい","キチガイ"]}</script>
+<script>/* web/tile_art.js を scripts/exam.py が埋め込む */
+// タイルの絵と形（対戦ページとクイズで共通）。
+// 形（都市の輪郭・城壁の線・曲がり道・ミープルの位置）もここだけで決め、各ページはこれを使う。
+// 見た目を変えるときは scripts/board_svg.py（解説ページの図）も同じ色・形に合わせる（tests/test_tile_art.py が確かめる）。
+//
+// 見やすさの決まり（2026-11 利用者の声「2辺の都市が見づらい」から）:
+// - 1つにつながった都市は大きく（隣り合う2辺なら角をふくらませる）、別々の都市は細い弧にして間に草原を見せる。
+// - ただし同じタイルに道があるときは、隣り合う2辺の都市を角へ引っこめ、道との間の草原を太く見せる（城壁が道に触れると草原が切れて見える）。
+// - 城壁は草原との境だけに描く（タイルの継ぎ目に壁を描かない＝隣のタイルとつながった都市が1つに見える）。
+// - 小さい画面（スマホ36px）でも潰れないよう、細かい模様は描かず、道は太く濃く、修道院は大きく。
+(function (root) {
+  "use strict";
+  const COL = {
+    fieldHi: "#9fcf78", fieldLo: "#78ad5a",
+    roadEdge: "#5e4a2e", road: "#fbf0d0", hub: "#c9b07a",
+    wall: "#5a3a22", wallStone: "#c9b9a0", cityHi: "#f3cf8e", cityLo: "#e2a865", shade: "rgba(95,55,25,.16)",
+    shield: "#2f5fb5", shieldMark: "#ffd75e",
+    garden: "#b4dd8f", chapel: "#f3ead6", roof: "#b8463a", border: "rgba(30,25,10,.3)",
+  };
+
+  // ---------- 形（一辺1の座標） ----------
+  const EM = [[.5,0],[1,.5],[.5,1],[0,.5]];            // 辺の中点 N,E,S,W
+  const CORNER = [[0,0],[1,0],[1,1],[0,1]];           // 辺 s は CORNER[s] → CORNER[s+1]
+
+  // P→Q の3次ベジェを17点に（制御点は P→Q の 44.5%・55.5% の位置を n の向きに h ずらす）
+  function bend(P, Q, h, n) {
+    const d = [Q[0]-P[0], Q[1]-P[1]];
+    const c1 = [P[0] + d[0]*.445 + n[0]*h, P[1] + d[1]*.445 + n[1]*h];
+    const c2 = [P[0] + d[0]*.555 + n[0]*h, P[1] + d[1]*.555 + n[1]*h];
+    const pts = [];
+    for (let i = 0; i <= 16; i++) {
+      const t = i/16, u = 1 - t, a = u*u*u, b = 3*u*u*t, c = 3*u*t*t, e = t*t*t;
+      pts.push([a*P[0] + b*c1[0] + c*c2[0] + e*Q[0], a*P[1] + b*c1[1] + c*c2[1] + e*Q[1]]);
+    }
+    return pts;
+  }
+
+  // 都市1つの輪郭（多角形1つの配列で返す）。shape.walls = 草原との境の線（城壁を描く所）。withRoad = 同じタイルに道がある
+  function cityShapes(sides, withRoad) {
+    const S = new Set(sides), n = sides.length;
+    if (n >= 4) { const p = CORNER.map(q => q.slice()); p.walls = []; return [p]; }
+    const start = sides.find(s => !S.has((s + 3) % 4));
+    const poly = [CORNER[start]], walls = [];
+    let s = start, done = 0;
+    while (done < 4) {
+      if (S.has(s)) { poly.push(CORNER[(s + 1) % 4]); s = (s + 1) % 4; done++; continue; }
+      let e = s, gap = 0;
+      while (!S.has(e)) { e = (e + 1) % 4; gap++; }   // 草原の辺 s..e-1
+      const P = CORNER[s], Q = CORNER[e];
+      let v, h;
+      if (gap === 2) { const k = CORNER[(e + 1) % 4]; v = [k[0]-.5, k[1]-.5]; h = withRoad ? .12 : -.13; }  // 隣り合う2辺: 道がなければ草原の側へふくらませて大きく、道があれば角へ引っこめる
+      else { v = [.5 - (P[0]+Q[0])/2, .5 - (P[1]+Q[1])/2]; h = gap === 3 ? .373 : (n === 3 ? .33 : .27); }
+      const L = Math.hypot(v[0], v[1]), w = bend(P, Q, h, [v[0]/L, v[1]/L]);
+      walls.push(w);
+      for (const q of w.slice(1)) poly.push(q);
+      s = e; done += gap;
+    }
+    poly.pop();  // 最後の点は始点と同じ
+    poly.walls = walls;
+    return [poly];
+  }
+
+  // 都市のミープルの位置（盾は shieldAnchor で角に寄せる。隣り合う2辺はミープルを中心寄りにして角の盾を空ける）
+  function cityAnchor(sides, withRoad) {
+    const n = sides.length;
+    if (n === 1) return [[.5,.13],[.87,.5],[.5,.87],[.13,.5]][sides[0]];
+    if (n >= 4 || (n === 2 && Math.abs(sides[0] - sides[1]) === 2)) return [.5, .5];
+    if (n === 2) { const k = [0,1,2,3].find(c => sides.includes(c) && sides.includes((c + 3) % 4)); const f = withRoad ? .36 : .32; return [.5 + (CORNER[k][0]-.5)*f, .5 + (CORNER[k][1]-.5)*f]; }
+    const miss = [0,1,2,3].find(c => !sides.includes(c)), e = EM[miss];
+    return [.5 - (e[0]-.5)*.2, .5 - (e[1]-.5)*.2];
+  }
+
+  // 盾の位置: ミープル（cityAnchor）と重ならないよう、都市の中の角に寄せる（2026-12 satou「ミープルが乗ると盾が見えない」）
+  function shieldAnchor(sides, withRoad) {
+    const n = sides.length, corner = c => [c[0] < .5 ? .13 : .87, c[1] < .5 ? .135 : .84];
+    if (n >= 4) return corner(CORNER[0]);
+    if (n === 3) { const miss = [0,1,2,3].find(c => !sides.includes(c)); return corner(CORNER[(miss + 2) % 4]); }
+    if (n === 2 && Math.abs(sides[0] - sides[1]) !== 2) return corner(CORNER[[0,1,2,3].find(c => sides.includes(c) && sides.includes((c + 3) % 4))]);
+    if (n === 2) { const e = EM[sides[0]]; return [.5 + (e[0] - .5)*.7, .5 + (e[1] - .5)*.7]; }
+    return cityAnchor(sides, withRoad);
+  }
+
+  // 道の線（点の並び）。曲がり道はなめらかな弧、まっすぐな道は中心を通る、行き止まり（3本以上）は中心の手前で止める
+  function roadLine(sides, nroads) {
+    const a = EM[sides[0]];
+    if (sides.length >= 2) {
+      const b = EM[sides[1]];
+      if ((sides[0] + sides[1]) % 2 === 0) return [a, [.5,.5], b];
+      const pts = [];
+      for (let i = 0; i <= 12; i++) { const t = i/12, u = 1 - t; pts.push([u*u*a[0] + 2*u*t*.5 + t*t*b[0], u*u*a[1] + 2*u*t*.5 + t*t*b[1]]); }
+      return pts;
+    }
+    const f = nroads >= 3 ? .78 : 1;
+    return [a, [a[0] + (.5 - a[0])*f, a[1] + (.5 - a[1])*f]];
+  }
+
+  // ---------- 絵 ----------
+  function line(g, pts, S, close) { pts.forEach((q, i) => i ? g.lineTo(q[0]*S, q[1]*S) : g.moveTo(q[0]*S, q[1]*S)); if (close) g.closePath(); }
+
+  // 盾の大きさ（タイルの一辺に対する割合）。2026-12 satou「紋章が見やすいように大きく」で .085 → .1
+  const SHIELD_R = .1;
+  // タイル（左上 x0, y0・一辺 S）の盾をすべて描く。盤ではミープルを置いたタイルだけ、ミープルの上にもう一度描く（駒に隠れても盾が見える）
+  function shields(g, x0, y0, S, vr) {
+    const withRoad = vr.pieces.some(p => p.kind === "R");
+    for (const ct of vr.pieces) if (ct.kind === "C" && ct.pennant) { const [ax, ay] = shieldAnchor(ct.sides, withRoad); shield(g, x0 + ax*S, y0 + ay*S, S*SHIELD_R); }
+  }
+  function shield(g, ax, ay, r) {
+    g.beginPath(); g.moveTo(ax - r, ay - r*1.1); g.lineTo(ax + r, ay - r*1.1); g.lineTo(ax + r, ay + .2*r);
+    g.quadraticCurveTo(ax + r, ay + r*.9, ax, ay + r*1.35); g.quadraticCurveTo(ax - r, ay + r*.9, ax - r, ay + .2*r); g.closePath();
+    g.fillStyle = COL.shield; g.fill(); g.strokeStyle = "#fff"; g.lineWidth = r*.22; g.stroke();
+    g.strokeStyle = COL.shieldMark; g.lineWidth = r*.32; g.beginPath();
+    g.moveTo(ax, ay - r*.75); g.lineTo(ax, ay + r*.95); g.moveTo(ax - r*.65, ay - r*.15); g.lineTo(ax + r*.65, ay - r*.15); g.stroke();
+  }
+
+  // g: S×S の 2D コンテキスト。vr: タイルの向き（pieces）
+  function paint(g, S, vr) {
+    const roads = vr.pieces.filter(p => p.kind === "R"), cities = vr.pieces.filter(p => p.kind === "C");
+
+    // 草原: やわらかいグラデーション（細かい模様は小さい画面で潰れるので描かない）
+    const fg = g.createRadialGradient(S*.4, S*.35, S*.1, S*.5, S*.5, S*.8);
+    fg.addColorStop(0, COL.fieldHi); fg.addColorStop(1, COL.fieldLo);
+    g.fillStyle = fg; g.fillRect(0, 0, S, S);
+
+    // 道: 濃いふち＋明るい中身
+    g.lineCap = "butt"; g.lineJoin = "round";
+    for (const [w, col] of [[.23, COL.roadEdge], [.16, COL.road]]) {
+      g.strokeStyle = col; g.lineWidth = S*w;
+      for (const r of roads) { g.beginPath(); line(g, roadLine(r.sides, roads.length), S); g.stroke(); }
+    }
+    if (roads.length >= 3) {
+      g.fillStyle = COL.roadEdge; g.beginPath(); g.arc(S/2, S/2, S*.1, 0, 7); g.fill();
+      g.fillStyle = COL.hub; g.beginPath(); g.arc(S/2, S/2, S*.066, 0, 7); g.fill();
+    }
+
+    // 都市: 明るい色＋城壁の内側にうすい影＋草原との境だけに太い城壁
+    for (const ct of cities) {
+      for (const sh of cityShapes(ct.sides, roads.length > 0)) {
+        const cg = g.createLinearGradient(0, 0, S, S);
+        cg.addColorStop(0, COL.cityHi); cg.addColorStop(1, COL.cityLo);
+        g.save(); g.beginPath(); line(g, sh, S, true); g.fillStyle = cg; g.fill(); g.clip();
+        g.strokeStyle = COL.shade; g.lineJoin = "round";
+        for (const w of [.2, .12]) { g.lineWidth = S*w; for (const wl of sh.walls) { g.beginPath(); line(g, wl, S); g.stroke(); } }
+        g.restore();
+        g.lineJoin = "round"; g.lineCap = "butt";
+        for (const [w, col, dash] of [[.075, COL.wall], [.035, COL.wallStone], [.035, COL.wall, [S*.03, S*.03]]]) {
+          g.strokeStyle = col; g.lineWidth = S*w; g.setLineDash(dash || []);
+          for (const wl of sh.walls) { g.beginPath(); line(g, wl, S); g.stroke(); }
+        }
+        g.setLineDash([]);
+      }
+    }
+    shields(g, 0, 0, S, vr);
+
+    // 修道院: 明るい庭＋白い礼拝堂（赤い屋根・十字・扉）。小さい画面でも分かるよう大きめ
+    if (vr.pieces.some(p => p.kind === "M")) {
+      const k = 1.3, T = (x, y) => [S*(.5 + (x - .5)*k), S*(.5 + (y - .5)*k)];
+      g.fillStyle = COL.garden; g.beginPath(); g.arc(S*.5, S*.5, S*.2*k, 0, 7); g.fill();
+      g.fillStyle = "rgba(0,0,0,.18)"; g.fillRect(...T(.39, .49), S*.27*k, S*.2*k);
+      g.fillStyle = COL.chapel; g.fillRect(...T(.37, .46), S*.26*k, S*.2*k);
+      g.fillStyle = COL.roof; g.beginPath(); g.moveTo(...T(.33, .47)); g.lineTo(...T(.5, .31)); g.lineTo(...T(.67, .47)); g.closePath(); g.fill();
+      const [dx, dy] = T(.5, .57);
+      g.fillStyle = COL.wall; g.beginPath(); g.moveTo(...T(.47, .66)); g.lineTo(...T(.47, .57)); g.arc(dx, dy, S*.03*k, Math.PI, 0); g.lineTo(...T(.53, .66)); g.fill();
+      g.strokeStyle = COL.wall; g.lineWidth = S*.012*k; g.lineCap = "round";
+      g.beginPath(); g.moveTo(...T(.5, .31)); g.lineTo(...T(.5, .23)); g.moveTo(...T(.465, .26)); g.lineTo(...T(.535, .26)); g.stroke();
+    }
+
+    // タイルの境にうすい線（盤上でタイル1枚ずつが数えられる）
+    g.strokeStyle = COL.border; g.lineWidth = S*.016; g.strokeRect(S*.008, S*.008, S*.984, S*.984);
+  }
+
+
+  // ---------- ミープル（対戦ページ・クイズ・解説の図・シェア画像で共通） ----------
+  // 形は 100×104 の枠。実物の駒を斜め上から見た絵にする（2026-12 satou「実際のミープルを置いているように、斜めから見た見え方に」）:
+  // - 立っている駒（都市・道・修道院）: 正面の面をそのまま見せ、厚み（頭・腕の上の面と右の側面）を右上の奥へ。
+  // - 寝ている農民（草原）: 頭を左にして地面に横たえ、上の面を手前へ倒して縦につぶし、厚みは下へ見せる。
+  // - 実物の駒は厚みが幅の半分以上あるので、厚みははっきり描く。足もとに地面の影。白い縁は側面ごと外側に。
+  // scripts/board_svg.py の meeple_svg も同じ数値（tests/test_tile_art.py が meepleSvg と文字列で比べる）。
+  const MEEPLE_D = "M50 4C60 4 66 12 66 21C66 27 63 31 60 34L90 44C97 46 99 52 96 58C93 63 88 63 82 61L68 57L82 92C84 97 80 100 75 100L58 100L50 82L42 100L25 100C20 100 16 97 18 92L32 57L18 61C12 63 7 63 4 58C1 52 3 46 10 44L40 34C37 31 34 27 34 21C34 12 40 4 50 4Z";
+  const MEEPLE = {
+    // 枠の座標 (u, v) → 画面 (a u + c v, b u + d v)（size/100 倍）と、厚み（画面上の奥へのずれ、size に対する割合）
+    // shadow: 足もとの影の中心 (x, y) と半径 (rx, ry)。light: 正面の面のグラデーションの向き（枠の座標で、明るい側→暗い側。画面の左上が明るい）
+    stand: { m: [1, 0, 0, .9], depth: [.11, -.15], shadow: [.06, .45, .42, .1], light: [10, 0, 90, 100] },
+    lie: { m: [0, -.74, 1, 0], depth: [0, .1], shadow: [.02, .33, .5, .11], light: [95, 10, 5, 100] },
+    layers: 10,          // 側面を何枚重ねて塗るか
+    side: -.4,           // 側面の暗さ（色を黒へ寄せる割合）
+    top: [.3, 0, -.15],  // 正面（上）の面のグラデーション（左上→右下、白へ+・黒へ-）
+    rim: .5,             // 正面の面のふちの明るさ
+  };
+  // 色を白（t>0）・黒（t<0）へ寄せる。#rgb・#rrggbb 以外はそのまま返す
+  function mix(col, t) {
+    let h = String(col).trim();
+    if (/^#[0-9a-f]{3}$/i.test(h)) h = "#" + h.slice(1).split("").map(c => c + c).join("");
+    if (!/^#[0-9a-f]{6}$/i.test(h)) return col;
+    const n = parseInt(h.slice(1), 16);
+    const o = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(t >= 0 ? v + (255 - v) * t : v * (1 + t)));
+    return "#" + o.map(v => v.toString(16).padStart(2, "0")).join("");
+  }
+  // (x, y) を中心に大きさ size（px）のミープル: 正面の面の変換行列 [a, b, c, d, e, f] と、厚みの枠内でのずれ [ux, uy]
+  function meepleGeom(x, y, size, lying) {
+    const P = lying ? MEEPLE.lie : MEEPLE.stand, k = size / 100, [a, b, c, d] = P.m.map(v => v * k);
+    const dx = P.depth[0] * size, dy = P.depth[1] * size;
+    const e = x - dx / 2 - (a * 50 + c * 52), f = y - dy / 2 - (b * 50 + d * 52);
+    const det = a * d - b * c;
+    return { m: [a, b, c, d, e, f], unit: [(d * dx - c * dy) / det, (a * dy - b * dx) / det], P, k };
+  }
+  let meeplePath = null;
+  // canvas の g に描く
+  function meeple(g, x, y, size, col, lying, alpha = 1) {
+    if (!meeplePath) meeplePath = new Path2D(MEEPLE_D);
+    const G = meepleGeom(x, y, size, lying), [ux, uy] = G.unit, N = MEEPLE.layers, [sx, sy, rx, ry] = G.P.shadow;
+    g.save(); g.globalAlpha *= alpha;
+    const base = g.getTransform();
+    // 地面の影
+    g.fillStyle = "rgba(0,0,0,.28)"; g.beginPath(); g.ellipse(x + sx * size, y + sy * size, rx * size, ry * size, 0, 0, 7); g.fill();
+    g.setTransform(base.multiply(new DOMMatrix(G.m)));
+    const put = i => g.setTransform(base.multiply(new DOMMatrix(G.m)).translate(ux * i / N, uy * i / N));
+    // 白い縁（厚みごと外側に）
+    g.strokeStyle = "#fff"; g.lineJoin = "round"; g.lineWidth = Math.min(20, 3.2 / G.k);
+    put(N); g.stroke(meeplePath); put(0); g.stroke(meeplePath);
+    // 厚み（奥から手前へ重ねる）
+    g.fillStyle = mix(col, MEEPLE.side);
+    for (let i = N; i >= 1; i--) { put(i); g.fill(meeplePath); }
+    // 正面（上）の面
+    put(0);
+    const gr = g.createLinearGradient(...G.P.light), [t0, t1, t2] = MEEPLE.top;
+    gr.addColorStop(0, mix(col, t0)); gr.addColorStop(.55, mix(col, t1)); gr.addColorStop(1, mix(col, t2));
+    g.fillStyle = gr; g.fill(meeplePath);
+    g.strokeStyle = mix(col, MEEPLE.rim); g.lineWidth = Math.min(4, 1.1 / G.k); g.globalAlpha *= .8; g.stroke(meeplePath);
+    g.restore();
+  }
+  // 数を小数3桁までの短い文字列に（Python 側の _num と同じ）
+  const num = v => { const t = v.toFixed(3).replace(/\.?0+$/, ""); return t === "-0" || t === "" ? "0" : t; };
+  // 同じ絵の SVG（<g> 1つ）。解説ページの図（board_svg.py の meeple_svg）と同じ文字列になる。uid はページ内で重ならない番号
+  function meepleSvg(x, y, size, col, lying, uid) {
+    const G = meepleGeom(x, y, size, lying), [ux, uy] = G.unit, N = MEEPLE.layers, [t0, t1, t2] = MEEPLE.top, [sx, sy, rx, ry] = G.P.shadow;
+    const use = (i, attr) => `<use href="#mp${uid}"${i ? ` transform="translate(${num(ux * i / N)} ${num(uy * i / N)})"` : ""} ${attr}/>`;
+    const edge = `fill="none" stroke="#fff" stroke-width="${num(Math.min(20, 3.2 / G.k))}" stroke-linejoin="round"`;
+    let s = `<g class="meeple"><ellipse cx="${num(x + sx * size)}" cy="${num(y + sy * size)}" rx="${num(rx * size)}" ry="${num(ry * size)}" fill="#000" fill-opacity=".28"/>`
+      + `<g transform="matrix(${G.m.map(num).join(" ")})">`
+      + `<defs><path id="mp${uid}" d="${MEEPLE_D}"/><linearGradient id="mg${uid}" gradientUnits="userSpaceOnUse" x1="${G.P.light[0]}" y1="${G.P.light[1]}" x2="${G.P.light[2]}" y2="${G.P.light[3]}">`
+      + `<stop offset="0" stop-color="${mix(col, t0)}"/><stop offset=".55" stop-color="${mix(col, t1)}"/><stop offset="1" stop-color="${mix(col, t2)}"/></linearGradient></defs>`;
+    s += use(N, edge) + use(0, edge);
+    for (let i = N; i >= 1; i--) s += use(i, `fill="${mix(col, MEEPLE.side)}"`);
+    s += use(0, `fill="url(#mg${uid})" stroke="${mix(col, MEEPLE.rim)}" stroke-opacity=".8" stroke-width="${num(Math.min(4, 1.1 / G.k))}"`);
+    return s + "</g></g>";
+  }
+
+  const hasRoad = vr => vr.pieces.some(p => p.kind === "R");
+  root.TileArt = { paint, COL, EM, cityShapes, cityAnchor, shieldAnchor, roadLine, hasRoad, SHIELD_R, shields, MEEPLE_D, MEEPLE, mix, meeple, meepleSvg };
+})(typeof self !== "undefined" ? self : this);
+</script>
+<script>
+"use strict";
+const DATA = JSON.parse(document.getElementById("exam-data").textContent);
+const LIB = DATA.tiles, PUZ = DATA.puzzles, EX = DATA.exam, RES = DATA.results;  // RES は締め切って採点した後だけ
+const grade = pts => DATA.grades.find(([lim]) => pts >= lim)[1];  // 合計点のランク（scripts/exam.py の GRADES）
+const $ = id => document.getElementById(id);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const KIND_JA = {C: "都市", R: "道", F: "草原", M: "修道院"};
+const narrow = () => matchMedia("(max-width: 860px)").matches;
+const KEY = "cc_exam_" + EX.id;
+const st = {answers: {}, sent: false, client: ""};
+try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+if (!st.client) st.client = Math.random().toString(36).slice(2, 12);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const answers = st.answers;  // {問題の id: 手の文字列 "x,y,向き,断片|n"}
+const moveKey = m => m.map(v => v === null ? "n" : v).join(",");
+const keyMove = k => k.split(",").map(v => v === "n" ? null : +v);
+
+// ---------- タイル描画（web/play.html と同じ描き方） ----------
+const EM = [[.5,0],[1,.5],[.5,1],[0,.5]];
+const HP = [[.25,0],[.75,0],[1,.25],[1,.75],[.75,1],[.25,1],[0,.75],[0,.25]];
+// 都市の形・ミープルの位置・道の線は tile_art.js（絵と同じ形を使う）
+const cityShapes = TileArt.cityShapes;
+function anchorOf(p, variant) {
+  if (p.kind === "M") return [.5, .5];
+  if (p.kind === "C") return TileArt.cityAnchor(p.sides, TileArt.hasRoad(variant));
+  if (p.kind === "R") {
+    if (p.sides.length >= 2) {
+      const pts = p.sides.map(s => EM[s]);
+      const m = [pts.reduce((a,q)=>a+q[0],0)/pts.length, pts.reduce((a,q)=>a+q[1],0)/pts.length];
+      return [m[0]*.5 + .25, m[1]*.5 + .25];
+    }
+    const e = EM[p.sides[0]]; return [e[0] + (.5-e[0])*.6, e[1] + (.5-e[1])*.6];
+  }
+  const pts = p.halves.map(h => HP[h]);
+  const c = [pts.reduce((a,q)=>a+q[0],0)/pts.length, pts.reduce((a,q)=>a+q[1],0)/pts.length];
+  return [c[0] + (.5-c[0])*.3, c[1] + (.5-c[1])*.3];
+}
+const anchorCache = new Map();
+function anchors(t, v) {
+  const key = t + ":" + v;
+  if (anchorCache.has(key)) return anchorCache.get(key);
+  const vr = LIB[t].variants[v], res = vr.pieces.map(p => anchorOf(p, vr));
+  const dist = (a, b) => Math.hypot(a[0]-b[0], a[1]-b[1]);
+  vr.pieces.forEach((p, i) => {
+    if (p.kind !== "F") return;
+    const others = res.filter((_, j) => j !== i);
+    if (others.every(o => dist(o, res[i]) > .2)) return;
+    let best = res[i], bs = -1;
+    for (const h of p.halves) {
+      const c = [HP[h][0] + (.5-HP[h][0])*.2, HP[h][1] + (.5-HP[h][1])*.2];
+      const sc = Math.min(...others.map(o => dist(o, c)));
+      if (sc > bs) { bs = sc; best = c; }
+    }
+    res[i] = best;
+  });
+  anchorCache.set(key, res); return res;
+}
+const tileCache = new Map();
+function tileCanvas(t, v) {
+  const key = t + ":" + v;
+  if (tileCache.has(key)) return tileCache.get(key);
+  // 256px で描く（拡大・高解像度の画面でもにじまない）。絵柄は tile_art.js
+  const S = 256, c = document.createElement("canvas"); c.width = c.height = S;
+  const vr = LIB[t].variants[v];
+  TileArt.paint(c.getContext("2d"), S, vr);
+  tileCache.set(key, c); return c;
+}
+// ミープルは対戦ページと同じ立体の絵（tile_art.js）。草原の農民は横に寝かせて描く（ボードゲームの慣習）
+function meeple(g, x, y, r, col, ghost, lying) { TileArt.meeple(g, x, y, r * 2.7, col, lying, ghost ? .85 : 1); }
+// 選択肢のサムネイル（タイル＋ミープル）
+function optThumb(P, o, size) {
+  const c = document.createElement("canvas"); c.width = c.height = size * 2;
+  const g = c.getContext("2d"), [, , v, piece] = o.move;
+  g.drawImage(tileCanvas(P.current, v), 0, 0, size*2, size*2);
+  if (piece !== null) { const [ax, ay] = anchors(P.current, v)[piece]; meeple(g, ax*size*2, ay*size*2, size*.2, seatColor(P.player), false, isField(P.current, v, piece)); TileArt.shields(g, 0, 0, size*2, LIB[P.current].variants[v]); }
+  return c;
+}
+const isField = (t, v, pi) => LIB[t].variants[v].pieces[pi].kind === "F";
+const seatColor = p => css(p === 0 ? "--p0" : "--p1");
+
+
+
+// ---------- 盤面（置ける手は DATA の moves。対戦ページと同じく、タイルを置いて回し、確定してからミープル） ----------
+const cv = $("board"), ctx = cv.getContext("2d");
+let idx = -1, geo = null;
+// 置いている途中の手: x, y, v（向き）, piece（undefined はまだ選んでいない、null は置かない）, step 1=タイル 2=ミープル
+let cur = null, view = null;  // view: 結果発表で盤に出す手 {move, color}
+function bounds(cells) {
+  const xs = cells.map(c => c[0]), ys = cells.map(c => c[1]);
+  return {x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys)};
+}
+const cellsOf = P => { const m = new Map(); for (const mv of P.moves) { const k = mv[0] + "," + mv[1]; if (!m.has(k)) m.set(k, []); if (!m.get(k).includes(mv[2])) m.get(k).push(mv[2]); } return m; };
+const piecesOf = (P, x, y, v) => P.moves.filter(m => m[0] === x && m[1] === y && m[2] === v).map(m => m[3]);
+function draw() {
+  const P = PUZ[idx]; if (!P) return;
+  const cells = [...cellsOf(P).keys()].map(k => k.split(",").map(Number));
+  const e = bounds(P.board.map(b => [b.x, b.y]).concat(cells)), nx = e.x1 - e.x0 + 1.4, ny = e.y1 - e.y0 + 1.4;
+  cv.style.width = cv.style.height = cv.style.maxWidth = cv.style.maxHeight = "";
+  cv.style.aspectRatio = `${Math.max(.8, Math.min(1.5, nx / ny))}`;
+  const r = cv.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+  let W = r.width, H = r.height, s = Math.min(W / nx, H / ny, 110);
+  const MIN = 44, big = narrow() && s < MIN;
+  if (big) {  // 指で押せる大きさにして、はみ出した分は盤の枠の中でずらして見る
+    s = MIN; W = Math.max(r.width, nx * s); H = ny * s;
+    Object.assign(cv.style, {width: W + "px", height: H + "px", maxWidth: "none", maxHeight: "none", aspectRatio: "auto"});
+  }
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+  const ox = W/2 - (e.x0 + e.x1 + 1) * s / 2, oy = H/2 + (e.y0 + e.y1) * s / 2 - s/2;
+  geo = {s, ox, oy, big};
+  const L = x => ox + x*s, T = y => oy - y*s;
+  for (const b of P.board) ctx.drawImage(tileCanvas(b.t, b.v), L(b.x), T(b.y), s, s);
+  for (const m of P.meeples) {
+    const b = P.board.find(q => q.x === m.x && q.y === m.y), [ax, ay] = anchors(b.t, b.v)[m.piece];
+    meeple(ctx, L(m.x) + ax*s, T(m.y) + ay*s, s*.1, seatColor(m.player), false, isField(b.t, b.v, m.piece));
+    TileArt.shields(ctx, L(m.x), T(m.y), s, LIB[b.t].variants[b.v]);
+  }
+  const shown = view ? {x: view.move[0], y: view.move[1], v: view.move[2], piece: view.move[3], step: 3} : cur;
+  if (!view) for (const [x, y] of cells) {
+    if (shown && shown.x === x && shown.y === y) continue;
+    ctx.fillStyle = "rgba(255,255,255,.55)"; ctx.fillRect(L(x)+3, T(y)+3, s-6, s-6);
+    ctx.strokeStyle = "#26342a"; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+    ctx.strokeRect(L(x)+3, T(y)+3, s-6, s-6); ctx.setLineDash([]);
+  }
+  if (shown) {
+    const {x, y, v} = shown;
+    ctx.drawImage(tileCanvas(P.current, v), L(x), T(y), s, s);
+    ctx.strokeStyle = view ? view.color : css("--gold"); ctx.lineWidth = 3; ctx.strokeRect(L(x)+1.5, T(y)+1.5, s-3, s-3);
+    if (shown.step === 2) {  // ミープルを置ける場所に点
+      piecesOf(P, x, y, v).forEach(pc => {
+        if (pc === null || pc === shown.piece) return;
+        const [ax, ay] = anchors(P.current, v)[pc];
+        ctx.beginPath(); ctx.arc(L(x) + ax*s, T(y) + ay*s, s*.07, 0, 7);
+        ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.fill(); ctx.strokeStyle = seatColor(P.player); ctx.lineWidth = 2.5; ctx.stroke();
+      });
+    }
+    if (shown.piece !== undefined && shown.piece !== null) {
+      const [ax, ay] = anchors(P.current, v)[shown.piece];
+      meeple(ctx, L(x) + ax*s, T(y) + ay*s, s*.11, seatColor(P.player), shown.step === 2, isField(P.current, v, shown.piece));
+      TileArt.shields(ctx, L(x), T(y), s, LIB[P.current].variants[v]);
+    }
+  }
+  $("legend").textContent = view ? view.label : !cur ? (big ? "点線のマスに置けます（盤は指でずらせます）" : "点線のマスに置けます") : cur.step === 1 ? "同じマスをもう一度押すと回ります" : "丸い点を押すとミープルを置きます";
+}
+cv.addEventListener("click", ev => {
+  const P = PUZ[idx]; if (!P || !geo || view || locked()) return;
+  const r = cv.getBoundingClientRect(), px = ev.clientX - r.left, py = ev.clientY - r.top;
+  const fx = (px - geo.ox) / geo.s, fy = (geo.oy - py) / geo.s + 1, x = Math.floor(fx), y = Math.floor(fy);
+  if (cur && cur.step === 2) {  // 置いたタイルの上ならミープルの場所を選ぶ
+    if (x !== cur.x || y !== cur.y) return;
+    let best = null, bd = .2;
+    for (const pc of piecesOf(P, cur.x, cur.y, cur.v)) {
+      if (pc === null) continue;
+      const [ax, ay] = anchors(P.current, cur.v)[pc], d = Math.hypot(fx - x - ax, (1 - (fy - y)) - ay);
+      if (d < bd) { bd = d; best = pc; }
+    }
+    if (best !== null) choosePiece(cur.piece === best ? undefined : best);
+    return;
+  }
+  const vs = cellsOf(P).get(x + "," + y); if (!vs) return;
+  if (cur && cur.x === x && cur.y === y) cur.v = vs[(vs.indexOf(cur.v) + 1) % vs.length];
+  else cur = {x, y, v: vs[0], piece: undefined, step: 1};
+  draw(); renderActions();
+});
+function rotate() { const P = PUZ[idx]; if (!cur) return; const vs = cellsOf(P).get(cur.x + "," + cur.y); cur.v = vs[(vs.indexOf(cur.v) + 1) % vs.length]; draw(); renderActions(); }
+function choosePiece(pc) { cur.piece = pc; draw(); renderActions(); }
+
+// ---------- 模試の画面 ----------
+const NOW = Date.now(), OPEN = Date.parse(EX.open), CLOSE = Date.parse(EX.close);
+const phase = RES ? "results" : NOW < OPEN ? "before" : NOW < CLOSE ? "open" : "closed";
+const fmtDate = t => new Date(t).toLocaleString("ja-JP", {timeZone: "Asia/Tokyo", month: "numeric", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit"});
+// 局面の段階（手数で分ける: 15手目まで序盤、40手目まで中盤、それより後は終盤）
+const stage = P => P.turn <= 15 ? "序盤" : P.turn <= 40 ? "中盤" : "終盤";
+const stageCount = ["序盤", "中盤", "終盤"].map(g => [g, PUZ.filter(p => stage(p) === g).length]).filter(([, n]) => n);
+$("sub").innerHTML = `受付 <span class="period">${fmtDate(OPEN)} 〜 ${fmtDate(CLOSE)}</span>（日本時間）・${stageCount.map(([g, n]) => `${g}${n}問`).join("・")}・100点満点`;
+const HANDLE_KEY = "cc_handle", HANDLE_MAX = 16, NG_EN = DATA.ng_en, NG_JA = DATA.ng_ja;
+function cleanHandle(raw) {
+  let s = String(raw || "").normalize("NFKC").replace(/[\p{C}]/gu, c => /[ \t\n]/.test(c) ? c : "");
+  s = s.replace(/[<>&"'`]/g, "").replace(/\s+/g, " ").trim();
+  return Array.from(s).slice(0, HANDLE_MAX).join("").trim();
+}
+// 使えない名前なら理由の種類（"pii" メール・URL・電話番号・@、"ng" 不適切な言葉）。対戦ページと同じ決まり
+function handleProblem(s) {
+  if (!s) return "";
+  if (s.includes("@") || /(https?:|www\.|\.(com|net|org|jp|io|me|co|info|xyz)\b|:\/\/)/i.test(s) || /\d[\d\- ]{6,}\d/.test(s)) return "pii";
+  const words = s.toLowerCase().match(/[a-z]+/g) || [];
+  if (words.some(w => NG_EN.includes(w)) || NG_JA.some(w => s.includes(w))) return "ng";
+  return "";
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"})[c]);
+// 同じ種類の場所が2つ以上ある（草原が2つなど）ときは、タイルの中の位置（上・右下など）を添えて見分ける
+function pieceName(P, v, pc) {
+  if (pc === null) return "ミープルは置かない";
+  const ps = LIB[P.current].variants[v].pieces, kind = ps[pc].kind, name = `${KIND_JA[kind]}にミープル`;
+  if (ps.filter(q => q.kind === kind).length < 2) return name;
+  const [ax, ay] = anchors(P.current, v)[pc];
+  const h = ax < .38 ? "左" : ax > .62 ? "右" : "", w = ay < .38 ? "上" : ay > .62 ? "下" : "";
+  return `${name}（${w + h || "まん中"}）`;
+}
+const locked = () => st.sent || phase !== "open";
+const nAnswered = () => PUZ.filter(p => answers[p.id] !== undefined).length;
+const scoreOf = (P, k) => (P.scores_of || {})[k] || {points: 0, loss: null, share: 0};
+const myPoints = p => answers[p.id] === undefined ? 0 : scoreOf(p, answers[p.id]).points;
+function clearBoard() { ctx.clearRect(0, 0, cv.width, cv.height); $("legend").textContent = ""; }
+
+function renderCover() {
+  clearBoard();
+  const me = RES && RES.ranking.find(r => r.client === st.client);
+  let body = "";
+  if (phase === "before") body = `<p>受付は <b>${fmtDate(OPEN)}</b> からです。始まったらこのページで受験できます。</p>`;
+  else if (phase === "open" && st.sent) body = `<p class="sent">答えを送りました。ありがとうございます！</p><p>結果発表（全国順位・答え・解説）は受付が終わった <b>${fmtDate(CLOSE)}</b> のあとです。このページをもう一度開いてください。</p>`;
+  else if (phase === "closed") body = `<p>受付は終わりました。いま採点しています。結果発表まで少しお待ちください。</p>`;
+  else if (phase === "results") body = `<p>結果発表です。受験者 <b>${RES.count}人</b>・平均 <b>${RES.mean}点</b>${me ? `・あなたは <b>${me.points}点・${me.grade}ランク（${me.rank}位）</b>` : ""}。</p>
+    <p class="note">ランクの人数: ${Object.entries(RES.grades).map(([g, n]) => `${g} ${n}人`).join("・")}</p>`;
+  $("card").innerHTML = `<div class="eyebrow">${phase === "results" ? "結果発表" : "受験のきまり"}</div>
+    <h2>${esc(EX.title)}</h2>${body}
+    <ul class="rules">
+      <li>${stageCount.map(([g, n]) => `${g}${n}問`).join("・")}の${PUZ.length}問。AIと対戦するときと同じように、引いたタイルを置いて回し、ミープルを置いて答えます。</li>
+      <li>AIの一番の手と同じ（見積もりの差が1点未満）なら正解で10点。惜しい手は5点・2点の部分点。100点満点で、S・A・B・Cのランクが付きます。</li>
+      <li>運（タイルの引き）は入りません。全員が同じ問題なので、腕だけで比べられます。</li>
+      <li>受験は1回だけ。送るまでは答えを直せます。時間制限はありません。</li>
+      <li>答えと解説・全国順位は、受付が終わってから公開します。</li>
+    </ul>
+    <div class="row">${phase === "open" && !st.sent ? `<button class="btn primary" id="btnStart">${nAnswered() ? "続きから解く" : "受験をはじめる"}</button>` : ""}
+      ${phase === "results" ? `<button class="btn primary" id="btnStart">答えと解説を見る</button><a class="btn" href="#rank">全国順位</a>` : ""}
+      ${phase === "open" && st.sent ? `<button class="btn" id="btnStart">自分の答えを見る</button>` : ""}</div>
+    ${phase === "results" ? rankHtml() : ""}`;
+  const b = $("btnStart");
+  if (b) b.onclick = () => go(Math.max(0, phase === "open" && !st.sent ? PUZ.findIndex(p => answers[p.id] === undefined) : 0));
+}
+function rankHtml() {
+  const rows = RES.ranking.slice(0, 100).map(r => `<tr class="${r.client === st.client ? "me" : ""}"><td class="n">${r.rank}</td><td>${r.name ? esc(r.name) : "（匿名）"}</td><td class="n">${r.points}点</td><td>${r.grade}</td></tr>`).join("");
+  return `<h2 id="rank">全国順位</h2><p class="note">同じ点数は同じ順位です。名前を入れずに送った人は（匿名）。上位100人まで表示しています。</p>
+    <table class="rank"><thead><tr><th>順位</th><th>名前</th><th>点数</th><th>ランク</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+function render() {
+  renderProgress();
+  $("main").classList.toggle("noboard", !PUZ[idx]);  // 表紙とまとめでは盤を出さない
+  if (idx < 0) return renderCover();
+  const P = PUZ[idx], card = $("card");
+  if (!P) return renderSummary();
+  const me = P.player, op = 1 - me, show = phase === "results";
+  document.documentElement.style.setProperty("--me", seatColor(me));
+  document.documentElement.style.setProperty("--op", seatColor(op));
+  const colorJa = p => p === 0 ? "赤" : "青";
+  card.innerHTML = `
+    <div class="eyebrow"><span class="lvl${stage(P) === "終盤" ? " end" : stage(P) === "序盤" ? " easy" : ""}">${stage(P)}</span>問題 ${idx + 1} / ${PUZ.length} ・ 第${P.turn}手 ・ 山札の残り ${P.deck_left}枚</div>
+    ${show ? `<h2>${esc(P.title)}</h2>` : ""}
+    <p class="prompt"><b>あなたは${colorJa(me)}です。引いたタイルをどこに置き、ミープルをどうしますか？</b></p>
+    <div class="situ">
+      <canvas id="curTile" width="152" height="152" aria-label="引いたタイル"></canvas>
+      <div class="who me">あなた（${colorJa(me)}）<b>${P.scores[me]}点</b>手持ちミープル ${P.supply[me]}</div>
+      <div class="who op">相手（${colorJa(op)}）<b>${P.scores[op]}点</b>手持ちミープル ${P.supply[op]}</div>
+    </div>
+    <div id="step"></div>
+    <div id="after"></div>
+    <div class="row" id="actions"></div>
+    <details><summary>山札に残っているタイル（公開情報）</summary><div id="remain"></div></details>`;
+  $("curTile").getContext("2d").drawImage(tileCanvas(P.current, cur && cur.v || 0), 0, 0, 152, 152);
+  const rem = $("remain");
+  LIB.forEach((t, i) => {
+    const d = document.createElement("div"); if (!P.remaining[i]) d.className = "zero";
+    const c = document.createElement("canvas"); c.width = c.height = 64; c.getContext("2d").drawImage(tileCanvas(i, 0), 0, 0, 64, 64);
+    d.append(c, document.createTextNode("×" + P.remaining[i])); rem.appendChild(d);
+  });
+  renderActions();
+}
+function describe(P, mv) { return `${pieceName(P, mv[2], mv[3])}`; }
+function renderActions() {
+  const P = PUZ[idx]; if (!P) return;
+  const act = $("actions"), step = $("step"), after = $("after");
+  const nextLbl = idx + 1 < PUZ.length ? "次の問題へ" : "まとめへ";
+  if (phase === "results") {
+    const k = answers[P.id], mine = k !== undefined ? scoreOf(P, k) : null, best = P.best;
+    const ok = mine && mine.points === 10;
+    step.innerHTML = `<div class="steps">${k !== undefined ? `<button class="btn" id="vMine">あなたの手</button>` : ""}<button class="btn" id="vBest">AIの答え（正解）</button></div>
+      <div class="mine">${k !== undefined ? `あなたの手: ${describe(P, keyMove(k))} → <b>${mine.points}点</b>${mine.loss ? `（AIの答えより約${mine.loss.toFixed(1)}点の損）` : ""}<br>` : "この問題は答えていません。<br>"}
+      AIの答え: ${describe(P, best)}（選んだ人 ${scoreOf(P, moveKey(best)).share}%）</div>`;
+    after.innerHTML = `<div class="explain"><div class="verdict ${ok ? "ok" : "ng"}">${k === undefined ? "未回答" : ok ? "正解！" : "不正解"}</div>${P.explain.map(p => `<p>${esc(p)}</p>`).join("")}${P.lesson ? `<p class="lesson">${esc(P.lesson)}</p>` : ""}</div>`;
+    const showMove = (mv, color, label) => { view = {move: mv, color, label}; draw(); };
+    if ($("vMine")) $("vMine").onclick = () => showMove(keyMove(k), css("--gold"), "あなたの手");
+    $("vBest").onclick = () => showMove(best, css("--good"), "AIの答え（正解）");
+    if (!view) showMove(best, css("--good"), "AIの答え（正解）");
+    act.innerHTML = `<button class="btn primary" id="btnNext">${nextLbl}</button>`;
+    $("btnNext").onclick = () => go(idx + 1);
+    return;
+  }
+  if (locked()) {
+    const k = answers[P.id];
+    if (k !== undefined && !view) { view = {move: keyMove(k), color: css("--gold"), label: "あなたの答え"}; draw(); }
+    step.innerHTML = `<p class="stepnote">${k !== undefined ? `あなたの答え: ${describe(P, keyMove(k))}` : "この問題は答えていません。"}</p>`;
+    act.innerHTML = `<button class="btn primary" id="btnNext">${nextLbl}</button><span class="note">${st.sent ? "答えはもう送りました。結果発表をお待ちください。" : "受付の時間外です。"}</span>`;
+    $("btnNext").onclick = () => go(idx + 1);
+    return;
+  }
+  const done = answers[P.id] !== undefined;
+  if (!cur) {
+    step.innerHTML = `<p class="stepnote"><b>1. タイルを置く</b> 点線のマスを押すと置けます。同じマスをもう一度押すと回ります。${done ? `<br>答え済み: ${describe(P, keyMove(answers[P.id]))}（置き直すと答えを直せます）` : ""}</p>`;
+    act.innerHTML = "";
+  } else if (cur.step === 1) {
+    step.innerHTML = `<p class="stepnote"><b>1. タイルを置く</b> 向きを決めたら「タイルを確定」。別のマスを押すと置き場所を変えられます。</p>`;
+    act.innerHTML = `<button class="btn" id="btnRot">↻ 回す</button><button class="btn primary" id="btnTile">タイルを確定</button><button class="btn" id="btnCancel">やめる</button>`;
+    $("btnRot").onclick = rotate;
+    $("btnTile").onclick = () => { cur.step = 2; cur.piece = undefined; draw(); renderActions(); };
+    $("btnCancel").onclick = () => { cur = null; draw(); renderActions(); };
+  } else {
+    const ps = piecesOf(P, cur.x, cur.y, cur.v);
+    step.innerHTML = `<p class="stepnote"><b>2. ミープル</b> 盤の丸い点か、下のボタンで選びます。</p>
+      <div class="pieces">${ps.map(pc => `<button class="btn${cur.piece === pc ? " sel" : ""}" data-pc="${pc}">${pieceName(P, cur.v, pc)}</button>`).join("")}</div>`;
+    step.querySelectorAll(".pieces button").forEach(b => b.onclick = () => choosePiece(b.dataset.pc === "null" ? null : +b.dataset.pc));
+    act.innerHTML = `<button class="btn primary" id="btnGo" ${cur.piece === undefined ? "disabled" : ""}>この手で答える</button><button class="btn" id="btnBack">タイルを置き直す</button>`;
+    $("btnGo").onclick = decide;
+    $("btnBack").onclick = () => { cur.step = 1; cur.piece = undefined; draw(); renderActions(); };
+  }
+  $("curTile") && $("curTile").getContext("2d").drawImage(tileCanvas(P.current, cur ? cur.v : 0), 0, 0, 152, 152);
+}
+function decide() {
+  const P = PUZ[idx]; if (!P || !cur || cur.step !== 2 || cur.piece === undefined || locked()) return;
+  answers[P.id] = moveKey([cur.x, cur.y, cur.v, cur.piece]); save();
+  // 次に答えていない問題へ（後ろを先に探し、無ければ前から）。全部答えたらまとめへ
+  const order = PUZ.map((_, i) => (idx + 1 + i) % PUZ.length), next = order.find(i => answers[PUZ[i].id] === undefined);
+  go(next === undefined ? PUZ.length : next);
+}
+function renderSummary() {
+  clearBoard();
+  const left = PUZ.length - nAnswered();
+  const cells = PUZ.map((p, i) => {
+    const a = answers[p.id], pts = myPoints(p);
+    const cls = a === undefined ? "miss" : phase === "results" && pts === 10 ? "ok" : "";
+    return `<button type="button" data-i="${i}" class="${cls}">問題${i + 1}<br>${a === undefined ? "未回答" : phase === "results" ? `${pts}点` : "答え済み"}</button>`;
+  }).join("");
+  let body;
+  if (phase === "results") {
+    const total = PUZ.reduce((s, p) => s + myPoints(p), 0), me = RES.ranking.find(r => r.client === st.client);
+    const right = PUZ.filter(p => myPoints(p) === 10).length;
+    body = `<div class="final"><div class="eyebrow">${nAnswered() ? "あなたの成績" : "答えと解説"}</div>${nAnswered() ? `<div class="big">${total}点・${grade(total)}ランク</div><p>正解 ${right} / ${PUZ.length}問</p>` : ""}
+      <p>${me ? `全国 ${RES.count}人中 <b>${me.rank}位</b>。` : ""}平均 ${RES.mean}点。</p></div>`;
+  } else if (locked()) {
+    body = `<p class="sent">${st.sent ? "答えを送りました。結果発表をお待ちください。" : "受付の時間外です。"}</p>`;
+  } else {
+    const name = cleanHandle(localStorage.getItem(HANDLE_KEY) || "");
+    body = `<p>${left ? `まだ答えていない問題が <b>${left}問</b> あります（未回答は0点）。` : "全部答えました。送る前に見直せます。"}</p>
+      <label class="field">ハンドルネーム（任意・${HANDLE_MAX}文字まで）
+        <input id="examName" maxlength="${HANDLE_MAX * 2}" autocomplete="nickname" value="${esc(name)}" placeholder="空欄なら（匿名）">
+        <span class="note" id="examNameNote">全国順位に名前と点数が載ります。本名・メールアドレス・SNSのIDは入れないでください。</span></label>
+      <div class="row"><button class="btn primary" id="btnSend">規約に同意して送る（アカウント不要）</button></div>
+      <p class="note">Google フォームが開くので、そこで「送信」を押してください。送れるのは1回だけです。答えはAIの研究にも使います（<a href="https://satou-aaaaa.github.io/carcassonne-research/terms.html">規約</a>）。</p>`;
+  }
+  $("card").innerHTML = `<div class="eyebrow">まとめ</div><h2>${esc(EX.title)}</h2>${body}<div class="sumlist">${cells}</div>
+    ${phase === "results" ? rankHtml() : ""}`;
+  $("card").querySelectorAll(".sumlist button").forEach(b => b.onclick = () => go(+b.dataset.i));
+  const inp = $("examName");
+  if (inp) inp.oninput = () => {
+    const bad = handleProblem(cleanHandle(inp.value)), note = $("examNameNote");
+    note.classList.toggle("bad", !!bad);
+    note.textContent = bad === "pii" ? "メールアドレス・URL・電話番号・@ を含む名前は使えません。このままだと匿名で送ります。"
+      : bad === "ng" ? "この名前は使えません。このままだと匿名で送ります。"
+      : "全国順位に名前と点数が載ります。本名・メールアドレス・SNSのIDは入れないでください。";
+  };
+  const send = $("btnSend");
+  if (send) send.onclick = () => {
+    const raw = cleanHandle(inp.value), name = handleProblem(raw) ? "" : raw;
+    try { localStorage.setItem(HANDLE_KEY, raw); } catch (e) {}
+    const body = JSON.stringify({exam: EX.id, client: st.client, name, answers});
+    window.open(`${DATA.form.url}?usp=pp_url&${DATA.form.entry}=${encodeURIComponent(body)}`, "_blank", "noopener");
+    st.sent = true; save(); render();
+  };
+}
+function renderProgress() {
+  const nav = $("progress"); nav.innerHTML = "";
+  if (idx < 0 && phase !== "results" && !nAnswered()) return;
+  PUZ.forEach((p, i) => {
+    const b = document.createElement("button"); b.textContent = i + 1; b.type = "button";
+    b.setAttribute("aria-label", `問題${i + 1}`);
+    if (answers[p.id] !== undefined) b.className = phase === "results" ? (myPoints(p) === 10 ? "ok" : myPoints(p) ? "" : "ng") : "ans";
+    if (i === idx) b.classList.add("cur");
+    b.onclick = () => go(i); nav.appendChild(b);
+  });
+  const s = document.createElement("button"); s.type = "button"; s.textContent = "✓"; s.setAttribute("aria-label", "まとめ");
+  if (idx === PUZ.length) s.classList.add("cur");
+  s.onclick = () => go(PUZ.length); nav.appendChild(s);
+}
+function go(i) {
+  idx = i; cur = null; view = null;
+  render();
+  if (PUZ[idx]) {  // 盤がはみ出すときは、置けるマスのまん中が見えるようにずらす
+    draw();
+    const sc = $("scroller"), P = PUZ[idx], cs = P.moves.map(m => [m[0], m[1]]);
+    const b = bounds(cs), cx = geo.ox + ((b.x0 + b.x1 + 1) / 2) * geo.s, cy = geo.oy - ((b.y0 + b.y1 - 1) / 2) * geo.s;
+    sc.scrollLeft = cx - sc.clientWidth / 2; sc.scrollTop = cy - sc.clientHeight / 2;
+  }
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+window.addEventListener("resize", () => { if (PUZ[idx]) draw(); });
+document.addEventListener("keydown", ev => {
+  if (ev.ctrlKey || ev.metaKey || ev.altKey || /INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)) return;
+  const k = ev.key.toUpperCase();
+  if (k === "ARROWLEFT" && idx > 0) go(idx - 1);
+  else if (k === "ARROWRIGHT" && idx < PUZ.length) go(idx + 1);
+  else if (k === "R" && cur && cur.step === 1) rotate();
+  else return;
+  ev.preventDefault();
+});
+go(-1);
+</script>
+</body>
+</html>

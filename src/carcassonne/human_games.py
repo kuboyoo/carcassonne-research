@@ -460,12 +460,20 @@ def report_md(fast: Fast, games: list[dict], w: np.ndarray, sw: list[dict] | Non
     return "\n".join(lines) + "\n"
 
 
+def is_exam(text: str) -> bool:
+    """カルカソンヌ模試の答え（{"exam": ...}。同じフォームで受け取る）。棋譜ではないので取り込まない（scripts/exam.py が採点）。"""
+    return text.lstrip().startswith('{"exam"')
+
+
 def ingest_rows(texts, path: str | Path, ts: TileSet | None = None) -> dict:
-    """Google フォームの回答（棋譜の JSON の文字列の並び）を検査して足す。数を返す（added / duplicate / invalid）。"""
+    """Google フォームの回答（棋譜の JSON の文字列の並び）を検査して足す。数を返す（added / duplicate / invalid / exam）。"""
     ts = ts or load_tileset()
     out = {"added": 0, "duplicate": 0, "invalid": 0, "errors": []}
     known = known_keys(path)
     for row, text in enumerate(texts, start=1):  # 棋譜の欄が空でない回答の何件目か
+        if is_exam(text):  # 模試の答えは棋譜ではない（数えるだけ）
+            out["exam"] = out.get("exam", 0) + 1
+            continue
         try:
             if len(text) > MAX_BODY:
                 raise RecordError("長すぎます")
