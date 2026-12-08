@@ -217,7 +217,8 @@
       pump();
     };
     // 読み込めなかったときは画面側の計算に切り替え、待っている計算もやり直す
-    w.onerror = () => {
+    w.onerror = e => {
+      if (typeof window !== "undefined" && window.bugNote) window.bugNote("worker", "play_worker: " + ((e && e.message) || "error"));  // 画面側で続けるが、不具合として知らせられるように
       useWorkers = false;
       const pend = workers.filter(s => s.job).map(s => s.job).concat(queue.splice(0));
       workers.length = 0;
@@ -266,7 +267,7 @@
   async function deepAnalyze(job) {
     const sup = await deepSupport();
     for (const net of job.reread ? ["lite"] : ["deep", "lite"]) {
-      if (!sup[net] || NETS[net].dead) continue;
+      if (!sup[net]) continue;
       try { return byAi(await deepCompute(net, job), net); }
       catch (err) { if (job.reread) throw err; }  // やめたときもここに来る
     }
@@ -282,13 +283,16 @@
   // ---- シャラクソンヌ・シャラクソンヌLite（docs/PLAY_DEEP.md） -----------------------
   // 専用の Worker（deep/deep_worker.js。WASM の探索と網）で計算する。Worker は網ごとに1つで、最初の計算で作る。
   // "deep" ＝ シャラクソンヌ（E12、WebGPU。PC だけ）、"lite" ＝ シャラクソンヌLite（小さい網、WASM。どの端末でも）。
-  // plan は試す方式の順（lite1 は1スレッド）。失敗か音沙汰なしで次の方式へ進み、戻らない。最後の方式も失敗したら dead（おすすめの手は次のAIへ）
+  // plan は試す方式の順（lite1 は1スレッド）。失敗か音沙汰なしで次の方式へ進み、戻らない。最後の方式も失敗したら dead:
+  // 開いている間はその網を使わない（失敗のたびに網を読み直し、エラーを出し続けないように。指し手は小江戸くん、おすすめの手は次のAIへ）
   const NETS = {
-    deep: { plan: ["gpu", "gpu"], step: 0, worker: null, jobs: new Map(), timer: null, rate: null, dead: false },
-    lite: { plan: ["lite", "lite1"], step: 0, worker: null, jobs: new Map(), timer: null, rate: null, dead: false },
+    deep: { plan: ["gpu", "gpu"], step: 0, worker: null, jobs: new Map(), rate: null, dead: false },
+    lite: { plan: ["lite", "lite1"], step: 0, worker: null, jobs: new Map(), rate: null, dead: false },
   };
   let deepOk = null, deepId = 0;
-  const DEEP_SILENT_MS = 60000;  // Worker から何も届かないまま待つ上限（固まったとみなして次の方式へ）
+  // Worker から何も届かないまま DEEP_SILENT_MS たったら、止まったとみなして次の方式でやり直す
+  // （iOS では GPU の処理が落ちても Worker にエラーが来ず、AIの手番のまま止まることがある）
+  const DEEP_SILENT_MS = 60000;
   // スマホ・タブレットか（docs/PLAY_DEEP.md「端末の区分」）。iPadOS は Mac と名乗るので、タッチの点の数で見分ける
   function isMobile(nav) {
     return !!(nav.userAgentData && nav.userAgentData.mobile) || /Android|iPhone|iPad|iPod/.test(nav.userAgent || "") || (nav.platform === "MacIntel" && nav.maxTouchPoints > 1);
@@ -298,22 +302,48 @@
     try { return WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11])); }
     catch (err) { return false; }
   }
-  // この端末で動かせる網 { deep, lite }。deep は PC で WebGPU があるとき、lite は Worker と WASM の SIMD があるとき
-  function deepSupport() {
+  // この端末では動かさない理由（null なら動かしてよい）。"memory": メモリが足りずブラウザごと落ちる端末。
+  // 2026-12-07 iPhone 16 で、シャラクソンヌの思考中に Safari がページを落として読み込み直した（利用者の動画で確認。
+  // 網と WebGPU で数百MB 使う。docs/PLAY_DEEP.md「メモリ」）。計算の途中でページが落ちたら（cc_<網>_busy が残ったまま
+  // 開き直されたら）、その端末ではその網をしばらく使わない（落ちては読み込み直すのを繰り返さないように）。網ごとに見張る
+  function deepBlocked(net) {
+    try {
+      const st = root.localStorage, busy = `cc_${net}_busy`, offKey = `cc_${net}_off`;
+      if (st.getItem(busy)) { st.removeItem(busy); st.setItem(offKey, String(Date.now())); }
+      const off = Number(st.getItem(offKey) || 0);
+      if (off && Date.now() - off < 14 * 864e5) return "memory";  // 2週間たったら（ブラウザが新しくなっているかもしれないので）また試す
+    } catch (err) { /* 保存できないブラウザでは見張らない */ }
+    return null;
+  }
+  const deepBlock = { deep: deepBlocked("deep"), lite: deepBlocked("lite") };
+  function markDeepBusy(net, on) {
+    try { if (on) root.localStorage.setItem(`cc_${net}_busy`, String(Date.now())); else root.localStorage.removeItem(`cc_${net}_busy`); } catch (err) { /* 同上 */ }
+  }
+  // 閉じる・移るのは落ちたのではないので消す（落ちたときは pagehide が来ない）
+  // 裏に回したときも消す（裏のタブは OS がメモリのために閉じることがあり、それは計算で落ちたのではない）
+  if (root.addEventListener) root.addEventListener("pagehide", () => { for (const net in NETS) markDeepBusy(net, false); });
+  if (root.document && root.document.addEventListener) root.document.addEventListener("visibilitychange", () => { for (const net in NETS) markDeepBusy(net, root.document.visibilityState === "visible" && NETS[net].jobs.size > 0); });
+  // この端末にその網を動かす力があるか { deep, lite }。deep は PC で WebGPU があるとき、lite は Worker と WASM の SIMD があるとき
+  function deepCan() {
     if (!deepOk) deepOk = (async () => {
-      const nav = root.navigator || {}, sup = { deep: false, lite: false };
-      if (typeof Worker === "undefined" || !hasSimd() || !DATA.levels.deep) return sup;
-      sup.lite = !!DATA.levels.lite;
-      if (!isMobile(nav)) try { sup.deep = !!nav.gpu && !!(await nav.gpu.requestAdapter()); } catch (err) { sup.deep = false; }
-      if (sup.lite && !sup.deep && deepConfig("lite").coi) isolate();
-      return sup;
+      const nav = root.navigator || {}, can = { deep: false, lite: false };
+      if (typeof Worker === "undefined" || !hasSimd() || !DATA.levels.deep) return can;
+      can.lite = !!DATA.levels.lite;
+      if (!isMobile(nav)) try { can.deep = !!nav.gpu && !!(await nav.gpu.requestAdapter()); } catch (err) { can.deep = false; }
+      if (can.lite && !can.deep && deepConfig("lite").coi) isolate();
+      return can;
     })();
     return deepOk;
   }
-  // おすすめの手を出す網（動かせる強いほう。どちらも無ければ null）
+  // いまその網を使えるか { deep, lite }: 動かす力があり、動かせなくなっておらず（dead）、落ちた端末として止めてもいない（deepBlock）
+  async function deepSupport() {
+    const can = await deepCan();
+    return { deep: can.deep && !NETS.deep.dead && !deepBlock.deep, lite: can.lite && !NETS.lite.dead && !deepBlock.lite };
+  }
+  // おすすめの手を出す網（使える強いほう。どちらも無ければ null）
   async function hintNet() {
     const sup = await deepSupport();
-    return ["deep", "lite"].find(net => sup[net] && !NETS[net].dead) || null;
+    return ["deep", "lite"].find(net => sup[net]) || null;
   }
   // Lite が主役の端末（スマホと、WebGPU の無い PC）で、ページを隔離して WASM の複数スレッドを使えるようにする（coi_sw.js）。初めてのときは
   // Service Worker を入れてから1度だけ読み直す（途中の対局はこのブラウザに残してあるので続きから）。入れられない環境（アプリ内ブラウザなど）では何もしない ＝ 1スレッド
@@ -348,31 +378,33 @@
   function deepCompute(net, job) {
     const N = NETS[net];
     return new Promise((resolve, reject) => {
+      if (N.dead) return reject(new Error("disabled on this device"));
       const mode = N.plan[N.step];
       if (!N.worker) N.worker = startDeepWorker(net, DATA.levels.deep.deep.base);
       const id = ++deepId;
+      if (!N.jobs.size) { N.worker.heard = Date.now(); markDeepBusy(net, true); }
       N.jobs.set(id, { job, resolve, reject });
       N.worker.postMessage({ id, mode: net === "lite" ? "lite" : "gpu", threads: mode === "lite", kind: job.kind, deck: job.deck, history: job.history, seed: job.seed, after: !!job.after, played: job.played || null, reread: !!job.reread });
-      deepWatch(N);
     });
-  }
-  // 待っている計算があるのに Worker から何も届かなければ、固まったとみなす
-  function deepWatch(N) {
-    clearTimeout(N.timer);
-    if (N.jobs.size && N.worker) N.timer = setTimeout(() => N.worker && N.worker.fail("timeout"), DEEP_SILENT_MS);
   }
   function startDeepWorker(net, base) {
     const N = NETS[net], w = new Worker(base + "deep_worker.js");
-    // 失敗したら（読み込めない・GPU のエラー・固まったなど）Worker を捨て、待っている計算を次の方式でやり直す。
-    // 次の方式が無ければ失敗を返す。"stop"（「深く読む」をやめた）は失敗に数えず、待っている計算だけを断る
+    w.heard = Date.now();  // 最後に Worker から届いた時刻（待つ手が無い間に頼んだときも、頼んだ時刻にする）
+    const watch = setInterval(() => { if (N.jobs.size && Date.now() - w.heard > DEEP_SILENT_MS) w.fail("timeout"); }, 5000);
+    // 失敗したら（読み込めない・GPU のエラー・止まったなど）Worker を捨て、待っている計算を次の方式でやり直す。
+    // 最後の方式も失敗したら、開いている間はこの網を使わない（dead。呼び出し側が次のAIで出す）。
+    // "stop"（「深く読む」をやめた）は失敗に数えず、待っている計算だけを断る
     w.fail = detail => {
       if (N.worker !== w) return;
+      clearInterval(watch);
+      const stop = detail === "stop", last = N.step === N.plan.length - 1;
+      if (!stop && typeof window !== "undefined" && window.bugNote) window.bugNote("deep", `deep_worker ${net} ${N.plan[N.step]}: ${detail}`);
       w.terminate();
       N.worker = null;
       deepStatus({ stage: "ready" });
-      const pend = Array.from(N.jobs.values()), stop = detail === "stop", last = N.step === N.plan.length - 1;
+      const pend = Array.from(N.jobs.values());
       N.jobs.clear();
-      deepWatch(N);
+      markDeepBusy(net, false);
       if (!stop && last) N.dead = true;
       if (!stop && !last) N.step++;
       for (const j of pend) {
@@ -381,12 +413,13 @@
       }
     };
     w.onmessage = e => {
+      w.heard = Date.now();
       const j = N.jobs.get(e.data.id);
       if (!j) return;
       if (e.data.error) return w.fail(e.data.error);
-      if (e.data.progress) { deepWatch(N); return deepStatus(e.data.progress); }
+      if (e.data.progress) return deepStatus(e.data.progress);
       N.jobs.delete(e.data.id);
-      deepWatch(N);
+      if (!N.jobs.size) markDeepBusy(net, false);
       if (e.data.rate) N.rate = e.data.rate;
       j.resolve(e.data.result);
     };
@@ -433,6 +466,16 @@
   // 引いたタイルがどこにも置けないときの棋譜ログ（web/i18n/*/play_local.json に訳がある）
   const DISCARD_PREDRAW = "Ubin yang diambil lebih awal tidak muat di mana pun, jadi dibuang dan diambil yang baru";
   const DISCARD_DRAW = "Ubin yang diambil tidak muat di mana pun, jadi dibuang dan diambil yang baru";
+  const DEEP_FALLBACK = "Sharakussonne tidak bisa berjalan di perangkat ini, jadi mulai sekarang Koedo-kun yang bermain";
+  // 棋譜の手として通すか。合法手のほかに、2026-12-06 より前のページが置かせていた農民の手（同じタイルの別のpadang rumputを経て、
+  // 盤を回り込んで農民のいるpadang rumputに繋がる。docs/RULES.md「検証の状況」）も通す: じかに接するpadang rumputには誰もいない農民
+  function recordedMoveOk(S, cell, g, piece) {
+    const moves = eng.legalMoves(S), at = p => moves.some(m => m[0] === cell && m[1] === g && m[2] === p);
+    if (at(piece)) return true;
+    return piece >= 0 && piece < eng.npc[g] && eng.pkind[g * eng.P + piece] === 2 && at(-1)
+      && S.sc[C.SC_SUP0 + S.sc[C.SC_PL]] > 0 && eng.fieldTouchFree(S, cell, g, piece);
+  }
+
   class LocalGame {
     // deck を渡すと、その山札の並びで始める（棋譜と同じ山札で対局する。渡さなければ seed から作る）
     constructor(seed, humanSeat, level, name, coach, deck = null) {
@@ -503,7 +546,7 @@
     // 「深く読む」: 対象のおすすめを、終盤の読み直しつきで出し直す（docs/PLAY_DEEP.md「深く読む」）
     async deepRead() {
       const target = this.deepTarget();
-      if (!target) throw new Error("深く読む手がありません");
+      if (!target) throw new Error("nothing to read deeper");
       if (target === "hint") return this.requestHint(true);
       const ply = this.last_coach.ply, played = this.history[ply - 1];
       this.setCoach(await compute({ kind: "analyze", deck: this.deck, history: this.history.slice(0, ply - 1), played, seed: this.seed * 1000 + ply - 1, reread: true }), played, ply);
@@ -514,7 +557,16 @@
       const S = this.S;
       if (S.sc[C.SC_OVER] || S.sc[C.SC_PL] === this.human_seat) return null;
       const ply = this.history.length;
-      return { ply, promise: compute({ kind: "move", deck: this.deck, history: this.history, level: this.level, seed: (this.seed * 2 + 1 - this.human_seat) * 1000 + ply }) };
+      const job = { kind: "move", deck: this.deck, history: this.history, level: this.level, seed: (this.seed * 2 + 1 - this.human_seat) * 1000 + ply };
+      // シャラクソンヌ・シャラクソンヌLite を動かせなかったら（網の計算に失敗した・止まった）、対局を止めずに小江戸くん（JS の「強い」）に替えて続ける。
+      // 棋譜の強さも替える（2026-12-07 iPhone 16 で「エラーが多く動かない」: 失敗のたびに画面にエラーが出て対局が止まっていた）
+      const promise = compute(job).catch(err => {
+        if (!DATA.levels[this.level].net || !DATA.levels.strong) throw err;
+        if (this.level !== "strong") this.events.push({ player: 1 - this.human_seat, text: DEEP_FALLBACK });
+        this.level = "strong";
+        return compute({ ...job, level: "strong" });
+      });
+      return { ply, promise };
     }
 
     // 待った: 直前の自分の手（とそれに続くAIの手）を取り消す。局面は山札と着手列から作り直す
@@ -566,7 +618,7 @@
       // 回収されたミープル（特徴が完成/終局処理された）を除く
       this.meeples = this.meeples.filter(m => eng.meepleAt(S, m.x, m.y, m.piece, m.player));
       const gain = S.sc[C.SC_S0 + player] - before[player], opp = S.sc[C.SC_S0 + 1 - player] - before[1 - player];
-      const who = this.rec && this.rec.ai_vs_ai ? (player === 0 ? "Pertama (merah)" : "Kedua (biru)")  // AI同士の棋譜の再生
+      const who = (this.rec && this.rec.ai_vs_ai) || this.edit ? (player === 0 ? "Pertama (merah)" : "Kedua (biru)")  // AI同士の棋譜の再生
         : player !== this.human_seat ? "AI" : this.plays ? "Manusia" : "Anda";  // plays があれば棋譜の再生
       const put = piece >= 0 ? `meeple di ${KIND_JA[this.pieceKind(g, piece)]}` : "tanpa meeple";
       let text = `${who}: meletakkan ubin, ${put}`;
@@ -574,7 +626,7 @@
       this.events.push({ player, text, x, y, ply: this.history.length });  // ply: この手を指したあとの手数（読みの印を棋譜の行に付ける）
       // この手のあと次の手番のManusiaが引いたタイルが置けず、捨てて引き直した（公式ルール）ことを棋譜ログに出す。
       // Manusiaの対局でManusiaのタイルなら先引き（AIの番の間に見せたタイル）が置けなくなったということ。終局の残りの捨て札は出さない
-      if (S.sc[C.SC_DISC] > disc && !S.sc[C.SC_OVER]) {
+      if (S.sc[C.SC_DISC] > disc && !S.sc[C.SC_OVER] && !this.edit) {  // 入力中は次のタイルをまだ選んでいない
         const next = S.sc[C.SC_PL];
         this.events.push({ player: next, text: next === this.human_seat && !this.plays ? DISCARD_PREDRAW : DISCARD_DRAW });
       }
@@ -655,7 +707,7 @@
       this.plays = rec.moves.map(([x, y, v, p], k) => {
         if (S.sc[C.SC_OVER]) throw new Error(`Langkah ${k + 1}: permainan sudah berakhir`);
         const cell = C.cellOf(x, y), g = eng.vbase[S.sc[C.SC_CUR]] + v, piece = p === null || p < 0 ? -1 : p;
-        if (!eng.legalMoves(S).some(m => m[0] === cell && m[1] === g && m[2] === piece)) throw new Error(`Langkah ${k + 1} bukan langkah sah`);
+        if (!recordedMoveOk(S, cell, g, piece)) throw new Error(`Langkah ${k + 1} bukan langkah sah`);
         eng.applyMove(S, cell, g, piece);
         return [cell, g, piece];
       });
@@ -696,7 +748,7 @@
       return a && a.best.late ? "replay" : null;
     }
     async deepRead() {
-      if (!this.deepTarget()) throw new Error("深く読む手がありません");
+      if (!this.deepTarget()) throw new Error("nothing to read deeper");
       await this.analyze(this.ply, true);
     }
     goto(ply) {
@@ -729,13 +781,135 @@
     }
   }
 
+  // ---- 対局の入力（BGA や盤で遊んだ対局を一手ずつ並べ、AIに聞く。docs/PLAY_DEEP.md「対局の入力」） ----
+  // 両方の手をManusiaが置く。手番ごとに、そのとき引いたタイルを残りのタイルから選ぶ（選んだ順に山札の頭へ並べる）。
+  // AIは山札の並びを見ず残りの枚数だけで読むので、選ばれていない残りの並びはAIの答えに影響しない。
+  // 「ヒント」で今の局面のAIの最善手、「振り返る」で入力した手を棋譜の再生（ReplayGame）にして一手ずつ採点する
+  const EDIT_KEY = "cc_edit_game";
+  const FULL_BAG = () => eng.shuffledDeck(0).slice().sort((a, b) => a - b);
+  class EditGame extends LocalGame {
+    constructor() {
+      super(0, 0, "strong", "", false);
+      this.edit = true;
+      this.seat = 0;  // 盤の下の札の並び（先手を左）。手番は両方ともManusia
+      this.picked = [];  // 手番ごとに選んだタイル（picked[k] が k 手目のタイル）
+      this.setDeck();
+    }
+    needPick() { return !this.S.sc[C.SC_OVER] && this.picked.length <= this.history.length; }
+    // 選んだタイルを頭に、残りをその後ろに並べた山札で、局面を作り直す（それまでの手は変わらない）
+    setDeck() {
+      const rest = FULL_BAG();
+      for (const t of this.picked) rest.splice(rest.indexOf(t), 1);
+      this.deck = this.picked.concat(rest);
+      this.S = eng.newGame(this.deck);
+      for (const [cell, g, piece] of this.history) eng.applyMove(this.S, cell, g, piece);
+      this.human_seat = this.S.sc[C.SC_PL];
+    }
+    // 今の手番で引いたタイルを選ぶ。残りに無いタイル・今の盤に置けないタイルは選べない
+    pick(t) {
+      t = Number(t);
+      const k = this.history.length, old = this.picked;
+      if (this.S.sc[C.SC_OVER]) throw new Error("Permainan sudah dimasukkan seluruhnya");
+      const left = FULL_BAG();
+      for (const u of old.slice(0, k)) left.splice(left.indexOf(u), 1);
+      if (!left.includes(t)) throw new Error("Ubin jenis ini sudah habis");
+      this.picked = old.slice(0, k).concat([t]);
+      this.setDeck();
+      if (this.S.sc[C.SC_CUR] !== t || this.S.sc[C.SC_DRAW] !== k + 1) {
+        this.picked = old; this.setDeck();
+        throw new Error("Ubin ini tidak bisa diletakkan di mana pun di papan");
+      }
+      this.hint = null;
+      saveEdit(this);
+    }
+    async humanMove(x, y, v, piece) {
+      if (this.needPick()) throw new Error("Pilih dulu ubin yang diambil");
+      this.human_seat = this.S.sc[C.SC_PL];
+      await super.humanMove(x, y, v, piece);
+      this.human_seat = this.S.sc[C.SC_PL];
+      saveEdit(this);
+    }
+    startAiJob() { return null; }
+    async advanceAi() { /* 両方の手をManusiaが置く */ }
+    async requestHint() {
+      if (this.needPick()) throw new Error("Pilih dulu ubin yang diambil");
+      await super.requestHint();
+      saveEdit(this);
+    }
+    // 1手戻す（終局後も戻せる）。戻した手のタイルは選んだまま残す（同じタイルで置き直せる）
+    undo() {
+      if (!this.history.length) throw new Error("Tidak ada langkah untuk dibatalkan");
+      this.history.pop();
+      this.snaps.pop();
+      this.setDeck();
+      this.meeples = []; this.mid = 0;
+      const S = eng.newGame(this.deck);
+      for (const [cell, g, piece] of this.history) {
+        const player = S.sc[C.SC_PL], [x, y] = C.xyOf(cell);
+        eng.applyMove(S, cell, g, piece);
+        if (piece >= 0) this.meeples.push({ id: ++this.mid, x, y, piece, player });
+        this.meeples = this.meeples.filter(m => eng.meepleAt(S, m.x, m.y, m.piece, m.player));
+      }
+      this.events = this.events.filter(e => e.ply === undefined || e.ply <= this.history.length);
+      this.end_meeples = [];
+      this.hint = null;
+      this.last_ai = null;
+      saveEdit(this);
+    }
+    record() {
+      return Object.assign(gameRecord(C, eng, DATA, this), { human_seat: this.seat, ai: null, coach: false, hints: 0, undos: 0, ai_vs_ai: true, entered: true });
+    }
+    view() {
+      const v = super.view(), pick = this.needPick(), k = this.history.length;
+      if (pick) { v.current = null; v.placements = []; }
+      // 残りのタイル（選んだぶんを除く。選ぶ前は今の手番のぶんも残りに数える）
+      const left = FULL_BAG();
+      for (const u of this.picked.slice(0, pick ? k : k + 1)) left.splice(left.indexOf(u), 1);
+      v.remaining = LIB.map(() => 0);
+      for (const t of left) v.remaining[t]++;
+      v.deck_left = left.length;
+      v.human_seat = this.seat;
+      v.record = null;
+      v.next = null;
+      v.can_undo = k > 0;
+      v.edit = { pick, ply: k };
+      return v;
+    }
+  }
+  function saveEdit(g) {
+    if (g.loading) return;
+    try { root.localStorage.setItem(EDIT_KEY, JSON.stringify({ v: 1, picked: g.picked, moves: g.history })); } catch (err) { /* 保存できなくても続ける */ }
+  }
+  function restoreEdit() {
+    let s;
+    try { s = JSON.parse(root.localStorage.getItem(EDIT_KEY) || "null"); } catch (err) { return null; }
+    if (!s || s.v !== 1 || !Array.isArray(s.picked) || !Array.isArray(s.moves)) return null;
+    try {
+      const g = new EditGame();
+      g.loading = true;
+      for (const [k, m] of s.moves.entries()) {
+        g.pick(s.picked[k]);
+        const [cell, gi, piece] = m.map(Number);
+        if (!recordedMoveOk(g.S, cell, gi, piece)) throw new Error("bad move");
+        g.snaps.push({ n: g.history.length });
+        g.play(cell, gi, piece);
+        g.human_seat = g.S.sc[C.SC_PL];
+      }
+      if (s.picked.length > s.moves.length) g.pick(s.picked[s.moves.length]);
+      g.loading = false;
+      return g;
+    } catch (err) {
+      return null;  // 作り直せない記録は使わない（消さずに残す）
+    }
+  }
+
   // ---- 途中の対局をこのブラウザに残す ----------------------------------------
   // スマホでは別のアプリに切り替えただけでタブが読み込み直されることがあり、残さないと対局が最初から消える。
   // 山札は seed で決まるので、設定と着手列だけを残し、開き直したら同じ手を順に置いて作り直す（待ったも続けて使える）。
   const LIVE_KEY = "cc_live_game";
   function saveLive(g) {
     try {
-      if (!g || g instanceof ReplayGame) return;
+      if (!g || g instanceof ReplayGame || g instanceof EditGame) return;
       root.localStorage.setItem(LIVE_KEY, JSON.stringify({
         v: 1, seed: g.seed, deck: g.fixedDeck ? Array.from(g.deck) : null, human_seat: g.human_seat, level: g.level, name: g.name, coach: g.coach,
         hints: g.hints, undos: g.undos, moves: g.history, reviews: g.reviews,
@@ -745,7 +919,14 @@
   // このブラウザに残した途中の対局を読み込む（AIの手番で閉じられていたら、AIの手を進める）
   async function loadLive() {
     let g = restoreLive();
-    if (g && DATA.levels[g.level].net && !(await deepSupport())[DATA.levels[g.level].net]) g = null;  // その強さを動かせない端末では続けられない
+    // その強さの網を使えない端末（途中で落ちた端末を含む）では、途中の対局を小江戸くんで続ける
+    const net = g && DATA.levels[g.level].net;
+    if (net && !(await deepSupport())[net]) {
+      if (DATA.levels.strong) {
+        g.level = "strong";
+        g.events.push({ player: 1 - g.human_seat, text: DEEP_FALLBACK });
+      } else g = null;
+    }
     if (g && !g.S.sc[C.SC_OVER] && g.S.sc[C.SC_PL] !== g.human_seat) { await g.advanceAi(); saveLive(g); }
     return g;
   }
@@ -757,7 +938,7 @@
       const g = new LocalGame(Number(s.seed), s.human_seat === 1 ? 1 : 0, s.level, String(s.name || "").slice(0, 40), !!s.coach, Array.isArray(s.deck) ? s.deck : null);
       for (const m of s.moves) {
         const [cell, gi, piece] = m.map(Number), S = g.S, who = S.sc[C.SC_PL];
-        if (S.sc[C.SC_OVER] || !eng.legalMoves(S).some(q => q[0] === cell && q[1] === gi && q[2] === piece)) throw new Error("bad move");
+        if (S.sc[C.SC_OVER] || !recordedMoveOk(S, cell, gi, piece)) throw new Error("bad move");
         if (who === g.human_seat) g.snaps.push({ n: g.history.length, meeples: g.meeples.slice(), events: g.events.slice(), last_ai: g.last_ai, last_coach: null, mid: g.mid });
         g.play(cell, gi, piece);
         const [x, y] = C.xyOf(cell);
@@ -830,7 +1011,7 @@
   root.DEEP_READ.done = () => game ? readsOf(game) : [];
 
   // ---- web/play.html からの問い合わせ（scripts/play_human.py の API と同じ形） ----
-  let game = null, live = null;  // live: 再生を開く前の対局（再生を終えたら戻す）
+  let game = null, live = null, editBack = null;  // live: 再生を開く前の対局（再生を終えたら戻す）、editBack: 振り返りを開く前の入力
   root.COACH_BY = byText;  // 再生の採点の説明（web/play.html の replayNote）も同じ言い方にする
   root.LOCAL_API = async function (path, body) {
     if (path === "/api/tiles") {
@@ -843,14 +1024,14 @@
       const sup = await deepSupport();
       for (const net of ["deep", "lite"]) {
         if (!DATA.levels[net]) continue;
-        if (!sup[net]) unavailable[net] = " (tidak tersedia di perangkat ini)";
+        if (!sup[net]) unavailable[net] = deepBlock[net] ? " (tidak tersedia di perangkat ini: memori tidak cukup)" : " (tidak tersedia di perangkat ini)";
         icons[net] = DATA.levels.deep.deep.base + deepConfig(net).icon;
       }
       if (DATA.levels.deep) {
         const d = DATA.levels.deep.deep;
         for (const [who, file] of d.icons) icons[who] = d.base + file;
       }
-      // hint_ai: おすすめの手を出す網（"deep"・"lite"。どちらも動かせなければ null）
+      // hint_ai: おすすめの手を出す網（"deep"・"lite"。どちらも使えなければ null）
       return { tiles: LIB, levels, unavailable, icons, hint_ai: await hintNet() };
     }
     if (path === "/api/state") {
@@ -859,8 +1040,12 @@
     }
     if (path === "/api/new") {
       if (!DATA.levels[body.level]) throw new Error("Kekuatan tidak dikenal");
-      if (DATA.levels[body.level].net && !(await deepSupport())[DATA.levels[body.level].net]) throw new Error("Sharakussonne tidak tersedia di perangkat ini");
-      game = new LocalGame(Number(body.seed), Number(body.human_seat), body.level, String(body.name || "").slice(0, 40), !!body.coach, Array.isArray(body.deck) ? body.deck : null);
+      // 開いている間に一度動かせなかった網（と、落ちた端末として止めている網）の強さは、次の対局も止めずに小江戸くんで始める（同じ設定で再戦したとき）
+      const net = DATA.levels[body.level].net, fellBack = net && (NETS[net].dead || deepBlock[net]) && DATA.levels.strong;
+      if (net && !fellBack && !(await deepSupport())[net]) throw new Error("Sharakussonne tidak tersedia di perangkat ini");
+      editBack = null;
+      game = new LocalGame(Number(body.seed), Number(body.human_seat), fellBack ? "strong" : body.level, String(body.name || "").slice(0, 40), !!body.coach, Array.isArray(body.deck) ? body.deck : null);
+      if (fellBack) game.events.push({ player: 1 - game.human_seat, text: DEEP_FALLBACK });
       await game.advanceAi();
       saveLive(game);
       return game.view();
@@ -872,10 +1057,32 @@
       finally { saveLive(g); }
       return g.view();
     }
+    if (path === "/api/edit_new") {
+      // 入力を始める（resume なら、このブラウザに残した入力の続きから）。途中の対局は裏に取っておく
+      if (!(game instanceof ReplayGame) && !(game instanceof EditGame)) live = game || await loadLive();
+      game = (body && body.resume && restoreEdit()) || new EditGame();
+      saveEdit(game);
+      return game.view();
+    }
+    if (path === "/api/edit_pick") {
+      if (!(game instanceof EditGame)) throw new Error("Tidak ada permainan yang sedang dimasukkan");
+      game.pick(body.tile);
+      return game.view();
+    }
+    if (path === "/api/edit_record") {
+      if (!(game instanceof EditGame)) throw new Error("Tidak ada permainan yang sedang dimasukkan");
+      return game.record();
+    }
+    if (path === "/api/edit_close") {
+      if (game instanceof EditGame) game = live;
+      return game ? game.view() : null;
+    }
     if (path === "/api/replay") {
       const rg = new ReplayGame(body.record);
-      // 再生リンクを開いてページを始めたときも、このブラウザに残した途中の対局を裏に取っておく（再生を終えると戻る）
-      if (!(game instanceof ReplayGame)) live = game || await loadLive();
+      // 再生リンクを開いてページを始めたときも、このブラウザに残した途中の対局を裏に取っておく（再生を終えると戻る）。
+      // 入力中に「振り返る」で開いたときは、再生を終えると入力に戻る
+      if (game instanceof EditGame) editBack = game;
+      else if (!(game instanceof ReplayGame)) { live = game || await loadLive(); editBack = null; }
       game = rg;
       if (body.ply !== undefined) game.goto(Number(body.ply));
       // live_kept: 裏に途中の対局がある（ページ側は「新しい対局」で消える注意を出す）
@@ -893,7 +1100,7 @@
       return g === game ? g.view() : null;
     }
     if (path === "/api/replay_close") {
-      if (game instanceof ReplayGame) game = live;
+      if (game instanceof ReplayGame) { game = editBack || live; editBack = null; }
       return game ? game.view() : null;
     }
     if (path === "/api/deep_read") {
@@ -911,7 +1118,7 @@
       if (!game) throw new Error("Tidak ada permainan yang berlangsung");
       if (path === "/api/undo") game.undo();
       else await game.requestHint();
-      saveLive(game);
+      saveLive(game);  // 入力（EditGame）は自分で残す
       return game.view();
     }
     throw new Error("not found");

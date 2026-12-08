@@ -299,9 +299,14 @@ def lang_head(page: str, lang: str) -> str:
 
 
 def _strip_comments(text: str) -> str:
-    text = re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL)
-    text = re.sub(r"/\*.*?\*/", "", text, flags=re.DOTALL)
-    return re.sub(r"(?<![:\\\"'\w/])//[^\n]*", "", text)
+    # 3種類のコメントを、前から現れた順に1回で消す。行コメントの中の「web/i18n/*/…」の「/*」を
+    # ブロックコメントの始まりと取り違えると、その先の数百行が点検されず、訳し漏れが公開されていた（2026-12-07）
+    return re.sub(
+        r"<!--.*?-->|/\*.*?\*/|(?<![:\\\"'\w/])//[^\n]*",
+        "",
+        text,
+        flags=re.DOTALL,
+    )
 
 
 def _js_segments(js: str, rx: re.Pattern = JA) -> list[str]:

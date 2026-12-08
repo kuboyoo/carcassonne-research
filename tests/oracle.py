@@ -59,6 +59,16 @@ class Oracle:
             comps.append((kind, comp))
         return comps
 
+    def free_pieces(self, pos, ti: int, vi: int) -> list[int]:
+        """pos に置いた後の盤をたどり直して、置いたタイルの断片のうち、繋がる特徴にミープルがいないもの（ミープルを置ける断片）。"""
+        self.board[pos] = (ti, vi)
+        try:
+            comps = self.components()
+        finally:
+            del self.board[pos]
+        taken = {(m[1], m[2]) for m in self.meeples}
+        return sorted(i for _, comp in comps if not taken & set(comp) for p, i in comp if p == pos)
+
     def _open_ends(self, comp) -> int:
         n = 0
         for pos, i in comp:

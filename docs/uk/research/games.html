@@ -261,6 +261,18 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p class="note">Очки за джерелами на партію (людина і ШІ, з фінальним підрахунком)</p>
   <div class="bars" id="fDeepPts"></div>
   </div>
+  <div id="fLuckBox" hidden>
+  <h3>Коли людина перемагає Sharakussonne: вдалі тайли чи кращі ходи?</h3>
+  <p id="fLuck"></p>
+  <p class="note">Ми вишиковуємо по ходах оцінку шансів на перемогу від Sharakussonne (ту саму, що «оцінка» на сторінці гри), зміну після зробленого ходу рахуємо як «ходи», зміну після витягування наступного тайла — як «тайли», і складаємо для кожної партії. Оцінка теж має похибку, тож це орієнтир.</p>
+  </div>
+  <div id="fCleanBox" hidden>
+  <h3>Партії з малою кількістю помилок: де виник розрив</h3>
+  <p id="fClean"></p>
+  <p id="fCleanMeeple"></p>
+  <p id="fCleanWin" hidden></p>
+  <p class="note">Ми склали в кожній партії втрату кожного ходу людини (оцінку різниці в очках із найкращим ходом найсильнішого ШІ) і порівняли чверть із найменшою втратою з чвертю з найбільшою (середні за партію). Про використання підданців в ендшпілі див. також <a href="../learn/ai_tips.html">Поради сильного ШІ</a>.</p>
+  </div>
   <h3>Найдорожчі ходи (натисніть, щоб переглянути з ходу перед помилкою)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Шукаємо слабкі місця ШІ</h3>
@@ -436,6 +448,24 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
         bar(`${KIND[k]} (людина)`, h, vmax, `${h}`) + bar(`${KIND[k]} (ШІ)`, a, vmax, `${a}`).replace('class="fill"', 'class="fill ai"')).join("");
       $("fDeepBox").hidden = false;
+    }
+    // 人が勝った局は運か腕か（scripts/luck_skill.py、5局たまってから出す）
+    const L = s.luck;
+    if (L && L.human_wins + L.draws >= 5) {
+      $("fLuck").textContent = `З ${L.human_wins + L.draws} партій, які людина виграла або звела внічию, результат вирішили витягнуті тайли в ${L.win_kinds.luck} і кращі ходи в ${L.win_kinds.skill}. У цих партіях ${L.turned_win}% сумнівних ходів людини (що знизили шанс на перемогу на 8% і більше) було відіграно тайлами протягом наступних 6 ходів (у програних партіях — ${L.turned_loss}%).`;
+      $("fLuckBox").hidden = false;
+    }
+    // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
+    const C = s.clean;
+    if (C) {
+      $("fClean").textContent = `Між ${C.quarter} партіями з найменшою втратою (${C.loss[0]} очка за партію) і ${C.quarter} з найбільшою (${C.loss[1]}) втрата в дебюті була майже однаковою (${C.phase.early[0]} проти ${C.phase.early[1]} очка); розрив виник у мітельшпілі (${C.phase.middle[0]} проти ${C.phase.middle[1]}) та ендшпілі (${C.phase.late[0]} проти ${C.phase.late[1]}). Із втрати в ендшпілі на те, що підданця не поставили там, де його поставив би ШІ, припало ${C.no_meeple_late[0]} проти ${C.no_meeple_late[1]} очка, а ходів із втратою 5 очок і більше було ${C.dubious[0]} проти ${C.dubious[1]}.`;
+      $("fCleanMeeple").textContent = `У партіях із малою втратою в ендшпілі (з 49-го ходу) поставили ${C.late_put[0]} підданців, у партіях із великою втратою — ${C.late_put[1]}. Підданці на полях у дебюті (до 24-го ходу): ${C.early_farm[0]} проти ${C.early_farm[1]}.`;
+      const W = C.win_vs.pct;
+      if (W) {
+        $("fCleanWin").textContent = `Якщо поділити ${C.win_vs.games} партій проти Sharakussonne на половину з меншою і половину з більшою втратою, частка перемог людини становила ${W[0]}% проти ${W[1]}%.`;
+        $("fCleanWin").hidden = false;
+      }
+      $("fCleanBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `утрачено близько ${w.loss} оч.`, `хід ${w.ply} · ${CAT[w.cat]} (людина: ${meeple(w.mine)} / ШІ: ${meeple(w.best)})`)).join("");

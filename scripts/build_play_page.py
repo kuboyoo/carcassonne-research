@@ -38,7 +38,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from i18n import EXTRA, Translator, lang_link, ldir, leftover, translate, write_pair
 from i18n import T as lang_t
-from site_nav import FEEDBACK_INFO, feedback_url
+from site_nav import FEEDBACK_INFO, feedback_post, feedback_url
 
 from carcassonne.fast import build_tables
 from carcassonne.fast_eval import NF, load_eval
@@ -94,6 +94,9 @@ DEEP = {
         "jsSha256": "c90275ffcd0e74e8929f527840ce9339399bfd45f11a74887e4b81a893907b70",
         "wasm": "ort-wasm-simd-threaded.asyncify.wasm",
         "wasmSha256": "ca319e9539cd0f1e291cf56074760121eaf39650f5dbf84b6e52c07f4b2944ec",
+        # WebGPU の実行の設定（deep_worker.js）。作業用バッファを計算ごとに返し、対局中にメモリが増え続けないように
+        # （2026-12-07 iPhone 16 で思考中に Safari が落ちた。docs/PLAY_DEEP.md「メモリ」）
+        "ep": {"storageBufferCacheMode": "lazyRelease"},
     },
 }
 # 「シャラクソンヌLite」（強さ「とても強い」。どの端末でも動く軽量版。docs/PLAY_DEEP.md「シャラクソンヌLite」）。
@@ -301,7 +304,14 @@ def page(lang: str) -> str:
         html = tr.page(html)
         tr.finish()
     html = html.replace("__LANG__", lang_link("play.html", lang, "lang"))
-    return versioned(html, DOCS / ldir(lang))
+    html = versioned(html, DOCS / ldir(lang))
+    # 不具合のお知らせ（web/play.html の bugReport）の送り先と、このページの版（ページと読み込むスクリプトの中身のハッシュ。
+    # スクリプトは ?v= に中身のハッシュが入っているので、ページのハッシュだけで全部の版が決まる）
+    marker = "/*BUG_FORM*/null"
+    if html.count(marker) != 1:
+        raise SystemExit("web/play.html の不具合のお知らせ（bugReport）の位置が分かりません")
+    build = hashlib.sha256(html.encode()).hexdigest()[:8]
+    return html.replace(marker, json.dumps(feedback_post(build), separators=(",", ":")))
 
 
 def versioned(html: str, out: Path) -> str:
@@ -318,6 +328,13 @@ def versioned(html: str, out: Path) -> str:
     return re.sub(r'<script src="([\w.-]+\.js)"></script>', tag, html)
 
 
+def write_diag() -> None:
+    """動作点検のページ（scripts/ios_sim/selftest.html）を docs/diag/ へ写す。iPhone シミュレーターの点検（ios-sim.yml）と、
+    実機で開いて1手の時間・落ちたかを見るのに使う（2026-12-07 iPhone 16 で思考中に落ちた件）。"""
+    (DOCS / "diag").mkdir(exist_ok=True)
+    shutil.copyfile(ROOT / "scripts" / "ios_sim" / "selftest.html", DOCS / "diag" / "selftest.html")
+
+
 def write_deep() -> None:
     """web/deep/（シャラクソンヌのスクリプト・WASM・アイコン・計測ページ）を docs/deep/ へ写す。網は docs/deep/ に置いたまま。"""
     (DOCS / "deep").mkdir(exist_ok=True)
@@ -329,6 +346,7 @@ def build() -> None:
     write_deep()
     # ページを隔離する Service Worker はサイトの一番上に1つ（どの言語のページも、ここを登録する）
     shutil.copyfile(WEB / "coi_sw.js", DOCS / "coi_sw.js")
+    write_diag()
     write_scripts(DOCS, "ja")
     for lang in ("en", *EXTRA):
         write_scripts(DOCS / ldir(lang), lang)

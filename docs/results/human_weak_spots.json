@@ -1,70 +1,70 @@
 {
- "games": 38,
- "bad_moves": 146,
- "bad_loss": 804.8,
+ "games": 104,
+ "bad_moves": 375,
+ "bad_loss": 1827.4,
  "by_type": {
-  "no_meeple:R": 22,
-  "placement:-": 22,
-  "no_meeple:C": 20,
-  "no_meeple:F": 17,
-  "other_feature:F": 15,
-  "extra_meeple:-": 11,
-  "other_feature:R": 10,
-  "placement:C": 7,
-  "no_meeple:M": 7,
-  "placement:R": 6,
-  "other_feature:M": 3,
+  "no_meeple:C": 76,
+  "no_meeple:R": 62,
+  "no_meeple:F": 50,
+  "placement:-": 48,
+  "extra_meeple:-": 24,
+  "other_feature:F": 23,
+  "placement:C": 19,
+  "no_meeple:M": 18,
+  "other_feature:R": 18,
+  "other_feature:C": 15,
+  "placement:R": 13,
+  "other_feature:M": 4,
   "placement:M": 3,
-  "other_feature:C": 2,
-  "placement:F": 1
+  "placement:F": 2
  },
  "last6": {
-  "bad": 51,
-  "loss": 355.1
+  "bad": 131,
+  "loss": 735.7
  },
  "last6_no_meeple": {
-  "bad": 30,
-  "loss": 224.0,
-  "loss_per_game": 5.9,
+  "bad": 85,
+  "loss": 463.8,
+  "loss_per_game": 4.5,
   "supply": {
-   "1": 25,
-   "2": 4,
-   "3": 1
+   "1": 62,
+   "2": 18,
+   "3": 5
   },
   "best": {
-   "R": 13,
-   "F": 7,
-   "M": 5,
-   "C": 5
+   "R": 31,
+   "F": 22,
+   "C": 21,
+   "M": 11
   }
  },
  "no_meeple_supply": {
-  "1": 40,
-  "2": 14,
-  "3": 3,
-  "4": 4,
-  "5": 1,
+  "1": 129,
+  "2": 47,
+  "3": 14,
+  "4": 8,
+  "5": 4,
   "6": 3,
   "7": 1
  },
  "final_turn_skip": {
   "human": {
-   "chances": 21,
-   "skipped": 6
+   "chances": 54,
+   "skipped": 12
   },
   "ai": {
-   "chances": 9,
+   "chances": 31,
    "skipped": 0
   }
  },
  "unused_at_end": {
   "human": {
-   "mean": 0.71,
-   "games_with_any": 21
+   "mean": 0.6,
+   "games_with_any": 50
   },
   "ai": {
-   "mean": 0.18,
-   "games_with_any": 5
+   "mean": 0.26,
+   "games_with_any": 21
   }
  }
 }

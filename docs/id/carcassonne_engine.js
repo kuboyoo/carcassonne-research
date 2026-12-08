@@ -278,7 +278,61 @@
       return k;
     }
 
-    // cell に向き g で置いたとき、断片 pi が連結する特徴に既にミープルがいなければ true
+    // cell に向き g で置いたとき、草原の断片 pi がじかに繋がる隣の草原の根（重複あり）
+    fieldRoots(S, cell, g, pi) {
+      const P = this.P, grid = S.grid, tg = S.tg, parent = S.parent, out = [];
+      const halves = this.phalves[g * P + pi];
+      for (let hh = 0; hh < 8; hh++) {
+        if (!((halves >> hh) & 1)) continue;
+        const s = hh >> 1, h = hh & 1;
+        const nt = grid[cell + DIRCELL[s]] - 1;
+        if (nt < 0) continue;
+        const fp = this.halfpc[tg[nt] * 8 + ((s + 2) % 4) * 2 + 1 - h];
+        if (fp >= 0) out.push(find(parent, nt * P + fp));
+      }
+      return out;
+    }
+
+    // cell に向き g で置いたとき、草原の断片 pi がじかに繋がる隣の草原にミープルがいなければ true
+    fieldTouchFree(S, cell, g, pi) {
+      const P = this.P, grid = S.grid, tg = S.tg, parent = S.parent, meep = S.meep;
+      const halves = this.phalves[g * P + pi];
+      for (let hh = 0; hh < 8; hh++) {
+        if (!((halves >> hh) & 1)) continue;
+        const s = hh >> 1, h = hh & 1;
+        const nt = grid[cell + DIRCELL[s]] - 1;
+        if (nt < 0) continue;
+        const fp = this.halfpc[tg[nt] * 8 + ((s + 2) % 4) * 2 + 1 - h];
+        if (fp >= 0) {
+          const r = find(parent, nt * P + fp);
+          if (meep[r * 2] + meep[r * 2 + 1] > 0) return false;
+        }
+      }
+      return true;
+    }
+
+    // 草原の断片 pi と、置いた後に盤を回り込んで1つに繋がる同じタイルの草原の、どの隣にもミープルがいなければ true。
+    // 同じタイルの2つの草原は、隣の同じ草原に接していれば繋がる（3つ目を挟んだ連鎖も含む）
+    joinedFieldsFree(S, cell, g, pi) {
+      const P = this.P, n = this.npc[g], meep = S.meep, roots = [];
+      for (let q = 0; q < n; q++) roots.push(this.pkind[g * P + q] === 2 ? this.fieldRoots(S, cell, g, q) : []);
+      let group = 1 << pi;
+      for (let grown = true; grown;) {
+        grown = false;
+        for (let q = 0; q < n; q++) {
+          if ((group >> q) & 1) continue;
+          let shared = false;
+          for (let a = 0; a < n && !shared; a++) shared = ((group >> a) & 1) === 1 && roots[a].some(r => roots[q].includes(r));
+          if (shared) { group |= 1 << q; grown = true; }
+        }
+      }
+      for (let q = 0; q < n; q++) {
+        if ((group >> q) & 1) for (const r of roots[q]) if (meep[r * 2] + meep[r * 2 + 1] > 0) return false;
+      }
+      return true;
+    }
+
+    // cell に向き g で置いた後、断片 pi が属する特徴に既にミープルがいなければ true（docs/RULES.md「手番」3）
     pieceFree(S, cell, g, pi) {
       const P = this.P, grid = S.grid, tg = S.tg, parent = S.parent, meep = S.meep;
       const k = this.pkind[g * P + pi];
@@ -294,17 +348,11 @@
         }
         return true;
       }
-      const halves = this.phalves[g * P + pi];
-      for (let hh = 0; hh < 8; hh++) {
-        if (!((halves >> hh) & 1)) continue;
-        const s = hh >> 1, h = hh & 1;
-        const nt = grid[cell + DIRCELL[s]] - 1;
-        if (nt < 0) continue;
-        const fp = this.halfpc[tg[nt] * 8 + ((s + 2) % 4) * 2 + 1 - h];
-        if (fp >= 0) {
-          const r = find(parent, nt * P + fp);
-          if (meep[r * 2] + meep[r * 2 + 1] > 0) return false;
-        }
+      if (!this.fieldTouchFree(S, cell, g, pi)) return false;
+      // 同じタイルの別の草原が、ミープルのいる草原に接しているときだけ、盤を回り込んで繋がるかを調べる（稀）。
+      // 都市と道では起きない（tests/test_joined_fields.py がタイル定義から確かめる）
+      for (let q = 0; q < this.npc[g]; q++) {
+        if (q !== pi && this.pkind[g * P + q] === 2 && !this.fieldTouchFree(S, cell, g, q)) return this.joinedFieldsFree(S, cell, g, pi);
       }
       return true;
     }

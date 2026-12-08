@@ -50,6 +50,21 @@ if (args.cmd === "replay") {
       engine.applyMove(S, ...history[k]);
     }
   }
+} else if (args.cmd === "joined") {
+  // 山札と着手列 [x, y, 種別, 向き, 断片] の局面で、WASM の合法手が JS エンジンと同じか（same）。
+  // そのあと、いまのルールでは置けない手 forbidden を1つずつ足した着手列も再生でき、次の局面の合法手が同じか（after）
+  const cell = ([x, y, ti, vi, piece]) => [api.cellOf(x, y), engine.vbase[ti] + vi, piece === null ? -1 : piece];
+  const same = (history) => {
+    const S = engine.newGame(args.deck);
+    for (const m of history) engine.applyMove(S, m[0], m[1], m[2]);
+    const g = player.position(args.deck, history);
+    const theirs = sorted(engine.legalMoves(S).map((m) => player.bridge.toMove(m))), ours = sorted(g.legalMoves());
+    g.free();
+    return theirs.length === ours.length && theirs.every((m, i) => m === ours[i]);
+  };
+  const history = args.history.map(cell);
+  out.same = same(history);
+  out.after = args.forbidden.map((m) => same([...history, cell(m)]));
 } else if (args.cmd === "move") {
   const { deck, history, S } = randomGame(args.seed, args.plies);
   const legal = engine.legalMoves(S);

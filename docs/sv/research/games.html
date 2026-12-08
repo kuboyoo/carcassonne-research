@@ -261,6 +261,18 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p class="note">Poäng per källa och parti (människa och AI, inklusive slutpoäng)</p>
   <div class="bars" id="fDeepPts"></div>
   </div>
+  <div id="fLuckBox" hidden>
+  <h3>När människor slår Sharakussonne: dragtur eller bättre drag?</h3>
+  <p id="fLuck"></p>
+  <p class="note">Vi ställer upp vinstchansen som Sharakussonne läser (samma som ”bedömningen” på spelsidan) drag för drag, räknar förändringen när ett drag görs som ”drag” och förändringen när nästa bricka dras som ”dragning”, och summerar per parti. Bedömningen har också fel, så se det som en fingervisning.</p>
+  </div>
+  <div id="fCleanBox" hidden>
+  <h3>Partier med få misstag: var skillnaden uppstod</h3>
+  <p id="fClean"></p>
+  <p id="fCleanMeeple"></p>
+  <p id="fCleanWin" hidden></p>
+  <p class="note">Vi summerade förlusten för varje mänskligt drag (den uppskattade poängskillnaden mot det bästa draget från den starkaste AI:n) per parti och jämförde fjärdedelen med minst förlust med fjärdedelen med mest (medelvärden per parti). Om hur man använder meeples i slutspelet, se även <a href="../learn/ai_tips.html">Tips från den starka AI:n</a>.</p>
+  </div>
   <h3>Dyraste dragen (tryck för att spela upp från strax före draget)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Jakten på AI:ns svagheter</h3>
@@ -436,6 +448,24 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
         bar(`${KIND[k]} (människa)`, h, vmax, `${h}`) + bar(`${KIND[k]} (AI)`, a, vmax, `${a}`).replace('class="fill"', 'class="fill ai"')).join("");
       $("fDeepBox").hidden = false;
+    }
+    // 人が勝った局は運か腕か（scripts/luck_skill.py、5局たまってから出す）
+    const L = s.luck;
+    if (L && L.human_wins + L.draws >= 5) {
+      $("fLuck").textContent = `Av de ${L.human_wins + L.draws} partier som människan vann eller spelade oavgjort avgjorde brickdragningen ${L.win_kinds.luck} och bättre drag ${L.win_kinds.skill}. I dessa partier togs ${L.turned_win} % av människans tveksamma drag (drag som sänkte vinstchansen med 8 % eller mer) igen av brickdragningen inom de följande 6 dragen (${L.turned_loss} % i förlorade partier).`;
+      $("fLuckBox").hidden = false;
+    }
+    // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
+    const C = s.clean;
+    if (C) {
+      $("fClean").textContent = `Mellan de ${C.quarter} partierna med minst förlust (${C.loss[0]} poäng per parti) och de ${C.quarter} med mest (${C.loss[1]}) var förlusten i öppningen nästan lika (${C.phase.early[0]} mot ${C.phase.early[1]} poäng); skillnaden kom i mittspelet (${C.phase.middle[0]} mot ${C.phase.middle[1]}) och slutspelet (${C.phase.late[0]} mot ${C.phase.late[1]}). Av förlusten i slutspelet stod det att inte placera en meeple där AI:n skulle ha gjort det för ${C.no_meeple_late[0]} mot ${C.no_meeple_late[1]} poäng, och drag som förlorade 5 poäng eller mer var ${C.dubious[0]} mot ${C.dubious[1]}.`;
+      $("fCleanMeeple").textContent = `Partierna med liten förlust placerade ${C.late_put[0]} meeples i slutspelet (från drag 49), mot ${C.late_put[1]} i partierna med stor förlust. Meeples på fält i öppningen (till och med drag 24): ${C.early_farm[0]} mot ${C.early_farm[1]}.`;
+      const W = C.win_vs.pct;
+      if (W) {
+        $("fCleanWin").textContent = `Delar man de ${C.win_vs.games} partierna mot Sharakussonne i halvan med mindre och halvan med större förlust var människans vinstandel ${W[0]} % mot ${W[1]} %.`;
+        $("fCleanWin").hidden = false;
+      }
+      $("fCleanBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `cirka ${w.loss} poäng förlorade`, `drag ${w.ply} · ${CAT[w.cat]} (människa: ${meeple(w.mine)} / AI: ${meeple(w.best)})`)).join("");

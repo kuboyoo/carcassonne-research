@@ -261,6 +261,18 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p class="note">فی کھیل ذریعے کے لحاظ سے پوائنٹس (انسان اور AI، کھیل کے آخر کی گنتی سمیت)</p>
   <div class="bars" id="fDeepPts"></div>
   </div>
+  <div id="fLuckBox" hidden>
+  <h3>جب انسان Sharakussonne کو ہراتے ہیں: ٹائل کھینچنے کی قسمت یا بہتر چالیں؟</h3>
+  <p id="fLuck"></p>
+  <p class="note">ہم Sharakussonne کے جیت کے امکان کے اندازے (کھیل کے صفحے کے “اندازے” جیسا) کو چال بہ چال رکھتے ہیں، چال چلنے سے ہونے والی تبدیلی کو “چالیں” اور اگلی ٹائل کھینچنے سے ہونے والی تبدیلی کو “کھینچنا” گن کر ہر کھیل کے لیے جمع کرتے ہیں۔ اندازے میں بھی غلطی ہوتی ہے، اس لیے اسے موٹا اندازہ سمجھیں۔</p>
+  </div>
+  <div id="fCleanBox" hidden>
+  <h3>کم غلطیوں والے کھیل: فرق کہاں پیدا ہوا</h3>
+  <p id="fClean"></p>
+  <p id="fCleanMeeple"></p>
+  <p id="fCleanWin" hidden></p>
+  <p class="note">ہم نے ہر کھیل میں انسان کی ہر چال کا نقصان (سب سے طاقتور AI کی بہترین چال کے مقابلے میں اندازاً پوائنٹ کا فرق) جمع کیا، اور سب سے کم نقصان والے چوتھائی کا موازنہ سب سے زیادہ نقصان والے چوتھائی سے کیا (فی کھیل اوسط)۔ آخری حصے میں میپل کے استعمال کے لیے <a href="../learn/ai_tips.html">طاقتور AI کے مشورے</a> بھی دیکھیں۔</p>
+  </div>
   <h3>سب سے مہنگی چالیں (چال سے ذرا پہلے سے ری پلے کے لیے دبائیں)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>اے آئی کی کمزوریوں کی تلاش</h3>
@@ -436,6 +448,24 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
         bar(`${KIND[k]} (انسان)`, h, vmax, `${h}`) + bar(`${KIND[k]} (AI)`, a, vmax, `${a}`).replace('class="fill"', 'class="fill ai"')).join("");
       $("fDeepBox").hidden = false;
+    }
+    // 人が勝った局は運か腕か（scripts/luck_skill.py、5局たまってから出す）
+    const L = s.luck;
+    if (L && L.human_wins + L.draws >= 5) {
+      $("fLuck").textContent = `انسان نے جو ${L.human_wins + L.draws} کھیل جیتے یا برابر کیے، ان میں سے ${L.win_kinds.luck} میں ٹائل کھینچنے نے اور ${L.win_kinds.skill} میں بہتر چالوں نے فیصلہ کیا۔ ان کھیلوں میں انسان کی مشکوک چالوں (جنہوں نے جیت کا امکان 8% یا زیادہ گھٹایا) میں سے ${L.turned_win}% کی تلافی اگلی 6 چالوں کی ٹائل کھینچنے سے ہو گئی (ہارے ہوئے کھیلوں میں ${L.turned_loss}%)۔`;
+      $("fLuckBox").hidden = false;
+    }
+    // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
+    const C = s.clean;
+    if (C) {
+      $("fClean").textContent = `سب سے کم نقصان والے ${C.quarter} کھیلوں (فی کھیل ${C.loss[0]} پوائنٹ) اور سب سے زیادہ نقصان والے ${C.quarter} کھیلوں (${C.loss[1]}) میں آغاز کا نقصان تقریباً برابر تھا (${C.phase.early[0]} بمقابلہ ${C.phase.early[1]} پوائنٹ)؛ فرق درمیانی حصے (${C.phase.middle[0]} بمقابلہ ${C.phase.middle[1]}) اور آخری حصے (${C.phase.late[0]} بمقابلہ ${C.phase.late[1]}) میں پیدا ہوا۔ آخری حصے کے نقصان میں، جہاں AI میپل رکھتا وہاں نہ رکھنے کا نقصان ${C.no_meeple_late[0]} بمقابلہ ${C.no_meeple_late[1]} پوائنٹ تھا، اور 5 یا زیادہ پوائنٹ گنوانے والی چالیں ${C.dubious[0]} بمقابلہ ${C.dubious[1]} تھیں۔`;
+      $("fCleanMeeple").textContent = `کم نقصان والے کھیلوں میں آخری حصے (چال 49 سے) میں ${C.late_put[0]} میپل رکھے گئے، زیادہ نقصان والے کھیلوں میں ${C.late_put[1]}۔ آغاز (چال 24 تک) میں کھیتوں پر رکھے گئے میپل: ${C.early_farm[0]} بمقابلہ ${C.early_farm[1]}۔`;
+      const W = C.win_vs.pct;
+      if (W) {
+        $("fCleanWin").textContent = `Sharakussonne کے خلاف ${C.win_vs.games} کھیلوں کو کم اور زیادہ نقصان والے دو حصوں میں بانٹنے پر انسان کی جیت کی شرح ${W[0]}% بمقابلہ ${W[1]}% تھی۔`;
+        $("fCleanWin").hidden = false;
+      }
+      $("fCleanBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `تقریباً ${w.loss} پوائنٹس کا نقصان`, `چال ${w.ply} · ${CAT[w.cat]} (انسان: ${meeple(w.mine)} / اے آئی: ${meeple(w.best)})`)).join("");

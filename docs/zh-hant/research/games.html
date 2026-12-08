@@ -261,6 +261,18 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p class="note">每局各得分來源的分數（人與 AI，含終局計分）</p>
   <div class="bars" id="fDeepPts"></div>
   </div>
+  <div id="fLuckBox" hidden>
+  <h3>人類贏 Sharakussonne：靠抽牌運氣還是更好的著法？</h3>
+  <p id="fLuck"></p>
+  <p class="note">我們把 Sharakussonne 的勝率判斷（與對戰頁面的「判斷」相同）逐手排列，把落子帶來的變化算作「著法」，把抽下一張板塊帶來的變化算作「抽牌」，按每局相加。判斷本身也有誤差，僅供參考。</p>
+  </div>
+  <div id="fCleanBox" hidden>
+  <h3>失誤少的對局：差距出現在哪裡</h3>
+  <p id="fClean"></p>
+  <p id="fCleanMeeple"></p>
+  <p id="fCleanWin" hidden></p>
+  <p class="note">我們把每局中玩家每一手的損失（與最強AI的最佳著法相比估算的分差）加總，比較損失最少的四分之一與最多的四分之一（每局平均）。終局米寶的用法也請參閱<a href="../learn/ai_tips.html">強AI的訣竅</a>。</p>
+  </div>
   <h3>損失最大的幾手（點選可從該手之前開始重播）</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>尋找AI的弱點</h3>
@@ -436,6 +448,24 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
         bar(`${KIND[k]} (人)`, h, vmax, `${h}`) + bar(`${KIND[k]} (AI)`, a, vmax, `${a}`).replace('class="fill"', 'class="fill ai"')).join("");
       $("fDeepBox").hidden = false;
+    }
+    // 人が勝った局は運か腕か（scripts/luck_skill.py、5局たまってから出す）
+    const L = s.luck;
+    if (L && L.human_wins + L.draws >= 5) {
+      $("fLuck").textContent = `在人類獲勝或打平的 ${L.human_wins + L.draws} 局中，由抽牌決定勝負的有 ${L.win_kinds.luck} 局，靠著法更好取勝的有 ${L.win_kinds.skill} 局。在這些對局中，人類的疑問手（使勝率下降 8% 以上的著法）有 ${L.turned_win}% 在之後 6 手內被抽牌追回（人類輸掉的對局中為 ${L.turned_loss}%）。`;
+      $("fLuckBox").hidden = false;
+    }
+    // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
+    const C = s.clean;
+    if (C) {
+      $("fClean").textContent = `損失最少的${C.quarter}局（每局${C.loss[0]}分）與損失最多的${C.quarter}局（${C.loss[1]}分）相比，開局的損失幾乎相同（${C.phase.early[0]}分對${C.phase.early[1]}分），差距出現在中盤（${C.phase.middle[0]}分對${C.phase.middle[1]}分）與終局（${C.phase.late[0]}分對${C.phase.late[1]}分）。終局損失中，在AI會放米寶的地方沒有放的損失為${C.no_meeple_late[0]}分對${C.no_meeple_late[1]}分，損失5分以上的手為${C.dubious[0]}手對${C.dubious[1]}手。`;
+      $("fCleanMeeple").textContent = `損失少的對局在終局（第49手以後）放了${C.late_put[0]}個米寶（損失多的對局為${C.late_put[1]}個）。開局（到第24手）放在草原上的米寶為${C.early_farm[0]}個對${C.early_farm[1]}個。`;
+      const W = C.win_vs.pct;
+      if (W) {
+        $("fCleanWin").textContent = `把與Sharakussonne對戰的${C.win_vs.games}局分成損失較少的一半與較多的一半，玩家勝率為${W[0]}%對${W[1]}%。`;
+        $("fCleanWin").hidden = false;
+      }
+      $("fCleanBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `約損失 ${w.loss} 分`, `第 ${w.ply} 手 · ${CAT[w.cat]}（玩家：${meeple(w.mine)} / AI：${meeple(w.best)}）`)).join("");

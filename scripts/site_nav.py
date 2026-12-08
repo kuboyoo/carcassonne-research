@@ -71,6 +71,15 @@ KOFI_URL = "https://ko-fi.com/satouaaaaa"
 FEEDBACK_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform"
 FEEDBACK_GAME = ("entry.443796210", "カルカソンヌ")  # 欄「ゲーム」
 FEEDBACK_INFO = "entry.1094269478"
+# 欄「種類」（選択肢の文はフォームと一字一句同じにする）と「内容」（必須）。ページの中から送る窓（web/play.html bugReport）で使う。
+# 2026-12-07 フォームの FB_PUBLIC_LOAD_DATA_ で確かめた。フォームの欄を変えたらここも直す
+FEEDBACK_KIND = "entry.241861188"
+FEEDBACK_KINDS = {
+    "bug": "不具合（動かない・表示がおかしい）",
+    "opinion": "感想",
+    "request": "要望",
+}
+FEEDBACK_TEXT = "entry.1894161961"
 FEEDBACK_LABEL = "ご意見・不具合を送る（名前・メール不要）"  # web/play.html も同じ文  # 欄「付属情報（自動で入ります。消してもかまいません）」
 
 
@@ -80,6 +89,24 @@ def feedback_url(info: str = "") -> str:
 
     url = f"{FEEDBACK_FORM}?usp=pp_url&{FEEDBACK_GAME[0]}={quote(FEEDBACK_GAME[1])}"
     return url + (f"&{FEEDBACK_INFO}={quote(info)}" if info else "")
+
+
+def feedback_post(build: str) -> dict:
+    """ページの中から共通フォームへ送るための設定（web/play.html の bugReport が使う）。
+
+    日本語の値はパーセント符号化して渡す（訳すページに日本語の文として残さないため）。"""
+    from urllib.parse import quote
+
+    return {
+        "post": FEEDBACK_FORM.removesuffix("/viewform") + "/formResponse",
+        "open": f"{FEEDBACK_FORM}?usp=pp_url",
+        "fields": f"{FEEDBACK_GAME[0]}={quote(FEEDBACK_GAME[1])}",
+        "kind": FEEDBACK_KIND,
+        "kinds": {k: quote(v) for k, v in FEEDBACK_KINDS.items()},
+        "text": FEEDBACK_TEXT,
+        "info": FEEDBACK_INFO,
+        "build": build,
+    }
 
 
 # 上のナビ（2026-11-24 整理）: サイトを「講座」「研究」「対戦」の3部にし、上のナビは

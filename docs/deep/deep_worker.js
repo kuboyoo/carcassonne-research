@@ -12,22 +12,33 @@ let CONFIG = null;  // この Worker の mode の設定（lite は DEEP に DEEP
 const stat = { evals: 0, ms: 0 };  // 網で評価した局面の数とかかった時間（頼みごとに 0 に戻す）
 
 const hex = (buf) => Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, "0")).join("");
-// 読み込んで SHA-256 を確かめる。onProgress(読んだバイト数) は読み込みの進み具合
-async function fetchChecked(url, sha256, onProgress) {
+// 読み込んで SHA-256 を確かめる。onProgress(読んだバイト数) は読み込みの進み具合。
+// 大きさが分かっていれば（size か Content-Length）、はじめからその大きさの箱に書き込む
+// （細切れを集めてから1つにまとめると、29MB の網が一時的に2つ分メモリに載る。iPhone の Safari はメモリの上限が厳しい）
+async function fetchChecked(url, sha256, onProgress, size) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
-  const chunks = [];
-  let loaded = 0;
+  const total = size || Number(res.headers.get("Content-Length")) || 0;
+  let bytes = total ? new Uint8Array(total) : null, chunks = total ? null : [], loaded = 0;
   for (const reader = res.body.getReader(); ;) {
     const { done, value } = await reader.read();
     if (done) break;
-    chunks.push(value);
+    if (bytes && loaded + value.length <= bytes.length) bytes.set(value, loaded);
+    else {
+      // 大きさが違った（圧縮して送られた等）ときは細切れに切り替える
+      if (bytes) { chunks = [bytes.subarray(0, loaded)]; bytes = null; }
+      chunks.push(value);
+    }
     loaded += value.length;
     if (onProgress) onProgress(loaded);
   }
-  const bytes = new Uint8Array(loaded);
-  let at = 0;
-  for (const c of chunks) { bytes.set(c, at); at += c.length; }
+  if (bytes) bytes = bytes.subarray(0, loaded);
+  else {
+    bytes = new Uint8Array(loaded);
+    let at = 0;
+    for (const c of chunks) { bytes.set(c, at); at += c.length; }
+    chunks = null;
+  }
   if (hex(await crypto.subtle.digest("SHA-256", bytes)) !== sha256) throw new Error(`${url}: SHA-256 mismatch`);
   return bytes;
 }
@@ -36,6 +47,9 @@ async function fetchChecked(url, sha256, onProgress) {
 async function load(mode, threads, report) {
   CONFIG = mode === "lite" ? { ...DEEP, ...DEEP.lite } : DEEP;
   const { model, ort: lib } = CONFIG;
+  // シャラクソンヌ: Worker の中でも WebGPU が使えるかを、29MB の網を読む前に確かめる（使えなければすぐ失敗し、play_local.js が次のAIに替える）
+  const gpu = self.navigator && self.navigator.gpu;
+  if (mode !== "lite" && (!gpu || !(await gpu.requestAdapter()))) throw new Error("WebGPU is not available in the worker");
   report({ stage: "runtime" });
   const [{ loadCcarcassonne }, { DeepPlayer }, ortJs, ortWasm] = await Promise.all([
     import("./ccarcassonne.mjs"), import("./deep_player.mjs"),
@@ -45,15 +59,22 @@ async function load(mode, threads, report) {
   if (cc.fingerprint !== model.observation_fingerprint) throw new Error("the network was trained on another observation than the engine's");
   const blob = URL.createObjectURL(new Blob([ortJs], { type: "text/javascript" }));
   const ort = await import(blob);
-  // 複数スレッドは Lite だけ。ページが隔離されている（crossOriginIsolated。coi-serviceworker.js）ときに使える
+  // 複数スレッドは Lite だけ。ページが隔離されている（crossOriginIsolated。coi_sw.js）ときに使える
   const nThreads = mode === "lite" && threads && self.crossOriginIsolated ? Math.min(CONFIG.threads, self.navigator.hardwareConcurrency || 1) : 1;
   if (nThreads === 1) URL.revokeObjectURL(blob);  // スレッド用の Worker はこの URL から作られるので、複数スレッドでは残す
   ort.env.wasm.numThreads = nThreads;
   ort.env.wasm.wasmBinary = ortWasm.buffer;
   // 網を差し替えてもファイル名は同じなので、URL に SHA-256 の頭を付ける（付けないと、前の網がブラウザに残っている間は照合に失敗して動かない）
-  const weights = await fetchChecked(new URL(`${model.file}?v=${model.sha256.slice(0, 16)}`, self.location.href), model.sha256, (loaded) => report({ stage: "model", loaded, total: model.bytes }));
+  let weights = await fetchChecked(new URL(`${model.file}?v=${model.sha256.slice(0, 16)}`, self.location.href), model.sha256, (loaded) => report({ stage: "model", loaded, total: model.bytes }), model.bytes);
   report({ stage: "start" });
-  const session = await ort.InferenceSession.create(weights, { executionProviders: [mode === "lite" ? "wasm" : "webgpu"] });
+  // メモリを抑える設定（docs/PLAY_DEEP.md「メモリ」）: CPU 側の作業領域の使い回し（arena・memory pattern）を切り、
+  // GPU の作業用バッファは1回の計算が終わったら返す（lib.ep。既定は大きさごとに溜め込み、対局が進むほど増えた）
+  const session = await ort.InferenceSession.create(weights, {
+    executionProviders: [mode === "lite" ? "wasm" : { name: "webgpu", ...(lib.ep || {}) }], enableCpuMemArena: false, enableMemPattern: false,
+  });
+  // 網と ONNX Runtime の WASM の元のバイト列はもう要らない（WASM の中と GPU に写してある）。持ち続けると約 58MB
+  weights = null;
+  ort.env.wasm.wasmBinary = undefined;
   const infer = async (b) => {
     const t0 = performance.now();
     const out = await session.run({

@@ -261,6 +261,18 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p class="note">Mata mengikut sumber setiap permainan (manusia dan AI, termasuk pemarkahan akhir)</p>
   <div class="bars" id="fDeepPts"></div>
   </div>
+  <div id="fLuckBox" hidden>
+  <h3>Apabila manusia menewaskan Sharakussonne: tuah menarik atau langkah lebih baik?</h3>
+  <p id="fLuck"></p>
+  <p class="note">Kami menyusun bacaan peluang menang Sharakussonne (sama seperti “bacaan” di halaman bermain) langkah demi langkah, mengira perubahan apabila langkah dimainkan sebagai “langkah” dan perubahan apabila jubin seterusnya ditarik sebagai “tarikan”, lalu menjumlahkannya bagi setiap permainan. Bacaan juga ada ralat, jadi anggap ini anggaran.</p>
+  </div>
+  <div id="fCleanBox" hidden>
+  <h3>Permainan dengan sedikit kesilapan: di mana jurangnya terbuka</h3>
+  <p id="fClean"></p>
+  <p id="fCleanMeeple"></p>
+  <p id="fCleanWin" hidden></p>
+  <p class="note">Kami menjumlahkan kerugian setiap langkah manusia (anggaran beza mata daripada langkah terbaik AI terkuat) bagi setiap permainan, dan membandingkan suku dengan kerugian paling kecil dengan suku dengan kerugian paling besar (purata setiap permainan). Tentang penggunaan meeple di penghujung permainan, lihat juga <a href="../learn/ai_tips.html">Tip AI kuat</a>.</p>
+  </div>
   <h3>Langkah paling merugikan (ketik untuk main semula dari sebelum langkah itu)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Mencari kelemahan AI</h3>
@@ -436,6 +448,24 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
         bar(`${KIND[k]} (manusia)`, h, vmax, `${h}`) + bar(`${KIND[k]} (AI)`, a, vmax, `${a}`).replace('class="fill"', 'class="fill ai"')).join("");
       $("fDeepBox").hidden = false;
+    }
+    // 人が勝った局は運か腕か（scripts/luck_skill.py、5局たまってから出す）
+    const L = s.luck;
+    if (L && L.human_wins + L.draws >= 5) {
+      $("fLuck").textContent = `Daripada ${L.human_wins + L.draws} permainan yang dimenangi atau diseri oleh manusia, tarikan jubin menentukan ${L.win_kinds.luck} dan langkah yang lebih baik menentukan ${L.win_kinds.skill}. Dalam permainan ini, ${L.turned_win}% langkah meragukan manusia (langkah yang menurunkan peluang menang sebanyak 8% atau lebih) ditebus oleh tarikan jubin dalam 6 langkah berikutnya (${L.turned_loss}% dalam permainan yang kalah).`;
+      $("fLuckBox").hidden = false;
+    }
+    // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
+    const C = s.clean;
+    if (C) {
+      $("fClean").textContent = `Antara ${C.quarter} permainan dengan kerugian paling kecil (${C.loss[0]} mata setiap permainan) dan ${C.quarter} dengan kerugian paling besar (${C.loss[1]}), kerugian semasa pembukaan hampir sama (${C.phase.early[0]} berbanding ${C.phase.early[1]} mata); jurang terbuka di pertengahan (${C.phase.middle[0]} berbanding ${C.phase.middle[1]}) dan penghujung permainan (${C.phase.late[0]} berbanding ${C.phase.late[1]}). Daripada kerugian di penghujung, tidak meletakkan meeple di tempat AI akan meletakkannya bernilai ${C.no_meeple_late[0]} berbanding ${C.no_meeple_late[1]} mata, dan langkah yang rugi 5 mata atau lebih ialah ${C.dubious[0]} berbanding ${C.dubious[1]}.`;
+      $("fCleanMeeple").textContent = `Permainan dengan kerugian kecil meletakkan ${C.late_put[0]} meeple di penghujung permainan (dari langkah 49), berbanding ${C.late_put[1]} dalam permainan dengan kerugian besar. Meeple yang diletakkan di padang semasa pembukaan (hingga langkah 24): ${C.early_farm[0]} berbanding ${C.early_farm[1]}.`;
+      const W = C.win_vs.pct;
+      if (W) {
+        $("fCleanWin").textContent = `Jika ${C.win_vs.games} permainan menentang Sharakussonne dibahagi kepada separuh dengan kerugian lebih kecil dan separuh dengan kerugian lebih besar, kadar menang manusia ialah ${W[0]}% berbanding ${W[1]}%.`;
+        $("fCleanWin").hidden = false;
+      }
+      $("fCleanBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `kira-kira ${w.loss} mata hilang`, `langkah ${w.ply} · ${CAT[w.cat]} (manusia: ${meeple(w.mine)} / AI: ${meeple(w.best)})`)).join("");

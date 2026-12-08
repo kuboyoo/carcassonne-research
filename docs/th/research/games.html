@@ -261,6 +261,18 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p class="note">คะแนนตามแหล่งต่อเกม (คนและ AI รวมคะแนนตอนจบเกม)</p>
   <div class="bars" id="fDeepPts"></div>
   </div>
+  <div id="fLuckBox" hidden>
+  <h3>เมื่อคนชนะ Sharakussonne: โชคตอนจั่วหรือการเดินที่ดีกว่า?</h3>
+  <p id="fLuck"></p>
+  <p class="note">เราเรียงการประเมินโอกาสชนะของ Sharakussonne (แบบเดียวกับ “การประเมิน” ในหน้าเล่น) ทีละตา นับการเปลี่ยนแปลงเมื่อเดินเป็น “การเดิน” และการเปลี่ยนแปลงเมื่อจั่วแผ่นถัดไปเป็น “การจั่ว” แล้วรวมกันในแต่ละเกม การประเมินก็มีความคลาดเคลื่อน จึงใช้เป็นแนวทางคร่าว ๆ</p>
+  </div>
+  <div id="fCleanBox" hidden>
+  <h3>เกมที่พลาดน้อย: ช่องว่างเกิดขึ้นตรงไหน</h3>
+  <p id="fClean"></p>
+  <p id="fCleanMeeple"></p>
+  <p id="fCleanWin" hidden></p>
+  <p class="note">เรารวมการเสียของแต่ละตาของคน (ผลต่างแต้มโดยประมาณเทียบกับตาที่ดีที่สุดของ AI ที่เก่งที่สุด) ในแต่ละเกม แล้วเทียบหนึ่งในสี่ที่เสียน้อยที่สุดกับหนึ่งในสี่ที่เสียมากที่สุด (ค่าเฉลี่ยต่อเกม) เรื่องการใช้มีเพิลในท้ายเกม ดู <a href="../learn/ai_tips.html">เคล็ดลับจาก AI ที่เก่ง</a> ด้วย</p>
+  </div>
   <h3>ตาที่เสียมากที่สุด (แตะเพื่อดูย้อนหลังจากก่อนตานั้น)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>ตามหาจุดอ่อนของ AI</h3>
@@ -436,6 +448,24 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
         bar(`${KIND[k]} (คน)`, h, vmax, `${h}`) + bar(`${KIND[k]} (AI)`, a, vmax, `${a}`).replace('class="fill"', 'class="fill ai"')).join("");
       $("fDeepBox").hidden = false;
+    }
+    // 人が勝った局は運か腕か（scripts/luck_skill.py、5局たまってから出す）
+    const L = s.luck;
+    if (L && L.human_wins + L.draws >= 5) {
+      $("fLuck").textContent = `จาก ${L.human_wins + L.draws} เกมที่คนชนะหรือเสมอ การจั่วแผ่นเป็นตัวตัดสิน ${L.win_kinds.luck} เกม และการเดินที่ดีกว่าเป็นตัวตัดสิน ${L.win_kinds.skill} เกม ในเกมเหล่านี้ ${L.turned_win}% ของตาที่น่าสงสัยของคน (ตาที่ทำให้โอกาสชนะลดลง 8% ขึ้นไป) ถูกชดเชยด้วยการจั่วใน 6 ตาถัดไป (ในเกมที่แพ้ ${L.turned_loss}%)`;
+      $("fLuckBox").hidden = false;
+    }
+    // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
+    const C = s.clean;
+    if (C) {
+      $("fClean").textContent = `ระหว่าง ${C.quarter} เกมที่เสียน้อยที่สุด (เกมละ ${C.loss[0]} แต้ม) กับ ${C.quarter} เกมที่เสียมากที่สุด (${C.loss[1]}) การเสียในช่วงต้นเกมแทบเท่ากัน (${C.phase.early[0]} ต่อ ${C.phase.early[1]} แต้ม) ช่องว่างเกิดในช่วงกลางเกม (${C.phase.middle[0]} ต่อ ${C.phase.middle[1]}) และท้ายเกม (${C.phase.late[0]} ต่อ ${C.phase.late[1]}) ในการเสียช่วงท้ายเกม การไม่วางมีเพิลในจุดที่ AI จะวางคิดเป็น ${C.no_meeple_late[0]} ต่อ ${C.no_meeple_late[1]} แต้ม และตาที่เสีย 5 แต้มขึ้นไปมี ${C.dubious[0]} ต่อ ${C.dubious[1]} ตา`;
+      $("fCleanMeeple").textContent = `เกมที่เสียน้อยวางมีเพิลในท้ายเกม (ตั้งแต่ตาที่ 49) ${C.late_put[0]} ตัว เทียบกับ ${C.late_put[1]} ตัวในเกมที่เสียมาก มีเพิลที่วางบนทุ่งหญ้าในต้นเกม (ถึงตาที่ 24): ${C.early_farm[0]} ต่อ ${C.early_farm[1]}`;
+      const W = C.win_vs.pct;
+      if (W) {
+        $("fCleanWin").textContent = `เมื่อแบ่ง ${C.win_vs.games} เกมที่เล่นกับ Sharakussonne เป็นครึ่งที่เสียน้อยกว่าและครึ่งที่เสียมากกว่า อัตราชนะของคนคือ ${W[0]}% ต่อ ${W[1]}%`;
+        $("fCleanWin").hidden = false;
+      }
+      $("fCleanBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `เสียราว ${w.loss} แต้ม`, `ตาที่ ${w.ply} · ${CAT[w.cat]} (คน: ${meeple(w.mine)} / AI: ${meeple(w.best)})`)).join("");

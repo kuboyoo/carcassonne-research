@@ -158,6 +158,18 @@
   #result tr.sum td { font-weight:700; color:var(--ink); border-bottom:0; }
   #replayBar { border:2px solid var(--accent); border-radius:8px; padding:6px 8px; display:flex; flex-direction:column; gap:4px; }
   #replayBar[hidden] { display:none; }
+  /* إدخال مباراة（BGA や盤で遊んだ対局を並べ直す）: البلاطة المسحوبةを選ぶ欄と、入力のالإجراءات */
+  #editPick { border:2px solid var(--accent); border-radius:8px; padding:6px 8px; }
+  #editPick[hidden], #editBar[hidden] { display:none; }
+  #editPick .head { font-size:13px; margin-bottom:4px; }
+  #edTiles { display:flex; flex-wrap:wrap; gap:4px; }
+  #edTiles button { width:44px; min-height:56px; padding:2px; display:flex; flex-direction:column; align-items:center; font-size:12px; background:var(--panel); border:1px solid var(--line); border-radius:4px; cursor:pointer; color:var(--ink); }
+  #edTiles button canvas { width:38px; height:38px; display:block; }
+  #edTiles button:disabled { opacity:.3; cursor:default; }
+  #edTiles button.on { outline:3px solid var(--accent); }
+  #editBar { display:flex; flex-direction:column; gap:6px; }
+  #editBar .row { flex-wrap:wrap; }
+  #editBar .note { font-size:12.5px; color:var(--muted); line-height:1.5; margin:0; }
   /* 再生中は置く・تلميح・تراجعのボタンを出さない（押せないボタンが並ぶだけになるため） */
   body.replaying #tileCtl { display:none; }
   /* انتهت المباراة後（再生でないとき）は、空の「البلاطة المسحوبة」と押せないتلميح・تراجعを隠し、結果の欄を上に寄せる */
@@ -240,13 +252,15 @@
   #nextBox[hidden] { display:none; }
   body.over #btnNew { display:none; }  /* انتهت المباراة後は「次の対局」の欄から始める（「إعدادات أخرى」で同じ窓も開ける） */
   #nextBox .nrow { display:flex; gap:8px; }
-  #nextBox .nrow label { flex:1; margin:0; min-width:0; }
+  #nextBox .nrow label { flex:1; margin:0; min-width:0; overflow:hidden; }  /* Safari は選択欄の中の長い文字で label の中身が広がる（2026-12-07 ui-iphone） */
   #nextBox label.chk { margin-top:0; color:var(--ink); }
   #result .again { margin-top:8px; }
   #endDlg { width:760px; max-width:calc(100vw - 24px); max-height:calc(100dvh - 24px); padding:18px; overflow:auto; }
-  #endDlg[open] { display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:start; }
+  #endDlg[open] { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; align-items:start; }
   #endDlg #nextBox { order:0; }
   #endDlg .ecol { display:flex; flex-direction:column; gap:10px; min-width:0; }
+  /* Safari は select の幅を一番長い選択肢（強さの説明）に合わせ、窓が横にはみ出した（2026-12-07 ui-iphone） */
+  #endDlg .ecol > *, #endDlg select { min-width:0; max-width:100%; }
   #endClose { position:absolute; top:6px; right:6px; min-width:40px; min-height:40px; padding:0; background:transparent; border-color:transparent; font-size:18px; color:var(--muted); }
   #endHead { grid-column:1 / -1; padding-right:40px; }
   #endHead .verdict { display:block; font-size:24px; font-weight:700; }
@@ -334,7 +348,7 @@
 
   }
   @media (max-width: 760px) {
-    #endDlg[open] { grid-template-columns:1fr; width:calc(100vw - 16px); max-width:none; padding:14px 12px; gap:12px; }
+    #endDlg[open] { grid-template-columns:minmax(0,1fr); width:calc(100vw - 16px); max-width:none; padding:14px 12px; gap:12px; }
     #endHead .verdict { font-size:20px; } #endHead .sc { font-size:26px; }
     #btnEndOpen { padding:4px 10px; font-size:13px; }
     #btnRematchBar { display:none; }  /* スマホは帯が狭いので、انتهت المباراةの窓と下のالإجراءات欄（#btnRematch）から */
@@ -362,6 +376,8 @@
     #scoreSec { order:-3; } #tileSec { order:-2; } #nextBox, #result { order:-1; } #recPop { order:-4; } #foot { order:10; }
     /* 再生中は ◀ ▶ をالنقاطのすぐ下に出し、盤と同じ1画面に収める（البلاطة المسحوبةの欄は畳む） */
     body.replaying #replayBar { order:-2; } body.replaying #tileSec { display:none; }
+    /* 入力中は、البلاطة المسحوبةを選ぶ欄をالنقاطのすぐ下に1行で出す（横にإرسال） */
+    #editPick { order:-2; } #edTiles { flex-wrap:nowrap; overflow-x:auto; } #edTiles button { flex:none; }
     #scoreSec h2, #coachBox { display:none; }
     /* スマホの札は横に2つ（左がأنت、右がAI）。手番のإنسانの札にタイルを出す */
     .score { flex-direction:row; }
@@ -406,6 +422,132 @@
     #evalBar { padding:3px 10px; font-size:12px; gap:6px; } #evalBar .tr { height:10px; }
   }
 </style>
+<style>
+  /* 不具合のお知らせ（下の bugReport）。エラーが起きたら画面の下に控えめな帯を出し、押すとページの中でإرسال窓を開く */
+  #bugBar { position:fixed; inset-inline:8px; bottom:8px; z-index:50; max-width:560px; margin-inline:auto; display:flex; align-items:center; gap:8px; padding:8px 8px 8px 12px; background:var(--panel); color:var(--ink); border:1px solid var(--line); border-inline-start:4px solid #e0a000; border-radius:10px; box-shadow:0 4px 16px rgba(0,0,0,.18); font-size:13px; line-height:1.4; }
+  #bugBar span { flex:1; }
+  #bugBar button { min-height:40px; white-space:nowrap; }
+  #bugBar .x { min-width:40px; padding:0; }
+  #bugDlg textarea { width:100%; box-sizing:border-box; min-height:84px; font:inherit; font-size:14px; }
+  #bugDlg select { width:100%; }
+  #bugDlg pre { white-space:pre-wrap; word-break:break-all; font-size:11px; max-height:160px; overflow:auto; background:var(--bg); padding:6px; border-radius:6px; }
+  #bugDlg .note { font-size:12px; color:var(--muted); }
+  #bugDlg .done { color:var(--accent); font-weight:600; }
+  #bugDlg button { min-height:44px; }
+</style>
+<script id="bugReport">
+"use strict";
+// 不具合のお知らせ。ページで起きたエラー（window の error・unhandledrejection、Worker の失敗）を拾い、
+// 画面の下に「الإبلاغ عن خطأ」の帯を出す。إرسالのはページの中から（Google フォームの formResponse へ直接 POST、
+// 別タブを開かない）。エラーの内容・ページの版・端末とブラウザの情報を付属情報の欄に自動で入れる。
+// 名前・メールは聞かず、盤の外の個إنسانの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
+// フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
+(function () {
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"49c883e1"};
+  const errs = [], seen = new Set(), MAX = 5;
+  let bar = null, dlg = null, barClosed = false;
+  const el = id => document.getElementById(id);
+  // 別のサイトのスクリプト（拡張機能など）や、中身の分からない「Script error.」は数えない
+  function ours(file) { return !file || file.startsWith(location.origin) || file.startsWith("blob:"); }
+  function clean(s) { return String(s || "").split(location.origin).join("").replace(/[?#][^\s:)]*/g, "").slice(0, 600); }
+  function note(kind, msg, file, line, col, stack) {
+    msg = String(msg || "");
+    if (!msg || /^Script error\.?$/.test(msg) || /ResizeObserver loop/.test(msg) || !ours(file)) return;
+    const key = kind + msg + line;
+    if (seen.has(key) || errs.length >= MAX) return;
+    seen.add(key);
+    errs.push({kind, msg: clean(msg), at: file ? `${clean(file)}:${line || 0}:${col || 0}` : "", stack: clean(stack).split("\n").slice(0, 6).join("\n"), t: Math.round(performance.now() / 1000)});
+    if (document.body) showBar(); else document.addEventListener("DOMContentLoaded", showBar, {once: true});
+  }
+  window.addEventListener("error", e => {
+    if (e.target && e.target !== window && e.target.src) return note("load", "load failed " + e.target.src, e.target.src, 0, 0, "");  // 画像・スクリプトの読み込み失敗
+    note("error", e.message, e.filename, e.lineno, e.colno, e.error && e.error.stack);
+  }, true);
+  window.addEventListener("unhandledrejection", e => {
+    const r = e.reason;
+    note("promise", r && r.message || String(r), "", 0, 0, r && r.stack);
+  });
+  // ページのスクリプトが自分で受け止めたエラー（Worker の失敗など）も知らせられるように
+  window.bugNote = (kind, msg) => note(kind, msg, "", 0, 0, "");
+  function context() {
+    const parts = ["bug", location.pathname.replace(/^.*\//, "") || "./", document.documentElement.lang];
+    if (FORM) parts.push("build " + FORM.build);
+    parts.push("page " + new Date(document.lastModified).toISOString().slice(0, 16));
+    try {
+      const champ = window.PLAY_DATA && PLAY_DATA.eval && PLAY_DATA.eval.champion;
+      if (champ && champ.name) parts.push("champ " + champ.name);
+      // eslint-disable-next-line no-undef
+      if (typeof G !== "undefined" && G && G.record) parts.push(`AI ${G.record.level}`, `move ${(G.record.moves || []).length}`, `game ${recordId(G.record)}`);
+    } catch (e) { /* 対局がまだ無いときなど */ }
+    parts.push(`${innerWidth}x${innerHeight} dpr${devicePixelRatio || 1}`, navigator.userAgent);
+    let s = parts.join(" / ");
+    for (const x of errs) s += `\n[${x.kind} +${x.t}s] ${x.msg}${x.at ? " @ " + x.at : ""}${x.stack ? "\n" + x.stack : ""}`;
+    return s.slice(0, 3000);
+  }
+  function showBar() {
+    if (bar || barClosed || !FORM) return;
+    bar = document.createElement("div");
+    bar.id = "bugBar"; bar.setAttribute("role", "status");
+    bar.innerHTML = `<span><span aria-hidden="true">⚠️</span> حدثت مشكلة. إبلاغنا يساعدنا على إصلاحها.</span>` +
+      `<button type="button" id="bugOpen">الإبلاغ عن خطأ</button><button type="button" class="x" id="bugHide" aria-label="أغلق هذه الملاحظة" title="أغلق هذه الملاحظة">✕</button>`;
+    place();
+    el("bugOpen").onclick = () => openDlg(true);
+    el("bugHide").onclick = () => { bar.remove(); bar = null; barClosed = true; };
+  }
+  // 開いている窓（مباراة جديدة・انتهت المباراةなど。ほかの所は押せなくなる）があれば、その中に帯を置く。窓を閉じたら外へرجوع
+  function place() {
+    if (!bar) return;
+    const host = [...document.querySelectorAll("dialog[open]")].reverse().find(d => d !== dlg && d.matches(":modal")) || document.body;
+    if (bar.parentNode !== host) host.appendChild(bar);
+    if (host !== document.body) host.addEventListener("close", () => setTimeout(place, 0), {once: true});
+  }
+  // 窓を開く。bug=true はエラーの帯から（النوعは不具合）、false はご意見のリンクから（النوعを選ぶ）
+  function openDlg(bug) {
+    if (!FORM) return false;
+    if (!dlg) {
+      dlg = document.createElement("dialog");
+      dlg.id = "bugDlg";
+      dlg.innerHTML = `<form method="dialog"><h3 style="margin-top:0">إرسال رأي أو الإبلاغ عن خطأ</h3>` +
+        `<label for="bugKind">النوع</label><select id="bugKind"><option value="bug">خطأ (لا يعمل / يظهر بشكل غير صحيح)</option><option value="opinion">رأي</option><option value="request">طلب</option></select>` +
+        `<label for="bugText">التفاصيل (ماذا كنت تفعل، إلخ)</label><textarea id="bugText" maxlength="2000"></textarea>` +
+        `<p class="note">لا تكتب اسمك أو بريدك الإلكتروني أو بيانات الاتصال. تُرسَل المعلومات أدناه أيضًا (لا تحتوي على ما يحدد هوية المرسل).</p>` +
+        `<details><summary>عرض المعلومات المرسلة</summary><pre id="bugInfo"></pre></details>` +
+        `<p id="bugMsg" class="note" role="status"></p>` +
+        `<div class="row" style="margin-top:10px;justify-content:flex-end;display:flex;gap:8px"><button value="close" id="bugClose">إغلاق</button><button type="button" class="primary" id="bugSend">إرسال</button></div></form>`;
+      document.body.appendChild(dlg);
+      el("bugSend").onclick = send;
+    }
+    el("bugKind").value = bug ? "bug" : (errs.length ? "bug" : "opinion");
+    el("bugInfo").textContent = context();
+    el("bugMsg").textContent = ""; el("bugMsg").className = "note";
+    el("bugSend").disabled = false; el("bugSend").hidden = false; el("bugSend").textContent = "إرسال";
+    dlg.showModal();
+    return true;
+  }
+  window.bugOpen = openDlg;
+  function send() {
+    const kind = el("bugKind").value, text = el("bugText").value.trim(), info = context();
+    if (!text && !errs.length) { el("bugMsg").textContent = "يُرجى كتابة شيء."; el("bugText").focus(); return; }
+    const body = new URLSearchParams(FORM.fields);
+    body.set(FORM.kind, decodeURIComponent(FORM.kinds[kind]));
+    body.set(FORM.text, text || "[auto] " + errs[0].msg);
+    body.set(FORM.info, info);
+    const btn = el("bugSend");
+    btn.disabled = true; btn.textContent = "جارٍ الإرسال…";
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
+    // 返事は別ドメインなので中身は読めない（no-cors）。届けば成功、通信が切れていれば失敗になる
+    fetch(FORM.post, {method: "POST", mode: "no-cors", body, signal: ctl.signal}).finally(() => clearTimeout(timer)).then(() => {
+      el("bugMsg").textContent = "✓ تم الإرسال. شكرًا لك!"; el("bugMsg").className = "note done";
+      btn.hidden = true; el("bugText").value = "";
+      if (bar) { bar.remove(); bar = null; barClosed = true; }
+    }, () => {
+      btn.disabled = false; btn.textContent = "إرسال مرة أخرى";
+      const url = `${FORM.open}&${body.toString()}`.slice(0, 7000);
+      el("bugMsg").innerHTML = `تعذّر الإرسال. تحقق من الاتصال واضغط مرة أخرى.<br><a href="${url.replace(/"/g, "&quot;")}" target="_blank" rel="noopener">افتح نموذج Google وأرسله من هناك</a>`;
+    });
+  }
+})();
+</script>
 <meta property="og:type" content="website"><meta property="og:site_name" content="مدخل إلى كاركاسون"><meta property="og:title" content="العب ضد الذكاء الاصطناعي | مدخل إلى كاركاسون"><meta property="og:description" content="العب كاركاسون للاعبَين (اللعبة الأساسية) ضد ذكاء اصطناعي قوي في متصفحك. مجانًا ودون تسجيل. في وضع المبتدئين يقيّم الذكاء الاصطناعي كل نقلة، وبعد المباراة يمكنك مراجعة أكثر نقلاتك كلفة."><meta property="og:url" content="https://satou-aaaaa.github.io/carcassonne-research/ar/play.html"><meta property="og:image" content="https://satou-aaaaa.github.io/carcassonne-research/en/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ar_AR"><meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="ja" href="https://satou-aaaaa.github.io/carcassonne-research/play.html"><link rel="alternate" hreflang="en" href="https://satou-aaaaa.github.io/carcassonne-research/en/play.html"><link rel="alternate" hreflang="de" href="https://satou-aaaaa.github.io/carcassonne-research/de/play.html"><link rel="alternate" hreflang="fr" href="https://satou-aaaaa.github.io/carcassonne-research/fr/play.html"><link rel="alternate" hreflang="es" href="https://satou-aaaaa.github.io/carcassonne-research/es/play.html"><link rel="alternate" hreflang="it" href="https://satou-aaaaa.github.io/carcassonne-research/it/play.html"><link rel="alternate" hreflang="pt" href="https://satou-aaaaa.github.io/carcassonne-research/pt/play.html"><link rel="alternate" hreflang="nl" href="https://satou-aaaaa.github.io/carcassonne-research/nl/play.html"><link rel="alternate" hreflang="pl" href="https://satou-aaaaa.github.io/carcassonne-research/pl/play.html"><link rel="alternate" hreflang="ru" href="https://satou-aaaaa.github.io/carcassonne-research/ru/play.html"><link rel="alternate" hreflang="zh-Hans" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hans/play.html"><link rel="alternate" hreflang="zh-Hant" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hant/play.html"><link rel="alternate" hreflang="ko" href="https://satou-aaaaa.github.io/carcassonne-research/ko/play.html"><link rel="alternate" hreflang="cs" href="https://satou-aaaaa.github.io/carcassonne-research/cs/play.html"><link rel="alternate" hreflang="sk" href="https://satou-aaaaa.github.io/carcassonne-research/sk/play.html"><link rel="alternate" hreflang="ro" href="https://satou-aaaaa.github.io/carcassonne-research/ro/play.html"><link rel="alternate" hreflang="el" href="https://satou-aaaaa.github.io/carcassonne-research/el/play.html"><link rel="alternate" hreflang="hu" href="https://satou-aaaaa.github.io/carcassonne-research/hu/play.html"><link rel="alternate" hreflang="fi" href="https://satou-aaaaa.github.io/carcassonne-research/fi/play.html"><link rel="alternate" hreflang="nb" href="https://satou-aaaaa.github.io/carcassonne-research/nb/play.html"><link rel="alternate" hreflang="et" href="https://satou-aaaaa.github.io/carcassonne-research/et/play.html"><link rel="alternate" hreflang="lv" href="https://satou-aaaaa.github.io/carcassonne-research/lv/play.html"><link rel="alternate" hreflang="ca" href="https://satou-aaaaa.github.io/carcassonne-research/ca/play.html"><link rel="alternate" hreflang="uk" href="https://satou-aaaaa.github.io/carcassonne-research/uk/play.html"><link rel="alternate" hreflang="sv" href="https://satou-aaaaa.github.io/carcassonne-research/sv/play.html"><link rel="alternate" hreflang="da" href="https://satou-aaaaa.github.io/carcassonne-research/da/play.html"><link rel="alternate" hreflang="tr" href="https://satou-aaaaa.github.io/carcassonne-research/tr/play.html"><link rel="alternate" hreflang="bg" href="https://satou-aaaaa.github.io/carcassonne-research/bg/play.html"><link rel="alternate" hreflang="hr" href="https://satou-aaaaa.github.io/carcassonne-research/hr/play.html"><link rel="alternate" hreflang="lt" href="https://satou-aaaaa.github.io/carcassonne-research/lt/play.html"><link rel="alternate" hreflang="sl" href="https://satou-aaaaa.github.io/carcassonne-research/sl/play.html"><link rel="alternate" hreflang="sr" href="https://satou-aaaaa.github.io/carcassonne-research/sr/play.html"><link rel="alternate" hreflang="ar" href="https://satou-aaaaa.github.io/carcassonne-research/ar/play.html"><link rel="alternate" hreflang="hi" href="https://satou-aaaaa.github.io/carcassonne-research/hi/play.html"><link rel="alternate" hreflang="bn" href="https://satou-aaaaa.github.io/carcassonne-research/bn/play.html"><link rel="alternate" hreflang="id" href="https://satou-aaaaa.github.io/carcassonne-research/id/play.html"><link rel="alternate" hreflang="ms" href="https://satou-aaaaa.github.io/carcassonne-research/ms/play.html"><link rel="alternate" hreflang="vi" href="https://satou-aaaaa.github.io/carcassonne-research/vi/play.html"><link rel="alternate" hreflang="th" href="https://satou-aaaaa.github.io/carcassonne-research/th/play.html"><link rel="alternate" hreflang="fa" href="https://satou-aaaaa.github.io/carcassonne-research/fa/play.html"><link rel="alternate" hreflang="ur" href="https://satou-aaaaa.github.io/carcassonne-research/ur/play.html"><link rel="alternate" hreflang="x-default" href="https://satou-aaaaa.github.io/carcassonne-research/en/play.html">
 <script>(function(){var K="site-lang",cur="ar",H={"ja": "../play.html", "en": "../en/play.html", "de": "../de/play.html", "fr": "../fr/play.html", "es": "../es/play.html", "it": "../it/play.html", "pt": "../pt/play.html", "nl": "../nl/play.html", "pl": "../pl/play.html", "ru": "../ru/play.html", "zh-Hans": "../zh-hans/play.html", "zh-Hant": "../zh-hant/play.html", "ko": "../ko/play.html", "cs": "../cs/play.html", "sk": "../sk/play.html", "ro": "../ro/play.html", "el": "../el/play.html", "hu": "../hu/play.html", "fi": "../fi/play.html", "nb": "../nb/play.html", "et": "../et/play.html", "lv": "../lv/play.html", "ca": "../ca/play.html", "uk": "../uk/play.html", "sv": "../sv/play.html", "da": "../da/play.html", "tr": "../tr/play.html", "bg": "../bg/play.html", "hr": "../hr/play.html", "lt": "../lt/play.html", "sl": "../sl/play.html", "sr": "../sr/play.html", "hi": "../hi/play.html", "bn": "../bn/play.html", "id": "../id/play.html", "ms": "../ms/play.html", "vi": "../vi/play.html", "th": "../th/play.html", "fa": "../fa/play.html", "ur": "../ur/play.html"},s=null;function pick(l){l=(l||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))l='zh-hant';else if(/^zh/.test(l))l='zh-hans';else{l=l.split('-')[0];if(l==='no'||l==='nn')l='nb'}var c=[cur].concat(Object.keys(H));for(var i=0;i<c.length;i++)if(c[i].toLowerCase()===l)return c[i];return null}try{s=localStorage.getItem(K)}catch(e){}if(!/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)){var want=s&&(s===cur||H[s])?s:null;if(!want){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];for(var j=0;j<ls.length&&!want;j++)want=pick(ls[j]);want=want||'en'}if(want!==cur&&H[want]){location.replace(H[want]+location.search+location.hash);return}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(a)try{localStorage.setItem(K,a.getAttribute('data-lang'))}catch(e){}var d=document.querySelectorAll('details.langs[open]');for(var k=0;k<d.length;k++)if(!d[k].contains(e.target))d[k].open=false})})();</script>
@@ -447,6 +589,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button class="primary" id="btnNew">مباراة جديدة</button>
     <button id="btnRematch" hidden title="ترتيب البلاطات نفسه: بدّل مع الذكاء الاصطناعي اللاعب الأول والثاني والعب مرة أخرى"><span aria-hidden="true">🔁</span> مباراة ثأرية، البلاطات نفسها، بتبديل المقاعد</button>
     <button id="btnOpenRec" type="button" hidden title="أعد مشاهدة مباراة منتهية أو سجل محفوظ نقلةً نقلةً">إعادة مشاهدة مباراة</button>
+    <button id="btnEdit" type="button" hidden title="أعد ترتيب مباراة لعبتها على BGA أو على الطاولة نقلة بنقلة واسأل الذكاء الاصطناعي">إدخال مباراة</button>
     <input id="recFile" type="file" accept=".json,application/json" hidden>
   </div>
   <div id="replayBar" hidden>
@@ -463,6 +606,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="rpNote" aria-live="polite"></div>
     <button type="button" id="rpDeck" hidden title="العب بنفسك ترتيب البلاطات نفسه في هذه المباراة (تختار مقعدك)"><span aria-hidden="true">🔁</span> العب بهذه الكومة</button>
     <div class="row"><button type="button" id="rpLink" title="انسخ رابطًا يتيح لأي أحد إعادة مشاهدة هذه المباراة">نسخ رابط الإعادة</button><button type="button" id="rpClose">إيقاف الإعادة</button></div>
+  </div>
+  <div id="editPick" hidden><div class="head"><b>اختر البلاطة المسحوبة</b> <span id="edWho"></span></div><div id="edTiles" role="group" aria-label="البلاطة المسحوبة"></div></div>
+  <div id="editBar" hidden>
+    <div class="row"><button type="button" id="edReview" title="إعادة تشغيل النقلات المُدخلة مع تقييم الذكاء الاصطناعي لكل نقلة">المراجعة</button><button type="button" id="edReset" title="احذف كل النقلات المُدخلة وابدأ من جديد">من البداية</button><button type="button" id="edClose">إنهاء الإدخال</button></div>
+    <p class="note">يمكنك هنا إعادة ترتيب مباراة لعبتها على BGA أو على الطاولة نقلة بنقلة. في كل دور اختر البلاطة المسحوبة وضعها عن اللاعب صاحب الدور. يُظهر «تلميح» أين كان الذكاء الاصطناعي سيضعها، وتُظهر «المراجعة» تقييمه لكل نقلة مُدخلة. اللعبة الأساسية فقط (دون توسعات أو نهر) للاعبَين مدعومة، ويمنح كل حقل 3 نقاط عن كل مدينة مكتملة. يبقى ما تُدخله في هذا المتصفح فقط.</p>
   </div>
   <div id="result" hidden></div>
   <div id="scoreSec">
@@ -624,9 +772,9 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <script src="play_features.js?v=9902783343"></script>
 <script src="tile_art.js?v=436151d265"></script>
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
-<script src="play_data.js?v=74e962a083"></script>
-<script src="carcassonne_engine.js?v=11fe4fd458"></script>
-<script src="play_local.js?v=b2f7a8e858"></script>
+<script src="play_data.js?v=f5c0c7778c"></script>
+<script src="carcassonne_engine.js?v=8507c046f7"></script>
+<script src="play_local.js?v=a46f5f2ba6"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -710,7 +858,7 @@ function resize() {
 }
 function cellAt(px, py) { return [Math.floor((px - view.ox)/view.s), -Math.floor((py - view.oy)/view.s)]; }
 function playing() { return !!(G && !G.replay && !G.over); }
-function myTurn() { return G && !G.replay && !G.over && G.player === G.human_seat && !busy; }
+function myTurn() { return G && !G.replay && !G.over && (G.edit ? !G.edit.pick : G.player === G.human_seat) && !busy; }  // 入力中は両方の手を置く
 function curVariants() { return G && G.current !== null ? LIB[G.current].variants.length : 0; }
 // そのマスに置ける向き（置き方）の一覧
 function cellPlacements(x, y) { return G.placements.filter(p => p.x === x && p.y === y); }
@@ -962,6 +1110,7 @@ function drawOffMarks(W, H) {
   }
   const n = placeCells().length, vis = n - placeCells().filter(p => { const L = cellLeft(p.x), T = cellTop(p.y); return !(L + s > 0 && L < W && T + s > top && T < bottom); }).length;
   const t = offMarks.length ? (vis ? `اضغط على مربع أخضر لوضع البلاطة. توجد مربعات أخرى خارج الشاشة: اضغط على سهم أخضر` : `المربعات التي تناسبها البلاطة خارج الشاشة. اضغط على سهم أخضر للانتقال إليها`) : "اضغط على مربع أخضر لوضع البلاطة (يمكنك تدويرها بعد ذلك)";
+  if (G.edit && !offMarks.length) return;  // 入力中は「الأول (الأحمر)の番: …」の案内（refresh）を残す
   if ($("hint").textContent !== t) setHint(t);
 }
 // 仮置き中だけ、上の帯に「تأكيد الوضع」などのボタンを出す（BGA と同じく盤の上にはالإجراءاتの記号を出さない）
@@ -1089,7 +1238,7 @@ function refreshRead() {
     // 再生中は全手を順に読み、1手ごとにグラフを伸ばす（対局中は、これまでに読んだ手数だけ）
     return window.DEEP_READ.curve(G && G.replay ? () => { if (readKeyNow === key) { readCurve = window.DEEP_READ.done(); renderRead(); } } : null);
   }).then(c => { if (c && readKeyNow === key) { readCurve = c; renderRead(); } })
-    .catch(err => { if (readKeyNow === key) $("readLine").textContent = "تعذّر الحصول على القراءة: " + err.message; });
+    .catch(err => { if (window.bugNote) window.bugNote("read", err.message); if (readKeyNow === key) $("readLine").textContent = "تعذّر الحصول على القراءة: " + err.message; });
 }
 function signed(d) { const r = Math.round(d); return (r > 0 ? "+" : r < 0 ? "−" : "±") + Math.abs(r); }
 // 勝率のバーを出す・隠す（盤の高さが変わるので、盤の絵の大きさも合わせ直す）
@@ -1099,7 +1248,7 @@ function setBar(on) {
   resize();
 }
 // نقلة الإنسانの良し悪し（lichess・chess.com のخطأ فادحの判定と同じく、勝率の下がり幅で決める）。
-// 手の前の勝率（إنسانの番の読み）と、手の直後の勝率（次に引くタイルの全種類で平均した after）を比べる
+// 手の前の勝率（إنسانの番の読み）と、手の直後の勝率（次に引くタイルの全النوعで平均した after）を比べる
 const JUDGES = [{min: .15, name: "خطأ فادح", color: "#c62828"}, {min: .08, name: "مشكوك فيها", color: "#ef6c00"}];
 // 初心者モードの採点（AIの最善手より何点損したか）でのخطأ فادح・مشكوك فيها。読みの JUDGES と名前・色をそろえ、大きさも互角の局面でほぼ同じ
 // （الفارق المتوقع = 30·atanh(2×勝率−1) なので、勝率が15%下がる ≈ 9点、8% ≈ 5点）。対局中の知らせ・盤の印・النقلات・振り返り・再生で使う
@@ -1152,7 +1301,7 @@ let readPick = null;  // グラフの点を押して選んだ手（手数）。n
 const pct = v => Math.round(v * 100) + "%";
 const dropPct = j => Math.round(j.before * 100) - Math.round(j.after * 100);  // 表示した2つの%の差（丸めの食い違いを出さない）
 function renderRead() {
-  const h = G.human_seat, me = sideName(h), r = readNow && readNow.key === readKeyOf() ? readNow.read : null;
+  const h = G.human_seat, me = sideName(h), op = sideName(1 - h), r = readNow && readNow.key === readKeyOf() ? readNow.read : null;
   const judges = readJudges(), nowPly = G.replay ? G.replay.ply : G.board.length - 1;
   // 勝率のバー（読みが届くまでは前の値のまま）
   const bar = $("evalBar");
@@ -1173,7 +1322,7 @@ function renderRead() {
   else if (r) {
     let t = "";
     if (r.diff !== null) t += `الفارق المتوقع <b>${signed(h === 0 ? r.diff : -r.diff)}</b>`;
-    if (r.score) t += ` (${me} ${Math.round(r.score[h])} − AI ${Math.round(r.score[1 - h])})`;
+    if (r.score) t += isAva() ? ` (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})` : ` (${me} ${Math.round(r.score[h])} − AI ${Math.round(r.score[1 - h])})`;
     $("readLine").innerHTML = t;
   }
   // 選んだ手（無ければإنسانの直前の手）の判定と、次にすること
@@ -1193,8 +1342,8 @@ function renderRead() {
   const bad = [...judges.values()].filter(j => j.judge);
   $("readSum").innerHTML = bad.length ? JUDGES.map(j => `<span><i style="background:${j.color}"></i>${j.name} ${bad.filter(b => b.judge === j).length}</span>`).join("") +
     `<span>${G.replay ? "المس الرسم للانتقال إلى تلك النقلة" : "المس نقطة في الرسم لعرض النقلة على اللوحة"}</span>` : "";
-  $("readKey").innerHTML = readOwner() ? `<span><i style="background:${PCOL[h]}"></i>يُرجَّح لـ${me}</span><span><i style="background:${PCOL[1 - h]}"></i>يُرجَّح للذكاء الاصطناعي</span><span><i style="background:#ffd600"></i>الاثنان</span><span>الأغمق = ثقة أكبر</span>` : "";
-  $("readUp").textContent = `▲ ${me} متقدّم`; $("readDn").textContent = "▼ الذكاء الاصطناعي متقدّم";
+  $("readKey").innerHTML = readOwner() ? `<span><i style="background:${PCOL[h]}"></i>يُرجَّح لـ${me}</span><span><i style="background:${PCOL[1 - h]}"></i>${isAva() ? `يُرجَّح لـ${op}` : "يُرجَّح للذكاء الاصطناعي"}</span><span><i style="background:#ffd600"></i>الاثنان</span><span>الأغمق = ثقة أكبر</span>` : "";
+  $("readUp").textContent = `▲ ${me} متقدّم`; $("readDn").textContent = isAva() ? `▼ ${op} متقدّم` : "▼ الذكاء الاصطناعي متقدّم";
   drawReadGraph(judges);
   markLog(judges);
 }
@@ -1307,7 +1456,7 @@ function candidateNear(px, py) {
 
 // ---------- 空きマスに合うタイル ----------
 const DIRS = [[0, 1], [1, 0], [0, -1], [-1, 0]];
-// (x, y) に置けるタイルの種類と、山札に残る枚数（向きを問わず辺が合うもの）
+// (x, y) に置けるタイルのالنوعと、山札に残る枚数（向きを問わず辺が合うもの）
 // 先引きを出しているときは、そのタイルを山札の残りから除く（أنتにはもう見えているタイル）
 function preTile() { return G && G.next !== null && G.next !== undefined && predraw ? G.next : null; }
 function remainCounts() { const r = G.remaining.slice(), p = preTile(); if (p !== null && r[p]) r[p]--; return r; }
@@ -1687,13 +1836,13 @@ function setState(next) {
   if (prev && G && prev.seed === G.seed && prev.human_seat === G.human_seat && G.board.length >= prev.board.length) animateDiff(prev, G, sent);
   refresh();
   if (G && G.over && G.record && !G.replay) rememberGame(G.record);
-  if (G && G.over && !G.replay && (!prev || (!prev.over && !prev.replay))) showEnd();
+  if (G && G.over && !G.replay && !G.edit && (!prev || (!prev.over && !prev.replay))) showEnd();
 }
 // انتهت المباراةしたら、盤の正面にانتهت المباراةの窓（#endDlg）を出す。最後のタイルが置かれる動きを見せてから開く
 const endDlg = $("endDlg");
 function showEnd(delay = 700) {
   setTimeout(() => {
-    if (!G || !G.over || G.replay || endDlg.open || document.querySelector("dialog[open]")) return;
+    if (!G || !G.over || G.replay || G.edit || endDlg.open || document.querySelector("dialog[open]")) return;
     syncEnd(); endDlg.showModal(); $("btnEndOpen").hidden = true;
     document.body.dataset.endShown = recordId(G.record);
     $("btnNext").focus();
@@ -1739,7 +1888,8 @@ function endClosed() { if (G && G.over && !G.replay) $("btnEndOpen").hidden = fa
 endDlg.addEventListener("close", endClosed);
 $("endClose").onclick = $("endBoard").onclick = () => { endDlg.close(); endClosed(); };
 $("btnEndOpen").onclick = () => { syncEnd(); endDlg.showModal(); $("btnEndOpen").hidden = true; };
-$("endReplay").onclick = () => { endDlg.close(); replayOpen(G.record, 0); window.scrollTo({ top: 0, behavior: "smooth" }); };
+// 盤までرجوعのは再生の盤ができてから（先に動かすと、Safari では盤を作り直す間に滑らかなスクロールが止まり、盤が画面の上に出ない）
+$("endReplay").onclick = () => { endDlg.close(); replayOpen(G.record, 0).then(() => window.scrollTo({ top: 0, behavior: "smooth" })); };
 function animateDiff(prev, next, sent) {
   const had = new Set(prev.board.map(b => keyOf(b.x, b.y)));
   const fresh = next.board.filter(b => !had.has(keyOf(b.x, b.y)));
@@ -1843,25 +1993,25 @@ function refresh() {
   if (tileShown) cc.drawImage(tileCanvas(G.current, pending ? pending.v : selV), 0, 0, 192, 192);
   const mine = myTurn();
   // 誰のタイルか（自分の番＝自分の色で「بلاطتك」、دور الذكاء الاصطناعي＝AIの色で「بلاطة الذكاء الاصطناعي」。AIが置くタイルも同じ場所に出るので、色と見出しで見分ける）
-  const who = G.over || G.replay ? null : mine && !inflight ? h : a;
+  const who = G.over || G.replay ? null : G.edit ? G.player : mine && !inflight ? h : a;
   const ts = $("tileSec");
   if (who === null) { delete ts.dataset.who; ts.style.removeProperty("--who"); }
   else { ts.dataset.who = who === h ? "me" : "ai"; ts.style.setProperty("--who", PCOL[who]); }
-  $("tileWho").textContent = who === null ? "البلاطة المسحوبة" : who === h ? "بلاطتك" : "بلاطة الذكاء الاصطناعي";
-  $("curWait").hidden = who !== a || tileShown;  // بلاطة الذكاء الاصطناعيがまだ見えないときだけ「يفكر…」
+  $("tileWho").textContent = who === null || G.edit ? "البلاطة المسحوبة" : who === h ? "بلاطتك" : "بلاطة الذكاء الاصطناعي";
+  $("curWait").hidden = who !== a || tileShown || !!G.edit;  // بلاطة الذكاء الاصطناعيがまだ見えないときだけ「يفكر…」
   // البلاطة المسحوبةは手番のإنسانの札の中に出す。盤の上の帯にも誰の番かを出す
   const curB = $("curBox"), box = $(who === a ? "boxAi" : "boxMe");
-  curB.hidden = who === null;
+  curB.hidden = who === null || (!!G.edit && G.current === null);  // 入力中にタイルを選ぶ前は空の枠を出さない
   if (curB.parentElement !== box) box.appendChild(curB);
   const tag = $("turnTag"), st = $("stage");
   tag.hidden = !G.replay && who === null && !G.over;
-  tag.textContent = G.replay ? "الإعادة" : G.over ? "انتهت المباراة" : who === h ? "دورك" : "دور الذكاء الاصطناعي";
+  tag.textContent = G.replay ? "الإعادة" : G.edit ? "إدخال مباراة" : G.over ? "انتهت المباراة" : who === h ? "دورك" : "دور الذكاء الاصطناعي";
   if (who === null) st.style.removeProperty("--who"); else st.style.setProperty("--who", PCOL[who]);
   $("btnRot").disabled = !mine || (pending ? cellPlacements(pending.x, pending.y).length <= 1 : curVariants() <= 1);
   $("btnUndo").disabled = !(mine && pending);
   $("btnOk").disabled = !(mine && pending);
   $("btnHint").disabled = !mine || G.current === null;
-  $("btnBack").disabled = !(G.can_undo && !busy && G.player === h);
+  $("btnBack").disabled = !(G.can_undo && !busy && (G.player === h || G.edit));
   $("navHint").disabled = $("btnHint").disabled; $("navBack").disabled = $("btnBack").disabled;
   // 上の帯のボタン: タイルの段は「تأكيد الوضع」だけ（تدويرはタイルを押す）、ミープルの段は「رجوع」（タイルにرجوع）・「لا شيء」
   const meepleStage = !!(mine && pending && pending.stage === "meeple");
@@ -1902,6 +2052,8 @@ function refresh() {
   $("replayBar").hidden = !G.replay;
   document.body.classList.toggle("replaying", !!G.replay);
   document.body.classList.toggle("over", !!(G.over && !G.replay));
+  document.body.classList.toggle("editing", !!G.edit);
+  syncEdit();
   syncRecPop();
   if (G.replay) {
     const r = G.replay;
@@ -1929,6 +2081,12 @@ function refresh() {
     setHint(G.replay ? "الإعادة: انتهت المباراة. استخدم ◀ للرجوع" : "انتهت المباراة. تفصيل النقاط في قسم النتائج");
   } else if (G.replay) { res.hidden = true;
     setHint(`الإعادة: بعد النقلة ${G.replay.ply}. استخدم ◀ ▶ للتنقل نقلةً نقلةً`);
+  } else if (G.edit) { res.hidden = true;
+    if (busy) setHint("الذكاء الاصطناعي يفكر…");
+    else if (G.edit.pick) setHint(`دور ${sideName(G.player)}: اختر البلاطة المسحوبة من القائمة`);
+    else if (pending && pending.stage === "meeple") setHint("اضغط على الدائرة التي تريد وضع التابع فيها. لعدم الوضع: «لا شيء»");
+    else if (pending) setHint(`اضغط على البلاطة لتدويرها. وعندما تناسبك اضغط «تأكيد الوضع»${keys}`);
+    else setHint(`دور ${sideName(G.player)}: اضغط مربعًا أخضر لوضع البلاطة («تلميح» يُظهر اختيار الذكاء الاصطناعي)`);
   } else { res.hidden = true;
     if (busy) setHint(thinkingText());
     else if (G.player !== h) setHint("دور الذكاء الاصطناعي");
@@ -1959,9 +2117,9 @@ function refresh() {
   setAiIcon($("iconMe"), isAva() ? null : "human");
   syncLevelIcons();
   $("aboutAi").hidden = !((G.last_coach && G.last_coach.best && G.last_coach.best.by) || (G.hint && G.hint.by));
-  $("rpDeck").hidden = !(window.LOCAL_API && G.replay);
+  $("rpDeck").hidden = !(window.LOCAL_API && G.replay && !(replayRec && replayRec.entered));  // 入力した対局の山札は、選んだ手番より先が仮の並び
   $("btnRematch").hidden = $("btnRematchBar").hidden = $("rematchBox").hidden = !G.over || !!G.replay || !lastForm;
-  const nb = $("nextBox"), showNext = !!(G.over && !G.replay);
+  const nb = $("nextBox"), showNext = !!(G.over && !G.replay && !G.edit);
   if (showNext && nb.hidden) {  // 出すたびに前回の設定を入れる（المقعدは前の対局と入れ替えて先後を交互に）
     $("nSeat").value = String(1 - G.human_seat); $("nLevel").value = $("fLevel").value; $("nCoach").checked = $("fCoach").checked;
   }
@@ -2133,10 +2291,10 @@ function markSent(rec, via) {
   const keep = Object.entries(m).sort((x, y) => y[1].t - x[1].t).slice(0, SENT_MAX);
   store.set(SENT_KEY, JSON.stringify(Object.fromEntries(keep)));
 }
-// انتهت المباراة後の「النقلاتを送る」欄。Google フォーム（アカウント不要）は設定があるときだけ出す（data/human_games_form.json）
+// انتهت المباراة後の「النقلاتをإرسال」欄。Google フォーム（アカウント不要）は設定があるときだけ出す（data/human_games_form.json）
 // sent はこの対局を送ったときの記録（markSent）。送った対局は「送信済み」の欄にする
-// انتهت المباراةしたら、النقلاتを研究に送る欄（Google フォーム）を右の欄（スマホは盤の下の欄）の一番上に出す。どの端末でもスクロールせずに見える
-// （2026-12 satou「النقلاتを送る仕組みを一番見やすく」）。公開されること・任意・名前が出ないことは送る前に同じ欄で示す（shareHtml）
+// انتهت المباراةしたら、النقلاتを研究にإرسال欄（Google フォーム）を右の欄（スマホは盤の下の欄）の一番上に出す。どの端末でもスクロールせずに見える
+// （2026-12 satou「النقلاتをإرسال仕組みを一番見やすく」）。公開されること・任意・名前が出ないことはإرسال前に同じ欄で示す（shareHtml）
 let recSeen = null;  // ふわっと出す動きは対局ごとに1回だけ
 function syncRecPop() {
   const box = $("recPop");
@@ -2160,7 +2318,7 @@ function cleanHandle(raw) {
   s = s.replace(/[<>&"'`]/g, "").replace(/\s+/g, " ").trim();
   return Array.from(s).slice(0, HANDLE_MAX).join("").trim();
 }
-// 使えない名前なら理由の種類（"pii" メール・URL・電話番号・@、"ng" 不適切な言葉）、使えれば ""
+// 使えない名前なら理由のالنوع（"pii" メール・URL・電話番号・@、"ng" 不適切な言葉）、使えれば ""
 function handleProblem(s) {
   if (!s) return "";
   if (s.includes("@") || /(https?:|www\.|\.(com|net|org|jp|io|me|co|info|xyz)\b|:\/\/)/i.test(s) || /\d[\d\- ]{6,}\d/.test(s)) return "pii";
@@ -2213,10 +2371,15 @@ function feedbackHtml() {
   if (!FEEDBACK || !home || getComputedStyle(home).display === "none") return "";
   return `<p class="fbline"><a id="btnFeedback" href="${feedbackUrl()}" target="_blank" rel="noopener"><span aria-hidden="true">💬</span>&nbsp;أرسل رأيك أو أبلغ عن خلل (دون اسم أو بريد إلكتروني؛ النموذج باللغة اليابانية، لكن يمكنك الكتابة بأي لغة)</a></p>`;
 }
+// 押したらページの中の窓（上の bugReport）でإرسال。窓が使えないときだけフォームを別タブで開く
+function feedbackClick(ev, a = ev.currentTarget) {
+  if (window.bugOpen && window.HTMLDialogElement && window.bugOpen(false)) { ev.preventDefault(); return; }
+  a.href = feedbackUrl();
+}
 if (FEEDBACK && $("homeFb")) {
   const a = $("homeFb");
   a.hidden = false;
-  a.addEventListener("click", () => { a.href = feedbackUrl(); });
+  a.addEventListener("click", feedbackClick);
   a.href = feedbackUrl();
 }
 function againHtml() {
@@ -2224,14 +2387,14 @@ function againHtml() {
 }
 function shareHtml(sent = sentVia(G && G.record)) {
   if (sent) {
-    // 送る画面を開いたあと。送信を押したかどうかはページからは分からないので、押さずに閉じたときのために開き直しは残す
+    // إرسال画面を開いたあと。送信を押したかどうかはページからは分からないので、押さずに閉じたときのために開き直しは残す
     const reopen = sent.via === "form" && REC_FORM ? `<button type="button" id="btnFormRec">افتح صفحة الإرسال مجددًا</button>`
       : `<button type="button" id="btnSendRec">افتح صفحة الإرسال مجددًا</button>`;
     return `<div class="share"><div class="sent" id="sentNote"><b>✓ فتحت صفحة الإرسال لهذه المباراة. شكرًا لمساعدتك!</b><br>إن ضغطت «إرسال» هناك، فقد وصلت بالفعل. يكفي إرسال المباراة مرة واحدة.</div>` +
       `<div class="row">${reopen}<button type="button" id="btnSaveRec">احفظ كملف</button></div>` +
       `افتحها مجددًا فقط إن أغلقتها دون إرسال. وإن أرسلتها مرتين سهوًا، فلا مشكلة: المباراة نفسها تُحسب مرة واحدة.</div>`;
   }
-  // 案B（2026-12-03）: إنسانは上から読むので、要点3つ（使いطريق・公開・消せない）を先に出し、送るボタンは1つだけ目立たせる。
+  // 案B（2026-12-03）: إنسانは上から読むので、要点3つ（使いطريق・公開・消せない）を先に出し、إرسالボタンは1つだけ目立たせる。
   // 長い説明は「くわしく」に畳む（層にした通知: UK ICO の layered approach）。消せないことと規約はボタンより上に見せる
   const main = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">وافق على الشروط وأرسل (دون حساب)</button>`
     : `<button type="button" class="primary" id="btnSendRec">وافق على الشروط وأرسل عبر GitHub</button>`;
@@ -2256,7 +2419,7 @@ const REC_FORM = window.PLAY_DATA ? window.PLAY_DATA.form : null;
 function recordFormUrl() { return `${REC_FORM.url}?usp=pp_url&${REC_FORM.entry}=${encodeURIComponent(recordJson())}`; }
 // النقلاتの送り先（Issue の画面を内容入りで開く。受け取りは .github/workflows/human-games.yml）
 const REC_REPO = "https://github.com/satou-aaaaa/carcassonne-research";
-// 送るالنقلات。ハンドルネームを入れていれば "name" を足す（受け取る側はالنقلاتと別のファイルに置く）
+// إرسالالنقلات。ハンドルネームを入れていれば "name" を足す（受け取る側はالنقلاتと別のファイルに置く）
 function recordJson() { const name = handleNow(); return JSON.stringify(name ? {...G.record, name} : G.record); }
 function recordIssueUrl() {
   const r = G.record, h = r.human_seat, a = 1 - h;
@@ -2266,7 +2429,7 @@ function recordIssueUrl() {
 }
 function onResultClick(e) {
   if (!G || !G.record) return;
-  // 送る画面を開いたら「送信済み」に切り替える（同じ対局を続けて何度も送らないように）
+  // إرسال画面を開いたら「送信済み」に切り替える（同じ対局を続けて何度も送らないように）
   const sendVia = e.target.id === "btnFormRec" ? "form" : e.target.id === "btnSendRec" ? "github" : null;
   if (sendVia) {
     window.open(sendVia === "form" ? recordFormUrl() : recordIssueUrl(), "_blank", "noopener");
@@ -2278,9 +2441,11 @@ function onResultClick(e) {
   const toBoard = () => window.scrollTo({ top: 0, behavior: "smooth" });
   if (e.target.id === "btnBragShare" || e.target.id === "endBragShare") bragShare();
   if (e.target.id === "btnBragSave") bragSave();
+  const fbLink = e.target.closest && e.target.closest("#btnFeedback");
+  if (fbLink) feedbackClick(e, fbLink);
   if (e.target.id === "btnKofiHide") { kofiClosed = recordId(G.record); $("endKofi").innerHTML = ""; }
-  if (e.target.id === "btnReplayThis") { replayOpen(G.record, 0); toBoard(); }
-  if (e.target.classList.contains("rvGo")) { if (endDlg.open) endDlg.close(); replayOpen(G.record, +e.target.dataset.ply); toBoard(); }
+  if (e.target.id === "btnReplayThis") replayOpen(G.record, 0).then(toBoard);
+  if (e.target.classList.contains("rvGo")) { if (endDlg.open) endDlg.close(); replayOpen(G.record, +e.target.dataset.ply).then(toBoard); }
   if (e.target.id === "btnLinkThis") copyReplayLink(G.record, e.target);
   if (e.target.id === "btnSaveRec") {
     const url = URL.createObjectURL(new Blob([recordJson() + "\n"], {type: "application/json"}));
@@ -2291,13 +2456,13 @@ function onResultClick(e) {
   }
 }
 $("result").addEventListener("click", onResultClick);
-endDlg.addEventListener("click", onResultClick);  // انتهت المباراةの窓の中のالنقلاتを送る欄・応援の1行
+endDlg.addEventListener("click", onResultClick);  // انتهت المباراةの窓の中のالنقلاتをإرسال欄・応援の1行
 // スマホ: 盤の高さを「画面 − الإجراءات欄（النقاط・البلاطة المسحوبة）」にする
 function layoutMobile() {
   const mob = matchMedia("(max-width: 760px)").matches;
-  // 再生中は ◀ ▶・グラフ・説明文までを1画面に入れる（評価の切り替え・リンクのボタンは下へ送る）
+  // 再生中は ◀ ▶・グラフ・説明文までを1画面に入れる（評価の切り替え・リンクのボタンは下へإرسال）
   const rb = $("replayBar"), rp = rb.hidden ? 0 : $("rpNote").getBoundingClientRect().bottom - rb.getBoundingClientRect().top + 8;
-  const barh = mob ? $("scoreSec").offsetHeight + $("tileSec").offsetHeight + $("botNav").offsetHeight + rp + 30 : 0;
+  const barh = mob ? $("scoreSec").offsetHeight + $("tileSec").offsetHeight + $("editPick").offsetHeight + $("botNav").offsetHeight + rp + 30 : 0;
   const cur = document.documentElement.style.getPropertyValue("--barh");
   if (mob && cur !== barh + "px") {
     document.documentElement.style.setProperty("--barh", barh + "px");
@@ -2424,7 +2589,7 @@ async function replayOpen(record, ply) {
   busy = false; refresh();
 }
 // AI同士のالنقلات（النقلاتの ai_vs_ai。Sharakussonne同士の解説動画など）の再生では、إنسان・AIでなく先手・後手と呼ぶ
-function isAva() { return !!(G && G.replay && G.replay.ava); }
+function isAva() { return !!(G && ((G.replay && G.replay.ava) || G.edit)); }  // 入力中（G.edit）も先手・後手と呼ぶ
 function sideName(p) {
   if (isAva()) return p === 0 ? "الأول (الأحمر)" : "الثاني (الأزرق)";
   return p === G.human_seat ? (G.replay ? G.name || "إنسان" : "أنت") : "AI";
@@ -2546,6 +2711,63 @@ $("rpNext").onclick = () => { rpStop(); replayGoto(G.replay.ply + 1); };
 $("rpLast").onclick = () => { rpStop(); replayGoto(G.replay.total); };
 $("rpRange").oninput = e => { rpStop(); replayGoto(+e.target.value); };
 $("btnOpenRec").onclick = showRecent;
+// ---------- إدخال مباراة（公開ページのみ。web/play_local.js の EditGame） ----------
+// BGA や盤で遊んだ対局を一手ずつ並べ直し、「تلميح」でAIの一手を聞き、「المراجعة」でالإعادةにしてAIに採点させる
+function syncEdit() {
+  const ed = G && G.edit;
+  $("editPick").hidden = $("editBar").hidden = !ed;
+  if (!ed) return;
+  $("editPick").hidden = !!G.over;
+  $("edWho").textContent = sideName(G.player);
+  $("edWho").style.color = PCOL[G.player];
+  const box = $("edTiles"); box.innerHTML = "";
+  LIB.forEach((t, i) => {
+    const n = G.remaining[i] + (G.current === i ? 1 : 0);  // 選んだタイルも選び直せるように数える
+    const b = document.createElement("button");
+    b.type = "button"; b.disabled = !n || busy; b.title = "سُحبت هذه البلاطة"; b.className = G.current === i ? "on" : "";
+    const c = document.createElement("canvas"); c.width = c.height = 76; c.getContext("2d").drawImage(tileCanvas(i, 0), 0, 0, 76, 76);
+    b.appendChild(c); b.appendChild(document.createTextNode("×" + n));
+    b.onclick = () => editPick(i);
+    box.appendChild(b);
+  });
+  $("edReview").disabled = G.edit.ply === 0 || busy;
+}
+async function editPick(t) {
+  if (!G || !G.edit || busy) return;
+  try { setState(await api("/api/edit_pick", {tile: t})); }
+  catch (err) { alert(err.message); }
+}
+// إدخال مباراةは公開しない（2026-12-08 satou: オンライン対戦中に局面を並べてAIに聞く使い方ができてしまうため）。
+// コードは残し、true に戻せば入口（ボタン・play.html#edit）がまた出る。
+const EDIT_PUBLIC = false;
+async function editOpen() {
+  if (!EDIT_PUBLIC) return;
+  clearHash(); replayRec = null; rpStop();
+  busy = true; pending = null;
+  try { setState(await api("/api/edit_new", {resume: true})); fitAll(false); }
+  catch (err) { alert(err.message); }
+  busy = false; refresh();
+}
+$("btnEdit").onclick = editOpen;
+$("edReview").onclick = async () => {
+  if (!G || !G.edit || busy) return;
+  const rec = await api("/api/edit_record");
+  await replayOpen(rec, rec.moves.length);
+};
+// 「من البداية」は二度押しで消す（入れた手を間違って消さない）
+let edResetT = 0;
+$("edReset").onclick = async () => {
+  if (!G || !G.edit || busy) return;
+  const b = $("edReset");
+  if (Date.now() - edResetT > 4000) { edResetT = Date.now(); b.textContent = "اضغط مرة أخرى للحذف"; setTimeout(() => { b.textContent = "من البداية"; }, 4000); return; }
+  edResetT = 0; b.textContent = "من البداية";
+  try { setState(await api("/api/edit_new", {resume: false})); fitAll(false); } catch (err) { alert(err.message); }
+};
+$("edClose").onclick = async () => {
+  const st = await api("/api/edit_close");
+  if (st) { setState(st); fitAll(false, G.last_ai && [G.last_ai]); }
+  else { G = null; $("editPick").hidden = $("editBar").hidden = $("result").hidden = true; document.body.classList.remove("editing"); setHint("اضغط «مباراة جديدة»"); draw(); $("btnNew").click(); }
+};
 $("btnRecFile").onclick = () => { $("recDlg").close(); $("recFile").click(); };
 $("rpLink").onclick = e => replayRec && copyReplayLink(replayRec, e.target);
 // العب بالكومة نفسها التي في المباراة المعروضة（2026-12 satou「過去のالنقلاتやمباريات الجميعから、同じ山札で対戦できるといい」）。
@@ -2621,9 +2843,10 @@ async function init() {
   // 見せ方だけの設定なので、対局の途中でもすぐ切り替える
   $("fPre").addEventListener("change", () => { predraw = $("fPre").checked; store.set("cc_predraw", predraw ? "1" : "0"); if (G) refresh(); });
   $("fName").value = store.get("cc_name") || "";
-  $("btnOpenRec").hidden = !window.LOCAL_API;
+  $("btnOpenRec").hidden = !window.LOCAL_API; $("btnEdit").hidden = !window.LOCAL_API || !EDIT_PUBLIC;
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
   if (await openFromHash()) return;
+  if (EDIT_PUBLIC && window.LOCAL_API && /^#edit$/.test(location.hash)) { await editOpen(); return; }  // play.html#edit: إدخال مباراةを開く
   const st = await api("/api/state");
   // シェアされたリンク（docs/share/ のカードのページ → play.html#new）から来たإنسانには、مباراة جديدةを始める画面を出す。
   // このブラウザに残る終わった対局（シェアしたإنسانなら、その対局や履歴から開いたالنقلاتの山札の対局）は出さない。

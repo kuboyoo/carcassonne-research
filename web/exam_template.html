@@ -1,0 +1,443 @@
+<title>__TITLE__ | カルカソンヌ模試</title>
+<meta name="description" content="__DESC__">
+<meta property="og:type" content="website">
+<meta property="og:title" content="__TITLE__">
+<meta property="og:description" content="__DESC__">
+<meta property="og:url" content="__URL__">
+<meta property="og:image" content="__SITE__og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* 次の一手クイズ（web/quiz_template.html）の見た目をそのまま使い、模試の部品だけ足す（scripts/exam.py が組み立てる） */
+__QUIZ_CSS__
+.top { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; margin-bottom: 10px; }
+.top a { color: var(--accent); }
+@media (pointer: coarse), (max-width: 760px) { .top a { display: inline-flex; align-items: center; min-height: 44px; } }
+.rules { margin: 0; padding-inline-start: 1.2em; }
+.rules li { margin: 2px 0; }
+.period { font-variant-numeric: tabular-nums; font-weight: 700; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field input { font: inherit; padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); min-height: 44px; }
+.field .note.bad { color: var(--bad); }
+.progress button.ans { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.sumlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; }
+.sumlist button { font: 600 13px var(--body); border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); padding: 8px 4px; min-height: 44px; cursor: pointer; }
+.sumlist button.miss { border-color: var(--bad); color: var(--bad); }
+.sumlist button.ok { border-color: var(--good); color: var(--good); }
+.steps { display: flex; flex-wrap: wrap; gap: 8px; }
+.steps .btn { min-height: 44px; }
+.pieces { display: flex; flex-wrap: wrap; gap: 6px; }
+.pieces .btn.sel { border-color: var(--ink); background: color-mix(in srgb, var(--gold) 25%, var(--surface)); }
+.stepnote { font-size: 13.5px; }
+/* 盤の説明の札は盤のマスに重なることがあるので、押しても下の盤に届くようにする */
+.legend { pointer-events: none; }
+canvas#board { max-height: 78vh; }
+/* スマホで盤が広い（終盤）と1マスが小さすぎて押せないので、1マス44px以上にして盤を指でずらして見る */
+.scroller { overflow: auto; max-height: 78vh; }
+@media (max-width: 860px) { .scroller { max-height: 50vh; } }
+main.noboard { display: block; max-width: 760px; }
+main.noboard .boardbox { display: none; }
+main.noboard > .card { margin-top: 0; }
+.mine { border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 14px; }
+.mine b { font-variant-numeric: tabular-nums; }
+.pts { font-variant-numeric: tabular-nums; font-weight: 700; }
+.rank { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.rank th, .rank td { padding: 5px 6px; border-bottom: 1px solid var(--line); text-align: start; }
+.rank td.n { text-align: end; }
+.rank tr.me td { background: color-mix(in srgb, var(--gold) 22%, transparent); }
+.sent { color: var(--good); font-weight: 700; }
+.card p.video { margin: 6px 0 0; }
+.video a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 700; }
+</style>
+<div class="wrap">
+  <div class="top"><a href="__SITE__">← カルカソンヌ入門（トップ）</a><a href="__SITE__learn/quiz.html">次の一手クイズ</a><a href="__SITE__play.html">AIと対戦</a></div>
+  <header>
+    <div>
+      <h1>__TITLE__</h1>
+      <div class="sub" id="sub"></div>
+    </div>
+    <nav class="progress" id="progress" aria-label="問題の一覧"></nav>
+  </header>
+  <main id="main">
+    <div class="boardbox">
+      <div class="scroller" id="scroller"><canvas id="board" dir="ltr" aria-label="盤面"></canvas></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <section class="card" id="card"></section>
+  </main>
+  <footer>
+    採点は、AIがその局面で置けるすべての手を1手ずつ読んで見積もった「その手を選んだときの最終的な点差」で行います（正解は対戦ページの「最強」と同じシャラクソンヌでも確かめています）。
+    正解（AIの一番の手と見積もりの差が1点未満）は10点、差が3点未満は5点、6点未満は2点、それより大きい差は0点です。
+    合計90点以上はSランク、70点以上はA、50点以上はB、それ未満はCです。運（タイルの引き）は入らないので、同じ問題を解いた人どうしで腕だけを比べられます。
+    答えと解説は、受付が終わってから公開します。
+  </footer>
+</div>
+<script id="exam-data" type="application/json">__EXAM_DATA__</script>
+<script>/* web/tile_art.js を scripts/exam.py が埋め込む */
+__TILE_ART__</script>
+<script>
+"use strict";
+const DATA = JSON.parse(document.getElementById("exam-data").textContent);
+const LIB = DATA.tiles, PUZ = DATA.puzzles, EX = DATA.exam, RES = DATA.results;  // RES は締め切って採点した後だけ
+const grade = pts => DATA.grades.find(([lim]) => pts >= lim)[1];  // 合計点のランク（scripts/exam.py の GRADES）
+const $ = id => document.getElementById(id);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const KIND_JA = {C: "都市", R: "道", F: "草原", M: "修道院"};
+const narrow = () => matchMedia("(max-width: 860px)").matches;
+const KEY = "cc_exam_" + EX.id;
+const st = {answers: {}, sent: false, client: ""};
+try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+if (!st.client) st.client = Math.random().toString(36).slice(2, 12);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const answers = st.answers;  // {問題の id: 手の文字列 "x,y,向き,断片|n"}
+const moveKey = m => m.map(v => v === null ? "n" : v).join(",");
+const keyMove = k => k.split(",").map(v => v === "n" ? null : +v);
+
+__DRAW_JS__
+
+// ---------- 盤面（置ける手は DATA の moves。対戦ページと同じく、タイルを置いて回し、確定してからミープル） ----------
+const cv = $("board"), ctx = cv.getContext("2d");
+let idx = -1, geo = null;
+// 置いている途中の手: x, y, v（向き）, piece（undefined はまだ選んでいない、null は置かない）, step 1=タイル 2=ミープル
+let cur = null, view = null;  // view: 結果発表で盤に出す手 {move, color}
+function bounds(cells) {
+  const xs = cells.map(c => c[0]), ys = cells.map(c => c[1]);
+  return {x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys)};
+}
+const cellsOf = P => { const m = new Map(); for (const mv of P.moves) { const k = mv[0] + "," + mv[1]; if (!m.has(k)) m.set(k, []); if (!m.get(k).includes(mv[2])) m.get(k).push(mv[2]); } return m; };
+const piecesOf = (P, x, y, v) => P.moves.filter(m => m[0] === x && m[1] === y && m[2] === v).map(m => m[3]);
+function draw() {
+  const P = PUZ[idx]; if (!P) return;
+  const cells = [...cellsOf(P).keys()].map(k => k.split(",").map(Number));
+  const e = bounds(P.board.map(b => [b.x, b.y]).concat(cells)), nx = e.x1 - e.x0 + 1.4, ny = e.y1 - e.y0 + 1.4;
+  cv.style.width = cv.style.height = cv.style.maxWidth = cv.style.maxHeight = "";
+  cv.style.aspectRatio = `${Math.max(.8, Math.min(1.5, nx / ny))}`;
+  const r = cv.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+  let W = r.width, H = r.height, s = Math.min(W / nx, H / ny, 110);
+  const MIN = 44, big = narrow() && s < MIN;
+  if (big) {  // 指で押せる大きさにして、はみ出した分は盤の枠の中でずらして見る
+    s = MIN; W = Math.max(r.width, nx * s); H = ny * s;
+    Object.assign(cv.style, {width: W + "px", height: H + "px", maxWidth: "none", maxHeight: "none", aspectRatio: "auto"});
+  }
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+  const ox = W/2 - (e.x0 + e.x1 + 1) * s / 2, oy = H/2 + (e.y0 + e.y1) * s / 2 - s/2;
+  geo = {s, ox, oy, big};
+  const L = x => ox + x*s, T = y => oy - y*s;
+  for (const b of P.board) ctx.drawImage(tileCanvas(b.t, b.v), L(b.x), T(b.y), s, s);
+  for (const m of P.meeples) {
+    const b = P.board.find(q => q.x === m.x && q.y === m.y), [ax, ay] = anchors(b.t, b.v)[m.piece];
+    meeple(ctx, L(m.x) + ax*s, T(m.y) + ay*s, s*.1, seatColor(m.player), false, isField(b.t, b.v, m.piece));
+    TileArt.shields(ctx, L(m.x), T(m.y), s, LIB[b.t].variants[b.v]);
+  }
+  const shown = view ? {x: view.move[0], y: view.move[1], v: view.move[2], piece: view.move[3], step: 3} : cur;
+  if (!view) for (const [x, y] of cells) {
+    if (shown && shown.x === x && shown.y === y) continue;
+    ctx.fillStyle = "rgba(255,255,255,.55)"; ctx.fillRect(L(x)+3, T(y)+3, s-6, s-6);
+    ctx.strokeStyle = "#26342a"; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+    ctx.strokeRect(L(x)+3, T(y)+3, s-6, s-6); ctx.setLineDash([]);
+  }
+  if (shown) {
+    const {x, y, v} = shown;
+    ctx.drawImage(tileCanvas(P.current, v), L(x), T(y), s, s);
+    ctx.strokeStyle = view ? view.color : css("--gold"); ctx.lineWidth = 3; ctx.strokeRect(L(x)+1.5, T(y)+1.5, s-3, s-3);
+    if (shown.step === 2) {  // ミープルを置ける場所に点
+      piecesOf(P, x, y, v).forEach(pc => {
+        if (pc === null || pc === shown.piece) return;
+        const [ax, ay] = anchors(P.current, v)[pc];
+        ctx.beginPath(); ctx.arc(L(x) + ax*s, T(y) + ay*s, s*.07, 0, 7);
+        ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.fill(); ctx.strokeStyle = seatColor(P.player); ctx.lineWidth = 2.5; ctx.stroke();
+      });
+    }
+    if (shown.piece !== undefined && shown.piece !== null) {
+      const [ax, ay] = anchors(P.current, v)[shown.piece];
+      meeple(ctx, L(x) + ax*s, T(y) + ay*s, s*.11, seatColor(P.player), shown.step === 2, isField(P.current, v, shown.piece));
+      TileArt.shields(ctx, L(x), T(y), s, LIB[P.current].variants[v]);
+    }
+  }
+  $("legend").textContent = view ? view.label : !cur ? (big ? "点線のマスに置けます（盤は指でずらせます）" : "点線のマスに置けます") : cur.step === 1 ? "同じマスをもう一度押すと回ります" : "丸い点を押すとミープルを置きます";
+}
+cv.addEventListener("click", ev => {
+  const P = PUZ[idx]; if (!P || !geo || view || locked()) return;
+  const r = cv.getBoundingClientRect(), px = ev.clientX - r.left, py = ev.clientY - r.top;
+  const fx = (px - geo.ox) / geo.s, fy = (geo.oy - py) / geo.s + 1, x = Math.floor(fx), y = Math.floor(fy);
+  if (cur && cur.step === 2) {  // 置いたタイルの上ならミープルの場所を選ぶ
+    if (x !== cur.x || y !== cur.y) return;
+    let best = null, bd = .2;
+    for (const pc of piecesOf(P, cur.x, cur.y, cur.v)) {
+      if (pc === null) continue;
+      const [ax, ay] = anchors(P.current, cur.v)[pc], d = Math.hypot(fx - x - ax, (1 - (fy - y)) - ay);
+      if (d < bd) { bd = d; best = pc; }
+    }
+    if (best !== null) choosePiece(cur.piece === best ? undefined : best);
+    return;
+  }
+  const vs = cellsOf(P).get(x + "," + y); if (!vs) return;
+  if (cur && cur.x === x && cur.y === y) cur.v = vs[(vs.indexOf(cur.v) + 1) % vs.length];
+  else cur = {x, y, v: vs[0], piece: undefined, step: 1};
+  draw(); renderActions();
+});
+function rotate() { const P = PUZ[idx]; if (!cur) return; const vs = cellsOf(P).get(cur.x + "," + cur.y); cur.v = vs[(vs.indexOf(cur.v) + 1) % vs.length]; draw(); renderActions(); }
+function choosePiece(pc) { cur.piece = pc; draw(); renderActions(); }
+
+// ---------- 模試の画面 ----------
+const NOW = Date.now(), OPEN = Date.parse(EX.open), CLOSE = Date.parse(EX.close);
+// 結果発表の時刻（告知した時刻）。採点が早く済んでも、この時刻まではページに結果を出さない
+const RESULTS_AT = EX.results_at ? Date.parse(EX.results_at) : CLOSE;
+const phase = RES && NOW >= RESULTS_AT ? "results" : NOW < OPEN ? "before" : NOW < CLOSE ? "open" : "closed";
+const fmtDate = t => new Date(t).toLocaleString("ja-JP", {timeZone: "Asia/Tokyo", month: "numeric", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit"});
+// 局面の段階（手数で分ける: 15手目まで序盤、40手目まで中盤、それより後は終盤）
+const stage = P => P.turn <= 15 ? "序盤" : P.turn <= 40 ? "中盤" : "終盤";
+const stageCount = ["序盤", "中盤", "終盤"].map(g => [g, PUZ.filter(p => stage(p) === g).length]).filter(([, n]) => n);
+$("sub").innerHTML = `受付 <span class="period">${fmtDate(OPEN)} 〜 ${fmtDate(CLOSE)}</span>（日本時間）・${EX.results_at ? `結果発表 <span class="period">${fmtDate(RESULTS_AT)}</span>・` : ""}${stageCount.map(([g, n]) => `${g}${n}問`).join("・")}・100点満点`;
+const HANDLE_KEY = "cc_handle", HANDLE_MAX = 16, NG_EN = DATA.ng_en, NG_JA = DATA.ng_ja;
+function cleanHandle(raw) {
+  let s = String(raw || "").normalize("NFKC").replace(/[\p{C}]/gu, c => /[ \t\n]/.test(c) ? c : "");
+  s = s.replace(/[<>&"'`]/g, "").replace(/\s+/g, " ").trim();
+  return Array.from(s).slice(0, HANDLE_MAX).join("").trim();
+}
+// 使えない名前なら理由の種類（"pii" メール・URL・電話番号・@、"ng" 不適切な言葉）。対戦ページと同じ決まり
+function handleProblem(s) {
+  if (!s) return "";
+  if (s.includes("@") || /(https?:|www\.|\.(com|net|org|jp|io|me|co|info|xyz)\b|:\/\/)/i.test(s) || /\d[\d\- ]{6,}\d/.test(s)) return "pii";
+  const words = s.toLowerCase().match(/[a-z]+/g) || [];
+  if (words.some(w => NG_EN.includes(w)) || NG_JA.some(w => s.includes(w))) return "ng";
+  return "";
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"})[c]);
+// 同じ種類の場所が2つ以上ある（草原が2つなど）ときは、タイルの中の位置（上・右下など）を添えて見分ける
+function pieceName(P, v, pc) {
+  if (pc === null) return "ミープルは置かない";
+  const ps = LIB[P.current].variants[v].pieces, kind = ps[pc].kind, name = `${KIND_JA[kind]}にミープル`;
+  if (ps.filter(q => q.kind === kind).length < 2) return name;
+  const [ax, ay] = anchors(P.current, v)[pc];
+  const h = ax < .38 ? "左" : ax > .62 ? "右" : "", w = ay < .38 ? "上" : ay > .62 ? "下" : "";
+  return `${name}（${w + h || "まん中"}）`;
+}
+const locked = () => st.sent || phase !== "open";
+const nAnswered = () => PUZ.filter(p => answers[p.id] !== undefined).length;
+const scoreOf = (P, k) => (P.scores_of || {})[k] || {points: 0, loss: null, share: 0};
+const myPoints = p => answers[p.id] === undefined ? 0 : scoreOf(p, answers[p.id]).points;
+function clearBoard() { ctx.clearRect(0, 0, cv.width, cv.height); $("legend").textContent = ""; }
+
+function renderCover() {
+  clearBoard();
+  const me = RES && RES.ranking.find(r => r.client === st.client);
+  let body = "";
+  if (phase === "before") body = `<p>受付は <b>${fmtDate(OPEN)}</b> からです。始まったらこのページで受験できます。</p>`;
+  else if (phase === "open" && st.sent) body = `<p class="sent">答えを送りました。ありがとうございます！</p><p>結果発表（全国順位・答え・解説）は <b>${EX.results_at ? fmtDate(RESULTS_AT) : `受付が終わった ${fmtDate(CLOSE)} のあと`}</b> です。このページをもう一度開いてください。</p>`;
+  else if (phase === "closed") body = `<p>受付は終わりました。${EX.results_at ? `結果発表は <b>${fmtDate(RESULTS_AT)}</b> です。` : "いま採点しています。結果発表まで少しお待ちください。"}</p>`;
+  else if (phase === "results") body = `<p>結果発表です。受験者 <b>${RES.count}人</b>・平均 <b>${RES.mean}点</b>${me ? `・あなたは <b>${me.points}点・${me.grade}ランク（${me.rank}位）</b>` : ""}。</p>
+    <p class="note">ランクの人数: ${Object.entries(RES.grades).map(([g, n]) => `${g} ${n}人`).join("・")}</p>`;
+  // 紹介動画は公開時刻（EX.video.from）を過ぎてから出す（それまでは非公開で開けないため）
+  const vid = EX.video && NOW >= Date.parse(EX.video.from) && /^https:\/\/(youtu\.be|www\.youtube\.com)\//.test(EX.video.url)
+    ? `<p class="video"><a href="${esc(EX.video.url)}" target="_blank" rel="noopener">▶ ${esc(EX.video.label)}</a></p>` : "";
+  $("card").innerHTML = `<div class="eyebrow">${phase === "results" ? "結果発表" : "受験のきまり"}</div>
+    <h2>${esc(EX.title)}</h2>${body}
+    <ul class="rules">
+      <li>${stageCount.map(([g, n]) => `${g}${n}問`).join("・")}の${PUZ.length}問。AIと対戦するときと同じように、引いたタイルを置いて回し、ミープルを置いて答えます。</li>
+      <li>AIの一番の手と同じ（見積もりの差が1点未満）なら正解で10点。惜しい手は5点・2点の部分点。100点満点で、S・A・B・Cのランクが付きます。</li>
+      <li>運（タイルの引き）は入りません。全員が同じ問題なので、腕だけで比べられます。</li>
+      <li>受験は1回だけ。送るまでは答えを直せます。時間制限はありません。</li>
+      <li>答えと解説・全国順位は、${EX.results_at ? `<b>${fmtDate(RESULTS_AT)}</b> の結果発表で` : "受付が終わってから"}公開します。</li>
+    </ul>${vid}
+    <div class="row">${phase === "open" && !st.sent ? `<button class="btn primary" id="btnStart">${nAnswered() ? "続きから解く" : "受験をはじめる"}</button>` : ""}
+      ${phase === "results" ? `<button class="btn primary" id="btnStart">答えと解説を見る</button><a class="btn" href="#rank">全国順位</a>` : ""}
+      ${phase === "open" && st.sent ? `<button class="btn" id="btnStart">自分の答えを見る</button>` : ""}</div>
+    ${phase === "results" ? rankHtml() : ""}`;
+  const b = $("btnStart");
+  if (b) b.onclick = () => go(Math.max(0, phase === "open" && !st.sent ? PUZ.findIndex(p => answers[p.id] === undefined) : 0));
+}
+function rankHtml() {
+  const rows = RES.ranking.slice(0, 100).map(r => `<tr class="${r.client === st.client ? "me" : ""}"><td class="n">${r.rank}</td><td>${r.name ? esc(r.name) : "（匿名）"}</td><td class="n">${r.points}点</td><td>${r.grade}</td></tr>`).join("");
+  return `<h2 id="rank">全国順位</h2><p class="note">同じ点数は同じ順位です。名前を入れずに送った人は（匿名）。上位100人まで表示しています。</p>
+    <table class="rank"><thead><tr><th>順位</th><th>名前</th><th>点数</th><th>ランク</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+function render() {
+  renderProgress();
+  $("main").classList.toggle("noboard", !PUZ[idx]);  // 表紙とまとめでは盤を出さない
+  if (idx < 0) return renderCover();
+  const P = PUZ[idx], card = $("card");
+  if (!P) return renderSummary();
+  const me = P.player, op = 1 - me, show = phase === "results";
+  document.documentElement.style.setProperty("--me", seatColor(me));
+  document.documentElement.style.setProperty("--op", seatColor(op));
+  const colorJa = p => p === 0 ? "赤" : "青";
+  card.innerHTML = `
+    <div class="eyebrow"><span class="lvl${stage(P) === "終盤" ? " end" : stage(P) === "序盤" ? " easy" : ""}">${stage(P)}</span>問題 ${idx + 1} / ${PUZ.length} ・ 第${P.turn}手 ・ 山札の残り ${P.deck_left}枚</div>
+    ${show ? `<h2>${esc(P.title)}</h2>` : ""}
+    <p class="prompt"><b>あなたは${colorJa(me)}です。引いたタイルをどこに置き、ミープルをどうしますか？</b></p>
+    <div class="situ">
+      <canvas id="curTile" width="152" height="152" aria-label="引いたタイル"></canvas>
+      <div class="who me">あなた（${colorJa(me)}）<b>${P.scores[me]}点</b>手持ちミープル ${P.supply[me]}</div>
+      <div class="who op">相手（${colorJa(op)}）<b>${P.scores[op]}点</b>手持ちミープル ${P.supply[op]}</div>
+    </div>
+    <div id="step"></div>
+    <div id="after"></div>
+    <div class="row" id="actions"></div>
+    <details><summary>山札に残っているタイル（公開情報）</summary><div id="remain"></div></details>`;
+  $("curTile").getContext("2d").drawImage(tileCanvas(P.current, cur && cur.v || 0), 0, 0, 152, 152);
+  const rem = $("remain");
+  LIB.forEach((t, i) => {
+    const d = document.createElement("div"); if (!P.remaining[i]) d.className = "zero";
+    const c = document.createElement("canvas"); c.width = c.height = 64; c.getContext("2d").drawImage(tileCanvas(i, 0), 0, 0, 64, 64);
+    d.append(c, document.createTextNode("×" + P.remaining[i])); rem.appendChild(d);
+  });
+  renderActions();
+}
+function describe(P, mv) { return `${pieceName(P, mv[2], mv[3])}`; }
+function renderActions() {
+  const P = PUZ[idx]; if (!P) return;
+  const act = $("actions"), step = $("step"), after = $("after");
+  const nextLbl = idx + 1 < PUZ.length ? "次の問題へ" : "まとめへ";
+  if (phase === "results") {
+    const k = answers[P.id], mine = k !== undefined ? scoreOf(P, k) : null, best = P.best;
+    const ok = mine && mine.points === 10;
+    step.innerHTML = `<div class="steps">${k !== undefined ? `<button class="btn" id="vMine">あなたの手</button>` : ""}<button class="btn" id="vBest">AIの答え（正解）</button></div>
+      <div class="mine">${k !== undefined ? `あなたの手: ${describe(P, keyMove(k))} → <b>${mine.points}点</b>${mine.loss ? `（AIの答えより約${mine.loss.toFixed(1)}点の損）` : ""}<br>` : "この問題は答えていません。<br>"}
+      AIの答え: ${describe(P, best)}（選んだ人 ${scoreOf(P, moveKey(best)).share}%）</div>`;
+    after.innerHTML = `<div class="explain"><div class="verdict ${ok ? "ok" : "ng"}">${k === undefined ? "未回答" : ok ? "正解！" : "不正解"}</div>${P.explain.map(p => `<p>${esc(p)}</p>`).join("")}${P.lesson ? `<p class="lesson">${esc(P.lesson)}</p>` : ""}</div>`;
+    const showMove = (mv, color, label) => { view = {move: mv, color, label}; draw(); };
+    if ($("vMine")) $("vMine").onclick = () => showMove(keyMove(k), css("--gold"), "あなたの手");
+    $("vBest").onclick = () => showMove(best, css("--good"), "AIの答え（正解）");
+    if (!view) showMove(best, css("--good"), "AIの答え（正解）");
+    act.innerHTML = `<button class="btn primary" id="btnNext">${nextLbl}</button>`;
+    $("btnNext").onclick = () => go(idx + 1);
+    return;
+  }
+  if (locked()) {
+    const k = answers[P.id];
+    if (k !== undefined && !view) { view = {move: keyMove(k), color: css("--gold"), label: "あなたの答え"}; draw(); }
+    step.innerHTML = `<p class="stepnote">${k !== undefined ? `あなたの答え: ${describe(P, keyMove(k))}` : "この問題は答えていません。"}</p>`;
+    act.innerHTML = `<button class="btn primary" id="btnNext">${nextLbl}</button><span class="note">${st.sent ? "答えはもう送りました。結果発表をお待ちください。" : "受付の時間外です。"}</span>`;
+    $("btnNext").onclick = () => go(idx + 1);
+    return;
+  }
+  const done = answers[P.id] !== undefined;
+  if (!cur) {
+    step.innerHTML = `<p class="stepnote"><b>1. タイルを置く</b> 点線のマスを押すと置けます。同じマスをもう一度押すと回ります。${done ? `<br>答え済み: ${describe(P, keyMove(answers[P.id]))}（置き直すと答えを直せます）` : ""}</p>`;
+    act.innerHTML = "";
+  } else if (cur.step === 1) {
+    step.innerHTML = `<p class="stepnote"><b>1. タイルを置く</b> 向きを決めたら「タイルを確定」。別のマスを押すと置き場所を変えられます。</p>`;
+    act.innerHTML = `<button class="btn" id="btnRot">↻ 回す</button><button class="btn primary" id="btnTile">タイルを確定</button><button class="btn" id="btnCancel">やめる</button>`;
+    $("btnRot").onclick = rotate;
+    $("btnTile").onclick = () => { cur.step = 2; cur.piece = undefined; draw(); renderActions(); };
+    $("btnCancel").onclick = () => { cur = null; draw(); renderActions(); };
+  } else {
+    const ps = piecesOf(P, cur.x, cur.y, cur.v);
+    step.innerHTML = `<p class="stepnote"><b>2. ミープル</b> 盤の丸い点か、下のボタンで選びます。</p>
+      <div class="pieces">${ps.map(pc => `<button class="btn${cur.piece === pc ? " sel" : ""}" data-pc="${pc}">${pieceName(P, cur.v, pc)}</button>`).join("")}</div>`;
+    step.querySelectorAll(".pieces button").forEach(b => b.onclick = () => choosePiece(b.dataset.pc === "null" ? null : +b.dataset.pc));
+    act.innerHTML = `<button class="btn primary" id="btnGo" ${cur.piece === undefined ? "disabled" : ""}>この手で答える</button><button class="btn" id="btnBack">タイルを置き直す</button>`;
+    $("btnGo").onclick = decide;
+    $("btnBack").onclick = () => { cur.step = 1; cur.piece = undefined; draw(); renderActions(); };
+  }
+  $("curTile") && $("curTile").getContext("2d").drawImage(tileCanvas(P.current, cur ? cur.v : 0), 0, 0, 152, 152);
+}
+function decide() {
+  const P = PUZ[idx]; if (!P || !cur || cur.step !== 2 || cur.piece === undefined || locked()) return;
+  answers[P.id] = moveKey([cur.x, cur.y, cur.v, cur.piece]); save();
+  // 次に答えていない問題へ（後ろを先に探し、無ければ前から）。全部答えたらまとめへ
+  const order = PUZ.map((_, i) => (idx + 1 + i) % PUZ.length), next = order.find(i => answers[PUZ[i].id] === undefined);
+  go(next === undefined ? PUZ.length : next);
+}
+function renderSummary() {
+  clearBoard();
+  const left = PUZ.length - nAnswered();
+  const cells = PUZ.map((p, i) => {
+    const a = answers[p.id], pts = myPoints(p);
+    const cls = a === undefined ? "miss" : phase === "results" && pts === 10 ? "ok" : "";
+    return `<button type="button" data-i="${i}" class="${cls}">問題${i + 1}<br>${a === undefined ? "未回答" : phase === "results" ? `${pts}点` : "答え済み"}</button>`;
+  }).join("");
+  let body;
+  if (phase === "results") {
+    const total = PUZ.reduce((s, p) => s + myPoints(p), 0), me = RES.ranking.find(r => r.client === st.client);
+    const right = PUZ.filter(p => myPoints(p) === 10).length;
+    body = `<div class="final"><div class="eyebrow">${nAnswered() ? "あなたの成績" : "答えと解説"}</div>${nAnswered() ? `<div class="big">${total}点・${grade(total)}ランク</div><p>正解 ${right} / ${PUZ.length}問</p>` : ""}
+      <p>${me ? `全国 ${RES.count}人中 <b>${me.rank}位</b>。` : ""}平均 ${RES.mean}点。</p></div>`;
+  } else if (locked()) {
+    body = `<p class="sent">${st.sent ? "答えを送りました。結果発表をお待ちください。" : "受付の時間外です。"}</p>`;
+    // 前の版は Google フォームを開くだけで「送りました」にしていた。フォームで「送信」を押し忘れた人のために、同じ答えをもう一度送れる
+    // （採点は1人につき最初の1回だけ数えるので、届いていた人が押しても変わらない）
+    if (phase === "open" && st.sent && st.via !== "post") body += `<p class="note" id="sendNote">Google フォームで「送信」を押したか分からないときは、ここから同じ答えをもう一度送れます（2回目は数えません）。</p>
+      <div class="row"><button class="btn" id="btnSend">同じ答えをもう一度送る</button></div>`;
+  } else {
+    const name = cleanHandle(localStorage.getItem(HANDLE_KEY) || "");
+    body = `<p>${left ? `まだ答えていない問題が <b>${left}問</b> あります（未回答は0点）。` : "全部答えました。送る前に見直せます。"}</p>
+      <label class="field">ハンドルネーム（任意・${HANDLE_MAX}文字まで）
+        <input id="examName" maxlength="${HANDLE_MAX * 2}" autocomplete="nickname" value="${esc(name)}" placeholder="空欄なら（匿名）">
+        <span class="note" id="examNameNote">全国順位に名前と点数が載ります。本名・メールアドレス・SNSのIDは入れないでください。</span></label>
+      <div class="row"><button class="btn primary" id="btnSend">規約に同意して送る（アカウント不要）</button></div>
+      <p class="note" id="sendNote">このページの中で Google フォームに送ります（開き直す必要はありません）。送れるのは1回だけです。答えはAIの研究にも使います（<a href="__SITE__terms.html">規約</a>）。</p>`;
+  }
+  $("card").innerHTML = `<div class="eyebrow">まとめ</div><h2>${esc(EX.title)}</h2>${body}<div class="sumlist">${cells}</div>
+    ${phase === "results" ? rankHtml() : ""}`;
+  $("card").querySelectorAll(".sumlist button").forEach(b => b.onclick = () => go(+b.dataset.i));
+  const inp = $("examName");
+  if (inp) inp.oninput = () => {
+    const bad = handleProblem(cleanHandle(inp.value)), note = $("examNameNote");
+    note.classList.toggle("bad", !!bad);
+    note.textContent = bad === "pii" ? "メールアドレス・URL・電話番号・@ を含む名前は使えません。このままだと匿名で送ります。"
+      : bad === "ng" ? "この名前は使えません。このままだと匿名で送ります。"
+      : "全国順位に名前と点数が載ります。本名・メールアドレス・SNSのIDは入れないでください。";
+  };
+  const send = $("btnSend");
+  if (send) send.onclick = () => {
+    const raw = cleanHandle(inp ? inp.value : localStorage.getItem(HANDLE_KEY) || ""), name = handleProblem(raw) ? "" : raw;
+    try { localStorage.setItem(HANDLE_KEY, raw); } catch (e) {}
+    const body = JSON.stringify({exam: EX.id, client: st.client, name, answers});
+    send.disabled = true; send.textContent = "送っています…";
+    submitForm(body).then(() => { st.sent = true; st.via = "post"; save(); render(); }, () => {
+      // 送れなかったときだけ、Google フォームを開いて自分で送ってもらう（その場合も送信済みにはしない）
+      send.disabled = false; send.textContent = "もう一度送る";
+      $("sendNote").innerHTML = `送れませんでした。通信を確かめてもう一度押すか、<a href="${esc(formUrl(body))}" target="_blank" rel="noopener">Google フォームを開いて「送信」</a>を押してください。`;
+    });
+  };
+}
+// Google フォームの formResponse へ直接 POST する（アカウント不要・ページを離れない）。
+// 返事は別ドメインなので中身は読めない（no-cors）。届けば成功、通信が切れていれば失敗になる。
+function formUrl(body) { return `${DATA.form.url}?usp=pp_url&${DATA.form.entry}=${encodeURIComponent(body)}`; }
+function submitForm(body) {
+  const url = DATA.form.url.replace(/\/viewform.*$/, "/formResponse");
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
+  return fetch(url, {method: "POST", mode: "no-cors", signal: ctl.signal,
+    body: new URLSearchParams({[DATA.form.entry]: body})}).finally(() => clearTimeout(timer));
+}
+function renderProgress() {
+  const nav = $("progress"); nav.innerHTML = "";
+  if (idx < 0 && phase !== "results" && !nAnswered()) return;
+  PUZ.forEach((p, i) => {
+    const b = document.createElement("button"); b.textContent = i + 1; b.type = "button";
+    b.setAttribute("aria-label", `問題${i + 1}`);
+    if (answers[p.id] !== undefined) b.className = phase === "results" ? (myPoints(p) === 10 ? "ok" : myPoints(p) ? "" : "ng") : "ans";
+    if (i === idx) b.classList.add("cur");
+    b.onclick = () => go(i); nav.appendChild(b);
+  });
+  const s = document.createElement("button"); s.type = "button"; s.textContent = "✓"; s.setAttribute("aria-label", "まとめ");
+  if (idx === PUZ.length) s.classList.add("cur");
+  s.onclick = () => go(PUZ.length); nav.appendChild(s);
+}
+function go(i) {
+  idx = i; cur = null; view = null;
+  render();
+  if (PUZ[idx]) {  // 盤がはみ出すときは、置けるマスのまん中が見えるようにずらす
+    draw();
+    const sc = $("scroller"), P = PUZ[idx], cs = P.moves.map(m => [m[0], m[1]]);
+    const b = bounds(cs), cx = geo.ox + ((b.x0 + b.x1 + 1) / 2) * geo.s, cy = geo.oy - ((b.y0 + b.y1 - 1) / 2) * geo.s;
+    sc.scrollLeft = cx - sc.clientWidth / 2; sc.scrollTop = cy - sc.clientHeight / 2;
+  }
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+window.addEventListener("resize", () => { if (PUZ[idx]) draw(); });
+document.addEventListener("keydown", ev => {
+  if (ev.ctrlKey || ev.metaKey || ev.altKey || /INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)) return;
+  const k = ev.key.toUpperCase();
+  if (k === "ARROWLEFT" && idx > 0) go(idx - 1);
+  else if (k === "ARROWRIGHT" && idx < PUZ.length) go(idx + 1);
+  else if (k === "R" && cur && cur.step === 1) rotate();
+  else return;
+  ev.preventDefault();
+});
+go(-1);
+</script>

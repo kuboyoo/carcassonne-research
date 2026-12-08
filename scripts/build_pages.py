@@ -25,6 +25,7 @@ BUILDERS = [
     "build_terms_page.py",
     "build_hubs.py",  # トップ・講座の目次（learn/）・研究の目次（research/）
     "build_redirects.py",  # 古い置き場所（docs/rules.html など）の転送ページ
+    "exam.py",  # カルカソンヌ模試 docs/exam/（日本語だけ、R-043）
     "build_share_pages.py",  # 対戦ページの「Xでシェア」で貼るリンクの行き先（結果×強さで画像が違うカード）
 ]
 

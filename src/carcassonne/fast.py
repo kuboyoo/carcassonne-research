@@ -287,10 +287,87 @@ def gen_placements(S, T, ti, stamp, stamp_val, out_cell, out_g, limit_first):
 
 
 @njit(cache=True)
-def piece_free(S, T, P, cell, g, pi):
-    """cell に向き g で置いたとき、断片 pi が連結する特徴に既にミープルがいなければ True。"""
+def field_roots(S, T, P, cell, g, pi, out):
+    """cell に向き g で置いたとき、草原の断片 pi がじかに繋がる隣の草原の根を out に書き、その数を返す。"""
+    grid, tg, parent = S[0], S[1], S[3]
+    phalves, halfpc = T[4], T[9]
+    n = 0
+    for hh in range(8):
+        if (phalves[g, pi] >> hh) & 1:
+            s = hh // 2
+            h = hh % 2
+            nt = grid[cell + dircell(s)] - 1
+            if nt < 0:
+                continue
+            fp = halfpc[tg[nt], ((s + 2) % 4) * 2 + 1 - h]
+            if fp >= 0:
+                out[n] = find(parent, nt * P + fp)
+                n += 1
+    return n
+
+
+@njit(cache=True)
+def field_touch_free(S, T, P, cell, g, pi):
+    """cell に向き g で置いたとき、草原の断片 pi がじかに繋がる隣の草原にミープルがいなければ True。"""
     grid, tg, parent, meep = S[0], S[1], S[3], S[9]
-    pkind, psides, phalves, sidepc, halfpc = T[2], T[3], T[4], T[8], T[9]
+    phalves, halfpc = T[4], T[9]
+    for hh in range(8):
+        if (phalves[g, pi] >> hh) & 1:
+            s = hh // 2
+            h = hh % 2
+            nt = grid[cell + dircell(s)] - 1
+            if nt < 0:
+                continue
+            fp = halfpc[tg[nt], ((s + 2) % 4) * 2 + 1 - h]
+            if fp >= 0:
+                r = find(parent, nt * P + fp)
+                if meep[r * 2] + meep[r * 2 + 1] > 0:
+                    return False
+    return True
+
+
+@njit(cache=True)
+def joined_fields_free(S, T, P, cell, g, pi):
+    """草原の断片 pi と、置いた後に盤を回り込んで1つに繋がる同じタイルの草原の、どの隣にもミープルがいなければ True。
+
+    同じタイルの2つの草原は、隣の同じ草原に接していれば繋がる（3つ目を挟んだ連鎖も含む）。
+    """
+    npc, pkind = T[1], T[2]
+    meep = S[9]
+    n = npc[g]
+    roots = np.empty((n, 8), np.int64)
+    cnt = np.zeros(n, np.int64)
+    for q in range(n):
+        if pkind[g, q] == 2:
+            cnt[q] = field_roots(S, T, P, cell, g, q, roots[q])
+    group = 1 << pi
+    grown = True
+    while grown:
+        grown = False
+        for q in range(n):
+            if pkind[g, q] != 2 or (group >> q) & 1:
+                continue
+            for a in range(n):
+                if (group >> a) & 1:
+                    for i in range(cnt[a]):
+                        for j in range(cnt[q]):
+                            if roots[a, i] == roots[q, j] and not (group >> q) & 1:
+                                group |= 1 << q
+                                grown = True
+    for q in range(n):
+        if (group >> q) & 1:
+            for i in range(cnt[q]):
+                r = roots[q, i]
+                if meep[r * 2] + meep[r * 2 + 1] > 0:
+                    return False
+    return True
+
+
+@njit(cache=True)
+def piece_free(S, T, P, cell, g, pi):
+    """cell に向き g で置いた後、断片 pi が属する特徴に既にミープルがいなければ True（docs/RULES.md「手番」3）。"""
+    grid, tg, parent, meep = S[0], S[1], S[3], S[9]
+    npc, pkind, psides, sidepc = T[1], T[2], T[3], T[8]
     k = pkind[g, pi]
     if k == 3:
         return True
@@ -305,18 +382,13 @@ def piece_free(S, T, P, cell, g, pi):
                 if meep[r * 2] + meep[r * 2 + 1] > 0:
                     return False
         return True
-    for hh in range(8):
-        if (phalves[g, pi] >> hh) & 1:
-            s = hh // 2
-            h = hh % 2
-            nt = grid[cell + dircell(s)] - 1
-            if nt < 0:
-                continue
-            fp = halfpc[tg[nt], ((s + 2) % 4) * 2 + 1 - h]
-            if fp >= 0:
-                r = find(parent, nt * P + fp)
-                if meep[r * 2] + meep[r * 2 + 1] > 0:
-                    return False
+    if not field_touch_free(S, T, P, cell, g, pi):
+        return False
+    # 同じタイルの別の草原が、ミープルのいる草原に接しているときだけ、盤を回り込んで繋がるかを調べる（稀）。
+    # 都市と道では起きない（tests/test_joined_fields.py がタイル定義から確かめる）
+    for q in range(npc[g]):
+        if q != pi and pkind[g, q] == 2 and not field_touch_free(S, T, P, cell, g, q):
+            return joined_fields_free(S, T, P, cell, g, pi)
     return True
 
 

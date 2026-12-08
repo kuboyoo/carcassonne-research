@@ -49,7 +49,7 @@ function loadPlaywright() {
   process.exit(2);
 }
 
-const VIEWPORTS = [
+let VIEWPORTS = [
   { name: "mobile", width: 390, height: 844, isMobile: true, hasTouch: true },
   { name: "pc", width: 1280, height: 800, isMobile: false, hasTouch: false },
 ];
@@ -57,6 +57,8 @@ const VIEWPORTS = [
 const TYPES = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
+  ".mjs": "text/javascript; charset=utf-8",
+  ".wasm": "application/wasm",
   ".json": "application/json",
   ".svg": "image/svg+xml",
   ".png": "image/png",
@@ -89,7 +91,7 @@ function listPages(prefix) {
     for (const e of fs.readdirSync(path.join(DOCS, prefix, rel), { withFileTypes: true })) {
       const r = rel + e.name;
       if (e.isDirectory()) {
-        if (!LANG_DIRS.includes(r) && r !== "human_games" && r !== "results" && r !== "share") walk(r + "/");
+        if (!LANG_DIRS.includes(r) && r !== "human_games" && r !== "results" && r !== "share" && r !== "diag") walk(r + "/");
       } else if (e.name.endsWith(".html")) {
         const text = fs.readFileSync(path.join(DOCS, prefix, r), "utf8");
         if (!text.includes('http-equiv="refresh"')) out.push(prefix + r);
@@ -343,6 +345,58 @@ async function exercisePlay(page, shotDir, vpName, moveProblems = []) {
 //   - 案内文の行数が変わるたびに盤が上下に動く（押そうとしたマスが指の下からずれる）／案内文が切れる
 //   - 読み込み直す（スマホでアプリを切り替えるとよく起きる）と、途中の対局が消える
 const MID_TURNS = 24;
+// シャラクソンヌ（WebGPU の網。PC）・シャラクソンヌLite（WASM の網。スマホでも）を動かせない端末でも対局が止まらない
+// （2026-12-07 iPhone 16 で「エラーが多く動かない」）。Worker の中で失敗させる（iOS の Safari で起きたことの再現）。
+// AIの手は小江戸くんで出て、エラーの窓（alert）は出ず、棋譜の欄に替えたことの1行が出る。
+// あわせて端末の区分を確かめる: スマホでは WebGPU があっても「最強」を選べず「とても強い」（Lite）を選べる。計算中に落ちた端末ではその網を選べない
+async function exerciseDeepFallback(browser, base, file) {
+  const problems = [];
+  const fakeGpu = () => Object.defineProperty(navigator, "gpu", { configurable: true, value: { requestAdapter: async () => ({}) } });
+  // スマホは UA で見分ける（docs/PLAY_DEEP.md「端末の区分」）ので、スマホの UA を名乗らせる
+  const UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1";
+  const PHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, userAgent: UA, nets: true }, PC = { viewport: { width: 1280, height: 800 }, nets: true };
+  const usable = (page, level) => page.evaluate((lv) => { const o = $("fLevel").querySelector(`option[value="${lv}"]`); return !o ? null : !o.disabled; }, level);
+  for (const [level, name, device] of [["deep", "シャラクソンヌ", PC], ["lite", "シャラクソンヌLite", PHONE]]) {
+    const ctx = await browser.newContext({ ...device, locale: localeOf(file) });
+    await ctx.addInitScript(fakeGpu);
+    await ctx.route(/\/deep\/deep_worker\.js$/, (r) =>
+      r.fulfill({ contentType: "text/javascript", body: 'self.onmessage = (e) => self.postMessage({ id: e.data.id, error: "it does not run in the worker" });' }));
+    const page = await ctx.newPage();
+    page.on("pageerror", (e) => problems.push(`スクリプトエラー: ${String(e).slice(0, 160)}`));
+    page.on("dialog", (d) => { problems.push(`エラーの窓が出た: ${d.message().slice(0, 120)}`); d.dismiss().catch(() => {}); });
+    await page.goto(base + file, { waitUntil: "load" });
+    await page.waitForSelector("#dlg[open]");
+    const can = await usable(page, level);
+    if (can === null) { await ctx.close(); continue; }  // その強さの無い版
+    if (device === PHONE && (await usable(page, "deep")) !== false) problems.push("スマホで「最強」（シャラクソンヌ）を選べてしまう（WebGPU があっても Lite にする）");
+    if (!can) { problems.push(`${device === PHONE ? "スマホ" : "PC"}で${name}を選べない`); await ctx.close(); continue; }
+    await page.evaluate((lv) => { $("fSeed").value = "3"; $("fSeat").value = "1"; $("fLevel").value = lv; $("fCoach").checked = true; }, level);
+    await page.locator("#dlg button.primary").click();
+    for (let t = 0; t < 2; t++) {
+      try {
+        await page.waitForFunction(() => G && G.board && (G.over || myTurn()), null, { timeout: 60000 });
+      } catch {
+        problems.push(`${name}が動かないとき、AIの${t + 1}手目が出ず対局が止まる`);
+        break;
+      }
+      await page.evaluate(() => { const p = G.placements[0]; sendMove(p.x, p.y, p.v, null); });
+    }
+    const log = await page.evaluate(() => document.body.innerText);
+    if (!/小江戸くんが指します|Koedo-kun plays from here/.test(log)) problems.push(`${name}から小江戸くんに替えたことが棋譜の欄に出ない`);
+    await ctx.close();
+    // 前回その網の計算中にページが落ちた端末（cc_<網>_busy が残っている）では、その強さを選べない
+    const c = await browser.newContext({ ...device, locale: localeOf(file) });
+    await c.addInitScript(fakeGpu);
+    await c.addInitScript((key) => { if (!sessionStorage.getItem("x")) { sessionStorage.setItem("x", "1"); localStorage.setItem(key, "1"); } }, `cc_${level}_busy`);
+    const p = await c.newPage();
+    await p.goto(base + file, { waitUntil: "load" });
+    await p.waitForSelector("#dlg[open]");
+    if (await usable(p, level)) problems.push(`前回計算中に落ちた端末で${name}を選べてしまう（メモリが足りずブラウザが落ちる）`);
+    await c.close();
+  }
+  return problems;
+}
+
 async function exerciseMidGame(browser, base, file) {
   const problems = [];
   const ctx = await browser.newContext({
@@ -414,6 +468,66 @@ async function exerciseMidGame(browser, base, file) {
 //   - 結果の欄（ページの下の方）から再生を始めても画面が下のままで、盤が見えない
 //   - 1手目の盤の欄が空白ばかり（タイルが小さい。MAX_TOUCH_TILE）
 //   - 終局後も「山札に残るタイル」が全部 ×0 のまま場所を取る
+// 対局の入力（play.html#edit、BGA や盤で遊んだ対局を並べ直す）: スマホで、引いたタイルを一覧から選ぶ → 盤の緑のマスを押して
+// 置く → 次の手番の人の番になる、を3手。タイルを選ぶ欄が1画面に見えるか・選ぶ前は置けないか・振り返りから入力に戻れるか
+async function exerciseEditGame(browser, base, file, shotDir = null) {
+  const problems = [];
+  const ctx = await browser.newContext({
+    viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, locale: localeOf(file),
+  });
+  const page = await ctx.newPage();
+  page.on("pageerror", (e) => problems.push(`スクリプトエラー: ${String(e).slice(0, 160)}`));
+  page.on("dialog", (d) => { problems.push(`窓が出た: ${d.message().slice(0, 80)}`); d.dismiss(); });
+  await page.goto(base + file + "#edit", { waitUntil: "load" });
+  // 対局の入力は非公開（EDIT_PUBLIC = false、2026-12-08）。その間は入口が出ていないことだけ確かめる
+  if (!(await page.evaluate(() => EDIT_PUBLIC))) {
+    await page.waitForTimeout(1500);
+    const leak = await page.evaluate(() => ({ btn: !document.getElementById("btnEdit").hidden, open: !!(G && G.edit) }));
+    if (leak.btn) problems.push("非公開の「対局を入力」ボタンが出ている");
+    if (leak.open) problems.push("非公開なのに play.html#edit で対局の入力が開く");
+    await ctx.close();
+    return problems;
+  }
+  try { await page.waitForSelector("#editPick:not([hidden])", { timeout: 15000 }); }
+  catch (e) { problems.push("#edit で入力の画面（引いたタイルを選ぶ欄）が開かない"); await ctx.close(); return problems; }
+  for (let k = 0; k < 3; k++) {
+    const st = await page.evaluate(() => {
+      const r = document.getElementById("editPick").getBoundingClientRect();
+      return { bottom: r.bottom, vh: innerHeight, placements: G.placements.length, player: G.player };
+    });
+    if (st.bottom > st.vh) problems.push(`${k + 1}手目: 引いたタイルを選ぶ欄が1画面に入らない（下端 ${Math.round(st.bottom)}px）`);
+    if (st.placements) problems.push(`${k + 1}手目: タイルを選ぶ前に置ける場所が出ている`);
+    await page.locator("#edTiles button:not([disabled])").first().tap();
+    await page.waitForFunction(() => G && G.edit && !G.edit.pick && G.placements.length, null, { timeout: 10000 }).catch(() => problems.push(`${k + 1}手目: タイルを選んでも置ける場所が出ない`));
+    const pt = await page.evaluate(() => {
+      const p = G.placements[0], r = document.getElementById("board").getBoundingClientRect();
+      return { x: r.left + cellLeft(p.x) + view.s / 2, y: r.top + cellTop(p.y) + view.s / 2 };
+    });
+    await page.touchscreen.tap(pt.x, pt.y);
+    await page.waitForTimeout(300);
+    await page.click("#tbOk");
+    await page.waitForTimeout(450);
+    if (await page.evaluate(() => !!(pending && pending.stage === "meeple"))) await page.click("#tbOk");
+    await page.waitForFunction((n) => G && G.board.length === n, k + 2, { timeout: 10000 }).catch(() => problems.push(`${k + 1}手目: 置いても盤に入らない`));
+    if (await page.evaluate((p0) => G.player === p0, st.player)) problems.push(`${k + 1}手目: 置いたあと手番が替わらない`);
+  }
+  if (shotDir) await page.screenshot({ path: path.join(shotDir, "play_edit_mobile.png") });
+  // 読みの欄の相手側の呼び名: 入力中は先手・後手で、「AI有利」「AIが取りそう」と出さない（12/8 の見落とし）
+  const rd = await page.evaluate(() => {
+    try { renderRead(); } catch (e) { return { err: String(e).slice(0, 120) }; }
+    return { me: sideName(G.human_seat), op: sideName(1 - G.human_seat), dn: $("readDn").textContent, up: $("readUp").textContent };
+  });
+  if (rd.err) problems.push(`入力中に読みの欄を描けない: ${rd.err}`);
+  else if (!rd.up.includes(rd.me) || !rd.dn.includes(rd.op)) problems.push(`入力中の読みのグラフの札が先手・後手になっていない（「${rd.up}」「${rd.dn}」）`);
+  await page.click("#edReview");
+  await page.waitForSelector("#replayBar:not([hidden])", { timeout: 15000 }).catch(() => problems.push("「振り返る」で再生が開かない"));
+  await page.click("#rpClose");
+  await page.waitForTimeout(400);
+  if (!(await page.evaluate(() => G && G.edit && G.board.length === 4))) problems.push("再生を終えても、入力の続きに戻らない");
+  await ctx.close();
+  return problems;
+}
+
 async function exerciseEndGame(browser, base, file, shotDir = null) {
   const problems = [];
   const ctx = await browser.newContext({
@@ -452,7 +566,25 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
     if (!k || !k.offsetParent) return "rec";
     if (!document.querySelector('#recPop .alt a[href*="terms"]')) return "terms";
     if (innerHeight >= 700 && !inView(k)) return "recout";
-    if (d.scrollWidth > d.clientWidth + 1) return "wide";
+    if (d.scrollWidth > d.clientWidth + 1) {
+      // どの部品がはみ出しているかも書く（Safari だけで起きたときに、手元で開けなくても直せるように）
+      const dr = d.getBoundingClientRect().right;
+      const over = [...d.querySelectorAll("*")].filter((el) => el.getBoundingClientRect().right > dr + 1 && el.getClientRects().length)
+        .slice(0, 3).map((el) => `${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""}${el.className && typeof el.className === "string" ? "." + el.className.split(" ")[0] : ""} ${Math.round(el.getBoundingClientRect().width)}px`);
+      // 部品の箱は収まっていて文字だけがはみ出すこともあるので、文字も調べる
+      const tw = document.createTreeWalker(d, NodeFilter.SHOW_TEXT);
+      for (let n; (n = tw.nextNode()) && over.length < 4;) {
+        const r = document.createRange(); r.selectNodeContents(n);
+        const b = r.getBoundingClientRect();
+        if (b.width && b.right > dr + 1) over.push(`文字「${n.textContent.trim().slice(0, 24)}」(${n.parentElement.tagName.toLowerCase()}${n.parentElement.id ? "#" + n.parentElement.id : ""}) ${Math.round(b.width)}px`);
+      }
+      const kids = [...d.children].map((el) => `${el.id || el.tagName.toLowerCase()}:${el.scrollWidth}/${Math.round(el.getBoundingClientRect().width)}`).join(" ");
+      // 中身が自分の幅より広い部品のうち、いちばん内側のもの（どこで広がっているか）
+      const wideEls = [...d.querySelectorAll("*")].filter((el) => el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0);
+      const inner = wideEls.filter((el) => !wideEls.some((o) => o !== el && el.contains(o))).slice(0, 3)
+        .map((el) => `${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""}${typeof el.className === "string" && el.className ? "." + el.className.split(" ")[0] : ""}:${el.scrollWidth}/${el.clientWidth} [${[...el.children].map((c) => `${c.tagName.toLowerCase()}${c.id ? "#" + c.id : ""} ${Math.round(c.getBoundingClientRect().width)}`).slice(0, 6).join(", ")}]`);
+      return `wide ${d.scrollWidth}/${d.clientWidth} ${over.join(", ")} [${kids}] 内側: ${inner.join(" ; ")}`;
+    }
     return "ok";
   });
   let endPos = await endAt();
@@ -466,7 +598,7 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
   }
   const endMsg = { closed: "終局しても終局の窓が開かない", next: "終局の窓で「この設定で始める」が画面の外", rec: "終局の窓に棋譜を送るボタンが無い",
     terms: "棋譜を送る欄に、公開されること・規約の案内が無い", recout: "終局の窓で棋譜を送るボタンが画面の外（スクロールしないと見えない）", wide: "終局の窓が横にはみ出す" };
-  if (endPos !== "ok") problems.push(`${endMsg[endPos.split(" ")[0]] || endPos}（${endPos}）`);
+  if (endPos !== "ok") problems.push(`${endMsg[endPos.split(" ")[0]] || endMsg[endPos.split(/[ @]/)[0]] || endPos}（${endPos}）`);
   // 同じ山札で席替え再戦は、終局の窓に説明つきで見える（2026-12 satou「いい機能なのに気づいていない人もいそう」）
   if (await page.evaluate(() => $("endDlg").open) && !(await page.locator("#endRematch").isVisible())) problems.push("終局の窓に「同じ山札で席替え再戦」が出ない");
   // 終局の窓にも「Xでシェア」（右の結果欄と同じ投稿リンク。bragButtons を使い回す）
@@ -772,6 +904,64 @@ async function exerciseManyGames(ctx, base, file, isMobile) {
   return problems;
 }
 
+// 不具合のお知らせ（web/play.html の bugReport）: エラーが起きたら下に帯が出て、押すとページの中の窓から
+// Google フォームの formResponse へ送る。「送りました」は送信が終わってから出す（satou の決まり 2026-12-07）。
+// 送り先は横取りして、本物のフォームには送らない
+async function exerciseBugReport(browser, base, file, isMobile, shotDir = null) {
+  const problems = [];
+  const ctx = await browser.newContext({
+    viewport: isMobile ? { width: 390, height: 844 } : { width: 1280, height: 800 }, isMobile, hasTouch: isMobile,
+    deviceScaleFactor: 1, locale: localeOf(file),
+  });
+  const page = await ctx.newPage();
+  let posted = null, release;
+  const gate = new Promise((r) => (release = r));
+  await page.route("https://docs.google.com/forms/**", async (route) => {
+    posted = { url: route.request().url(), method: route.request().method(), body: route.request().postData() || "" };
+    await gate;
+    await route.fulfill({ status: 200, body: "ok" });
+  });
+  await page.goto(base + file, { waitUntil: "load" });
+  if (await page.locator("#bugBar").count()) problems.push("エラーが無いのに不具合の帯が出ている");
+  // ページのスクリプトのエラーとして起こす（Playwright の evaluate の中で投げると、WebKit ではファイル名が別物になり、
+  // ページのものと数えられない。Safari の実際のエラーはページのファイル名で届く）
+  await page.addScriptTag({ content: 'setTimeout(() => { throw new Error("ui_check bug probe"); }, 0);' });
+  const bar = page.locator("#bugBar");
+  await bar.waitFor({ timeout: 3000 }).catch(() => problems.push("エラーのあとに「不具合を送る」の帯が出ない"));
+  if (!problems.length) {
+    const box = await bar.boundingBox();
+    const W = isMobile ? 390 : 1280;
+    if (box.x < 0 || box.x + box.width > W + 1) problems.push(`不具合の帯が画面からはみ出す（${Math.round(box.x)}〜${Math.round(box.x + box.width)}px）`);
+    if (shotDir) await page.screenshot({ path: path.join(shotDir, `${file.replace(/\//g, "_").replace(".html", "")}_bugbar_${isMobile ? "mobile" : "pc"}.png`) });
+    await page.locator("#bugOpen").click();
+    await page.waitForSelector("#bugDlg[open]");
+    const info = await page.locator("#bugInfo").textContent();
+    for (const w of ["ui_check bug probe", "build ", navigatorUA(isMobile)]) if (!info.includes(w)) problems.push(`一緒に送る情報に「${w}」がない`);
+    await page.locator("#bugText").fill("probe");
+    await page.locator("#bugSend").click();
+    await page.waitForTimeout(300);
+    if (!posted) problems.push("送るを押しても formResponse へ送らない");
+    else {
+      const q = new URLSearchParams(posted.body);
+      if (posted.method !== "POST" || !posted.url.endsWith("/formResponse")) problems.push(`送り先が違う: ${posted.method} ${posted.url}`);
+      const want = { "entry.241861188": "不具合（動かない・表示がおかしい）", "entry.443796210": "カルカソンヌ", "entry.1894161961": "probe" };
+      for (const [k, v] of Object.entries(want)) if (q.get(k) !== v) problems.push(`送る欄 ${k} が「${q.get(k)}」（「${v}」のはず）`);
+      if (!(q.get("entry.1094269478") || "").includes("ui_check bug probe")) problems.push("付属情報にエラーの内容が入っていない");
+    }
+    if (await page.locator("#bugDlg .done").count()) problems.push("送信が終わる前に「送りました」が出ている");
+    release();
+    await page.waitForSelector("#bugDlg .done", { timeout: 3000 }).catch(() => problems.push("送信が終わっても「送りました」が出ない"));
+    if (shotDir) await page.screenshot({ path: path.join(shotDir, `${file.replace(/\//g, "_").replace(".html", "")}_bugsent_${isMobile ? "mobile" : "pc"}.png`) });
+    const dlgBox = await page.locator("#bugDlg").boundingBox();
+    if (dlgBox && dlgBox.x + dlgBox.width > (isMobile ? 390 : 1280) + 1) problems.push("不具合を送る窓が画面からはみ出す");
+    if (await page.locator("#bugBar").count()) problems.push("送ったあとも不具合の帯が残っている");
+  }
+  release();
+  await ctx.close();
+  return problems;
+}
+const navigatorUA = () => "Mozilla/";
+
 async function main() {
   const args = process.argv.slice(2);
   const shotDir = args.includes("--shots") ? args[args.indexOf("--shots") + 1] : null;
@@ -793,20 +983,40 @@ async function main() {
         ]
   ).filter((_, i) => i % shardN === shardK);
 
-  const { chromium } = loadPlaywright();
+  const pw = loadPlaywright();
+  // --browser webkit --device "iPhone 16": iPhone の Safari と同じ WebKit・画面・UA で点検する（CI の ui-iphone ジョブ）。
+  // 2026-12-07「iPhone 16 だとエラーが多く対戦ページが動かない」は Chromium だけの点検では見つからなかった
+  const engine = args.includes("--browser") ? args[args.indexOf("--browser") + 1] : "chromium";
+  const deviceName = args.includes("--device") ? args[args.indexOf("--device") + 1] : null;
+  if (deviceName) {
+    const d = pw.devices[deviceName] || pw.devices[deviceName.replace(/16/, "15")];
+    if (!d) throw new Error(`Playwright に端末 ${deviceName} がありません`);
+    const { defaultBrowserType, ...opts } = d;
+    VIEWPORTS = [{ name: deviceName.replace(/\s+/g, ""), width: d.viewport.width, height: d.viewport.height, isMobile: true, hasTouch: true, device: opts }];
+  }
   if (args.includes("--probe")) {
     // Playwright と Chromium が使えるかだけ確かめる（tests/test_ui.py が使う）
-    const b = await chromium.launch();
+    const b = await pw[engine].launch();
     await b.close();
     return;
   }
-  const browser = await chromium.launch();
+  const browser = await pw[engine].launch();
+  // 点検の間は、(1) Service Worker を入れさせない: シャラクソンヌLite が主役の端末では、対戦ページが複数スレッド用の Service Worker（coi_sw.js）を入れて
+  // 1度だけ読み直す（docs/PLAY_DEEP.md「複数スレッド」）。操作の途中で読み直されると結果がぶれる。
+  // (2) シャラクソンヌ・Lite の網を使わせない（「落ちた端末」の印 cc_<網>_off を立てる）: 網と ONNX Runtime（外の CDN）の読み込みに点検が左右されないように。
+  // おすすめの手は小江戸くんが出す（この変更の前の点検と同じ）。網の出し分けと動かせないときは exerciseDeepFallback が nets: true で確かめる
+  const newContext = browser.newContext.bind(browser);
+  browser.newContext = async ({ nets = false, ...opts } = {}) => {
+    const c = await newContext({ serviceWorkers: "block", ...opts });
+    if (!nets) await c.addInitScript(() => { try { for (const net of ["deep", "lite"]) localStorage.setItem(`cc_${net}_off`, String(Date.now())); } catch { /* 保存できないページ */ } });
+    return c;
+  };
   const server = await serve();
   const base = `http://127.0.0.1:${server.address().port}/`;
   let failed = 0;
 
   // 言語の自動切り替え（初めて来た人。選んだ言語は localStorage に覚える）
-  for (const [locale, from, to] of !firstShard ? [] : [
+  for (const [locale, from, to] of !firstShard || deviceName ? [] : [
     ["en-US", "", "en/"],
     ["en-US", "learn/rules.html", "en/learn/rules.html"],
     ["ja-JP", "en/learn/quiz.html", "learn/quiz.html"],
@@ -848,7 +1058,7 @@ async function main() {
     const ctxs = {};
     const ctxFor = async (locale) => {
       if (ctxs[locale]) return ctxs[locale];
-      const c = await browser.newContext({
+      const c = await browser.newContext(vp.device ? { ...vp.device, deviceScaleFactor: 1, locale } : {
         viewport: { width: vp.width, height: vp.height },
         isMobile: vp.isMobile,
         hasTouch: vp.hasTouch,
@@ -923,6 +1133,20 @@ async function main() {
         console.log(`${mid.length ? "✗" : "✓"} ${file} 対局の途中 ${MID_TURNS}手 [iPhone SE 320px]`);
         for (const e of mid) console.log(`    ✗ ${e}`);
         failed += mid.length ? 1 : 0;
+        const fb = await exerciseDeepFallback(browser, base, file);
+        console.log(`${fb.length ? "✗" : "✓"} ${file} シャラクソンヌ・Lite を動かせない端末でも対局が続く [PC・スマホ 390px]`);
+        for (const e of fb) console.log(`    ✗ ${e}`);
+        failed += fb.length ? 1 : 0;
+        const ed = await exerciseEditGame(browser, base, file, shotDir);
+        console.log(`${ed.length ? "✗" : "✓"} ${file} 対局の入力 [スマホ 390px]`);
+        for (const e of ed) console.log(`    ✗ ${e}`);
+        failed += ed.length ? 1 : 0;
+        for (const m of [true, false]) {
+          const bug = await exerciseBugReport(browser, base, file, m, shotDir);
+          console.log(`${bug.length ? "✗" : "✓"} ${file} 不具合のお知らせ [${m ? "スマホ 390px" : "PC 1280px"}]`);
+          for (const e of bug) console.log(`    ✗ ${e}`);
+          failed += bug.length ? 1 : 0;
+        }
         const end = await exerciseEndGame(browser, base, file, shotDir);
         console.log(`${end.length ? "✗" : "✓"} ${file} 終局の振り返り [スマホ 390px]`);
         for (const e of end) console.log(`    ✗ ${e}`);

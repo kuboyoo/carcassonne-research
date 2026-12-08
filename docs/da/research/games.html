@@ -261,6 +261,18 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p class="note">Point pr. kilde pr. spil (menneske og AI, inklusive slutoptælling)</p>
   <div class="bars" id="fDeepPts"></div>
   </div>
+  <div id="fLuckBox" hidden>
+  <h3>Når mennesker slår Sharakussonne: trækheld eller bedre træk?</h3>
+  <p id="fLuck"></p>
+  <p class="note">Vi stiller vinderchancen, som Sharakussonne læser (den samme som »vurderingen« på spilsiden), op træk for træk, tæller ændringen, når et træk spilles, som »træk« og ændringen, når næste brik trækkes, som »trækning«, og lægger dem sammen for hvert spil. Vurderingen har også fejl, så se det som en rettesnor.</p>
+  </div>
+  <div id="fCleanBox" hidden>
+  <h3>Spil med få fejl: hvor forskellen opstod</h3>
+  <p id="fClean"></p>
+  <p id="fCleanMeeple"></p>
+  <p id="fCleanWin" hidden></p>
+  <p class="note">Vi lagde tabet for hvert menneskeligt træk (den anslåede pointforskel til den stærkeste AI’s bedste træk) sammen pr. spil og sammenlignede fjerdedelen med mindst tab med fjerdedelen med mest (gennemsnit pr. spil). Om brug af følgere i slutspillet, se også <a href="../learn/ai_tips.html">Tips fra den stærke AI</a>.</p>
+  </div>
   <h3>Dyreste træk (tryk for at genafspille fra lige før trækket)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>På jagt efter AI’ens svagheder</h3>
@@ -436,6 +448,24 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
         bar(`${KIND[k]} (menneske)`, h, vmax, `${h}`) + bar(`${KIND[k]} (AI)`, a, vmax, `${a}`).replace('class="fill"', 'class="fill ai"')).join("");
       $("fDeepBox").hidden = false;
+    }
+    // 人が勝った局は運か腕か（scripts/luck_skill.py、5局たまってから出す）
+    const L = s.luck;
+    if (L && L.human_wins + L.draws >= 5) {
+      $("fLuck").textContent = `Af de ${L.human_wins + L.draws} spil, mennesket vandt eller spillede uafgjort, afgjorde brikketrækningen ${L.win_kinds.luck} og bedre træk ${L.win_kinds.skill}. I disse spil blev ${L.turned_win} % af menneskets tvivlsomme træk (træk, der sænkede vinderchancen med 8 % eller mere) indhentet af brikketrækningen inden for de næste 6 træk (${L.turned_loss} % i tabte spil).`;
+      $("fLuckBox").hidden = false;
+    }
+    // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
+    const C = s.clean;
+    if (C) {
+      $("fClean").textContent = `Mellem de ${C.quarter} spil med mindst tab (${C.loss[0]} point pr. spil) og de ${C.quarter} med mest (${C.loss[1]}) var tabet i åbningen næsten det samme (${C.phase.early[0]} mod ${C.phase.early[1]} point); forskellen kom i midtspillet (${C.phase.middle[0]} mod ${C.phase.middle[1]}) og slutspillet (${C.phase.late[0]} mod ${C.phase.late[1]}). Af tabet i slutspillet udgjorde det ikke at sætte en følger, hvor AI’en ville have gjort det, ${C.no_meeple_late[0]} mod ${C.no_meeple_late[1]} point, og træk, der tabte 5 point eller mere, var ${C.dubious[0]} mod ${C.dubious[1]}.`;
+      $("fCleanMeeple").textContent = `Spillene med lille tab satte ${C.late_put[0]} følgere i slutspillet (fra træk 49) mod ${C.late_put[1]} i spillene med stort tab. Følgere sat på marker i åbningen (til og med træk 24): ${C.early_farm[0]} mod ${C.early_farm[1]}.`;
+      const W = C.win_vs.pct;
+      if (W) {
+        $("fCleanWin").textContent = `Deler man de ${C.win_vs.games} spil mod Sharakussonne i halvdelen med mindst tab og halvdelen med mest, var menneskets vinderprocent ${W[0]} % mod ${W[1]} %.`;
+        $("fCleanWin").hidden = false;
+      }
+      $("fCleanBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `ca. ${w.loss} point tabt`, `træk ${w.ply} · ${CAT[w.cat]} (menneske: ${meeple(w.mine)} / AI: ${meeple(w.best)})`)).join("");

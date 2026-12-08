@@ -1,0 +1,5 @@
+# actionlint の設定。GitHub が後から足したランナーのラベルで、actionlint がまだ知らないもの
+self-hosted-runner:
+  labels:
+    # iOS 26 のシミュレーターが入っている macOS（ios-sim.yml。iPhone の Safari で対戦ページを点検する）
+    - macos-26

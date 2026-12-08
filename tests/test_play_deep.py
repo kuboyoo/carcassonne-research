@@ -11,6 +11,10 @@ from pathlib import Path
 
 import pytest
 
+from carcassonne import Move, State, load_tileset
+
+from .test_joined_fields import POSITIONS, full_deck
+
 ROOT = Path(__file__).resolve().parents[1]
 NODE = shutil.which("node")
 pytestmark = pytest.mark.skipif(NODE is None, reason="node が必要")
@@ -35,6 +39,21 @@ def test_wasm_positions_match_js_engine():
     res = run_js({"cmd": "replay", "seeds": [1, 2, 3]})
     assert res["positions"] > 150
     assert res["mismatches"] == []
+
+
+@pytest.mark.parametrize("ids, moves, forbidden", POSITIONS)
+def test_wasm_agrees_on_fields_joined_around_the_board(ids, moves, forbidden):
+    """同じタイルの2つの草原が盤を回り込んで繋がる局面（docs/RULES.md「手番」3）でも、WASM と JS エンジンの合法手は同じ。
+    直す前の棋譜にありうる置けない農民の手を含む着手列も、止まらずに再生できる。"""
+    ts = load_tileset()
+    deck = full_deck(ids)
+    st, history = State(deck, ts), []
+    for x, y, vi, piece in moves:
+        history.append([x, y, st.current, vi, piece])
+        st.apply(Move(x, y, vi, piece))
+    bad = [[x, y, st.current, vi, piece] for x, y, vi, piece in forbidden]
+    res = run_js({"cmd": "joined", "deck": deck, "history": history, "forbidden": bad})
+    assert res["same"] and res["after"] == [True] * len(bad)
 
 
 def test_move_is_legal_and_stops_at_the_limits():
@@ -198,8 +217,14 @@ def test_the_page_routes_each_level_to_its_net_and_never_swaps_silently():
     assert "if (net) return deepCompute(net, job)" in js
     assert "return byAi(await deepCompute(net, job), net);" in js
     assert 'deep: { plan: ["gpu", "gpu"]' in js and 'lite: { plan: ["lite", "lite1"]' in js
+    # 動かせなくなったら黙って別の網に替えず、棋譜の欄に1行出して小江戸くんに替える（docs/PLAY_DEEP.md「動かせないとき・落ちたとき」）
+    assert "if (!DATA.levels[this.level].net || !DATA.levels.strong) throw err;" in js
+    assert 'const deepBlock = { deep: deepBlocked("deep"), lite: deepBlocked("lite") };' in js
     worker = (ROOT / "web" / "deep" / "deep_worker.js").read_text(encoding="utf-8")
-    assert 'executionProviders: [mode === "lite" ? "wasm" : "webgpu"]' in worker
+    assert (
+        'executionProviders: [mode === "lite" ? "wasm" : { name: "webgpu", ...(lib.ep || {}) }]'
+        in worker
+    )
     assert "if (nThreads === 1) URL.revokeObjectURL(blob);" in worker  # 複数スレッドでは URL を残す
     assert "rereadSims: CONFIG.rereadSims || 0" in worker
 

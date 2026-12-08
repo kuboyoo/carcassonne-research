@@ -35,7 +35,10 @@ PUBLIC = ROOT / "docs" / "human_games"
 # 全局のダウンロード用（みんなの対局の「全局をダウンロード」。ページを開いただけでは読まない）。
 # 1局1行の JSON 配列にして、局が増えたときの差分を増えた行だけにする
 DOWNLOAD = ROOT / "docs" / "human_games.json"
-FINDINGS = ROOT / "docs" / "human_findings.json"  # 「みんなの対局」ページの研究ノートが読む集計
+FINDINGS = ROOT / "docs" / "human_findings.json"
+LUCK = (
+    ROOT / "docs" / "results" / "luck_skill.json"
+)  # 運か腕かの集計（scripts/luck_skill.py）  # 「みんなの対局」ページの研究ノートが読む集計
 FINDINGS_CACHE = (
     ROOT / "docs" / "results" / "human_findings_cache.json"
 )  # 局ごとの採点（新しい局だけ採点する。1局1行）
@@ -168,6 +171,16 @@ def write_cache(cache: dict, path: Path | None = None) -> None:
     )
 
 
+def luck_summary(path: Path | None = None) -> dict | None:
+    """シャラクソンヌ相手の局の「運か腕か」の集計（scripts/luck_skill.py report が書く。無ければ None）。"""
+    path = path or LUCK
+    if not path.exists():
+        return None
+    d = json.loads(path.read_text(encoding="utf-8"))["summary"]["deep"]
+    keys = ("games", "human_wins", "draws", "win_kinds", "turned_win", "turned_loss")
+    return {k: d[k] for k in keys}
+
+
 def write_findings(games: list[dict], sw: list[dict], max_score: int = MAX_SCORE) -> None:
     """人の手を最強AIで採点し（新しい局だけ、1回に max_score 局まで）、研究ノートの集計 docs/human_findings.json を書く。"""
     import datetime
@@ -198,6 +211,7 @@ def write_findings(games: list[dict], sw: list[dict], max_score: int = MAX_SCORE
     s["pending"] = len(games) - len(scored)
     s["ai"] = sorted({v["ai"] for v in cache.values()}) or [ai]
     s["updated"] = datetime.date.today().isoformat()
+    s["luck"] = luck_summary()
     FINDINGS.write_text(json.dumps(s, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{FINDINGS} を書きました（採点待ち {s['pending']} 局）")
 

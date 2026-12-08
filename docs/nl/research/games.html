@@ -261,6 +261,18 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p class="note">Punten per bron per partij (mens en AI, inclusief eindtelling)</p>
   <div class="bars" id="fDeepPts"></div>
   </div>
+  <div id="fLuckBox" hidden>
+  <h3>Als mensen Sharakussonne verslaan: geluk bij het trekken of betere zetten?</h3>
+  <p id="fLuck"></p>
+  <p class="note">We zetten de winkans die Sharakussonne leest (dezelfde als de ‘inschatting’ op de speelpagina) zet voor zet op een rij, tellen de verandering bij het spelen van een zet als ‘zetten’ en de verandering bij het trekken van de volgende tegel als ‘trekken’, en tellen dat per partij op. Ook de inschatting heeft fouten, dus zie het als richtlijn.</p>
+  </div>
+  <div id="fCleanBox" hidden>
+  <h3>Partijen met weinig fouten: waar het verschil ontstond</h3>
+  <p id="fClean"></p>
+  <p id="fCleanMeeple"></p>
+  <p id="fCleanWin" hidden></p>
+  <p class="note">We telden per partij het verlies van elke menselijke zet op (het geschatte puntenverschil met de beste zet van de sterkste AI) en vergeleken het kwart met het minste verlies met het kwart met het meeste (gemiddelden per partij). Zie voor het gebruik van meeples in het eindspel ook <a href="../learn/ai_tips.html">Tips van de sterke AI</a>.</p>
+  </div>
   <h3>Duurste zetten (tik om terug te kijken vanaf net voor de zet)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Op zoek naar de zwakke plekken van de AI</h3>
@@ -436,6 +448,24 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
         bar(`${KIND[k]} (mens)`, h, vmax, `${h}`) + bar(`${KIND[k]} (AI)`, a, vmax, `${a}`).replace('class="fill"', 'class="fill ai"')).join("");
       $("fDeepBox").hidden = false;
+    }
+    // 人が勝った局は運か腕か（scripts/luck_skill.py、5局たまってから出す）
+    const L = s.luck;
+    if (L && L.human_wins + L.draws >= 5) {
+      $("fLuck").textContent = `Van de ${L.human_wins + L.draws} partijen die de mens won of gelijk speelde, gaf het trekken van tegels de doorslag in ${L.win_kinds.luck} en betere zetten in ${L.win_kinds.skill}. In die partijen werd ${L.turned_win}% van de twijfelachtige zetten van de mens (zetten die de winkans met 8% of meer verlaagden) binnen de volgende 6 zetten goedgemaakt door getrokken tegels (${L.turned_loss}% in verloren partijen).`;
+      $("fLuckBox").hidden = false;
+    }
+    // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
+    const C = s.clean;
+    if (C) {
+      $("fClean").textContent = `Tussen de ${C.quarter} partijen met het minste verlies (${C.loss[0]} punten per partij) en de ${C.quarter} met het meeste (${C.loss[1]}) was het verlies in de opening bijna gelijk (${C.phase.early[0]} tegen ${C.phase.early[1]} punten); het verschil ontstond in het middenspel (${C.phase.middle[0]} tegen ${C.phase.middle[1]}) en het eindspel (${C.phase.late[0]} tegen ${C.phase.late[1]}). Van het verlies in het eindspel was het niet plaatsen van een meeple waar de AI dat wel zou doen ${C.no_meeple_late[0]} tegen ${C.no_meeple_late[1]} punten, en zetten die 5 punten of meer verloren waren er ${C.dubious[0]} tegen ${C.dubious[1]}.`;
+      $("fCleanMeeple").textContent = `De partijen met weinig verlies plaatsten ${C.late_put[0]} meeples in het eindspel (vanaf zet 49), tegen ${C.late_put[1]} in de partijen met veel verlies. Meeples op weilanden in de opening (tot en met zet 24): ${C.early_farm[0]} tegen ${C.early_farm[1]}.`;
+      const W = C.win_vs.pct;
+      if (W) {
+        $("fCleanWin").textContent = `Verdelen we de ${C.win_vs.games} partijen tegen Sharakussonne in de helft met minder en de helft met meer verlies, dan was het winstpercentage van de mens ${W[0]}% tegen ${W[1]}%.`;
+        $("fCleanWin").hidden = false;
+      }
+      $("fCleanBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `ongeveer ${w.loss} punten verloren`, `zet ${w.ply} · ${CAT[w.cat]} (mens: ${meeple(w.mine)} / AI: ${meeple(w.best)})`)).join("");

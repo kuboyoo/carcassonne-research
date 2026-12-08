@@ -100,3 +100,25 @@ def test_score_sources_match_final_scores():
     rec = make_record(8)
     src = hf.score_sources(rec, TS)
     assert [sum(s.values()) for s in src] == rec["scores"]
+
+
+def test_clean_compares_low_and_high_loss_quarters():
+    def mv(ply, loss, cat="placement", mine=None):
+        return {"ply": ply, "loss": loss, "cat": cat, "mine": mine, "best": None}
+
+    recs, moves = [], []
+    for i in range(hf.CLEAN_MIN):
+        heavy = i % 2  # 損の多い局は終盤にミープルを置かずに大きく損する
+        recs.append({"scores": [90, 80 + 20 * heavy], "human_seat": 0, "level": "deep"})
+        ms = [mv(0, 1.0, mine="F" if heavy else None), mv(30, 2.0)]
+        ms.append(mv(60, 8.0, "no_meeple") if heavy else mv(60, None, mine="C"))
+        moves.append(ms)
+    c = hf.clean(recs, moves)
+    q = hf.CLEAN_MIN // 4
+    assert c["games"] == hf.CLEAN_MIN and c["quarter"] == q
+    assert c["loss"] == [3.0, 11.0]
+    assert c["phase"] == {"early": [1.0, 1.0], "middle": [2.0, 2.0], "late": [0.0, 8.0]}
+    assert c["no_meeple_late"] == [0.0, 8.0] and c["dubious"] == [0.0, 1.0]
+    assert c["late_put"] == [1.0, 0.0] and c["early_farm"] == [0.0, 1.0]
+    assert c["win_vs"] == {"level": "deep", "games": hf.CLEAN_MIN, "pct": [100, 0]}
+    assert hf.clean(recs[:-1], moves[:-1]) is None  # 局数が足りなければ出さない

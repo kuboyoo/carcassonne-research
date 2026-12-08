@@ -47,7 +47,7 @@ export class DeepPlayer {
     draw();
     for (let k = 0; k < history.length; k++) {
       const m = history[k];
-      g.apply(bridge.toMove(m));
+      g.applyTrusted(bridge.toMove(m));  // JS エンジンが通した手をそのまま置く（古い棋譜には、いまのルールでは置けない農民の手がありうる）
       engine.applyMove(S, m[0], m[1], m[2]);
       if (drawLast || k < history.length - 1) draw();
     }

@@ -261,6 +261,18 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p class="note">Punkty według źródła na partię (człowiek i SI, z punktacją końcową)</p>
   <div class="bars" id="fDeepPts"></div>
   </div>
+  <div id="fLuckBox" hidden>
+  <h3>Gdy człowiek wygrywa z Sharakussonne: szczęście w dobieraniu czy lepsze ruchy?</h3>
+  <p id="fLuck"></p>
+  <p class="note">Ustawiamy ruch po ruchu szansę na wygraną odczytaną przez Sharakussonne (tę samą „ocenę” co na stronie gry), zmianę po wykonaniu ruchu liczymy jako „ruchy”, a zmianę po dobraniu następnego kafelka jako „dobieranie”, i sumujemy dla każdej partii. Ocena też ma błędy, więc to tylko orientacyjne.</p>
+  </div>
+  <div id="fCleanBox" hidden>
+  <h3>Partie z niewieloma błędami: gdzie powstała różnica</h3>
+  <p id="fClean"></p>
+  <p id="fCleanMeeple"></p>
+  <p id="fCleanWin" hidden></p>
+  <p class="note">Zsumowaliśmy w każdej partii stratę każdego ruchu człowieka (szacowaną różnicę punktów względem najlepszego ruchu najsilniejszej SI) i porównaliśmy ćwiartkę z najmniejszą stratą z ćwiartką z największą (średnie na partię). O używaniu podwładnych w końcówce zobacz też <a href="../learn/ai_tips.html">Wskazówki silnej SI</a>.</p>
+  </div>
   <h3>Najkosztowniejsze ruchy (dotknij, aby odtworzyć od chwili przed ruchem)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Szukanie słabości SI</h3>
@@ -436,6 +448,24 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
         bar(`${KIND[k]} (człowiek)`, h, vmax, `${h}`) + bar(`${KIND[k]} (SI)`, a, vmax, `${a}`).replace('class="fill"', 'class="fill ai"')).join("");
       $("fDeepBox").hidden = false;
+    }
+    // 人が勝った局は運か腕か（scripts/luck_skill.py、5局たまってから出す）
+    const L = s.luck;
+    if (L && L.human_wins + L.draws >= 5) {
+      $("fLuck").textContent = `Z ${L.human_wins + L.draws} partii wygranych lub zremisowanych przez człowieka o wyniku zdecydowało dobieranie kafelków w ${L.win_kinds.luck}, a lepsze ruchy w ${L.win_kinds.skill}. W tych partiach ${L.turned_win}% wątpliwych ruchów człowieka (obniżających szansę na wygraną o 8% lub więcej) zostało odrobionych dobieraniem w ciągu następnych 6 ruchów (${L.turned_loss}% w partiach przegranych).`;
+      $("fLuckBox").hidden = false;
+    }
+    // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
+    const C = s.clean;
+    if (C) {
+      $("fClean").textContent = `Między ${C.quarter} partiami z najmniejszą stratą (${C.loss[0]} pkt na partię) a ${C.quarter} z największą (${C.loss[1]}) strata w otwarciu była prawie taka sama (${C.phase.early[0]} wobec ${C.phase.early[1]} pkt); różnica powstała w środkowej fazie (${C.phase.middle[0]} wobec ${C.phase.middle[1]}) i w końcówce (${C.phase.late[0]} wobec ${C.phase.late[1]}). Ze straty w końcówce niepostawienie podwładnego tam, gdzie postawiłaby go SI, dało ${C.no_meeple_late[0]} wobec ${C.no_meeple_late[1]} pkt, a ruchów tracących 5 pkt lub więcej było ${C.dubious[0]} wobec ${C.dubious[1]}.`;
+      $("fCleanMeeple").textContent = `W partiach z małą stratą postawiono w końcówce (od ruchu 49) ${C.late_put[0]} podwładnych, w partiach z dużą stratą ${C.late_put[1]}. Podwładni postawieni na polach w otwarciu (do ruchu 24): ${C.early_farm[0]} wobec ${C.early_farm[1]}.`;
+      const W = C.win_vs.pct;
+      if (W) {
+        $("fCleanWin").textContent = `Jeśli podzielimy ${C.win_vs.games} partii z Sharakussonne na połowę z mniejszą i połowę z większą stratą, odsetek wygranych człowieka wyniósł ${W[0]}% wobec ${W[1]}%.`;
+        $("fCleanWin").hidden = false;
+      }
+      $("fCleanBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `ok. ${w.loss} pkt straty`, `ruch ${w.ply} · ${CAT[w.cat]} (człowiek: ${meeple(w.mine)} / SI: ${meeple(w.best)})`)).join("");

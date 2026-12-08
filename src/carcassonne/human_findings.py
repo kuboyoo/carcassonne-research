@@ -137,6 +137,72 @@ def versus(games: list[dict], moves: list[list[dict]], level: str = DEEP) -> dic
     }
 
 
+CLEAN_MIN = 20  # 損の少ない局と多い局を比べるのは、この局数がたまってから（4分の1ずつで5局以上）
+DUBIOUS = 5.0  # 対戦ページの「疑問手」（損5点以上）と同じ区切り
+LATE = 48  # 終盤（49手目から、盤面全体の手数で0始まり）
+
+
+def clean(games: list[dict], moves: list[list[dict]], level: str = DEEP) -> dict | None:
+    """ミスの少ない対局の特徴: 人の手の損の合計が少なかった4分の1の局と、多かった4分の1の局を比べる。
+
+    損は最強AIの最善手との差（得点差の見積もり、AIがほとんど考えなかった手は0点とみなす）。
+    値は1局あたりの平均で [損の少ない局, 損の多い局] の順。勝率は level の相手の局を、
+    損の少ない半分と多い半分に分けて比べる（その相手の局が CLEAN_MIN の半分に満たなければ None）。
+    """
+    if len(games) < CLEAN_MIN:
+        return None
+    rows = []
+    for r, ms in zip(games, moves):
+        loss = {name: 0.0 for name, _, _ in PHASES}
+        nm_late = 0.0
+        dubious = late_put = early_farm = 0
+        for m in ms:
+            x = m["loss"] or 0.0
+            loss[phase(m["ply"])] += x
+            dubious += x >= DUBIOUS
+            if m["ply"] >= LATE:
+                late_put += m["mine"] is not None
+                if m["cat"] == "no_meeple":
+                    nm_late += x
+            elif m["ply"] < PHASES[0][2] and m["mine"] == "F":
+                early_farm += 1
+        rows.append(
+            {
+                "total": sum(loss.values()),
+                **loss,
+                "no_meeple_late": nm_late,
+                "dubious": dubious,
+                "late_put": late_put,
+                "early_farm": early_farm,
+                "won": human_won(r["scores"], r["human_seat"]),
+                "level": r.get("level"),
+            }
+        )
+    order = sorted(range(len(rows)), key=lambda i: rows[i]["total"])
+    q = len(rows) // 4
+    low, high = [rows[i] for i in order[:q]], [rows[i] for i in order[-q:]]
+
+    def pair(key: str) -> list[float]:
+        return [round(sum(r[key] for r in g) / len(g), 1) for g in (low, high)]
+
+    vs = sorted((r for r in rows if r["level"] == level), key=lambda r: r["total"])
+    h = len(vs) // 2
+    win = None
+    if len(vs) >= CLEAN_MIN // 2:
+        win = [round(100 * sum(r["won"] for r in g) / len(g)) for g in (vs[:h], vs[-h:])]
+    return {
+        "games": len(rows),
+        "quarter": q,
+        "loss": pair("total"),
+        "phase": {name: pair(name) for name, _, _ in PHASES},
+        "no_meeple_late": pair("no_meeple_late"),
+        "dubious": pair("dubious"),
+        "late_put": pair("late_put"),
+        "early_farm": pair("early_farm"),
+        "win_vs": {"level": level, "games": len(vs), "pct": win},
+    }
+
+
 def summarize(
     games: list[dict],
     moves: list[list[dict]],
@@ -197,6 +263,7 @@ def summarize(
         ][:3],
         "trend": n_games >= TREND_GAMES,
         "deep": versus(games, moves),  # シャラクソンヌと対戦した局だけ
+        "clean": clean(games, moves),  # ミスの少ない対局の特徴（損の少ない局と多い局の比較）
     }
 
 

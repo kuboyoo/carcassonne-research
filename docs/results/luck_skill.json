@@ -1,0 +1,4357 @@
+{
+ "summary": {
+  "deep": {
+   "games": 44,
+   "human_wins": 10,
+   "draws": 1,
+   "win": {
+    "luck": 65.2,
+    "skill": -22.2,
+    "human_moves": -20.5,
+    "ai_moves": -1.7
+   },
+   "loss": {
+    "luck": -12.4,
+    "skill": -36.6,
+    "human_moves": -35.3,
+    "ai_moves": -1.3
+   },
+   "win_kinds": {
+    "luck": 10,
+    "skill": 1
+   },
+   "win_after_ai_80": 2,
+   "turned_win": 50,
+   "turned_loss": 12
+  },
+  "strong_standard": {
+   "games": 60,
+   "human_wins": 30,
+   "draws": 2,
+   "win": {
+    "luck": 36.3,
+    "skill": 6.1,
+    "human_moves": -69.3,
+    "ai_moves": 75.3
+   },
+   "loss": {
+    "luck": -9.1,
+    "skill": -42.6,
+    "human_moves": -106.0,
+    "ai_moves": 63.4
+   },
+   "win_kinds": {
+    "luck": 23,
+    "skill": 9
+   },
+   "win_after_ai_80": 6,
+   "turned_win": 40,
+   "turned_loss": 14
+  }
+ },
+ "patterns": {
+  "deep": {
+   "ai": {
+    "count": 7,
+    "phase": {
+     "late": 7
+    },
+    "tags": {
+     "見送り": 5,
+     "置く:草原": 2,
+     "合流:草原": 2,
+     "完成:都市": 2,
+     "合流:都市": 1
+    }
+   },
+   "human": {
+    "count": 11,
+    "phase": {
+     "mid": 5,
+     "late": 6
+    },
+    "tags": {
+     "見送り": 6,
+     "合流:草原": 4,
+     "置く:都市": 2,
+     "完成:道": 2,
+     "置く:修道院": 1,
+     "置く:道": 1,
+     "完成:都市": 1,
+     "合流:都市": 1,
+     "置く:草原": 1
+    }
+   }
+  },
+  "strong_standard": {
+   "ai": {
+    "count": 94,
+    "phase": {
+     "early": 11,
+     "mid": 32,
+     "late": 51
+    },
+    "tags": {
+     "見送り": 50,
+     "置く:都市": 16,
+     "置く:草原": 15,
+     "合流:草原": 13,
+     "置く:道": 10,
+     "完成:道": 5,
+     "完成:都市": 4,
+     "合流:都市": 4,
+     "置く:修道院": 3
+    }
+   },
+   "human": {
+    "count": 7,
+    "phase": {
+     "early": 1,
+     "late": 6
+    },
+    "tags": {
+     "見送り": 5,
+     "置く:草原": 2,
+     "合流:草原": 2,
+     "完成:都市": 1
+    }
+   }
+  }
+ },
+ "games": [
+  {
+   "gid": "93ea0657836a62a1",
+   "ai": "gen1144",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": -41,
+   "start": 51.8,
+   "luck": -6.4,
+   "human_moves": -136.2,
+   "ai_moves": 90.8,
+   "skill": -45.3,
+   "doubt": 5,
+   "turned": 0,
+   "ai_big": [
+    {
+     "ply": 20,
+     "pp": 8.9
+    },
+    {
+     "ply": 28,
+     "pp": 9.6
+    },
+    {
+     "ply": 32,
+     "pp": 8.7
+    },
+    {
+     "ply": 36,
+     "pp": 13.6
+    },
+    {
+     "ply": 48,
+     "pp": 11.4
+    },
+    {
+     "ply": 52,
+     "pp": 13.4
+    }
+   ],
+   "luck_big": [],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "7e0797d29890ae04",
+   "ai": "gen1144",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": -1,
+   "start": 57.1,
+   "luck": -55.7,
+   "human_moves": -111.8,
+   "ai_moves": 110.4,
+   "skill": -1.5,
+   "doubt": 1,
+   "turned": 0,
+   "ai_big": [
+    {
+     "ply": 40,
+     "pp": 8.5
+    },
+    {
+     "ply": 42,
+     "pp": 8.0
+    },
+    {
+     "ply": 46,
+     "pp": 8.7
+    },
+    {
+     "ply": 56,
+     "pp": 15.2
+    },
+    {
+     "ply": 66,
+     "pp": 30.6
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 49,
+     "pp": 17.8
+    },
+    {
+     "ply": 64,
+     "pp": -16.4
+    },
+    {
+     "ply": 67,
+     "pp": -16.7
+    }
+   ],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "cfcddd20324213bf",
+   "ai": "gen1144",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": 2,
+   "start": 55.3,
+   "luck": 30.2,
+   "human_moves": -134.3,
+   "ai_moves": 148.8,
+   "skill": 14.5,
+   "doubt": 6,
+   "turned": 2,
+   "ai_big": [
+    {
+     "ply": 18,
+     "pp": 11.5
+    },
+    {
+     "ply": 24,
+     "pp": 12.0
+    },
+    {
+     "ply": 26,
+     "pp": 12.8
+    },
+    {
+     "ply": 46,
+     "pp": 8.4
+    },
+    {
+     "ply": 48,
+     "pp": 12.7
+    },
+    {
+     "ply": 62,
+     "pp": 16.8
+    },
+    {
+     "ply": 70,
+     "pp": 36.8
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 49,
+     "pp": 28.0
+    },
+    {
+     "ply": 56,
+     "pp": -20.5
+    },
+    {
+     "ply": 70,
+     "pp": -18.4
+    }
+   ],
+   "peak_ai": 65.0,
+   "swings": [
+    {
+     "ply": 18,
+     "who": "ai",
+     "pp": 11.5,
+     "phase": "early",
+     "tags": [
+      "完成:道",
+      "置く:都市"
+     ]
+    },
+    {
+     "ply": 24,
+     "who": "ai",
+     "pp": 12.0,
+     "phase": "early",
+     "tags": [
+      "置く:草原"
+     ]
+    },
+    {
+     "ply": 26,
+     "who": "ai",
+     "pp": 12.8,
+     "phase": "mid",
+     "tags": [
+      "置く:修道院"
+     ]
+    },
+    {
+     "ply": 46,
+     "who": "ai",
+     "pp": 8.4,
+     "phase": "mid",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 48,
+     "who": "ai",
+     "pp": 12.7,
+     "phase": "mid",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 62,
+     "who": "ai",
+     "pp": 16.8,
+     "phase": "late",
+     "tags": [
+      "置く:草原"
+     ]
+    },
+    {
+     "ply": 70,
+     "who": "ai",
+     "pp": 36.8,
+     "phase": "late",
+     "tags": [
+      "合流:草原",
+      "見送り"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "9d628b4eb66c6b8b",
+   "ai": "gen1167",
+   "level": "standard",
+   "human_seat": 0,
+   "margin": 2,
+   "start": 59.1,
+   "luck": 54.0,
+   "human_moves": -63.6,
+   "ai_moves": 50.5,
+   "skill": -13.1,
+   "doubt": 4,
+   "turned": 3,
+   "ai_big": [
+    {
+     "ply": 10,
+     "pp": 11.2
+    },
+    {
+     "ply": 20,
+     "pp": 12.4
+    },
+    {
+     "ply": 38,
+     "pp": 8.1
+    },
+    {
+     "ply": 44,
+     "pp": 18.2
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 42,
+     "pp": -22.5
+    },
+    {
+     "ply": 59,
+     "pp": 19.9
+    },
+    {
+     "ply": 69,
+     "pp": 32.3
+    }
+   ],
+   "peak_ai": 56.8,
+   "swings": [
+    {
+     "ply": 10,
+     "who": "ai",
+     "pp": 11.2,
+     "phase": "early",
+     "tags": [
+      "置く:都市"
+     ]
+    },
+    {
+     "ply": 20,
+     "who": "ai",
+     "pp": 12.4,
+     "phase": "early",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 23,
+     "who": "human",
+     "pp": 8.0,
+     "phase": "early",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 38,
+     "who": "ai",
+     "pp": 8.1,
+     "phase": "mid",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 44,
+     "who": "ai",
+     "pp": 18.2,
+     "phase": "mid",
+     "tags": [
+      "置く:道"
+     ]
+    },
+    {
+     "ply": 69,
+     "who": "human",
+     "pp": 8.4,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "1d82c370fa70abb0",
+   "ai": "gen1167",
+   "level": "standard",
+   "human_seat": 0,
+   "margin": 10,
+   "start": 58.5,
+   "luck": 36.3,
+   "human_moves": -64.5,
+   "ai_moves": 69.7,
+   "skill": 5.2,
+   "doubt": 1,
+   "turned": 1,
+   "ai_big": [
+    {
+     "ply": 10,
+     "pp": 13.4
+    },
+    {
+     "ply": 46,
+     "pp": 8.3
+    },
+    {
+     "ply": 66,
+     "pp": 17.5
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 70,
+     "pp": 50.0
+    }
+   ],
+   "peak_ai": 96.1,
+   "swings": [
+    {
+     "ply": 10,
+     "who": "ai",
+     "pp": 13.4,
+     "phase": "early",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 46,
+     "who": "ai",
+     "pp": 8.3,
+     "phase": "mid",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 63,
+     "who": "human",
+     "pp": 10.9,
+     "phase": "late",
+     "tags": [
+      "完成:都市",
+      "置く:草原"
+     ]
+    },
+    {
+     "ply": 66,
+     "who": "ai",
+     "pp": 17.5,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "4997c9dfd7026087",
+   "ai": "gen1167",
+   "level": "standard",
+   "human_seat": 0,
+   "margin": 3,
+   "start": 57.1,
+   "luck": 19.9,
+   "human_moves": -48.3,
+   "ai_moves": 71.3,
+   "skill": 23.0,
+   "doubt": 1,
+   "turned": 0,
+   "ai_big": [
+    {
+     "ply": 30,
+     "pp": 17.3
+    },
+    {
+     "ply": 34,
+     "pp": 8.4
+    },
+    {
+     "ply": 36,
+     "pp": 14.3
+    },
+    {
+     "ply": 38,
+     "pp": 11.7
+    }
+   ],
+   "luck_big": [],
+   "peak_ai": 52.7,
+   "swings": [
+    {
+     "ply": 30,
+     "who": "ai",
+     "pp": 17.3,
+     "phase": "mid",
+     "tags": [
+      "置く:草原"
+     ]
+    },
+    {
+     "ply": 34,
+     "who": "ai",
+     "pp": 8.4,
+     "phase": "mid",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 36,
+     "who": "ai",
+     "pp": 14.3,
+     "phase": "mid",
+     "tags": [
+      "置く:都市"
+     ]
+    },
+    {
+     "ply": 38,
+     "who": "ai",
+     "pp": 11.7,
+     "phase": "mid",
+     "tags": [
+      "置く:草原"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "33977f2d026b21a3",
+   "ai": "gen1167",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": -11,
+   "start": 51.8,
+   "luck": -42.2,
+   "human_moves": -66.9,
+   "ai_moves": 57.3,
+   "skill": -9.6,
+   "doubt": 2,
+   "turned": 0,
+   "ai_big": [
+    {
+     "ply": 16,
+     "pp": 8.0
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 26,
+     "pp": -20.5
+    }
+   ],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "900735b9d974912c",
+   "ai": "gen1167",
+   "level": "standard",
+   "human_seat": 0,
+   "margin": 0,
+   "start": 57.4,
+   "luck": 138.2,
+   "human_moves": -228.7,
+   "ai_moves": 83.1,
+   "skill": -145.6,
+   "doubt": 7,
+   "turned": 5,
+   "ai_big": [
+    {
+     "ply": 18,
+     "pp": 8.8
+    },
+    {
+     "ply": 60,
+     "pp": 8.0
+    },
+    {
+     "ply": 66,
+     "pp": 14.8
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 66,
+     "pp": 20.3
+    },
+    {
+     "ply": 68,
+     "pp": 22.5
+    },
+    {
+     "ply": 70,
+     "pp": 47.8
+    }
+   ],
+   "peak_ai": 65.9,
+   "swings": [
+    {
+     "ply": 18,
+     "who": "ai",
+     "pp": 8.8,
+     "phase": "early",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 60,
+     "who": "ai",
+     "pp": 8.0,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 66,
+     "who": "ai",
+     "pp": 14.8,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "8da3a90f54547efa",
+   "ai": "gen1167",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": -10,
+   "start": 59.0,
+   "luck": 1.5,
+   "human_moves": -129.9,
+   "ai_moves": 69.5,
+   "skill": -60.5,
+   "doubt": 4,
+   "turned": 1,
+   "ai_big": [
+    {
+     "ply": 46,
+     "pp": 13.7
+    },
+    {
+     "ply": 58,
+     "pp": 10.5
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 48,
+     "pp": -26.2
+    }
+   ],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "4bfc80067b6ec60f",
+   "ai": "gen1167",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": 26,
+   "start": 52.1,
+   "luck": 24.5,
+   "human_moves": -39.4,
+   "ai_moves": 62.7,
+   "skill": 23.3,
+   "doubt": 1,
+   "turned": 0,
+   "ai_big": [
+    {
+     "ply": 22,
+     "pp": 9.3
+    },
+    {
+     "ply": 34,
+     "pp": 10.1
+    },
+    {
+     "ply": 52,
+     "pp": 8.2
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 36,
+     "pp": -16.6
+    }
+   ],
+   "peak_ai": 62.7,
+   "swings": [
+    {
+     "ply": 22,
+     "who": "ai",
+     "pp": 9.3,
+     "phase": "early",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 34,
+     "who": "ai",
+     "pp": 10.1,
+     "phase": "mid",
+     "tags": [
+      "置く:都市"
+     ]
+    },
+    {
+     "ply": 52,
+     "who": "ai",
+     "pp": 8.2,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "7ee8f53f57ef68b3",
+   "ai": "gen1167",
+   "level": "standard",
+   "human_seat": 0,
+   "margin": -27,
+   "start": 51.8,
+   "luck": -5.4,
+   "human_moves": -187.5,
+   "ai_moves": 141.1,
+   "skill": -46.4,
+   "doubt": 7,
+   "turned": 1,
+   "ai_big": [
+    {
+     "ply": 44,
+     "pp": 17.1
+    },
+    {
+     "ply": 56,
+     "pp": 16.7
+    },
+    {
+     "ply": 58,
+     "pp": 31.9
+    },
+    {
+     "ply": 60,
+     "pp": 16.7
+    },
+    {
+     "ply": 68,
+     "pp": 8.5
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 62,
+     "pp": -21.1
+    },
+    {
+     "ply": 69,
+     "pp": 20.1
+    }
+   ],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "c7dfce70e565e08a",
+   "ai": "gen1198",
+   "level": "standard",
+   "human_seat": 0,
+   "margin": 25,
+   "start": 57.4,
+   "luck": 25.5,
+   "human_moves": -49.2,
+   "ai_moves": 66.3,
+   "skill": 17.1,
+   "doubt": 1,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [],
+   "peak_ai": 41.9,
+   "swings": []
+  },
+  {
+   "gid": "2b083444bb2e5716",
+   "ai": "gen1198",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": -9,
+   "start": 60.3,
+   "luck": 27.7,
+   "human_moves": -92.8,
+   "ai_moves": 4.8,
+   "skill": -88.0,
+   "doubt": 4,
+   "turned": 1,
+   "ai_big": [],
+   "luck_big": [],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "c64472c2eb9e1cb9",
+   "ai": "gen1198",
+   "level": "standard",
+   "human_seat": 0,
+   "margin": 31,
+   "start": 57.4,
+   "luck": 48.9,
+   "human_moves": -28.5,
+   "ai_moves": 22.3,
+   "skill": -6.2,
+   "doubt": 0,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [],
+   "peak_ai": 47.6,
+   "swings": []
+  },
+  {
+   "gid": "ccd43b43b3e97134",
+   "ai": "gen1244",
+   "level": "standard",
+   "human_seat": 0,
+   "margin": -5,
+   "start": 51.8,
+   "luck": 29.8,
+   "human_moves": -153.4,
+   "ai_moves": 71.8,
+   "skill": -81.6,
+   "doubt": 7,
+   "turned": 0,
+   "ai_big": [
+    {
+     "ply": 16,
+     "pp": 8.9
+    },
+    {
+     "ply": 34,
+     "pp": 12.4
+    },
+    {
+     "ply": 52,
+     "pp": 9.9
+    },
+    {
+     "ply": 56,
+     "pp": 9.6
+    },
+    {
+     "ply": 60,
+     "pp": 13.0
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 51,
+     "pp": 16.0
+    },
+    {
+     "ply": 69,
+     "pp": 25.3
+    }
+   ],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "1bafa85f05023b38",
+   "ai": "gen1244",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": 21,
+   "start": 59.1,
+   "luck": 18.8,
+   "human_moves": -132.0,
+   "ai_moves": 154.1,
+   "skill": 22.1,
+   "doubt": 5,
+   "turned": 4,
+   "ai_big": [
+    {
+     "ply": 24,
+     "pp": 13.6
+    },
+    {
+     "ply": 28,
+     "pp": 15.9
+    },
+    {
+     "ply": 30,
+     "pp": 12.6
+    },
+    {
+     "ply": 50,
+     "pp": 17.4
+    },
+    {
+     "ply": 56,
+     "pp": 13.6
+    },
+    {
+     "ply": 58,
+     "pp": 8.6
+    },
+    {
+     "ply": 62,
+     "pp": 8.1
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 68,
+     "pp": 17.5
+    }
+   ],
+   "peak_ai": 49.5,
+   "swings": [
+    {
+     "ply": 24,
+     "who": "ai",
+     "pp": 13.6,
+     "phase": "early",
+     "tags": [
+      "置く:都市"
+     ]
+    },
+    {
+     "ply": 28,
+     "who": "ai",
+     "pp": 15.9,
+     "phase": "mid",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 30,
+     "who": "ai",
+     "pp": 12.6,
+     "phase": "mid",
+     "tags": [
+      "合流:草原",
+      "置く:道"
+     ]
+    },
+    {
+     "ply": 50,
+     "who": "ai",
+     "pp": 17.4,
+     "phase": "late",
+     "tags": [
+      "合流:草原",
+      "見送り"
+     ]
+    },
+    {
+     "ply": 56,
+     "who": "ai",
+     "pp": 13.6,
+     "phase": "late",
+     "tags": [
+      "合流:草原",
+      "置く:草原"
+     ]
+    },
+    {
+     "ply": 58,
+     "who": "ai",
+     "pp": 8.6,
+     "phase": "late",
+     "tags": [
+      "合流:草原",
+      "見送り"
+     ]
+    },
+    {
+     "ply": 62,
+     "who": "ai",
+     "pp": 8.1,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "e99356df09c6795f",
+   "ai": "gen1244",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": 0,
+   "start": 59.0,
+   "luck": 22.7,
+   "human_moves": -137.2,
+   "ai_moves": 105.5,
+   "skill": -31.7,
+   "doubt": 5,
+   "turned": 1,
+   "ai_big": [
+    {
+     "ply": 36,
+     "pp": 8.4
+    },
+    {
+     "ply": 52,
+     "pp": 8.4
+    },
+    {
+     "ply": 56,
+     "pp": 19.5
+    },
+    {
+     "ply": 60,
+     "pp": 9.1
+    },
+    {
+     "ply": 64,
+     "pp": 8.3
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 34,
+     "pp": -15.3
+    }
+   ],
+   "peak_ai": 83.7,
+   "swings": [
+    {
+     "ply": 36,
+     "who": "ai",
+     "pp": 8.4,
+     "phase": "mid",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 52,
+     "who": "ai",
+     "pp": 8.4,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 56,
+     "who": "ai",
+     "pp": 19.5,
+     "phase": "late",
+     "tags": [
+      "置く:道"
+     ]
+    },
+    {
+     "ply": 60,
+     "who": "ai",
+     "pp": 9.1,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 64,
+     "who": "ai",
+     "pp": 8.3,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "19abf9ba5218c1c2",
+   "ai": "gen1244",
+   "level": "strong",
+   "human_seat": 1,
+   "margin": -26,
+   "start": 41.0,
+   "luck": -47.3,
+   "human_moves": -61.3,
+   "ai_moves": 67.6,
+   "skill": 6.3,
+   "doubt": 2,
+   "turned": 0,
+   "ai_big": [
+    {
+     "ply": 45,
+     "pp": 9.1
+    },
+    {
+     "ply": 47,
+     "pp": 8.9
+    },
+    {
+     "ply": 53,
+     "pp": 10.0
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 59,
+     "pp": -17.8
+    }
+   ],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "73e8a27f9edd23a0",
+   "ai": "gen1261",
+   "level": "strong",
+   "human_seat": 1,
+   "margin": -24,
+   "start": 41.0,
+   "luck": -21.1,
+   "human_moves": -64.2,
+   "ai_moves": 44.3,
+   "skill": -19.9,
+   "doubt": 2,
+   "turned": 0,
+   "ai_big": [
+    {
+     "ply": 29,
+     "pp": 9.3
+    }
+   ],
+   "luck_big": [],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "96f66afcaaf8c96b",
+   "ai": "gen1261",
+   "level": "standard",
+   "human_seat": 0,
+   "margin": 1,
+   "start": 57.4,
+   "luck": 33.5,
+   "human_moves": -76.0,
+   "ai_moves": 85.1,
+   "skill": 9.1,
+   "doubt": 2,
+   "turned": 0,
+   "ai_big": [
+    {
+     "ply": 70,
+     "pp": 60.0
+    }
+   ],
+   "luck_big": [],
+   "peak_ai": 60.5,
+   "swings": [
+    {
+     "ply": 70,
+     "who": "ai",
+     "pp": 60.0,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "d64a5e363407e3d2",
+   "ai": "gen1304",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": -1,
+   "start": 59.2,
+   "luck": 30.0,
+   "human_moves": -167.4,
+   "ai_moves": 78.3,
+   "skill": -89.1,
+   "doubt": 5,
+   "turned": 1,
+   "ai_big": [
+    {
+     "ply": 44,
+     "pp": 9.2
+    },
+    {
+     "ply": 50,
+     "pp": 8.9
+    },
+    {
+     "ply": 54,
+     "pp": 8.5
+    },
+    {
+     "ply": 58,
+     "pp": 10.1
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 43,
+     "pp": 18.8
+    },
+    {
+     "ply": 66,
+     "pp": -17.2
+    }
+   ],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "d2ff9b0a29fa0009",
+   "ai": "gen1304",
+   "level": "strong",
+   "human_seat": 1,
+   "margin": 3,
+   "start": 40.9,
+   "luck": 45.9,
+   "human_moves": -200.7,
+   "ai_moves": 213.9,
+   "skill": 13.2,
+   "doubt": 8,
+   "turned": 1,
+   "ai_big": [
+    {
+     "ply": 27,
+     "pp": 15.6
+    },
+    {
+     "ply": 37,
+     "pp": 14.7
+    },
+    {
+     "ply": 47,
+     "pp": 26.4
+    },
+    {
+     "ply": 51,
+     "pp": 15.3
+    },
+    {
+     "ply": 53,
+     "pp": 8.3
+    },
+    {
+     "ply": 55,
+     "pp": 11.2
+    },
+    {
+     "ply": 57,
+     "pp": 10.1
+    },
+    {
+     "ply": 59,
+     "pp": 10.4
+    },
+    {
+     "ply": 61,
+     "pp": 10.1
+    },
+    {
+     "ply": 63,
+     "pp": 17.2
+    },
+    {
+     "ply": 65,
+     "pp": 10.0
+    },
+    {
+     "ply": 69,
+     "pp": 12.9
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 25,
+     "pp": -27.8
+    },
+    {
+     "ply": 48,
+     "pp": 20.8
+    },
+    {
+     "ply": 61,
+     "pp": -21.7
+    },
+    {
+     "ply": 65,
+     "pp": 19.4
+    },
+    {
+     "ply": 66,
+     "pp": -17.9
+    },
+    {
+     "ply": 70,
+     "pp": 49.8
+    }
+   ],
+   "peak_ai": 75.0,
+   "swings": [
+    {
+     "ply": 27,
+     "who": "ai",
+     "pp": 15.6,
+     "phase": "mid",
+     "tags": [
+      "置く:都市"
+     ]
+    },
+    {
+     "ply": 37,
+     "who": "ai",
+     "pp": 14.7,
+     "phase": "mid",
+     "tags": [
+      "置く:道"
+     ]
+    },
+    {
+     "ply": 47,
+     "who": "ai",
+     "pp": 26.4,
+     "phase": "mid",
+     "tags": [
+      "置く:草原"
+     ]
+    },
+    {
+     "ply": 51,
+     "who": "ai",
+     "pp": 15.3,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 53,
+     "who": "ai",
+     "pp": 8.3,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 55,
+     "who": "ai",
+     "pp": 11.2,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 57,
+     "who": "ai",
+     "pp": 10.1,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 59,
+     "who": "ai",
+     "pp": 10.4,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 61,
+     "who": "ai",
+     "pp": 10.1,
+     "phase": "late",
+     "tags": [
+      "完成:道",
+      "見送り"
+     ]
+    },
+    {
+     "ply": 63,
+     "who": "ai",
+     "pp": 17.2,
+     "phase": "late",
+     "tags": [
+      "完成:都市",
+      "置く:都市"
+     ]
+    },
+    {
+     "ply": 65,
+     "who": "ai",
+     "pp": 10.0,
+     "phase": "late",
+     "tags": [
+      "完成:道",
+      "置く:道"
+     ]
+    },
+    {
+     "ply": 69,
+     "who": "ai",
+     "pp": 12.9,
+     "phase": "late",
+     "tags": [
+      "置く:草原"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "037a4d0b573c2687",
+   "ai": "gen1304",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": 2,
+   "start": 51.7,
+   "luck": 43.3,
+   "human_moves": -70.5,
+   "ai_moves": 75.6,
+   "skill": 5.0,
+   "doubt": 5,
+   "turned": 3,
+   "ai_big": [
+    {
+     "ply": 34,
+     "pp": 9.5
+    },
+    {
+     "ply": 52,
+     "pp": 8.3
+    },
+    {
+     "ply": 56,
+     "pp": 11.4
+    },
+    {
+     "ply": 60,
+     "pp": 17.2
+    },
+    {
+     "ply": 62,
+     "pp": 9.9
+    },
+    {
+     "ply": 64,
+     "pp": 10.0
+    }
+   ],
+   "luck_big": [],
+   "peak_ai": 94.1,
+   "swings": [
+    {
+     "ply": 34,
+     "who": "ai",
+     "pp": 9.5,
+     "phase": "mid",
+     "tags": [
+      "合流:草原",
+      "置く:道"
+     ]
+    },
+    {
+     "ply": 52,
+     "who": "ai",
+     "pp": 8.3,
+     "phase": "late",
+     "tags": [
+      "完成:道",
+      "置く:道"
+     ]
+    },
+    {
+     "ply": 56,
+     "who": "ai",
+     "pp": 11.4,
+     "phase": "late",
+     "tags": [
+      "置く:都市"
+     ]
+    },
+    {
+     "ply": 60,
+     "who": "ai",
+     "pp": 17.2,
+     "phase": "late",
+     "tags": [
+      "合流:都市",
+      "見送り"
+     ]
+    },
+    {
+     "ply": 62,
+     "who": "ai",
+     "pp": 9.9,
+     "phase": "late",
+     "tags": [
+      "合流:都市",
+      "見送り"
+     ]
+    },
+    {
+     "ply": 64,
+     "who": "ai",
+     "pp": 10.0,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 65,
+     "who": "human",
+     "pp": 20.8,
+     "phase": "late",
+     "tags": [
+      "置く:草原"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "cb7c9740a2859648",
+   "ai": "gen1304",
+   "level": "strong",
+   "human_seat": 1,
+   "margin": -21,
+   "start": 48.3,
+   "luck": -12.9,
+   "human_moves": -91.7,
+   "ai_moves": 56.3,
+   "skill": -35.4,
+   "doubt": 5,
+   "turned": 1,
+   "ai_big": [
+    {
+     "ply": 51,
+     "pp": 10.7
+    },
+    {
+     "ply": 53,
+     "pp": 8.4
+    }
+   ],
+   "luck_big": [],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "632c173213ef1861",
+   "ai": "gen1373",
+   "level": "strong",
+   "human_seat": 1,
+   "margin": -26,
+   "start": 47.9,
+   "luck": -1.5,
+   "human_moves": -97.2,
+   "ai_moves": 50.9,
+   "skill": -46.4,
+   "doubt": 3,
+   "turned": 0,
+   "ai_big": [
+    {
+     "ply": 17,
+     "pp": 8.3
+    },
+    {
+     "ply": 41,
+     "pp": 19.6
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 47,
+     "pp": -23.9
+    }
+   ],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "27d29bd7418146af",
+   "ai": "gen1373",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": -28,
+   "start": 51.8,
+   "luck": -34.5,
+   "human_moves": -68.9,
+   "ai_moves": 51.6,
+   "skill": -17.2,
+   "doubt": 2,
+   "turned": 0,
+   "ai_big": [
+    {
+     "ply": 32,
+     "pp": 10.0
+    }
+   ],
+   "luck_big": [],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "95329c3118bae515",
+   "ai": "gen1373",
+   "level": "strong",
+   "human_seat": 1,
+   "margin": 3,
+   "start": 44.7,
+   "luck": 37.3,
+   "human_moves": -84.3,
+   "ai_moves": 102.4,
+   "skill": 18.1,
+   "doubt": 4,
+   "turned": 2,
+   "ai_big": [
+    {
+     "ply": 39,
+     "pp": 10.7
+    },
+    {
+     "ply": 41,
+     "pp": 8.9
+    },
+    {
+     "ply": 55,
+     "pp": 9.3
+    },
+    {
+     "ply": 59,
+     "pp": 16.5
+    },
+    {
+     "ply": 61,
+     "pp": 13.6
+    },
+    {
+     "ply": 63,
+     "pp": 18.1
+    },
+    {
+     "ply": 65,
+     "pp": 11.9
+    }
+   ],
+   "luck_big": [],
+   "peak_ai": 91.3,
+   "swings": [
+    {
+     "ply": 39,
+     "who": "ai",
+     "pp": 10.7,
+     "phase": "mid",
+     "tags": [
+      "置く:修道院"
+     ]
+    },
+    {
+     "ply": 41,
+     "who": "ai",
+     "pp": 8.9,
+     "phase": "mid",
+     "tags": [
+      "合流:草原",
+      "見送り"
+     ]
+    },
+    {
+     "ply": 55,
+     "who": "ai",
+     "pp": 9.3,
+     "phase": "late",
+     "tags": [
+      "合流:草原",
+      "見送り"
+     ]
+    },
+    {
+     "ply": 59,
+     "who": "ai",
+     "pp": 16.5,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 61,
+     "who": "ai",
+     "pp": 13.6,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 63,
+     "who": "ai",
+     "pp": 18.1,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 65,
+     "who": "ai",
+     "pp": 11.9,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 66,
+     "who": "human",
+     "pp": 16.3,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "1f89547d5e864e95",
+   "ai": "gen1373",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": -4,
+   "start": 57.1,
+   "luck": 93.5,
+   "human_moves": -201.8,
+   "ai_moves": 51.1,
+   "skill": -150.6,
+   "doubt": 7,
+   "turned": 3,
+   "ai_big": [
+    {
+     "ply": 60,
+     "pp": 11.6
+    },
+    {
+     "ply": 62,
+     "pp": 16.5
+    },
+    {
+     "ply": 66,
+     "pp": 25.0
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 39,
+     "pp": 19.2
+    },
+    {
+     "ply": 66,
+     "pp": -22.6
+    },
+    {
+     "ply": 67,
+     "pp": 21.2
+    },
+    {
+     "ply": 68,
+     "pp": 16.7
+    },
+    {
+     "ply": 69,
+     "pp": -17.1
+    },
+    {
+     "ply": 70,
+     "pp": 49.9
+    }
+   ],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "f1f59bd32b89f4a1",
+   "ai": "gen1373",
+   "level": "strong",
+   "human_seat": 1,
+   "margin": -20,
+   "start": 47.9,
+   "luck": -65.2,
+   "human_moves": -98.0,
+   "ai_moves": 115.3,
+   "skill": 17.3,
+   "doubt": 5,
+   "turned": 0,
+   "ai_big": [
+    {
+     "ply": 11,
+     "pp": 12.4
+    },
+    {
+     "ply": 15,
+     "pp": 12.8
+    },
+    {
+     "ply": 37,
+     "pp": 8.4
+    },
+    {
+     "ply": 47,
+     "pp": 22.2
+    },
+    {
+     "ply": 55,
+     "pp": 14.9
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 15,
+     "pp": -16.2
+    },
+    {
+     "ply": 51,
+     "pp": -17.2
+    },
+    {
+     "ply": 57,
+     "pp": -24.2
+    }
+   ],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "03683922f695f6a6",
+   "ai": "gen1373",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": -9,
+   "start": 52.8,
+   "luck": -35.1,
+   "human_moves": -90.8,
+   "ai_moves": 73.1,
+   "skill": -17.7,
+   "doubt": 4,
+   "turned": 1,
+   "ai_big": [
+    {
+     "ply": 30,
+     "pp": 11.2
+    },
+    {
+     "ply": 58,
+     "pp": 25.2
+    },
+    {
+     "ply": 60,
+     "pp": 15.8
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 36,
+     "pp": -20.9
+    }
+   ],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "7c4c154b2b98d2e2",
+   "ai": "gen1373",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": 22,
+   "start": 51.8,
+   "luck": 84.1,
+   "human_moves": -90.4,
+   "ai_moves": 54.5,
+   "skill": -35.9,
+   "doubt": 3,
+   "turned": 1,
+   "ai_big": [
+    {
+     "ply": 44,
+     "pp": 9.2
+    },
+    {
+     "ply": 60,
+     "pp": 10.4
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 67,
+     "pp": 32.8
+    }
+   ],
+   "peak_ai": 46.9,
+   "swings": [
+    {
+     "ply": 44,
+     "who": "ai",
+     "pp": 9.2,
+     "phase": "mid",
+     "tags": [
+      "置く:修道院"
+     ]
+    },
+    {
+     "ply": 60,
+     "who": "ai",
+     "pp": 10.4,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "edb873b044d08615",
+   "ai": "gen1373",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": 34,
+   "start": 57.4,
+   "luck": 10.6,
+   "human_moves": -11.9,
+   "ai_moves": 44.0,
+   "skill": 32.1,
+   "doubt": 0,
+   "turned": 0,
+   "ai_big": [
+    {
+     "ply": 46,
+     "pp": 8.5
+    }
+   ],
+   "luck_big": [],
+   "peak_ai": 41.9,
+   "swings": [
+    {
+     "ply": 46,
+     "who": "ai",
+     "pp": 8.5,
+     "phase": "mid",
+     "tags": [
+      "見送り"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "7c382c433a6e4464",
+   "ai": "gen1373",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": -31,
+   "start": 60.9,
+   "luck": -24.7,
+   "human_moves": -145.1,
+   "ai_moves": 108.9,
+   "skill": -36.1,
+   "doubt": 7,
+   "turned": 1,
+   "ai_big": [
+    {
+     "ply": 48,
+     "pp": 15.3
+    },
+    {
+     "ply": 54,
+     "pp": 13.8
+    }
+   ],
+   "luck_big": [],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "e6bf0a8b5417d8db",
+   "ai": "gen1373",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": 22,
+   "start": 51.8,
+   "luck": 44.3,
+   "human_moves": -64.6,
+   "ai_moves": 68.5,
+   "skill": 4.0,
+   "doubt": 1,
+   "turned": 0,
+   "ai_big": [
+    {
+     "ply": 32,
+     "pp": 12.3
+    },
+    {
+     "ply": 42,
+     "pp": 9.1
+    },
+    {
+     "ply": 44,
+     "pp": 16.9
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 43,
+     "pp": 16.3
+    }
+   ],
+   "peak_ai": 77.0,
+   "swings": [
+    {
+     "ply": 32,
+     "who": "ai",
+     "pp": 12.3,
+     "phase": "mid",
+     "tags": [
+      "置く:草原"
+     ]
+    },
+    {
+     "ply": 42,
+     "who": "ai",
+     "pp": 9.1,
+     "phase": "mid",
+     "tags": [
+      "置く:道"
+     ]
+    },
+    {
+     "ply": 44,
+     "who": "ai",
+     "pp": 16.9,
+     "phase": "mid",
+     "tags": [
+      "置く:草原"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "09d93fc4b28d5188",
+   "ai": "gen1373",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": 20,
+   "start": 52.1,
+   "luck": 1.5,
+   "human_moves": 2.2,
+   "ai_moves": 44.1,
+   "skill": 46.4,
+   "doubt": 0,
+   "turned": 0,
+   "ai_big": [
+    {
+     "ply": 38,
+     "pp": 9.3
+    },
+    {
+     "ply": 48,
+     "pp": 10.6
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 59,
+     "pp": 15.7
+    }
+   ],
+   "peak_ai": 69.1,
+   "swings": [
+    {
+     "ply": 38,
+     "who": "ai",
+     "pp": 9.3,
+     "phase": "mid",
+     "tags": [
+      "置く:草原"
+     ]
+    },
+    {
+     "ply": 48,
+     "who": "ai",
+     "pp": 10.6,
+     "phase": "mid",
+     "tags": [
+      "置く:都市"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "0165c01d0938654d",
+   "ai": "gen1420",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": 14,
+   "start": 52.1,
+   "luck": 39.1,
+   "human_moves": -57.3,
+   "ai_moves": 66.1,
+   "skill": 8.8,
+   "doubt": 2,
+   "turned": 1,
+   "ai_big": [
+    {
+     "ply": 18,
+     "pp": 9.5
+    },
+    {
+     "ply": 44,
+     "pp": 14.1
+    }
+   ],
+   "luck_big": [],
+   "peak_ai": 59.5,
+   "swings": [
+    {
+     "ply": 18,
+     "who": "ai",
+     "pp": 9.5,
+     "phase": "early",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 44,
+     "who": "ai",
+     "pp": 14.1,
+     "phase": "mid",
+     "tags": [
+      "置く:都市"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "32fb2c411b1b4b08",
+   "ai": "gen1420",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": -20,
+   "start": 55.3,
+   "luck": 8.4,
+   "human_moves": -134.9,
+   "ai_moves": 71.2,
+   "skill": -63.7,
+   "doubt": 6,
+   "turned": 3,
+   "ai_big": [
+    {
+     "ply": 56,
+     "pp": 8.1
+    },
+    {
+     "ply": 62,
+     "pp": 18.3
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 70,
+     "pp": -25.0
+    }
+   ],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "4f04a5b4670118e1",
+   "ai": "gen1420",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": -1,
+   "start": 59.1,
+   "luck": 23.2,
+   "human_moves": -143.3,
+   "ai_moves": 61.0,
+   "skill": -82.3,
+   "doubt": 7,
+   "turned": 1,
+   "ai_big": [
+    {
+     "ply": 58,
+     "pp": 14.1
+    },
+    {
+     "ply": 68,
+     "pp": 18.5
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 56,
+     "pp": -27.3
+    },
+    {
+     "ply": 66,
+     "pp": -18.2
+    },
+    {
+     "ply": 69,
+     "pp": 16.0
+    }
+   ],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "e732173ed824387c",
+   "ai": "gen1420",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": 3,
+   "start": 57.6,
+   "luck": 38.6,
+   "human_moves": -39.3,
+   "ai_moves": 43.0,
+   "skill": 3.7,
+   "doubt": 1,
+   "turned": 1,
+   "ai_big": [],
+   "luck_big": [
+    {
+     "ply": 57,
+     "pp": 25.7
+    }
+   ],
+   "peak_ai": 72.3,
+   "swings": []
+  },
+  {
+   "gid": "59928f9a083d1f15",
+   "ai": "gen1420",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": 15,
+   "start": 60.3,
+   "luck": 6.8,
+   "human_moves": -25.0,
+   "ai_moves": 57.9,
+   "skill": 33.0,
+   "doubt": 0,
+   "turned": 0,
+   "ai_big": [
+    {
+     "ply": 38,
+     "pp": 17.4
+    },
+    {
+     "ply": 58,
+     "pp": 8.5
+    }
+   ],
+   "luck_big": [],
+   "peak_ai": 41.2,
+   "swings": [
+    {
+     "ply": 38,
+     "who": "ai",
+     "pp": 17.4,
+     "phase": "mid",
+     "tags": [
+      "合流:都市",
+      "見送り"
+     ]
+    },
+    {
+     "ply": 58,
+     "who": "ai",
+     "pp": 8.5,
+     "phase": "late",
+     "tags": [
+      "合流:草原",
+      "置く:草原"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "08250780c06acce9",
+   "ai": "gen1420",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": -23,
+   "start": 55.0,
+   "luck": -33.2,
+   "human_moves": -103.6,
+   "ai_moves": 81.8,
+   "skill": -21.8,
+   "doubt": 6,
+   "turned": 0,
+   "ai_big": [
+    {
+     "ply": 48,
+     "pp": 8.1
+    },
+    {
+     "ply": 50,
+     "pp": 11.5
+    },
+    {
+     "ply": 58,
+     "pp": 11.6
+    },
+    {
+     "ply": 60,
+     "pp": 9.7
+    },
+    {
+     "ply": 62,
+     "pp": 8.1
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 46,
+     "pp": -20.9
+    },
+    {
+     "ply": 51,
+     "pp": 16.3
+    },
+    {
+     "ply": 54,
+     "pp": -25.4
+    },
+    {
+     "ply": 64,
+     "pp": -24.3
+    }
+   ],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "5cf9a60e85d382d7",
+   "ai": "gen1420",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": 13,
+   "start": 52.1,
+   "luck": -17.3,
+   "human_moves": -48.3,
+   "ai_moves": 113.5,
+   "skill": 65.2,
+   "doubt": 1,
+   "turned": 0,
+   "ai_big": [
+    {
+     "ply": 58,
+     "pp": 15.1
+    },
+    {
+     "ply": 60,
+     "pp": 12.8
+    },
+    {
+     "ply": 68,
+     "pp": 37.1
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 69,
+     "pp": 30.8
+    }
+   ],
+   "peak_ai": 95.9,
+   "swings": [
+    {
+     "ply": 58,
+     "who": "ai",
+     "pp": 15.1,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 60,
+     "who": "ai",
+     "pp": 12.8,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 67,
+     "who": "human",
+     "pp": 11.1,
+     "phase": "late",
+     "tags": [
+      "合流:草原",
+      "見送り"
+     ]
+    },
+    {
+     "ply": 68,
+     "who": "ai",
+     "pp": 37.1,
+     "phase": "late",
+     "tags": [
+      "合流:草原",
+      "完成:都市",
+      "置く:都市"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "9af31731637cf079",
+   "ai": "gen1518",
+   "level": "strong",
+   "human_seat": 1,
+   "margin": -13,
+   "start": 41.0,
+   "luck": -6.1,
+   "human_moves": -64.2,
+   "ai_moves": 29.2,
+   "skill": -34.9,
+   "doubt": 3,
+   "turned": 0,
+   "ai_big": [
+    {
+     "ply": 21,
+     "pp": 13.3
+    },
+    {
+     "ply": 65,
+     "pp": 9.0
+    }
+   ],
+   "luck_big": [],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "8fbb54b961e459cc",
+   "ai": "gen1518",
+   "level": "strong",
+   "human_seat": 1,
+   "margin": 3,
+   "start": 48.2,
+   "luck": 32.9,
+   "human_moves": -82.8,
+   "ai_moves": 101.7,
+   "skill": 18.9,
+   "doubt": 4,
+   "turned": 1,
+   "ai_big": [
+    {
+     "ply": 53,
+     "pp": 10.0
+    },
+    {
+     "ply": 59,
+     "pp": 26.2
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 63,
+     "pp": -27.1
+    },
+    {
+     "ply": 68,
+     "pp": 18.5
+    }
+   ],
+   "peak_ai": 53.1,
+   "swings": [
+    {
+     "ply": 53,
+     "who": "ai",
+     "pp": 10.0,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 59,
+     "who": "ai",
+     "pp": 26.2,
+     "phase": "late",
+     "tags": [
+      "置く:草原"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "826557914fd8792e",
+   "ai": "gen1518",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": 14,
+   "start": 51.8,
+   "luck": 38.8,
+   "human_moves": -55.3,
+   "ai_moves": 64.7,
+   "skill": 9.4,
+   "doubt": 0,
+   "turned": 0,
+   "ai_big": [
+    {
+     "ply": 28,
+     "pp": 9.8
+    },
+    {
+     "ply": 54,
+     "pp": 11.1
+    }
+   ],
+   "luck_big": [],
+   "peak_ai": 46.9,
+   "swings": [
+    {
+     "ply": 28,
+     "who": "ai",
+     "pp": 9.8,
+     "phase": "mid",
+     "tags": [
+      "置く:都市"
+     ]
+    },
+    {
+     "ply": 54,
+     "who": "ai",
+     "pp": 11.1,
+     "phase": "late",
+     "tags": [
+      "完成:都市",
+      "見送り"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "4c46bed4fe59d994",
+   "ai": "gen1518",
+   "level": "strong",
+   "human_seat": 1,
+   "margin": -17,
+   "start": 42.4,
+   "luck": -13.0,
+   "human_moves": -117.9,
+   "ai_moves": 88.5,
+   "skill": -29.4,
+   "doubt": 4,
+   "turned": 0,
+   "ai_big": [
+    {
+     "ply": 33,
+     "pp": 10.5
+    },
+    {
+     "ply": 47,
+     "pp": 8.9
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 46,
+     "pp": 17.9
+    },
+    {
+     "ply": 51,
+     "pp": -15.8
+    }
+   ],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "3f438f0c9c4e9c85",
+   "ai": "gen1518",
+   "level": "strong",
+   "human_seat": 1,
+   "margin": -22,
+   "start": 40.9,
+   "luck": -22.8,
+   "human_moves": -80.9,
+   "ai_moves": 62.8,
+   "skill": -18.1,
+   "doubt": 2,
+   "turned": 0,
+   "ai_big": [
+    {
+     "ply": 33,
+     "pp": 16.4
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 35,
+     "pp": -21.2
+    }
+   ],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "0fcb0ee9cb9b1b24",
+   "ai": "gen1518",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": -28,
+   "start": 57.4,
+   "luck": 51.2,
+   "human_moves": -149.6,
+   "ai_moves": 41.0,
+   "skill": -108.6,
+   "doubt": 6,
+   "turned": 1,
+   "ai_big": [
+    {
+     "ply": 14,
+     "pp": 9.1
+    },
+    {
+     "ply": 54,
+     "pp": 16.8
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 25,
+     "pp": 28.9
+    },
+    {
+     "ply": 49,
+     "pp": 15.5
+    },
+    {
+     "ply": 58,
+     "pp": 15.6
+    }
+   ],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "342d384663701000",
+   "ai": "gen1518",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": -13,
+   "start": 52.1,
+   "luck": -7.9,
+   "human_moves": -40.6,
+   "ai_moves": -3.6,
+   "skill": -44.2,
+   "doubt": 3,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [
+    {
+     "ply": 44,
+     "pp": -16.5
+    }
+   ],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "a6f00982c2ba1838",
+   "ai": "gen1726",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": 27,
+   "start": 59.0,
+   "luck": 20.0,
+   "human_moves": -23.9,
+   "ai_moves": 44.9,
+   "skill": 21.1,
+   "doubt": 0,
+   "turned": 0,
+   "ai_big": [
+    {
+     "ply": 28,
+     "pp": 8.5
+    }
+   ],
+   "luck_big": [],
+   "peak_ai": 38.5,
+   "swings": [
+    {
+     "ply": 28,
+     "who": "ai",
+     "pp": 8.5,
+     "phase": "mid",
+     "tags": [
+      "置く:都市"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "e455970268666f51",
+   "ai": "gen1726",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": 1,
+   "start": 56.4,
+   "luck": 20.9,
+   "human_moves": -74.3,
+   "ai_moves": 97.0,
+   "skill": 22.7,
+   "doubt": 2,
+   "turned": 1,
+   "ai_big": [
+    {
+     "ply": 52,
+     "pp": 11.1
+    },
+    {
+     "ply": 56,
+     "pp": 25.6
+    },
+    {
+     "ply": 70,
+     "pp": 41.1
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 67,
+     "pp": 47.1
+    },
+    {
+     "ply": 70,
+     "pp": -17.4
+    }
+   ],
+   "peak_ai": 82.7,
+   "swings": [
+    {
+     "ply": 52,
+     "who": "ai",
+     "pp": 11.1,
+     "phase": "late",
+     "tags": [
+      "合流:都市",
+      "置く:草原"
+     ]
+    },
+    {
+     "ply": 56,
+     "who": "ai",
+     "pp": 25.6,
+     "phase": "late",
+     "tags": [
+      "置く:都市"
+     ]
+    },
+    {
+     "ply": 70,
+     "who": "ai",
+     "pp": 41.1,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "d58c14a0f7eea080",
+   "ai": "gen1726",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": 9,
+   "start": 62.4,
+   "luck": 82.2,
+   "human_moves": -75.0,
+   "ai_moves": 30.3,
+   "skill": -44.7,
+   "doubt": 6,
+   "turned": 2,
+   "ai_big": [
+    {
+     "ply": 58,
+     "pp": 45.0
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 52,
+     "pp": -21.4
+    },
+    {
+     "ply": 65,
+     "pp": 28.8
+    }
+   ],
+   "peak_ai": 74.6,
+   "swings": [
+    {
+     "ply": 58,
+     "who": "ai",
+     "pp": 45.0,
+     "phase": "late",
+     "tags": [
+      "合流:草原",
+      "合流:草原",
+      "置く:道"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "6f3d15c76a45fb68",
+   "ai": "gen1726",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": 10,
+   "start": 55.0,
+   "luck": 30.6,
+   "human_moves": -23.8,
+   "ai_moves": 38.1,
+   "skill": 14.3,
+   "doubt": 1,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [],
+   "peak_ai": 44.2,
+   "swings": []
+  },
+  {
+   "gid": "734bb78f19e76332",
+   "ai": "e9-h384-060000",
+   "level": "deep",
+   "human_seat": 0,
+   "margin": -14,
+   "start": 58.5,
+   "luck": -30.9,
+   "human_moves": -0.3,
+   "ai_moves": -27.3,
+   "skill": -27.6,
+   "doubt": 0,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "bbd04158686ac8e9",
+   "ai": "gen1726",
+   "level": "strong",
+   "human_seat": 1,
+   "margin": 35,
+   "start": 42.5,
+   "luck": 22.0,
+   "human_moves": -3.2,
+   "ai_moves": 38.7,
+   "skill": 35.5,
+   "doubt": 0,
+   "turned": 0,
+   "ai_big": [
+    {
+     "ply": 23,
+     "pp": 9.2
+    }
+   ],
+   "luck_big": [],
+   "peak_ai": 59.6,
+   "swings": [
+    {
+     "ply": 23,
+     "who": "ai",
+     "pp": 9.2,
+     "phase": "early",
+     "tags": [
+      "置く:草原"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "26c336401a239483",
+   "ai": "e9-h384-060000",
+   "level": "deep",
+   "human_seat": 0,
+   "margin": -4,
+   "start": 56.4,
+   "luck": 5.5,
+   "human_moves": -43.6,
+   "ai_moves": -18.3,
+   "skill": -61.9,
+   "doubt": 2,
+   "turned": 0,
+   "ai_big": [
+    {
+     "ply": 60,
+     "pp": 16.0
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 37,
+     "pp": 22.8
+    },
+    {
+     "ply": 59,
+     "pp": 15.2
+    }
+   ],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "c52b0064f931d06a",
+   "ai": "e9-h384-060000",
+   "level": "deep",
+   "human_seat": 1,
+   "margin": -4,
+   "start": 42.9,
+   "luck": 4.0,
+   "human_moves": -22.5,
+   "ai_moves": -24.4,
+   "skill": -46.9,
+   "doubt": 0,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "4ad91e28501b7d64",
+   "ai": "e9-h384-060000",
+   "level": "deep",
+   "human_seat": 1,
+   "margin": -17,
+   "start": 44.7,
+   "luck": -11.5,
+   "human_moves": -37.5,
+   "ai_moves": 4.3,
+   "skill": -33.2,
+   "doubt": 0,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "43888ff281045125",
+   "ai": "e9-h384-060000",
+   "level": "deep",
+   "human_seat": 1,
+   "margin": -36,
+   "start": 39.3,
+   "luck": 16.0,
+   "human_moves": -40.7,
+   "ai_moves": -14.6,
+   "skill": -55.4,
+   "doubt": 2,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [
+    {
+     "ply": 17,
+     "pp": -15.2
+    }
+   ],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "92428bdee2ca194a",
+   "ai": "e9-h384-060000",
+   "level": "deep",
+   "human_seat": 1,
+   "margin": -17,
+   "start": 48.2,
+   "luck": -20.4,
+   "human_moves": -16.0,
+   "ai_moves": -11.8,
+   "skill": -27.8,
+   "doubt": 0,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [
+    {
+     "ply": 41,
+     "pp": -19.5
+    }
+   ],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "55c6826816378670",
+   "ai": "e9-h384-060000",
+   "level": "deep",
+   "human_seat": 0,
+   "margin": -24,
+   "start": 58.1,
+   "luck": -12.4,
+   "human_moves": -57.9,
+   "ai_moves": 12.2,
+   "skill": -45.7,
+   "doubt": 1,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [
+    {
+     "ply": 47,
+     "pp": 18.0
+    }
+   ],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "0e78626116f72b8a",
+   "ai": "e9-h384-060000",
+   "level": "deep",
+   "human_seat": 0,
+   "margin": -12,
+   "start": 55.3,
+   "luck": -33.8,
+   "human_moves": -39.6,
+   "ai_moves": 18.1,
+   "skill": -21.5,
+   "doubt": 0,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "1f391e72f922d60d",
+   "ai": "e9-h384-060000",
+   "level": "deep",
+   "human_seat": 0,
+   "margin": -14,
+   "start": 52.1,
+   "luck": -55.0,
+   "human_moves": 11.2,
+   "ai_moves": -8.4,
+   "skill": 2.8,
+   "doubt": 0,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "2dc47809ee07853e",
+   "ai": "e9-h384-060000",
+   "level": "deep",
+   "human_seat": 0,
+   "margin": 49,
+   "start": 57.4,
+   "luck": 25.2,
+   "human_moves": 27.2,
+   "ai_moves": -9.7,
+   "skill": 17.5,
+   "doubt": 2,
+   "turned": 1,
+   "ai_big": [],
+   "luck_big": [],
+   "peak_ai": 51.1,
+   "swings": [
+    {
+     "ply": 41,
+     "who": "human",
+     "pp": 8.7,
+     "phase": "mid",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 43,
+     "who": "human",
+     "pp": 10.0,
+     "phase": "mid",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 45,
+     "who": "human",
+     "pp": 10.5,
+     "phase": "mid",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 67,
+     "who": "human",
+     "pp": 8.8,
+     "phase": "late",
+     "tags": [
+      "合流:草原",
+      "置く:修道院"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "87d44e84593fd500",
+   "ai": "e9-h384-060000",
+   "level": "deep",
+   "human_seat": 1,
+   "margin": 22,
+   "start": 42.6,
+   "luck": 122.0,
+   "human_moves": -54.1,
+   "ai_moves": -10.6,
+   "skill": -64.7,
+   "doubt": 4,
+   "turned": 3,
+   "ai_big": [],
+   "luck_big": [
+    {
+     "ply": 50,
+     "pp": 19.5
+    },
+    {
+     "ply": 56,
+     "pp": 18.8
+    },
+    {
+     "ply": 68,
+     "pp": 36.7
+    }
+   ],
+   "peak_ai": 58.1,
+   "swings": [
+    {
+     "ply": 32,
+     "who": "human",
+     "pp": 19.7,
+     "phase": "mid",
+     "tags": [
+      "置く:都市"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "de096325e39c7364",
+   "ai": "e9-h384-060000",
+   "level": "deep",
+   "human_seat": 0,
+   "margin": 4,
+   "start": 58.1,
+   "luck": 26.7,
+   "human_moves": -49.5,
+   "ai_moves": 64.7,
+   "skill": 15.2,
+   "doubt": 1,
+   "turned": 0,
+   "ai_big": [
+    {
+     "ply": 66,
+     "pp": 10.0
+    },
+    {
+     "ply": 68,
+     "pp": 8.9
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 68,
+     "pp": 23.3
+    }
+   ],
+   "peak_ai": 50.6,
+   "swings": [
+    {
+     "ply": 66,
+     "who": "ai",
+     "pp": 10.0,
+     "phase": "late",
+     "tags": [
+      "置く:草原"
+     ]
+    },
+    {
+     "ply": 68,
+     "who": "ai",
+     "pp": 8.9,
+     "phase": "late",
+     "tags": [
+      "置く:草原"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "1e50e9caade1153a",
+   "ai": "e9-h384-060000",
+   "level": "deep",
+   "human_seat": 0,
+   "margin": -23,
+   "start": 51.8,
+   "luck": -42.3,
+   "human_moves": -4.9,
+   "ai_moves": -4.6,
+   "skill": -9.5,
+   "doubt": 0,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "cfdd22beb9ba99ab",
+   "ai": "e9-h384-060000",
+   "level": "deep",
+   "human_seat": 0,
+   "margin": 16,
+   "start": 52.1,
+   "luck": 98.2,
+   "human_moves": -96.8,
+   "ai_moves": 46.5,
+   "skill": -50.3,
+   "doubt": 4,
+   "turned": 3,
+   "ai_big": [
+    {
+     "ply": 54,
+     "pp": 9.8
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 70,
+     "pp": 44.1
+    }
+   ],
+   "peak_ai": 57.2,
+   "swings": [
+    {
+     "ply": 51,
+     "who": "human",
+     "pp": 9.5,
+     "phase": "late",
+     "tags": [
+      "合流:草原",
+      "完成:道",
+      "置く:道"
+     ]
+    },
+    {
+     "ply": 54,
+     "who": "ai",
+     "pp": 9.8,
+     "phase": "late",
+     "tags": [
+      "合流:草原",
+      "完成:都市",
+      "見送り"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "ca8e8719fbcd144c",
+   "ai": "e9-h384-060000",
+   "level": "deep",
+   "human_seat": 1,
+   "margin": -24,
+   "start": 42.6,
+   "luck": -34.5,
+   "human_moves": -26.3,
+   "ai_moves": 18.2,
+   "skill": -8.1,
+   "doubt": 0,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "a890dd8e86263c13",
+   "ai": "e9-h384-060000",
+   "level": "deep",
+   "human_seat": 1,
+   "margin": -3,
+   "start": 37.6,
+   "luck": 26.7,
+   "human_moves": -27.6,
+   "ai_moves": -36.6,
+   "skill": -64.2,
+   "doubt": 2,
+   "turned": 1,
+   "ai_big": [
+    {
+     "ply": 65,
+     "pp": 10.4
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 61,
+     "pp": 18.4
+    },
+    {
+     "ply": 63,
+     "pp": 15.4
+    },
+    {
+     "ply": 67,
+     "pp": -28.3
+    }
+   ],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "a403d60969d1679d",
+   "ai": "gen1726",
+   "level": "standard",
+   "human_seat": 0,
+   "margin": 5,
+   "start": 51.8,
+   "luck": 47.7,
+   "human_moves": -126.3,
+   "ai_moves": 126.9,
+   "skill": 0.6,
+   "doubt": 7,
+   "turned": 3,
+   "ai_big": [
+    {
+     "ply": 24,
+     "pp": 8.2
+    },
+    {
+     "ply": 36,
+     "pp": 11.7
+    },
+    {
+     "ply": 52,
+     "pp": 12.1
+    },
+    {
+     "ply": 58,
+     "pp": 11.0
+    },
+    {
+     "ply": 62,
+     "pp": 23.0
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 60,
+     "pp": 20.2
+    }
+   ],
+   "peak_ai": 66.4,
+   "swings": [
+    {
+     "ply": 24,
+     "who": "ai",
+     "pp": 8.2,
+     "phase": "early",
+     "tags": [
+      "置く:都市"
+     ]
+    },
+    {
+     "ply": 36,
+     "who": "ai",
+     "pp": 11.7,
+     "phase": "mid",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 52,
+     "who": "ai",
+     "pp": 12.1,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 58,
+     "who": "ai",
+     "pp": 11.0,
+     "phase": "late",
+     "tags": [
+      "合流:草原",
+      "完成:道",
+      "置く:道"
+     ]
+    },
+    {
+     "ply": 62,
+     "who": "ai",
+     "pp": 23.0,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "b4c1e610232847ec",
+   "ai": "e9-h384-060000",
+   "level": "deep",
+   "human_seat": 0,
+   "margin": -28,
+   "start": 59.2,
+   "luck": -2.1,
+   "human_moves": -60.3,
+   "ai_moves": 3.2,
+   "skill": -57.1,
+   "doubt": 1,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "220e22f53984e37a",
+   "ai": "e9-h384-060000",
+   "level": "deep",
+   "human_seat": 1,
+   "margin": -42,
+   "start": 40.9,
+   "luck": -22.3,
+   "human_moves": -7.7,
+   "ai_moves": -10.9,
+   "skill": -18.7,
+   "doubt": 0,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "741e99379a1e589d",
+   "ai": "e9-h384-060000",
+   "level": "deep",
+   "human_seat": 0,
+   "margin": -41,
+   "start": 57.1,
+   "luck": -48.1,
+   "human_moves": -14.1,
+   "ai_moves": 5.1,
+   "skill": -9.1,
+   "doubt": 0,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "28243313a21df833",
+   "ai": "e9-h384-060000",
+   "level": "deep",
+   "human_seat": 1,
+   "margin": 0,
+   "start": 47.9,
+   "luck": 66.8,
+   "human_moves": -38.6,
+   "ai_moves": -26.1,
+   "skill": -64.7,
+   "doubt": 2,
+   "turned": 0,
+   "ai_big": [
+    {
+     "ply": 65,
+     "pp": 9.0
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 58,
+     "pp": 31.2
+    },
+    {
+     "ply": 66,
+     "pp": 18.7
+    },
+    {
+     "ply": 68,
+     "pp": 23.3
+    },
+    {
+     "ply": 70,
+     "pp": 28.2
+    }
+   ],
+   "peak_ai": 95.0,
+   "swings": [
+    {
+     "ply": 65,
+     "who": "ai",
+     "pp": 9.0,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 68,
+     "who": "human",
+     "pp": 12.6,
+     "phase": "late",
+     "tags": [
+      "完成:都市",
+      "置く:都市"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "9828695b280cfef1",
+   "ai": "e9-h384-060000",
+   "level": "deep",
+   "human_seat": 1,
+   "margin": -20,
+   "start": 45.0,
+   "luck": -5.8,
+   "human_moves": -32.2,
+   "ai_moves": -6.9,
+   "skill": -39.2,
+   "doubt": 0,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "27bcf7148f0cb4b5",
+   "ai": "e9-h384-060000",
+   "level": "deep",
+   "human_seat": 1,
+   "margin": 41,
+   "start": 40.9,
+   "luck": 25.0,
+   "human_moves": 50.1,
+   "ai_moves": -16.0,
+   "skill": 34.1,
+   "doubt": 0,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [
+    {
+     "ply": 30,
+     "pp": 15.5
+    }
+   ],
+   "peak_ai": 83.7,
+   "swings": [
+    {
+     "ply": 28,
+     "who": "human",
+     "pp": 20.5,
+     "phase": "mid",
+     "tags": [
+      "合流:都市",
+      "見送り"
+     ]
+    },
+    {
+     "ply": 52,
+     "who": "human",
+     "pp": 20.8,
+     "phase": "late",
+     "tags": [
+      "合流:草原",
+      "完成:道",
+      "見送り"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "1d76f32f9fb4c5ca",
+   "ai": "e9-h384-060000",
+   "level": "deep",
+   "human_seat": 0,
+   "margin": 8,
+   "start": 59.0,
+   "luck": 58.8,
+   "human_moves": 10.9,
+   "ai_moves": -28.7,
+   "skill": -17.8,
+   "doubt": 0,
+   "turned": 0,
+   "ai_big": [
+    {
+     "ply": 64,
+     "pp": 10.8
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 67,
+     "pp": 23.9
+    },
+    {
+     "ply": 69,
+     "pp": 31.8
+    }
+   ],
+   "peak_ai": 63.7,
+   "swings": [
+    {
+     "ply": 64,
+     "who": "ai",
+     "pp": 10.8,
+     "phase": "late",
+     "tags": [
+      "合流:草原",
+      "見送り"
+     ]
+    },
+    {
+     "ply": 67,
+     "who": "human",
+     "pp": 15.7,
+     "phase": "late",
+     "tags": [
+      "合流:草原",
+      "見送り"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "e00aff9385b70ce3",
+   "ai": "e9-h384-060000",
+   "level": "deep",
+   "human_seat": 0,
+   "margin": 6,
+   "start": 59.2,
+   "luck": 65.9,
+   "human_moves": -4.9,
+   "ai_moves": -20.2,
+   "skill": -25.1,
+   "doubt": 2,
+   "turned": 1,
+   "ai_big": [
+    {
+     "ply": 64,
+     "pp": 11.3
+    },
+    {
+     "ply": 68,
+     "pp": 8.3
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 33,
+     "pp": 21.9
+    }
+   ],
+   "peak_ai": 46.4,
+   "swings": [
+    {
+     "ply": 51,
+     "who": "human",
+     "pp": 8.5,
+     "phase": "late",
+     "tags": [
+      "置く:草原"
+     ]
+    },
+    {
+     "ply": 64,
+     "who": "ai",
+     "pp": 11.3,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 68,
+     "who": "ai",
+     "pp": 8.3,
+     "phase": "late",
+     "tags": [
+      "合流:都市",
+      "完成:都市",
+      "見送り"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "ba7d9574260eaf8a",
+   "ai": "e9-h384-060000",
+   "level": "deep",
+   "human_seat": 0,
+   "margin": -37,
+   "start": 57.5,
+   "luck": 3.3,
+   "human_moves": -26.8,
+   "ai_moves": -34.0,
+   "skill": -60.9,
+   "doubt": 1,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "293432165a712af6",
+   "ai": "e9-h384-060000",
+   "level": "deep",
+   "human_seat": 1,
+   "margin": -19,
+   "start": 42.5,
+   "luck": -16.7,
+   "human_moves": -13.8,
+   "ai_moves": -12.0,
+   "skill": -25.8,
+   "doubt": 0,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "b7377e217e832d68",
+   "ai": "e9-h384-060000",
+   "level": "deep",
+   "human_seat": 0,
+   "margin": -25,
+   "start": 57.5,
+   "luck": 6.2,
+   "human_moves": -97.4,
+   "ai_moves": 33.6,
+   "skill": -63.7,
+   "doubt": 4,
+   "turned": 1,
+   "ai_big": [
+    {
+     "ply": 58,
+     "pp": 8.6
+    },
+    {
+     "ply": 60,
+     "pp": 9.7
+    }
+   ],
+   "luck_big": [],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "cd83751c93062309",
+   "ai": "e9-h384-060000",
+   "level": "deep",
+   "human_seat": 0,
+   "margin": -7,
+   "start": 59.1,
+   "luck": -66.3,
+   "human_moves": -30.2,
+   "ai_moves": 37.4,
+   "skill": 7.2,
+   "doubt": 2,
+   "turned": 0,
+   "ai_big": [
+    {
+     "ply": 60,
+     "pp": 8.1
+    },
+    {
+     "ply": 64,
+     "pp": 12.7
+    },
+    {
+     "ply": 68,
+     "pp": 17.2
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 66,
+     "pp": -29.3
+    },
+    {
+     "ply": 67,
+     "pp": -17.0
+    },
+    {
+     "ply": 69,
+     "pp": -22.4
+    }
+   ],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "a8274d5c620f846e",
+   "ai": "e9-h384-060000",
+   "level": "deep",
+   "human_seat": 1,
+   "margin": 20,
+   "start": 47.9,
+   "luck": 69.2,
+   "human_moves": -17.1,
+   "ai_moves": -0.0,
+   "skill": -17.1,
+   "doubt": 0,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [
+    {
+     "ply": 36,
+     "pp": 25.6
+    }
+   ],
+   "peak_ai": 59.6,
+   "swings": []
+  },
+  {
+   "gid": "986a0d98609f586a",
+   "ai": "e9-h384-060000",
+   "level": "deep",
+   "human_seat": 0,
+   "margin": -1,
+   "start": 57.4,
+   "luck": -10.2,
+   "human_moves": -18.6,
+   "ai_moves": -28.5,
+   "skill": -47.1,
+   "doubt": 1,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "113f4ddf13c55ec2",
+   "ai": "gen1726",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": 16,
+   "start": 59.2,
+   "luck": 35.9,
+   "human_moves": -33.5,
+   "ai_moves": 38.4,
+   "skill": 4.9,
+   "doubt": 1,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [],
+   "peak_ai": 40.5,
+   "swings": []
+  },
+  {
+   "gid": "a5b0bbecadba8424",
+   "ai": "e9-h384-060000",
+   "level": "deep",
+   "human_seat": 0,
+   "margin": -16,
+   "start": 52.8,
+   "luck": -1.1,
+   "human_moves": -36.3,
+   "ai_moves": -15.4,
+   "skill": -51.7,
+   "doubt": 0,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "2fe533337a5b0709",
+   "ai": "e9-h384-060000",
+   "level": "deep",
+   "human_seat": 0,
+   "margin": 19,
+   "start": 52.1,
+   "luck": 100.0,
+   "human_moves": -33.8,
+   "ai_moves": -18.3,
+   "skill": -52.1,
+   "doubt": 3,
+   "turned": 1,
+   "ai_big": [],
+   "luck_big": [
+    {
+     "ply": 67,
+     "pp": 33.0
+    }
+   ],
+   "peak_ai": 61.5,
+   "swings": []
+  },
+  {
+   "gid": "bfe5e65915b6e866",
+   "ai": "e9-h384-060000",
+   "level": "deep",
+   "human_seat": 0,
+   "margin": -17,
+   "start": 52.1,
+   "luck": 2.5,
+   "human_moves": -46.9,
+   "ai_moves": -7.7,
+   "skill": -54.6,
+   "doubt": 2,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "15f858744780f61a",
+   "ai": "e9-h384-060000",
+   "level": "deep",
+   "human_seat": 0,
+   "margin": -2,
+   "start": 52.1,
+   "luck": 2.1,
+   "human_moves": -74.0,
+   "ai_moves": 19.8,
+   "skill": -54.2,
+   "doubt": 3,
+   "turned": 1,
+   "ai_big": [
+    {
+     "ply": 64,
+     "pp": 8.3
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 44,
+     "pp": -22.3
+    },
+    {
+     "ply": 58,
+     "pp": -18.1
+    },
+    {
+     "ply": 61,
+     "pp": 17.8
+    },
+    {
+     "ply": 63,
+     "pp": -17.3
+    },
+    {
+     "ply": 66,
+     "pp": -24.7
+    }
+   ],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "b76930f787116054",
+   "ai": "e12-h384-060000",
+   "level": "deep",
+   "human_seat": 1,
+   "margin": -23,
+   "start": 37.6,
+   "luck": 3.1,
+   "human_moves": -88.1,
+   "ai_moves": 47.4,
+   "skill": -40.7,
+   "doubt": 3,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "496db0f87559882d",
+   "ai": "e12-h384-060000",
+   "level": "deep",
+   "human_seat": 1,
+   "margin": -5,
+   "start": 41.5,
+   "luck": -21.1,
+   "human_moves": -23.5,
+   "ai_moves": 3.0,
+   "skill": -20.5,
+   "doubt": 1,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [
+    {
+     "ply": 58,
+     "pp": 15.5
+    }
+   ],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "e6a0967875ac8ac7",
+   "ai": "e12-h384-060000",
+   "level": "deep",
+   "human_seat": 1,
+   "margin": -25,
+   "start": 48.2,
+   "luck": -30.5,
+   "human_moves": -23.5,
+   "ai_moves": 5.9,
+   "skill": -17.7,
+   "doubt": 0,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "2f02bfa07b3b74d2",
+   "ai": "e12-h384-060000",
+   "level": "deep",
+   "human_seat": 1,
+   "margin": -23,
+   "start": 41.0,
+   "luck": 6.1,
+   "human_moves": -39.0,
+   "ai_moves": -8.1,
+   "skill": -47.1,
+   "doubt": 1,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [
+    {
+     "ply": 26,
+     "pp": 15.9
+    }
+   ],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "0fb4eb04d4413ce5",
+   "ai": "gen1726",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": -28,
+   "start": 51.8,
+   "luck": -16.2,
+   "human_moves": -54.9,
+   "ai_moves": 19.3,
+   "skill": -35.6,
+   "doubt": 1,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "6388ee995f5e5154",
+   "ai": "e12-h384-060000",
+   "level": "deep",
+   "human_seat": 1,
+   "margin": -30,
+   "start": 47.2,
+   "luck": -12.9,
+   "human_moves": -67.0,
+   "ai_moves": 32.7,
+   "skill": -34.3,
+   "doubt": 0,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [
+    {
+     "ply": 15,
+     "pp": -17.2
+    }
+   ],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "f1e14c7f09aff7f4",
+   "ai": "gen1726",
+   "level": "standard",
+   "human_seat": 0,
+   "margin": -30,
+   "start": 51.8,
+   "luck": -8.7,
+   "human_moves": -80.2,
+   "ai_moves": 37.2,
+   "skill": -43.1,
+   "doubt": 3,
+   "turned": 0,
+   "ai_big": [
+    {
+     "ply": 22,
+     "pp": 13.9
+    }
+   ],
+   "luck_big": [],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "aff1be3f9c390e50",
+   "ai": "e12-h384-060000",
+   "level": "deep",
+   "human_seat": 0,
+   "margin": 22,
+   "start": 60.3,
+   "luck": 59.0,
+   "human_moves": -18.6,
+   "ai_moves": -0.7,
+   "skill": -19.2,
+   "doubt": 0,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [],
+   "peak_ai": 53.5,
+   "swings": []
+  },
+  {
+   "gid": "00d3dcef40bbcbf5",
+   "ai": "e12-h384-060000",
+   "level": "deep",
+   "human_seat": 1,
+   "margin": -3,
+   "start": 47.2,
+   "luck": 19.4,
+   "human_moves": -53.6,
+   "ai_moves": -13.0,
+   "skill": -66.6,
+   "doubt": 4,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [
+    {
+     "ply": 49,
+     "pp": -21.4
+    },
+    {
+     "ply": 65,
+     "pp": -17.7
+    },
+    {
+     "ply": 67,
+     "pp": -22.9
+    }
+   ],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "2cd54253f5a90064",
+   "ai": "e12-h384-060000",
+   "level": "deep",
+   "human_seat": 1,
+   "margin": -34,
+   "start": 39.3,
+   "luck": 8.9,
+   "human_moves": -31.8,
+   "ai_moves": -16.4,
+   "skill": -48.2,
+   "doubt": 1,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "2fb9ef3e62704897",
+   "ai": "e12-h384-060000",
+   "level": "deep",
+   "human_seat": 1,
+   "margin": -12,
+   "start": 41.0,
+   "luck": -24.5,
+   "human_moves": 0.1,
+   "ai_moves": -16.7,
+   "skill": -16.6,
+   "doubt": 0,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "eb439d3058146252",
+   "ai": "e12-h384-060000",
+   "level": "deep",
+   "human_seat": 0,
+   "margin": -23,
+   "start": 51.7,
+   "luck": -11.1,
+   "human_moves": -73.3,
+   "ai_moves": 32.6,
+   "skill": -40.7,
+   "doubt": 2,
+   "turned": 1,
+   "ai_big": [],
+   "luck_big": [
+    {
+     "ply": 33,
+     "pp": 15.6
+    },
+    {
+     "ply": 42,
+     "pp": -36.0
+    }
+   ],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "fd210db66e30b879",
+   "ai": "gen1726",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": -19,
+   "start": 51.8,
+   "luck": -61.1,
+   "human_moves": -34.4,
+   "ai_moves": 43.7,
+   "skill": 9.4,
+   "doubt": 4,
+   "turned": 1,
+   "ai_big": [],
+   "luck_big": [
+    {
+     "ply": 57,
+     "pp": 16.5
+    },
+    {
+     "ply": 69,
+     "pp": -22.9
+    },
+    {
+     "ply": 70,
+     "pp": -45.8
+    }
+   ],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "b9ace72c0ae8cdb6",
+   "ai": "gen1726",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": 3,
+   "start": 55.3,
+   "luck": 44.0,
+   "human_moves": -26.6,
+   "ai_moves": 27.3,
+   "skill": 0.7,
+   "doubt": 1,
+   "turned": 0,
+   "ai_big": [
+    {
+     "ply": 56,
+     "pp": 10.4
+    },
+    {
+     "ply": 58,
+     "pp": 18.6
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 56,
+     "pp": -24.7
+    },
+    {
+     "ply": 70,
+     "pp": 16.0
+    }
+   ],
+   "peak_ai": 76.2,
+   "swings": [
+    {
+     "ply": 56,
+     "who": "ai",
+     "pp": 10.4,
+     "phase": "late",
+     "tags": [
+      "完成:都市",
+      "置く:草原"
+     ]
+    },
+    {
+     "ply": 58,
+     "who": "ai",
+     "pp": 18.6,
+     "phase": "late",
+     "tags": [
+      "置く:都市"
+     ]
+    },
+    {
+     "ply": 69,
+     "who": "human",
+     "pp": 10.6,
+     "phase": "late",
+     "tags": [
+      "合流:草原",
+      "見送り"
+     ]
+    }
+   ]
+  }
+ ]
+}

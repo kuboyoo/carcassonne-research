@@ -198,6 +198,18 @@ __NAV__
   <p class="note">1局あたりの得点源（人とAI、終局の得点も含む）</p>
   <div class="bars" id="fDeepPts"></div>
   </div>
+  <div id="fLuckBox" hidden>
+  <h3>シャラクソンヌに人が勝てたのは、タイルの引きか、手の良さか</h3>
+  <p id="fLuck"></p>
+  <p class="note">シャラクソンヌの勝率の読み（対戦ページの「読み」と同じ）を1手ずつ並べ、手を指して動いた分を「手」、次のタイルを引いて動いた分を「引き」として、1局ずつ足し合わせました。読みにも誤差があるので目安です。</p>
+  </div>
+  <div id="fCleanBox" hidden>
+  <h3>ミスの少ない対局は、どこで差がついたか</h3>
+  <p id="fClean"></p>
+  <p id="fCleanMeeple"></p>
+  <p id="fCleanWin" hidden></p>
+  <p class="note">人の手1手ずつの損（最強AIの最善手と比べた得点差の見積もり）を1局ずつ足し、少ない4分の1と多い4分の1を比べました（1局あたりの平均）。終盤のミープルの使い方は<a href="ai_tips.html">強いAIのコツ</a>も見てください。</p>
+  </div>
   <h3>大きく損した手（押すとその手の直前から再生）</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>AIの弱点を探す</h3>
@@ -372,6 +384,24 @@ __SUPPORT__
       $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
         bar(`${KIND[k]}（人）`, h, vmax, `${h}点`) + bar(`${KIND[k]}（AI）`, a, vmax, `${a}点`).replace('class="fill"', 'class="fill ai"')).join("");
       $("fDeepBox").hidden = false;
+    }
+    // 人が勝った局は運か腕か（scripts/luck_skill.py、5局たまってから出す）
+    const L = s.luck;
+    if (L && L.human_wins + L.draws >= 5) {
+      $("fLuck").textContent = `人が勝った・引き分けた${L.human_wins + L.draws}局のうち、タイルの引きの差が決め手だったのは${L.win_kinds.luck}局、手の良さで上回ったのは${L.win_kinds.skill}局でした。勝った・引き分けた局では、人の疑問手（勝率が8%以上下がった手）の${L.turned_win}%が、そのあと6手のうちのタイルの引きで取り返されていました（人が負けた局では${L.turned_loss}%）。`;
+      $("fLuckBox").hidden = false;
+    }
+    // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
+    const C = s.clean;
+    if (C) {
+      $("fClean").textContent = `損の少なかった${C.quarter}局（1局${C.loss[0]}点）と多かった${C.quarter}局（${C.loss[1]}点）では、序盤の損は${C.phase.early[0]}点と${C.phase.early[1]}点でほぼ同じで、差は中盤（${C.phase.middle[0]}点と${C.phase.middle[1]}点）と終盤（${C.phase.late[0]}点と${C.phase.late[1]}点）でつきました。終盤の損のうち、AIなら置く場面でミープルを置かなかった分は${C.no_meeple_late[0]}点と${C.no_meeple_late[1]}点、5点以上損した手は${C.dubious[0]}手と${C.dubious[1]}手です。`;
+      $("fCleanMeeple").textContent = `損の少ない局は終盤（49手目から）にミープルを${C.late_put[0]}個置いていました（損の多い局は${C.late_put[1]}個）。序盤（24手目まで）に草原へ置いたミープルは${C.early_farm[0]}個と${C.early_farm[1]}個です。`;
+      const W = C.win_vs.pct;
+      if (W) {
+        $("fCleanWin").textContent = `シャラクソンヌと対戦した${C.win_vs.games}局を損の少ない半分と多い半分に分けると、人の勝率は${W[0]}%と${W[1]}%でした。`;
+        $("fCleanWin").hidden = false;
+      }
+      $("fCleanBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `約${w.loss}点の損`, `${w.ply}手目・${CAT[w.cat]}（人: ${meeple(w.mine)} / AI: ${meeple(w.best)}）`)).join("");
