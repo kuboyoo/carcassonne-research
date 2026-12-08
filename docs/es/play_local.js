@@ -848,7 +848,7 @@
       }
       if (DATA.levels.deep) {
         const d = DATA.levels.deep.deep;
-        for (const [who, file] of Object.entries(d.icons)) icons[who] = d.base + file;
+        for (const [who, file] of d.icons) icons[who] = d.base + file;
       }
       // hint_ai: おすすめの手を出す網（"deep"・"lite"。どちらも動かせなければ null）
       return { tiles: LIB, levels, unavailable, icons, hint_ai: await hintNet() };

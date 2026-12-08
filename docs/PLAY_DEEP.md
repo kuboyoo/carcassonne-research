@@ -120,7 +120,7 @@ X で指摘された局面（64手目、残り6枚）の型は、探索のあと
 - 画像は 96×96 の PNG（円形、周りは透明、1枚 1〜6KB）。プレイヤー欄では 40×40（スマホ幅は 28×28）、ほかは 20×20 で出す。引いたタイルは札の反対側の端に
   出るので重ならない（`scripts/ui_check.mjs` の 320px 幅の点検で確かめる）。
 - **差し替え**: 同じ名前のファイルを置き換えて `python scripts/build_pages.py`。名前を変えるなら `scripts/build_play_page.py` の `DEEP["icon"]`・`DEEP["icons"]`
-  （強さの名前か `human` → ファイル名）・`DEEP_LITE["icon"]`。
+  （[強さの名前か `human`, ファイル名] の並び）・`DEEP_LITE["icon"]`。
 - AI同士の棋譜の再生（先手・後手と呼ぶ）では、名前もアイコンも出さない。
 
 ### 計測ページ（`docs/deep/measure.html`）

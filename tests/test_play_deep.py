@@ -138,8 +138,8 @@ def test_page_data_has_the_lite_level():
 def test_player_cards_name_the_ai_and_show_icons():
     """プレイヤー欄は「AI（シャラクソンヌ）」のように AI の名前を出し、どの強さにも人にもアイコンを出す（docs/PLAY_DEEP.md「アイコンと名前」）。"""
     d = play_data()["levels"]["deep"]["deep"]
-    assert set(d["icons"]) == {"strong", "standard", "greedy", "human"}
-    names = {d["icon"], d["lite"]["icon"], *d["icons"].values()}
+    assert [who for who, _ in d["icons"]] == ["strong", "standard", "greedy", "human"]
+    names = {d["icon"], d["lite"]["icon"], *(file for _, file in d["icons"])}
     assert len(names) == 6
     for name in names:
         png = (DEEP / name).read_bytes()
@@ -153,7 +153,7 @@ def test_player_cards_name_the_ai_and_show_icons():
         in html
     )
     js = (ROOT / "web" / "play_local.js").read_text(encoding="utf-8")
-    assert "for (const [who, file] of Object.entries(d.icons)) icons[who] = d.base + file;" in js
+    assert "for (const [who, file] of d.icons) icons[who] = d.base + file;" in js
 
 
 def test_lite_level_is_left_out_without_its_model(tmp_path, monkeypatch):
