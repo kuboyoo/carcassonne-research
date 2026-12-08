@@ -31,8 +31,6 @@
  "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Caricamento di Sharakussonne… (${mb(p.loaded)} / ${mb(p.total)} MB)",
  "シャラクソンヌを準備しています…": "Preparazione di Sharakussonne…",
  "シャラクソンヌを動かせませんでした:": "Impossibile avviare Sharakussonne:",
- "（この端末では使えません: WebGPU が必要です）": " (non disponibile su questo dispositivo: serve WebGPU)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakussonne non è disponibile su questo dispositivo (serve WebGPU)",
  "先手（赤）": "Primo (rosso)",
  "後手（青）": "Secondo (blu)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "La tessera pescata in anticipo non si può piazzare da nessuna parte: è stata scartata e ripescata",
@@ -53,5 +51,11 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "Circa ${d} punti meglio che non piazzare un meeple.",
  "次によい手より約${d}点よい見込み。": "Circa ${d} punti meglio della seconda mossa migliore.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Valutata quasi come altre mosse: scelta in bilico.",
- "AIの考え: ${why}": "Ragionamento dell’IA: ${why}"
+ "AIの考え: ${why}": "Ragionamento dell’IA: ${why}",
+ "深く読んでいます…（評価 ${p.evals} / 約 ${p.total}、残り約 ${left} 秒）": "Lettura approfondita… (${p.evals} / circa ${p.total} valutazioni, ancora circa ${left} s)",
+ "（終盤の読み直しなし・参考）": " (finale non riletto: indicativo)",
+ "（終盤を読み直し済み）": " (finale riletto)",
+ "（おすすめ: シャラクソンヌLite）": " (suggerimento di Sharakussonne Lite)",
+ "（この端末では使えません）": " (non disponibile su questo dispositivo)",
+ "この端末ではシャラクソンヌを使えません": "Sharakussonne non è disponibile su questo dispositivo"
 }

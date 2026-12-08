@@ -331,5 +331,9 @@
  "配置を確定": "Plaatsing bevestigen",
  "戻る": "Terug",
  "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Tik op de tegel om hem te draaien. Klopt het, tik dan op ‘Plaatsing bevestigen’${keys}",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Bediening (zoals op Board Game Arena): tik op een groen vak om de tegel te leggen → tik opnieuw op de tegel om hem te draaien (alleen toegestane richtingen) → ‘Plaatsing bevestigen’ in de balk bovenaan → tik op de cirkel waar je een horige wilt (hij wordt meteen gezet en je beurt eindigt; tik op ‘Geen’ om over te slaan). ‘Terug’ brengt je terug naar het leggen van de tegel."
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Bediening (zoals op Board Game Arena): tik op een groen vak om de tegel te leggen → tik opnieuw op de tegel om hem te draaien (alleen toegestane richtingen) → ‘Plaatsing bevestigen’ in de balk bovenaan → tik op de cirkel waar je een horige wilt (hij wordt meteen gezet en je beurt eindigt; tik op ‘Geen’ om over te slaan). ‘Terug’ brengt je terug naar het leggen van de tegel.",
+ "深く読む": "Dieper lezen",
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。": "<b>Sharakussonne Lite</b>: een lichtere versie van Sharakussonne. Ze werkt op telefoons, tablets en computers zonder WebGPU. Ze bekijkt minder vervolgen en is daardoor zwakker dan Sharakussonne.",
+ "このおすすめは終盤（山札の残り4〜6枚）の読み直しをしていない参考の手です。「深く読む」で読み直せます（この端末で約 ${sec} 秒。途中でやめられます）。": "Deze suggestie is alleen een richtlijn: in het eindspel (4–6 tegels in de stapel) is ze niet opnieuw doorgerekend. ‘Dieper lezen’ rekent haar opnieuw door (ongeveer ${sec} s op dit apparaat; je kunt annuleren).",
+ "シャラクソンヌLite": "Sharakussonne Lite"
 }

@@ -31,8 +31,6 @@
  "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Laster Sharakussonne … (${mb(p.loaded)} / ${mb(p.total)} MB)",
  "シャラクソンヌを準備しています…": "Klargjør Sharakussonne …",
  "シャラクソンヌを動かせませんでした:": "Kunne ikke kjøre Sharakussonne:",
- "（この端末では使えません: WebGPU が必要です）": " (ikke tilgjengelig på denne enheten: krever WebGPU)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakussonne er ikke tilgjengelig på denne enheten (krever WebGPU)",
  "先手（赤）": "Startspiller (rød)",
  "後手（青）": "Andrespiller (blå)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Brikken du trakk på forhånd passer ingen steder, så den ble kastet og en ny ble trukket",
@@ -53,5 +51,11 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "Omtrent ${d} poeng bedre enn å ikke sette en følgesvenn.",
  "次によい手より約${d}点よい見込み。": "Omtrent ${d} poeng bedre enn det nest beste trekket.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Vurdert omtrent som andre trekk – et jevnt valg.",
- "AIの考え: ${why}": "KI-ens tanke: ${why}"
+ "AIの考え: ${why}": "KI-ens tanke: ${why}",
+ "深く読んでいます…（評価 ${p.evals} / 約 ${p.total}、残り約 ${left} 秒）": "Leser dypere… (${p.evals} / omtrent ${p.total} vurderinger, omtrent ${left} s igjen)",
+ "（終盤の読み直しなし・参考）": " (sluttspillet ikke lest på nytt: veiledende)",
+ "（終盤を読み直し済み）": " (sluttspillet lest på nytt)",
+ "（おすすめ: シャラクソンヌLite）": " (foreslått av Sharakussonne Lite)",
+ "（この端末では使えません）": " (ikke tilgjengelig på denne enheten)",
+ "この端末ではシャラクソンヌを使えません": "Sharakussonne er ikke tilgjengelig på denne enheten"
 }

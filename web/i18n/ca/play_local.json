@@ -31,8 +31,6 @@
  "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Carregant Sharakussonne… (${mb(p.loaded)} / ${mb(p.total)} MB)",
  "シャラクソンヌを準備しています…": "Preparant Sharakussonne…",
  "シャラクソンヌを動かせませんでした:": "No s’ha pogut executar Sharakussonne:",
- "（この端末では使えません: WebGPU が必要です）": " (no disponible en aquest dispositiu: cal WebGPU)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakussonne no està disponible en aquest dispositiu (cal WebGPU)",
  "先手（赤）": "Primer (vermell)",
  "後手（青）": "Segon (blau)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "La peça robada per endavant no encaixa enlloc: s’ha descartat i se n’ha robat una altra",
@@ -53,5 +51,11 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "Uns ${d} punts millor que no col·locar seguidor.",
  "次によい手より約${d}点よい見込み。": "Uns ${d} punts millor que la segona millor jugada.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Valorada gairebé igual que altres jugades: decisió ajustada.",
- "AIの考え: ${why}": "Raonament de la IA: ${why}"
+ "AIの考え: ${why}": "Raonament de la IA: ${why}",
+ "深く読んでいます…（評価 ${p.evals} / 約 ${p.total}、残り約 ${left} 秒）": "Llegint més a fons… (${p.evals} / unes ${p.total} avaluacions, queden uns ${left} s)",
+ "（終盤の読み直しなし・参考）": " (final sense rellegir: orientatiu)",
+ "（終盤を読み直し済み）": " (final rellegit)",
+ "（おすすめ: シャラクソンヌLite）": " (suggeriment de Sharakussonne Lite)",
+ "（この端末では使えません）": " (no disponible en aquest dispositiu)",
+ "この端末ではシャラクソンヌを使えません": "Sharakussonne no està disponible en aquest dispositiu"
 }

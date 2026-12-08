@@ -146,7 +146,10 @@ export class DeepPlayer {
   // diff は手番側から見た予想の点差で、根の手ごとの Q（手番側の [-1, 1]）を JS エンジンと同じ式 scale·atanh(Q) で点に直す
   // 山札の残りが3枚以下なら、探索の前に読み切る（solveMs が 0 なら読み切らない）: 勝つ確率が最善の手と、played（人が指した手
   // [マス, 向きID, 断片]。採点のとき）の2手だけを { ..., diff: 50 × 勝つ確率, exact: true, win: 勝つ確率 } で返す
-  async analyze({ deck, history, played = null, seed = 0 }, { maxSims, maxMs, solveMs = 0, scale = 30, now = () => performance.now() }) {
+  // 山札の残りが4〜6枚で rereadSims が 1 以上（シャラクソンヌLite）なら、reread が true のとき（「深く読む」）だけ探索の上位3手（と played）を
+  // 読み直して並べ直し、どの手にも reread: true を付ける。reread が false なら読み直さず、どの手にも late: true を付ける（画面に「読み直しなし」と出す）。
+  // onProgress({ evals, total }) は読み直しの進み具合（total は見込みの評価数）、探索中は onProgress({})（Worker が生きている合図）
+  async analyze({ deck, history, played = null, seed = 0, reread = false }, { maxSims, maxMs, solveMs = 0, rereadSims = 0, onProgress = null, scale = 30, now = () => performance.now() }) {
     const g = this.position(deck, history), s = this.session;
     try {
       const type = g.info().curType, legal = g.legalMoves();
@@ -160,11 +163,64 @@ export class DeepPlayer {
         const b = s.collect(), n = b.n, out = await this.evaluate(b);
         s.applyLogits(out.policy, out.value);
         evals += n;
+        if (onProgress) onProgress({});
       }
-      return this.rootOpts(s.root(0), type, scale);
+      const r = s.root(0), opts = this.rootOpts(r, type, scale), left = g.info().remaining.reduce((a, b) => a + b, 0);
+      if (rereadSims < 1 || left < 4 || left > 6) return opts;
+      if (!reread) return opts.map((o) => ({ ...o, late: true }));
+      return (await this.reread(g, r, opts, played, type, { sims: rereadSims, seed, scale, onProgress })).map((o) => ({ ...o, reread: true }));
     } finally {
       g.free();
     }
+  }
+
+  // 探索の上位3手と played（人が指した手）を読み直した候補手の一覧（docs/PLAY_DEEP.md「深く読む」）。手を置いた後の局面を、次に引くタイルの
+  // 種類ごとに sims 回探索し、相手から見た値（訪問数が最大の手の Q）を山札の残り枚数で重みづけて平均し（置けずに捨てる種類は除く）、符号を返して diff を
+  // 置き換える。置いて終局する手は探索の値のまま。上位3手を読み直した diff の高い順に並べ、played はその次、残りは opts の順のまま。
+  // 時間の上限は無い（やめるときは呼び出し側が Worker ごと止める）
+  async reread(g, r, opts, played, type, { sims, seed, scale, onProgress }) {
+    const s = this.session, key = (o) => `${o.cell},${o.g},${o.piece}`;
+    const order = Array.from(r.moves.keys()).filter((i) => r.visits[i] >= 1).sort((a, b) => r.visits[b] - r.visits[a] || r.q[b] - r.q[a]);
+    const moves = order.slice(0, 3).map((i) => r.moves[i]), mine = played ? this.bridge.toMove(played) : -1;
+    if (!moves.includes(mine) && order.some((i) => r.moves[i] === mine)) moves.push(mine);
+    const kinds = g.info().remaining.filter((n) => n > 0).length, total = moves.length * kinds * sims;  // 見込み（置く手は同じ種類を引かないので、種類の数は変わらない）
+    const again = new Map();  // 手 → 読み直した diff
+    let evals = 0;
+    for (const move of moves) {
+      const after = g.copy();
+      try {
+        after.apply(move);
+        const info = after.info();
+        if (info.phase === 2) continue;
+        let sum = 0, weight = 0;
+        for (let t = 0; t < info.remaining.length; t++) {
+          if (!info.remaining[t]) continue;
+          const c = after.copy();
+          try {
+            if (!c.draw(t)) continue;  // 置けないので捨てる種類（ほぼ無い）
+            s.setRoot(0, c, sims, { noise: false, seed });
+            while (!s.allDone()) {
+              const b = s.collect(), out = await this.evaluate(b);
+              s.applyLogits(out.policy, out.value);
+              evals += b.n;
+              if (onProgress) onProgress({ evals, total: Math.max(total, evals) });
+            }
+            const child = s.root(0);
+            sum -= info.remaining[t] * child.q[child.moves.indexOf(child.bestMove)];
+            weight += info.remaining[t];
+          } finally {
+            c.free();
+          }
+        }
+        if (weight) again.set(key(this.moveDict(move, type)), scale * Math.atanh(Math.min(Math.max(sum / weight, -1 + 1e-6), 1 - 1e-6)));
+      } finally {
+        after.free();
+      }
+    }
+    const read = (o) => (again.has(key(o)) ? { ...o, diff: again.get(key(o)) } : o);
+    const top = opts.slice(0, 3).map(read).sort((a, b) => b.diff - a.diff), rest = opts.slice(3);
+    const k = played ? rest.findIndex((o) => o.cell === played[0] && o.g === played[1] && o.piece === played[2]) : -1;
+    return k < 0 ? [...top, ...rest] : [...top, read(rest[k]), ...rest.slice(0, k), ...rest.slice(k + 1)];
   }
 
   // 根の訪問した手ごとの { cell, g, piece, visits, diff }（analyze の説明）。move も返す（対戦ページの「手の理由」に使う）

@@ -331,5 +331,9 @@
  "配置を確定": "Xác nhận đặt",
  "戻る": "Quay lại",
  "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Chạm vào mảnh để xoay. Khi đã ổn, chạm “Xác nhận đặt”${keys}",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Điều khiển (giống Board Game Arena): chạm ô xanh để đặt mảnh → chạm lại vào mảnh để xoay (chỉ các hướng hợp lệ) → “Xác nhận đặt” trên thanh phía trên → chạm vào vòng tròn nơi muốn đặt meeple (đặt ngay và hết lượt; không đặt thì chạm “Không đặt”). “Quay lại” trở về bước đặt mảnh."
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Điều khiển (giống Board Game Arena): chạm ô xanh để đặt mảnh → chạm lại vào mảnh để xoay (chỉ các hướng hợp lệ) → “Xác nhận đặt” trên thanh phía trên → chạm vào vòng tròn nơi muốn đặt meeple (đặt ngay và hết lượt; không đặt thì chạm “Không đặt”). “Quay lại” trở về bước đặt mảnh.",
+ "深く読む": "Đọc sâu hơn",
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。": "<b>Sharakussonne Lite</b>: phiên bản nhẹ của Sharakussonne. Nó chạy trên điện thoại, máy tính bảng và máy tính không có WebGPU. Nó xét ít phương án hơn nên yếu hơn Sharakussonne.",
+ "このおすすめは終盤（山札の残り4〜6枚）の読み直しをしていない参考の手です。「深く読む」で読み直せます（この端末で約 ${sec} 秒。途中でやめられます）。": "Gợi ý này chỉ để tham khảo: ở cuối ván (còn 4–6 ô trong chồng) nó chưa được đọc lại. “Đọc sâu hơn” sẽ đọc lại (khoảng ${sec} giây trên thiết bị này; có thể hủy).",
+ "シャラクソンヌLite": "Sharakussonne Lite"
 }

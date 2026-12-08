@@ -331,5 +331,9 @@
  "配置を確定": "Sahkan peletakan",
  "戻る": "Kembali",
  "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Ketik jubin untuk memutarnya. Jika sudah betul, ketik “Sahkan peletakan”${keys}",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Kawalan (sama seperti Board Game Arena): ketik petak hijau untuk meletakkan jubin → ketik jubin sekali lagi untuk memutarnya (hanya arah yang sah) → “Sahkan peletakan” di bar atas → ketik bulatan tempat meeple (diletakkan serta-merta dan giliran tamat; untuk tidak meletakkan, ketik “Tiada”). “Kembali” membawa semula ke peletakan jubin."
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Kawalan (sama seperti Board Game Arena): ketik petak hijau untuk meletakkan jubin → ketik jubin sekali lagi untuk memutarnya (hanya arah yang sah) → “Sahkan peletakan” di bar atas → ketik bulatan tempat meeple (diletakkan serta-merta dan giliran tamat; untuk tidak meletakkan, ketik “Tiada”). “Kembali” membawa semula ke peletakan jubin.",
+ "深く読む": "Baca lebih mendalam",
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。": "<b>Sharakussonne Lite</b>: versi ringan Sharakussonne. Ia berjalan pada telefon, tablet dan komputer tanpa WebGPU. Ia memeriksa lebih sedikit kesinambungan, jadi ia lebih lemah daripada Sharakussonne.",
+ "このおすすめは終盤（山札の残り4〜6枚）の読み直しをしていない参考の手です。「深く読む」で読み直せます（この端末で約 ${sec} 秒。途中でやめられます）。": "Cadangan ini hanya sebagai panduan: pada akhir permainan (4–6 jubin dalam timbunan) ia belum dibaca semula. “Baca lebih mendalam” membacanya semula (kira-kira ${sec} s pada peranti ini; boleh dibatalkan).",
+ "シャラクソンヌLite": "Sharakussonne Lite"
 }

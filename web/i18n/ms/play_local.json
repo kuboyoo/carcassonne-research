@@ -31,8 +31,6 @@
  "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Memuatkan Sharakussonne… (${mb(p.loaded)} / ${mb(p.total)} MB)",
  "シャラクソンヌを準備しています…": "Menyediakan Sharakussonne…",
  "シャラクソンヌを動かせませんでした:": "Tidak dapat menjalankan Sharakussonne:",
- "（この端末では使えません: WebGPU が必要です）": " (tidak tersedia pada peranti ini: perlukan WebGPU)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakussonne tidak tersedia pada peranti ini (perlukan WebGPU)",
  "先手（赤）": "Pertama (merah)",
  "後手（青）": "Kedua (biru)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Jubin yang diambil awal tidak muat di mana-mana, jadi ia dibuang dan jubin baharu diambil",
@@ -53,5 +51,11 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "Kira-kira ${d} mata lebih baik daripada tidak meletakkan meeple.",
  "次によい手より約${d}点よい見込み。": "Kira-kira ${d} mata lebih baik daripada langkah kedua terbaik.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Nilainya hampir sama dengan langkah lain; pilihan yang rapat.",
- "AIの考え: ${why}": "Fikiran AI: ${why}"
+ "AIの考え: ${why}": "Fikiran AI: ${why}",
+ "深く読んでいます…（評価 ${p.evals} / 約 ${p.total}、残り約 ${left} 秒）": "Membaca lebih mendalam… (${p.evals} / kira-kira ${p.total} penilaian, kira-kira ${left} s lagi)",
+ "（終盤の読み直しなし・参考）": " (akhir permainan belum dibaca semula: panduan)",
+ "（終盤を読み直し済み）": " (akhir permainan telah dibaca semula)",
+ "（おすすめ: シャラクソンヌLite）": " (cadangan Sharakussonne Lite)",
+ "（この端末では使えません）": " (tidak tersedia pada peranti ini)",
+ "この端末ではシャラクソンヌを使えません": "Sharakussonne tidak tersedia pada peranti ini"
 }

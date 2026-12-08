@@ -31,8 +31,6 @@
  "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Đang tải Sharakussonne… (${mb(p.loaded)} / ${mb(p.total)} MB)",
  "シャラクソンヌを準備しています…": "Đang chuẩn bị Sharakussonne…",
  "シャラクソンヌを動かせませんでした:": "Không chạy được Sharakussonne:",
- "（この端末では使えません: WebGPU が必要です）": " (không dùng được trên thiết bị này: cần WebGPU)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Không dùng được Sharakussonne trên thiết bị này (cần WebGPU)",
  "先手（赤）": "Đi trước (đỏ)",
  "後手（青）": "Đi sau (xanh)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Mảnh rút trước không đặt được ở đâu, nên đã bỏ đi và rút mảnh khác",
@@ -53,5 +51,11 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "Tốt hơn khoảng ${d} điểm so với không đặt meeple.",
  "次によい手より約${d}点よい見込み。": "Tốt hơn khoảng ${d} điểm so với nước tốt thứ hai.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Được đánh giá gần bằng các nước khác; khó chọn.",
- "AIの考え: ${why}": "Suy nghĩ của AI: ${why}"
+ "AIの考え: ${why}": "Suy nghĩ của AI: ${why}",
+ "深く読んでいます…（評価 ${p.evals} / 約 ${p.total}、残り約 ${left} 秒）": "Đang đọc sâu hơn… (${p.evals} / khoảng ${p.total} lượt đánh giá, còn khoảng ${left} giây)",
+ "（終盤の読み直しなし・参考）": " (cuối ván chưa đọc lại: tham khảo)",
+ "（終盤を読み直し済み）": " (cuối ván đã đọc lại)",
+ "（おすすめ: シャラクソンヌLite）": " (Sharakussonne Lite gợi ý)",
+ "（この端末では使えません）": " (không dùng được trên thiết bị này)",
+ "この端末ではシャラクソンヌを使えません": "Không dùng được Sharakussonne trên thiết bị này"
 }

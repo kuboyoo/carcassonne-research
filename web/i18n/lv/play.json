@@ -331,5 +331,9 @@
  "配置を確定": "Apstiprināt izvietojumu",
  "戻る": "Atpakaļ",
  "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Pieskaries lauciņam, lai to pagrieztu. Kad der, pieskaries “Apstiprināt izvietojumu”${keys}",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Vadība (kā Board Game Arena): pieskaries zaļam laukumam, lai noliktu lauciņu → pieskaries lauciņam vēlreiz, lai to pagrieztu (tikai atļautie virzieni) → augšējā joslā “Apstiprināt izvietojumu” → pieskaries aplim, kur gribi kauliņu (tas tiek nolikts uzreiz un gājiens beidzas; lai izlaistu, pieskaries “Nav”). “Atpakaļ” atgriež pie lauciņa izlikšanas."
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Vadība (kā Board Game Arena): pieskaries zaļam laukumam, lai noliktu lauciņu → pieskaries lauciņam vēlreiz, lai to pagrieztu (tikai atļautie virzieni) → augšējā joslā “Apstiprināt izvietojumu” → pieskaries aplim, kur gribi kauliņu (tas tiek nolikts uzreiz un gājiens beidzas; lai izlaistu, pieskaries “Nav”). “Atpakaļ” atgriež pie lauciņa izlikšanas.",
+ "深く読む": "Lasīt dziļāk",
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。": "<b>Sharakussonne Lite</b>: vieglāka Sharakussonne versija. Tā darbojas tālruņos, planšetdatoros un datoros bez WebGPU. Tā aplūko mazāk turpinājumu, tāpēc ir vājāka par Sharakussonne.",
+ "このおすすめは終盤（山札の残り4〜6枚）の読み直しをしていない参考の手です。「深く読む」で読み直せます（この端末で約 ${sec} 秒。途中でやめられます）。": "Šis ieteikums ir tikai orientējošs: spēles beigās (4–6 kauliņi kaudzē) tas nav pārlasīts. “Lasīt dziļāk” to pārlasa (aptuveni ${sec} s šajā ierīcē; var atcelt).",
+ "シャラクソンヌLite": "Sharakussonne Lite"
 }

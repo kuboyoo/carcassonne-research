@@ -3,5 +3,6 @@
  "、{date} 採用": ", adoptat la {date}",
  "標準（NNUE 風の評価つきの軽い探索。1手1秒ほど）": "Standard (căutare mai ușoară cu evaluare de tip NNUE; circa 1 s pe mutare)",
  "やさしい（目先の点だけを見る練習相手）": "Ușor (adversar de antrenament care se uită doar la punctele imediate)",
- "最強: シャラクソンヌ（深層強化学習AI。WebGPU が必要、1手10秒以内）": "Cel mai puternic: Sharakussonne (AI cu învățare prin întărire profundă; necesită WebGPU, sub 10 s pe mutare)"
+ "最強: シャラクソンヌ（深層強化学習AI。WebGPU が必要、1手10秒以内）": "Cel mai puternic: Sharakussonne (AI cu învățare prin întărire profundă; necesită WebGPU, sub 10 s pe mutare)",
+ "とても強い: シャラクソンヌLite（シャラクソンヌの軽量版。WebGPU 不要、1手10秒以内）": "Foarte puternic: Sharakussonne Lite (versiune mai ușoară a lui Sharakussonne; nu necesită WebGPU, sub 10 s pe mutare)"
 }

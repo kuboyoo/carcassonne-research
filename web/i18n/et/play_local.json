@@ -31,8 +31,6 @@
  "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Laadin Sharakussonne’t… (${mb(p.loaded)} / ${mb(p.total)} MB)",
  "シャラクソンヌを準備しています…": "Valmistan Sharakussonne’t ette…",
  "シャラクソンヌを動かせませんでした:": "Sharakussonne’t ei õnnestunud käivitada:",
- "（この端末では使えません: WebGPU が必要です）": " (pole selles seadmes saadaval: vajab WebGPU-d)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakussonne pole selles seadmes saadaval (vajab WebGPU-d)",
  "先手（赤）": "Alustaja (punane)",
  "後手（青）": "Teine (sinine)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Ette tõmmatud plaat ei sobi kuhugi, nii et see visati ära ja tõmmati uus",
@@ -53,5 +51,11 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "Umbes ${d} punkti parem kui nuppu mitte panna.",
  "次によい手より約${d}点よい見込み。": "Umbes ${d} punkti parem kui paremuselt teine käik.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Hinnatud umbes sama heaks kui teised käigud – napp valik.",
- "AIの考え: ${why}": "TI mõte: ${why}"
+ "AIの考え: ${why}": "TI mõte: ${why}",
+ "深く読んでいます…（評価 ${p.evals} / 約 ${p.total}、残り約 ${left} 秒）": "Loen sügavamalt… (${p.evals} / umbes ${p.total} hinnangut, jäänud umbes ${left} s)",
+ "（終盤の読み直しなし・参考）": " (lõppmäng uuesti lugemata: ligikaudne)",
+ "（終盤を読み直し済み）": " (lõppmäng uuesti loetud)",
+ "（おすすめ: シャラクソンヌLite）": " (soovitab Sharakussonne Lite)",
+ "（この端末では使えません）": " (pole selles seadmes saadaval)",
+ "この端末ではシャラクソンヌを使えません": "Sharakussonne pole selles seadmes saadaval"
 }

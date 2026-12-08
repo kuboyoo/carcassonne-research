@@ -331,5 +331,9 @@
  "配置を確定": "Vahvista sijoitus",
  "戻る": "Takaisin",
  "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Napauta laattaa kääntääksesi sitä. Kun se on oikein, napauta ”Vahvista sijoitus”${keys}",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Ohjaus (kuten Board Game Arenassa): napauta vihreää ruutua asettaaksesi laatan → napauta laattaa uudelleen kääntääksesi sitä (vain sallitut suunnat) → ”Vahvista sijoitus” yläpalkissa → napauta ympyrää, johon haluat nappulan (se asetetaan heti ja vuorosi päättyy; ohittaaksesi napauta ”Ei mitään”). ”Takaisin” palaa laatan asettamiseen."
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Ohjaus (kuten Board Game Arenassa): napauta vihreää ruutua asettaaksesi laatan → napauta laattaa uudelleen kääntääksesi sitä (vain sallitut suunnat) → ”Vahvista sijoitus” yläpalkissa → napauta ympyrää, johon haluat nappulan (se asetetaan heti ja vuorosi päättyy; ohittaaksesi napauta ”Ei mitään”). ”Takaisin” palaa laatan asettamiseen.",
+ "深く読む": "Lue syvemmälle",
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。": "<b>Sharakussonne Lite</b>: Sharakussonnen kevyempi versio. Se toimii puhelimissa, tableteissa ja tietokoneissa, joissa ei ole WebGPU:ta. Se tutkii vähemmän jatkoja ja on siksi heikompi kuin Sharakussonne.",
+ "このおすすめは終盤（山札の残り4〜6枚）の読み直しをしていない参考の手です。「深く読む」で読み直せます（この端末で約 ${sec} 秒。途中でやめられます）。": "Tämä ehdotus on vain suuntaa antava: loppupelissä (4–6 laattaa pinossa) sitä ei ole luettu uudelleen. ”Lue syvemmälle” lukee sen uudelleen (noin ${sec} s tällä laitteella; voit peruuttaa).",
+ "シャラクソンヌLite": "Sharakussonne Lite"
 }

@@ -331,5 +331,9 @@
  "配置を確定": "Platzierung bestätigen",
  "戻る": "Zurück",
  "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Tippe auf die Karte, um sie zu drehen. Passt es, tippe auf „Platzierung bestätigen“${keys}",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Bedienung (wie bei Board Game Arena): Tippe auf ein grünes Feld, um die Karte zu legen → tippe erneut auf die Karte, um sie zu drehen (nur erlaubte Drehungen) → „Platzierung bestätigen“ in der Leiste oben → tippe auf den Kreis, auf den ein Gefolgsmann soll (er wird sofort eingesetzt und dein Zug endet; ohne Gefolgsmann tippe auf „Keiner“). „Zurück“ führt zurück zum Legen der Karte."
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Bedienung (wie bei Board Game Arena): Tippe auf ein grünes Feld, um die Karte zu legen → tippe erneut auf die Karte, um sie zu drehen (nur erlaubte Drehungen) → „Platzierung bestätigen“ in der Leiste oben → tippe auf den Kreis, auf den ein Gefolgsmann soll (er wird sofort eingesetzt und dein Zug endet; ohne Gefolgsmann tippe auf „Keiner“). „Zurück“ führt zurück zum Legen der Karte.",
+ "深く読む": "Tiefer lesen",
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。": "<b>Sharakussonne Lite</b>: eine leichtere Version von Sharakussonne. Sie läuft auf Smartphones, Tablets und Computern ohne WebGPU. Sie prüft weniger Fortsetzungen und ist deshalb schwächer als Sharakussonne.",
+ "このおすすめは終盤（山札の残り4〜6枚）の読み直しをしていない参考の手です。「深く読む」で読み直せます（この端末で約 ${sec} 秒。途中でやめられます）。": "Dieser Vorschlag ist nur ein Anhaltspunkt: Im Endspiel (4–6 Plättchen im Stapel) wurde er nicht nachgerechnet. „Tiefer lesen“ rechnet ihn nach (etwa ${sec} s auf diesem Gerät; abbrechbar).",
+ "シャラクソンヌLite": "Sharakussonne Lite"
 }

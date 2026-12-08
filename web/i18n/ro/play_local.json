@@ -31,8 +31,6 @@
  "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Se încarcă Sharakussonne… (${mb(p.loaded)} / ${mb(p.total)} MB)",
  "シャラクソンヌを準備しています…": "Se pregătește Sharakussonne…",
  "シャラクソンヌを動かせませんでした:": "Nu s-a putut rula Sharakussonne:",
- "（この端末では使えません: WebGPU が必要です）": " (indisponibil pe acest dispozitiv: necesită WebGPU)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakussonne nu este disponibil pe acest dispozitiv (necesită WebGPU)",
  "先手（赤）": "Primul (roșu)",
  "後手（青）": "Al doilea (albastru)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Plăcuța trasă în avans nu se potrivește nicăieri, așa că a fost aruncată și s-a tras alta",
@@ -53,5 +51,11 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "Cu circa ${d} puncte mai bună decât fără omuleț.",
  "次によい手より約${d}点よい見込み。": "Cu circa ${d} puncte mai bună decât a doua cea mai bună mutare.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Evaluată aproape la fel ca alte mutări – alegere strânsă.",
- "AIの考え: ${why}": "Gândul AI-ului: ${why}"
+ "AIの考え: ${why}": "Gândul AI-ului: ${why}",
+ "深く読んでいます…（評価 ${p.evals} / 約 ${p.total}、残り約 ${left} 秒）": "Citesc mai adânc… (${p.evals} / circa ${p.total} evaluări, încă circa ${left} s)",
+ "（終盤の読み直しなし・参考）": " (finalul nu a fost recitit: orientativ)",
+ "（終盤を読み直し済み）": " (final recitit)",
+ "（おすすめ: シャラクソンヌLite）": " (sugestia lui Sharakussonne Lite)",
+ "（この端末では使えません）": " (indisponibil pe acest dispozitiv)",
+ "この端末ではシャラクソンヌを使えません": "Sharakussonne nu este disponibil pe acest dispozitiv"
 }

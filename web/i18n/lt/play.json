@@ -331,5 +331,9 @@
  "配置を確定": "Patvirtinti padėjimą",
  "戻る": "Atgal",
  "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Bakstelėkite plytelę, kad ją pasuktumėte. Kai tinka, bakstelėkite „Patvirtinti padėjimą“${keys}",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Valdymas (kaip Board Game Arena): bakstelėkite žalią langelį, kad padėtumėte plytelę → bakstelėkite plytelę dar kartą, kad ją pasuktumėte (tik leistinos kryptys) → viršutinėje juostoje „Patvirtinti padėjimą“ → bakstelėkite apskritimą, kur norite figūrėlės (ji padedama iš karto ir ėjimas baigiasi; kad praleistumėte, bakstelėkite „Nėra“). „Atgal“ grąžina prie plytelės dėjimo."
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Valdymas (kaip Board Game Arena): bakstelėkite žalią langelį, kad padėtumėte plytelę → bakstelėkite plytelę dar kartą, kad ją pasuktumėte (tik leistinos kryptys) → viršutinėje juostoje „Patvirtinti padėjimą“ → bakstelėkite apskritimą, kur norite figūrėlės (ji padedama iš karto ir ėjimas baigiasi; kad praleistumėte, bakstelėkite „Nėra“). „Atgal“ grąžina prie plytelės dėjimo.",
+ "深く読む": "Skaityti giliau",
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。": "<b>Sharakussonne Lite</b>: lengvesnė Sharakussonne versija. Ji veikia telefonuose, planšetėse ir kompiuteriuose be WebGPU. Ji peržiūri mažiau tęsinių, todėl yra silpnesnė už Sharakussonne.",
+ "このおすすめは終盤（山札の残り4〜6枚）の読み直しをしていない参考の手です。「深く読む」で読み直せます（この端末で約 ${sec} 秒。途中でやめられます）。": "Šis pasiūlymas yra tik orientacinis: žaidimo pabaigoje (4–6 kortelės krūvelėje) jis nebuvo perskaitytas iš naujo. „Skaityti giliau“ perskaito jį iš naujo (apie ${sec} s šiame įrenginyje; galima atšaukti).",
+ "シャラクソンヌLite": "Sharakussonne Lite"
 }

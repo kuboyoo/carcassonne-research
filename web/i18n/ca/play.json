@@ -331,5 +331,9 @@
  "配置を確定": "Confirma la col·locació",
  "戻る": "Torna",
  "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Toca la peça per girar-la. Quan estigui bé, toca «Confirma la col·locació»${keys}",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Controls (igual que a Board Game Arena): toca una casella verda per col·locar la peça → toca-la de nou per girar-la (només passa per les orientacions vàlides) → «Confirma la col·locació» a la barra de dalt → toca el cercle on vulguis un meeple (es col·loca al moment i el torn s’acaba; per no col·locar-lo, toca «Cap»). «Torna» et retorna a col·locar la peça."
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Controls (igual que a Board Game Arena): toca una casella verda per col·locar la peça → toca-la de nou per girar-la (només passa per les orientacions vàlides) → «Confirma la col·locació» a la barra de dalt → toca el cercle on vulguis un meeple (es col·loca al moment i el torn s’acaba; per no col·locar-lo, toca «Cap»). «Torna» et retorna a col·locar la peça.",
+ "深く読む": "Llegeix més a fons",
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。": "<b>Sharakussonne Lite</b>: una versió lleugera de Sharakussonne. Funciona en mòbils, tauletes i ordinadors sense WebGPU. Examina menys continuacions i, per tant, és més feble que Sharakussonne.",
+ "このおすすめは終盤（山札の残り4〜6枚）の読み直しをしていない参考の手です。「深く読む」で読み直せます（この端末で約 ${sec} 秒。途中でやめられます）。": "Aquest suggeriment és només orientatiu: al final de la partida (4–6 fitxes a la pila) no s’ha tornat a llegir. «Llegeix més a fons» el torna a llegir (uns ${sec} s en aquest dispositiu; es pot cancel·lar).",
+ "シャラクソンヌLite": "Sharakussonne Lite"
 }

@@ -3,5 +3,6 @@
  "、{date} 採用": ", sprejeta {date}",
  "標準（NNUE 風の評価つきの軽い探索。1手1秒ほど）": "Standardna (lažje iskanje z oceno v slogu NNUE; približno 1 s na potezo)",
  "やさしい（目先の点だけを見る練習相手）": "Lahka (nasprotnik za vajo, gleda le takojšnje točke)",
- "最強: シャラクソンヌ（深層強化学習AI。WebGPU が必要、1手10秒以内）": "Najmočnejša: Sharakussonne (UI z globokim spodbujevalnim učenjem; potrebuje WebGPU, manj kot 10 s na potezo)"
+ "最強: シャラクソンヌ（深層強化学習AI。WebGPU が必要、1手10秒以内）": "Najmočnejša: Sharakussonne (UI z globokim spodbujevalnim učenjem; potrebuje WebGPU, manj kot 10 s na potezo)",
+ "とても強い: シャラクソンヌLite（シャラクソンヌの軽量版。WebGPU 不要、1手10秒以内）": "Zelo močan: Sharakussonne Lite (lažja različica Sharakussonna; WebGPU ni potreben, manj kot 10 s na potezo)"
 }

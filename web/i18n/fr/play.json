@@ -331,5 +331,9 @@
  "配置を確定": "Valider la pose",
  "戻る": "Retour",
  "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Touchez la tuile pour la tourner. Si elle vous convient, touchez « Valider la pose »${keys}",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Commandes (comme sur Board Game Arena) : touchez une case verte pour poser la tuile → touchez-la à nouveau pour la tourner (seules les orientations légales défilent) → « Valider la pose » dans la barre du haut → touchez le cercle où placer un meeple (il est posé aussitôt et votre tour se termine ; pour passer, touchez « Aucun »). « Retour » revient à la pose de la tuile."
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Commandes (comme sur Board Game Arena) : touchez une case verte pour poser la tuile → touchez-la à nouveau pour la tourner (seules les orientations légales défilent) → « Valider la pose » dans la barre du haut → touchez le cercle où placer un meeple (il est posé aussitôt et votre tour se termine ; pour passer, touchez « Aucun »). « Retour » revient à la pose de la tuile.",
+ "深く読む": "Lire plus loin",
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。": "<b>Sharakussonne Lite</b> : une version allégée de Sharakussonne. Elle fonctionne sur les téléphones, les tablettes et les ordinateurs sans WebGPU. Elle examine moins de suites et est donc plus faible que Sharakussonne.",
+ "このおすすめは終盤（山札の残り4〜6枚）の読み直しをしていない参考の手です。「深く読む」で読み直せます（この端末で約 ${sec} 秒。途中でやめられます）。": "Cette suggestion n’est qu’indicative : en fin de partie (4 à 6 tuiles dans la pile), elle n’a pas été relue. « Lire plus loin » la relit (environ ${sec} s sur cet appareil ; annulable).",
+ "シャラクソンヌLite": "Sharakussonne Lite"
 }

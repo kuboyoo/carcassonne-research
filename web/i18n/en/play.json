@@ -331,5 +331,9 @@
  "配置を確定": "Confirm placement",
  "戻る": "Back",
  "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Tap the tile to rotate it. When it looks right, tap “Confirm placement”${keys}",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Controls (same flow as Board Game Arena): tap a green square to place the tile → tap the tile again to rotate it (it cycles through legal rotations only) → “Confirm placement” in the bar at the top → tap the circle where you want a meeple (it is placed at once and your turn ends; to skip, tap “None”). “Back” returns to placing the tile."
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Controls (same flow as Board Game Arena): tap a green square to place the tile → tap the tile again to rotate it (it cycles through legal rotations only) → “Confirm placement” in the bar at the top → tap the circle where you want a meeple (it is placed at once and your turn ends; to skip, tap “None”). “Back” returns to placing the tile.",
+ "深く読む": "Read deeper",
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。": "<b>Sharakussonne Lite</b>: a lighter version of Sharakussonne. It runs on phones, tablets and computers without WebGPU. It looks at fewer continuations, so it is weaker than Sharakussonne.",
+ "このおすすめは終盤（山札の残り4〜6枚）の読み直しをしていない参考の手です。「深く読む」で読み直せます（この端末で約 ${sec} 秒。途中でやめられます）。": "This suggestion is only a rough guide: late in the game (4–6 tiles left in the stack) it has not been re-read. “Read deeper” re-reads it (about ${sec} s on this device; you can cancel).",
+ "シャラクソンヌLite": "Sharakussonne Lite"
 }

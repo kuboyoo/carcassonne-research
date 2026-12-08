@@ -14,7 +14,7 @@
     const moves = eng.legalMoves(S);
     if (moves.length === 1) return moves[0];
     const lv = data.levels[level];
-    if (lv.deep) throw new Error("deep level needs its own worker");  // シャラクソンヌは deep/deep_worker.js が計算する
+    if (lv.net) throw new Error("deep level needs its own worker");  // シャラクソンヌ・シャラクソンヌLite は deep/deep_worker.js が計算する
     if (!lv.sims) return eng.greedy(S);
     const move = eng.search(S, searchOpts(data, lv));
     // 山札の残りが少なければ、終局まで読み切った勝率最大の手で指す（FastMCTSAgent の endgame）
@@ -178,7 +178,7 @@
       moves: g.history.map(([cell, gi, piece]) => { const [x, y] = C.xyOf(cell); return [x, y, eng.gVi[gi], piece]; }),
       human_seat: g.human_seat,
       level: g.level,
-      ai: data.levels[g.level].deep ? data.levels[g.level].deep.model.name : data.eval.champion ? data.eval.champion.name : null,
+      ai: data.levels[g.level].net ? deepConfig(data.levels[g.level].net).model.name : data.eval.champion ? data.eval.champion.name : null,
       coach: !!g.coach,
       hints: g.hints || 0,
       undos: g.undos || 0,
@@ -187,7 +187,7 @@
   }
 
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { aiMove, analyzeMoves, runJob, gameRecord, nnOf, moveWhy };
+    module.exports = { aiMove, analyzeMoves, runJob, gameRecord, nnOf, moveWhy, isMobile };
     return;
   }
   root.CarcassonneLocal = { aiMove, analyzeMoves, runJob, gameRecord };
@@ -247,10 +247,10 @@
   // job.history はその時点の写しを渡す（計算が始まる前に対局が進んでも混ざらないように）
   function compute(job) {
     job = { ...job, history: job.history.slice() };
-    // シャラクソンヌの手は、探索で比べた候補手（opts。手の理由に使う）も手の配列に付けて返す
-    if (job.kind === "move" && DATA.levels[job.level].deep) return deepCompute(job).then(r => Object.assign(r.move.slice(), { opts: r.opts || null }));
-    // おすすめの手（ヒント・初心者モードの採点・再生の採点）は、いちばん強いシャラクソンヌが出す。
-    // 動かせない端末（WebGPU が無い）や計算に失敗したときは、JS エンジンの最強設定で出す
+    // シャラクソンヌ・シャラクソンヌLite の手は、探索で比べた候補手（opts。手の理由に使う）も手の配列に付けて返す
+    const net = job.kind === "move" && DATA.levels[job.level].net;
+    if (net) return deepCompute(net, job).then(r => Object.assign(r.move.slice(), { opts: r.opts || null }));
+    // おすすめの手（ヒント・初心者モードの採点・再生の採点）は、この端末で動くいちばん強いAIが出す（下の deepAnalyze）
     if (job.kind === "analyze") return (DATA.levels.deep ? deepAnalyze(job) : computeJs(job).then(r => byAi(r, "js")));
     return computeJs(job);
   }
@@ -261,78 +261,148 @@
       pump();
     });
   }
+  // おすすめの手: シャラクソンヌ（PC で WebGPU があるとき）→ シャラクソンヌLite → JS エンジンの最強設定、の順に、動かせる最初のAIで出す。
+  // 計算に失敗したら次のAIで出す。「深く読む」（job.reread）は Lite だけで、代わりのAIでは出さない
   async function deepAnalyze(job) {
-    if (await deepSupport()) {
-      try { return byAi(await deepCompute(job), "deep"); } catch (err) { /* 下の JS エンジンで出す */ }
+    const sup = await deepSupport();
+    for (const net of job.reread ? ["lite"] : ["deep", "lite"]) {
+      if (!sup[net] || NETS[net].dead) continue;
+      try { return byAi(await deepCompute(net, job), net); }
+      catch (err) { if (job.reread) throw err; }  // やめたときもここに来る
     }
     return byAi(await computeJs(job), "js");
   }
-  // おすすめの手を出したAI（"deep" シャラクソンヌ／"js" 小江戸くん＝JS エンジンの「強い」）を候補手ごとに書く。画面にどちらのAIの手かを出すため
+  // おすすめの手を出したAI（"deep" シャラクソンヌ／"lite" シャラクソンヌLite／"js" 小江戸くん＝JS エンジンの「強い」）を候補手ごとに書く。画面にどのAIの手かを出すため
   // （2026-12 X で「おすすめが悪手では」と聞かれたとき、どちらのAIの手か画面から分からなかった）
   function byAi(opts, by) {
     if (Array.isArray(opts)) for (const o of opts) o.by = by;
     return opts;
   }
 
-  // ---- シャラクソンヌ（docs/PLAY_DEEP.md） ---------------------------------------
-  // AIの手だけを専用の Worker（deep/deep_worker.js。WASM の探索と WebGPU の網）で計算する。Worker は最初の手で作る
-  let deepOk = null, deepWorker = null, deepId = 0;
-  const deepJobs = new Map();
-  // この端末で動かせるか（Worker と WebGPU があるか）
+  // ---- シャラクソンヌ・シャラクソンヌLite（docs/PLAY_DEEP.md） -----------------------
+  // 専用の Worker（deep/deep_worker.js。WASM の探索と網）で計算する。Worker は網ごとに1つで、最初の計算で作る。
+  // "deep" ＝ シャラクソンヌ（E12、WebGPU。PC だけ）、"lite" ＝ シャラクソンヌLite（小さい網、WASM。どの端末でも）。
+  // plan は試す方式の順（lite1 は1スレッド）。失敗か音沙汰なしで次の方式へ進み、戻らない。最後の方式も失敗したら dead（おすすめの手は次のAIへ）
+  const NETS = {
+    deep: { plan: ["gpu", "gpu"], step: 0, worker: null, jobs: new Map(), timer: null, rate: null, dead: false },
+    lite: { plan: ["lite", "lite1"], step: 0, worker: null, jobs: new Map(), timer: null, rate: null, dead: false },
+  };
+  let deepOk = null, deepId = 0;
+  const DEEP_SILENT_MS = 60000;  // Worker から何も届かないまま待つ上限（固まったとみなして次の方式へ）
+  // スマホ・タブレットか（docs/PLAY_DEEP.md「端末の区分」）。iPadOS は Mac と名乗るので、タッチの点の数で見分ける
+  function isMobile(nav) {
+    return !!(nav.userAgentData && nav.userAgentData.mobile) || /Android|iPhone|iPad|iPod/.test(nav.userAgent || "") || (nav.platform === "MacIntel" && nav.maxTouchPoints > 1);
+  }
+  // WASM の SIMD があるか（ONNX Runtime Web に必須。v128 を返すだけの関数が通るかで見る）
+  function hasSimd() {
+    try { return WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11])); }
+    catch (err) { return false; }
+  }
+  // この端末で動かせる網 { deep, lite }。deep は PC で WebGPU があるとき、lite は Worker と WASM の SIMD があるとき
   function deepSupport() {
     if (!deepOk) deepOk = (async () => {
-      try { return typeof Worker !== "undefined" && !!root.navigator.gpu && !!(await root.navigator.gpu.requestAdapter()); }
-      catch (err) { return false; }
+      const nav = root.navigator || {}, sup = { deep: false, lite: false };
+      if (typeof Worker === "undefined" || !hasSimd() || !DATA.levels.deep) return sup;
+      sup.lite = !!DATA.levels.lite;
+      if (!isMobile(nav)) try { sup.deep = !!nav.gpu && !!(await nav.gpu.requestAdapter()); } catch (err) { sup.deep = false; }
+      if (sup.lite && !sup.deep && deepConfig("lite").coi) isolate();
+      return sup;
     })();
     return deepOk;
   }
-  // 読み込みの進み具合を画面の案内に出す（web/play.html の onLocalStatus。null で元の案内に戻す）
+  // おすすめの手と「勝率を表示」を出す網（動かせる強いほう。どちらも無ければ null）
+  async function hintNet() {
+    const sup = await deepSupport();
+    return ["deep", "lite"].find(net => sup[net] && !NETS[net].dead) || null;
+  }
+  // Lite が主役の端末（スマホと、WebGPU の無い PC）で、ページを隔離して WASM の複数スレッドを使えるようにする（coi_sw.js）。初めてのときは
+  // Service Worker を入れてから1度だけ読み直す（途中の対局はこのブラウザに残してあるので続きから）。入れられない環境（アプリ内ブラウザなど）では何もしない ＝ 1スレッド
+  function isolate() {
+    const sw = root.navigator.serviceWorker;
+    if (root.crossOriginIsolated || !sw || !root.isSecureContext || !root.location || !root.sessionStorage) return;
+    sw.register(DATA.levels.deep.deep.base + "../coi_sw.js").then(() => sw.ready).then(() => {
+      if (root.sessionStorage.getItem("cc_coi")) return;  // 読み直しても隔離されない環境で、くり返さない
+      root.sessionStorage.setItem("cc_coi", "1");
+      root.location.reload();
+    }).catch(() => {});
+  }
+  // 網ごとの設定（Lite は共通の設定に Lite の分を重ねる。deep_worker.js と同じ）
+  function deepConfig(net) { const d = DATA.levels.deep.deep; return net === "lite" ? { ...d, ...d.lite } : d; }
+  // 読み込みと「深く読む」の進み具合を画面の案内に出す（web/play.html の onLocalStatus。null で元の案内に戻す）
   function deepStatus(p) {
-    if (!root.onLocalStatus) return;
+    if (!root.onLocalStatus || p.stage === "search") return;
     const mb = n => (n / 1e6).toFixed(0);
     if (p.stage === "ready") root.onLocalStatus(null);
     else if (p.stage === "model") root.onLocalStatus(`Loading Sharakussonne… (${mb(p.loaded)} / ${mb(p.total)} MB)`);
-    else root.onLocalStatus("Preparing Sharakussonne…");
+    else if (p.stage === "reread") {
+      const left = Math.ceil((p.total - p.evals) / p.rate);
+      root.onLocalStatus(`Reading deeper… (${p.evals} / about ${p.total} evaluations, about ${left} s left)`);
+    } else root.onLocalStatus("Preparing Sharakussonne…");
   }
-  // job.kind は "move"（AIの手）か "read"（局面の読み。下の「AIの読み」）。結果は deep_worker.js の result
-  function deepCompute(job, retried = false) {
+  // 「深く読む」の見込みの秒数: 読み直す手の数 moves（上位3手。採点ではHumanの手も足して4手）× 引く種類 約4.5 × rereadSims 回を、
+  // 直前に測った Lite の網の速さで割る（測る前は null）
+  function deepReadSeconds(moves) {
+    return NETS.lite.rate ? Math.ceil(moves * 4.5 * deepConfig("lite").rereadSims / NETS.lite.rate) : null;
+  }
+  // net は "deep" か "lite"、job.kind は "move"（AIの手）・"analyze"（おすすめの手）・"read"（局面の読み。下の「AIの読み」）。結果は deep_worker.js の result
+  function deepCompute(net, job) {
+    const N = NETS[net];
     return new Promise((resolve, reject) => {
-      if (!deepWorker) deepWorker = startDeepWorker(DATA.levels.deep.deep.base);
+      const mode = N.plan[N.step];
+      if (!N.worker) N.worker = startDeepWorker(net, DATA.levels.deep.deep.base);
       const id = ++deepId;
-      deepJobs.set(id, { job, retried, resolve, reject });
-      deepWorker.postMessage({ id, kind: job.kind, deck: job.deck, history: job.history, seed: job.seed, after: !!job.after, played: job.played || null });
+      N.jobs.set(id, { job, resolve, reject });
+      N.worker.postMessage({ id, mode: net === "lite" ? "lite" : "gpu", threads: mode === "lite", kind: job.kind, deck: job.deck, history: job.history, seed: job.seed, after: !!job.after, played: job.played || null, reread: !!job.reread });
+      deepWatch(N);
     });
   }
-  function startDeepWorker(base) {
-    const w = new Worker(base + "deep_worker.js");
-    // 失敗したら（読み込めない・GPU のエラーなど）Worker を捨て、待っている手を新しい Worker でもう一度だけ計算する
-    const fail = detail => {
-      if (deepWorker !== w) return;
+  // 待っている計算があるのに Worker から何も届かなければ、固まったとみなす
+  function deepWatch(N) {
+    clearTimeout(N.timer);
+    if (N.jobs.size && N.worker) N.timer = setTimeout(() => N.worker && N.worker.fail("timeout"), DEEP_SILENT_MS);
+  }
+  function startDeepWorker(net, base) {
+    const N = NETS[net], w = new Worker(base + "deep_worker.js");
+    // 失敗したら（読み込めない・GPU のエラー・固まったなど）Worker を捨て、待っている計算を次の方式でやり直す。
+    // 次の方式が無ければ失敗を返す。"stop"（「深く読む」をやめた）は失敗に数えず、待っている計算だけを断る
+    w.fail = detail => {
+      if (N.worker !== w) return;
       w.terminate();
-      deepWorker = null;
+      N.worker = null;
       deepStatus({ stage: "ready" });
-      const pend = Array.from(deepJobs.values());
-      deepJobs.clear();
+      const pend = Array.from(N.jobs.values()), stop = detail === "stop", last = N.step === N.plan.length - 1;
+      N.jobs.clear();
+      deepWatch(N);
+      if (!stop && last) N.dead = true;
+      if (!stop && !last) N.step++;
       for (const j of pend) {
-        if (j.retried) j.reject(new Error("Could not run Sharakussonne: " + detail));
-        else deepCompute(j.job, true).then(j.resolve, j.reject);
+        if (stop || last) j.reject(new Error("Could not run Sharakussonne: " + detail));
+        else deepCompute(net, j.job).then(j.resolve, j.reject);
       }
     };
     w.onmessage = e => {
-      const j = deepJobs.get(e.data.id);
+      const j = N.jobs.get(e.data.id);
       if (!j) return;
-      if (e.data.error) return fail(e.data.error);
-      if (e.data.progress) return deepStatus(e.data.progress);
-      deepJobs.delete(e.data.id);
+      if (e.data.error) return w.fail(e.data.error);
+      if (e.data.progress) { deepWatch(N); return deepStatus(e.data.progress); }
+      N.jobs.delete(e.data.id);
+      deepWatch(N);
+      if (e.data.rate) N.rate = e.data.rate;
       j.resolve(e.data.result);
     };
-    w.onerror = e => fail(e.message || "worker");
+    w.onerror = e => w.fail(e.message || "worker");
     return w;
+  }
+  // 「深く読む」をやめる: Lite の Worker ごと止める（次の計算で作り直す。網はブラウザのキャッシュから読む）
+  function deepStop() {
+    if (NETS.lite.worker) NETS.lite.worker.fail("stop");
   }
 
   // おすすめの手を出したAIの名前（候補手の by。古い保存の手には無いので空）
   function byText(b) {
     if (b.by === "deep") return " (suggested by Sharakussonne)";
+    // Lite は終盤（山札の残り4〜6枚）の読み直しを「深く読む」を押したときだけ行う（docs/PLAY_DEEP.md「深く読む」）
+    if (b.by === "lite") return " (suggested by Sharakussonne Lite)" + (b.late ? " (late game not re-read: rough guide)" : b.reread ? " (late game re-read)" : "");
     if (b.by === "js") return " (suggested by Koedo-kun, because Sharakussonne can't run on this device)";
     return "";
   }
@@ -350,7 +420,7 @@
   // 解析結果の手を画面用の dict にする（webplay._best_dict と同じ）
   function bestDict(pieceKind, o) {
     const [x, y] = C.xyOf(o.cell);
-    return { x, y, t: eng.gTi[o.g], v: eng.gVi[o.g], piece: o.piece < 0 ? null : o.piece, kind: o.piece < 0 ? null : KIND_JA[pieceKind(o.g, o.piece)], by: o.by || null };
+    return { x, y, t: eng.gTi[o.g], v: eng.gVi[o.g], piece: o.piece < 0 ? null : o.piece, kind: o.piece < 0 ? null : KIND_JA[pieceKind(o.g, o.piece)], by: o.by || null, late: !!o.late, reread: !!o.reread };
   }
 
   // ---- 対局（webplay.HumanGame と同じ） ------------------------------------
@@ -407,18 +477,36 @@
       if (coachJob) {
         if (root.onInterimState) root.onInterimState(this.view()); // 解析を待たずに自分の手を見せる
         // 手はもう置いたので、解析が失敗してもAIの手番は進める（ヒントだけ出さない）
-        const opts = await coachJob.catch(() => null);
-        const best = opts && opts[0];
-        if (best) {
-          this.last_coach = { best: bestDict((g, p) => this.pieceKind(g, p), best), loss: null };
-          const mine = opts.find(o => o.cell === cell && o.g === g && o.piece === p);
-          if (mine) this.last_coach.loss = Math.round(Math.max(0, best.diff - mine.diff) * 10) / 10;
-          this.reviews.push({ ply: this.history.length, loss: this.last_coach.loss, best: this.last_coach.best });
-          this.events.push({ player: this.human_seat, text: coachText(this.last_coach), x: this.last_coach.best.x, y: this.last_coach.best.y, loss: this.last_coach.loss });  // loss: 棋譜の行に悪手・疑問手の印を付ける
-        }
+        this.setCoach(await coachJob.catch(() => null), [cell, g, p], this.history.length);
       }
       if (root.onInterimState) root.onInterimState(this.view());
       await this.advanceAi(aiJob);
+    }
+
+    // 採点: 解析の結果 opts とHumanが指した手 [マス, 向きID, 断片]（ply 手目）から、おすすめの手と損を出して棋譜ログに書く
+    setCoach(opts, [cell, g, p], ply) {
+      const best = opts && opts[0];
+      if (!best) return;
+      this.last_coach = { best: bestDict((gg, pp) => this.pieceKind(gg, pp), best), loss: null, ply };
+      const mine = opts.find(o => o.cell === cell && o.g === g && o.piece === p);
+      if (mine) this.last_coach.loss = Math.round(Math.max(0, best.diff - mine.diff) * 10) / 10;
+      this.reviews = this.reviews.filter(r => r.ply !== ply);  // 「深く読む」で出し直したときは置き換える
+      this.reviews.push({ ply, loss: this.last_coach.loss, best: this.last_coach.best });
+      this.events.push({ player: this.human_seat, text: coachText(this.last_coach), x: this.last_coach.best.x, y: this.last_coach.best.y, loss: this.last_coach.loss });  // loss: 棋譜の行に悪手・疑問手の印を付ける
+    }
+
+    // 「深く読む」の対象: 読み直しなしで出したおすすめ（置く前のヒントが先、無ければ直前の手の採点）。無ければ null
+    deepTarget() {
+      if (this.hint && this.hint.late) return "hint";
+      return this.last_coach && this.last_coach.best.late && this.last_coach.ply ? "coach" : null;
+    }
+    // 「深く読む」: 対象のおすすめを、終盤の読み直しつきで出し直す（docs/PLAY_DEEP.md「深く読む」）
+    async deepRead() {
+      const target = this.deepTarget();
+      if (!target) throw new Error("深く読む手がありません");
+      if (target === "hint") return this.requestHint(true);
+      const ply = this.last_coach.ply, played = this.history[ply - 1];
+      this.setCoach(await compute({ kind: "analyze", deck: this.deck, history: this.history.slice(0, ply - 1), played, seed: this.seed * 1000 + ply - 1, reread: true }), played, ply);
     }
 
     // AIの手番なら、その手の計算を始めて { ply, promise } を返す
@@ -445,12 +533,12 @@
     }
 
     // 置く前のヒント: 今の局面でのAIの最善手（シャラクソンヌ、動かせない端末では最強設定の解析）
-    async requestHint() {
+    async requestHint(reread = false) {
       const S = this.S;
       if (S.sc[C.SC_OVER] || S.sc[C.SC_PL] !== this.human_seat) throw new Error("It is not your turn");
-      const opts = await compute({ kind: "analyze", deck: this.deck, history: this.history, seed: this.seed * 1000 + 500 + this.history.length });
+      const opts = await compute({ kind: "analyze", deck: this.deck, history: this.history, seed: this.seed * 1000 + 500 + this.history.length, reread });
       this.hint = bestDict((g, p) => this.pieceKind(g, p), opts[0]);
-      this.hints++;
+      if (!reread) this.hints++;
     }
 
     async advanceAi(started) {
@@ -543,6 +631,10 @@
         last_coach: this.last_coach,
         review: over && this.coach ? this.reviews : null,
         hint: this.hint,
+        // deep_read: 「深く読む」を出せるとき、その見込みの秒数（まだ測れていなければ null）。無ければ null
+        deep_read: this.deepTarget() ? { seconds: deepReadSeconds(this.deepTarget() === "hint" ? 3 : 4) } : null,
+        // ai_icon: 相手がシャラクソンヌ（"deep"）か シャラクソンヌLite（"lite"）なら、その名前（AIの名前の横のアイコンに使う）
+        ai_icon: DATA.levels[this.level].net || null,
         can_undo: this.snaps.length > 0 && !over,
         events: this.events.slice(-40),
         placements,
@@ -584,11 +676,11 @@
       this.goto(0);
     }
     // ply 手目（1始まり）を、その手の直前の局面で解析して採点する（初心者モードと同じ。シャラクソンヌか最強設定）
-    async analyze(ply) {
+    async analyze(ply, reread = false) {
       ply = ply | 0;
-      if (ply < 1 || ply > this.plays.length || this.analysis[ply]) return;
+      if (ply < 1 || ply > this.plays.length || (this.analysis[ply] && !reread)) return;
       const [cell, g, piece] = this.plays[ply - 1];
-      const opts = await compute({ kind: "analyze", deck: this.deck, history: this.plays.slice(0, ply - 1), played: [cell, g, piece], seed: 7000 + ply });
+      const opts = await compute({ kind: "analyze", deck: this.deck, history: this.plays.slice(0, ply - 1), played: [cell, g, piece], seed: 7000 + ply, reread });
       const best = opts[0], mine = opts.find(o => o.cell === cell && o.g === g && o.piece === piece);
       const S = eng.newGame(this.deck);
       for (const m of this.plays.slice(0, ply - 1)) eng.applyMove(S, m[0], m[1], m[2]);
@@ -600,6 +692,14 @@
         // 最善とほぼ同じ手には、なぜその手か（下の moveWhy）を添える
         why: loss !== null && loss < 1 ? moveWhy(eng, C, S, opts, [cell, g, piece]) : null,
       };
+    }
+    deepTarget() {
+      const a = this.analysis[this.ply];
+      return a && a.best.late ? "replay" : null;
+    }
+    async deepRead() {
+      if (!this.deepTarget()) throw new Error("深く読む手がありません");
+      await this.analyze(this.ply, true);
     }
     goto(ply) {
       ply = Math.max(0, Math.min(this.plays.length, ply | 0));
@@ -623,6 +723,7 @@
       const a = this.analysis[this.ply] || null;
       // ava: AI同士の棋譜（ai_vs_ai。ページはHuman・AIでなく先手・後手と呼ぶ）
       v.next = null;  // 再生では先引きを出さない
+      v.ai_icon = null;  // 棋譜の相手がどちらの網だったかは、この端末の網とは関係がない
       // bad: 採点が済んだ手のうち損の大きい手（手数・損・Humanの手か）。形勢グラフの印と「次の悪手へ」に使う
       const bad = Object.entries(this.analysis).filter(([, x]) => x.loss !== null && x.loss >= 5).map(([k, x]) => ({ ply: +k, loss: x.loss, human: x.human })).sort((p, q) => p.ply - q.ply);
       v.replay = { ply: this.ply, total: this.plays.length, last: last && { x: last[0], y: last[1], p: this.last_who }, curve: this.curve, analysis: a, ava: !!this.rec.ai_vs_ai, bad };
@@ -647,7 +748,7 @@
   // このブラウザに残した途中の対局を読み込む（AIの手番で閉じられていたら、AIの手を進める）
   async function loadLive() {
     let g = restoreLive();
-    if (g && DATA.levels[g.level].deep && !(await deepSupport())) g = null;  // シャラクソンヌを動かせない端末では続けられない
+    if (g && DATA.levels[g.level].net && !(await deepSupport())[DATA.levels[g.level].net]) g = null;  // その強さを動かせない端末では続けられない
     if (g && !g.S.sc[C.SC_OVER] && g.S.sc[C.SC_PL] !== g.human_seat) { await g.advanceAi(); saveLive(g); }
     return g;
   }
@@ -688,7 +789,7 @@
     if (!g.reads.has(sig)) {
       // Humanが指した直後の局面は、次に引くタイルで平均した勝率（after）も読む（手の良し悪しの印に使う。docs/PLAY_DEEP.md「AIの読み」）
       const after = ply > 0 && (ply - 1) % 2 === g.human_seat;
-      const p = deepCompute({ kind: "read", deck: Array.from(g.deck), history: hist, seed: 0, after }), e = { ply, p, r: undefined };
+      const p = hintNet().then(net => deepCompute(net, { kind: "read", deck: Array.from(g.deck), history: hist, seed: 0, after })), e = { ply, p, r: undefined };
       g.reads.set(sig, e);
       p.then(r => { e.r = r; }, () => g.reads.delete(sig));
     }
@@ -697,7 +798,7 @@
   const plyOf = g => g instanceof ReplayGame ? g.ply : g.history.length;
   root.DEEP_READ = {
     // この端末で読めるか（網があり、WebGPU が使える）
-    available: async () => !!DATA.levels.deep && await deepSupport(),
+    available: async () => !!(await hintNet()),
     // 今の盤面の読み。{ ply, read: deep_player.mjs の read の結果（終局は null） }。対局が無ければ null
     async now() {
       const g = game;
@@ -740,8 +841,16 @@
       for (const [k, v] of Object.entries(DATA.levels)) levels[k] = v.label;
       // unavailable: この端末では選べない強さと、選択肢に添える理由
       const unavailable = {};
-      if (DATA.levels.deep && !(await deepSupport())) unavailable.deep = " (not available on this device: needs WebGPU)";
-      return { tiles: LIB, levels, unavailable };
+      // icons: 強さに添えるアイコン（シャラクソンヌと Lite を見分ける。docs/PLAY_DEEP.md「アイコン」）
+      const icons = {};
+      const sup = await deepSupport();
+      for (const net of ["deep", "lite"]) {
+        if (!DATA.levels[net]) continue;
+        if (!sup[net]) unavailable[net] = " (not available on this device)";
+        icons[net] = DATA.levels.deep.deep.base + deepConfig(net).icon;
+      }
+      // hint_ai: おすすめの手と「勝率を表示」を出す網（"deep"・"lite"。どちらも動かせなければ null）
+      return { tiles: LIB, levels, unavailable, icons, hint_ai: await hintNet() };
     }
     if (path === "/api/state") {
       if (!game) game = await loadLive();
@@ -749,7 +858,7 @@
     }
     if (path === "/api/new") {
       if (!DATA.levels[body.level]) throw new Error("Unknown strength");
-      if (DATA.levels[body.level].deep && !(await deepSupport())) throw new Error("Sharakussonne is not available on this device (needs WebGPU)");
+      if (DATA.levels[body.level].net && !(await deepSupport())[DATA.levels[body.level].net]) throw new Error("Sharakussonne is not available on this device");
       game = new LocalGame(Number(body.seed), Number(body.human_seat), body.level, String(body.name || "").slice(0, 40), !!body.coach, Array.isArray(body.deck) ? body.deck : null);
       await game.advanceAi();
       saveLive(game);
@@ -785,6 +894,17 @@
     if (path === "/api/replay_close") {
       if (game instanceof ReplayGame) game = live;
       return game ? game.view() : null;
+    }
+    if (path === "/api/deep_read") {
+      if (!game) throw new Error("No game in progress");
+      const g = game;
+      try { await g.deepRead(); } catch (err) { /* やめた・失敗した: おすすめは元のまま */ }
+      if (g === game && !(g instanceof ReplayGame)) saveLive(g);
+      return g === game ? g.view() : null;
+    }
+    if (path === "/api/deep_stop") {
+      deepStop();
+      return null;
     }
     if (path === "/api/undo" || path === "/api/hint") {
       if (!game) throw new Error("No game in progress");

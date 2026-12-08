@@ -31,8 +31,6 @@
  "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Načítava sa Sharakussonne… (${mb(p.loaded)} / ${mb(p.total)} MB)",
  "シャラクソンヌを準備しています…": "Pripravuje sa Sharakussonne…",
  "シャラクソンヌを動かせませんでした:": "Sharakussonne sa nepodarilo spustiť:",
- "（この端末では使えません: WebGPU が必要です）": " (na tomto zariadení nie je dostupná: potrebuje WebGPU)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakussonne nie je na tomto zariadení dostupná (potrebuje WebGPU)",
  "先手（赤）": "Prvý (červený)",
  "後手（青）": "Druhý (modrý)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Kartičku potiahnutú vopred nemožno nikam priložiť, preto bola odložená a potiahnutá nová",
@@ -53,5 +51,11 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "Asi o ${d} bodov lepšie než bez figúrky.",
  "次によい手より約${d}点よい見込み。": "Asi o ${d} bodov lepšie než druhý najlepší ťah.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Hodnotené takmer rovnako ako iné ťahy – tesná voľba.",
- "AIの考え: ${why}": "Úvaha AI: ${why}"
+ "AIの考え: ${why}": "Úvaha AI: ${why}",
+ "深く読んでいます…（評価 ${p.evals} / 約 ${p.total}、残り約 ${left} 秒）": "Čítam hlbšie… (${p.evals} / asi ${p.total} vyhodnotení, zostáva asi ${left} s)",
+ "（終盤の読み直しなし・参考）": " (koncovka znova neprepočítaná: orientačne)",
+ "（終盤を読み直し済み）": " (koncovka znova prepočítaná)",
+ "（おすすめ: シャラクソンヌLite）": " (odporúča Sharakussonne Lite)",
+ "（この端末では使えません）": " (na tomto zariadení nie je dostupná)",
+ "この端末ではシャラクソンヌを使えません": "Sharakussonne nie je na tomto zariadení dostupná"
 }

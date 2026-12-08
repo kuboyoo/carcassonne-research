@@ -331,5 +331,9 @@
  "配置を確定": "Confirmar colocação",
  "戻る": "Voltar",
  "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Toque na peça para girá-la. Quando estiver certa, toque em “Confirmar colocação”${keys}",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Controles (igual ao Board Game Arena): toque numa casa verde para colocar a peça → toque nela de novo para girá-la (só passa pelas orientações válidas) → “Confirmar colocação” na barra de cima → toque no círculo onde quer um meeple (ele é colocado na hora e seu turno termina; para não colocar, toque em “Nenhum”). “Voltar” retorna à colocação da peça."
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Controles (igual ao Board Game Arena): toque numa casa verde para colocar a peça → toque nela de novo para girá-la (só passa pelas orientações válidas) → “Confirmar colocação” na barra de cima → toque no círculo onde quer um meeple (ele é colocado na hora e seu turno termina; para não colocar, toque em “Nenhum”). “Voltar” retorna à colocação da peça.",
+ "深く読む": "Ler mais fundo",
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。": "<b>Sharakussonne Lite</b>: uma versão leve do Sharakussonne. Funciona em celulares, tablets e computadores sem WebGPU. Examina menos continuações, por isso é mais fraca que o Sharakussonne.",
+ "このおすすめは終盤（山札の残り4〜6枚）の読み直しをしていない参考の手です。「深く読む」で読み直せます（この端末で約 ${sec} 秒。途中でやめられます）。": "Esta sugestão é apenas uma referência: no fim da partida (4–6 peças na pilha) ela não foi relida. “Ler mais fundo” relê a sugestão (cerca de ${sec} s neste aparelho; pode cancelar).",
+ "シャラクソンヌLite": "Sharakussonne Lite"
 }

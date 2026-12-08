@@ -31,8 +31,6 @@
  "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Sharakussonne laden… (${mb(p.loaded)} / ${mb(p.total)} MB)",
  "シャラクソンヌを準備しています…": "Sharakussonne voorbereiden…",
  "シャラクソンヌを動かせませんでした:": "Sharakussonne kon niet starten:",
- "（この端末では使えません: WebGPU が必要です）": " (niet beschikbaar op dit apparaat: WebGPU vereist)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakussonne is niet beschikbaar op dit apparaat (WebGPU vereist)",
  "先手（赤）": "Eerste (rood)",
  "後手（青）": "Tweede (blauw)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Je vooruit getrokken tegel past nergens en is afgelegd; er is een nieuwe getrokken",
@@ -53,5 +51,11 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "Ongeveer ${d} punten beter dan geen meeple plaatsen.",
  "次によい手より約${d}点よい見込み。": "Ongeveer ${d} punten beter dan de op één na beste zet.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Ongeveer even goed als andere zetten: een lastige keuze.",
- "AIの考え: ${why}": "Gedachte van de AI: ${why}"
+ "AIの考え: ${why}": "Gedachte van de AI: ${why}",
+ "深く読んでいます…（評価 ${p.evals} / 約 ${p.total}、残り約 ${left} 秒）": "Dieper aan het lezen… (${p.evals} / ongeveer ${p.total} evaluaties, nog ongeveer ${left} s)",
+ "（終盤の読み直しなし・参考）": " (eindspel niet opnieuw doorgerekend: richtlijn)",
+ "（終盤を読み直し済み）": " (eindspel opnieuw doorgerekend)",
+ "（おすすめ: シャラクソンヌLite）": " (voorstel van Sharakussonne Lite)",
+ "（この端末では使えません）": " (niet beschikbaar op dit apparaat)",
+ "この端末ではシャラクソンヌを使えません": "Sharakussonne is niet beschikbaar op dit apparaat"
 }

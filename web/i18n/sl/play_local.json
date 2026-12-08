@@ -31,8 +31,6 @@
  "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Nalagam Sharakussonne … (${mb(p.loaded)} / ${mb(p.total)} MB)",
  "シャラクソンヌを準備しています…": "Pripravljam Sharakussonne …",
  "シャラクソンヌを動かせませんでした:": "Sharakussonne ni bilo mogoče zagnati:",
- "（この端末では使えません: WebGPU が必要です）": " (na tej napravi ni na voljo: potrebuje WebGPU)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakussonne na tej napravi ni na voljo (potrebuje WebGPU)",
  "先手（赤）": "Prvi (rdeči)",
  "後手（青）": "Drugi (modri)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Vnaprej izvlečene ploščice ni mogoče nikamor položiti, zato je bila zavržena in izvlečena nova",
@@ -53,5 +51,11 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "Približno ${d} točk bolje kot brez možica.",
  "次によい手より約${d}点よい見込み。": "Približno ${d} točk bolje od druge najboljše poteze.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Ocenjeno skoraj enako kot druge poteze – tesna izbira.",
- "AIの考え: ${why}": "Razmislek UI: ${why}"
+ "AIの考え: ${why}": "Razmislek UI: ${why}",
+ "深く読んでいます…（評価 ${p.evals} / 約 ${p.total}、残り約 ${left} 秒）": "Berem globlje… (${p.evals} / približno ${p.total} ocen, še približno ${left} s)",
+ "（終盤の読み直しなし・参考）": " (končnica ni ponovno prebrana: okvirno)",
+ "（終盤を読み直し済み）": " (končnica ponovno prebrana)",
+ "（おすすめ: シャラクソンヌLite）": " (predlog Sharakussonne Lite)",
+ "（この端末では使えません）": " (na tej napravi ni na voljo)",
+ "この端末ではシャラクソンヌを使えません": "Sharakussonne na tej napravi ni na voljo"
 }

@@ -31,8 +31,6 @@
  "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Įkeliamas Sharakussonne… (${mb(p.loaded)} / ${mb(p.total)} MB)",
  "シャラクソンヌを準備しています…": "Ruošiamas Sharakussonne…",
  "シャラクソンヌを動かせませんでした:": "Nepavyko paleisti Sharakussonne:",
- "（この端末では使えません: WebGPU が必要です）": " (šiame įrenginyje negalimas: reikia WebGPU)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakussonne šiame įrenginyje negalimas (reikia WebGPU)",
  "先手（赤）": "Pirmas (raudonas)",
  "後手（青）": "Antras (mėlynas)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Iš anksto ištrauktos plytelės niekur negalima padėti, todėl ji išmesta ir ištraukta nauja",
@@ -53,5 +51,11 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "Apie ${d} taškų geriau nei nedėti žmogeliuko.",
  "次によい手より約${d}点よい見込み。": "Apie ${d} taškų geriau nei antras geriausias ėjimas.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Įvertinta beveik taip pat kaip kiti ėjimai – sunkus pasirinkimas.",
- "AIの考え: ${why}": "DI mintis: ${why}"
+ "AIの考え: ${why}": "DI mintis: ${why}",
+ "深く読んでいます…（評価 ${p.evals} / 約 ${p.total}、残り約 ${left} 秒）": "Skaitau giliau… (${p.evals} / apie ${p.total} įvertinimų, liko apie ${left} s)",
+ "（終盤の読み直しなし・参考）": " (pabaiga neperskaityta iš naujo: orientacinis)",
+ "（終盤を読み直し済み）": " (pabaiga perskaityta iš naujo)",
+ "（おすすめ: シャラクソンヌLite）": " (siūlo Sharakussonne Lite)",
+ "（この端末では使えません）": " (šiame įrenginyje negalimas)",
+ "この端末ではシャラクソンヌを使えません": "Sharakussonne šiame įrenginyje negalimas"
 }

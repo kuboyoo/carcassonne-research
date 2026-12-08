@@ -31,8 +31,6 @@
  "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Sharakussonne yükleniyor… (${mb(p.loaded)} / ${mb(p.total)} MB)",
  "シャラクソンヌを準備しています…": "Sharakussonne hazırlanıyor…",
  "シャラクソンヌを動かせませんでした:": "Sharakussonne çalıştırılamadı:",
- "（この端末では使えません: WebGPU が必要です）": " (bu cihazda kullanılamaz: WebGPU gerekir)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakussonne bu cihazda kullanılamıyor (WebGPU gerekir)",
  "先手（赤）": "Başlayan (kırmızı)",
  "後手（青）": "İkinci (mavi)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Önceden çektiğiniz karo hiçbir yere konamıyor, bu yüzden atıldı ve yenisi çekildi",
@@ -53,5 +51,11 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "Piyon koymamaktan yaklaşık ${d} puan daha iyi.",
  "次によい手より約${d}点よい見込み。": "İkinci en iyi hamleden yaklaşık ${d} puan daha iyi.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Diğer hamlelerle neredeyse aynı değerlendirildi – zor bir seçim.",
- "AIの考え: ${why}": "YZ’nin düşüncesi: ${why}"
+ "AIの考え: ${why}": "YZ’nin düşüncesi: ${why}",
+ "深く読んでいます…（評価 ${p.evals} / 約 ${p.total}、残り約 ${left} 秒）": "Daha derin okunuyor… (${p.evals} / yaklaşık ${p.total} değerlendirme, yaklaşık ${left} sn kaldı)",
+ "（終盤の読み直しなし・参考）": " (oyun sonu yeniden okunmadı: yol gösterici)",
+ "（終盤を読み直し済み）": " (oyun sonu yeniden okundu)",
+ "（おすすめ: シャラクソンヌLite）": " (Sharakussonne Lite önerisi)",
+ "（この端末では使えません）": " (bu cihazda kullanılamaz)",
+ "この端末ではシャラクソンヌを使えません": "Sharakussonne bu cihazda kullanılamıyor"
 }

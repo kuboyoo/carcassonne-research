@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>シャラクソンヌの計測 / Sharakussonne speed test</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 16px; line-height: 1.6; max-width: 720px; }
+  button { font-size: 16px; padding: 8px 14px; margin: 4px 4px 4px 0; }
+  pre { background: #f3f4f6; padding: 10px; overflow: auto; font-size: 12px; white-space: pre-wrap; word-break: break-all; }
+  table { border-collapse: collapse; font-size: 13px; } td, th { border: 1px solid #ccc; padding: 3px 8px; text-align: right; } th:first-child, td:first-child { text-align: left; }
+</style>
+</head>
+<body>
+<!-- 実機の計測ページ（docs/PLAY_DEEP.md「計測ページ」）。この端末でシャラクソンヌ（WebGPU）と シャラクソンヌLite（WASM）がどれだけの速さで動くかを測る。
+     結果はこの画面に出すだけで、外へは何も送らない。対戦ページと同じ ONNX Runtime Web と同じ網を読む。 -->
+<h1>シャラクソンヌの計測 <small>/ speed test</small></h1>
+<p>この端末で対戦ページのAI（シャラクソンヌ・シャラクソンヌLite）がどれだけの速さで動くかを測ります。結果はこの画面に出るだけで、どこにも送りません。
+「測る」を押すと約 40MB を読み込みます（Wi-Fi をおすすめします）。1〜3 分かかります。<br>
+<small>This page measures how fast the site's AIs run on this device. Nothing is sent anywhere; the result only appears below. Pressing “Measure” downloads about 40 MB and takes 1–3 minutes.</small></p>
+<p><button id="go">測る / Measure</button><button id="heat">発熱の計測（60 秒）/ 60 s sustained</button><button id="copy" disabled>結果をコピー / Copy result</button></p>
+<p id="status"></p>
+<table id="table" hidden><thead><tr><th>項目 / item</th><th>用意 ms</th><th>局面×トークン</th><th>初回 ms</th><th>1回 ms</th><th>評価/秒</th></tr></thead><tbody></tbody></table>
+<pre id="out"></pre>
+<script src="../play_data.js"></script>
+<script>
+"use strict";
+const DEEP = PLAY_DATA.levels.deep.deep, $ = (id) => document.getElementById(id);
+const report = { page: "measure-1", time: new Date().toISOString(), env: {}, items: {} };
+const show = () => { $("out").textContent = JSON.stringify(report, null, 1); $("copy").disabled = false; };
+const url = (m) => new URL(`${m.file}?v=${m.sha256.slice(0, 16)}`, location.href).href;
+
+// 環境（WebGPU の有無・隔離・WebGL。対戦ページがどの網を選ぶかの切り分けに使う）
+async function env() {
+  const n = navigator, e = report.env;
+  Object.assign(e, { userAgent: n.userAgent, uaMobile: n.userAgentData ? n.userAgentData.mobile : null, platform: n.platform, maxTouchPoints: n.maxTouchPoints,
+    hardwareConcurrency: n.hardwareConcurrency, deviceMemory: n.deviceMemory || null, screen: [screen.width, screen.height, devicePixelRatio],
+    secure: isSecureContext, serviceWorker: "serviceWorker" in n, crossOriginIsolated: self.crossOriginIsolated, sharedArrayBuffer: typeof SharedArrayBuffer !== "undefined", webgpu: !!n.gpu });
+  try {
+    e.simd = WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11]));
+    const gl = document.createElement("canvas").getContext("webgl2");
+    if (gl) {
+      const x = gl.getExtension("WEBGL_debug_renderer_info");
+      e.webgl2 = { renderer: x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : null, float: !!gl.getExtension("EXT_color_buffer_float"), halfFloat: !!gl.getExtension("EXT_color_buffer_half_float"), maxTexture: gl.getParameter(gl.MAX_TEXTURE_SIZE) };
+    } else e.webgl2 = null;
+    if (n.gpu) { const a = await n.gpu.requestAdapter(); e.webgpuAdapter = a ? { vendor: (a.info || {}).vendor, architecture: (a.info || {}).architecture, f16: a.features.has("shader-f16") } : null; }
+  } catch (err) { e.error = String(err); }
+  show();
+}
+// 1項目を Worker で測る。limit ミリ秒たっても終わらなければ「固まった」と記録して Worker を捨てる
+function measure(name, job, limit = 120000) {
+  return new Promise((done) => {
+    const w = new Worker("measure_worker.js"), item = report.items[name] = { step: "start" };
+    const end = (extra) => { clearTimeout(timer); w.terminate(); Object.assign(item, extra); delete item.step; show(); row(name, item); done(); };
+    const timer = setTimeout(() => end({ error: `no answer in ${limit / 1000} s at step ${item.step}` }), limit);
+    w.onmessage = (e) => {
+      if (e.data.step) { item.step = e.data.step; $("status").textContent = `${name}: ${e.data.step}`; return; }
+      end(e.data.error ? { error: e.data.error, ...(e.data.result || {}) } : e.data.result);
+    };
+    w.onerror = (e) => end({ error: e.message || "worker error" });
+    w.postMessage({ ort: DEEP.ort, ...job });
+  });
+}
+function row(name, item) {
+  $("table").hidden = false;
+  const add = (cells) => { const tr = $("table").tBodies[0].insertRow(); for (const c of cells) tr.insertCell().textContent = c; };
+  if (item.error) add([name, item.createMs || "", "", "", "", item.error]);
+  for (const r of item.runs || []) add([name, item.createMs, `${r.n}×${r.t}`, r.firstMs, r.medianMs, r.perSecond]);
+  if (item.sustain) add([name, "", "8×128, 60 s", "", "", `${item.sustain.first10s} → ${item.sustain.last10s}`]);
+}
+const LITE = DEEP.lite && url(DEEP.lite.model), FULL = url(DEEP.model);
+const WASM_SHAPES = [[1, 32], [1, 64], [1, 96], [1, 128], [8, 128]], GPU_SHAPES = [[8, 64], [8, 128], [1, 128]];
+$("go").onclick = async () => {
+  $("go").disabled = $("heat").disabled = true;
+  await env();
+  await measure("lite wasm x1", { model: LITE, ep: "wasm", threads: 1, shapes: WASM_SHAPES });
+  if (self.crossOriginIsolated) for (const threads of [2, 4]) await measure(`lite wasm x${threads}`, { model: LITE, ep: "wasm", threads, shapes: WASM_SHAPES });
+  if (navigator.gpu) {
+    await measure("lite webgpu", { model: LITE, ep: "webgpu", threads: 1, shapes: GPU_SHAPES });
+    await measure("full webgpu", { model: FULL, ep: "webgpu", threads: 1, shapes: GPU_SHAPES });
+  }
+  $("status").textContent = "済み / done";
+  $("go").disabled = $("heat").disabled = false;
+};
+$("heat").onclick = async () => {
+  $("go").disabled = $("heat").disabled = true;
+  await env();
+  const threads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;
+  await measure(`lite wasm x${threads} sustained`, { model: LITE, ep: "wasm", threads, shapes: [], sustainMs: 60000 }, 180000);
+  $("status").textContent = "済み / done";
+  $("go").disabled = $("heat").disabled = false;
+};
+$("copy").onclick = () => navigator.clipboard.writeText($("out").textContent).then(() => { $("status").textContent = "コピーしました / copied"; }, () => { $("status").textContent = "コピーできませんでした。下の文字を選んでコピーしてください / select the text below"; });
+// 複数スレッドを測るために、このページを隔離する（対戦ページと同じ coi_sw.js。初回だけ1度読み直す）
+if ("serviceWorker" in navigator && isSecureContext && !self.crossOriginIsolated) {
+  navigator.serviceWorker.register("../coi_sw.js").then(() => navigator.serviceWorker.ready).then(() => {
+    if (sessionStorage.getItem("cc_coi_measure")) return;
+    sessionStorage.setItem("cc_coi_measure", "1");
+    location.reload();
+  }).catch(() => {});
+}
+env();
+</script>
+</body>
+</html>

@@ -31,8 +31,6 @@
  "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Loading Sharakussonne… (${mb(p.loaded)} / ${mb(p.total)} MB)",
  "シャラクソンヌを準備しています…": "Preparing Sharakussonne…",
  "シャラクソンヌを動かせませんでした:": "Could not run Sharakussonne:",
- "（この端末では使えません: WebGPU が必要です）": " (not available on this device: needs WebGPU)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakussonne is not available on this device (needs WebGPU)",
  "先手（赤）": "First (red)",
  "後手（青）": "Second (blue)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Your drawn-ahead tile fits nowhere, so it was discarded and redrawn",
@@ -53,5 +51,11 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "About ${d} points better than not placing a meeple.",
  "次によい手より約${d}点よい見込み。": "About ${d} points better than the next-best move.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Rated about the same as other moves; a close call.",
- "AIの考え: ${why}": "AI's thinking: ${why}"
+ "AIの考え: ${why}": "AI's thinking: ${why}",
+ "深く読んでいます…（評価 ${p.evals} / 約 ${p.total}、残り約 ${left} 秒）": "Reading deeper… (${p.evals} / about ${p.total} evaluations, about ${left} s left)",
+ "（終盤の読み直しなし・参考）": " (late game not re-read: rough guide)",
+ "（終盤を読み直し済み）": " (late game re-read)",
+ "（おすすめ: シャラクソンヌLite）": " (suggested by Sharakussonne Lite)",
+ "（この端末では使えません）": " (not available on this device)",
+ "この端末ではシャラクソンヌを使えません": "Sharakussonne is not available on this device"
 }

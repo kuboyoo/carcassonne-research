@@ -331,5 +331,9 @@
  "配置を確定": "Bekræft placering",
  "戻る": "Tilbage",
  "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Tryk på brikken for at dreje den. Når den passer, tryk på »Bekræft placering«${keys}",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Betjening (som på Board Game Arena): tryk på et grønt felt for at lægge brikken → tryk på brikken igen for at dreje den (kun tilladte retninger) → »Bekræft placering« i bjælken øverst → tryk på cirklen, hvor du vil have en meeple (den sættes straks, og din tur slutter; tryk på »Ingen« for at springe over). »Tilbage« fører tilbage til at lægge brikken."
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Betjening (som på Board Game Arena): tryk på et grønt felt for at lægge brikken → tryk på brikken igen for at dreje den (kun tilladte retninger) → »Bekræft placering« i bjælken øverst → tryk på cirklen, hvor du vil have en meeple (den sættes straks, og din tur slutter; tryk på »Ingen« for at springe over). »Tilbage« fører tilbage til at lægge brikken.",
+ "深く読む": "Læs dybere",
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。": "<b>Sharakussonne Lite</b>: en lettere version af Sharakussonne. Den kører på telefoner, tablets og computere uden WebGPU. Den ser på færre fortsættelser og er derfor svagere end Sharakussonne.",
+ "このおすすめは終盤（山札の残り4〜6枚）の読み直しをしていない参考の手です。「深く読む」で読み直せます（この端末で約 ${sec} 秒。途中でやめられます）。": "Dette forslag er kun vejledende: i slutspillet (4–6 brikker i bunken) er det ikke læst igen. “Læs dybere” læser det igen (ca. ${sec} s på denne enhed; du kan annullere).",
+ "シャラクソンヌLite": "Sharakussonne Lite"
 }

@@ -331,5 +331,9 @@
  "配置を確定": "Potvrdi postavljanje",
  "戻る": "Natrag",
  "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Dodirnite pločicu da je okrenete. Kad je dobro, dodirnite „Potvrdi postavljanje”${keys}",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Upravljanje (kao na Board Game Areni): dodirnite zeleno polje da postavite pločicu → ponovno dodirnite pločicu da je okrenete (samo dopušteni smjerovi) → „Potvrdi postavljanje” na traci gore → dodirnite krug gdje želite figuricu (postavlja se odmah i potez završava; za preskok dodirnite „Ništa”). „Natrag” vraća na postavljanje pločice."
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Upravljanje (kao na Board Game Areni): dodirnite zeleno polje da postavite pločicu → ponovno dodirnite pločicu da je okrenete (samo dopušteni smjerovi) → „Potvrdi postavljanje” na traci gore → dodirnite krug gdje želite figuricu (postavlja se odmah i potez završava; za preskok dodirnite „Ništa”). „Natrag” vraća na postavljanje pločice.",
+ "深く読む": "Čitaj dublje",
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。": "<b>Sharakussonne Lite</b>: lakša verzija Sharakussonnea. Radi na mobitelima, tabletima i računalima bez WebGPU-a. Razmatra manje nastavaka pa je slabija od Sharakussonnea.",
+ "このおすすめは終盤（山札の残り4〜6枚）の読み直しをしていない参考の手です。「深く読む」で読み直せます（この端末で約 ${sec} 秒。途中でやめられます）。": "Ovaj je prijedlog samo orijentir: u završnici (4–6 pločica u hrpi) nije ponovno pročitan. „Čitaj dublje” ponovno ga čita (oko ${sec} s na ovom uređaju; može se odustati).",
+ "シャラクソンヌLite": "Sharakussonne Lite"
 }

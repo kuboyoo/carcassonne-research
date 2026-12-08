@@ -7,7 +7,7 @@ Issue の画面が開き、本人が見てから送信する）。Issue は .git
 
 棋譜（1局）の形:
     {"v": 1, "deck": [71枚の種別index], "moves": [[x, y, 向き, 断片(-1=なし)], ...],
-     "human_seat": 0|1, "level": "strong"|"standard"|"greedy"|"deep", "ai": "gen1144",
+     "human_seat": 0|1, "level": "strong"|"standard"|"greedy"|"deep"|"lite", "ai": "gen1144",
      "coach": bool, "hints": int, "undos": int, "scores": [先手, 後手]}
 名前などの個人情報は棋譜には入れない（受け取っても捨てる）。任意のハンドルネーム（"name"）だけは、
 `clean_name` で検査してから棋譜とは別のファイル（data/human_game_names.json、`names_path`）に置き、
@@ -38,7 +38,7 @@ from .tiles import TileSet, load_tileset
 
 VERSION = 1
 MARK = "carcassonne-game-record"  # Issue の本文に入れる目印（ワークフローはこれで棋譜の Issue を見分ける）
-LEVELS = ("strong", "standard", "greedy", "deep")
+LEVELS = ("strong", "standard", "greedy", "deep", "lite")
 
 
 NAME_MAX = 16  # ハンドルネームの長さの上限（文字数）。web/play.html の HANDLE_MAX と同じ
