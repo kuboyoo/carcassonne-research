@@ -1,14 +1,14 @@
 {
- "games": 105,
- "human_moves": 3745,
- "human_wins": 42,
+ "games": 106,
+ "human_moves": 3781,
+ "human_wins": 43,
  "mean_loss": 1.0,
- "loss_bad_per_game": 17.6,
- "loss_small_per_game": 19.3,
- "bad_moves": 379,
+ "loss_bad_per_game": 17.5,
+ "loss_small_per_game": 19.4,
+ "bad_moves": 380,
  "bad_per_game": 3.6,
  "by_cat": {
-  "no_meeple": 207,
+  "no_meeple": 208,
   "extra_meeple": 24,
   "other_feature": 61,
   "placement": 87,
@@ -17,15 +17,15 @@
  "by_phase": {
   "early": {
    "bad": 29,
-   "moves": 1260
+   "moves": 1272
   },
   "middle": {
-   "bad": 120,
-   "moves": 1260
+   "bad": 121,
+   "moves": 1272
   },
   "late": {
    "bad": 230,
-   "moves": 1225
+   "moves": 1237
   }
  },
  "worst": [
@@ -121,7 +121,7 @@
   "trend": true
  },
  "clean": {
-  "games": 105,
+  "games": 106,
   "quarter": 26,
   "loss": [
    24.5,
@@ -129,7 +129,7 @@
   ],
   "phase": {
    "early": [
-    6.4,
+    6.6,
     7.2
    ],
    "middle": [
@@ -137,12 +137,12 @@
     16.1
    ],
    "late": [
-    9.4,
+    9.2,
     30.4
    ]
   },
   "no_meeple_late": [
-   4.1,
+   4.4,
    17.1
   ],
   "dubious": [
@@ -150,7 +150,7 @@
    1.9
   ],
   "late_put": [
-   5.4,
+   5.5,
    4.4
   ],
   "early_farm": [

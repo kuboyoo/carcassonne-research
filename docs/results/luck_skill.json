@@ -25,14 +25,14 @@
    "turned_loss": 12
   },
   "strong_standard": {
-   "games": 59,
-   "human_wins": 29,
+   "games": 60,
+   "human_wins": 30,
    "draws": 2,
    "win": {
-    "luck": 36.1,
-    "skill": 6.3,
-    "human_moves": -70.6,
-    "ai_moves": 76.9
+    "luck": 36.3,
+    "skill": 6.1,
+    "human_moves": -69.3,
+    "ai_moves": 75.3
    },
    "loss": {
     "luck": -9.1,
@@ -41,11 +41,11 @@
     "ai_moves": 63.4
    },
    "win_kinds": {
-    "luck": 22,
+    "luck": 23,
     "skill": 9
    },
    "win_after_ai_80": 6,
-   "turned_win": 41,
+   "turned_win": 40,
    "turned_loss": 14
   }
  },
@@ -85,35 +85,35 @@
   },
   "strong_standard": {
    "ai": {
-    "count": 92,
+    "count": 94,
     "phase": {
      "early": 11,
      "mid": 32,
-     "late": 49
+     "late": 51
     },
     "tags": {
      "見送り": 50,
-     "置く:都市": 15,
-     "置く:草原": 14,
+     "置く:都市": 16,
+     "置く:草原": 15,
      "合流:草原": 13,
      "置く:道": 10,
      "完成:道": 5,
+     "完成:都市": 4,
      "合流:都市": 4,
-     "置く:修道院": 3,
-     "完成:都市": 3
+     "置く:修道院": 3
     }
    },
    "human": {
-    "count": 6,
+    "count": 7,
     "phase": {
      "early": 1,
-     "late": 5
+     "late": 6
     },
     "tags": {
-     "見送り": 4,
+     "見送り": 5,
      "置く:草原": 2,
-     "完成:都市": 1,
-     "合流:草原": 1
+     "合流:草原": 2,
+     "完成:都市": 1
     }
    }
   }
@@ -4286,6 +4286,72 @@
     }
    ],
    "peak_ai": 100.0
+  },
+  {
+   "gid": "b9ace72c0ae8cdb6",
+   "ai": "gen1726",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": 3,
+   "start": 55.3,
+   "luck": 44.0,
+   "human_moves": -26.6,
+   "ai_moves": 27.3,
+   "skill": 0.7,
+   "doubt": 1,
+   "turned": 0,
+   "ai_big": [
+    {
+     "ply": 56,
+     "pp": 10.4
+    },
+    {
+     "ply": 58,
+     "pp": 18.6
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 56,
+     "pp": -24.7
+    },
+    {
+     "ply": 70,
+     "pp": 16.0
+    }
+   ],
+   "peak_ai": 76.2,
+   "swings": [
+    {
+     "ply": 56,
+     "who": "ai",
+     "pp": 10.4,
+     "phase": "late",
+     "tags": [
+      "完成:都市",
+      "置く:草原"
+     ]
+    },
+    {
+     "ply": 58,
+     "who": "ai",
+     "pp": 18.6,
+     "phase": "late",
+     "tags": [
+      "置く:都市"
+     ]
+    },
+    {
+     "ply": 69,
+     "who": "human",
+     "pp": 10.6,
+     "phase": "late",
+     "tags": [
+      "合流:草原",
+      "見送り"
+     ]
+    }
+   ]
   }
  ]
 }
