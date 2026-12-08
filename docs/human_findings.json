@@ -1,31 +1,31 @@
 {
- "games": 104,
- "human_moves": 3709,
+ "games": 105,
+ "human_moves": 3745,
  "human_wins": 42,
  "mean_loss": 1.0,
  "loss_bad_per_game": 17.6,
  "loss_small_per_game": 19.3,
- "bad_moves": 375,
+ "bad_moves": 379,
  "bad_per_game": 3.6,
  "by_cat": {
-  "no_meeple": 206,
+  "no_meeple": 207,
   "extra_meeple": 24,
-  "other_feature": 60,
-  "placement": 85,
+  "other_feature": 61,
+  "placement": 87,
   "unexplored": 0
  },
  "by_phase": {
   "early": {
    "bad": 29,
-   "moves": 1248
+   "moves": 1260
   },
   "middle": {
-   "bad": 118,
-   "moves": 1248
+   "bad": 120,
+   "moves": 1260
   },
   "late": {
-   "bad": 228,
-   "moves": 1213
+   "bad": 230,
+   "moves": 1225
   }
  },
  "worst": [
@@ -121,7 +121,7 @@
   "trend": true
  },
  "clean": {
-  "games": 104,
+  "games": 105,
   "quarter": 26,
   "loss": [
    24.5,
@@ -179,7 +179,7 @@
   "gen1518",
   "gen1726"
  ],
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "luck": {
   "games": 44,
   "human_wins": 10,

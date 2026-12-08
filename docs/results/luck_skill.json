@@ -25,7 +25,7 @@
    "turned_loss": 12
   },
   "strong_standard": {
-   "games": 58,
+   "games": 59,
    "human_wins": 29,
    "draws": 2,
    "win": {
@@ -35,10 +35,10 @@
     "ai_moves": 76.9
    },
    "loss": {
-    "luck": -7.2,
-    "skill": -44.6,
-    "human_moves": -108.7,
-    "ai_moves": 64.1
+    "luck": -9.1,
+    "skill": -42.6,
+    "human_moves": -106.0,
+    "ai_moves": 63.4
    },
    "win_kinds": {
     "luck": 22,
@@ -46,7 +46,7 @@
    },
    "win_after_ai_80": 6,
    "turned_win": 41,
-   "turned_loss": 13
+   "turned_loss": 14
   }
  },
  "patterns": {
@@ -4253,6 +4253,36 @@
     {
      "ply": 42,
      "pp": -36.0
+    }
+   ],
+   "peak_ai": 100.0
+  },
+  {
+   "gid": "fd210db66e30b879",
+   "ai": "gen1726",
+   "level": "strong",
+   "human_seat": 0,
+   "margin": -19,
+   "start": 51.8,
+   "luck": -61.1,
+   "human_moves": -34.4,
+   "ai_moves": 43.7,
+   "skill": 9.4,
+   "doubt": 4,
+   "turned": 1,
+   "ai_big": [],
+   "luck_big": [
+    {
+     "ply": 57,
+     "pp": 16.5
+    },
+    {
+     "ply": 69,
+     "pp": -22.9
+    },
+    {
+     "ply": 70,
+     "pp": -45.8
     }
    ],
    "peak_ai": 100.0
