@@ -44,7 +44,8 @@ LANG_PAGES = [(lg, p) for lg in OTHER for p in JA_PAGES]
 
 def _html_files(root: Path) -> list[str]:
     # share/: Xのカード用の転送ページ（tests/test_share_cards.py）
-    skip = {"human_games", "results", "share", *(ldir(lg).rstrip("/") for lg in OTHER)}
+    # deep/: シャラクソンヌの部品と計測ページ（どこからもリンクしない道具。docs/PLAY_DEEP.md「計測ページ」）
+    skip = {"human_games", "results", "share", "deep", *(ldir(lg).rstrip("/") for lg in OTHER)}
     return sorted(
         str(p.relative_to(root))
         for p in root.rglob("*.html")
