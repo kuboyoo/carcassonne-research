@@ -618,7 +618,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=4cea175d16"></script>
 <script src="carcassonne_engine.js?v=11fe4fd458"></script>
-<script src="play_local.js?v=d041d4bdfb"></script>
+<script src="play_local.js?v=9164df460b"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -2599,7 +2599,7 @@ async function init() {
   syncLevelIcons();
   setAreas(store.get("cc_areas") === "1");
   // 「読み」はSharakussonneを動かせる端末だけ（押したときに網を読み込む）
-  $("btnRead").hidden = !(window.DEEP_READ && lib.hint_ai);
+  $("btnRead").hidden = !(window.DEEP_READ && lib.hint_ai === "deep");
   if (!$("btnRead").hidden && store.get("cc_read") === "1") setRead(true);
   if (store.get("cc_coach") !== null) $("fCoach").checked = store.get("cc_coach") === "1";
   predraw = $("fPre").checked = store.get("cc_predraw") !== "0";

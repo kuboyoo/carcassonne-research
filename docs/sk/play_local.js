@@ -310,7 +310,7 @@
     })();
     return deepOk;
   }
-  // おすすめの手と「勝率を表示」を出す網（動かせる強いほう。どちらも無ければ null）
+  // おすすめの手を出す網（動かせる強いほう。どちらも無ければ null）
   async function hintNet() {
     const sup = await deepSupport();
     return ["deep", "lite"].find(net => sup[net] && !NETS[net].dead) || null;
@@ -344,7 +344,7 @@
   function deepReadSeconds(moves) {
     return NETS.lite.rate ? Math.ceil(moves * 4.5 * deepConfig("lite").rereadSims / NETS.lite.rate) : null;
   }
-  // net は "deep" か "lite"、job.kind は "move"（AIの手）・"analyze"（おすすめの手）・"read"（局面の読み。下の「AIの読み」）。結果は deep_worker.js の result
+  // net は "deep" か "lite"、job.kind は "move"（AIの手）・"analyze"（おすすめの手）・"read"（局面の読み。下の「AIの読み」。"deep" だけ）。結果は deep_worker.js の result
   function deepCompute(net, job) {
     const N = NETS[net];
     return new Promise((resolve, reject) => {
@@ -789,7 +789,7 @@
     if (!g.reads.has(sig)) {
       // Človekが指した直後の局面は、次に引くタイルで平均した勝率（after）も読む（手の良し悪しの印に使う。docs/PLAY_DEEP.md「AIの読み」）
       const after = ply > 0 && (ply - 1) % 2 === g.human_seat;
-      const p = hintNet().then(net => deepCompute(net, { kind: "read", deck: Array.from(g.deck), history: hist, seed: 0, after })), e = { ply, p, r: undefined };
+      const p = deepCompute("deep", { kind: "read", deck: Array.from(g.deck), history: hist, seed: 0, after }), e = { ply, p, r: undefined };
       g.reads.set(sig, e);
       p.then(r => { e.r = r; }, () => g.reads.delete(sig));
     }
@@ -798,7 +798,7 @@
   const plyOf = g => g instanceof ReplayGame ? g.ply : g.history.length;
   root.DEEP_READ = {
     // この端末で読めるか（網があり、WebGPU が使える）
-    available: async () => !!(await hintNet()),
+    available: async () => (await deepSupport()).deep,  // 読みはシャラクソンヌだけ（Lite の値を「シャラクソンヌが見た勝率」として出さない）
     // 今の盤面の読み。{ ply, read: deep_player.mjs の read の結果（終局は null） }。対局が無ければ null
     async now() {
       const g = game;
@@ -849,7 +849,7 @@
         if (!sup[net]) unavailable[net] = " (na tomto zariadení nie je dostupná)";
         icons[net] = DATA.levels.deep.deep.base + deepConfig(net).icon;
       }
-      // hint_ai: おすすめの手と「勝率を表示」を出す網（"deep"・"lite"。どちらも動かせなければ null）
+      // hint_ai: おすすめの手を出す網（"deep"・"lite"。どちらも動かせなければ null）
       return { tiles: LIB, levels, unavailable, icons, hint_ai: await hintNet() };
     }
     if (path === "/api/state") {
