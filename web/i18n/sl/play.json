@@ -335,5 +335,6 @@
  "深く読む": "Beri globlje",
  "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。": "<b>Sharakussonne Lite</b>: lažja različica Sharakussonna. Deluje na telefonih, tablicah in računalnikih brez WebGPU. Pregleda manj nadaljevanj, zato je šibkejša od Sharakussonna.",
  "このおすすめは終盤（山札の残り4〜6枚）の読み直しをしていない参考の手です。「深く読む」で読み直せます（この端末で約 ${sec} 秒。途中でやめられます）。": "Ta predlog je le okviren: v končnici (4–6 ploščic v kupu) ni bil ponovno prebran. »Beri globlje« ga ponovno prebere (približno ${sec} s na tej napravi; lahko prekličete).",
- "シャラクソンヌLite": "Sharakussonne Lite"
+ "シャラクソンヌLite": "Sharakussonne Lite",
+ "${NAME_AI}（${aiName(G.level)}）": "${NAME_AI} (${aiName(G.level)})"
 }

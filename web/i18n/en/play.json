@@ -335,5 +335,6 @@
  "深く読む": "Read deeper",
  "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。": "<b>Sharakussonne Lite</b>: a lighter version of Sharakussonne. It runs on phones, tablets and computers without WebGPU. It looks at fewer continuations, so it is weaker than Sharakussonne.",
  "このおすすめは終盤（山札の残り4〜6枚）の読み直しをしていない参考の手です。「深く読む」で読み直せます（この端末で約 ${sec} 秒。途中でやめられます）。": "This suggestion is only a rough guide: late in the game (4–6 tiles left in the stack) it has not been re-read. “Read deeper” re-reads it (about ${sec} s on this device; you can cancel).",
- "シャラクソンヌLite": "Sharakussonne Lite"
+ "シャラクソンヌLite": "Sharakussonne Lite",
+ "${NAME_AI}（${aiName(G.level)}）": "${NAME_AI} (${aiName(G.level)})"
 }

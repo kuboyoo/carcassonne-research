@@ -633,8 +633,6 @@
         hint: this.hint,
         // deep_read: 「深く読む」を出せるとき、その見込みの秒数（まだ測れていなければ null）。無ければ null
         deep_read: this.deepTarget() ? { seconds: deepReadSeconds(this.deepTarget() === "hint" ? 3 : 4) } : null,
-        // ai_icon: 相手がシャラクソンヌ（"deep"）か シャラクソンヌLite（"lite"）なら、その名前（AIの名前の横のアイコンに使う）
-        ai_icon: DATA.levels[this.level].net || null,
         can_undo: this.snaps.length > 0 && !over,
         events: this.events.slice(-40),
         placements,
@@ -723,7 +721,6 @@
       const a = this.analysis[this.ply] || null;
       // ava: AI同士の棋譜（ai_vs_ai。ページはЧовек・AIでなく先手・後手と呼ぶ）
       v.next = null;  // 再生では先引きを出さない
-      v.ai_icon = null;  // 棋譜の相手がどちらの網だったかは、この端末の網とは関係がない
       // bad: 採点が済んだ手のうち損の大きい手（手数・損・Човекの手か）。形勢グラフの印と「次の悪手へ」に使う
       const bad = Object.entries(this.analysis).filter(([, x]) => x.loss !== null && x.loss >= 5).map(([k, x]) => ({ ply: +k, loss: x.loss, human: x.human })).sort((p, q) => p.ply - q.ply);
       v.replay = { ply: this.ply, total: this.plays.length, last: last && { x: last[0], y: last[1], p: this.last_who }, curve: this.curve, analysis: a, ava: !!this.rec.ai_vs_ai, bad };
@@ -841,13 +838,17 @@
       for (const [k, v] of Object.entries(DATA.levels)) levels[k] = v.label;
       // unavailable: この端末では選べない強さと、選択肢に添える理由
       const unavailable = {};
-      // icons: 強さに添えるアイコン（シャラクソンヌと Lite を見分ける。docs/PLAY_DEEP.md「アイコン」）
+      // icons: アイコンの場所（強さの名前と、Човек "human"。docs/PLAY_DEEP.md「アイコンと名前」）
       const icons = {};
       const sup = await deepSupport();
       for (const net of ["deep", "lite"]) {
         if (!DATA.levels[net]) continue;
         if (!sup[net]) unavailable[net] = " (не е налично на това устройство)";
         icons[net] = DATA.levels.deep.deep.base + deepConfig(net).icon;
+      }
+      if (DATA.levels.deep) {
+        const d = DATA.levels.deep.deep;
+        for (const [who, file] of Object.entries(d.icons)) icons[who] = d.base + file;
       }
       // hint_ai: おすすめの手を出す網（"deep"・"lite"。どちらも動かせなければ null）
       return { tiles: LIB, levels, unavailable, icons, hint_ai: await hintNet() };

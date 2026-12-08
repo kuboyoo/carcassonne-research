@@ -79,7 +79,14 @@ DEEP = {
     "analyzeMs": 5000,
     # おすすめの手は、山札の残りが3枚以下なら探索の前に読み切る。その1回の上限（ミリ秒）
     "solveMs": 1000,
-    "icon": "icon.png",  # AIのアイコン（docs/deep/。docs/PLAY_DEEP.md「アイコン」）
+    # アイコン（docs/deep/。docs/PLAY_DEEP.md「アイコンと名前」）: シャラクソンヌと、ほかの強さ・人（icons の鍵は強さの名前か "human"。仮の絵）
+    "icon": "icon.png",
+    "icons": {
+        "strong": "icon_koedo.png",
+        "standard": "icon_standard.png",
+        "greedy": "icon_greedy.png",
+        "human": "icon_human.png",
+    },
     # ONNX Runtime Web（WebGPU 版と WASM 版を兼ねる）。版を固定して CDN から読み、SHA-256 が合うときだけ動かす
     "ort": {
         "base": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/",

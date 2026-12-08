@@ -77,6 +77,10 @@ def test_page_data_has_the_deep_level():
         "research.mjs",
         "icon.png",
         "icon_lite.png",
+        "icon_koedo.png",
+        "icon_standard.png",
+        "icon_greedy.png",
+        "icon_human.png",
         "measure.html",
         "measure_worker.js",
     ):
@@ -129,6 +133,27 @@ def test_page_data_has_the_lite_level():
     # 複数スレッド用の Service Worker はサイトの一番上に1つ（Worker のスクリプトの読み込みも通る場所）
     assert (ROOT / "docs" / "coi_sw.js").read_bytes() == (ROOT / "web" / "coi_sw.js").read_bytes()
     assert not (ROOT / "docs" / "en" / "coi_sw.js").exists()
+
+
+def test_player_cards_name_the_ai_and_show_icons():
+    """プレイヤー欄は「AI（シャラクソンヌ）」のように AI の名前を出し、どの強さにも人にもアイコンを出す（docs/PLAY_DEEP.md「アイコンと名前」）。"""
+    d = play_data()["levels"]["deep"]["deep"]
+    assert set(d["icons"]) == {"strong", "standard", "greedy", "human"}
+    names = {d["icon"], d["lite"]["icon"], *d["icons"].values()}
+    assert len(names) == 6
+    for name in names:
+        png = (DEEP / name).read_bytes()
+        assert png[:8] == b"\x89PNG\r\n\x1a\n" and len(png) < 20_000  # 小さく出すので軽く
+        assert int.from_bytes(png[16:20], "big") == int.from_bytes(png[20:24], "big") == 96
+    html = (ROOT / "web" / "play.html").read_text(encoding="utf-8")
+    assert '<img id="iconMe" class="plIcon"' in html and '<img id="iconAi" class="plIcon"' in html
+    assert "`${NAME_AI}（${aiName(G.level)}）`" in html
+    assert (
+        'level === "deep" ? "シャラクソンヌ" : level === "lite" ? "シャラクソンヌLite" : level === "strong" ? "小江戸くん" : levelShort(level)'
+        in html
+    )
+    js = (ROOT / "web" / "play_local.js").read_text(encoding="utf-8")
+    assert "for (const [who, file] of Object.entries(d.icons)) icons[who] = d.base + file;" in js
 
 
 def test_lite_level_is_left_out_without_its_model(tmp_path, monkeypatch):

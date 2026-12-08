@@ -141,7 +141,9 @@
   details { font-size:12.5px; color:var(--muted); }
   #aboutAi { font-size:12.5px; color:var(--ink); } #aboutAi summary { cursor:pointer; color:var(--coach); } #aboutAi p { margin:4px 0; }
   /* シャラクソンヌと シャラクソンヌLite を見分けるアイコン（強さの選択・AIの名前・おすすめの手・AIの紹介） */
-  .aiIcon { width:20px; height:20px; vertical-align:middle; border-radius:4px; margin-inline-end:4px; }
+  .aiIcon { width:20px; height:20px; vertical-align:middle; border-radius:50%; margin-inline-end:4px; }
+  /* プレイヤー欄のアイコン（名前・得点の横。引いたタイルは欄の反対側の端に出るので重ならない大きさ） */
+  .score .plIcon { float:inline-start; width:40px; height:40px; border-radius:50%; margin-inline-end:8px; margin-top:2px; }
   #deepBox { font-size:13px; padding:6px 10px; border-left:4px solid var(--coach); background:var(--bg); color:var(--ink); border-radius:0 8px 8px 0; }
   #coachBox { font-size:13px; padding:6px 10px; border-left:4px solid var(--coach); background:var(--bg); color:var(--ink); border-radius:0 8px 8px 0; }
   /* hidden 属性の部品は必ず隠す（label.chk などに display を付けると hidden が効かなくなった、2026-12。ui_check.mjs も確かめる） */
@@ -365,7 +367,10 @@
     .score { flex-direction:row; }
     #boxAi { order:0; }
     .score b { font-size:18px; }
-    .score > div { padding:3px 8px; min-height:66px; }
+    /* スマホの札は狭く、高さも変えられない（札が高くなると盤が狭くなり、置けるマスがボタンに隠れる）。アイコンは札の左上の角に
+       はみ出す小さな丸にして場所を取らない */
+    .score .plIcon { position:absolute; float:none; width:22px; height:22px; margin:0; top:-9px; inset-inline-start:-8px; z-index:1; background:var(--bg); box-shadow:0 0 0 1.5px var(--bg); }
+    .score > div { padding:3px 8px; min-height:66px; min-width:0; }  /* min-width:0: 長い名前で札の幅が変わらないように（名前のほうを切る） */
     .score > div:has(#curBox) { padding-right:70px; }
     .score #curBox { right:4px; }
     .score > div:has(#preBox:not([hidden])) { padding-right:70px; }
@@ -373,6 +378,9 @@
     #pre { width:44px; height:44px; }
     #preBox small { top:-17px; }
     .score small { display:inline; margin-right:4px; }
+    /* 名前（AIは「シャラクソンヌLite」など長い）は1行目に単独で置き、入らなければ切る。得点と予測は2行目（札の高さは前と同じに収まる） */
+    .score > div > small { display:block; margin:0; line-height:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .score > div:has(.plIcon:not([hidden])) > small { padding-inline-start:9px; }  /* 角のアイコンに名前の頭が隠れないように */
     /* スマホは枠を付けない（操作欄が高くなると盤が狭くなる） */
     #tileSec { border:0; border-radius:0; padding:0; }
     #tileSec[data-who] { padding-left:10px; }
@@ -460,8 +468,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div id="scoreSec">
     <h2>得点</h2>
     <div class="score" title="「予測」は今終局した場合の点">
-      <div class="me" id="boxMe"><span class="corner"></span><small id="nameMe">あなた</small><b id="scMe">0</b><span class="pr" id="prMe"></span><span class="mp" id="spMe"></span><span id="preBox" hidden title="先引き: AIの番の間に引いておいた、あなたの次のタイル（AIには見えません）"><small>次</small><canvas id="pre" width="120" height="120" role="img" aria-label="先引きした次のタイル"></canvas></span></div>
-      <div class="ai" id="boxAi"><img id="iconAi" class="aiIcon" alt="" hidden><span class="corner"><span class="think" id="thinkAi" role="status">考え中</span></span><small id="nameAi">AI</small><b id="scAi">0</b><span class="pr" id="prAi"></span><span class="mp" id="spAi"></span></div>
+      <div class="me" id="boxMe"><img id="iconMe" class="plIcon" alt="" hidden><span class="corner"></span><small id="nameMe">あなた</small><b id="scMe">0</b><span class="pr" id="prMe"></span><span class="mp" id="spMe"></span><span id="preBox" hidden title="先引き: AIの番の間に引いておいた、あなたの次のタイル（AIには見えません）"><small>次</small><canvas id="pre" width="120" height="120" role="img" aria-label="先引きした次のタイル"></canvas></span></div>
+      <div class="ai" id="boxAi"><img id="iconAi" class="plIcon" alt="" hidden><span class="corner"><span class="think" id="thinkAi" role="status">考え中</span></span><small id="nameAi">AI</small><b id="scAi">0</b><span class="pr" id="prAi"></span><span class="mp" id="spAi"></span></div>
     </div>
   </div>
   <div id="readSec" hidden>
@@ -616,9 +624,9 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <script src="play_features.js?v=9902783343"></script>
 <script src="tile_art.js?v=436151d265"></script>
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
-<script src="play_data.js?v=14641c67ed"></script>
+<script src="play_data.js?v=4afb4dca75"></script>
 <script src="carcassonne_engine.js?v=11fe4fd458"></script>
-<script src="play_local.js?v=64d4aeb27a"></script>
+<script src="play_local.js?v=906fea366d"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -1612,7 +1620,7 @@ $("btnDeep").onclick = async () => {
   if (v) setState(v); else refresh();
 };
 $("btnDeepStop").onclick = () => api("/api/deep_stop", {});
-// アイコン: ai は "deep"（シャラクソンヌ）か "lite"（シャラクソンヌLite）。それ以外は隠す
+// アイコン: who は強さの名前（"deep" シャラクソンヌ・"lite" シャラクソンヌLite・"strong" 小江戸くん …）か "human"。絵が無いものは隠す
 function setAiIcon(img, ai) {
   img.hidden = !ICONS[ai];
   if (ICONS[ai] && img.getAttribute("src") !== ICONS[ai]) img.src = ICONS[ai];
@@ -1806,7 +1814,8 @@ function refresh() {
   $("spMe").title = `手持ちミープル ${G.supply[h]}`; $("spAi").title = `手持ちミープル ${G.supply[a]}`;
   const mob = matchMedia("(max-width: 760px)").matches;
   $("nameMe").textContent = isAva() ? sideName(h) : mob ? (G.replay ? G.name || "人" : G.name || "あなた") : `${G.replay ? G.name || "人" : G.name || "あなた"}（${h === 0 ? "先手・赤" : "後手・青"}）`;
-  $("nameAi").textContent = isAva() ? sideName(a) : NAME_AI;
+  // スマホ幅は札が狭いので、AIの名前だけにする（人の名前から「先手・赤」を省くのと同じ）
+  $("nameAi").textContent = isAva() ? sideName(a) : mob ? aiName(G.level) : `${NAME_AI}（${aiName(G.level)}）`;
   $("boxMe").style.borderLeftColor = PCOL[h]; $("boxAi").style.borderLeftColor = PCOL[a];
   $("boxMe").classList.toggle("turn", !G.over && G.player === h); $("boxAi").classList.toggle("turn", !G.over && G.player === a);
   $("deckLeft").textContent = $("navDeck").textContent = $("tabDeck").textContent = G.deck_left - (preTile() !== null ? 1 : 0);
@@ -1945,7 +1954,9 @@ function refresh() {
     $("deepMsg").textContent = deepReading ? (localStatus || "") : `このおすすめは終盤（山札の残り4〜6枚）の読み直しをしていない参考の手です。「深く読む」で読み直せます（この端末で約 ${sec} 秒。途中でやめられます）。`;
     $("btnDeep").hidden = deepReading; $("btnDeepStop").hidden = !deepReading;
   }
-  setAiIcon($("iconAi"), G.ai_icon);
+  // プレイヤー欄のアイコン: AIは強さごと、人は共通。AI同士の棋譜では出さない
+  setAiIcon($("iconAi"), isAva() ? null : G.level);
+  setAiIcon($("iconMe"), isAva() ? null : "human");
   syncLevelIcons();
   $("aboutAi").hidden = !((G.last_coach && G.last_coach.best && G.last_coach.best.by) || (G.hint && G.hint.by));
   $("rpDeck").hidden = !(window.LOCAL_API && G.replay);
@@ -2417,6 +2428,10 @@ function isAva() { return !!(G && G.replay && G.replay.ava); }
 function sideName(p) {
   if (isAva()) return p === 0 ? "先手（赤）" : "後手（青）";
   return p === G.human_seat ? (G.replay ? G.name || "人" : "あなた") : "AI";
+}
+// AIの名前（プレイヤー欄に「AI（シャラクソンヌ）」のように出す）: 最強・とても強い・強いは名前、ほかは強さの名前
+function aiName(level) {
+  return level === "deep" ? "シャラクソンヌ" : level === "lite" ? "シャラクソンヌLite" : level === "strong" ? "小江戸くん" : levelShort(level);
 }
 // 強さの名前の短い形（「最強（…）」の括弧の中を省く）
 function levelShort(k) { return String(LEVELS[k] || k).split(/[\uFF08(]/)[0].trim(); }

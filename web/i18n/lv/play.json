@@ -335,5 +335,6 @@
  "深く読む": "Lasīt dziļāk",
  "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。": "<b>Sharakussonne Lite</b>: vieglāka Sharakussonne versija. Tā darbojas tālruņos, planšetdatoros un datoros bez WebGPU. Tā aplūko mazāk turpinājumu, tāpēc ir vājāka par Sharakussonne.",
  "このおすすめは終盤（山札の残り4〜6枚）の読み直しをしていない参考の手です。「深く読む」で読み直せます（この端末で約 ${sec} 秒。途中でやめられます）。": "Šis ieteikums ir tikai orientējošs: spēles beigās (4–6 kauliņi kaudzē) tas nav pārlasīts. “Lasīt dziļāk” to pārlasa (aptuveni ${sec} s šajā ierīcē; var atcelt).",
- "シャラクソンヌLite": "Sharakussonne Lite"
+ "シャラクソンヌLite": "Sharakussonne Lite",
+ "${NAME_AI}（${aiName(G.level)}）": "${NAME_AI} (${aiName(G.level)})"
 }
