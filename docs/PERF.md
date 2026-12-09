@@ -24,7 +24,8 @@ node scripts/perf_bench.mjs --base origin/main --head WORK --check              
 
 `.github/workflows/test.yml` の `perf` ジョブが、対戦ページに関わるファイル（`docs/play*`・`docs/carcassonne_engine.js`・`docs/deep/`・`web/` ほか）が変わった PR で、
 PR の元の main と比べる（初めての人の既定と、強さ「強い」の2通り）。悪化の幅は `perf_bench.mjs` の `LIMITS`（時間は揺れるので +25〜35% かつ数百 ms、
-量は +5% かつ 20KB など）。必須の検査 `ui` が `perf` の結果も見るので、重くなった PR はマージできない。
+量は +5% かつ 20KB など）。「固まった ms」（`spread`）は同じ版でも回ごとに 0 と数百 ms に分かれるので、前の版の中央値でなく一番大きい回と比べる
+（2026-12-09、PR #430・#431 で変更と関係なく止まった。main 自身が 0・131・310ms とぶれていた）。必須の検査 `ui` が `perf` の結果も見るので、重くなった PR はマージできない。
 意図して重くするときは、下の「重くしてよいと決めたこと」に理由を書き、PR に `perf-ok` ラベルを付ける。
 
 ## 2026-12-09 前の版との比べ（WebGPU あり・初めての人の既定・自分の手4回）

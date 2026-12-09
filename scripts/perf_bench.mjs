@@ -321,10 +321,10 @@ const LIMITS = {
   "load.files": { rel: 0, abs: 2 },
   "load.readyMs": { rel: 0.25, abs: 300 },
   "load.scriptMs": { rel: 0.25, abs: 100 },
-  "load.longMs": { rel: 0.3, abs: 150 },
+  "load.longMs": { rel: 0.3, abs: 150, spread: true },
   "game.replyMs": { rel: 0.25, abs: 300 },
   "game.taskMs": { rel: 0.3, abs: 60 },
-  "game.longMs": { rel: 0.35, abs: 100 },
+  "game.longMs": { rel: 0.35, abs: 100, spread: true },
   "mem.heapMB": { rel: 0.15, abs: 5 },
   "mem.nodes": { rel: 0.15, abs: 300 },
   "mem.peakMB": { rel: 0.2, abs: 40 },
@@ -398,7 +398,10 @@ async function main() {
         const L = LIMITS[k];
         if (!L || b[k] == null || h[k] == null) continue;
         if (baseOut && k.startsWith("game.")) continue;
-        const lim = b[k] * (1 + L.rel) + L.abs;
+        // 「固まった ms」は同じ版でも回ごとに 0 と数百 ms に分かれる（長い処理が 50ms の線をまたぐかどうか。2026-12-09 の main は
+        // 0・131・310ms）。中央値どうしでは、たまたま前の版が小さい回に寄ると止まるので、前の版の一番大きい回を基準にする
+        const base = L.spread ? Math.max(...results[prof.name][0].map((r) => get(r, k)).filter((v) => v != null)) : b[k];
+        const lim = (Number.isFinite(base) ? base : b[k]) * (1 + L.rel) + L.abs;
         if (h[k] > lim) bad.push(`${prof.name}: ${label} ${b[k].toFixed(1)} → ${h[k].toFixed(1)}（上限 ${lim.toFixed(1)}）`);
       }
       if (h.errors.length && !b.errors.length) bad.push(`${prof.name}: 前の版に無いエラー: ${h.errors[0]}`);
