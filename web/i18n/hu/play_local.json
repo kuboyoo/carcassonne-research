@@ -36,7 +36,7 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Az előre húzott lapka sehová sem illik, ezért eldobtuk és újat húztunk",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "A húzott lapka sehová sem illik, ezért eldobtuk és újat húztunk",
  "（おすすめ: シャラクソンヌ）": " (Sharakussonne javaslata)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (Koedo-kun javaslata, mert a Sharakussonne nem fut ezen az eszközön)",
+ "（おすすめ: 小江戸くん）": " (Koedo-kun javaslata)",
  "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Lezárva: ${K(f.closed[0])} és ${K(f.closed[1])} (+${f.gain} pont). ",
  "${K(f.closed[0])}を完成させて${f.gain}点。": "Lezárva: ${K(f.closed[0])} (+${f.gain} pont). ",
  "相手の${K(f.share.k)}を乗っ取る。": "Átveszi az ellenfél területét: ${K(f.share.k)}. ",

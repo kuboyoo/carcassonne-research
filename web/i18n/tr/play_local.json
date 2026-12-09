@@ -36,7 +36,7 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Önceden çektiğiniz karo hiçbir yere konamıyor, bu yüzden atıldı ve yenisi çekildi",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "Çekilen karo hiçbir yere konamıyor, bu yüzden atıldı ve yenisi çekildi",
  "（おすすめ: シャラクソンヌ）": " (Sharakussonne önerisi)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (Koedo-kun önerisi, çünkü Sharakussonne bu cihazda çalışmıyor)",
+ "（おすすめ: 小江戸くん）": " (Koedo-kun önerisi)",
  "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Tamamlandı: ${K(f.closed[0])} ve ${K(f.closed[1])} (+${f.gain} puan). ",
  "${K(f.closed[0])}を完成させて${f.gain}点。": "Tamamlandı: ${K(f.closed[0])} (+${f.gain} puan). ",
  "相手の${K(f.share.k)}を乗っ取る。": "Rakibin alanını ele geçirir: ${K(f.share.k)}. ",

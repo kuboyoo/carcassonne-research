@@ -264,15 +264,31 @@ async function exercisePlay(page, shotDir, vpName, moveProblems = []) {
   if (marks.length) moveProblems.push(`仮置き中に盤の上へ操作のボタンが重なっている: ${marks.join(", ")}`);
   if (shotDir) await page.screenshot({ path: path.join(shotDir, `play_pending_${vpName}.png`) });
   // タイルを押すと向きが変わり、仮置きは消えない（BGA と同じ「タイルを押して回す」）
+  // 盤が動いている途中（仮置きで盤を寄せる動き）に場所を測ると、押す場所がずれる（Firefox は動きが遅い。2026-12-08 ui-pc-firefox）
+  await page.waitForFunction(() => !viewAnim, null, { timeout: 3000 }).catch(() => {});
+  await page.evaluate(() => {
+    window.__evs = [];
+    for (const t of ["pointerdown", "pointerup", "click"]) window.addEventListener(t, (e) => window.__evs.push(`${t}:${e.pointerType || ""}:${e.target && (e.target.id || e.target.tagName)}:${e.button}`), true);
+  });
   const rot = await page.evaluate(() => {
     const p = pending, n = cellPlacements(p.x, p.y).length, r = document.getElementById("board").getBoundingClientRect();
     return { n, v: p.v, x: r.left + cellLeft(p.x) + view.s / 2, y: r.top + cellTop(p.y) + view.s / 2 };
   });
   if (rot.n > 1) {
-    await page.mouse.click(rot.x, rot.y);
+    // スマホ幅は指で押す（1回目の仮置きと同じ）。Playwright の Firefox はタッチありの窓でマウスのクリックに
+    // pointerdown・pointerup を出さず click だけを出す（2026-12-08 ui-pc-firefox で確認。本物の Firefox の動きではない）
+    if (vpName === "mobile") await page.touchscreen.tap(rot.x, rot.y);
+    else await page.mouse.click(rot.x, rot.y);
     await page.waitForTimeout(300);
     const after = await page.evaluate(() => (pending ? pending.v : null));
-    if (after === null || after === rot.v) moveProblems.push("仮置きのタイルを押しても向きが変わらない");
+    if (after === null || after === rot.v) {
+      // 原因を探す手がかり（押している指の数・2本指の途中か・ドラッグの途中か・押せない時間か）
+      const st = await page.evaluate(({ x, y }) => {
+        const r = document.getElementById("board").getBoundingClientRect();
+        return { touches: touches.size, pinch: !!pinch, drag: !!drag, stage: pending && pending.stage, anim: !!viewAnim, at: [pending && pending.x, pending && pending.y], hit: cellAt(x - r.left, y - r.top), top: document.elementFromPoint(x, y)?.id, evs: window.__evs };
+      }, rot);
+      moveProblems.push(`仮置きのタイルを押しても向きが変わらない ${JSON.stringify(st)}`);
+    }
   }
   // 「配置を確定」はタイルだけを確定し、ミープルの段（戻る・置かない、円を押すと置いて手番が終わる）に進む（BGA と同じ2段階）
   await page.click("#tbOk");
@@ -1017,6 +1033,13 @@ async function exerciseBugReport(browser, base, file, isMobile, shotDir = null) 
   return problems;
 }
 const navigatorUA = () => "Mozilla/";
+// iPhone の Safari 以外のブラウザの名乗り（2026-12 時点の各ブラウザの UA の形。中身はどれも iPhone の WebKit）
+const IOS = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)";
+const UAS = {
+  "edge-ios": `${IOS} Version/18.0 EdgiOS/143.3650.51 Mobile/15E148 Safari/605.1.15`,
+  "chrome-ios": `${IOS} CriOS/143.0.7499.92 Mobile/15E148 Safari/604.1`,
+  "firefox-ios": `${IOS} FxiOS/146.0 Mobile/15E148 Safari/605.1.15`,
+};
 
 async function main() {
   const args = process.argv.slice(2);
@@ -1040,7 +1063,7 @@ async function main() {
   ).filter((_, i) => i % shardN === shardK);
 
   const pw = loadPlaywright();
-  // --browser webkit --device "iPhone 16": iPhone の Safari と同じ WebKit・画面・UA で点検する（CI の ui-iphone ジョブ）。
+  // --browser webkit --device "iPhone 16": iPhone の Safari と同じ WebKit・画面・UA で点検する（CI の ui-browsers の iphone-safari）。
   // 2026-12-07「iPhone 16 だとエラーが多く対戦ページが動かない」は Chromium だけの点検では見つからなかった
   const engine = args.includes("--browser") ? args[args.indexOf("--browser") + 1] : "chromium";
   const deviceName = args.includes("--device") ? args[args.indexOf("--device") + 1] : null;
@@ -1050,19 +1073,45 @@ async function main() {
     const { defaultBrowserType, ...opts } = d;
     VIEWPORTS = [{ name: deviceName.replace(/\s+/g, ""), width: d.viewport.width, height: d.viewport.height, isMobile: true, hasTouch: true, device: opts }];
   }
+  // --ua edge-ios など: iPhone の Safari 以外のブラウザの名乗り（UA）で点検する（CI の ui-browsers ジョブ）。
+  // 2026-12-08 落ちる動画のブラウザは iPhone の Edge だった。iPhone のブラウザは中身が全部 WebKit で、違うのは名乗りと周りの作り
+  const uaName = args.includes("--ua") ? args[args.indexOf("--ua") + 1] : null;
+  if (uaName) {
+    if (!UAS[uaName]) throw new Error(`--ua は ${Object.keys(UAS).join("・")} のどれか`);
+    if (!deviceName) throw new Error("--ua は --device と一緒に使う（例 --device \"iPhone 16\" --ua edge-ios）");
+    for (const vp of VIEWPORTS) vp.device = { ...(vp.device || {}), userAgent: UAS[uaName] };
+  }
+  // --channel msedge: Playwright の Chromium ではなく、入っている本物の Microsoft Edge で開く（PC の Edge）
+  const launchOpts = args.includes("--channel") ? { channel: args[args.indexOf("--channel") + 1] } : {};
   if (args.includes("--probe")) {
     // Playwright と Chromium が使えるかだけ確かめる（tests/test_ui.py が使う）
-    const b = await pw[engine].launch();
+    const b = await pw[engine].launch(launchOpts);
     await b.close();
     return;
   }
-  const browser = await pw[engine].launch();
-  // 点検の間は、(1) Service Worker を入れさせない: シャラクソンヌLite が主役の端末では、対戦ページが複数スレッド用の Service Worker（coi_sw.js）を入れて
-  // 1度だけ読み直す（docs/PLAY_DEEP.md「複数スレッド」）。操作の途中で読み直されると結果がぶれる。
+  const browser = await pw[engine].launch(launchOpts);
+  // Linux 版の WebKit は、長い通し対局の途中でページの処理ごと落ちることがまれにある（2026-12-07・12-09 の ui-iphone-safari で
+  // 終局の振り返りの途中に1回ずつ。iPhone の本物の WebKit とメモリは ios-sim で別に確かめている）。
+  // 落ちたときだけ1回やり直し、2回続けて落ちたら止める（たまたまの1回で点検全体を止めないため）
+  const crashRetry = async (label, fn) => {
+    try {
+      return await fn();
+    } catch (e) {
+      if (engine === "chromium" || !/has been closed|crash/i.test(String(e))) throw e;
+      console.log(`::warning::${label} の途中で ${engine} のページが落ちた（${String(e).split("\n")[0]}）。1回だけやり直す`);
+      return await fn();
+    }
+  };
+  // 点検のどこで作る窓も、ここで1か所でそろえる:
+  // (1) Service Worker を入れさせない: シャラクソンヌLite が主役の端末では、対戦ページが複数スレッド用の Service Worker（coi_sw.js）を入れて
+  //     1度だけ読み直す（docs/PLAY_DEEP.md「複数スレッド」）。操作の途中で読み直されると結果がぶれる。
   // (2) シャラクソンヌ・Lite の網を使わせない（「落ちた端末」の印 cc_<網>_off を立てる）: 網と ONNX Runtime（外の CDN）の読み込みに点検が左右されないように。
-  // おすすめの手は小江戸くんが出す（この変更の前の点検と同じ）。網の出し分けと動かせないときは exerciseDeepFallback が nets: true で確かめる
+  //     網の出し分けと動かせないときは exerciseDeepFallback が nets: true で確かめる。
+  // (3) Firefox は Playwright で isMobile を使えない（使うと newContext が失敗する）ので外し、画面の大きさとタッチだけ合わせる
+  //     （2026-12-08 ui-pc-firefox で途中の窓が失敗した）
   const newContext = browser.newContext.bind(browser);
   browser.newContext = async ({ nets = false, ...opts } = {}) => {
+    if (engine === "firefox") delete opts.isMobile;
     const c = await newContext({ serviceWorkers: "block", ...opts });
     if (!nets) await c.addInitScript(() => { try { for (const net of ["deep", "lite"]) localStorage.setItem(`cc_${net}_off`, String(Date.now())); } catch { /* 保存できないページ */ } });
     return c;
@@ -1185,31 +1234,31 @@ async function main() {
         for (const b of englishJoins(text)) problems.push(`英文の空白が抜けている: 「${b}」`);
       }
       if (file.endsWith("play.html") && vp.isMobile && isHeavy(file)) {
-        const mid = await exerciseMidGame(browser, base, file);
+        const mid = await crashRetry("MidGame", () => exerciseMidGame(browser, base, file));
         console.log(`${mid.length ? "✗" : "✓"} ${file} 対局の途中 ${MID_TURNS}手 [iPhone SE 320px]`);
         for (const e of mid) console.log(`    ✗ ${e}`);
         failed += mid.length ? 1 : 0;
-        const fb = await exerciseDeepFallback(browser, base, file);
+        const fb = await crashRetry("DeepFallback", () => exerciseDeepFallback(browser, base, file));
         console.log(`${fb.length ? "✗" : "✓"} ${file} シャラクソンヌ・Lite を動かせない端末でも対局が続く [PC・スマホ 390px]`);
         for (const e of fb) console.log(`    ✗ ${e}`);
         failed += fb.length ? 1 : 0;
-        const ed = await exerciseEditGame(browser, base, file, shotDir);
+        const ed = await crashRetry("EditGame", () => exerciseEditGame(browser, base, file, shotDir));
         console.log(`${ed.length ? "✗" : "✓"} ${file} 対局の入力 [スマホ 390px]`);
         for (const e of ed) console.log(`    ✗ ${e}`);
         failed += ed.length ? 1 : 0;
         for (const m of [true, false]) {
-          const bug = await exerciseBugReport(browser, base, file, m, shotDir);
+          const bug = await crashRetry("BugReport", () => exerciseBugReport(browser, base, file, m, shotDir));
           console.log(`${bug.length ? "✗" : "✓"} ${file} 不具合のお知らせ [${m ? "スマホ 390px" : "PC 1280px"}]`);
           for (const e of bug) console.log(`    ✗ ${e}`);
           failed += bug.length ? 1 : 0;
         }
         for (const m of [true, false]) {
-          const rs = await exerciseResign(browser, base, file, m, shotDir);
+          const rs = await crashRetry("Resign", () => exerciseResign(browser, base, file, m, shotDir));
           console.log(`${rs.length ? "✗" : "✓"} ${file} 投了 [${m ? "スマホ 390px" : "PC 1280px"}]`);
           for (const e of rs) console.log(`    ✗ ${e}`);
           failed += rs.length ? 1 : 0;
         }
-        const end = await exerciseEndGame(browser, base, file, shotDir);
+        const end = await crashRetry("EndGame", () => exerciseEndGame(browser, base, file, shotDir));
         console.log(`${end.length ? "✗" : "✓"} ${file} 終局の振り返り [スマホ 390px]`);
         for (const e of end) console.log(`    ✗ ${e}`);
         failed += end.length ? 1 : 0;

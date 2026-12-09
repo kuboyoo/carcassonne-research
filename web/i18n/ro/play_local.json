@@ -36,7 +36,7 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Plăcuța trasă în avans nu se potrivește nicăieri, așa că a fost aruncată și s-a tras alta",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "Plăcuța trasă nu se potrivește nicăieri, așa că a fost aruncată și s-a tras alta",
  "（おすすめ: シャラクソンヌ）": " (sugestia lui Sharakussonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (sugestia lui Koedo-kun, deoarece Sharakussonne nu rulează pe acest dispozitiv)",
+ "（おすすめ: 小江戸くん）": " (sugestia lui Koedo-kun)",
  "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Terminat: ${K(f.closed[0])} și ${K(f.closed[1])} (+${f.gain} puncte). ",
  "${K(f.closed[0])}を完成させて${f.gain}点。": "Terminat: ${K(f.closed[0])} (+${f.gain} puncte). ",
  "相手の${K(f.share.k)}を乗っ取る。": "Preia o zonă a adversarului: ${K(f.share.k)}. ",

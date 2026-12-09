@@ -36,7 +36,7 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Unaprijed izvučena pločica ne pristaje nigdje, pa je odbačena i izvučena je nova",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "Izvučena pločica ne pristaje nigdje, pa je odbačena i izvučena je nova",
  "（おすすめ: シャラクソンヌ）": " (prijedlog Sharakussonnea)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (prijedlog Koedo-kun, jer Sharakussonne ne radi na ovom uređaju)",
+ "（おすすめ: 小江戸くん）": " (prijedlog Koedo-kuna)",
  "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Završeno: ${K(f.closed[0])} i ${K(f.closed[1])} (+${f.gain} bodova). ",
  "${K(f.closed[0])}を完成させて${f.gain}点。": "Završeno: ${K(f.closed[0])} (+${f.gain} bodova). ",
  "相手の${K(f.share.k)}を乗っ取る。": "Preuzima protivnikov dio: ${K(f.share.k)}. ",

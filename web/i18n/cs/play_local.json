@@ -36,7 +36,7 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Kartu taženou předem nelze nikam položit, proto byla odložena a tažena nová",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "Taženou kartu nelze nikam položit, proto byla odložena a tažena nová",
  "（おすすめ: シャラクソンヌ）": " (doporučuje Sharakussonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (doporučuje Koedo-kun, protože Sharakussonne na tomto zařízení nejde spustit)",
+ "（おすすめ: 小江戸くん）": " (doporučuje Koedo-kun)",
  "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Uzavřeno: ${K(f.closed[0])} a ${K(f.closed[1])} (+${f.gain} bodů). ",
  "${K(f.closed[0])}を完成させて${f.gain}点。": "Uzavřeno: ${K(f.closed[0])} (+${f.gain} bodů). ",
  "相手の${K(f.share.k)}を乗っ取る。": "Přebírá soupeřovu stavbu: ${K(f.share.k)}. ",

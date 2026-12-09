@@ -91,14 +91,77 @@ jobs:
       - name: "確認: UI 点検（scripts/ui_check.mjs）"
         run: node scripts/ui_check.mjs --shard ${{ matrix.shard }}/4
 
+  # 対戦ページの重さを前の版（PR の元の main）と比べ、重くなっていたら止める（scripts/perf_bench.mjs、docs/PERF.md）。
+  # 2026-12-09 satou「変更でパフォーマンスが悪化しないように」: 12/1 から初心者モードの採点に毎手シャラクソンヌを使い、
+  # 初めての人でもAIの返事が数秒〜数十秒・メモリ約+0.9GB に重くなっていたのに、どの検査も気づかなかった。
+  # 必須の検査 ui がこのジョブの結果も見る（Ruleset を変えずに必須にする）。対戦ページに関わるファイルが変わらない PR は測らない
+  perf:
+    runs-on: ubuntu-24.04
+    # 重い版（12/1〜12/8 の main）を測ると1回3分ほどかかる。1回の対局は perf_bench.mjs の --budget（60秒）で打ち切る
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: "比べる版と、測るかどうか"
+        id: base
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before || 'HEAD~1' }}
+        run: |
+          git cat-file -e "$BASE^{commit}" 2>/dev/null || BASE=HEAD~1
+          echo "base=$BASE" >> "$GITHUB_OUTPUT"
+          if git diff --quiet "$BASE" HEAD -- docs/play.html docs/play_*.js docs/carcassonne_engine.js docs/tile_art.js docs/deep web scripts/build_play_page.py scripts/perf_bench.mjs; then
+            echo "対戦ページに関わるファイルは変わっていないので測らない"
+            echo "run=0" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=1" >> "$GITHUB_OUTPUT"
+          fi
+      - name: "準備: Playwright と Chromium"
+        if: steps.base.outputs.run == '1'
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          for i in 1 2 3; do
+            sudo apt-get update -o Acquire::Retries=3 || true
+            if npx playwright install --with-deps chromium; then exit 0; fi
+            echo "::warning::Playwright の依存パッケージを入れられませんでした（${i}回目）"
+            sleep $((i * 20))
+          done
+          npx playwright install chromium
+      - name: "確認: 対戦ページが前の版より重くない（初めての人の既定・WebGPU あり／強さ「強い」）"
+        if: steps.base.outputs.run == '1'
+        env:
+          BASE: ${{ steps.base.outputs.base }}
+          # 意図して重くした PR は perf-ok ラベルで通す（理由は docs/PERF.md に書く）
+          PERF_OK: ${{ contains(github.event.pull_request.labels.*.name, 'perf-ok') }}
+        run: |
+          set -o pipefail
+          CHECK=--check
+          if [ "$PERF_OK" = true ]; then CHECK=; echo "::warning::perf-ok ラベルがあるので、重くなっていても止めない"; fi
+          rc=0
+          node scripts/perf_bench.mjs --base "$BASE" --head WORK --level default --runs 3 --moves 6 $CHECK --json perf-default.json | tee perf.txt || rc=1
+          node scripts/perf_bench.mjs --base "$BASE" --head WORK --level strong --runs 3 --moves 6 $CHECK --json perf-strong.json | tee -a perf.txt || rc=1
+          { echo '```'; cat perf.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
+      - name: "計測の結果"
+        if: always() && steps.base.outputs.run == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: perf
+          path: perf*.json
+          retention-days: 14
+
   ui:
-    # 必須の検査（Ruleset）の名前。4台の ui-part が全部通ったときだけ通る
-    needs: ui-part
+    # 必須の検査（Ruleset）の名前。4台の ui-part と、対戦ページの重さの比べ（perf）が全部通ったときだけ通る
+    needs: [ui-part, perf]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: "確認: 4台の UI 点検の結果"
+      - name: "確認: 4台の UI 点検と重さの比べの結果"
         env:
           RESULT: ${{ needs.ui-part.result }}
-        run: '[ "$RESULT" = success ] || { echo "::error::UI 点検が通らなかった（$RESULT）"; exit 1; }'
+          PERF: ${{ needs.perf.result }}
+        run: |
+          [ "$RESULT" = success ] || { echo "::error::UI 点検が通らなかった（$RESULT）"; exit 1; }
+          [ "$PERF" = success ] || { echo "::error::対戦ページが前の版より重くなった、または測れなかった（$PERF）。perf ジョブの表を見る（docs/PERF.md）"; exit 1; }

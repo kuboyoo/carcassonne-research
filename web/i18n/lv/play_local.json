@@ -36,7 +36,7 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Iepriekš izvilkto lauciņu nekur nevar novietot, tāpēc tas izmests un izvilkts jauns",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "Izvilkto lauciņu nekur nevar novietot, tāpēc tas izmests un izvilkts jauns",
  "（おすすめ: シャラクソンヌ）": " (iesaka Sharakussonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (iesaka Koedo-kun, jo Sharakussonne šajā ierīcē nedarbojas)",
+ "（おすすめ: 小江戸くん）": " (iesaka Koedo-kun)",
  "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Pabeigts: ${K(f.closed[0])} un ${K(f.closed[1])} (+${f.gain} punkti). ",
  "${K(f.closed[0])}を完成させて${f.gain}点。": "Pabeigts: ${K(f.closed[0])} (+${f.gain} punkti). ",
  "相手の${K(f.share.k)}を乗っ取る。": "Pārņem pretinieka objektu: ${K(f.share.k)}. ",

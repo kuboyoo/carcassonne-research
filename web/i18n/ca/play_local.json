@@ -36,7 +36,7 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "La peça robada per endavant no encaixa enlloc: s’ha descartat i se n’ha robat una altra",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "La peça robada no encaixa enlloc: s’ha descartat i se n’ha robat una altra",
  "（おすすめ: シャラクソンヌ）": " (suggeriment de Sharakussonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (suggeriment de Koedo-kun, perquè Sharakussonne no funciona en aquest dispositiu)",
+ "（おすすめ: 小江戸くん）": " (suggeriment de Koedo-kun)",
  "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Completa: ${K(f.closed[0])} i ${K(f.closed[1])} (+${f.gain} punts). ",
  "${K(f.closed[0])}を完成させて${f.gain}点。": "Completa: ${K(f.closed[0])} (+${f.gain} punts). ",
  "相手の${K(f.share.k)}を乗っ取る。": "Es fa seva una zona del rival: ${K(f.share.k)}. ",

@@ -36,7 +36,7 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Sua peça comprada antes não cabe em lugar nenhum, então foi descartada e outra foi comprada",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "A peça comprada não cabe em lugar nenhum, então foi descartada e outra foi comprada",
  "（おすすめ: シャラクソンヌ）": " (sugestão da Sharakussonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (sugestão de Koedo-kun, porque a Sharakussonne não funciona neste dispositivo)",
+ "（おすすめ: 小江戸くん）": " (sugestão da Koedo-kun)",
  "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Completa: ${K(f.closed[0])} e ${K(f.closed[1])} (+${f.gain} pontos). ",
  "${K(f.closed[0])}を完成させて${f.gain}点。": "Completa: ${K(f.closed[0])} (+${f.gain} pontos). ",
  "相手の${K(f.share.k)}を乗っ取る。": "Toma uma construção do adversário: ${K(f.share.k)}. ",

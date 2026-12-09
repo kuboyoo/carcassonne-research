@@ -36,7 +36,7 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Jubin yang diambil awal tidak muat di mana-mana, jadi ia dibuang dan jubin baharu diambil",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "Jubin yang diambil tidak muat di mana-mana, jadi ia dibuang dan jubin baharu diambil",
  "（おすすめ: シャラクソンヌ）": " (cadangan Sharakussonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (cadangan Koedo-kun, kerana Sharakussonne tidak boleh dijalankan pada peranti ini)",
+ "（おすすめ: 小江戸くん）": " (cadangan Koedo-kun)",
  "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Lengkap: ${K(f.closed[0])} dan ${K(f.closed[1])} (+${f.gain} mata). ",
  "${K(f.closed[0])}を完成させて${f.gain}点。": "Lengkap: ${K(f.closed[0])} (+${f.gain} mata). ",
  "相手の${K(f.share.k)}を乗っ取る。": "Merampas kawasan lawan: ${K(f.share.k)}. ",

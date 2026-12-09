@@ -36,7 +36,7 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Kartičku potiahnutú vopred nemožno nikam priložiť, preto bola odložená a potiahnutá nová",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "Potiahnutú kartičku nemožno nikam priložiť, preto bola odložená a potiahnutá nová",
  "（おすすめ: シャラクソンヌ）": " (odporúča Sharakussonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (odporúča Koedo-kun, pretože Sharakussonne na tomto zariadení nefunguje)",
+ "（おすすめ: 小江戸くん）": " (odporúča Koedo-kun)",
  "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Dokončené: ${K(f.closed[0])} a ${K(f.closed[1])} (+${f.gain} bodov). ",
  "${K(f.closed[0])}を完成させて${f.gain}点。": "Dokončené: ${K(f.closed[0])} (+${f.gain} bodov). ",
  "相手の${K(f.share.k)}を乗っ取る。": "Preberá súperov objekt: ${K(f.share.k)}. ",

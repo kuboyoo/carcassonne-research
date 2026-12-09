@@ -210,6 +210,36 @@ def test_phones_and_tablets_are_told_apart_from_pcs():
     }  # fmt: skip
 
 
+def test_hints_come_from_a_net_only_when_that_net_is_already_in_use():
+    """おすすめの手は、ふだんは小江戸くん（網を読み込まない）。網のAIが出すのは、その強さと対局中か、その網を読み込んだ後だけ（docs/PERF.md・docs/PLAY_DEEP.md）。"""
+    idle = {"deep": {"used": False}, "lite": {"used": False}}
+    cases = {
+        "default": [{}, idle],  # 既定の「やさしい」＋初心者モード: 網を読み込まない
+        "vs_deep": [{"net": "deep"}, idle],
+        "vs_lite": [{"net": "lite"}, idle],
+        "deep_loaded": [{}, {"deep": {"used": True}, "lite": {"used": False}}],  # 「勝率を表示」を押した後
+        "lite_loaded": [{}, {"deep": {"used": False}, "lite": {"used": True}}],
+        "vs_lite_deep_loaded": [{"net": "lite"}, {"deep": {"used": True}, "lite": {"used": False}}],  # 強いほうが先
+        "reread": [{"reread": True}, idle],  # 「深く読む」は Lite だけ
+    }  # fmt: skip
+    code = (
+        "const { analyzeNets } = require(process.argv[1]); const c = JSON.parse(process.argv[2]);"
+        "console.log(JSON.stringify(Object.fromEntries(Object.entries(c).map(([k, v]) => [k, analyzeNets(...v)]))))"
+    )
+    r = subprocess.run(
+        [NODE, "-e", code, str(ROOT / "web" / "play_local.js"), json.dumps(cases)],
+        capture_output=True, text=True, check=True, cwd=ROOT / "web",
+    )  # fmt: skip
+    assert json.loads(r.stdout) == {
+        "default": [], "vs_deep": ["deep"], "vs_lite": ["lite"], "deep_loaded": ["deep"], "lite_loaded": ["lite"],
+        "vs_lite_deep_loaded": ["deep", "lite"], "reread": ["lite"],
+    }  # fmt: skip
+    js = (ROOT / "web" / "play_local.js").read_text(encoding="utf-8")
+    # 対局中の強さの網を、採点とヒントの計算に渡す（再生の採点は渡さない ＝ 読み込んだ網だけ）
+    assert js.count("net: DATA.levels[this.level].net") == 2
+    assert "for (const net of analyzeNets(job, NETS)) {" in js
+
+
 def test_the_page_routes_each_level_to_its_net_and_never_swaps_silently():
     """強さ「最強」は WebGPU の網だけ、「とても強い」は Lite の網だけで指す。おすすめの手は出したAIを書く（deep・lite・js）。"""
     js = (ROOT / "web" / "play_local.js").read_text(encoding="utf-8")

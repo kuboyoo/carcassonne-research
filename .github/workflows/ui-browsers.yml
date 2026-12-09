@@ -1,0 +1,54 @@
+name: ui-browsers
+
+# 対戦ページを、ui ジョブ（PC の Chromium）以外の主なブラウザで点検する（scripts/ui_check.mjs）。
+# 2026-12-07「iPhone 16 だとエラーが多く動かない」が Chromium だけの点検では見つからなかった。
+# 2026-12-08 落ちる動画のブラウザは iPhone の Edge だった → iPhone の Edge・Chrome・Firefox の名乗り、Android の Chrome、PC の Edge・Firefox も足す。
+# iPhone のブラウザは中身が全部 WebKit（Apple の決まり）なので、WebKit に各ブラウザの名乗り（UA）を付けて開く。
+# メモリで落ちるかは Linux では分からないので、ios-sim.yml（iPhone シミュレーター）で別に測る
+on:
+  pull_request:
+    paths: ["docs/**", "web/**", "scripts/ui_check.mjs", "scripts/build_*.py", ".github/workflows/ui-browsers.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ui-browsers:
+    name: ui-${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: iphone-safari, install: webkit, args: '--browser webkit --device "iPhone 16"' }
+          - { name: iphone-edge, install: webkit, args: '--browser webkit --device "iPhone 16" --ua edge-ios' }
+          - { name: iphone-chrome, install: webkit, args: '--browser webkit --device "iPhone 16" --ua chrome-ios' }
+          - { name: iphone-firefox, install: webkit, args: '--browser webkit --device "iPhone 16" --ua firefox-ios' }
+          - { name: android-chrome, install: chromium, args: '--device "Pixel 7"' }
+          - { name: pc-edge, install: msedge, args: '--channel msedge' }
+          - { name: pc-firefox, install: firefox, args: '--browser firefox' }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: "準備: Playwright と ${{ matrix.install }}"
+        env:
+          INSTALL: ${{ matrix.install }}
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          for i in 1 2 3; do
+            sudo apt-get update -o Acquire::Retries=3 || true
+            if npx playwright install --with-deps "$INSTALL"; then exit 0; fi
+            echo "::warning::Playwright の依存パッケージを入れられませんでした（${i}回目）"
+            sleep $((i * 20))
+          done
+          npx playwright install "$INSTALL"
+      - name: "確認: ${{ matrix.name }} で対戦ページ（日本語・英語）"
+        run: mkdir -p ui-shots && node scripts/ui_check.mjs ${{ matrix.args }} --shots ui-shots play.html en/play.html
+      - name: "スクリーンショット"
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ui-${{ matrix.name }}-shots
+          path: ui-shots/
+          retention-days: 7

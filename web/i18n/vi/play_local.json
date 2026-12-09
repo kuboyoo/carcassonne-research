@@ -36,7 +36,7 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Mảnh rút trước không đặt được ở đâu, nên đã bỏ đi và rút mảnh khác",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "Mảnh vừa rút không đặt được ở đâu, nên đã bỏ đi và rút mảnh khác",
  "（おすすめ: シャラクソンヌ）": " (Sharakussonne gợi ý)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (Koedo-kun gợi ý, vì Sharakussonne không chạy được trên thiết bị này)",
+ "（おすすめ: 小江戸くん）": " (Koedo-kun gợi ý)",
  "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Hoàn thành: ${K(f.closed[0])} và ${K(f.closed[1])} (+${f.gain} điểm). ",
  "${K(f.closed[0])}を完成させて${f.gain}点。": "Hoàn thành: ${K(f.closed[0])} (+${f.gain} điểm). ",
  "相手の${K(f.share.k)}を乗っ取る。": "Chiếm công trình của đối thủ: ${K(f.share.k)}. ",
