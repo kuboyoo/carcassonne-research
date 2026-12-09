@@ -387,6 +387,8 @@
     #pre { width:44px; height:44px; }
     #preBox small { top:-17px; }
     .score small { display:inline; margin-right:4px; }
+    /* 盤面込みの点は自分の行に（横に並べると言語や点数で折り返して札の高さが変わり、盤が縮む） */
+    .score .pr { display:block; margin-inline-start:0; line-height:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     /* スマホは枠を付けない（Tegevused欄が高くなると盤が狭くなる） */
     #tileSec { border:0; border-radius:0; padding:0; }
     #tileSec[data-who] { padding-left:10px; }
@@ -433,7 +435,7 @@
 // 名前・メールは聞かず、盤の外の個Inimeneの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"8a0a24d5"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"376e5ab1"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -606,7 +608,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div id="result" hidden></div>
   <div id="scoreSec">
     <h2>Skoor</h2>
-    <div class="score" title="„progn.“ = punktid, kui mäng lõpeks praegu">
+    <div class="score" title="„koos lauaga“ = punktid, kui mäng lõpeks praegu">
       <div class="me" id="boxMe"><span class="corner"></span><small id="nameMe">Sina</small><b id="scMe">0</b><span class="pr" id="prMe"></span><span class="mp" id="spMe"></span><span id="preBox" hidden title="Ette tõmbamine: sinu järgmine plaat, tõmmatud TI käigu ajal (TI seda ei näe)"><small>Järgmine</small><canvas id="pre" width="120" height="120" role="img" aria-label="Sinu järgmine plaat (ette tõmmatud)"></canvas></span></div>
       <div class="ai" id="boxAi"><span class="corner"><span class="think" id="thinkAi" role="status">mõtleb</span></span><small id="nameAi">TI</small><b id="scAi">0</b><span class="pr" id="prAi"></span><span class="mp" id="spAi"></span></div>
     </div>
@@ -1952,7 +1954,7 @@ function refresh() {
   refreshRead();
   const h = G.human_seat, a = 1 - h;
   $("scMe").textContent = G.scores[h]; $("scAi").textContent = G.scores[a];
-  $("prMe").textContent = G.over ? "" : `progn. ${G.projected[h]}`; $("prAi").textContent = G.over ? "" : `progn. ${G.projected[a]}`;
+  $("prMe").textContent = G.over ? "" : `koos lauaga ${G.projected[h]}`; $("prAi").textContent = G.over ? "" : `koos lauaga ${G.projected[a]}`;
   $("spMe").innerHTML = meepleIcons(G.supply[h], PCOL[h]); $("spAi").innerHTML = meepleIcons(G.supply[a], PCOL[a]);
   $("spMe").title = `nuppe ${G.supply[h]}`; $("spAi").title = `nuppe ${G.supply[a]}`;
   const mob = matchMedia("(max-width: 760px)").matches;

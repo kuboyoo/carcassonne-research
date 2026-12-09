@@ -63,8 +63,8 @@
  "}）。そのまま確定しても、変えてもかまいません。": "}). Môžete to potvrdiť tak, ako je, alebo zmeniť.",
  "このタイルにはミープルを置ける場所がありません。": "Na túto kartičku sa nedá umiestniť figúrka.",
  "手持ちのミープルがありません。": "Nemáte v zásobe žiadne figúrky.",
- "予測 ${G.projected[h]}": "odh. ${G.projected[h]}",
- "予測 ${G.projected[a]}": "odh. ${G.projected[a]}",
+ "盤面込み ${G.projected[h]}": "s doskou ${G.projected[h]}",
+ "盤面込み ${G.projected[a]}": "s doskou ${G.projected[a]}",
  "手持ちミープル ${G.supply[h]}": "figúrky ${G.supply[h]}",
  "手持ちミープル ${G.supply[a]}": "figúrky ${G.supply[a]}",
  "}（${h === 0 ?": "} (${h === 0 ?",
@@ -189,7 +189,6 @@
  "盤面の画像を保存": "Uložiť obrázok plochy",
  "投稿画面が開くだけで、押すまで投稿されません。入るのは点数・AIの強さ・対戦ページへのリンクだけです。リンクには勝ち負けと点差・AIの強さに合わせた絵のカードが付きます（28種類）。この対局の最終盤面を載せたいときは、保存した画像を投稿に添付してください。": "Otvorí sa iba obrazovka príspevku; nič sa nezverejní, kým nestlačíte Uverejniť. Obsahuje len skóre, silu AI a odkaz na túto stránku s partiou. Pri odkaze sa zobrazí obrázková karta podľa vášho výsledku, rozdielu a sily AI (28 druhov). Ak chcete ukázať konečnú plochu tejto partie, priložte k príspevku uložený obrázok.",
  "得点": "Skóre",
- "「予測」は今終局した場合の点": "„odh.“ = body, ak by hra skončila teraz",
  "棋譜ログ": "Záznam ťahov",
  "行を押すと盤上の場所を示します": "Ťuknutím na riadok ho zobrazíte na ploche",
  "投稿される内容": "Čo sa zverejní",
@@ -375,5 +374,6 @@
  "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Prehrávanie: ${sideName(G.replay.resigned)} sa vzdal(a) po ťahu ${G.replay.ply}. ◀ späť",
  "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Vzdané: ${G.scores[h]} − ${G.scores[a]} (vyhráva AI)",
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Body zodpovedajú stavu v okamihu vzdania. Doterajší záznam zostane.",
- "・投了": " · vzdané"
+ "・投了": " · vzdané",
+ "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "„s doskou“ = body, ak by hra skončila teraz"
 }

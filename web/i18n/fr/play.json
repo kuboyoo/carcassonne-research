@@ -63,8 +63,8 @@
  "}）。そのまま確定しても、変えてもかまいません。": "}). Vous pouvez valider tel quel ou changer.",
  "このタイルにはミープルを置ける場所がありません。": "Impossible de placer un meeple sur cette tuile.",
  "手持ちのミープルがありません。": "Vous n’avez plus de meeple en réserve.",
- "予測 ${G.projected[h]}": "prév. ${G.projected[h]}",
- "予測 ${G.projected[a]}": "prév. ${G.projected[a]}",
+ "盤面込み ${G.projected[h]}": "avec plateau ${G.projected[h]}",
+ "盤面込み ${G.projected[a]}": "avec plateau ${G.projected[a]}",
  "手持ちミープル ${G.supply[h]}": "meeples ${G.supply[h]}",
  "手持ちミープル ${G.supply[a]}": "meeples ${G.supply[a]}",
  "}（${h === 0 ?": "} (${h === 0 ?",
@@ -189,7 +189,6 @@
  "盤面の画像を保存": "Enregistrer l’image du plateau",
  "投稿画面が開くだけで、押すまで投稿されません。入るのは点数・AIの強さ・対戦ページへのリンクだけです。リンクには勝ち負けと点差・AIの強さに合わせた絵のカードが付きます（28種類）。この対局の最終盤面を載せたいときは、保存した画像を投稿に添付してください。": "Cela ouvre seulement l’écran de publication ; rien n’est publié tant que vous n’appuyez pas sur Publier. Il contient uniquement le score, la force de l’IA et un lien vers la page de jeu. Le lien affiche une carte illustrée adaptée à votre résultat, à l’écart de points et à la force de l’IA (28 variantes). Pour montrer le plateau final de cette partie, joignez l’image enregistrée à votre publication.",
  "得点": "Score",
- "「予測」は今終局した場合の点": "« prév. » = points si la partie s’arrêtait maintenant",
  "棋譜ログ": "Historique des coups",
  "行を押すと盤上の場所を示します": "Touchez une ligne pour l’afficher sur le plateau",
  "投稿される内容": "Ce qui est publié",
@@ -375,5 +374,6 @@
  "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Relecture : ${sideName(G.replay.resigned)} a abandonné après le coup ${G.replay.ply}. ◀ pour revenir",
  "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Abandon : ${G.scores[h]} − ${G.scores[a]} (l’IA gagne)",
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Les scores sont ceux du moment de l’abandon. La partie jouée jusqu’ici est conservée.",
- "・投了": " · abandon"
+ "・投了": " · abandon",
+ "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "« avec plateau » = points si la partie s’arrêtait maintenant"
 }

@@ -63,8 +63,8 @@
  "}）。そのまま確定しても、変えてもかまいません。": "}). Você pode confirmar assim ou mudar.",
  "このタイルにはミープルを置ける場所がありません。": "Não há onde colocar um meeple nesta peça.",
  "手持ちのミープルがありません。": "Você não tem meeples na mão.",
- "予測 ${G.projected[h]}": "proj. ${G.projected[h]}",
- "予測 ${G.projected[a]}": "proj. ${G.projected[a]}",
+ "盤面込み ${G.projected[h]}": "c/ tabuleiro ${G.projected[h]}",
+ "盤面込み ${G.projected[a]}": "c/ tabuleiro ${G.projected[a]}",
  "手持ちミープル ${G.supply[h]}": "meeples ${G.supply[h]}",
  "手持ちミープル ${G.supply[a]}": "meeples ${G.supply[a]}",
  "}（${h === 0 ?": "} (${h === 0 ?",
@@ -189,7 +189,6 @@
  "盤面の画像を保存": "Salvar imagem do tabuleiro",
  "投稿画面が開くだけで、押すまで投稿されません。入るのは点数・AIの強さ・対戦ページへのリンクだけです。リンクには勝ち負けと点差・AIの強さに合わせた絵のカードが付きます（28種類）。この対局の最終盤面を載せたいときは、保存した画像を投稿に添付してください。": "Isto apenas abre a tela de publicação; nada é publicado até você tocar em Postar. Inclui só o placar, a força da IA e um link para a página de jogo. O link mostra um cartão ilustrado conforme o seu resultado, a diferença de pontos e a força da IA (28 variações). Para mostrar o tabuleiro final desta partida, anexe a imagem salva à sua publicação.",
  "得点": "Placar",
- "「予測」は今終局した場合の点": "“proj.” = pontos se a partida acabasse agora",
  "棋譜ログ": "Histórico de jogadas",
  "行を押すと盤上の場所を示します": "Toque numa linha para mostrá-la no tabuleiro",
  "投稿される内容": "O que é postado",
@@ -375,5 +374,6 @@
  "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Replay: ${sideName(G.replay.resigned)} desistiu após o lance ${G.replay.ply}. Use ◀ para voltar",
  "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Desistência: ${G.scores[h]} − ${G.scores[a]} (a IA vence)",
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Os pontos são os do momento da desistência. O registro até aqui é mantido.",
- "・投了": " · desistência"
+ "・投了": " · desistência",
+ "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "“c/ tabuleiro” = pontos se a partida acabasse agora"
 }

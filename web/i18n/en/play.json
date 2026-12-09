@@ -63,8 +63,8 @@
  "}）。そのまま確定しても、変えてもかまいません。": "}). You can confirm it as is or change it.",
  "このタイルにはミープルを置ける場所がありません。": "There is nowhere to place a meeple on this tile.",
  "手持ちのミープルがありません。": "You have no meeples in hand.",
- "予測 ${G.projected[h]}": "proj. ${G.projected[h]}",
- "予測 ${G.projected[a]}": "proj. ${G.projected[a]}",
+ "盤面込み ${G.projected[h]}": "incl. board ${G.projected[h]}",
+ "盤面込み ${G.projected[a]}": "incl. board ${G.projected[a]}",
  "手持ちミープル ${G.supply[h]}": "meeples ${G.supply[h]}",
  "手持ちミープル ${G.supply[a]}": "meeples ${G.supply[a]}",
  "}（${h === 0 ?": "} (${h === 0 ?",
@@ -189,7 +189,6 @@
  "盤面の画像を保存": "Save board image",
  "投稿画面が開くだけで、押すまで投稿されません。入るのは点数・AIの強さ・対戦ページへのリンクだけです。リンクには勝ち負けと点差・AIの強さに合わせた絵のカードが付きます（28種類）。この対局の最終盤面を載せたいときは、保存した画像を投稿に添付してください。": "This only opens the post screen; nothing is posted until you press Post. It includes just the score, the AI strength and a link to this game page. The link shows a picture card matched to your result, margin and AI strength (28 kinds). To show this game’s final board, attach the saved image to your post.",
  "得点": "Score",
- "「予測」は今終局した場合の点": "“proj.” = points if the game ended now",
  "棋譜ログ": "Move log",
  "行を押すと盤上の場所を示します": "Tap a row to show it on the board",
  "投稿される内容": "What gets posted",
@@ -375,5 +374,6 @@
  "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Replay: ${sideName(G.replay.resigned)} resigned after move ${G.replay.ply}. Use ◀ to go back",
  "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Resigned: ${G.scores[h]} − ${G.scores[a]} (AI wins)",
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "The scores are those at the moment of resignation. The record so far is kept.",
- "・投了": " · resigned"
+ "・投了": " · resigned",
+ "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "“incl. board” = points if the game ended now, also counting unfinished cities, roads, monasteries and fields on the board (bold = points already scored)"
 }

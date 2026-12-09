@@ -63,8 +63,8 @@
  "}）。そのまま確定しても、変えてもかまいません。": "}). Anda bisa langsung konfirmasi atau mengubahnya.",
  "このタイルにはミープルを置ける場所がありません。": "Tidak ada tempat untuk meeple di ubin ini.",
  "手持ちのミープルがありません。": "Anda tidak punya meeple di tangan.",
- "予測 ${G.projected[h]}": "prediksi ${G.projected[h]}",
- "予測 ${G.projected[a]}": "prediksi ${G.projected[a]}",
+ "盤面込み ${G.projected[h]}": "dgn papan ${G.projected[h]}",
+ "盤面込み ${G.projected[a]}": "dgn papan ${G.projected[a]}",
  "手持ちミープル ${G.supply[h]}": "meeple ${G.supply[h]}",
  "手持ちミープル ${G.supply[a]}": "meeple ${G.supply[a]}",
  "}（${h === 0 ?": "} (${h === 0 ?",
@@ -189,7 +189,6 @@
  "盤面の画像を保存": "Simpan gambar papan",
  "投稿画面が開くだけで、押すまで投稿されません。入るのは点数・AIの強さ・対戦ページへのリンクだけです。リンクには勝ち負けと点差・AIの強さに合わせた絵のカードが付きます（28種類）。この対局の最終盤面を載せたいときは、保存した画像を投稿に添付してください。": "Ini hanya membuka layar posting; tidak ada yang diposting sampai Anda menekan Posting. Isinya hanya skor, kekuatan AI, dan tautan ke halaman permainan ini. Tautan menampilkan kartu bergambar sesuai hasil, selisih, dan kekuatan AI Anda (28 jenis). Untuk menampilkan papan akhir permainan ini, lampirkan gambar yang disimpan ke postingan Anda.",
  "得点": "Skor",
- "「予測」は今終局した場合の点": "“prediksi” = poin jika permainan berakhir sekarang",
  "棋譜ログ": "Log langkah",
  "行を押すと盤上の場所を示します": "Ketuk baris untuk menampilkannya di papan",
  "投稿される内容": "Yang akan diposting",
@@ -375,5 +374,6 @@
  "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Putar ulang: ${sideName(G.replay.resigned)} menyerah setelah langkah ${G.replay.ply}. Tekan ◀ untuk mundur",
  "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Menyerah: ${G.scores[h]} − ${G.scores[a]} (AI menang)",
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Skor adalah skor saat menyerah. Catatan sejauh ini tetap disimpan.",
- "・投了": " · menyerah"
+ "・投了": " · menyerah",
+ "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "“dgn papan” = poin jika permainan berakhir sekarang"
 }

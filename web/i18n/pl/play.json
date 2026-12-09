@@ -63,8 +63,8 @@
  "}）。そのまま確定しても、変えてもかまいません。": "}). Możesz zatwierdzić tak, jak jest, albo zmienić.",
  "このタイルにはミープルを置ける場所がありません。": "Na tej płytce nie ma miejsca na podwładnego.",
  "手持ちのミープルがありません。": "Nie masz podwładnych w zapasie.",
- "予測 ${G.projected[h]}": "progn. ${G.projected[h]}",
- "予測 ${G.projected[a]}": "progn. ${G.projected[a]}",
+ "盤面込み ${G.projected[h]}": "z planszą ${G.projected[h]}",
+ "盤面込み ${G.projected[a]}": "z planszą ${G.projected[a]}",
  "手持ちミープル ${G.supply[h]}": "podwładni ${G.supply[h]}",
  "手持ちミープル ${G.supply[a]}": "podwładni ${G.supply[a]}",
  "}（${h === 0 ?": "} (${h === 0 ?",
@@ -189,7 +189,6 @@
  "盤面の画像を保存": "Zapisz obraz planszy",
  "投稿画面が開くだけで、押すまで投稿されません。入るのは点数・AIの強さ・対戦ページへのリンクだけです。リンクには勝ち負けと点差・AIの強さに合わせた絵のカードが付きます（28種類）。この対局の最終盤面を載せたいときは、保存した画像を投稿に添付してください。": "To tylko otwiera okno publikacji; nic nie zostanie opublikowane, dopóki nie naciśniesz Opublikuj. Zawiera wyłącznie wynik, siłę SI i link do strony gry. Link pokazuje kartę z obrazkiem dopasowaną do wyniku, różnicy punktów i siły SI (28 wariantów). Aby pokazać końcową planszę tej partii, dołącz zapisany obraz do wpisu.",
  "得点": "Wynik",
- "「予測」は今終局した場合の点": "„progn.” = punkty, gdyby gra skończyła się teraz",
  "棋譜ログ": "Dziennik ruchów",
  "行を押すと盤上の場所を示します": "Dotknij wiersza, aby pokazać go na planszy",
  "投稿される内容": "Co zostanie opublikowane",
@@ -375,5 +374,6 @@
  "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Odtwarzanie: ${sideName(G.replay.resigned)} poddał(a) się po ruchu ${G.replay.ply}. ◀ cofa",
  "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Poddanie: ${G.scores[h]} − ${G.scores[a]} (wygrywa SI)",
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Punkty to stan w chwili poddania. Dotychczasowy zapis zostaje zachowany.",
- "・投了": " · poddanie"
+ "・投了": " · poddanie",
+ "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "„z planszą” = punkty, gdyby gra skończyła się teraz"
 }

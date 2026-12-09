@@ -63,8 +63,8 @@
  "}）。そのまま確定しても、変えてもかまいません。": "}). Možete potvrditi ovako ili promijeniti.",
  "このタイルにはミープルを置ける場所がありません。": "Na ovoj pločici nema mjesta za sljedbenika.",
  "手持ちのミープルがありません。": "Nemate sljedbenika u zalihi.",
- "予測 ${G.projected[h]}": "progn. ${G.projected[h]}",
- "予測 ${G.projected[a]}": "progn. ${G.projected[a]}",
+ "盤面込み ${G.projected[h]}": "s pločom ${G.projected[h]}",
+ "盤面込み ${G.projected[a]}": "s pločom ${G.projected[a]}",
  "手持ちミープル ${G.supply[h]}": "sljedbenici ${G.supply[h]}",
  "手持ちミープル ${G.supply[a]}": "sljedbenici ${G.supply[a]}",
  "}（${h === 0 ?": "} (${h === 0 ?",
@@ -189,7 +189,6 @@
  "盤面の画像を保存": "Spremi sliku ploče",
  "投稿画面が開くだけで、押すまで投稿されません。入るのは点数・AIの強さ・対戦ページへのリンクだけです。リンクには勝ち負けと点差・AIの強さに合わせた絵のカードが付きます（28種類）。この対局の最終盤面を載せたいときは、保存した画像を投稿に添付してください。": "Ovo samo otvara zaslon za objavu; ništa se ne objavljuje dok ne pritisnete Objavi. Uključuje samo rezultat, jačinu AI-ja i poveznicu na ovu stranicu. Poveznica prikazuje slikovnu karticu prilagođenu vašem rezultatu, razlici i jačini AI-ja (28 vrsta). Da biste prikazali završnu ploču ove partije, priložite spremljenu sliku objavi.",
  "得点": "Bodovi",
- "「予測」は今終局した場合の点": "„progn.” = bodovi da igra sada završi",
  "棋譜ログ": "Zapis poteza",
  "行を押すと盤上の場所を示します": "Dodirnite redak da ga vidite na ploči",
  "投稿される内容": "Što se objavljuje",
@@ -375,5 +374,6 @@
  "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Reprodukcija: ${sideName(G.replay.resigned)} se predao/la nakon poteza ${G.replay.ply}. ◀ za natrag",
  "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Predaja: ${G.scores[h]} − ${G.scores[a]} (pobjeđuje UI)",
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Bodovi su stanje u trenutku predaje. Dosadašnji zapis ostaje.",
- "・投了": " · predaja"
+ "・投了": " · predaja",
+ "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "„s pločom” = bodovi da igra sada završi"
 }
