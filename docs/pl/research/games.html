@@ -273,6 +273,19 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fCleanWin" hidden></p>
   <p class="note">Zsumowaliśmy w każdej partii stratę każdego ruchu człowieka (szacowaną różnicę punktów względem najlepszego ruchu najsilniejszej SI) i porównaliśmy ćwiartkę z najmniejszą stratą z ćwiartką z największą (średnie na partię). O używaniu podwładnych w końcówce zobacz też <a href="../learn/ai_tips.html">Wskazówki silnej SI</a>.</p>
   </div>
+  <div id="fLossBox" hidden>
+  <h3>Sharakussonne wygrała, ale człowiek popełnił mało błędów</h3>
+  <p id="fLoss"></p>
+  <p id="fLoss2"></p>
+  <p class="note">Zsumowaliśmy stratę każdego ruchu człowieka (szacowaną różnicę punktów względem najlepszego ruchu najsilniejszej SI) dla każdej partii i podzieliliśmy partie wygrane przez Sharakussonne na połowę z mniejszą i połowę z większą stratą. „Dobieranie” to, jak w sekcji wyżej, łączna zmiana szansy wygranej człowieka przy dobraniu kolejnego kafelka.</p>
+  </div>
+  <div id="fSlipBox" hidden>
+  <h3>Ruchy, które wyglądają na błędy Sharakussonne</h3>
+  <p id="fSlip"></p>
+  <p id="fSlipCheck" hidden></p>
+  <ol class="games" id="fSlips"></ol>
+  <p class="note">Samą oceną sieci (bez przeszukiwania, tak jak „ocena” na stronie gry) policzyliśmy ruchy SI, po których szansa wygranej człowieka wzrosła o 8% lub więcej. SI gra w rzeczywistości z przeszukiwaniem 3200 symulacji na ruch, więc sama ocena nie mówi, czy to był naprawdę błąd; sprawdzamy to głębszym przeszukiwaniem.</p>
+  </div>
   <h3>Najkosztowniejsze ruchy (dotknij, aby odtworzyć od chwili przed ruchem)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Szukanie słabości SI</h3>
@@ -456,6 +469,27 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `Z ${L.human_wins + L.draws} partii wygranych lub zremisowanych przez człowieka o wyniku zdecydowało dobieranie kafelków w ${L.win_kinds.luck}, a lepsze ruchy w ${L.win_kinds.skill}. W tych partiach ${L.turned_win}% wątpliwych ruchów człowieka (obniżających szansę na wygraną o 8% lub więcej) zostało odrobionych dobieraniem w ciągu następnych 6 ruchów (${L.turned_loss}% w partiach przegranych).`;
       $("fLuckBox").hidden = false;
+    }
+    // AIが勝ったが人の損が少なかった局と、AIの疑問手（scripts/luck_skill.py、R-045）
+    const sg = x => x > 0 ? `+${x}` : `${x}`;
+    const X = L && L.clean_losses;
+    if (X) {
+      $("fLoss").textContent = `Po podzieleniu ${X.losses} partii wygranych przez Sharakussonne według straty człowieka ${X.half} partii z mniejszą stratą kosztowało ${X.coach_loss[0]} pkt na partię, a ${X.half} z większą ${X.coach_loss[1]}. ${X.wins} partii wygranych lub zremisowanych przez człowieka kosztowało ${X.coach_loss[2]} pkt.`;
+      $("fLoss2").textContent = `W porażkach z małą stratą dobieranie zmieniło szansę wygranej człowieka o ${sg(X.luck[0])}% na partię (${sg(X.luck[2])}% w partiach wygranych lub zremisowanych), a różnica punktów wyniosła ${X.margin[0]}. Dobieranie przesądziło o ${X.by_luck[0]} z tych porażek, a ${X.close[0]} przegrano 10 punktami lub mniej.`;
+      $("fLossBox").hidden = false;
+    }
+    const S = L && L.slips;
+    if (S && S.count) {
+      $("fSlip").textContent = `Spośród ${S.ai_moves} ruchów Sharakussonne ${S.count} (w ${S.games} partiach) podniosło według sieci szansę wygranej człowieka o 8% lub więcej; najwcześniejszy był ruch ${S.first_ply}. ${S.no_meeple} z nich nie wystawiło podwładnego, a ${S.farm} dotyczyło pól.`;
+      if (S.checked) {
+        const worst = S.check_loss.length ? Math.max(...S.check_loss) : 0;
+        $("fSlipCheck").textContent = `Po ponownym odczytaniu ${S.checked} z nich przeszukiwaniem 4 razy głębszym niż na stronie gry (${S.check_sims} symulacji na ruch) ten sam ruch wybrano ${S.check_same} razy, a gdy wolano inny, różnica względem najlepszego wynosiła najwyżej ${worst} pkt.`;
+        $("fSlipCheck").hidden = false;
+      }
+      $("fSlips").innerHTML = S.list.map(m => item(`../play.html#replay=${m.no}&ply=${m.ply - 1}`, `#${m.no}`,
+        `+${m.pp}%`,
+        `ruch ${m.ply} SI` + (m.check ? " · " + `głębokie przeszukiwanie: strata ${m.check.loss} pkt` : ""))).join("");
+      $("fSlipBox").hidden = false;
     }
     // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
     const C = s.clean;

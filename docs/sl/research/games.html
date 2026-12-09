@@ -273,6 +273,19 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fCleanWin" hidden></p>
   <p class="note">Za vsako igro smo sešteli izgubo vsake človeške poteze (ocenjeno razliko v točkah do najboljše poteze najmočnejše UI) in primerjali četrtino z najmanjšo izgubo s četrtino z največjo (povprečja na igro). O uporabi možicev na koncu igre si oglejte tudi <a href="../learn/ai_tips.html">Nasvete močne UI</a>.</p>
   </div>
+  <div id="fLossBox" hidden>
+  <h3>Sharakussonne je zmagala, a človek je naredil malo napak</h3>
+  <p id="fLoss"></p>
+  <p id="fLoss2"></p>
+  <p class="note">Izgubo vsake človeške poteze (ocenjeno razliko v točkah do najboljše poteze najmočnejše UI) smo sešteli po igrah in igre, ki jih je dobila Sharakussonne, razdelili na polovico z manjšo in polovico z večjo izgubo. »Vlečenje« je kot v razdelku zgoraj skupna sprememba človekove možnosti za zmago ob vlečenju naslednje ploščice.</p>
+  </div>
+  <div id="fSlipBox" hidden>
+  <h3>Poteze, ki so videti kot napake Sharakussonne</h3>
+  <p id="fSlip"></p>
+  <p id="fSlipCheck" hidden></p>
+  <ol class="games" id="fSlips"></ol>
+  <p class="note">Samo z oceno mreže (brez iskanja, enako kot »ocena« na strani za igro) smo prešteli poteze UI, po katerih se je človekova možnost za zmago dvignila za 8 % ali več. UI v resnici igra z iskanjem 3200 simulacij na potezo, zato ocena sama ne pove, ali je bila res napaka; preverimo z globljim iskanjem.</p>
+  </div>
   <h3>Najdražje poteze (tapnite za predvajanje tik pred potezo)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Iskanje slabosti UI</h3>
@@ -456,6 +469,27 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `Od ${L.human_wins + L.draws} iger, ki jih je človek dobil ali remiziral, je vlečenje ploščic odločilo v ${L.win_kinds.luck}, boljše poteze pa v ${L.win_kinds.skill}. V teh igrah je bilo ${L.turned_win} % dvomljivih potez človeka (potez, ki so znižale možnost za zmago za 8 % ali več) nadomeščenih z vlečenjem v naslednjih 6 potezah (${L.turned_loss} % v izgubljenih igrah).`;
       $("fLuckBox").hidden = false;
+    }
+    // AIが勝ったが人の損が少なかった局と、AIの疑問手（scripts/luck_skill.py、R-045）
+    const sg = x => x > 0 ? `+${x}` : `${x}`;
+    const X = L && L.clean_losses;
+    if (X) {
+      $("fLoss").textContent = `Če ${X.losses} iger, ki jih je dobila Sharakussonne, razdelimo po človekovi izgubi, je ${X.half} iger z manjšo izgubo stalo ${X.coach_loss[0]} točke na igro, ${X.half} z večjo pa ${X.coach_loss[1]}. ${X.wins} iger, ki jih je človek dobil ali remiziral, je stalo ${X.coach_loss[2]} točke.`;
+      $("fLoss2").textContent = `V porazih z majhno izgubo je vlečenje spremenilo človekovo možnost za ${sg(X.luck[0])} % na igro (v dobljenih ali neodločenih igrah za ${sg(X.luck[2])} %), razlika v točkah pa je bila ${X.margin[0]}. Vlečenje je odločilo ${X.by_luck[0]} od teh porazov, ${X.close[0]} pa je bilo izgubljenih za 10 točk ali manj.`;
+      $("fLossBox").hidden = false;
+    }
+    const S = L && L.slips;
+    if (S && S.count) {
+      $("fSlip").textContent = `Od ${S.ai_moves} potez Sharakussonne jih je ${S.count} (v ${S.games} igrah) po mreži dvignilo človekovo možnost za 8 % ali več; najzgodnejša je bila poteza ${S.first_ply}. ${S.no_meeple} jih ni postavilo možica, ${S.farm} pa se jih je tikalo travnikov.`;
+      if (S.checked) {
+        const worst = S.check_loss.length ? Math.max(...S.check_loss) : 0;
+        $("fSlipCheck").textContent = `Ko smo ${S.checked} od njih znova prebrali s štirikrat globljim iskanjem kot na strani za igro (${S.check_sims} simulacij na potezo), je bila ista poteza izbrana ${S.check_same}-krat, kjer pa je bila boljša druga, je bila razlika do najboljše največ ${worst} točke.`;
+        $("fSlipCheck").hidden = false;
+      }
+      $("fSlips").innerHTML = S.list.map(m => item(`../play.html#replay=${m.no}&ply=${m.ply - 1}`, `#${m.no}`,
+        `+${m.pp}%`,
+        `poteza UI ${m.ply}` + (m.check ? " · " + `globoko iskanje: izguba ${m.check.loss} t.` : ""))).join("");
+      $("fSlipBox").hidden = false;
     }
     // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
     const C = s.clean;

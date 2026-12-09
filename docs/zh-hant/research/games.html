@@ -273,6 +273,19 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fCleanWin" hidden></p>
   <p class="note">我們把每局中玩家每一手的損失（與最強AI的最佳著法相比估算的分差）加總，比較損失最少的四分之一與最多的四分之一（每局平均）。終局米寶的用法也請參閱<a href="../learn/ai_tips.html">強AI的訣竅</a>。</p>
   </div>
+  <div id="fLossBox" hidden>
+  <h3>Sharakussonne贏了，但玩家失誤很少的對局</h3>
+  <p id="fLoss"></p>
+  <p id="fLoss2"></p>
+  <p class="note">我們把玩家每一手的損失（與最強AI最佳著法相比的估計分差）按局相加，把Sharakussonne贏的對局分成損失較少的一半與較多的一半。「抽牌」與上一欄相同，是抽下一張板塊時玩家勝率變化的合計。</p>
+  </div>
+  <div id="fSlipBox" hidden>
+  <h3>看起來像Sharakussonne失誤的著法</h3>
+  <p id="fSlip"></p>
+  <p id="fSlipCheck" hidden></p>
+  <ol class="games" id="fSlips"></ol>
+  <p class="note">僅用網路的判斷（不搜尋，與對戰頁面的「判斷」相同），我們統計了AI落子後玩家勝率上升8%以上的著法。AI實際每手用3200次搜尋來下，所以僅憑網路判斷無法確定是否真的失誤；我們用更深的搜尋重新驗證。</p>
+  </div>
   <h3>損失最大的幾手（點選可從該手之前開始重播）</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>尋找AI的弱點</h3>
@@ -456,6 +469,27 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `在人類獲勝或打平的 ${L.human_wins + L.draws} 局中，由抽牌決定勝負的有 ${L.win_kinds.luck} 局，靠著法更好取勝的有 ${L.win_kinds.skill} 局。在這些對局中，人類的疑問手（使勝率下降 8% 以上的著法）有 ${L.turned_win}% 在之後 6 手內被抽牌追回（人類輸掉的對局中為 ${L.turned_loss}%）。`;
       $("fLuckBox").hidden = false;
+    }
+    // AIが勝ったが人の損が少なかった局と、AIの疑問手（scripts/luck_skill.py、R-045）
+    const sg = x => x > 0 ? `+${x}` : `${x}`;
+    const X = L && L.clean_losses;
+    if (X) {
+      $("fLoss").textContent = `把Sharakussonne贏的${X.losses}局按玩家的損失分成兩半，損失較少的${X.half}局每局損失${X.coach_loss[0]}分，損失較多的${X.half}局為${X.coach_loss[1]}分。玩家獲勝或打平的${X.wins}局為${X.coach_loss[2]}分。`;
+      $("fLoss2").textContent = `在損失較少的敗局中，抽牌使玩家勝率每局變化${sg(X.luck[0])}%（玩家獲勝或打平的對局為${sg(X.luck[2])}%），分差為${X.margin[0]}分。抽牌起決定作用的敗局有${X.by_luck[0]}局，10分以內的敗局有${X.close[0]}局。`;
+      $("fLossBox").hidden = false;
+    }
+    const S = L && L.slips;
+    if (S && S.count) {
+      $("fSlip").textContent = `在Sharakussonne的${S.ai_moves}手中，按網路判斷使玩家勝率上升8%以上的有${S.count}手（${S.games}局），最早的是第 ${S.first_ply} 手。其中不放米寶的有${S.no_meeple}手，與草原有關的有${S.farm}手。`;
+      if (S.checked) {
+        const worst = S.check_loss.length ? Math.max(...S.check_loss) : 0;
+        $("fSlipCheck").textContent = `用對戰頁面4倍（每手${S.check_sims}次）的搜尋重新讀其中${S.checked}手，有${S.check_same}手選了同樣的著法；即使選了別的著法，與最佳著法的差距最多也只有${worst}分。`;
+        $("fSlipCheck").hidden = false;
+      }
+      $("fSlips").innerHTML = S.list.map(m => item(`../play.html#replay=${m.no}&ply=${m.ply - 1}`, `#${m.no}`,
+        `+${m.pp}%`,
+        `AI 第 ${m.ply} 手` + (m.check ? " · " + `深度搜尋：損失${m.check.loss}分` : ""))).join("");
+      $("fSlipBox").hidden = false;
     }
     // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
     const C = s.clean;

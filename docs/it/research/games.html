@@ -273,6 +273,19 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fCleanWin" hidden></p>
   <p class="note">Abbiamo sommato per ogni partita la perdita di ogni mossa umana (la differenza di punti stimata rispetto alla mossa migliore dell’IA più forte) e confrontato il quarto con meno perdita con il quarto con più perdita (medie per partita). Sull’uso dei meeple nel finale, vedi anche <a href="../learn/ai_tips.html">Consigli dell’IA forte</a>.</p>
   </div>
+  <div id="fLossBox" hidden>
+  <h3>Sharakussonne ha vinto, ma la persona ha fatto pochi errori</h3>
+  <p id="fLoss"></p>
+  <p id="fLoss2"></p>
+  <p class="note">Abbiamo sommato per partita la perdita di ogni mossa della persona (la differenza di punti stimata rispetto alla mossa migliore dell’IA più forte) e diviso le partite vinte da Sharakussonne nella metà con meno perdita e in quella con più. La «pesca» è, come nella sezione sopra, la variazione totale della probabilità di vittoria della persona quando si pesca la tessera successiva.</p>
+  </div>
+  <div id="fSlipBox" hidden>
+  <h3>Mosse che sembrano errori di Sharakussonne</h3>
+  <p id="fSlip"></p>
+  <p id="fSlipCheck" hidden></p>
+  <ol class="games" id="fSlips"></ol>
+  <p class="note">Con la sola lettura della rete (senza ricerca, come la «lettura» della pagina di gioco) abbiamo contato le mosse dell’IA dopo cui la probabilità di vittoria della persona è salita dell’8% o più. In realtà l’IA gioca con una ricerca di 3200 simulazioni per mossa, quindi la lettura da sola non dice se fosse davvero un errore: lo verifichiamo con una ricerca più profonda.</p>
+  </div>
   <h3>Mosse più costose (tocca per rivedere da poco prima della mossa)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Alla ricerca dei punti deboli dell’IA</h3>
@@ -456,6 +469,27 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `Delle ${L.human_wins + L.draws} partite vinte o pareggiate dall’umano, la pesca delle tessere ha deciso in ${L.win_kinds.luck} e le mosse migliori in ${L.win_kinds.skill}. In queste partite il ${L.turned_win} % delle mosse dubbie dell’umano (mosse che hanno abbassato la probabilità di vittoria dell’8 % o più) è stato recuperato dalle pescate delle 6 mosse successive (${L.turned_loss} % nelle partite perse).`;
       $("fLuckBox").hidden = false;
+    }
+    // AIが勝ったが人の損が少なかった局と、AIの疑問手（scripts/luck_skill.py、R-045）
+    const sg = x => x > 0 ? `+${x}` : `${x}`;
+    const X = L && L.clean_losses;
+    if (X) {
+      $("fLoss").textContent = `Dividendo le ${X.losses} partite vinte da Sharakussonne secondo la perdita della persona, le ${X.half} con meno perdita costavano ${X.coach_loss[0]} punti a partita e le ${X.half} con più ${X.coach_loss[1]}. Le ${X.wins} partite vinte o pareggiate costavano ${X.coach_loss[2]} punti.`;
+      $("fLoss2").textContent = `Nelle sconfitte con poca perdita, la pesca ha spostato la probabilità di vittoria della persona del ${sg(X.luck[0])}% a partita (${sg(X.luck[2])}% nelle partite vinte o pareggiate), e lo scarto è stato di ${X.margin[0]} punti. La pesca ha deciso ${X.by_luck[0]} di queste sconfitte, e ${X.close[0]} sono state perse di 10 punti o meno.`;
+      $("fLossBox").hidden = false;
+    }
+    const S = L && L.slips;
+    if (S && S.count) {
+      $("fSlip").textContent = `Delle ${S.ai_moves} mosse di Sharakussonne, ${S.count} (in ${S.games} partite) hanno alzato la probabilità di vittoria della persona dell’8% o più secondo la rete; la prima è stata la mossa ${S.first_ply}. ${S.no_meeple} non piazzavano un meeple e ${S.farm} riguardavano campi.`;
+      if (S.checked) {
+        const worst = S.check_loss.length ? Math.max(...S.check_loss) : 0;
+        $("fSlipCheck").textContent = `Rileggendone ${S.checked} con una ricerca 4 volte quella della pagina di gioco (${S.check_sims} simulazioni per mossa), la stessa mossa è stata scelta ${S.check_same} volte, e quando ne era preferita un’altra la differenza dalla migliore era al massimo di ${worst} punti.`;
+        $("fSlipCheck").hidden = false;
+      }
+      $("fSlips").innerHTML = S.list.map(m => item(`../play.html#replay=${m.no}&ply=${m.ply - 1}`, `#${m.no}`,
+        `+${m.pp}%`,
+        `mossa ${m.ply} dell’IA` + (m.check ? " · " + `ricerca profonda: ${m.check.loss} pt di perdita` : ""))).join("");
+      $("fSlipBox").hidden = false;
     }
     // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
     const C = s.clean;

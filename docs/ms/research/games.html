@@ -273,6 +273,19 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fCleanWin" hidden></p>
   <p class="note">Kami menjumlahkan kerugian setiap langkah manusia (anggaran beza mata daripada langkah terbaik AI terkuat) bagi setiap permainan, dan membandingkan suku dengan kerugian paling kecil dengan suku dengan kerugian paling besar (purata setiap permainan). Tentang penggunaan meeple di penghujung permainan, lihat juga <a href="../learn/ai_tips.html">Tip AI kuat</a>.</p>
   </div>
+  <div id="fLossBox" hidden>
+  <h3>Sharakussonne menang, tetapi manusia jarang tersilap</h3>
+  <p id="fLoss"></p>
+  <p id="fLoss2"></p>
+  <p class="note">Kami menjumlahkan kerugian setiap langkah manusia (anggaran beza mata berbanding langkah terbaik AI terkuat) bagi setiap permainan dan membahagikan permainan yang dimenangi Sharakussonne kepada separuh dengan kerugian lebih kecil dan separuh dengan kerugian lebih besar. «Tarikan» sama seperti bahagian di atas, iaitu jumlah perubahan peluang menang manusia apabila jubin seterusnya ditarik.</p>
+  </div>
+  <div id="fSlipBox" hidden>
+  <h3>Langkah yang kelihatan seperti kesilapan Sharakussonne</h3>
+  <p id="fSlip"></p>
+  <p id="fSlipCheck" hidden></p>
+  <ol class="games" id="fSlips"></ol>
+  <p class="note">Hanya dengan penilaian rangkaian (tanpa carian, sama seperti «penilaian» di halaman bermain) kami mengira langkah AI yang menaikkan peluang menang manusia sebanyak 8% atau lebih. AI sebenarnya bermain dengan carian 3,200 simulasi bagi setiap langkah, jadi penilaian sahaja tidak dapat memastikan sama ada ia benar-benar kesilapan; kami menyemaknya dengan carian yang lebih dalam.</p>
+  </div>
   <h3>Langkah paling merugikan (ketik untuk main semula dari sebelum langkah itu)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Mencari kelemahan AI</h3>
@@ -456,6 +469,27 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `Daripada ${L.human_wins + L.draws} permainan yang dimenangi atau diseri oleh manusia, tarikan jubin menentukan ${L.win_kinds.luck} dan langkah yang lebih baik menentukan ${L.win_kinds.skill}. Dalam permainan ini, ${L.turned_win}% langkah meragukan manusia (langkah yang menurunkan peluang menang sebanyak 8% atau lebih) ditebus oleh tarikan jubin dalam 6 langkah berikutnya (${L.turned_loss}% dalam permainan yang kalah).`;
       $("fLuckBox").hidden = false;
+    }
+    // AIが勝ったが人の損が少なかった局と、AIの疑問手（scripts/luck_skill.py、R-045）
+    const sg = x => x > 0 ? `+${x}` : `${x}`;
+    const X = L && L.clean_losses;
+    if (X) {
+      $("fLoss").textContent = `Apabila ${X.losses} permainan yang dimenangi Sharakussonne dibahagi mengikut kerugian manusia, ${X.half} permainan dengan kerugian lebih kecil kehilangan ${X.coach_loss[0]} mata setiap permainan dan ${X.half} dengan kerugian lebih besar ${X.coach_loss[1]}. ${X.wins} permainan yang dimenangi atau seri oleh manusia kehilangan ${X.coach_loss[2]} mata.`;
+      $("fLoss2").textContent = `Dalam kekalahan dengan kerugian kecil, tarikan mengubah peluang manusia sebanyak ${sg(X.luck[0])}% setiap permainan (${sg(X.luck[2])}% dalam permainan menang atau seri), dan beza matanya ${X.margin[0]}. Tarikan menentukan ${X.by_luck[0]} daripada kekalahan ini, dan ${X.close[0]} kalah dengan beza 10 mata atau kurang.`;
+      $("fLossBox").hidden = false;
+    }
+    const S = L && L.slips;
+    if (S && S.count) {
+      $("fSlip").textContent = `Daripada ${S.ai_moves} langkah Sharakussonne, ${S.count} langkah (dalam ${S.games} permainan) menaikkan peluang manusia sebanyak 8% atau lebih menurut rangkaian; yang paling awal ialah langkah ${S.first_ply}. ${S.no_meeple} daripadanya tidak meletakkan meeple dan ${S.farm} melibatkan padang.`;
+      if (S.checked) {
+        const worst = S.check_loss.length ? Math.max(...S.check_loss) : 0;
+        $("fSlipCheck").textContent = `Apabila ${S.checked} daripadanya dibaca semula dengan carian 4 kali halaman bermain (${S.check_sims} simulasi setiap langkah), langkah yang sama dipilih ${S.check_same} kali, dan apabila langkah lain lebih diutamakan, bezanya daripada yang terbaik paling banyak ${worst} mata.`;
+        $("fSlipCheck").hidden = false;
+      }
+      $("fSlips").innerHTML = S.list.map(m => item(`../play.html#replay=${m.no}&ply=${m.ply - 1}`, `#${m.no}`,
+        `+${m.pp}%`,
+        `langkah AI ke-${m.ply}` + (m.check ? " · " + `carian dalam: rugi ${m.check.loss} mata` : ""))).join("");
+      $("fSlipBox").hidden = false;
     }
     // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
     const C = s.clean;

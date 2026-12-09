@@ -273,6 +273,19 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fCleanWin" hidden></p>
   <p class="note">Nous avons additionné, partie par partie, la perte de chaque coup humain (l’écart de points estimé par rapport au meilleur coup de l’IA la plus forte), puis comparé le quart avec le moins de perte au quart avec le plus (moyennes par partie). Pour l’usage des meeples en fin de partie, voir aussi <a href="../learn/ai_tips.html">Conseils de l’IA forte</a>.</p>
   </div>
+  <div id="fLossBox" hidden>
+  <h3>Sharakussonne a gagné, mais l’humain a fait peu d’erreurs</h3>
+  <p id="fLoss"></p>
+  <p id="fLoss2"></p>
+  <p class="note">Nous avons additionné la perte de chaque coup humain (l’écart de score estimé avec le meilleur coup de l’IA la plus forte) par partie, puis divisé les parties gagnées par Sharakussonne en une moitié avec moins de perte et une moitié avec plus. Le « tirage » est, comme dans la section ci-dessus, la variation totale de la chance de victoire humaine au tirage de la tuile suivante.</p>
+  </div>
+  <div id="fSlipBox" hidden>
+  <h3>Coups qui ressemblent à des erreurs de Sharakussonne</h3>
+  <p id="fSlip"></p>
+  <p id="fSlipCheck" hidden></p>
+  <ol class="games" id="fSlips"></ol>
+  <p class="note">Avec la seule lecture du réseau (sans recherche, comme la « lecture » de la page de jeu), nous avons compté les coups de l’IA après lesquels la chance de victoire humaine a monté de 8 % ou plus. L’IA joue en réalité avec une recherche de 3 200 simulations par coup ; la lecture seule ne dit donc pas si c’était vraiment une erreur, et nous vérifions avec une recherche plus profonde.</p>
+  </div>
   <h3>Coups les plus coûteux (touchez pour rejouer depuis juste avant le coup)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>À la recherche des faiblesses de l’IA</h3>
@@ -456,6 +469,27 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `Sur les ${L.human_wins + L.draws} parties gagnées ou nulles par l’humain, le tirage des tuiles a fait la différence dans ${L.win_kinds.luck} et de meilleurs coups dans ${L.win_kinds.skill}. Dans ces parties, ${L.turned_win} % des coups douteux de l’humain (coups ayant fait baisser la chance de gain de 8 % ou plus) ont été rattrapés par le tirage dans les 6 coups suivants (${L.turned_loss} % dans les parties perdues).`;
       $("fLuckBox").hidden = false;
+    }
+    // AIが勝ったが人の損が少なかった局と、AIの疑問手（scripts/luck_skill.py、R-045）
+    const sg = x => x > 0 ? `+${x}` : `${x}`;
+    const X = L && L.clean_losses;
+    if (X) {
+      $("fLoss").textContent = `En divisant les ${X.losses} parties gagnées par Sharakussonne selon la perte humaine, les ${X.half} parties avec moins de perte coûtaient ${X.coach_loss[0]} points par partie et les ${X.half} avec plus ${X.coach_loss[1]}. Les ${X.wins} parties gagnées ou nulles coûtaient ${X.coach_loss[2]} points.`;
+      $("fLoss2").textContent = `Dans les défaites avec peu de perte, le tirage a fait varier la chance de victoire humaine de ${sg(X.luck[0])} % par partie (${sg(X.luck[2])} % dans les parties gagnées ou nulles), et l’écart de score était de ${X.margin[0]} points. Le tirage a décidé ${X.by_luck[0]} de ces défaites, et ${X.close[0]} ont été perdues de 10 points ou moins.`;
+      $("fLossBox").hidden = false;
+    }
+    const S = L && L.slips;
+    if (S && S.count) {
+      $("fSlip").textContent = `Sur les ${S.ai_moves} coups de Sharakussonne, ${S.count} (dans ${S.games} parties) ont fait monter la chance de victoire humaine de 8 % ou plus selon le réseau ; le plus tôt était le coup ${S.first_ply}. ${S.no_meeple} ne posaient pas de meeple et ${S.farm} concernaient des prés.`;
+      if (S.checked) {
+        const worst = S.check_loss.length ? Math.max(...S.check_loss) : 0;
+        $("fSlipCheck").textContent = `En relisant ${S.checked} de ces coups avec 4 fois la recherche de la page de jeu (${S.check_sims} simulations par coup), le même coup a été choisi ${S.check_same} fois, et quand un autre coup était préféré, l’écart avec le meilleur coup était au plus de ${worst} points.`;
+        $("fSlipCheck").hidden = false;
+      }
+      $("fSlips").innerHTML = S.list.map(m => item(`../play.html#replay=${m.no}&ply=${m.ply - 1}`, `#${m.no}`,
+        `+${m.pp}%`,
+        `coup ${m.ply} de l’IA` + (m.check ? " · " + `recherche profonde : ${m.check.loss} pt de perte` : ""))).join("");
+      $("fSlipBox").hidden = false;
     }
     // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
     const C = s.clean;

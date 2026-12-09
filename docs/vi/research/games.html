@@ -273,6 +273,19 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fCleanWin" hidden></p>
   <p class="note">Chúng tôi cộng điểm mất của từng nước đi của người (chênh lệch điểm ước tính so với nước tốt nhất của AI mạnh nhất) theo từng ván, rồi so sánh một phần tư mất ít nhất với một phần tư mất nhiều nhất (trung bình mỗi ván). Về cách dùng meeple ở tàn cuộc, xem thêm <a href="../learn/ai_tips.html">Mẹo từ AI mạnh</a>.</p>
   </div>
+  <div id="fLossBox" hidden>
+  <h3>Sharakussonne thắng, nhưng người chơi mắc ít lỗi</h3>
+  <p id="fLoss"></p>
+  <p id="fLoss2"></p>
+  <p class="note">Chúng tôi cộng mức mất của từng nước của người (chênh lệch điểm ước tính so với nước tốt nhất của AI mạnh nhất) theo từng ván, rồi chia các ván Sharakussonne thắng thành nửa mất ít hơn và nửa mất nhiều hơn. «Rút» giống như ở mục trên, là tổng thay đổi cơ hội thắng của người khi rút miếng tiếp theo.</p>
+  </div>
+  <div id="fSlipBox" hidden>
+  <h3>Những nước trông như lỗi của Sharakussonne</h3>
+  <p id="fSlip"></p>
+  <p id="fSlipCheck" hidden></p>
+  <ol class="games" id="fSlips"></ol>
+  <p class="note">Chỉ với đánh giá của mạng (không tìm kiếm, giống «đánh giá» ở trang chơi), chúng tôi đếm các nước của AI mà sau đó cơ hội thắng của người tăng từ 8% trở lên. Thực tế AI chơi với tìm kiếm 3.200 lần mô phỏng mỗi nước, nên chỉ đánh giá thì không biết có thật là lỗi hay không; chúng tôi kiểm tra bằng tìm kiếm sâu hơn.</p>
+  </div>
   <h3>Những nước mất nhiều điểm nhất (chạm để xem lại từ ngay trước nước đó)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Tìm điểm yếu của AI</h3>
@@ -456,6 +469,27 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `Trong ${L.human_wins + L.draws} ván người thắng hoặc hòa, việc rút mảnh quyết định ${L.win_kinds.luck} ván và nước đi tốt hơn quyết định ${L.win_kinds.skill} ván. Ở các ván này, ${L.turned_win}% nước đáng ngờ của người (nước làm cơ hội thắng giảm 8% trở lên) đã được bù lại nhờ các lần rút trong 6 nước tiếp theo (${L.turned_loss}% ở các ván thua).`;
       $("fLuckBox").hidden = false;
+    }
+    // AIが勝ったが人の損が少なかった局と、AIの疑問手（scripts/luck_skill.py、R-045）
+    const sg = x => x > 0 ? `+${x}` : `${x}`;
+    const X = L && L.clean_losses;
+    if (X) {
+      $("fLoss").textContent = `Chia ${X.losses} ván Sharakussonne thắng theo mức mất của người, ${X.half} ván mất ít hơn mất ${X.coach_loss[0]} điểm mỗi ván và ${X.half} ván mất nhiều hơn mất ${X.coach_loss[1]}. ${X.wins} ván người thắng hoặc hòa mất ${X.coach_loss[2]} điểm.`;
+      $("fLoss2").textContent = `Trong các ván thua mất ít, việc rút làm cơ hội của người thay đổi ${sg(X.luck[0])}% mỗi ván (${sg(X.luck[2])}% ở các ván thắng hoặc hòa), và cách biệt điểm là ${X.margin[0]}. Việc rút quyết định ${X.by_luck[0]} ván thua trong số đó, và ${X.close[0]} ván thua cách biệt 10 điểm trở xuống.`;
+      $("fLossBox").hidden = false;
+    }
+    const S = L && L.slips;
+    if (S && S.count) {
+      $("fSlip").textContent = `Trong ${S.ai_moves} nước của Sharakussonne, ${S.count} nước (trong ${S.games} ván) làm cơ hội của người tăng từ 8% trở lên theo mạng; sớm nhất là nước ${S.first_ply}. ${S.no_meeple} nước không đặt meeple và ${S.farm} nước liên quan đến cánh đồng.`;
+      if (S.checked) {
+        const worst = S.check_loss.length ? Math.max(...S.check_loss) : 0;
+        $("fSlipCheck").textContent = `Đọc lại ${S.checked} nước bằng tìm kiếm gấp 4 lần trang chơi (${S.check_sims} lần mô phỏng mỗi nước), AI chọn lại đúng nước đó ${S.check_same} lần, và khi ưu tiên nước khác thì chênh lệch với nước tốt nhất tối đa ${worst} điểm.`;
+        $("fSlipCheck").hidden = false;
+      }
+      $("fSlips").innerHTML = S.list.map(m => item(`../play.html#replay=${m.no}&ply=${m.ply - 1}`, `#${m.no}`,
+        `+${m.pp}%`,
+        `nước ${m.ply} của AI` + (m.check ? " · " + `tìm kiếm sâu: mất ${m.check.loss} điểm` : ""))).join("");
+      $("fSlipBox").hidden = false;
     }
     // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
     const C = s.clean;

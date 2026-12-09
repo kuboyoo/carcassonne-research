@@ -178,7 +178,10 @@ def luck_summary(path: Path | None = None) -> dict | None:
         return None
     d = json.loads(path.read_text(encoding="utf-8"))["summary"]["deep"]
     keys = ("games", "human_wins", "draws", "win_kinds", "turned_win", "turned_loss")
-    return {k: d[k] for k in keys}
+    out = {k: d[k] for k in keys}
+    # AIの疑問手と、AIが勝ったが人の損が少なかった局（R-045、古い集計には無い）
+    out.update({k: d[k] for k in ("slips", "clean_losses") if d.get(k)})
+    return out
 
 
 def write_findings(games: list[dict], sw: list[dict], max_score: int = MAX_SCORE) -> None:

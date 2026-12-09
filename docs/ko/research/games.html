@@ -273,6 +273,19 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fCleanWin" hidden></p>
   <p class="note">사람의 수 하나하나의 손해(최강 AI의 최선수와 비교한 점수 차 추정)를 대국마다 더하고, 손해가 적은 4분의 1과 많은 4분의 1을 비교했습니다(1국당 평균). 종반의 미플 사용법은 <a href="../learn/ai_tips.html">강한 AI의 요령</a>도 참고하세요.</p>
   </div>
+  <div id="fLossBox" hidden>
+  <h3>Sharakussonne이 이겼지만 사람의 실수는 적었던 대국</h3>
+  <p id="fLoss"></p>
+  <p id="fLoss2"></p>
+  <p class="note">사람의 수마다 손해(가장 강한 AI의 최선의 수와 비교한 점수 차 추정)를 대국별로 더해, Sharakussonne이 이긴 대국을 손해가 적은 절반과 많은 절반으로 나눴습니다. ‘뽑기’는 위 항목과 같이 다음 타일을 뽑을 때 사람의 승률이 움직인 양의 합계입니다.</p>
+  </div>
+  <div id="fSlipBox" hidden>
+  <h3>Sharakussonne의 실수로 보이는 수</h3>
+  <p id="fSlip"></p>
+  <p id="fSlipCheck" hidden></p>
+  <ol class="games" id="fSlips"></ol>
+  <p class="note">망의 판단만으로(탐색 없이, 대전 페이지의 ‘판단’과 같음) AI의 수 다음에 사람의 승률이 8% 이상 오른 수를 셌습니다. AI는 실제로 한 수에 3200회 탐색으로 두기 때문에 망의 판단만으로는 정말 실수였는지 알 수 없어, 더 깊은 탐색으로 다시 읽어 확인합니다.</p>
+  </div>
   <h3>크게 손해 본 수(누르면 그 수 직전부터 재생)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>AI의 약점 찾기</h3>
@@ -456,6 +469,27 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `사람이 이기거나 비긴 ${L.human_wins + L.draws}국 중 타일 뽑기가 승부를 가른 것은 ${L.win_kinds.luck}국, 더 좋은 수로 앞선 것은 ${L.win_kinds.skill}국이었습니다. 이 대국들에서 사람의 의문수(승률을 8% 이상 떨어뜨린 수) 중 ${L.turned_win}%가 이후 6수 안의 타일 뽑기로 만회되었습니다(사람이 진 대국에서는 ${L.turned_loss}%).`;
       $("fLuckBox").hidden = false;
+    }
+    // AIが勝ったが人の損が少なかった局と、AIの疑問手（scripts/luck_skill.py、R-045）
+    const sg = x => x > 0 ? `+${x}` : `${x}`;
+    const X = L && L.clean_losses;
+    if (X) {
+      $("fLoss").textContent = `Sharakussonne이 이긴 ${X.losses}국을 사람의 손해로 반씩 나누면, 손해가 적은 ${X.half}국은 한 국에 ${X.coach_loss[0]}점, 손해가 많은 ${X.half}국은 ${X.coach_loss[1]}점이었습니다. 사람이 이기거나 비긴 ${X.wins}국은 ${X.coach_loss[2]}점입니다.`;
+      $("fLoss2").textContent = `손해가 적은 패배에서는 타일 뽑기로 사람의 승률이 한 국에 ${sg(X.luck[0])}% 움직였고(사람이 이기거나 비긴 대국에서는 ${sg(X.luck[2])}%), 점수 차는 ${X.margin[0]}점이었습니다. 뽑기가 결정적이었던 패배는 ${X.by_luck[0]}국, 10점 차 이내의 패배는 ${X.close[0]}국입니다.`;
+      $("fLossBox").hidden = false;
+    }
+    const S = L && L.slips;
+    if (S && S.count) {
+      $("fSlip").textContent = `Sharakussonne의 수 ${S.ai_moves}수 중 망의 판단으로 사람의 승률이 8% 이상 오른 수는 ${S.count}수(${S.games}국)였고, 가장 이른 것은 ${S.first_ply}수째였습니다. 미플을 놓지 않은 수가 ${S.no_meeple}수, 들판과 관련된 수가 ${S.farm}수입니다.`;
+      if (S.checked) {
+        const worst = S.check_loss.length ? Math.max(...S.check_loss) : 0;
+        $("fSlipCheck").textContent = `이 중 ${S.checked}수를 대전 페이지의 4배(한 수에 ${S.check_sims}회) 탐색으로 다시 읽으니 ${S.check_same}수는 같은 수를 골랐고, 다른 수를 고른 경우에도 최선의 수와의 차이는 최대 ${worst}점이었습니다.`;
+        $("fSlipCheck").hidden = false;
+      }
+      $("fSlips").innerHTML = S.list.map(m => item(`../play.html#replay=${m.no}&ply=${m.ply - 1}`, `#${m.no}`,
+        `+${m.pp}%`,
+        `${m.ply}수째 AI의 수` + (m.check ? " · " + `깊은 탐색: ${m.check.loss}점 손해` : ""))).join("");
+      $("fSlipBox").hidden = false;
     }
     // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
     const C = s.clean;

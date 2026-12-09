@@ -273,6 +273,19 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fCleanWin" hidden></p>
   <p class="note">Sumamos la pérdida de cada jugada humana (la diferencia de puntos estimada frente a la mejor jugada de la IA más fuerte) por partida y comparamos el cuarto con menos pérdida con el cuarto con más (promedios por partida). Sobre el uso de los seguidores en el final, consulta también <a href="../learn/ai_tips.html">Consejos de la IA fuerte</a>.</p>
   </div>
+  <div id="fLossBox" hidden>
+  <h3>Sharakussonne ganó, pero el humano cometió pocos errores</h3>
+  <p id="fLoss"></p>
+  <p id="fLoss2"></p>
+  <p class="note">Sumamos la pérdida de cada jugada humana (la diferencia de puntos estimada frente a la mejor jugada de la IA más fuerte) por partida y dividimos las partidas que ganó Sharakussonne en la mitad con menos pérdida y la mitad con más. El «robo» es, como en la sección anterior, el cambio total de la probabilidad de victoria humana al robar la siguiente loseta.</p>
+  </div>
+  <div id="fSlipBox" hidden>
+  <h3>Jugadas que parecen errores de Sharakussonne</h3>
+  <p id="fSlip"></p>
+  <p id="fSlipCheck" hidden></p>
+  <ol class="games" id="fSlips"></ol>
+  <p class="note">Solo con la lectura de la red (sin búsqueda, igual que la «lectura» de la página de juego) contamos las jugadas de la IA tras las que la probabilidad de victoria humana subió un 8 % o más. La IA juega en realidad con una búsqueda de 3200 simulaciones por jugada, así que la lectura sola no dice si fue de verdad un error; lo comprobamos con una búsqueda más profunda.</p>
+  </div>
   <h3>Jugadas más costosas (toca para revivir desde justo antes)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Buscando los puntos débiles de la IA</h3>
@@ -456,6 +469,27 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `De las ${L.human_wins + L.draws} partidas que el humano ganó o empató, la suerte al robar losetas decidió en ${L.win_kinds.luck} y las mejores jugadas en ${L.win_kinds.skill}. En esas partidas, el ${L.turned_win} % de las jugadas dudosas del humano (las que bajaron la probabilidad de ganar un 8 % o más) se compensaron con los robos de las 6 jugadas siguientes (${L.turned_loss} % en las partidas que perdió).`;
       $("fLuckBox").hidden = false;
+    }
+    // AIが勝ったが人の損が少なかった局と、AIの疑問手（scripts/luck_skill.py、R-045）
+    const sg = x => x > 0 ? `+${x}` : `${x}`;
+    const X = L && L.clean_losses;
+    if (X) {
+      $("fLoss").textContent = `Al dividir las ${X.losses} partidas que ganó Sharakussonne según la pérdida humana, las ${X.half} con menos pérdida costaron ${X.coach_loss[0]} puntos por partida y las ${X.half} con más, ${X.coach_loss[1]}. Las ${X.wins} partidas ganadas o empatadas costaron ${X.coach_loss[2]} puntos.`;
+      $("fLoss2").textContent = `En las derrotas con poca pérdida, el robo movió la probabilidad de victoria humana un ${sg(X.luck[0])} % por partida (${sg(X.luck[2])} % en las partidas ganadas o empatadas), y la diferencia fue de ${X.margin[0]} puntos. El robo decidió ${X.by_luck[0]} de estas derrotas, y ${X.close[0]} se perdieron por 10 puntos o menos.`;
+      $("fLossBox").hidden = false;
+    }
+    const S = L && L.slips;
+    if (S && S.count) {
+      $("fSlip").textContent = `De las ${S.ai_moves} jugadas de Sharakussonne, ${S.count} (en ${S.games} partidas) subieron la probabilidad de victoria humana un 8 % o más según la red; la primera fue la jugada ${S.first_ply}. ${S.no_meeple} no colocaron seguidor y ${S.farm} tenían que ver con campos.`;
+      if (S.checked) {
+        const worst = S.check_loss.length ? Math.max(...S.check_loss) : 0;
+        $("fSlipCheck").textContent = `Al volver a leer ${S.checked} de ellas con 4 veces la búsqueda de la página de juego (${S.check_sims} simulaciones por jugada), se eligió la misma jugada ${S.check_same} veces, y cuando se prefirió otra, la diferencia con la mejor fue como mucho de ${worst} puntos.`;
+        $("fSlipCheck").hidden = false;
+      }
+      $("fSlips").innerHTML = S.list.map(m => item(`../play.html#replay=${m.no}&ply=${m.ply - 1}`, `#${m.no}`,
+        `+${m.pp}%`,
+        `jugada ${m.ply} de la IA` + (m.check ? " · " + `búsqueda profunda: ${m.check.loss} pt de pérdida` : ""))).join("");
+      $("fSlipBox").hidden = false;
     }
     // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
     const C = s.clean;

@@ -273,6 +273,19 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fCleanWin" hidden></p>
   <p class="note">Laskimme yhteen jokaisen ihmisen siirron tappion (arvioitu piste-ero vahvimman tekoälyn parhaaseen siirtoon) peleittäin ja vertasimme pienimmän tappion neljännestä suurimman tappion neljännekseen (keskiarvot peliä kohden). Seuraajien käytöstä loppupelissä katso myös <a href="../learn/ai_tips.html">Vahvan tekoälyn vinkit</a>.</p>
   </div>
+  <div id="fLossBox" hidden>
+  <h3>Sharakussonne voitti, mutta ihminen teki vähän virheitä</h3>
+  <p id="fLoss"></p>
+  <p id="fLoss2"></p>
+  <p class="note">Laskimme jokaisen ihmisen siirron tappion (arvioitu pisteero vahvimman tekoälyn parhaaseen siirtoon) yhteen peleittäin ja jaoimme Sharakussonnen voittamat pelit pienemmän ja suuremman tappion puolikkaisiin. ”Nosto” on kuten yllä olevassa osiossa ihmisen voittomahdollisuuden kokonaismuutos seuraavan laatan nostossa.</p>
+  </div>
+  <div id="fSlipBox" hidden>
+  <h3>Siirrot, jotka näyttävät Sharakussonnen virheiltä</h3>
+  <p id="fSlip"></p>
+  <p id="fSlipCheck" hidden></p>
+  <ol class="games" id="fSlips"></ol>
+  <p class="note">Pelkällä verkon arviolla (ilman hakua, kuten pelisivun ”arvio”) laskimme tekoälyn siirrot, joiden jälkeen ihmisen voittomahdollisuus nousi vähintään 8 %. Tekoäly pelaa todellisuudessa 3 200 simulaation haulla siirtoa kohden, joten arvio yksin ei kerro, oliko siirto todella virhe; tarkistamme sen syvemmällä haulla.</p>
+  </div>
   <h3>Kalleimmat siirrot (napauta katsoaksesi juuri ennen siirtoa)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Tekoälyn heikkouksia etsimässä</h3>
@@ -456,6 +469,27 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `Niistä ${L.human_wins + L.draws} pelistä, jotka ihminen voitti tai pelasi tasan, laattojen nostot ratkaisivat ${L.win_kinds.luck} ja paremmat siirrot ${L.win_kinds.skill}. Näissä peleissä ihmisen kyseenalaisista siirroista (jotka laskivat voittotodennäköisyyttä 8 % tai enemmän) ${L.turned_win} % korvautui seuraavien 6 siirron nostoilla (hävityissä peleissä ${L.turned_loss} %).`;
       $("fLuckBox").hidden = false;
+    }
+    // AIが勝ったが人の損が少なかった局と、AIの疑問手（scripts/luck_skill.py、R-045）
+    const sg = x => x > 0 ? `+${x}` : `${x}`;
+    const X = L && L.clean_losses;
+    if (X) {
+      $("fLoss").textContent = `Kun Sharakussonnen voittamat ${X.losses} peliä jaetaan ihmisen tappion mukaan, pienemmän tappion ${X.half} peliä maksoivat ${X.coach_loss[0]} pistettä peliä kohden ja suuremman ${X.half} peliä ${X.coach_loss[1]}. Ihmisen voittamat tai tasapelit ${X.wins} peliä maksoivat ${X.coach_loss[2]} pistettä.`;
+      $("fLoss2").textContent = `Pienen tappion häviöissä nosto muutti ihmisen voittomahdollisuutta ${sg(X.luck[0])} % peliä kohden (voitetuissa tai tasapeleissä ${sg(X.luck[2])} %), ja pisteero oli ${X.margin[0]}. Nosto ratkaisi ${X.by_luck[0]} näistä häviöistä, ja ${X.close[0]} hävittiin enintään 10 pisteellä.`;
+      $("fLossBox").hidden = false;
+    }
+    const S = L && L.slips;
+    if (S && S.count) {
+      $("fSlip").textContent = `Sharakussonnen ${S.ai_moves} siirrosta ${S.count} (${S.games} pelissä) nosti ihmisen voittomahdollisuutta vähintään 8 % verkon mukaan; aikaisin oli siirto ${S.first_ply}. ${S.no_meeple} ei asettanut seuraajaa ja ${S.farm} liittyi peltoihin.`;
+      if (S.checked) {
+        const worst = S.check_loss.length ? Math.max(...S.check_loss) : 0;
+        $("fSlipCheck").textContent = `Kun luimme niistä ${S.checked} uudelleen nelinkertaisella pelisivun haulla (${S.check_sims} simulaatiota siirtoa kohden), sama siirto valittiin ${S.check_same} kertaa, ja kun toista siirtoa suosittiin, ero parhaaseen oli enintään ${worst} pistettä.`;
+        $("fSlipCheck").hidden = false;
+      }
+      $("fSlips").innerHTML = S.list.map(m => item(`../play.html#replay=${m.no}&ply=${m.ply - 1}`, `#${m.no}`,
+        `+${m.pp}%`,
+        `tekoälyn siirto ${m.ply}` + (m.check ? " · " + `syvä haku: ${m.check.loss} pisteen tappio` : ""))).join("");
+      $("fSlipBox").hidden = false;
     }
     // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
     const C = s.clean;

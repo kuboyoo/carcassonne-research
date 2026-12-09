@@ -273,6 +273,19 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fCleanWin" hidden></p>
   <p class="note">Játszmánként összeadtuk az ember minden lépésének veszteségét (a legerősebb MI legjobb lépéséhez mért becsült pontkülönbséget), és a legkisebb veszteségű negyedet a legnagyobb veszteségű negyeddel vetettük össze (játszmánkénti átlag). A követők végjátékbeli használatáról lásd még: <a href="../learn/ai_tips.html">Az erős MI tippjei</a>.</p>
   </div>
+  <div id="fLossBox" hidden>
+  <h3>A Sharakussonne nyert, de az ember keveset hibázott</h3>
+  <p id="fLoss"></p>
+  <p id="fLoss2"></p>
+  <p class="note">Játszmánként összeadtuk az ember minden lépésének veszteségét (a legerősebb MI legjobb lépéséhez mért becsült pontkülönbséget), és a Sharakussonne által megnyert játszmákat kisebb és nagyobb veszteségű félre osztottuk. A „húzás” a fenti részhez hasonlóan az ember nyerési esélyének teljes változása a következő lapka húzásakor.</p>
+  </div>
+  <div id="fSlipBox" hidden>
+  <h3>Lépések, amelyek a Sharakussonne hibáinak látszanak</h3>
+  <p id="fSlip"></p>
+  <p id="fSlipCheck" hidden></p>
+  <ol class="games" id="fSlips"></ol>
+  <p class="note">Csak a háló becslésével (keresés nélkül, mint a játékoldal „becslése”) megszámoltuk azokat az MI-lépéseket, amelyek után az ember nyerési esélye legalább 8%-kal nőtt. Az MI valójában lépésenként 3200 szimulációs kereséssel játszik, így a becslés önmagában nem mondja meg, valóban hiba volt-e; mélyebb kereséssel ellenőrizzük.</p>
+  </div>
   <h3>A legdrágább lépések (koppints, hogy közvetlenül előtte kezdődjön a visszajátszás)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Az MI gyenge pontjainak keresése</h3>
@@ -456,6 +469,27 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `Az ember által megnyert vagy döntetlenre hozott ${L.human_wins + L.draws} játszmából ${L.win_kinds.luck}-ban a lapkahúzás, ${L.win_kinds.skill}-ban a jobb lépések döntöttek. Ezekben a játszmákban az ember kétes lépéseinek (amelyek 8%-kal vagy többel csökkentették a nyerési esélyt) ${L.turned_win}%-át a következő 6 lépés húzásai ellensúlyozták (az elvesztett játszmákban ${L.turned_loss}%).`;
       $("fLuckBox").hidden = false;
+    }
+    // AIが勝ったが人の損が少なかった局と、AIの疑問手（scripts/luck_skill.py、R-045）
+    const sg = x => x > 0 ? `+${x}` : `${x}`;
+    const X = L && L.clean_losses;
+    if (X) {
+      $("fLoss").textContent = `A Sharakussonne által megnyert ${X.losses} játszmát az ember vesztesége szerint kettéosztva a kisebb veszteségű ${X.half} játszma ${X.coach_loss[0]} pontba került játszmánként, a nagyobb veszteségű ${X.half} pedig ${X.coach_loss[1]} pontba. Az ember által megnyert vagy döntetlen ${X.wins} játszma ${X.coach_loss[2]} pontba került.`;
+      $("fLoss2").textContent = `A kis veszteségű vereségekben a húzás játszmánként ${sg(X.luck[0])}%-kal mozdította az ember esélyét (a megnyert vagy döntetlen játszmákban ${sg(X.luck[2])}%-kal), a pontkülönbség ${X.margin[0]} volt. A húzás döntött ezek közül ${X.by_luck[0]} vereségben, és ${X.close[0]} játszma legfeljebb 10 ponttal veszett el.`;
+      $("fLossBox").hidden = false;
+    }
+    const S = L && L.slips;
+    if (S && S.count) {
+      $("fSlip").textContent = `A Sharakussonne ${S.ai_moves} lépéséből ${S.count} (${S.games} játszmában) a háló szerint legalább 8%-kal növelte az ember esélyét; a legkorábbi a(z) ${S.first_ply}. lépés volt. Ebből ${S.no_meeple} nem tett le követőt, ${S.farm} pedig mezőket érintett.`;
+      if (S.checked) {
+        const worst = S.check_loss.length ? Math.max(...S.check_loss) : 0;
+        $("fSlipCheck").textContent = `Ezek közül ${S.checked} lépést a játékoldal keresésének négyszeresével (${S.check_sims} szimuláció lépésenként) újraolvasva ${S.check_same} esetben ugyanazt a lépést választotta, és ahol mást részesített előnyben, ott a legjobbtól való eltérés legfeljebb ${worst} pont volt.`;
+        $("fSlipCheck").hidden = false;
+      }
+      $("fSlips").innerHTML = S.list.map(m => item(`../play.html#replay=${m.no}&ply=${m.ply - 1}`, `#${m.no}`,
+        `+${m.pp}%`,
+        `az MI ${m.ply}. lépése` + (m.check ? " · " + `mély keresés: ${m.check.loss} pont veszteség` : ""))).join("");
+      $("fSlipBox").hidden = false;
     }
     // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
     const C = s.clean;
