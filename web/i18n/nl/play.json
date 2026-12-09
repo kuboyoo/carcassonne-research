@@ -395,5 +395,18 @@
  "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Met ‘Review with AI’ in de extensie opent de partij zonder opslaan op deze pagina.",
  "空きマスごとに、山札に残っているタイルのうち入る枚数を表示する（0 の赤いマスは最後まで埋まらない）": "Toon op elk leeg vak hoeveel tegels in de zak erin passen (een rood vak met 0 wordt nooit meer gevuld)",
  "枚数": "Passend",
- "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "De knop Passend toont op elk leeg vak naast het bord hoeveel tegels in de zak erin passen. Een rode 0 is een gat dat nooit meer gevuld wordt: een stad of weg die eraan grenst wordt nooit voltooid. Een oranje 1–2 is moeilijk te vullen. Gebruik het om gaten in je eigen steden te vermijden en ze bij je tegenstander te maken. Op een telefoon gebruik je het vakje in het tabblad ‘Resterende tegels’."
+ "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "De knop Passend toont op elk leeg vak naast het bord hoeveel tegels in de zak erin passen. Een rode 0 is een gat dat nooit meer gevuld wordt: een stad of weg die eraan grenst wordt nooit voltooid. Een oranje 1–2 is moeilijk te vullen. Gebruik het om gaten in je eigen steden te vermijden en ze bij je tegenstander te maken. Op een telefoon gebruik je het vakje in het tabblad ‘Resterende tegels’.",
+ "全部の手をAIが採点し、先手の有利・それぞれのミス・引きの運が点差をどれだけ動かしたかを出す（スマホでは1〜2分かかります）": "De AI beoordeelt elke zet en laat zien hoeveel het voordeel van de beginspeler, de fouten van beide kanten en het trekgeluk het puntverschil verschoven (1–2 minuten op een telefoon)",
+ "勝敗の内訳を調べる": "Waarom liep het zo?",
+ "勝敗の内訳": "Uitsplitsing van het spel",
+ "（点差への影響。＋は${me}に有利）": " (effect op het verschil; + gunstig voor ${me})",
+ "先手と最初のタイル": "Beginspeler en eerste tegel",
+ "${me}のミス": "Fouten van ${me}",
+ "${op}のミス": "Fouten van ${op}",
+ "引きの運": "Trekgeluk",
+ "結果（${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]}）": "Uitslag (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})",
+ "この対局は、引きの運の影響が大きく出ました。": "In dit spel speelde het trekgeluk een grote rol.",
+ "この対局は、引きの運より手の良し悪しの差が大きく出ました。": "In dit spel deden de zetten er meer toe dan het trekgeluk.",
+ "ミスは、各手のAIの最善手との見積もりの差の合計です。AIの見積もりにもぶれがあるので目安です。": "Fouten zijn de som van het geschatte verschil van elke zet met de beste zet van de AI. De schattingen van de AI zijn niet exact; zie het als richtlijn.",
+ "AIが全部の手を採点しています… ${st.done}/${st.total}手": "De AI beoordeelt alle zetten… ${st.done}/${st.total} zetten"
 }

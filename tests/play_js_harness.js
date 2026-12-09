@@ -101,6 +101,23 @@ if (args.cmd === "games") {
     const closed = await LOCAL_API("/api/replay_close", {});
     console.log(JSON.stringify({ out, closed }));
   })();
+} else if (args.cmd === "breakdown") {
+  // 勝敗の内訳（/api/replay_breakdown）を全部の手の採点が済むまで呼び、進み具合の回数と結果
+  const vm = require("vm"), fs = require("fs");
+  const box = { Carcassonne: C, PLAY_DATA: DATA, document: {}, console, setTimeout };
+  box.self = box;
+  vm.runInNewContext(fs.readFileSync(path.join(DOCS, "play_local.js"), "utf8"), box);
+  const LOCAL_API = box.LOCAL_API;
+  (async () => {
+    const out = [];
+    for (const rec of args.records) {
+      const v = await LOCAL_API("/api/replay", { record: rec, ply: 0 });
+      let st, steps = 0;
+      do { st = await LOCAL_API("/api/replay_breakdown", {}); steps++; } while (!st.result && !st.unavailable && steps < 500);
+      out.push({ complete: v.replay.complete, steps, st });
+    }
+    console.log(JSON.stringify(out));
+  })();
 } else if (args.cmd === "review") {
   const vm = require("vm"), fs = require("fs");
   const box = { Carcassonne: C, PLAY_DATA: DATA, document: {}, console, setTimeout };

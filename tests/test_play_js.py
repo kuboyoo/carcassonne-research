@@ -340,6 +340,24 @@ def test_replay_logs_discarded_tile():
     assert out0["discardNotes"] == []
 
 
+def test_replay_breakdown_adds_up_to_the_margin():
+    """勝敗の内訳（再生の「勝敗の内訳を調べる」）: 全部の手を1手ずつ採点し、先手と最初のタイル − 人のミス + 相手のミス
+    + 引きの運 が終局の点差（人 − 相手）にちょうど戻る。ミスは0以上。投了した（途中の）棋譜は出さない。"""
+    rec = run_js({"cmd": "record", "seeds": [11]})[0]
+    cut = dict(rec, moves=rec["moves"][:10], resigned=rec.get("human_seat", 0))
+    full, part = run_js({"cmd": "breakdown", "records": [rec, cut]})
+    assert full["complete"] and not part["complete"]
+    assert part["st"].get("unavailable") and part["st"]["result"] is None
+    r, n = full["st"]["result"], len(rec["moves"])
+    assert full["steps"] == n + 1  # 1手ずつ採点して進み具合を返し、最後に結果
+    h = rec.get("human_seat", 0)
+    assert r["fin"] == r["scores"][h] - r["scores"][1 - h]
+    assert r["lossMe"] >= 0 and r["lossOp"] >= 0
+    assert (
+        abs(r["start"] - r["lossMe"] + r["lossOp"] + r["luck"] - r["fin"]) <= 0.25
+    )  # 4つを0.1点に丸めた分だけずれる
+
+
 def test_enter_game_by_hand_and_review():
     """対局の入力（docs/play.html「対局を入力」、BGA や盤で遊んだ対局を並べてAIに聞く）: 手番ごとに引いたタイルを
     選んで両方の手を置くと、元の対局と同じ得点になり、待った・入力の続き（開き直し）・振り返りの再生ができる。"""

@@ -395,5 +395,18 @@
  "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Tombol “Review with AI” di ekstensi membuka permainan di halaman ini tanpa menyimpan.",
  "空きマスごとに、山札に残っているタイルのうち入る枚数を表示する（0 の赤いマスは最後まで埋まらない）": "Tampilkan di setiap petak kosong berapa ubin tersisa di kantong yang cocok (petak merah bernilai 0 tidak akan pernah terisi)",
  "枚数": "Cocok",
- "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "Tombol Cocok menampilkan di setiap petak kosong di sebelah papan berapa ubin tersisa di kantong yang cocok di sana. Angka 0 merah adalah lubang yang tidak akan pernah terisi, jadi kota atau jalan yang menyentuhnya tidak akan pernah selesai. Angka 1–2 oranye sulit diisi. Gunakan untuk menghindari lubang di kota Anda sendiri dan membuatnya di kota lawan. Di ponsel, gunakan kotak centang di tab “Ubin tersisa”."
+ "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "Tombol Cocok menampilkan di setiap petak kosong di sebelah papan berapa ubin tersisa di kantong yang cocok di sana. Angka 0 merah adalah lubang yang tidak akan pernah terisi, jadi kota atau jalan yang menyentuhnya tidak akan pernah selesai. Angka 1–2 oranye sulit diisi. Gunakan untuk menghindari lubang di kota Anda sendiri dan membuatnya di kota lawan. Di ponsel, gunakan kotak centang di tab “Ubin tersisa”.",
+ "全部の手をAIが採点し、先手の有利・それぞれのミス・引きの運が点差をどれだけ動かしたかを出す（スマホでは1〜2分かかります）": "AI menilai setiap langkah dan menunjukkan seberapa besar keuntungan pemain pertama, kesalahan tiap pihak, dan keberuntungan saat mengambil ubin menggeser selisih poin (1–2 menit di ponsel)",
+ "勝敗の内訳を調べる": "Mengapa hasilnya begini?",
+ "勝敗の内訳": "Rincian hasil permainan",
+ "（点差への影響。＋は${me}に有利）": " (pengaruh pada selisih; + menguntungkan ${me})",
+ "先手と最初のタイル": "Pemain pertama dan ubin pertama",
+ "${me}のミス": "Kesalahan ${me}",
+ "${op}のミス": "Kesalahan ${op}",
+ "引きの運": "Keberuntungan mengambil ubin",
+ "結果（${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]}）": "Hasil (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})",
+ "この対局は、引きの運の影響が大きく出ました。": "Dalam permainan ini, keberuntungan mengambil ubin sangat berpengaruh.",
+ "この対局は、引きの運より手の良し悪しの差が大きく出ました。": "Dalam permainan ini, kualitas langkah lebih berpengaruh daripada keberuntungan mengambil ubin.",
+ "ミスは、各手のAIの最善手との見積もりの差の合計です。AIの見積もりにもぶれがあるので目安です。": "Kesalahan adalah jumlah selisih perkiraan setiap langkah dengan langkah terbaik AI. Perkiraan AI tidak tepat, jadi anggap ini sebagai panduan.",
+ "AIが全部の手を採点しています… ${st.done}/${st.total}手": "AI sedang menilai semua langkah… ${st.done}/${st.total} langkah"
 }

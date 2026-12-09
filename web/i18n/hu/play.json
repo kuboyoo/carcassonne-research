@@ -395,5 +395,18 @@
  "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "A bővítmény „Review with AI” gombja mentés nélkül ezen az oldalon nyitja meg a játszmát.",
  "空きマスごとに、山札に残っているタイルのうち入る枚数を表示する（0 の赤いマスは最後まで埋まらない）": "Mutassa minden üres mezőn, hány pakliban maradt lapka illik oda (a piros 0-s mező soha nem telik be)",
  "枚数": "Illik",
- "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "Az Illik gomb a tábla melletti minden üres mezőn megmutatja, hány pakliban maradt lapka illik oda. A piros 0 olyan lyuk, amely soha nem telik be, így a mellette lévő város vagy út soha nem zárul le. A narancs 1–2 nehezen tölthető be. Használd arra, hogy ne hagyj lyukat a saját városaidban, és csinálj az ellenfél városaiban. Telefonon a(z) „Maradt lapka” lap jelölőnégyzetét használd."
+ "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "Az Illik gomb a tábla melletti minden üres mezőn megmutatja, hány pakliban maradt lapka illik oda. A piros 0 olyan lyuk, amely soha nem telik be, így a mellette lévő város vagy út soha nem zárul le. A narancs 1–2 nehezen tölthető be. Használd arra, hogy ne hagyj lyukat a saját városaidban, és csinálj az ellenfél városaiban. Telefonon a(z) „Maradt lapka” lap jelölőnégyzetét használd.",
+ "全部の手をAIが採点し、先手の有利・それぞれのミス・引きの運が点差をどれだけ動かしたかを出す（スマホでは1〜2分かかります）": "Az MI minden lépést értékel, és megmutatja, mennyit mozdított a pontkülönbségen a kezdő előnye, mindkét fél hibái és a húzási szerencse (telefonon 1–2 perc)",
+ "勝敗の内訳を調べる": "Miért alakult így?",
+ "勝敗の内訳": "A játszma bontása",
+ "（点差への影響。＋は${me}に有利）": " (hatás a különbségre; + kedvező: ${me})",
+ "先手と最初のタイル": "Kezdő játékos és első lapka",
+ "${me}のミス": "Hibák: ${me}",
+ "${op}のミス": "Hibák: ${op}",
+ "引きの運": "Húzási szerencse",
+ "結果（${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]}）": "Eredmény (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})",
+ "この対局は、引きの運の影響が大きく出ました。": "Ebben a játszmában a húzási szerencse sokat számított.",
+ "この対局は、引きの運より手の良し悪しの差が大きく出ました。": "Ebben a játszmában a lépések minősége többet számított, mint a húzási szerencse.",
+ "ミスは、各手のAIの最善手との見積もりの差の合計です。AIの見積もりにもぶれがあるので目安です。": "A hibák az egyes lépések becsült elmaradásának összege az MI legjobb lépéséhez képest. Az MI becslései nem pontosak, ezért ez tájékoztató jellegű.",
+ "AIが全部の手を採点しています… ${st.done}/${st.total}手": "Az MI értékeli az összes lépést… ${st.done}/${st.total} lépés"
 }

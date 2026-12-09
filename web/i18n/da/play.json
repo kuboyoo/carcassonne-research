@@ -395,5 +395,18 @@
  "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "“Review with AI” i udvidelsen åbner spillet på denne side uden at gemme.",
  "空きマスごとに、山札に残っているタイルのうち入る枚数を表示する（0 の赤いマスは最後まで埋まらない）": "Vis på hvert tomt felt, hvor mange brikker i posen der passer (et rødt felt med 0 bliver aldrig fyldt)",
  "枚数": "Passer",
- "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "Knappen Passer viser på hvert tomt felt ved brættet, hvor mange brikker i posen der passer. Et rødt 0 er et hul, der aldrig bliver fyldt, så en by eller vej, der rører det, bliver aldrig færdig. Et orange 1–2 er svært at fylde. Brug det til at undgå huller i dine egne byer og skabe dem i modstanderens. På en telefon bruger du afkrydsningsfeltet under fanen “Brikker tilbage”."
+ "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "Knappen Passer viser på hvert tomt felt ved brættet, hvor mange brikker i posen der passer. Et rødt 0 er et hul, der aldrig bliver fyldt, så en by eller vej, der rører det, bliver aldrig færdig. Et orange 1–2 er svært at fylde. Brug det til at undgå huller i dine egne byer og skabe dem i modstanderens. På en telefon bruger du afkrydsningsfeltet under fanen “Brikker tilbage”.",
+ "全部の手をAIが採点し、先手の有利・それぞれのミス・引きの運が点差をどれだけ動かしたかを出す（スマホでは1〜2分かかります）": "AI’en vurderer hvert træk og viser, hvor meget fordelen ved at starte, hver sides fejl og held i trækket flyttede pointforskellen (1–2 minutter på en telefon)",
+ "勝敗の内訳を調べる": "Hvorfor gik det sådan?",
+ "勝敗の内訳": "Opgørelse af spillet",
+ "（点差への影響。＋は${me}に有利）": " (virkning på forskellen; + er godt for ${me})",
+ "先手と最初のタイル": "Startspiller og første brik",
+ "${me}のミス": "Fejl af ${me}",
+ "${op}のミス": "Fejl af ${op}",
+ "引きの運": "Held i trækket",
+ "結果（${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]}）": "Resultat (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})",
+ "この対局は、引きの運の影響が大きく出ました。": "I dette spil betød held i trækket meget.",
+ "この対局は、引きの運より手の良し悪しの差が大きく出ました。": "I dette spil betød trækkenes kvalitet mere end held i trækket.",
+ "ミスは、各手のAIの最善手との見積もりの差の合計です。AIの見積もりにもぶれがあるので目安です。": "Fejl er summen af hvert træks anslåede afstand til AI’ens bedste træk. AI’ens skøn er ikke præcise, så se det som en rettesnor.",
+ "AIが全部の手を採点しています… ${st.done}/${st.total}手": "AI’en vurderer alle træk … ${st.done}/${st.total} træk"
 }

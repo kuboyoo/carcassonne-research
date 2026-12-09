@@ -395,5 +395,18 @@
  "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Gumb »Review with AI« v razširitvi odpre igro na tej strani brez shranjevanja.",
  "空きマスごとに、山札に残っているタイルのうち入る枚数を表示する（0 の赤いマスは最後まで埋まらない）": "Pokaži na vsakem praznem polju, koliko ploščic v kupu ustreza (rdeče polje z 0 ne bo nikoli zapolnjeno)",
  "枚数": "Ustreza",
- "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "Gumb Ustreza na vsakem praznem polju ob plošči pokaže, koliko preostalih ploščic ustreza temu polju. Rdeča 0 je luknja, ki ne bo nikoli zapolnjena, zato mesto ali cesta ob njej ne bo nikoli dokončana. Oranžna 1–2 je težko zapolniti. Uporabite to, da v svojih mestih ne puščate lukenj in jih ustvarjate v nasprotnikovih. Na telefonu uporabite potrditveno polje v zavihku »Preostale ploščice«."
+ "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "Gumb Ustreza na vsakem praznem polju ob plošči pokaže, koliko preostalih ploščic ustreza temu polju. Rdeča 0 je luknja, ki ne bo nikoli zapolnjena, zato mesto ali cesta ob njej ne bo nikoli dokončana. Oranžna 1–2 je težko zapolniti. Uporabite to, da v svojih mestih ne puščate lukenj in jih ustvarjate v nasprotnikovih. Na telefonu uporabite potrditveno polje v zavihku »Preostale ploščice«.",
+ "全部の手をAIが採点し、先手の有利・それぞれのミス・引きの運が点差をどれだけ動かしたかを出す（スマホでは1〜2分かかります）": "UI oceni vsako potezo in pokaže, koliko so prednost prvega igralca, napake obeh strani in sreča pri vlečenju spremenili razliko v točkah (na telefonu 1–2 minuti)",
+ "勝敗の内訳を調べる": "Zakaj se je tako končalo?",
+ "勝敗の内訳": "Razčlenitev igre",
+ "（点差への影響。＋は${me}に有利）": " (vpliv na razliko; + v korist: ${me})",
+ "先手と最初のタイル": "Prvi igralec in prva ploščica",
+ "${me}のミス": "Napake: ${me}",
+ "${op}のミス": "Napake: ${op}",
+ "引きの運": "Sreča pri vlečenju",
+ "結果（${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]}）": "Izid (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})",
+ "この対局は、引きの運の影響が大きく出ました。": "V tej igri je sreča pri vlečenju zelo vplivala.",
+ "この対局は、引きの運より手の良し悪しの差が大きく出ました。": "V tej igri je kakovost potez vplivala bolj kot sreča pri vlečenju.",
+ "ミスは、各手のAIの最善手との見積もりの差の合計です。AIの見積もりにもぶれがあるので目安です。": "Napake so vsota ocenjene razlike vsake poteze od najboljše poteze UI. Ocene UI niso natančne, zato je to le smernica.",
+ "AIが全部の手を採点しています… ${st.done}/${st.total}手": "UI ocenjuje vse poteze … ${st.done}/${st.total} potez"
 }

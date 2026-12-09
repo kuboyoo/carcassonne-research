@@ -187,6 +187,13 @@
   #rpGraph .cur { stroke:var(--coach); stroke-width:2; vector-effect:non-scaling-stroke; }
   #rpEvalLbl { font-size:13px; }
   #rpNote { font-size:13px; line-height:1.5; color:var(--coach); min-height:1.5em; white-space:pre-line; }
+  #rpBreakBox { font-size:13px; line-height:1.5; border:1px solid var(--line, #ddd); border-radius:6px; padding:6px 8px; margin:6px 0; }
+  #rpBreakBox table { border-collapse:collapse; width:100%; margin:4px 0; }
+  #rpBreakBox td { padding:2px 4px; border-top:1px solid var(--line, #eee); }
+  #rpBreakBox td.v { text-align:end; font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:600; }
+  #rpBreakBox tr.sum td { border-top:2px solid var(--line, #ccc); }
+  #rpBreakBox .up { color:#2e7d32; } #rpBreakBox .dn { color:#c62828; }
+  #rpBreakBox p { margin:4px 0 0; color:var(--muted); font-size:12px; }
   #recList { display:flex; flex-direction:column; gap:6px; max-height:50vh; overflow:auto; }
   #recList button { text-align:left; }
   #recDlg .note { font-size:13px; color:var(--muted); margin:0 0 8px; }
@@ -451,7 +458,7 @@
 // 名前・メールは聞かず、盤の外の個Човекの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"2c0d6bb4"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"50bafd2a"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -615,6 +622,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="rpGraphBox"><div class="cap">Баланс: прогнозна разлика за човека (ако играта свърши сега). Докоснете, за да отидете на този ход</div><div id="rpGraphWrap"><svg id="rpGraph" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="Графика на баланса"></svg><span class="lead up" id="rpLeadUp">▲ Човекът води</span><span class="lead dn" id="rpLeadDn">▼ ИИ води</span></div></div>
     <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> Покажи оценката на ИИ за всеки ход (къде би играл ИИ и колко точки са загубени)</label>
     <div id="rpNote" aria-live="polite"></div>
+    <button type="button" id="rpBreak" hidden title="ИИ оценява всеки ход и показва колко предимството на първия играч, грешките на двете страни и късметът при теглене са променили разликата в точките (на телефон 1–2 минути)">Защо завърши така?</button>
+    <div id="rpBreakBox" hidden aria-live="polite"></div>
     <button type="button" id="rpDeck" hidden title="Изиграйте сами същия ред на плочките като в тази партия (мястото избирате Вие)"><span aria-hidden="true">🔁</span> Игра с това тесте</button>
     <div class="row"><button type="button" id="rpLink" title="Копирай връзка, с която всеки може да прегледа тази партия">Копирай връзка за преглед</button><button type="button" id="rpClose">Спри прегледа</button></div>
   </div>
@@ -812,7 +821,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=d711f38bde"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=6cd46acfaf"></script>
+<script src="play_local.js?v=caf2095910"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -2219,6 +2228,7 @@ function refresh() {
   syncLevelIcons();
   $("aboutAi").hidden = !((G.last_coach && G.last_coach.best && G.last_coach.best.by) || (G.hint && G.hint.by));
   $("rpDeck").hidden = !(window.LOCAL_API && G.replay && !(replayRec && replayRec.entered));  // 入力した対局の山札は、選んだ手番より先が仮の並び
+  syncBreak();
   $("btnRematch").hidden = $("btnRematchBar").hidden = $("rematchBox").hidden = !G.over || !!G.replay || !lastForm;
   $("btnResign").hidden = !(playing() && !G.edit); $("btnResign").disabled = !canResign();
   const nb = $("nextBox"), showNext = !!(G.over && !G.replay && !G.edit);
@@ -2778,6 +2788,46 @@ function replayNote(r) {
   return now + `Този ход (${who}): по оценка на ИИ около ${a.loss.toFixed(0)} точки по-лош от най-добрия; ${ai}.` + wobble + by;
 }
 // 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
+// ---------- Разбор на партията（web/play_local.js の breakdownStep）: Първи играч и първа плочка・それぞれのミス・Късмет при тегленеに点差を分ける ----------
+let bdFor = null, bdHtml = "", bdRun = null;
+function syncBreak() {
+  const on = !!(window.LOCAL_API && G && G.replay && G.replay.complete);
+  if (bdFor !== replayRec) { bdFor = replayRec; bdHtml = ""; bdRun = null; }
+  $("rpBreak").hidden = !on || !!bdHtml || !!bdRun;
+  $("rpBreakBox").hidden = !on || !(bdHtml || bdRun);
+  if (on && bdHtml) $("rpBreakBox").innerHTML = bdHtml;
+}
+function breakHtml(r) {
+  const h = G.human_seat, me = sideName(h), op = sideName(1 - h);
+  const f = v => { const x = Math.round(v * 10) / 10; return `<span class="${x > 0 ? "up" : x < 0 ? "dn" : ""}">${x > 0 ? "+" : x < 0 ? "−" : "±"}${Math.abs(x).toFixed(1)}</span>`; };
+  const skill = r.lossOp - r.lossMe;
+  return `<b>Разбор на партията</b> (влияние върху разликата; + в полза на: ${me})` +
+    `<table><tr><td>Първи играч и първа плочка</td><td class="v">${f(r.start)}</td></tr>` +
+    `<tr><td>Грешки: ${me}</td><td class="v">${f(-r.lossMe)}</td></tr>` +
+    `<tr><td>Грешки: ${op}</td><td class="v">${f(r.lossOp)}</td></tr>` +
+    `<tr><td>Късмет при теглене</td><td class="v">${f(r.luck)}</td></tr>` +
+    `<tr class="sum"><td>Резултат (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})</td><td class="v">${f(r.fin)}</td></tr></table>` +
+    (Math.abs(r.luck) > Math.abs(skill) ? "В тази партия късметът при теглене е имал голямо значение." : "В тази партия качеството на ходовете е имало по-голямо значение от късмета при теглене.") +
+    "<p>Грешките са сумата от оценената разлика на всеки ход спрямо най-добрия ход на ИИ. Оценките на ИИ не са точни, така че това е ориентир.</p>";
+}
+$("rpBreak").onclick = async () => {
+  if (bdRun || !G || !G.replay) return;
+  const run = bdRun = {}, rec = replayRec;
+  syncBreak();
+  try {
+    for (;;) {
+      const st = await api("/api/replay_breakdown");
+      if (bdRun !== run || replayRec !== rec || !G || !G.replay) return;
+      if (st.unavailable) { bdRun = null; break; }
+      if (st.result) { bdHtml = breakHtml(st.result); bdRun = null; break; }
+      $("rpBreakBox").textContent = `ИИ оценява всички ходове… ${st.done}/${st.total} хода`;
+    }
+  } catch (err) {
+    if (window.bugNote) window.bugNote("breakdown", err.message);
+    if (bdRun === run) bdRun = null;
+  }
+  syncBreak(); refresh();
+};
 async function replayAnalyze() {
   if (!G || !G.replay || !G.replay.ply || G.replay.analysis || !$("rpEval").checked) return;
   const ply = G.replay.ply;

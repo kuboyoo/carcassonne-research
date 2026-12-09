@@ -819,6 +819,7 @@
         eng.applyMove(S, cell, g, piece);
         return [cell, g, piece];
       });
+      this.complete = !!S.sc[C.SC_OVER];  // 終局まである棋譜（勝敗の内訳を出せる）
       // 形勢の線: 各手数で「今終わったら」の見込みの点差（Človek − AI）
       const S2 = eng.newGame(this.deck), h = this.human_seat, curve = [];
       const diff = () => { const p = eng.projected(S2); return p[h] - p[1 - h]; };
@@ -844,12 +845,45 @@
       for (const m of this.plays.slice(0, ply - 1)) eng.applyMove(S, m[0], m[1], m[2]);
       const loss = mine ? Math.round(Math.max(0, best.diff - mine.diff) * 10) / 10 : null;
       this.analysis[ply] = {
+        // 勝敗の内訳（breakdown）用: 手の前の局面の見積もり v（最善手の予想最終点差。指した手のほうが高く読めたらそちら）と、
+        // 指した手の見積もり a（指した手が候補に無ければ null）。どちらも手番側の視点
+        v: mine ? Math.max(best.diff, mine.diff) : best.diff, a: mine ? mine.diff : null,
         human: S.sc[C.SC_PL] === this.human_seat,
         best: bestDict((gg, p) => this.pieceKind(gg, p), best),
         loss,
         // 最善とほぼ同じ手には、なぜその手か（下の moveWhy）を添える
         why: loss !== null && loss < 1 ? moveWhy(eng, C, S, opts, [cell, g, piece]) : null,
       };
+    }
+    // 勝敗の内訳（AlphaMeeple Zero・宝石の煌きラボなどにある「運か腕か」の考え方を、点差でやる）。
+    // 全部の手を採点し、終局の点差（Človek − 相手）を「先手と最初のタイル」「Človekのミス」「相手のミス」「引きの運」に分ける。
+    // V_k = k手目の前の見積もり、A_k = k手目を指した直後の見積もり（手番側の視点。下でČlovekの視点に直す）とすると
+    //   点差 = V_1 + Σ(A_k − V_k) + Σ(V_{k+1} − A_k) + (終局の点差 − A_n)
+    // で、2つ目が各手のミス（最善手との差。手番ごとに分ける）、3つ目以降が引いたタイルの良し悪し（運）。足すと必ず点差に戻る。
+    // 1回に1手だけ採点して進み具合を返す（画面が「n/全手」を出し、全部済むと result）。投了・途中の棋譜は出さない（null）
+    async breakdownStep() {
+      const n = this.plays.length, S = eng.newGame(this.deck);
+      for (const m of this.plays) eng.applyMove(S, m[0], m[1], m[2]);
+      if (!S.sc[C.SC_OVER] || !n) return { done: 0, total: n, result: null, unavailable: true };
+      for (let k = 1; k <= n; k++) {
+        const x = this.analysis[k];
+        // 初心者モードの採点（reviews）には見積もりの値が無いので、採点し直す
+        if (!x || x.v === undefined) { delete this.analysis[k]; await this.analyze(k); return { done: k, total: n, result: null }; }
+      }
+      const h = this.human_seat, movers = [], W = eng.newGame(this.deck);
+      for (const m of this.plays) { movers.push(W.sc[C.SC_PL]); eng.applyMove(W, m[0], m[1], m[2]); }
+      const sg = k => movers[k - 1] === h ? 1 : -1, fin = S.sc[C.SC_S0 + h] - S.sc[C.SC_S0 + 1 - h];
+      const V = k => sg(k) * this.analysis[k].v;
+      // 指した手が候補に無かった（読んでいない）手は、次の局面の見積もりをその手の直後とする（その間の運は 0 とみなす）
+      const A = k => this.analysis[k].a !== null ? sg(k) * this.analysis[k].a : k < n ? V(k + 1) : fin;
+      let lossMe = 0, lossOp = 0, luck = 0;
+      for (let k = 1; k <= n; k++) {
+        const d = sg(k) * (V(k) - A(k));  // 手番側が失った点（0 以上）
+        if (movers[k - 1] === h) lossMe += d; else lossOp += d;
+        luck += (k < n ? V(k + 1) : fin) - A(k);
+      }
+      const r1 = v => Math.round(v * 10) / 10;
+      return { done: n, total: n, result: { start: r1(V(1)), lossMe: r1(lossMe), lossOp: r1(lossOp), luck: r1(luck), fin, scores: [S.sc[C.SC_S0], S.sc[C.SC_S0 + 1]] } };
     }
     deepTarget() {
       const a = this.analysis[this.ply];
@@ -883,7 +917,7 @@
       v.next = null;  // 再生では先引きを出さない
       // bad: 採点が済んだ手のうち損の大きい手（手数・損・Človekの手か）。形勢グラフの印と「次の悪手へ」に使う
       const bad = Object.entries(this.analysis).filter(([, x]) => x.loss !== null && x.loss >= 5).map(([k, x]) => ({ ply: +k, loss: x.loss, human: x.human })).sort((p, q) => p.ply - q.ply);
-      v.replay = { ply: this.ply, total: this.plays.length, resigned: this.rec.resigned === 0 || this.rec.resigned === 1 ? this.rec.resigned : null, last: last && { x: last[0], y: last[1], p: this.last_who }, curve: this.curve, analysis: a, ava: !!this.rec.ai_vs_ai, bad };
+      v.replay = { ply: this.ply, total: this.plays.length, resigned: this.rec.resigned === 0 || this.rec.resigned === 1 ? this.rec.resigned : null, last: last && { x: last[0], y: last[1], p: this.last_who }, curve: this.curve, analysis: a, ava: !!this.rec.ai_vs_ai, bad, complete: this.complete };
       v.last_coach = a && (a.loss === null || a.loss >= 1) ? { best: a.best, loss: a.loss, human: a.human } : null;
       return v;
     }
@@ -1212,6 +1246,10 @@
       const g = game;
       await g.analyze(Number(body.ply));
       return g === game ? g.view() : null;
+    }
+    if (path === "/api/replay_breakdown") {
+      if (!(game instanceof ReplayGame)) throw new Error("Noben zapis igre ni odprt");
+      return game.breakdownStep();
     }
     if (path === "/api/replay_close") {
       if (game instanceof ReplayGame) { game = editBack || live; editBack = null; }

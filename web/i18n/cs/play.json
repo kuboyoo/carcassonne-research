@@ -395,5 +395,18 @@
  "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Tlačítko „Review with AI“ v rozšíření otevře hru na této stránce bez ukládání.",
  "空きマスごとに、山札に残っているタイルのうち入る枚数を表示する（0 の赤いマスは最後まで埋まらない）": "Ukázat na každém prázdném poli, kolik zbývajících karet na něj pasuje (červené pole s 0 se už nikdy nezaplní)",
  "枚数": "Pasuje",
- "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "Tlačítko Pasuje ukáže na každém prázdném poli u plánu, kolik zbývajících karet v sáčku na něj pasuje. Červená 0 je díra, která se nikdy nezaplní, takže město nebo cesta, která na ni sousedí, se nikdy neuzavře. Oranžová 1–2 se zaplňuje těžko. Použijte to, abyste ve svých městech nenechávali díry a v soupeřových je vytvářeli. Na telefonu použijte zaškrtávací políčko na kartě „Zbývá karet“."
+ "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "Tlačítko Pasuje ukáže na každém prázdném poli u plánu, kolik zbývajících karet v sáčku na něj pasuje. Červená 0 je díra, která se nikdy nezaplní, takže město nebo cesta, která na ni sousedí, se nikdy neuzavře. Oranžová 1–2 se zaplňuje těžko. Použijte to, abyste ve svých městech nenechávali díry a v soupeřových je vytvářeli. Na telefonu použijte zaškrtávací políčko na kartě „Zbývá karet“.",
+ "全部の手をAIが採点し、先手の有利・それぞれのミス・引きの運が点差をどれだけ動かしたかを出す（スマホでは1〜2分かかります）": "AI ohodnotí každý tah a ukáže, jak moc výhoda začínajícího, chyby obou stran a štěstí při tahání změnily rozdíl bodů (na telefonu 1–2 minuty)",
+ "勝敗の内訳を調べる": "Proč to tak dopadlo?",
+ "勝敗の内訳": "Rozbor partie",
+ "（点差への影響。＋は${me}に有利）": " (vliv na rozdíl; + ve prospěch: ${me})",
+ "先手と最初のタイル": "Začínající hráč a první karta",
+ "${me}のミス": "Chyby: ${me}",
+ "${op}のミス": "Chyby: ${op}",
+ "引きの運": "Štěstí při tahání",
+ "結果（${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]}）": "Výsledek (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})",
+ "この対局は、引きの運の影響が大きく出ました。": "V této partii hrálo štěstí při tahání velkou roli.",
+ "この対局は、引きの運より手の良し悪しの差が大きく出ました。": "V této partii rozhodla kvalita tahů víc než štěstí při tahání.",
+ "ミスは、各手のAIの最善手との見積もりの差の合計です。AIの見積もりにもぶれがあるので目安です。": "Chyby jsou součtem odhadovaného rozdílu každého tahu od nejlepšího tahu AI. Odhady AI nejsou přesné, berte to jako vodítko.",
+ "AIが全部の手を採点しています… ${st.done}/${st.total}手": "AI hodnotí všechny tahy… ${st.done}/${st.total} tahů"
 }

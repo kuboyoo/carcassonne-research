@@ -395,5 +395,18 @@
  "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Con «Review with AI» dell’estensione la partita si apre in questa pagina senza salvarla.",
  "空きマスごとに、山札に残っているタイルのうち入る枚数を表示する（0 の赤いマスは最後まで埋まらない）": "Mostra su ogni casella vuota quante tessere rimaste ci entrano (una casella rossa con 0 non sarà mai riempita)",
  "枚数": "Incastri",
- "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "Il pulsante Incastri mostra, su ogni casella vuota accanto al tabellone, quante tessere rimaste ci entrano. Uno 0 rosso è un buco che non sarà mai riempito: la città o la strada che lo tocca non sarà mai completata. Un 1–2 arancione è difficile da riempire. Usalo per non lasciare buchi nelle tue città e crearne in quelle dell’avversario. Sul telefono usa la casella nella scheda «Tessere rimaste»."
+ "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "Il pulsante Incastri mostra, su ogni casella vuota accanto al tabellone, quante tessere rimaste ci entrano. Uno 0 rosso è un buco che non sarà mai riempito: la città o la strada che lo tocca non sarà mai completata. Un 1–2 arancione è difficile da riempire. Usalo per non lasciare buchi nelle tue città e crearne in quelle dell’avversario. Sul telefono usa la casella nella scheda «Tessere rimaste».",
+ "全部の手をAIが採点し、先手の有利・それぞれのミス・引きの運が点差をどれだけ動かしたかを出す（スマホでは1〜2分かかります）": "L’IA valuta ogni mossa e mostra quanto il vantaggio del primo giocatore, gli errori di ciascuno e la fortuna delle pescate hanno spostato lo scarto (1–2 minuti sul telefono)",
+ "勝敗の内訳を調べる": "Perché è finita così?",
+ "勝敗の内訳": "Analisi della partita",
+ "（点差への影響。＋は${me}に有利）": " (effetto sullo scarto; + a favore di ${me})",
+ "先手と最初のタイル": "Primo giocatore e prima tessera",
+ "${me}のミス": "Errori di ${me}",
+ "${op}のミス": "Errori di ${op}",
+ "引きの運": "Fortuna delle pescate",
+ "結果（${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]}）": "Risultato (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})",
+ "この対局は、引きの運の影響が大きく出ました。": "In questa partita la fortuna delle pescate ha pesato molto.",
+ "この対局は、引きの運より手の良し悪しの差が大きく出ました。": "In questa partita la qualità delle mosse ha pesato più della fortuna delle pescate.",
+ "ミスは、各手のAIの最善手との見積もりの差の合計です。AIの見積もりにもぶれがあるので目安です。": "Gli errori sono la somma della distanza stimata di ogni mossa dalla migliore dell’IA. Le stime dell’IA non sono esatte: è un’indicazione.",
+ "AIが全部の手を採点しています… ${st.done}/${st.total}手": "L’IA sta valutando tutte le mosse… ${st.done}/${st.total} mosse"
 }

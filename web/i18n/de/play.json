@@ -395,5 +395,18 @@
  "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Mit „Review with AI“ in der Erweiterung öffnet sich die Partie ohne Speichern direkt auf dieser Seite.",
  "空きマスごとに、山札に残っているタイルのうち入る枚数を表示する（0 の赤いマスは最後まで埋まらない）": "Zeigt auf jedem leeren Feld, wie viele Karten im Beutel dort passen (ein rotes 0-Feld wird nie mehr gefüllt)",
  "枚数": "Passt",
- "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "Die Schaltfläche „Passt“ zeigt auf jedem leeren Feld am Spielfeld, wie viele Karten im Beutel dort passen. Eine rote 0 ist ein Loch, das nie mehr gefüllt wird – eine Stadt oder Straße daran wird nie fertig. Eine orange 1–2 ist schwer zu füllen. So vermeidest du Löcher in deinen Städten und schaffst welche in denen des Gegners. Am Handy nutzt du das Kästchen im Tab „Restliche Karten“."
+ "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "Die Schaltfläche „Passt“ zeigt auf jedem leeren Feld am Spielfeld, wie viele Karten im Beutel dort passen. Eine rote 0 ist ein Loch, das nie mehr gefüllt wird – eine Stadt oder Straße daran wird nie fertig. Eine orange 1–2 ist schwer zu füllen. So vermeidest du Löcher in deinen Städten und schaffst welche in denen des Gegners. Am Handy nutzt du das Kästchen im Tab „Restliche Karten“.",
+ "全部の手をAIが採点し、先手の有利・それぞれのミス・引きの運が点差をどれだけ動かしたかを出す（スマホでは1〜2分かかります）": "Die KI bewertet jeden Zug und zeigt, wie stark Startvorteil, die Fehler beider Seiten und das Ziehglück den Punkteabstand verschoben haben (am Handy 1–2 Minuten)",
+ "勝敗の内訳を調べる": "Woran lag das Ergebnis?",
+ "勝敗の内訳": "Aufschlüsselung der Partie",
+ "（点差への影響。＋は${me}に有利）": " (Einfluss auf den Abstand; + gut für ${me})",
+ "先手と最初のタイル": "Startspieler und erste Karte",
+ "${me}のミス": "Fehler von ${me}",
+ "${op}のミス": "Fehler von ${op}",
+ "引きの運": "Ziehglück",
+ "結果（${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]}）": "Ergebnis (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})",
+ "この対局は、引きの運の影響が大きく出ました。": "In dieser Partie hat das Ziehglück am meisten ausgemacht.",
+ "この対局は、引きの運より手の良し悪しの差が大きく出ました。": "In dieser Partie haben die Züge mehr ausgemacht als das Ziehglück.",
+ "ミスは、各手のAIの最善手との見積もりの差の合計です。AIの見積もりにもぶれがあるので目安です。": "Fehler sind die Summe der geschätzten Abstände jedes Zuges zum besten Zug der KI. Die Schätzungen der KI schwanken, also nur als Richtwert.",
+ "AIが全部の手を採点しています… ${st.done}/${st.total}手": "Die KI bewertet alle Züge … ${st.done}/${st.total} Züge"
 }

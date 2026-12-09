@@ -395,5 +395,18 @@
  "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Butang “Review with AI” dalam sambungan membuka permainan di halaman ini tanpa menyimpan.",
  "空きマスごとに、山札に残っているタイルのうち入る枚数を表示する（0 の赤いマスは最後まで埋まらない）": "Tunjukkan pada setiap petak kosong berapa jubin dalam beg yang muat (petak merah bernilai 0 tidak akan diisi)",
  "枚数": "Muat",
- "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "Butang Muat menunjukkan pada setiap petak kosong di sebelah papan berapa jubin yang tinggal dalam beg muat di situ. 0 merah ialah lubang yang tidak akan diisi, jadi bandar atau jalan yang menyentuhnya tidak akan lengkap. 1–2 jingga sukar diisi. Gunakannya untuk mengelakkan lubang dalam bandar anda sendiri dan menciptanya dalam bandar lawan. Pada telefon, gunakan kotak semak dalam tab “Jubin tinggal”."
+ "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "Butang Muat menunjukkan pada setiap petak kosong di sebelah papan berapa jubin yang tinggal dalam beg muat di situ. 0 merah ialah lubang yang tidak akan diisi, jadi bandar atau jalan yang menyentuhnya tidak akan lengkap. 1–2 jingga sukar diisi. Gunakannya untuk mengelakkan lubang dalam bandar anda sendiri dan menciptanya dalam bandar lawan. Pada telefon, gunakan kotak semak dalam tab “Jubin tinggal”.",
+ "全部の手をAIが採点し、先手の有利・それぞれのミス・引きの運が点差をどれだけ動かしたかを出す（スマホでは1〜2分かかります）": "AI menilai setiap langkah dan menunjukkan sejauh mana kelebihan pemain pertama, kesilapan setiap pihak dan nasib semasa mencabut jubin mengubah beza mata (1–2 minit pada telefon)",
+ "勝敗の内訳を調べる": "Mengapa jadi begini?",
+ "勝敗の内訳": "Pecahan keputusan permainan",
+ "（点差への影響。＋は${me}に有利）": " (kesan pada beza; + memihak ${me})",
+ "先手と最初のタイル": "Pemain pertama dan jubin pertama",
+ "${me}のミス": "Kesilapan ${me}",
+ "${op}のミス": "Kesilapan ${op}",
+ "引きの運": "Nasib mencabut jubin",
+ "結果（${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]}）": "Keputusan (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})",
+ "この対局は、引きの運の影響が大きく出ました。": "Dalam permainan ini, nasib mencabut jubin sangat berpengaruh.",
+ "この対局は、引きの運より手の良し悪しの差が大きく出ました。": "Dalam permainan ini, kualiti langkah lebih berpengaruh daripada nasib mencabut jubin.",
+ "ミスは、各手のAIの最善手との見積もりの差の合計です。AIの見積もりにもぶれがあるので目安です。": "Kesilapan ialah jumlah beza anggaran setiap langkah dengan langkah terbaik AI. Anggaran AI tidak tepat, jadi anggap ini sebagai panduan.",
+ "AIが全部の手を採点しています… ${st.done}/${st.total}手": "AI sedang menilai semua langkah… ${st.done}/${st.total} langkah"
 }

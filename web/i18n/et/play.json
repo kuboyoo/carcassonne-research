@@ -395,5 +395,18 @@
  "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Laienduse nupp „Review with AI“ avab mängu sellel lehel ilma salvestamata.",
  "空きマスごとに、山札に残っているタイルのうち入る枚数を表示する（0 の赤いマスは最後まで埋まらない）": "Näita igal tühjal ruudul, mitu kotis olevat plaati sinna sobib (punast 0-ruutu ei täideta kunagi)",
  "枚数": "Sobivad",
- "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "Nupp Sobivad näitab igal laua kõrval oleval tühjal ruudul, mitu kotis olevat plaati sinna sobib. Punane 0 on auk, mida ei täideta kunagi, nii et sellega piirnev linn või tee ei saa kunagi valmis. Oranž 1–2 on raske täita. Kasuta seda, et vältida auke oma linnades ja tekitada neid vastase omades. Telefonis kasuta märkeruutu vahekaardil „Plaate alles“."
+ "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "Nupp Sobivad näitab igal laua kõrval oleval tühjal ruudul, mitu kotis olevat plaati sinna sobib. Punane 0 on auk, mida ei täideta kunagi, nii et sellega piirnev linn või tee ei saa kunagi valmis. Oranž 1–2 on raske täita. Kasuta seda, et vältida auke oma linnades ja tekitada neid vastase omades. Telefonis kasuta märkeruutu vahekaardil „Plaate alles“.",
+ "全部の手をAIが採点し、先手の有利・それぞれのミス・引きの運が点差をどれだけ動かしたかを出す（スマホでは1〜2分かかります）": "Tehisintellekt hindab iga käiku ja näitab, kui palju alustaja eelis, kummagi poole vead ja tõmbeõnn punktivahet muutsid (telefonis 1–2 minutit)",
+ "勝敗の内訳を調べる": "Miks mäng nii läks?",
+ "勝敗の内訳": "Mängu kokkuvõte",
+ "（点差への影響。＋は${me}に有利）": " (mõju punktivahele; + on kasuks: ${me})",
+ "先手と最初のタイル": "Alustaja ja esimene plaat",
+ "${me}のミス": "${me}: vead",
+ "${op}のミス": "${op}: vead",
+ "引きの運": "Tõmbeõnn",
+ "結果（${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]}）": "Tulemus (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})",
+ "この対局は、引きの運の影響が大きく出ました。": "Selles mängus oli tõmbeõnnel suur mõju.",
+ "この対局は、引きの運より手の良し悪しの差が大きく出ました。": "Selles mängus loeb käikude kvaliteet rohkem kui tõmbeõnn.",
+ "ミスは、各手のAIの最善手との見積もりの差の合計です。AIの見積もりにもぶれがあるので目安です。": "Vead on iga käigu hinnangulise erinevuse summa tehisintellekti parimast käigust. Hinnangud pole täpsed, seega on see suunav.",
+ "AIが全部の手を採点しています… ${st.done}/${st.total}手": "Tehisintellekt hindab kõiki käike… ${st.done}/${st.total} käiku"
 }

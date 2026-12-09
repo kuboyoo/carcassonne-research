@@ -187,6 +187,13 @@
   #rpGraph .cur { stroke:var(--coach); stroke-width:2; vector-effect:non-scaling-stroke; }
   #rpEvalLbl { font-size:13px; }
   #rpNote { font-size:13px; line-height:1.5; color:var(--coach); min-height:1.5em; white-space:pre-line; }
+  #rpBreakBox { font-size:13px; line-height:1.5; border:1px solid var(--line, #ddd); border-radius:6px; padding:6px 8px; margin:6px 0; }
+  #rpBreakBox table { border-collapse:collapse; width:100%; margin:4px 0; }
+  #rpBreakBox td { padding:2px 4px; border-top:1px solid var(--line, #eee); }
+  #rpBreakBox td.v { text-align:end; font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:600; }
+  #rpBreakBox tr.sum td { border-top:2px solid var(--line, #ccc); }
+  #rpBreakBox .up { color:#2e7d32; } #rpBreakBox .dn { color:#c62828; }
+  #rpBreakBox p { margin:4px 0 0; color:var(--muted); font-size:12px; }
   #recList { display:flex; flex-direction:column; gap:6px; max-height:50vh; overflow:auto; }
   #recList button { text-align:left; }
   #recDlg .note { font-size:13px; color:var(--muted); margin:0 0 8px; }
@@ -451,7 +458,7 @@
 // 名前・メールは聞かず、盤の外の個Ihminenの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"f66a53ee"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"269c0f7c"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -615,6 +622,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="rpGraphBox"><div class="cap">Tilanne: ihmisen ennustettu pisteero (jos peli päättyisi nyt). Napauta siirtyäksesi siihen siirtoon</div><div id="rpGraphWrap"><svg id="rpGraph" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="Tilannekaavio"></svg><span class="lead up" id="rpLeadUp">▲ Ihminen johtaa</span><span class="lead dn" id="rpLeadDn">▼ Tekoäly johtaa</span></div></div>
     <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> Näytä tekoälyn arvio jokaisesta siirrosta (mihin tekoäly olisi pelannut ja montako pistettä menetettiin)</label>
     <div id="rpNote" aria-live="polite"></div>
+    <button type="button" id="rpBreak" hidden title="Tekoäly arvioi jokaisen siirron ja näyttää, kuinka paljon aloitusetu, kummankin virheet ja nostotuuri muuttivat piste-eroa (puhelimessa 1–2 minuuttia)">Miksi peli päättyi näin?</button>
+    <div id="rpBreakBox" hidden aria-live="polite"></div>
     <button type="button" id="rpDeck" hidden title="Pelaa itse sama laattajärjestys kuin tässä pelissä (valitset paikkasi)"><span aria-hidden="true">🔁</span> Pelaa tällä pinolla</button>
     <div class="row"><button type="button" id="rpLink" title="Kopioi linkki, jolla kuka tahansa voi katsoa tämän pelin">Kopioi uusintalinkki</button><button type="button" id="rpClose">Lopeta uusinta</button></div>
   </div>
@@ -812,7 +821,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=a505900bb2"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=93eb514809"></script>
+<script src="play_local.js?v=5257cda1cc"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -2219,6 +2228,7 @@ function refresh() {
   syncLevelIcons();
   $("aboutAi").hidden = !((G.last_coach && G.last_coach.best && G.last_coach.best.by) || (G.hint && G.hint.by));
   $("rpDeck").hidden = !(window.LOCAL_API && G.replay && !(replayRec && replayRec.entered));  // 入力した対局の山札は、選んだ手番より先が仮の並び
+  syncBreak();
   $("btnRematch").hidden = $("btnRematchBar").hidden = $("rematchBox").hidden = !G.over || !!G.replay || !lastForm;
   $("btnResign").hidden = !(playing() && !G.edit); $("btnResign").disabled = !canResign();
   const nb = $("nextBox"), showNext = !!(G.over && !G.replay && !G.edit);
@@ -2778,6 +2788,46 @@ function replayNote(r) {
   return now + `Tämä siirto (${who}): tekoälyn arvion mukaan noin ${a.loss.toFixed(0)} pistettä huonompi kuin sen paras; ${ai}.` + wobble + by;
 }
 // 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
+// ---------- Pelin erittely（web/play_local.js の breakdownStep）: Aloittaja ja ensimmäinen laatta・それぞれのミス・Nostotuuriに点差を分ける ----------
+let bdFor = null, bdHtml = "", bdRun = null;
+function syncBreak() {
+  const on = !!(window.LOCAL_API && G && G.replay && G.replay.complete);
+  if (bdFor !== replayRec) { bdFor = replayRec; bdHtml = ""; bdRun = null; }
+  $("rpBreak").hidden = !on || !!bdHtml || !!bdRun;
+  $("rpBreakBox").hidden = !on || !(bdHtml || bdRun);
+  if (on && bdHtml) $("rpBreakBox").innerHTML = bdHtml;
+}
+function breakHtml(r) {
+  const h = G.human_seat, me = sideName(h), op = sideName(1 - h);
+  const f = v => { const x = Math.round(v * 10) / 10; return `<span class="${x > 0 ? "up" : x < 0 ? "dn" : ""}">${x > 0 ? "+" : x < 0 ? "−" : "±"}${Math.abs(x).toFixed(1)}</span>`; };
+  const skill = r.lossOp - r.lossMe;
+  return `<b>Pelin erittely</b> (vaikutus pisteeroon; + on hyväksi: ${me})` +
+    `<table><tr><td>Aloittaja ja ensimmäinen laatta</td><td class="v">${f(r.start)}</td></tr>` +
+    `<tr><td>${me}: virheet</td><td class="v">${f(-r.lossMe)}</td></tr>` +
+    `<tr><td>${op}: virheet</td><td class="v">${f(r.lossOp)}</td></tr>` +
+    `<tr><td>Nostotuuri</td><td class="v">${f(r.luck)}</td></tr>` +
+    `<tr class="sum"><td>Tulos (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})</td><td class="v">${f(r.fin)}</td></tr></table>` +
+    (Math.abs(r.luck) > Math.abs(skill) ? "Tässä pelissä nostotuurilla oli suuri vaikutus." : "Tässä pelissä siirtojen laadulla oli enemmän merkitystä kuin nostotuurilla.") +
+    "<p>Virheet ovat jokaisen siirron arvioidun eron summa tekoälyn parhaaseen siirtoon. Tekoälyn arviot eivät ole tarkkoja, joten pidä tätä suuntaa-antavana.</p>";
+}
+$("rpBreak").onclick = async () => {
+  if (bdRun || !G || !G.replay) return;
+  const run = bdRun = {}, rec = replayRec;
+  syncBreak();
+  try {
+    for (;;) {
+      const st = await api("/api/replay_breakdown");
+      if (bdRun !== run || replayRec !== rec || !G || !G.replay) return;
+      if (st.unavailable) { bdRun = null; break; }
+      if (st.result) { bdHtml = breakHtml(st.result); bdRun = null; break; }
+      $("rpBreakBox").textContent = `Tekoäly arvioi kaikkia siirtoja… ${st.done}/${st.total} siirtoa`;
+    }
+  } catch (err) {
+    if (window.bugNote) window.bugNote("breakdown", err.message);
+    if (bdRun === run) bdRun = null;
+  }
+  syncBreak(); refresh();
+};
 async function replayAnalyze() {
   if (!G || !G.replay || !G.replay.ply || G.replay.analysis || !$("rpEval").checked) return;
   const ply = G.replay.ply;

@@ -187,6 +187,13 @@
   #rpGraph .cur { stroke:var(--coach); stroke-width:2; vector-effect:non-scaling-stroke; }
   #rpEvalLbl { font-size:13px; }
   #rpNote { font-size:13px; line-height:1.5; color:var(--coach); min-height:1.5em; white-space:pre-line; }
+  #rpBreakBox { font-size:13px; line-height:1.5; border:1px solid var(--line, #ddd); border-radius:6px; padding:6px 8px; margin:6px 0; }
+  #rpBreakBox table { border-collapse:collapse; width:100%; margin:4px 0; }
+  #rpBreakBox td { padding:2px 4px; border-top:1px solid var(--line, #eee); }
+  #rpBreakBox td.v { text-align:end; font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:600; }
+  #rpBreakBox tr.sum td { border-top:2px solid var(--line, #ccc); }
+  #rpBreakBox .up { color:#2e7d32; } #rpBreakBox .dn { color:#c62828; }
+  #rpBreakBox p { margin:4px 0 0; color:var(--muted); font-size:12px; }
   #recList { display:flex; flex-direction:column; gap:6px; max-height:50vh; overflow:auto; }
   #recList button { text-align:left; }
   #recDlg .note { font-size:13px; color:var(--muted); margin:0 0 8px; }
@@ -451,7 +458,7 @@
 // 名前・メールは聞かず、盤の外の個انسانの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"e1f1fd55"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"1b72918e"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -615,6 +622,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="rpGraphBox"><div class="cap">تراز: اختلاف پیش‌بینی‌شده به نفع انسان (اگر بازی همین حالا تمام شود). بزنید تا به آن حرکت بروید</div><div id="rpGraphWrap"><svg id="rpGraph" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="نمودار تراز"></svg><span class="lead up" id="rpLeadUp">▲ انسان جلوتر</span><span class="lead dn" id="rpLeadDn">▼ هوش مصنوعی جلوتر</span></div></div>
     <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> نمایش ارزیابی هوش مصنوعی از هر حرکت (هوش مصنوعی کجا بازی می‌کرد و چند امتیاز از دست رفت)</label>
     <div id="rpNote" aria-live="polite"></div>
+    <button type="button" id="rpBreak" hidden title="هوش مصنوعی هر حرکت را ارزیابی می‌کند و نشان می‌دهد برتری نفر اول، اشتباه‌های هر طرف و شانس کشیدن کاشی چقدر اختلاف امتیاز را تغییر داده‌اند (در گوشی ۱ تا ۲ دقیقه)">چرا این‌طور تمام شد؟</button>
+    <div id="rpBreakBox" hidden aria-live="polite"></div>
     <button type="button" id="rpDeck" hidden title="خودتان همان ترتیب کاشی‌های این بازی را بازی کنید (جایتان را انتخاب می‌کنید)"><span aria-hidden="true">🔁</span> بازی با این دسته</button>
     <div class="row"><button type="button" id="rpLink" title="کپی پیوندی که هر کسی بتواند با آن این بازی را بازپخش کند">کپی پیوند بازپخش</button><button type="button" id="rpClose">توقف بازپخش</button></div>
   </div>
@@ -812,7 +821,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=a3bb485457"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=c92d6b73ed"></script>
+<script src="play_local.js?v=2c8b508dc9"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -2219,6 +2228,7 @@ function refresh() {
   syncLevelIcons();
   $("aboutAi").hidden = !((G.last_coach && G.last_coach.best && G.last_coach.best.by) || (G.hint && G.hint.by));
   $("rpDeck").hidden = !(window.LOCAL_API && G.replay && !(replayRec && replayRec.entered));  // 入力した対局の山札は、選んだ手番より先が仮の並び
+  syncBreak();
   $("btnRematch").hidden = $("btnRematchBar").hidden = $("rematchBox").hidden = !G.over || !!G.replay || !lastForm;
   $("btnResign").hidden = !(playing() && !G.edit); $("btnResign").disabled = !canResign();
   const nb = $("nextBox"), showNext = !!(G.over && !G.replay && !G.edit);
@@ -2778,6 +2788,46 @@ function replayNote(r) {
   return now + `این حرکت (${who}): به برآورد هوش مصنوعی حدود ${a.loss.toFixed(0)} امتیاز بدتر از بهترین حرکتش؛ ${ai}.` + wobble + by;
 }
 // 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
+// ---------- تفکیک نتیجهٔ بازی（web/play_local.js の breakdownStep）: نفر اول و کاشی اول・それぞれのミス・شانس کشیدنに点差を分ける ----------
+let bdFor = null, bdHtml = "", bdRun = null;
+function syncBreak() {
+  const on = !!(window.LOCAL_API && G && G.replay && G.replay.complete);
+  if (bdFor !== replayRec) { bdFor = replayRec; bdHtml = ""; bdRun = null; }
+  $("rpBreak").hidden = !on || !!bdHtml || !!bdRun;
+  $("rpBreakBox").hidden = !on || !(bdHtml || bdRun);
+  if (on && bdHtml) $("rpBreakBox").innerHTML = bdHtml;
+}
+function breakHtml(r) {
+  const h = G.human_seat, me = sideName(h), op = sideName(1 - h);
+  const f = v => { const x = Math.round(v * 10) / 10; return `<span class="${x > 0 ? "up" : x < 0 ? "dn" : ""}">${x > 0 ? "+" : x < 0 ? "−" : "±"}${Math.abs(x).toFixed(1)}</span>`; };
+  const skill = r.lossOp - r.lossMe;
+  return `<b>تفکیک نتیجهٔ بازی</b> (اثر بر اختلاف؛ + به سود ${me})` +
+    `<table><tr><td>نفر اول و کاشی اول</td><td class="v">${f(r.start)}</td></tr>` +
+    `<tr><td>اشتباه‌های ${me}</td><td class="v">${f(-r.lossMe)}</td></tr>` +
+    `<tr><td>اشتباه‌های ${op}</td><td class="v">${f(r.lossOp)}</td></tr>` +
+    `<tr><td>شانس کشیدن</td><td class="v">${f(r.luck)}</td></tr>` +
+    `<tr class="sum"><td>نتیجه (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})</td><td class="v">${f(r.fin)}</td></tr></table>` +
+    (Math.abs(r.luck) > Math.abs(skill) ? "در این بازی شانس کشیدن اثر زیادی داشت." : "در این بازی کیفیت حرکت‌ها از شانس کشیدن مهم‌تر بود.") +
+    "<p>اشتباه‌ها مجموع فاصلهٔ تخمینی هر حرکت با بهترین حرکت هوش مصنوعی است. تخمین‌های هوش مصنوعی دقیق نیستند؛ آن را راهنما بدانید.</p>";
+}
+$("rpBreak").onclick = async () => {
+  if (bdRun || !G || !G.replay) return;
+  const run = bdRun = {}, rec = replayRec;
+  syncBreak();
+  try {
+    for (;;) {
+      const st = await api("/api/replay_breakdown");
+      if (bdRun !== run || replayRec !== rec || !G || !G.replay) return;
+      if (st.unavailable) { bdRun = null; break; }
+      if (st.result) { bdHtml = breakHtml(st.result); bdRun = null; break; }
+      $("rpBreakBox").textContent = `هوش مصنوعی همهٔ حرکت‌ها را ارزیابی می‌کند… ${st.done}/${st.total} حرکت`;
+    }
+  } catch (err) {
+    if (window.bugNote) window.bugNote("breakdown", err.message);
+    if (bdRun === run) bdRun = null;
+  }
+  syncBreak(); refresh();
+};
 async function replayAnalyze() {
   if (!G || !G.replay || !G.replay.ply || G.replay.analysis || !$("rpEval").checked) return;
   const ply = G.replay.ply;
