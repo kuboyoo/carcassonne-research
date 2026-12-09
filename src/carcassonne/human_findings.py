@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from collections import Counter
 
-from .human_games import human_won
+from .human_games import is_resigned, rec_human_won
 from .state import Move, State
 from .tiles import TileSet, load_tileset
 
@@ -102,7 +102,10 @@ def score_sources(rec: dict, ts: TileSet | None = None) -> list[dict[str, int]]:
 
 def versus(games: list[dict], moves: list[list[dict]], level: str = DEEP) -> dict | None:
     """ある強さのAI（既定はシャラクソンヌ）と対戦した局だけの集計: 勝ち・点差・得点源・悪手の時期と種類。"""
-    pick = [(r, ms) for r, ms in zip(games, moves) if r.get("level") == level]
+    # 得点源・点差は終局まで指した局で比べる（投了の局は途中の点なので入れない）
+    pick = [
+        (r, ms) for r, ms in zip(games, moves) if r.get("level") == level and not is_resigned(r)
+    ]
     if not pick:
         return None
     n = len(pick)
@@ -127,7 +130,7 @@ def versus(games: list[dict], moves: list[list[dict]], level: str = DEEP) -> dic
     return {
         "level": level,
         "games": n,
-        "human_wins": int(sum(human_won(r["scores"], r["human_seat"]) for r, _ in pick)),
+        "human_wins": int(sum(rec_human_won(r) for r, _ in pick)),
         "margin": round(margin / n, 1),  # 人から見た1局の平均の点差
         "points": per,  # 1局あたりの得点源 [人, AI]
         "gap_kind": max(KINDS, key=lambda k: (per[k][1] - per[k][0], -KINDS.index(k))),
@@ -149,10 +152,12 @@ def clean(games: list[dict], moves: list[list[dict]], level: str = DEEP) -> dict
     値は1局あたりの平均で [損の少ない局, 損の多い局] の順。勝率は level の相手の局を、
     損の少ない半分と多い半分に分けて比べる（その相手の局が CLEAN_MIN の半分に満たなければ None）。
     """
-    if len(games) < CLEAN_MIN:
+    # 1局の損の合計を比べるので、途中で終わった投了の局は入れない
+    full = [(r, ms) for r, ms in zip(games, moves) if not is_resigned(r)]
+    if len(full) < CLEAN_MIN:
         return None
     rows = []
-    for r, ms in zip(games, moves):
+    for r, ms in full:
         loss = {name: 0.0 for name, _, _ in PHASES}
         nm_late = 0.0
         dubious = late_put = early_farm = 0
@@ -174,7 +179,7 @@ def clean(games: list[dict], moves: list[list[dict]], level: str = DEEP) -> dict
                 "dubious": dubious,
                 "late_put": late_put,
                 "early_farm": early_farm,
-                "won": human_won(r["scores"], r["human_seat"]),
+                "won": rec_human_won(r),
                 "level": r.get("level"),
             }
         )
@@ -219,7 +224,7 @@ def summarize(
     all_moves = [dict(m, game=gi) for gi, ms in enumerate(moves) for m in ms]
     scored = [m for m in all_moves if m["loss"] is not None]
     bad = [m for m in all_moves if m["loss"] is None or m["loss"] >= BAD]
-    wins = sum(human_won(r["scores"], r["human_seat"]) for r in games)
+    wins = sum(rec_human_won(r) for r in games)
     by_cat = Counter(m["cat"] for m in bad)
     by_phase = Counter(phase(m["ply"]) for m in bad)
     moves_by_phase = Counter(phase(m["ply"]) for m in all_moves)

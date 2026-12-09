@@ -234,3 +234,41 @@ def test_same_game_sent_twice_is_counted_once(tmp_path):
     assert len(hg.load(path)) == 1
     # numba の要らない data ジョブの検査（check_data_append_only.py）も同じ見出しを使う
     assert game_key(hg.load(path)[0]) == hg.key(hg.load(path)[0])
+
+
+def _resigned_record(n: int = 10, seat: int = 0) -> dict:
+    """人（seat）の手番まで n 手ランダムに指して投了した棋譜。"""
+    rng = random.Random(3)
+    st = State.new_game(5)
+    moves = []
+    while len(moves) < n or st.player != seat:
+        m = rng.choice(st.legal_moves())
+        st.apply(m)
+        moves.append([m.x, m.y, m.variant, -1 if m.piece is None else m.piece])
+    return {"v": 1, "deck": list(st.deck), "moves": moves, "human_seat": seat, "level": "strong",
+            "ai": "x", "coach": False, "hints": 0, "undos": 0, "scores": list(st.scores),
+            "resigned": seat}  # fmt: skip
+
+
+def test_resigned_game_is_accepted_and_kept_out_of_training():
+    """投了した棋譜（2026-12-09）: 投了した人の手番で止まっていれば受け取り、人の負けと数え、
+    終局得点差を答えにする学習（to_data）には使わない。終局まで指した局の形は変えない。"""
+    rec = hg.normalize(_resigned_record())
+    assert rec["resigned"] == 0 and len(rec["moves"]) >= 10
+    assert not hg.rec_human_won(rec)
+    assert hg.summary([rec])["strong"]["human_wins"] == 0
+    assert list(hg.replay(Fast(), rec))  # 再生（弱点探し）はできる
+    X, y, _, _ = hg.to_data(Fast(), [rec])
+    assert len(X) == 0 and len(y) == 0
+    row = hg.public_index([rec])[0]
+    assert row[6:] == ["", 1]  # 名前なしでも8つ目に投了の印
+    bad = dict(_resigned_record(), resigned=1)  # 投了できるのは人だけ
+    with pytest.raises(hg.RecordError):
+        hg.normalize(bad)
+    nores = {k: v for k, v in _resigned_record().items() if k != "resigned"}
+    with pytest.raises(hg.RecordError, match="最後まで"):
+        hg.normalize(nores)
+    ai_turn = _resigned_record()
+    ai_turn["moves"] = ai_turn["moves"][:-1]  # AIの手番で止まった投了は受け取らない
+    with pytest.raises(hg.RecordError):
+        hg.normalize(ai_turn)

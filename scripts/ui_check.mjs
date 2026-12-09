@@ -462,6 +462,62 @@ async function exerciseMidGame(browser, base, file) {
   return problems;
 }
 
+// 投了（2026-12-09 satou「途中で投了でき、投了までの棋譜が残るとよい」）: 2手指してから「投了」→ 確認の窓（「続ける」を
+// 選んだ状態で開く）→ 続けると対局はそのまま → もう一度押して「投了する」で終局の窓が開き、結果のシェアは出さず、
+// 棋譜が最近の対局に残り、読み込み直しても投了したまま。押せる大きさ（スマホ44px）と確認の窓もここで見る
+async function exerciseResign(browser, base, file, isMobile, shotDir = null) {
+  const problems = [];
+  const ctx = await browser.newContext({
+    viewport: isMobile ? { width: 390, height: 844 } : { width: 1280, height: 800 }, isMobile, hasTouch: isMobile, deviceScaleFactor: 1,
+    locale: localeOf(file),
+  });
+  const page = await ctx.newPage();
+  page.on("pageerror", (e) => problems.push(`スクリプトエラー: ${String(e).slice(0, 160)}`));
+  await page.goto(base + file, { waitUntil: "load" });
+  await page.waitForSelector("#dlg[open]");
+  await page.evaluate(() => { $("fSeed").value = "2"; $("fLevel").value = "greedy"; });
+  await page.locator("#dlg button.primary").click();
+  const myTurnNow = () => page.waitForFunction(() => G && G.board && !busy && (G.over || myTurn()), null, { timeout: 30000 });
+  for (let t = 0; t < 2; t++) {
+    await myTurnNow();
+    await page.evaluate(() => { const p = G.placements[0]; sendMove(p.x, p.y, p.v, null); });
+  }
+  await myTurnNow();
+  const btn = page.locator("#btnResign");
+  if (!(await btn.isVisible())) { problems.push("対局中に「投了」のボタンが見えない"); await ctx.close(); return problems; }
+  await btn.scrollIntoViewIfNeeded();
+  const box = await btn.boundingBox();
+  if (isMobile && box && box.height < 44) problems.push(`「投了」のボタンが低い（${Math.round(box.height)}px、44px 未満）`);
+  if (await btn.isDisabled()) problems.push("自分の手番なのに「投了」が押せない");
+  await btn.click();
+  const dlgOk = await page.evaluate(() => $("resignDlg").open && document.activeElement === $("resignNo"));
+  if (!dlgOk) problems.push("「投了」を押しても確認の窓が出ない、または「続ける」が選ばれていない");
+  if (shotDir) await page.screenshot({ path: `${shotDir}/${file.replace(/[\/]/g, "_")}_resign_confirm_${isMobile ? "mobile" : "pc"}.png` });
+  await page.locator("#resignNo").click();
+  if (await page.evaluate(() => G.over || $("resignDlg").open)) problems.push("「続ける」を押したのに対局が終わった、または窓が閉じない");
+  await btn.click();
+  await page.locator("#resignYes").click();
+  try {
+    await page.waitForSelector("#endDlg[open]", { timeout: 5000 });
+  } catch { problems.push("投了しても終局の窓が開かない"); }
+  const r = await page.evaluate(() => ({
+    over: G.over, resigned: G.resigned, human: G.human_seat, share: $("endShare").hidden, btn: $("btnResign").hidden,
+    recent: recentGames().length ? recentGames()[0].rec.resigned : undefined, moves: G.record && G.record.moves.length,
+  }));
+  if (!r.over || r.resigned !== r.human) problems.push(`投了しても投了の終局にならない（over ${r.over}, resigned ${r.resigned}）`);
+  if (!r.share) problems.push("投了した対局で結果のシェアが出ている");
+  if (!r.btn) problems.push("終局後も「投了」のボタンが出ている");
+  if (r.recent !== r.human) problems.push("投了した棋譜が最近の対局（棋譜を再生）に残らない");
+  if (r.moves !== 4) problems.push(`投了した棋譜の手数が違う（${r.moves} 手、4手のはず）`);
+  if (shotDir) await page.screenshot({ path: `${shotDir}/${file.replace(/[\/]/g, "_")}_resign_end_${isMobile ? "mobile" : "pc"}.png` });
+  await page.reload({ waitUntil: "load" });
+  try {
+    await page.waitForFunction(() => G && G.board && G.over, null, { timeout: 30000 });
+  } catch { problems.push("読み込み直すと投了した対局が終局のままにならない"); }
+  await ctx.close();
+  return problems;
+}
+
 // 終局の「振り返り」（初心者モードの採点から、損の大きかった手を並べる）を、スマホ幅で終局まで指して確かめる。
 // 2026-11 の点検で見つかった問題の再発防止:
 //   - 終局後に学びが残らない（振り返りの欄・損の大きかった手のボタン・学習ページへの案内が無い）
@@ -1146,6 +1202,12 @@ async function main() {
           console.log(`${bug.length ? "✗" : "✓"} ${file} 不具合のお知らせ [${m ? "スマホ 390px" : "PC 1280px"}]`);
           for (const e of bug) console.log(`    ✗ ${e}`);
           failed += bug.length ? 1 : 0;
+        }
+        for (const m of [true, false]) {
+          const rs = await exerciseResign(browser, base, file, m, shotDir);
+          console.log(`${rs.length ? "✗" : "✓"} ${file} 投了 [${m ? "スマホ 390px" : "PC 1280px"}]`);
+          for (const e of rs) console.log(`    ✗ ${e}`);
+          failed += rs.length ? 1 : 0;
         }
         const end = await exerciseEndGame(browser, base, file, shotDir);
         console.log(`${end.length ? "✗" : "✓"} ${file} 終局の振り返り [スマホ 390px]`);

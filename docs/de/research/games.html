@@ -273,6 +273,19 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fCleanWin" hidden></p>
   <p class="note">Wir haben den Verlust jedes menschlichen Zugs (den geschätzten Punktunterschied zum besten Zug der stärksten KI) je Partie addiert und das Viertel mit dem geringsten mit dem Viertel mit dem größten Verlust verglichen (Durchschnitt je Partie). Zum Einsatz der Gefolgsleute im Endspiel siehe auch <a href="../learn/ai_tips.html">Tipps der starken KI</a>.</p>
   </div>
+  <div id="fLossBox" hidden>
+  <h3>Sharakussonne gewann, aber der Mensch machte wenige Fehler</h3>
+  <p id="fLoss"></p>
+  <p id="fLoss2"></p>
+  <p class="note">Wir haben den Verlust jedes menschlichen Zugs (den geschätzten Punktunterschied zum besten Zug der stärksten KI) je Partie addiert und die von Sharakussonne gewonnenen Partien in die Hälfte mit weniger und die mit mehr Verlust geteilt. „Ziehen“ ist wie im Abschnitt oben die Summe der Änderung der Gewinnchance des Menschen beim Ziehen des nächsten Plättchens.</p>
+  </div>
+  <div id="fSlipBox" hidden>
+  <h3>Züge, die wie Fehler von Sharakussonne aussehen</h3>
+  <p id="fSlip"></p>
+  <p id="fSlipCheck" hidden></p>
+  <ol class="games" id="fSlips"></ol>
+  <p class="note">Allein mit der Einschätzung des Netzes (ohne Suche, wie die „Einschätzung“ auf der Spielseite) haben wir KI-Züge gezählt, nach denen die Gewinnchance des Menschen um 8 % oder mehr stieg. Die KI spielt tatsächlich mit 3.200 Simulationen je Zug, daher zeigt die Einschätzung allein nicht, ob ein Zug wirklich ein Fehler war; wir prüfen es mit einer tieferen Suche.</p>
+  </div>
   <h3>Teuerste Züge (tippen, um ab kurz vor dem Zug nachzuspielen)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Auf der Suche nach den Schwächen der KI</h3>
@@ -340,9 +353,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   // r[6] は送った人が付けた任意のハンドルネーム（無い局は6要素のまま）。人が書いた文字なので必ずエスケープする
   const esc = t => String(t).replace(/[&<>"'`]/g, c => "&#" + c.charCodeAt(0) + ";");
   // 同点はUnentschiedenだが、大会ルールと同じく後手の勝ち（対戦ページの winnerSeat と同じ）。r[1] は人の席
-  const humanWon = r => diff(r) > 0 || (diff(r) === 0 && r[1] === 1);
+  // r[7] が 1 の局は人が途中で投了した局（KI gewinnt。点は投了した時点の点。名前が無ければ r[6] は ""）
+  const resigned = r => r[7] === 1;
+  const humanWon = r => !resigned(r) && (diff(r) > 0 || (diff(r) === 0 && r[1] === 1));
   const resOf = r => humanWon(r) ? "win" : "loss";
-  const fits = (r, rs) => !rs || (rs === "draw" ? diff(r) === 0 : resOf(r) === rs);
+  const fits = (r, rs) => !rs || (rs === "draw" ? diff(r) === 0 && !resigned(r) : resOf(r) === rs);
   function draw(keepPage) {
     const lv = $("fLevel").value, rs = $("fRes").value, sort = $("fSort").value;
     const q = $("fName").value.trim().normalize("NFKC").toLowerCase();
@@ -360,8 +375,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const html = [];
     for (const i of shown) {
       const r = games[i], d = diff(r);
-      const res = humanWon(r) ? "Mensch gewinnt" : "KI gewinnt";
-      const tie = d === 0 ? "<br>" + "Unentschieden (bei Gleichstand gewinnt der Zweite)" : "";  // Ergebnisの欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
+      const res = humanWon(r) ? "Mensch gewinnt" : resigned(r) ? "Mensch hat aufgegeben" : "KI gewinnt";
+      const tie = d === 0 && !resigned(r) ? "<br>" + "Unentschieden (bei Gleichstand gewinnt der Zweite)" : "";  // Ergebnisの欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
       const seat = r[1] === 0 ? "Mensch beginnt" : "Mensch als Zweiter";
       const nm = r[6] ? `<b>${esc(r[6])}</b>` : `<span class="anon">${"Ohne Namen"}</span>`;
       html.push(`<li><a href="../play.html#replay=${i + 1}">` +
@@ -454,6 +469,27 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `Von den ${L.human_wins + L.draws} Partien, die der Mensch gewann oder remis spielte, entschied in ${L.win_kinds.luck} das Ziehglück und in ${L.win_kinds.skill} die besseren Züge. In diesen Partien wurden ${L.turned_win} % der fragwürdigen Züge des Menschen (Züge, die die Gewinnchance um 8 % oder mehr senkten) innerhalb der nächsten 6 Züge durch gezogene Plättchen wieder ausgeglichen (in verlorenen Partien ${L.turned_loss} %).`;
       $("fLuckBox").hidden = false;
+    }
+    // AIが勝ったが人の損が少なかった局と、AIの疑問手（scripts/luck_skill.py、R-045）
+    const sg = x => x > 0 ? `+${x}` : `${x}`;
+    const X = L && L.clean_losses;
+    if (X) {
+      $("fLoss").textContent = `Teilt man die ${X.losses} von Sharakussonne gewonnenen Partien nach dem Verlust des Menschen, kosteten die ${X.half} Partien mit weniger Verlust ${X.coach_loss[0]} Punkte je Partie, die ${X.half} mit mehr ${X.coach_loss[1]}. Die ${X.wins} gewonnenen oder remis gespielten Partien kosteten ${X.coach_loss[2]} Punkte.`;
+      $("fLoss2").textContent = `In den verlorenen Partien mit wenig Verlust änderte das Ziehen die Gewinnchance des Menschen um ${sg(X.luck[0])} % je Partie (in gewonnenen oder remis gespielten Partien um ${sg(X.luck[2])} %), der Punktabstand lag bei ${X.margin[0]}. Das Ziehen entschied ${X.by_luck[0]} dieser Partien, ${X.close[0]} gingen mit 10 Punkten oder weniger verloren.`;
+      $("fLossBox").hidden = false;
+    }
+    const S = L && L.slips;
+    if (S && S.count) {
+      $("fSlip").textContent = `Von den ${S.ai_moves} Zügen von Sharakussonne hoben ${S.count} (in ${S.games} Partien) die Gewinnchance des Menschen laut Netz um 8 % oder mehr; der früheste war Zug ${S.first_ply}. ${S.no_meeple} davon setzten keinen Gefolgsmann ein, ${S.farm} betrafen Wiesen.`;
+      if (S.checked) {
+        const worst = S.check_loss.length ? Math.max(...S.check_loss) : 0;
+        $("fSlipCheck").textContent = `Mit der vierfachen Suche der Spielseite (${S.check_sims} Simulationen je Zug) erneut gelesen, wählte die KI bei ${S.checked} Zügen ${S.check_same}-mal denselben Zug; wo ein anderer Zug vorgezogen wurde, lag der Unterschied zum besten Zug bei höchstens ${worst} Punkten.`;
+        $("fSlipCheck").hidden = false;
+      }
+      $("fSlips").innerHTML = S.list.map(m => item(`../play.html#replay=${m.no}&ply=${m.ply - 1}`, `#${m.no}`,
+        `+${m.pp}%`,
+        `Zug ${m.ply} der KI` + (m.check ? " · " + `tiefe Suche: ${m.check.loss} Pkt. Verlust` : ""))).join("");
+      $("fSlipBox").hidden = false;
     }
     // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
     const C = s.clean;

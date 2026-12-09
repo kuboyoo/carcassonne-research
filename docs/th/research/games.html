@@ -273,6 +273,19 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fCleanWin" hidden></p>
   <p class="note">เรารวมการเสียของแต่ละตาของคน (ผลต่างแต้มโดยประมาณเทียบกับตาที่ดีที่สุดของ AI ที่เก่งที่สุด) ในแต่ละเกม แล้วเทียบหนึ่งในสี่ที่เสียน้อยที่สุดกับหนึ่งในสี่ที่เสียมากที่สุด (ค่าเฉลี่ยต่อเกม) เรื่องการใช้มีเพิลในท้ายเกม ดู <a href="../learn/ai_tips.html">เคล็ดลับจาก AI ที่เก่ง</a> ด้วย</p>
   </div>
+  <div id="fLossBox" hidden>
+  <h3>Sharakussonne ชนะ แต่คนพลาดน้อย</h3>
+  <p id="fLoss"></p>
+  <p id="fLoss2"></p>
+  <p class="note">เรารวมความเสียของแต่ละตาของคน (ส่วนต่างคะแนนโดยประมาณเทียบกับตาที่ดีที่สุดของ AI ที่เก่งที่สุด) ในแต่ละเกม แล้วแบ่งเกมที่ Sharakussonne ชนะเป็นครึ่งที่เสียน้อยกว่าและครึ่งที่เสียมากกว่า «การจั่ว» คือผลรวมการเปลี่ยนแปลงโอกาสชนะของคนเมื่อจั่วแผ่นถัดไป เหมือนในหัวข้อด้านบน</p>
+  </div>
+  <div id="fSlipBox" hidden>
+  <h3>ตาที่ดูเหมือนความผิดพลาดของ Sharakussonne</h3>
+  <p id="fSlip"></p>
+  <p id="fSlipCheck" hidden></p>
+  <ol class="games" id="fSlips"></ol>
+  <p class="note">ใช้แค่การประเมินของเครือข่าย (ไม่ค้นหา เหมือน «การประเมิน» ในหน้าเล่น) เรานับตาของ AI ที่ทำให้โอกาสชนะของคนเพิ่มขึ้น 8% ขึ้นไป แต่จริง ๆ แล้ว AI เล่นด้วยการค้นหา 3200 รอบต่อตา การประเมินอย่างเดียวจึงบอกไม่ได้ว่าพลาดจริงหรือไม่ เราจึงตรวจด้วยการค้นหาที่ลึกกว่า</p>
+  </div>
   <h3>ตาที่เสียมากที่สุด (แตะเพื่อดูย้อนหลังจากก่อนตานั้น)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>ตามหาจุดอ่อนของ AI</h3>
@@ -340,9 +353,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   // r[6] は送った人が付けた任意のハンドルネーム（無い局は6要素のまま）。人が書いた文字なので必ずエスケープする
   const esc = t => String(t).replace(/[&<>"'`]/g, c => "&#" + c.charCodeAt(0) + ";");
   // 同点はเสมอだが、大会ルールと同じく後手の勝ち（対戦ページの winnerSeat と同じ）。r[1] は人の席
-  const humanWon = r => diff(r) > 0 || (diff(r) === 0 && r[1] === 1);
+  // r[7] が 1 の局は人が途中で投了した局（AI ชนะ。点は投了した時点の点。名前が無ければ r[6] は ""）
+  const resigned = r => r[7] === 1;
+  const humanWon = r => !resigned(r) && (diff(r) > 0 || (diff(r) === 0 && r[1] === 1));
   const resOf = r => humanWon(r) ? "win" : "loss";
-  const fits = (r, rs) => !rs || (rs === "draw" ? diff(r) === 0 : resOf(r) === rs);
+  const fits = (r, rs) => !rs || (rs === "draw" ? diff(r) === 0 && !resigned(r) : resOf(r) === rs);
   function draw(keepPage) {
     const lv = $("fLevel").value, rs = $("fRes").value, sort = $("fSort").value;
     const q = $("fName").value.trim().normalize("NFKC").toLowerCase();
@@ -360,8 +375,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const html = [];
     for (const i of shown) {
       const r = games[i], d = diff(r);
-      const res = humanWon(r) ? "คนชนะ" : "AI ชนะ";
-      const tie = d === 0 ? "<br>" + "เสมอ (ฝ่ายเล่นหลังชนะ)" : "";  // ผลの欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
+      const res = humanWon(r) ? "คนชนะ" : resigned(r) ? "มนุษย์ยอมแพ้" : "AI ชนะ";
+      const tie = d === 0 && !resigned(r) ? "<br>" + "เสมอ (ฝ่ายเล่นหลังชนะ)" : "";  // ผลの欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
       const seat = r[1] === 0 ? "คนเล่นก่อน" : "คนเล่นหลัง";
       const nm = r[6] ? `<b>${esc(r[6])}</b>` : `<span class="anon">${"ไม่มีชื่อ"}</span>`;
       html.push(`<li><a href="../play.html#replay=${i + 1}">` +
@@ -454,6 +469,27 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `จาก ${L.human_wins + L.draws} เกมที่คนชนะหรือเสมอ การจั่วแผ่นเป็นตัวตัดสิน ${L.win_kinds.luck} เกม และการเดินที่ดีกว่าเป็นตัวตัดสิน ${L.win_kinds.skill} เกม ในเกมเหล่านี้ ${L.turned_win}% ของตาที่น่าสงสัยของคน (ตาที่ทำให้โอกาสชนะลดลง 8% ขึ้นไป) ถูกชดเชยด้วยการจั่วใน 6 ตาถัดไป (ในเกมที่แพ้ ${L.turned_loss}%)`;
       $("fLuckBox").hidden = false;
+    }
+    // AIが勝ったが人の損が少なかった局と、AIの疑問手（scripts/luck_skill.py、R-045）
+    const sg = x => x > 0 ? `+${x}` : `${x}`;
+    const X = L && L.clean_losses;
+    if (X) {
+      $("fLoss").textContent = `เมื่อแบ่ง ${X.losses} เกมที่ Sharakussonne ชนะตามความเสียของคน ${X.half} เกมที่เสียน้อยกว่าเสียเกมละ ${X.coach_loss[0]} คะแนน และ ${X.half} เกมที่เสียมากกว่าเสีย ${X.coach_loss[1]} คะแนน ส่วน ${X.wins} เกมที่คนชนะหรือเสมอเสีย ${X.coach_loss[2]} คะแนน`;
+      $("fLoss2").textContent = `ในเกมแพ้ที่เสียน้อย การจั่วเปลี่ยนโอกาสของคนเกมละ ${sg(X.luck[0])}% (ในเกมที่ชนะหรือเสมอ ${sg(X.luck[2])}%) และส่วนต่างคะแนนคือ ${X.margin[0]} การจั่วเป็นตัวตัดสิน ${X.by_luck[0]} เกม และ ${X.close[0]} เกมแพ้ไม่เกิน 10 คะแนน`;
+      $("fLossBox").hidden = false;
+    }
+    const S = L && L.slips;
+    if (S && S.count) {
+      $("fSlip").textContent = `จาก ${S.ai_moves} ตาของ Sharakussonne มี ${S.count} ตา (ใน ${S.games} เกม) ที่ทำให้โอกาสของคนเพิ่มขึ้น 8% ขึ้นไปตามเครือข่าย ตาแรกสุดคือตาที่ ${S.first_ply} ในนั้น ${S.no_meeple} ตาไม่วางมีเพิล และ ${S.farm} ตาเกี่ยวกับทุ่งหญ้า`;
+      if (S.checked) {
+        const worst = S.check_loss.length ? Math.max(...S.check_loss) : 0;
+        $("fSlipCheck").textContent = `เมื่ออ่านใหม่ ${S.checked} ตาด้วยการค้นหา 4 เท่าของหน้าเล่น (${S.check_sims} รอบต่อตา) ได้ตาเดิม ${S.check_same} ครั้ง และเมื่อเลือกตาอื่น ส่วนต่างจากตาที่ดีที่สุดมากสุด ${worst} คะแนน`;
+        $("fSlipCheck").hidden = false;
+      }
+      $("fSlips").innerHTML = S.list.map(m => item(`../play.html#replay=${m.no}&ply=${m.ply - 1}`, `#${m.no}`,
+        `+${m.pp}%`,
+        `ตาที่ ${m.ply} ของ AI` + (m.check ? " · " + `ค้นหาลึก: เสีย ${m.check.loss} คะแนน` : ""))).join("");
+      $("fSlipBox").hidden = false;
     }
     // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
     const C = s.clean;

@@ -110,6 +110,7 @@
   /* 対局中は「新对局」を控えめな枠線のボタンにして、緑の「确定」と見分けやすくし、置き場所も着法记录の下へ離す
      （押し間違えると対局が消えるため。终局後・対局前は緑に戻して上に出す） */
   body.playing #newRow { order:1; margin-top:auto; } body.playing #foot { margin-top:0; }
+  button.danger { background:#b03a2e; color:#fff; border-color:#b03a2e; }
   #newWarn { margin:0 0 8px; padding:6px 8px; border-left:4px solid #d9822b; background:var(--bg); font-size:13.5px; }
   kbd { font:11px/1 system-ui, sans-serif; border:1px solid var(--line); border-radius:3px; padding:1px 4px; margin-left:4px; color:var(--muted); }
   .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
@@ -397,6 +398,8 @@
     /* 名前（AIは「Sharakussonne Lite」など長い）は1行目に単独で置き、入らなければ切る。得分と予測は2行目（札の高さは前と同じに収まる） */
     .score > div > small { display:block; margin:0; line-height:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .score > div:has(.plIcon:not([hidden])) > small { padding-inline-start:9px; }  /* 角のアイコンに名前の頭が隠れないように */
+    /* 盤面込みの点は自分の行に（横に並べると言語や点数で折り返して札の高さが変わり、盤が縮む） */
+    .score .pr { display:block; margin-inline-start:0; line-height:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     /* スマホは枠を付けない（操作欄が高くなると盤が狭くなる） */
     #tileSec { border:0; border-radius:0; padding:0; }
     #tileSec[data-who] { padding-left:10px; }
@@ -443,7 +446,7 @@
 // 名前・メールは聞かず、盤の外の個玩家の情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"fb9688e6"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"f341253f"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -587,6 +590,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <aside>
   <div class="row" id="newRow">
     <button class="primary" id="btnNew">新对局</button>
+    <button id="btnResign" type="button" hidden title="以AI获胜结束本局（到目前为止的棋谱会保留）"><span aria-hidden="true">🏳</span> 认输</button>
     <button id="btnRematch" hidden title="牌堆顺序不变，与AI交换先后手再下一局"><span aria-hidden="true">🔁</span> 同一牌堆交换座位再战</button>
     <button id="btnOpenRec" type="button" hidden title="逐步回放已结束的对局或保存的棋谱">回放棋谱</button>
     <button id="btnEdit" type="button" hidden title="把在 BGA 或桌上下过的对局一步步重新摆出来，并询问 AI">录入对局</button>
@@ -615,7 +619,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div id="result" hidden></div>
   <div id="scoreSec">
     <h2>得分</h2>
-    <div class="score" title="“预测”＝若现在终局的分数">
+    <div class="score" title="“含盘面”＝若现在终局的分数">
       <div class="me" id="boxMe"><img id="iconMe" class="plIcon" alt="" hidden><span class="corner"></span><small id="nameMe">你</small><b id="scMe">0</b><span class="pr" id="prMe"></span><span class="mp" id="spMe"></span><span id="preBox" hidden title="先抽：在AI回合中抽好的你的下一块板块（AI看不到）"><small>下一块</small><canvas id="pre" width="120" height="120" role="img" aria-label="先抽的下一块板块"></canvas></span></div>
       <div class="ai" id="boxAi"><img id="iconAi" class="plIcon" alt="" hidden><span class="corner"><span class="think" id="thinkAi" role="status">思考中</span></span><small id="nameAi">AI</small><b id="scAi">0</b><span class="pr" id="prAi"></span><span class="mp" id="spAi"></span></div>
     </div>
@@ -745,6 +749,15 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div class="row" style="margin-top:14px;justify-content:flex-end"><button value="close">关闭</button></div>
   </form>
 </dialog>
+<!-- 投了の確認（押し間違いで対局を終えないように、「继续对局」を選んだ状態で開く） -->
+<dialog id="resignDlg" aria-labelledby="resignHead">
+  <h3 id="resignHead" style="margin-top:0">要认输吗？</h3>
+  <p>本局将以AI获胜结束。到目前为止的棋谱会保留，可用于回放、复盘或提供给研究。</p>
+  <div class="row" style="margin-top:14px;justify-content:flex-end">
+    <button type="button" id="resignNo">继续对局</button>
+    <button type="button" id="resignYes" class="danger">认输</button>
+  </div>
+</dialog>
 <dialog id="dlg">
   <form method="dialog" id="newForm">
     <h3 style="margin-top:0">新对局</h3>
@@ -774,7 +787,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=af833b99ac"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=d6947440ce"></script>
+<script src="play_local.js?v=c1610ad676"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -1777,6 +1790,20 @@ function setAiIcon(img, ai) {
 function syncLevelIcons() {
   for (const sel of ["fLevel", "nLevel"]) setAiIcon($(sel + "Icon"), $(sel).value);
 }
+// 投了: 確認してから、この対局をAI赢了で終える（ここまでの着法は残り、终局と同じく振り返り・再生・提供に使える）
+const resignDlg = $("resignDlg");
+$("btnResign").onclick = () => { if (canResign()) { resignDlg.showModal(); $("resignNo").focus(); } };
+$("resignNo").onclick = () => resignDlg.close();
+$("resignYes").onclick = async () => {
+  resignDlg.close();
+  if (!canResign()) return;
+  busy = true; pending = null; refresh();
+  try { setState(await api("/api/resign", {})); }
+  catch (err) { alert(err.message); }
+  busy = false; refresh();
+};
+// 投了できるのは対局中の自分の手番だけ（AIの考え中は待つ）。入力・再生では出さない
+function canResign() { return !!(playing() && !G.edit && G.player === G.human_seat && !busy); }
 // 悔棋: 撤回自己上一步和AI的应对
 $("btnBack").onclick = async () => {
   if (!G || !G.can_undo || busy) return;
@@ -1851,14 +1878,19 @@ function showEnd(delay = 700) {
 // 勝ったほうの座位。同点は引き分けだが、日本選手権・ドイツ選手権の大会规则と同じく後手（座位1）の勝ちとする
 // （http://carcassonne.jp/rule.html 、https://carcassonne-meisterschaft.de/en/tournamentrules.htm 。統計ページの先手有利の節にも同じ出典）
 function winnerSeat(sc) { return sc[0] > sc[1] ? 0 : 1; }
+// 着法（または盤の状態）の勝った座位。投了した局は投了しなかった側の勝ち
+const isResigned = r => r.resigned === 0 || r.resigned === 1;
+function recWinner(r) { return isResigned(r) ? 1 - r.resigned : winnerSeat(r.scores); }
 const TIE_NOTE = "平局（同分判后手胜）";
 function syncEnd() {
   if (!G || !G.over || !G.record) return;
-  const h = G.human_seat, w = winnerSeat(G.scores), tie = G.scores[0] === G.scores[1];
-  const verdict = w === h ? "你赢了" : "AI赢了";
+  const h = G.human_seat, res = isResigned(G), w = recWinner(G), tie = !res && G.scores[0] === G.scores[1];
+  const verdict = res ? "认输（AI获胜）" : w === h ? "你赢了" : "AI赢了";
   $("endHead").innerHTML = (tie ? `<span class="tie">${TIE_NOTE}</span>` : "") + `<span class="verdict" style="color:${PCOL[w]}">${verdict}</span>` +
     `<span class="sc">${G.scores[h]} − ${G.scores[1 - h]}</span><span class="sub">AI: ${levelShort(G.record.level)}</span>`;
-  $("endShare").innerHTML = `<b>分享结果</b><div class="row">${bragButtons("end")}</div>`;
+  // 投了した対局は結果のシェアを出さない（点数は途中の点で、勝ち負けのカードと合わない）
+  $("endShare").hidden = res;
+  $("endShare").innerHTML = res ? "" : `<b>分享结果</b><div class="row">${bragButtons("end")}</div>`;
   $("endKofi").innerHTML = kofiHtml() + feedbackHtml();
   $("pairSum").textContent = pairText();
   // この対局の恶手（初心者モードの採点）。押すとその手を置いた盤から再生する
@@ -1955,11 +1987,11 @@ function refreshInfo() {
   $("featInfo").textContent = t;
 }
 function refresh() {
-  if (!G) { $("readSec").hidden = true; syncRecPop(); draw(); return; }
+  if (!G) { $("readSec").hidden = true; $("btnResign").hidden = true; syncRecPop(); draw(); return; }
   refreshRead();
   const h = G.human_seat, a = 1 - h;
   $("scMe").textContent = G.scores[h]; $("scAi").textContent = G.scores[a];
-  $("prMe").textContent = G.over ? "" : `预测 ${G.projected[h]}`; $("prAi").textContent = G.over ? "" : `预测 ${G.projected[a]}`;
+  $("prMe").textContent = G.over ? "" : `含盘面 ${G.projected[h]}`; $("prAi").textContent = G.over ? "" : `含盘面 ${G.projected[a]}`;
   $("spMe").innerHTML = meepleIcons(G.supply[h], PCOL[h]); $("spAi").innerHTML = meepleIcons(G.supply[a], PCOL[a]);
   $("spMe").title = `米宝 ${G.supply[h]}`; $("spAi").title = `米宝 ${G.supply[a]}`;
   const mob = matchMedia("(max-width: 760px)").matches;
@@ -2078,9 +2110,10 @@ function refresh() {
   }
   if (G.over) {
     res.hidden = false; res.innerHTML = resultHtml();
-    setHint(G.replay ? "棋谱回放：对局结束。可用 ◀ 后退" : "对局结束。得分明细在结果栏中");
+    setHint(G.replay ? "棋谱回放：对局结束。可用 ◀ 后退" : isResigned(G) ? "认输（AI获胜）" : "对局结束。得分明细在结果栏中");
   } else if (G.replay) { res.hidden = true;
-    setHint(`棋谱回放：第${G.replay.ply}步之后。可用 ◀ ▶ 逐步查看`);
+    const rsg = G.replay.resigned !== null && G.replay.resigned !== undefined && G.replay.ply === G.replay.total;
+    setHint(rsg ? `棋谱回放：第${G.replay.ply}手之后，${sideName(G.replay.resigned)}认输了。按 ◀ 可后退` : `棋谱回放：第${G.replay.ply}步之后。可用 ◀ ▶ 逐步查看`);
   } else if (G.edit) { res.hidden = true;
     if (busy) setHint("AI正在思考…");
     else if (G.edit.pick) setHint(`轮到${sideName(G.player)}：请从列表中选择抽到的板块`);
@@ -2119,6 +2152,7 @@ function refresh() {
   $("aboutAi").hidden = !((G.last_coach && G.last_coach.best && G.last_coach.best.by) || (G.hint && G.hint.by));
   $("rpDeck").hidden = !(window.LOCAL_API && G.replay && !(replayRec && replayRec.entered));  // 入力した対局の山札は、選んだ手番より先が仮の並び
   $("btnRematch").hidden = $("btnRematchBar").hidden = $("rematchBox").hidden = !G.over || !!G.replay || !lastForm;
+  $("btnResign").hidden = !(playing() && !G.edit); $("btnResign").disabled = !canResign();
   const nb = $("nextBox"), showNext = !!(G.over && !G.replay && !G.edit);
   if (showNext && nb.hidden) {  // 出すたびに前回の設定を入れる（座位は前の対局と入れ替えて先後を交互に）
     $("nSeat").value = String(1 - G.human_seat); $("nLevel").value = $("fLevel").value; $("nCoach").checked = $("fCoach").checked;
@@ -2135,6 +2169,13 @@ function refresh() {
 // 终局の得分内訳: 对局中完成区域的得分 + 终局時の得分（未完成の城市・道路、修道院、草地）
 function resultHtml() {
   const h = G.human_seat, a = 1 - h, d = G.scores[h] - G.scores[a];
+  // 投了した対局: 得分は投了した時点の点（终局の得分計算はしていない）なので、内訳の表は出さない
+  if (isResigned(G) && !G.replay) {
+    return `<div class="title">认输：${G.scores[h]} − ${G.scores[a]}（AI获胜）</div>` +
+      `<div style="font-size:13px;color:var(--muted);margin-top:4px">得分为认输时的分数。到目前为止的棋谱已保留。</div>` +
+      (G.saved === false ? "" : `<div style="font-size:12px;color:var(--muted);margin-top:4px">记录已保存。</div>`) +
+      (G.record ? reviewHtml() + againHtml() : "");
+  }
   const E = CarcFeatures.endScores(LIB, G.board, G.end_meeples || []);
   const rows = [
     ["对局中完成区域的得分", p => G.scores[p] - E.total[p]],
@@ -2202,7 +2243,7 @@ function bragCanvas() {
   g.fillStyle = "#f4efe4"; g.fillRect(0, 0, W, H);
   g.fillStyle = "#444"; g.font = font(24); g.textBaseline = "alphabetic";
   g.fillText(`卡卡颂 人机对战（AI：${levelShort(r.level)}）`, pad, 42);
-  const verdict = winnerSeat(r.scores) === h ? "你赢了" : "AI赢了";
+  const verdict = recWinner(r) === h ? "你赢了" : "AI赢了";
   let x = pad;
   const put = (t, col, px) => { g.font = font(px); g.fillStyle = col; g.fillText(t, x, 92); x += g.measureText(t).width; };
   put("你 ", PCOL[h], 30); put(String(me), PCOL[h], 44); put(" − ", "#444", 44); put(String(ai), PCOL[1 - h], 44); put(" AI", PCOL[1 - h], 30);
@@ -2484,7 +2525,7 @@ $("log").addEventListener("click", e => {
 
 // ---------- 新規対局 ----------
 const dlg = $("dlg");
-const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* 保存できなくても続ける */ } } };
+const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* 保存できなくても继续对局 */ } } };
 // 記録（着法・残りタイル・规则）のタブ。選んだタブを覚える。隠れている欄（空の着法・终局後の残りタイル）のタブは出さない
 var TABS = {log: "logSec", remain: "remainSec", rules: "rulesSec"};
 var curTab = TABS[store.get("cc_tab")] ? store.get("cc_tab") : "log";
@@ -2607,7 +2648,7 @@ function showRecent() {
   for (const g of list) {
     const r = g.rec, h = r.human_seat, b = document.createElement("button");
     b.type = "button";
-    b.textContent = `${new Date(g.t).toLocaleString()}  ${r.scores[h]} − ${r.scores[1 - h]}（AI：${levelShort(r.level)}）`;
+    b.textContent = `${new Date(g.t).toLocaleString()}  ${r.scores[h]} − ${r.scores[1 - h]}（AI：${levelShort(r.level)}）` + (isResigned(r) ? " · 认输" : "");
     b.onclick = () => { $("recDlg").close(); replayOpen(r, 0); };
     box.appendChild(b);
   }
@@ -2676,7 +2717,7 @@ async function replayAnalyze() {
   try {
     const v = await api("/api/replay_analyze", {ply});
     if (v && G && G.replay && G.replay.ply === ply) setState(v);
-  } catch (err) { /* 調べられなくても再生は続ける */ }
+  } catch (err) { /* 調べられなくても再生は继续对局 */ }
   rpThinking = false;
   if (G && G.replay) { refresh(); if (G.replay.ply !== ply) replayAnalyze(); }
 }

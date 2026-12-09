@@ -2,6 +2,8 @@ import copy
 import json
 import random
 
+import pytest
+
 from carcassonne.agents import RandomAgent
 from carcassonne.state import State
 from carcassonne.webplay import HumanGame, tile_library
@@ -133,3 +135,22 @@ def test_hint_returns_legal_move(tmp_path):
     assert h["piece"] is None or h["piece"] in p["pieces"]
     g.human_move(h["x"], h["y"], h["v"], h["piece"])
     assert g.view()["hint"] is None and g.hints == 1
+
+
+def test_resign_ends_game_and_saves_record(tmp_path):
+    """投了（web/play_local.js の resign と同じ）: 自分の手番で投了すると終局になり、投了までの手が記録に残る。"""
+    g = HumanGame(6, 0, "test", RandomAgent(), "t", tmp_path / "g.jsonl")
+    rng = random.Random(6)
+    for _ in range(3):
+        p = rng.choice(g.view()["placements"])
+        g.human_move(p["x"], p["y"], p["v"], None)
+    g.resign()
+    v = g.view()
+    assert v["over"] and v["resigned"] == 0 and not v["placements"] and not v["can_undo"]
+    for f in (g.resign, g.undo):
+        with pytest.raises(ValueError):
+            f()
+    with pytest.raises(ValueError):
+        g.human_move(0, 1, 0, None)
+    rec = json.loads((tmp_path / "g.jsonl").read_text(encoding="utf-8"))
+    assert rec["resigned"] == 0 and len(rec["moves"]) == 6

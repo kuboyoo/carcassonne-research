@@ -9,6 +9,9 @@ Issue の画面が開き、本人が見てから送信する）。Issue は .git
     {"v": 1, "deck": [71枚の種別index], "moves": [[x, y, 向き, 断片(-1=なし)], ...],
      "human_seat": 0|1, "level": "strong"|"standard"|"greedy"|"deep"|"lite", "ai": "gen1144",
      "coach": bool, "hints": int, "undos": int, "scores": [先手, 後手]}
+投了した対局（2026-12-09 satou「途中で投了でき、投了までの棋譜が残るとよい」）は "resigned": 投了した人の席 が付き、
+moves は投了までの手、scores はその時点の得点（終局していない）。投了した側の負け（`rec_human_won`）。
+学習（`to_data`）は終局得点差を答えにするので投了の局は使わず、弱点探し・再生・みんなの対局には使う。
 名前などの個人情報は棋譜には入れない（受け取っても捨てる）。任意のハンドルネーム（"name"）だけは、
 `clean_name` で検査してから棋譜とは別のファイル（data/human_game_names.json、`names_path`）に置き、
 「みんなの対局」と再生で見せる（2026-12-03 satou「ハンドルネームを入れられると見返したとき面白い」）。山札は乱数の種ではなく並びそのものを持つ
@@ -149,7 +152,20 @@ def human_won(scores: list[int], seat: int) -> bool:
     return d > 0 or (d == 0 and seat == 1)
 
 
+def rec_human_won(rec: dict) -> bool:
+    """棋譜1局で人が勝ったか。投了した局は投了した側（人）の負け。"""
+    if is_resigned(rec):
+        return rec["resigned"] != rec["human_seat"]
+    return human_won(rec["scores"], rec["human_seat"])
+
+
+def is_resigned(rec: dict) -> bool:
+    """投了で終わった局か（最後まで指していない）。"""
+    return rec.get("resigned") is not None
+
+
 KEEP = ("v", "deck", "moves", "human_seat", "level", "ai", "coach", "hints", "undos", "scores")
+# 投了した局だけ、これに "resigned" が付く
 MAX_BODY = 20000  # Issue 本文の上限（これより長いものは読まない）
 
 
@@ -167,7 +183,7 @@ def normalize(obj, ts: TileSet | None = None) -> dict:
     """受け取った JSON を検査し、決まった項目だけの棋譜にする。ルールどおり再生できなければ RecordError。
 
     再生して確かめること: 山札が基本セットの71枚であること、各手が合法手であること、
-    最後まで指して終局し、記録の得点と一致すること。
+    最後まで指して終局し（投了の局は終局前で、投了した人＝人の手番で止まっていること）、記録の得点と一致すること。
     """
     ts = ts or load_tileset()
     if not isinstance(obj, dict):
@@ -186,6 +202,9 @@ def normalize(obj, ts: TileSet | None = None) -> dict:
         raise RecordError("human_seat は 0 か 1")
     if level not in LEVELS:
         raise RecordError(f"level は {LEVELS} のどれか")
+    resigned = obj.get("resigned")
+    if resigned is not None and resigned != seat:
+        raise RecordError("resigned は人の席（投了できるのは人だけ）")
     st = State(list(deck), ts)
     norm_moves = []
     for k, m in enumerate(moves):
@@ -199,12 +218,16 @@ def normalize(obj, ts: TileSet | None = None) -> dict:
             raise RecordError(f"{k + 1}手目がルール上置けない手です")
         st.apply(mv)
         norm_moves.append([x, y, v, -1 if p < 0 else p])
-    if not st.over:
-        raise RecordError("最後まで指されていません（終局した対局だけ受け取ります）")
+    if resigned is None and not st.over:
+        raise RecordError(
+            "最後まで指されていません（終局した対局か、投了した対局だけ受け取ります）"
+        )
+    if resigned is not None and (st.over or st.player != seat):
+        raise RecordError("投了の棋譜が、投了した人の手番で止まっていません")
     if list(obj.get("scores", [])) != list(st.scores):
         raise RecordError(f"得点が再生結果 {list(st.scores)} と合いません")
     ai = obj.get("ai")
-    return {
+    out = {
         "v": VERSION,
         "deck": list(deck),
         "moves": norm_moves,
@@ -216,6 +239,9 @@ def normalize(obj, ts: TileSet | None = None) -> dict:
         "undos": max(0, int(obj.get("undos") or 0)),
         "scores": list(st.scores),
     }
+    if resigned is not None:
+        out["resigned"] = resigned  # 終局まで指した局には付けない（今までの棋譜と同じ形のまま）
+    return out
 
 
 def key(rec: dict) -> str:
@@ -237,6 +263,7 @@ def public_index(games: list[dict], names: dict | None = None) -> list[list]:
 
     1行は [強さ, 人の席, 人の得点, AIの得点, 手数, 初心者モード・ヒント・待ったの有無(0/1)]。
     ハンドルネームのある局だけ、7つ目にその名前を足す（names は {key: 名前}）。
+    投了した局は8つ目に 1 を足す（名前が無ければ7つ目は ""。得点は投了した時点の点）。
     """
     names = names or {}
     out = []
@@ -245,7 +272,11 @@ def public_index(games: list[dict], names: dict | None = None) -> list[list]:
         assisted = r["coach"] or r["hints"] > 0 or r["undos"] > 0
         row = [r["level"], h, r["scores"][h], r["scores"][1 - h], len(r["moves"]), int(assisted)]
         name = names.get(key(r))
-        out.append(row + [name] if name else row)
+        if is_resigned(r):
+            row += [name or "", 1]
+        elif name:
+            row += [name]
+        out.append(row)
     return out
 
 
@@ -312,20 +343,25 @@ def add(path: str | Path, rec: dict, known: set[str] | None = None) -> bool:
 
 
 def replay(fast: Fast, rec: dict):
-    """棋譜を再生し、各手の直前の局面 S を順に返す（最後に終局局面）。S は使い回すのでその場で読むこと。"""
+    """棋譜を再生し、各手の直前の局面 S を順に返す（最後に終局局面、投了の局は投了した局面）。S は使い回すのでその場で読むこと。"""
     S = fast.new_game(rec["deck"])
     for x, y, v, p in rec["moves"]:
         yield S
         fast.apply(S, x, y, int(S[10][SC_CUR]), v, None if p < 0 else p)
-    assert S[10][SC_OVER], "棋譜の最後で終局していない"
+    assert S[10][SC_OVER] or is_resigned(rec), "棋譜の最後で終局していない"
     yield S
 
 
 def to_data(fast: Fast, games: list[dict], feat=features, nf: int = NF):
-    """棋譜から (X, y, 手番, 対局番号) を作る（`records.records_to_data` と同じ並び）。"""
+    """棋譜から (X, y, 手番, 対局番号) を作る（`records.records_to_data` と同じ並び）。
+
+    答え y は終局の得点差なので、終局まで指していない投了の局は使わない。
+    """
     xs, ys, ps, gs = [], [], [], []
     f = np.zeros(nf)
     for gi, rec in enumerate(games):
+        if is_resigned(rec):
+            continue
         n = len(rec["moves"])
         players = []
         for k, S in enumerate(replay(fast, rec)):
@@ -360,7 +396,9 @@ def swings(fast: Fast, games: list[dict], w: np.ndarray, top: int = 10) -> list[
         for S in replay(fast, rec):
             features(S, fast.T, fast.P, ai, f)
             vals.append(float(f @ w[:NF]))
-            movers.append(int(S[10][SC_PL]) if not S[10][SC_OVER] else -1)
+            movers.append(
+                int(S[10][SC_PL]) if not S[10][SC_OVER] else -1
+            )  # 投了の局の最後の局面は使わない
         for k, (x, y, _v, _p) in enumerate(rec["moves"]):
             if movers[k] != rec["human_seat"]:
                 continue
@@ -382,8 +420,8 @@ def summary(games: list[dict]) -> dict:
         h = rec["human_seat"]
         d = rec["scores"][h] - rec["scores"][1 - h]
         r["games"] += 1
-        r["human_wins"] += human_won(rec["scores"], h)
-        r["draws"] += d == 0
+        r["human_wins"] += rec_human_won(rec)
+        r["draws"] += d == 0 and not is_resigned(rec)
         r["diff"] += d
         r["assisted"] += assisted
     for r in rows.values():
@@ -436,7 +474,7 @@ def report_md(fast: Fast, games: list[dict], w: np.ndarray, sw: list[dict] | Non
         seat = "先手" if h == 0 else "後手"
         lines.append(
             f"- [{gi + 1}局目]({replay_url(gi + 1)}): 人（{seat}）{sc[h]} − AI {sc[1 - h]}"
-            f"（{rec['level']}、{len(rec['moves'])}手）"
+            f"（{rec['level']}、{len(rec['moves'])}手{'、人の投了' if is_resigned(rec) else ''}）"
         )
     lines += [
         "",

@@ -273,6 +273,19 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fCleanWin" hidden></p>
   <p class="note">Vi summerte tapet for hvert menneskelig trekk (den anslåtte poengforskjellen til det beste trekket til den sterkeste AI-en) per parti og sammenlignet fjerdedelen med minst tap med fjerdedelen med mest (gjennomsnitt per parti). Om bruk av følgesvenner i sluttspillet, se også <a href="../learn/ai_tips.html">Tips fra den sterke AI-en</a>.</p>
   </div>
+  <div id="fLossBox" hidden>
+  <h3>Sharakussonne vant, men mennesket gjorde få feil</h3>
+  <p id="fLoss"></p>
+  <p id="fLoss2"></p>
+  <p class="note">Vi la sammen tapet for hvert menneskelig trekk (den anslåtte poengforskjellen til det beste trekket til den sterkeste AI-en) per parti og delte partiene Sharakussonne vant i halvdelen med minst og halvdelen med mest tap. «Trekking» er som i delen over den samlede endringen i menneskets vinnersjanse når neste brikke ble trukket.</p>
+  </div>
+  <div id="fSlipBox" hidden>
+  <h3>Trekk som ser ut som feil fra Sharakussonne</h3>
+  <p id="fSlip"></p>
+  <p id="fSlipCheck" hidden></p>
+  <ol class="games" id="fSlips"></ol>
+  <p class="note">Bare med nettverkets vurdering (uten søk, som «vurderingen» på spillesiden) telte vi AI-trekk der menneskets vinnersjanse steg med 8 % eller mer. AI-en spiller egentlig med et søk på 3 200 simuleringer per trekk, så vurderingen alene sier ikke om det virkelig var en feil; vi sjekker med et dypere søk.</p>
+  </div>
   <h3>Dyreste trekk (trykk for å spille av fra rett før trekket)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>På jakt etter KI-ens svake punkter</h3>
@@ -340,9 +353,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   // r[6] は送った人が付けた任意のハンドルネーム（無い局は6要素のまま）。人が書いた文字なので必ずエスケープする
   const esc = t => String(t).replace(/[&<>"'`]/g, c => "&#" + c.charCodeAt(0) + ";");
   // 同点はUavgjortだが、大会ルールと同じく後手の勝ち（対戦ページの winnerSeat と同じ）。r[1] は人の席
-  const humanWon = r => diff(r) > 0 || (diff(r) === 0 && r[1] === 1);
+  // r[7] が 1 の局は人が途中で投了した局（KI-en vant。点は投了した時点の点。名前が無ければ r[6] は ""）
+  const resigned = r => r[7] === 1;
+  const humanWon = r => !resigned(r) && (diff(r) > 0 || (diff(r) === 0 && r[1] === 1));
   const resOf = r => humanWon(r) ? "win" : "loss";
-  const fits = (r, rs) => !rs || (rs === "draw" ? diff(r) === 0 : resOf(r) === rs);
+  const fits = (r, rs) => !rs || (rs === "draw" ? diff(r) === 0 && !resigned(r) : resOf(r) === rs);
   function draw(keepPage) {
     const lv = $("fLevel").value, rs = $("fRes").value, sort = $("fSort").value;
     const q = $("fName").value.trim().normalize("NFKC").toLowerCase();
@@ -360,8 +375,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const html = [];
     for (const i of shown) {
       const r = games[i], d = diff(r);
-      const res = humanWon(r) ? "Mennesket vant" : "KI-en vant";
-      const tie = d === 0 ? "<br>" + "Uavgjort (andrespilleren vinner)" : "";  // Resultatの欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
+      const res = humanWon(r) ? "Mennesket vant" : resigned(r) ? "Mennesket ga opp" : "KI-en vant";
+      const tie = d === 0 && !resigned(r) ? "<br>" + "Uavgjort (andrespilleren vinner)" : "";  // Resultatの欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
       const seat = r[1] === 0 ? "mennesket startet" : "mennesket som nr. 2";
       const nm = r[6] ? `<b>${esc(r[6])}</b>` : `<span class="anon">${"Uten navn"}</span>`;
       html.push(`<li><a href="../play.html#replay=${i + 1}">` +
@@ -454,6 +469,27 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `Av de ${L.human_wins + L.draws} partiene mennesket vant eller spilte uavgjort, avgjorde brikketrekkingen ${L.win_kinds.luck} og bedre trekk ${L.win_kinds.skill}. I disse partiene ble ${L.turned_win} % av menneskets tvilsomme trekk (trekk som senket vinnersjansen med 8 % eller mer) tatt igjen av brikketrekkingen innen de neste 6 trekkene (${L.turned_loss} % i tapte partier).`;
       $("fLuckBox").hidden = false;
+    }
+    // AIが勝ったが人の損が少なかった局と、AIの疑問手（scripts/luck_skill.py、R-045）
+    const sg = x => x > 0 ? `+${x}` : `${x}`;
+    const X = L && L.clean_losses;
+    if (X) {
+      $("fLoss").textContent = `Deler vi de ${X.losses} partiene Sharakussonne vant etter menneskets tap, kostet de ${X.half} med minst tap ${X.coach_loss[0]} poeng per parti og de ${X.half} med mest ${X.coach_loss[1]}. De ${X.wins} vunne eller uavgjorte partiene kostet ${X.coach_loss[2]} poeng.`;
+      $("fLoss2").textContent = `I tapene med lite tap flyttet trekkingen menneskets vinnersjanse ${sg(X.luck[0])} % per parti (${sg(X.luck[2])} % i vunne eller uavgjorte partier), og poengforskjellen var ${X.margin[0]}. Trekkingen avgjorde ${X.by_luck[0]} av disse tapene, og ${X.close[0]} ble tapt med 10 poeng eller mindre.`;
+      $("fLossBox").hidden = false;
+    }
+    const S = L && L.slips;
+    if (S && S.count) {
+      $("fSlip").textContent = `Av Sharakussonnes ${S.ai_moves} trekk hevet ${S.count} (i ${S.games} partier) menneskets vinnersjanse med 8 % eller mer ifølge nettverket; det tidligste var trekk ${S.first_ply}. ${S.no_meeple} satte ingen følgesvenn, og ${S.farm} gjaldt enger.`;
+      if (S.checked) {
+        const worst = S.check_loss.length ? Math.max(...S.check_loss) : 0;
+        $("fSlipCheck").textContent = `Da vi leste ${S.checked} av dem på nytt med 4 ganger spillesidens søk (${S.check_sims} simuleringer per trekk), ble samme trekk valgt ${S.check_same} ganger, og der et annet trekk ble foretrukket, var forskjellen til det beste høyst ${worst} poeng.`;
+        $("fSlipCheck").hidden = false;
+      }
+      $("fSlips").innerHTML = S.list.map(m => item(`../play.html#replay=${m.no}&ply=${m.ply - 1}`, `#${m.no}`,
+        `+${m.pp}%`,
+        `AI-ens trekk ${m.ply}` + (m.check ? " · " + `dypt søk: ${m.check.loss} poeng tap` : ""))).join("");
+      $("fSlipBox").hidden = false;
     }
     // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
     const C = s.clean;

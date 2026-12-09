@@ -273,6 +273,19 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fCleanWin" hidden></p>
   <p class="note">প্রতিটি খেলায় মানুষের প্রতিটি চালের ক্ষতি (সবচেয়ে শক্তিশালী AI-এর সেরা চালের তুলনায় আনুমানিক পয়েন্টের পার্থক্য) যোগ করে, সবচেয়ে কম ক্ষতির এক-চতুর্থাংশকে সবচেয়ে বেশি ক্ষতির এক-চতুর্থাংশের সঙ্গে তুলনা করেছি (প্রতি খেলার গড়)। শেষপর্বে মিপলের ব্যবহার নিয়ে <a href="../learn/ai_tips.html">শক্তিশালী AI-এর কৌশল</a>ও দেখুন।</p>
   </div>
+  <div id="fLossBox" hidden>
+  <h3>Sharakussonne জিতেছে, কিন্তু মানুষ কম ভুল করেছে</h3>
+  <p id="fLoss"></p>
+  <p id="fLoss2"></p>
+  <p class="note">প্রতিটি খেলায় মানুষের প্রতিটি চালের ক্ষতি (সবচেয়ে শক্তিশালী AI-এর সেরা চালের তুলনায় আনুমানিক পয়েন্টের পার্থক্য) যোগ করে Sharakussonne-এর জেতা খেলাগুলোকে কম ও বেশি ক্ষতির অর্ধেকে ভাগ করেছি। «টানা» উপরের অংশের মতোই পরের টাইল টানার সময় মানুষের জয়ের সম্ভাবনার মোট পরিবর্তন।</p>
+  </div>
+  <div id="fSlipBox" hidden>
+  <h3>যে চালগুলো Sharakussonne-এর ভুল বলে মনে হয়</h3>
+  <p id="fSlip"></p>
+  <p id="fSlipCheck" hidden></p>
+  <ol class="games" id="fSlips"></ol>
+  <p class="note">শুধু নেটওয়ার্কের অনুমান দিয়ে (খোঁজ ছাড়া, খেলার পাতার «অনুমান»-এর মতো) আমরা AI-এর সেই চালগুলো গুনেছি যার পরে মানুষের জয়ের সম্ভাবনা ৮% বা বেশি বেড়েছে। AI আসলে প্রতি চালে ৩২০০ সিমুলেশনের খোঁজ দিয়ে খেলে, তাই শুধু অনুমান বলে না সেটা সত্যিই ভুল ছিল কি না; আমরা আরও গভীর খোঁজে যাচাই করি।</p>
+  </div>
   <h3>সবচেয়ে ব্যয়বহুল চাল (চালের ঠিক আগে থেকে রিপ্লে দেখতে চাপুন)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>AI-এর দুর্বলতা খোঁজা</h3>
@@ -340,9 +353,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   // r[6] は送った人が付けた任意のハンドルネーム（無い局は6要素のまま）。人が書いた文字なので必ずエスケープする
   const esc = t => String(t).replace(/[&<>"'`]/g, c => "&#" + c.charCodeAt(0) + ";");
   // 同点はড্রだが、大会ルールと同じく後手の勝ち（対戦ページの winnerSeat と同じ）。r[1] は人の席
-  const humanWon = r => diff(r) > 0 || (diff(r) === 0 && r[1] === 1);
+  // r[7] が 1 の局は人が途中で投了した局（AI জিতেছে。点は投了した時点の点。名前が無ければ r[6] は ""）
+  const resigned = r => r[7] === 1;
+  const humanWon = r => !resigned(r) && (diff(r) > 0 || (diff(r) === 0 && r[1] === 1));
   const resOf = r => humanWon(r) ? "win" : "loss";
-  const fits = (r, rs) => !rs || (rs === "draw" ? diff(r) === 0 : resOf(r) === rs);
+  const fits = (r, rs) => !rs || (rs === "draw" ? diff(r) === 0 && !resigned(r) : resOf(r) === rs);
   function draw(keepPage) {
     const lv = $("fLevel").value, rs = $("fRes").value, sort = $("fSort").value;
     const q = $("fName").value.trim().normalize("NFKC").toLowerCase();
@@ -360,8 +375,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const html = [];
     for (const i of shown) {
       const r = games[i], d = diff(r);
-      const res = humanWon(r) ? "মানুষ জিতেছে" : "AI জিতেছে";
-      const tie = d === 0 ? "<br>" + "ড্র (দ্বিতীয় খেলোয়াড় জেতে)" : "";  // ফলの欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
+      const res = humanWon(r) ? "মানুষ জিতেছে" : resigned(r) ? "মানুষ হার মেনেছে" : "AI জিতেছে";
+      const tie = d === 0 && !resigned(r) ? "<br>" + "ড্র (দ্বিতীয় খেলোয়াড় জেতে)" : "";  // ফলの欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
       const seat = r[1] === 0 ? "মানুষ প্রথম" : "মানুষ দ্বিতীয়";
       const nm = r[6] ? `<b>${esc(r[6])}</b>` : `<span class="anon">${"নাম নেই"}</span>`;
       html.push(`<li><a href="../play.html#replay=${i + 1}">` +
@@ -454,6 +469,27 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `মানুষ যে ${L.human_wins + L.draws}টি খেলা জিতেছে বা ড্র করেছে, তার ${L.win_kinds.luck}টিতে টাইল টানা আর ${L.win_kinds.skill}টিতে ভালো চাল ফল ঠিক করেছে। এই খেলাগুলোতে মানুষের সন্দেহজনক চালের (যা জয়ের সম্ভাবনা 8% বা তার বেশি কমিয়েছে) ${L.turned_win}% পরের 6 চালের টাইল টানায় পুষিয়ে গেছে (হেরে যাওয়া খেলায় ${L.turned_loss}%)।`;
       $("fLuckBox").hidden = false;
+    }
+    // AIが勝ったが人の損が少なかった局と、AIの疑問手（scripts/luck_skill.py、R-045）
+    const sg = x => x > 0 ? `+${x}` : `${x}`;
+    const X = L && L.clean_losses;
+    if (X) {
+      $("fLoss").textContent = `Sharakussonne-এর জেতা ${X.losses}টি খেলাকে মানুষের ক্ষতি অনুযায়ী ভাগ করলে কম ক্ষতির ${X.half}টি খেলায় প্রতি খেলায় ${X.coach_loss[0]} পয়েন্ট আর বেশি ক্ষতির ${X.half}টিতে ${X.coach_loss[1]} পয়েন্ট গেছে। মানুষের জেতা বা ড্র ${X.wins}টি খেলায় ${X.coach_loss[2]} পয়েন্ট।`;
+      $("fLoss2").textContent = `কম ক্ষতির হারগুলোতে টানা মানুষের সম্ভাবনা প্রতি খেলায় ${sg(X.luck[0])}% বদলেছে (জেতা বা ড্র খেলায় ${sg(X.luck[2])}%), আর পয়েন্টের ব্যবধান ছিল ${X.margin[0]}। এর মধ্যে ${X.by_luck[0]}টি হার টানার কারণে, আর ${X.close[0]}টি ১০ পয়েন্ট বা কম ব্যবধানে হার।`;
+      $("fLossBox").hidden = false;
+    }
+    const S = L && L.slips;
+    if (S && S.count) {
+      $("fSlip").textContent = `Sharakussonne-এর ${S.ai_moves}টি চালের মধ্যে ${S.count}টি (${S.games}টি খেলায়) নেটওয়ার্ক অনুযায়ী মানুষের সম্ভাবনা ৮% বা বেশি বাড়িয়েছে; সবচেয়ে আগেরটি ছিল চাল ${S.first_ply}। এর ${S.no_meeple}টিতে মিপল রাখা হয়নি, ${S.farm}টি মাঠ নিয়ে।`;
+      if (S.checked) {
+        const worst = S.check_loss.length ? Math.max(...S.check_loss) : 0;
+        $("fSlipCheck").textContent = `এর ${S.checked}টি খেলার পাতার ৪ গুণ গভীর খোঁজে (প্রতি চালে ${S.check_sims} সিমুলেশন) আবার পড়লে ${S.check_same} বার একই চাল বাছা হয়েছে, আর যেখানে অন্য চাল ভালো ধরা হয়েছে সেখানে সেরার সঙ্গে পার্থক্য সর্বোচ্চ ${worst} পয়েন্ট।`;
+        $("fSlipCheck").hidden = false;
+      }
+      $("fSlips").innerHTML = S.list.map(m => item(`../play.html#replay=${m.no}&ply=${m.ply - 1}`, `#${m.no}`,
+        `+${m.pp}%`,
+        `AI-এর চাল ${m.ply}` + (m.check ? " · " + `গভীর খোঁজ: ${m.check.loss} পয়েন্ট ক্ষতি` : ""))).join("");
+      $("fSlipBox").hidden = false;
     }
     // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
     const C = s.clean;

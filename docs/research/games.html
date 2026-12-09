@@ -273,6 +273,19 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fCleanWin" hidden></p>
   <p class="note">人の手1手ずつの損（最強AIの最善手と比べた得点差の見積もり）を1局ずつ足し、少ない4分の1と多い4分の1を比べました（1局あたりの平均）。終盤のミープルの使い方は<a href="../learn/ai_tips.html">強いAIのコツ</a>も見てください。</p>
   </div>
+  <div id="fLossBox" hidden>
+  <h3>シャラクソンヌが勝ったのに、人のミスは少なかった対局</h3>
+  <p id="fLoss"></p>
+  <p id="fLoss2"></p>
+  <p class="note">人の手の損（最強AIの最善手と比べた得点差の見積もり）を1局ずつ足して、シャラクソンヌが勝った局を少ない半分と多い半分に分けました。「引き」は上の欄と同じく、次のタイルを引いて人の勝率が動いた分の合計です。</p>
+  </div>
+  <div id="fSlipBox" hidden>
+  <h3>シャラクソンヌのミスと思われる手</h3>
+  <p id="fSlip"></p>
+  <p id="fSlipCheck" hidden></p>
+  <ol class="games" id="fSlips"></ol>
+  <p class="note">網の読み（探索なし、対戦ページの「読み」と同じ）で、AIの手のあとに人の勝率が8%以上上がった手を数えました。AIは実際には1手3200回の探索で指しているので、網の読みだけでは本当のミスか分からず、深い探索で読み直して確かめています。</p>
+  </div>
   <h3>大きく損した手（押すとその手の直前から再生）</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>AIの弱点を探す</h3>
@@ -340,9 +353,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   // r[6] は送った人が付けた任意のハンドルネーム（無い局は6要素のまま）。人が書いた文字なので必ずエスケープする
   const esc = t => String(t).replace(/[&<>"'`]/g, c => "&#" + c.charCodeAt(0) + ";");
   // 同点は引き分けだが、大会ルールと同じく後手の勝ち（対戦ページの winnerSeat と同じ）。r[1] は人の席
-  const humanWon = r => diff(r) > 0 || (diff(r) === 0 && r[1] === 1);
+  // r[7] が 1 の局は人が途中で投了した局（AIの勝ち。点は投了した時点の点。名前が無ければ r[6] は ""）
+  const resigned = r => r[7] === 1;
+  const humanWon = r => !resigned(r) && (diff(r) > 0 || (diff(r) === 0 && r[1] === 1));
   const resOf = r => humanWon(r) ? "win" : "loss";
-  const fits = (r, rs) => !rs || (rs === "draw" ? diff(r) === 0 : resOf(r) === rs);
+  const fits = (r, rs) => !rs || (rs === "draw" ? diff(r) === 0 && !resigned(r) : resOf(r) === rs);
   function draw(keepPage) {
     const lv = $("fLevel").value, rs = $("fRes").value, sort = $("fSort").value;
     const q = $("fName").value.trim().normalize("NFKC").toLowerCase();
@@ -360,8 +375,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const html = [];
     for (const i of shown) {
       const r = games[i], d = diff(r);
-      const res = humanWon(r) ? "人の勝ち" : "AIの勝ち";
-      const tie = d === 0 ? "<br>" + "引き分け（同点のため後手の勝ち）" : "";  // 結果の欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
+      const res = humanWon(r) ? "人の勝ち" : resigned(r) ? "人の投了" : "AIの勝ち";
+      const tie = d === 0 && !resigned(r) ? "<br>" + "引き分け（同点のため後手の勝ち）" : "";  // 結果の欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
       const seat = r[1] === 0 ? "人が先手" : "人が後手";
       const nm = r[6] ? `<b>${esc(r[6])}</b>` : `<span class="anon">${"名前なし"}</span>`;
       html.push(`<li><a href="../play.html#replay=${i + 1}">` +
@@ -454,6 +469,27 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `人が勝った・引き分けた${L.human_wins + L.draws}局のうち、タイルの引きの差が決め手だったのは${L.win_kinds.luck}局、手の良さで上回ったのは${L.win_kinds.skill}局でした。勝った・引き分けた局では、人の疑問手（勝率が8%以上下がった手）の${L.turned_win}%が、そのあと6手のうちのタイルの引きで取り返されていました（人が負けた局では${L.turned_loss}%）。`;
       $("fLuckBox").hidden = false;
+    }
+    // AIが勝ったが人の損が少なかった局と、AIの疑問手（scripts/luck_skill.py、R-045）
+    const sg = x => x > 0 ? `+${x}` : `${x}`;
+    const X = L && L.clean_losses;
+    if (X) {
+      $("fLoss").textContent = `シャラクソンヌが勝った${X.losses}局を人の手の損で半分に分けると、損の少ない${X.half}局は1局${X.coach_loss[0]}点、損の多い${X.half}局は${X.coach_loss[1]}点でした。人が勝った・引き分けた${X.wins}局は${X.coach_loss[2]}点です。`;
+      $("fLoss2").textContent = `損の少ない負けでは、タイルの引きで人の勝率が1局あたり${sg(X.luck[0])}%動き（人が勝った・引き分けた局では${sg(X.luck[2])}%）、点差は${X.margin[0]}点でした。引きが決め手だった負けは${X.by_luck[0]}局、10点差以内の負けは${X.close[0]}局です。`;
+      $("fLossBox").hidden = false;
+    }
+    const S = L && L.slips;
+    if (S && S.count) {
+      $("fSlip").textContent = `シャラクソンヌの手${S.ai_moves}手のうち、網の読みで人の勝率が8%以上上がった手は${S.count}手（${S.games}局）で、いちばん早いのは${S.first_ply}手目でした。ミープルを置かなかった手が${S.no_meeple}手、草原に関わる手が${S.farm}手です。`;
+      if (S.checked) {
+        const worst = S.check_loss.length ? Math.max(...S.check_loss) : 0;
+        $("fSlipCheck").textContent = `このうち${S.checked}手を対戦ページの4倍（1手${S.check_sims}回）の探索で読み直すと、${S.check_same}手は同じ手を選び、別の手を選んだ手でも最善の手との差は最大${worst}点でした。`;
+        $("fSlipCheck").hidden = false;
+      }
+      $("fSlips").innerHTML = S.list.map(m => item(`../play.html#replay=${m.no}&ply=${m.ply - 1}`, `#${m.no}`,
+        `+${m.pp}%`,
+        `${m.ply}手目のAIの手` + (m.check ? " · " + `深い探索での損${m.check.loss}点` : ""))).join("");
+      $("fSlipBox").hidden = false;
     }
     // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
     const C = s.clean;

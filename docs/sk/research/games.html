@@ -273,6 +273,19 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fCleanWin" hidden></p>
   <p class="note">Stratu každého ľudského ťahu (odhadovaný rozdiel bodov oproti najlepšiemu ťahu najsilnejšej AI) sme sčítali za každú hru a porovnali štvrtinu s najmenšou stratou so štvrtinou s najväčšou (priemer na hru). K používaniu figúrok v koncovke pozri aj <a href="../learn/ai_tips.html">Tipy od silnej AI</a>.</p>
   </div>
+  <div id="fLossBox" hidden>
+  <h3>Sharakussonne vyhrala, ale človek urobil málo chýb</h3>
+  <p id="fLoss"></p>
+  <p id="fLoss2"></p>
+  <p class="note">Sčítali sme stratu každého ťahu človeka (odhadovaný bodový rozdiel oproti najlepšiemu ťahu najsilnejšej AI) za každú hru a rozdelili hry, ktoré vyhrala Sharakussonne, na polovicu s menšou a polovicu s väčšou stratou. „Ťahanie“ je ako v časti vyššie celková zmena šance človeka na výhru pri ťahaní ďalšej kartičky.</p>
+  </div>
+  <div id="fSlipBox" hidden>
+  <h3>Ťahy, ktoré vyzerajú ako chyby Sharakussonne</h3>
+  <p id="fSlip"></p>
+  <p id="fSlipCheck" hidden></p>
+  <ol class="games" id="fSlips"></ol>
+  <p class="note">Len s odhadom siete (bez hľadania, rovnako ako „odhad“ na stránke hry) sme spočítali ťahy AI, po ktorých šanca človeka na výhru stúpla o 8 % alebo viac. AI v skutočnosti hrá s hľadaním 3 200 simulácií na ťah, takže samotný odhad nepovie, či išlo naozaj o chybu; overujeme to hlbším hľadaním.</p>
+  </div>
   <h3>Najdrahšie ťahy (ťuknutím prehráte od pozície tesne pred ťahom)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Hľadanie slabín AI</h3>
@@ -340,9 +353,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   // r[6] は送った人が付けた任意のハンドルネーム（無い局は6要素のまま）。人が書いた文字なので必ずエスケープする
   const esc = t => String(t).replace(/[&<>"'`]/g, c => "&#" + c.charCodeAt(0) + ";");
   // 同点はRemízaだが、大会ルールと同じく後手の勝ち（対戦ページの winnerSeat と同じ）。r[1] は人の席
-  const humanWon = r => diff(r) > 0 || (diff(r) === 0 && r[1] === 1);
+  // r[7] が 1 の局は人が途中で投了した局（Vyhrala AI。点は投了した時点の点。名前が無ければ r[6] は ""）
+  const resigned = r => r[7] === 1;
+  const humanWon = r => !resigned(r) && (diff(r) > 0 || (diff(r) === 0 && r[1] === 1));
   const resOf = r => humanWon(r) ? "win" : "loss";
-  const fits = (r, rs) => !rs || (rs === "draw" ? diff(r) === 0 : resOf(r) === rs);
+  const fits = (r, rs) => !rs || (rs === "draw" ? diff(r) === 0 && !resigned(r) : resOf(r) === rs);
   function draw(keepPage) {
     const lv = $("fLevel").value, rs = $("fRes").value, sort = $("fSort").value;
     const q = $("fName").value.trim().normalize("NFKC").toLowerCase();
@@ -360,8 +375,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const html = [];
     for (const i of shown) {
       const r = games[i], d = diff(r);
-      const res = humanWon(r) ? "Vyhral človek" : "Vyhrala AI";
-      const tie = d === 0 ? "<br>" + "Remíza (vyhráva druhý hráč)" : "";  // Výsledokの欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
+      const res = humanWon(r) ? "Vyhral človek" : resigned(r) ? "Človek sa vzdal" : "Vyhrala AI";
+      const tie = d === 0 && !resigned(r) ? "<br>" + "Remíza (vyhráva druhý hráč)" : "";  // Výsledokの欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
       const seat = r[1] === 0 ? "človek prvý" : "človek druhý";
       const nm = r[6] ? `<b>${esc(r[6])}</b>` : `<span class="anon">${"Bez mena"}</span>`;
       html.push(`<li><a href="../play.html#replay=${i + 1}">` +
@@ -454,6 +469,27 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `Z ${L.human_wins + L.draws} hier, ktoré človek vyhral alebo remizoval, rozhodlo ťahanie kartičiek v ${L.win_kinds.luck} a lepšie ťahy v ${L.win_kinds.skill}. V týchto hrách bolo ${L.turned_win} % pochybných ťahov človeka (ťahov, ktoré znížili šancu na výhru o 8 % a viac) vyrovnaných vytiahnutými kartičkami počas ďalších 6 ťahov (v prehratých hrách ${L.turned_loss} %).`;
       $("fLuckBox").hidden = false;
+    }
+    // AIが勝ったが人の損が少なかった局と、AIの疑問手（scripts/luck_skill.py、R-045）
+    const sg = x => x > 0 ? `+${x}` : `${x}`;
+    const X = L && L.clean_losses;
+    if (X) {
+      $("fLoss").textContent = `Keď ${X.losses} hier, ktoré vyhrala Sharakussonne, rozdelíme podľa straty človeka, ${X.half} hier s menšou stratou stálo ${X.coach_loss[0]} bodu na hru a ${X.half} s väčšou ${X.coach_loss[1]}. ${X.wins} hier, ktoré človek vyhral alebo remizoval, stálo ${X.coach_loss[2]} bodu.`;
+      $("fLoss2").textContent = `V prehrách s malou stratou zmenilo ťahanie šancu človeka o ${sg(X.luck[0])} % na hru (vo vyhratých a remízových hrách o ${sg(X.luck[2])} %) a bodový rozdiel bol ${X.margin[0]}. Ťahanie rozhodlo ${X.by_luck[0]} z týchto prehier a ${X.close[0]} sa prehralo o 10 bodov alebo menej.`;
+      $("fLossBox").hidden = false;
+    }
+    const S = L && L.slips;
+    if (S && S.count) {
+      $("fSlip").textContent = `Z ${S.ai_moves} ťahov Sharakussonne ich ${S.count} (v ${S.games} hrách) podľa siete zvýšilo šancu človeka o 8 % alebo viac; najskorší bol ťah ${S.first_ply}. ${S.no_meeple} z nich nepoložilo figúrku a ${S.farm} sa týkalo lúk.`;
+      if (S.checked) {
+        const worst = S.check_loss.length ? Math.max(...S.check_loss) : 0;
+        $("fSlipCheck").textContent = `Keď sme ${S.checked} z nich prečítali znova so štvornásobným hľadaním stránky hry (${S.check_sims} simulácií na ťah), rovnaký ťah bol zvolený ${S.check_same}-krát, a kde sa uprednostnil iný, rozdiel od najlepšieho bol najviac ${worst} bodu.`;
+        $("fSlipCheck").hidden = false;
+      }
+      $("fSlips").innerHTML = S.list.map(m => item(`../play.html#replay=${m.no}&ply=${m.ply - 1}`, `#${m.no}`,
+        `+${m.pp}%`,
+        `ťah AI č. ${m.ply}` + (m.check ? " · " + `hlboké hľadanie: strata ${m.check.loss} b.` : ""))).join("");
+      $("fSlipBox").hidden = false;
     }
     // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
     const C = s.clean;

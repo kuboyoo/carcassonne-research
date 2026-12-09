@@ -64,5 +64,7 @@
  "（終盤を読み直し済み）": " (late game re-read)",
  "（おすすめ: シャラクソンヌLite）": " (suggested by Sharakussonne Lite)",
  "（この端末では使えません）": " (not available on this device)",
- "この端末ではシャラクソンヌを使えません": "Sharakussonne is not available on this device"
+ "この端末ではシャラクソンヌを使えません": "Sharakussonne is not available on this device",
+ "もう終局しています": "The game is already over",
+ "あなた: 投了しました": "You: resigned"
 }

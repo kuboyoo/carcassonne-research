@@ -273,6 +273,19 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fCleanWin" hidden></p>
   <p class="note">We telden per partij het verlies van elke menselijke zet op (het geschatte puntenverschil met de beste zet van de sterkste AI) en vergeleken het kwart met het minste verlies met het kwart met het meeste (gemiddelden per partij). Zie voor het gebruik van meeples in het eindspel ook <a href="../learn/ai_tips.html">Tips van de sterke AI</a>.</p>
   </div>
+  <div id="fLossBox" hidden>
+  <h3>Sharakussonne won, maar de mens maakte weinig fouten</h3>
+  <p id="fLoss"></p>
+  <p id="fLoss2"></p>
+  <p class="note">We telden per partij het verlies van elke menselijke zet op (het geschatte puntenverschil met de beste zet van de sterkste AI) en verdeelden de partijen die Sharakussonne won in de helft met minder en de helft met meer verlies. ‘Trekken’ is, net als in het deel hierboven, de totale verandering van de winkans van de mens bij het trekken van de volgende tegel.</p>
+  </div>
+  <div id="fSlipBox" hidden>
+  <h3>Zetten die op fouten van Sharakussonne lijken</h3>
+  <p id="fSlip"></p>
+  <p id="fSlipCheck" hidden></p>
+  <ol class="games" id="fSlips"></ol>
+  <p class="note">Alleen met de inschatting van het netwerk (zonder zoeken, net als de ‘inschatting’ op de speelpagina) telden we AI-zetten waarna de winkans van de mens met 8% of meer steeg. De AI speelt in werkelijkheid met een zoektocht van 3200 simulaties per zet, dus de inschatting alleen zegt niet of het echt een fout was; we controleren het met een diepere zoektocht.</p>
+  </div>
   <h3>Duurste zetten (tik om terug te kijken vanaf net voor de zet)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Op zoek naar de zwakke plekken van de AI</h3>
@@ -340,9 +353,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   // r[6] は送った人が付けた任意のハンドルネーム（無い局は6要素のまま）。人が書いた文字なので必ずエスケープする
   const esc = t => String(t).replace(/[&<>"'`]/g, c => "&#" + c.charCodeAt(0) + ";");
   // 同点はGelijkspelだが、大会ルールと同じく後手の勝ち（対戦ページの winnerSeat と同じ）。r[1] は人の席
-  const humanWon = r => diff(r) > 0 || (diff(r) === 0 && r[1] === 1);
+  // r[7] が 1 の局は人が途中で投了した局（AI wint。点は投了した時点の点。名前が無ければ r[6] は ""）
+  const resigned = r => r[7] === 1;
+  const humanWon = r => !resigned(r) && (diff(r) > 0 || (diff(r) === 0 && r[1] === 1));
   const resOf = r => humanWon(r) ? "win" : "loss";
-  const fits = (r, rs) => !rs || (rs === "draw" ? diff(r) === 0 : resOf(r) === rs);
+  const fits = (r, rs) => !rs || (rs === "draw" ? diff(r) === 0 && !resigned(r) : resOf(r) === rs);
   function draw(keepPage) {
     const lv = $("fLevel").value, rs = $("fRes").value, sort = $("fSort").value;
     const q = $("fName").value.trim().normalize("NFKC").toLowerCase();
@@ -360,8 +375,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const html = [];
     for (const i of shown) {
       const r = games[i], d = diff(r);
-      const res = humanWon(r) ? "Mens wint" : "AI wint";
-      const tie = d === 0 ? "<br>" + "Gelijkspel (de tweede speler wint)" : "";  // Uitslagの欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
+      const res = humanWon(r) ? "Mens wint" : resigned(r) ? "Mens gaf op" : "AI wint";
+      const tie = d === 0 && !resigned(r) ? "<br>" + "Gelijkspel (de tweede speler wint)" : "";  // Uitslagの欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
       const seat = r[1] === 0 ? "mens begint" : "mens als tweede";
       const nm = r[6] ? `<b>${esc(r[6])}</b>` : `<span class="anon">${"Geen naam"}</span>`;
       html.push(`<li><a href="../play.html#replay=${i + 1}">` +
@@ -454,6 +469,27 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `Van de ${L.human_wins + L.draws} partijen die de mens won of gelijk speelde, gaf het trekken van tegels de doorslag in ${L.win_kinds.luck} en betere zetten in ${L.win_kinds.skill}. In die partijen werd ${L.turned_win}% van de twijfelachtige zetten van de mens (zetten die de winkans met 8% of meer verlaagden) binnen de volgende 6 zetten goedgemaakt door getrokken tegels (${L.turned_loss}% in verloren partijen).`;
       $("fLuckBox").hidden = false;
+    }
+    // AIが勝ったが人の損が少なかった局と、AIの疑問手（scripts/luck_skill.py、R-045）
+    const sg = x => x > 0 ? `+${x}` : `${x}`;
+    const X = L && L.clean_losses;
+    if (X) {
+      $("fLoss").textContent = `Verdelen we de ${X.losses} partijen die Sharakussonne won naar het verlies van de mens, dan kostten de ${X.half} partijen met minder verlies ${X.coach_loss[0]} punten per partij en de ${X.half} met meer ${X.coach_loss[1]}. De ${X.wins} gewonnen of remise partijen kostten ${X.coach_loss[2]} punten.`;
+      $("fLoss2").textContent = `In de verloren partijen met weinig verlies veranderde het trekken de winkans van de mens met ${sg(X.luck[0])}% per partij (${sg(X.luck[2])}% in gewonnen of remise partijen), en het puntenverschil was ${X.margin[0]}. Het trekken besliste ${X.by_luck[0]} van deze partijen, en ${X.close[0]} gingen met 10 punten of minder verloren.`;
+      $("fLossBox").hidden = false;
+    }
+    const S = L && L.slips;
+    if (S && S.count) {
+      $("fSlip").textContent = `Van de ${S.ai_moves} zetten van Sharakussonne verhoogden er ${S.count} (in ${S.games} partijen) de winkans van de mens met 8% of meer volgens het netwerk; de vroegste was zet ${S.first_ply}. ${S.no_meeple} plaatsten geen meeple en ${S.farm} hadden met weilanden te maken.`;
+      if (S.checked) {
+        const worst = S.check_loss.length ? Math.max(...S.check_loss) : 0;
+        $("fSlipCheck").textContent = `Toen we er ${S.checked} opnieuw lazen met 4 keer de zoektocht van de speelpagina (${S.check_sims} simulaties per zet), werd ${S.check_same} keer dezelfde zet gekozen, en waar een andere zet de voorkeur kreeg, was het verschil met de beste zet hooguit ${worst} punten.`;
+        $("fSlipCheck").hidden = false;
+      }
+      $("fSlips").innerHTML = S.list.map(m => item(`../play.html#replay=${m.no}&ply=${m.ply - 1}`, `#${m.no}`,
+        `+${m.pp}%`,
+        `zet ${m.ply} van de AI` + (m.check ? " · " + `diepe zoektocht: ${m.check.loss} pt verlies` : ""))).join("");
+      $("fSlipBox").hidden = false;
     }
     // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
     const C = s.clean;

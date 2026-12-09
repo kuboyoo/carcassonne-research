@@ -273,6 +273,19 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fCleanWin" hidden></p>
   <p class="note">Vi summerade förlusten för varje mänskligt drag (den uppskattade poängskillnaden mot det bästa draget från den starkaste AI:n) per parti och jämförde fjärdedelen med minst förlust med fjärdedelen med mest (medelvärden per parti). Om hur man använder meeples i slutspelet, se även <a href="../learn/ai_tips.html">Tips från den starka AI:n</a>.</p>
   </div>
+  <div id="fLossBox" hidden>
+  <h3>Sharakussonne vann, men människan gjorde få misstag</h3>
+  <p id="fLoss"></p>
+  <p id="fLoss2"></p>
+  <p class="note">Vi summerade förlusten för varje mänskligt drag (den uppskattade poängskillnaden mot den starkaste AI:ns bästa drag) per parti och delade partierna som Sharakussonne vann i halvan med mindre och halvan med större förlust. ”Dragning” är som i avsnittet ovan den sammanlagda ändringen i människans vinstchans när nästa bricka drogs.</p>
+  </div>
+  <div id="fSlipBox" hidden>
+  <h3>Drag som ser ut som misstag av Sharakussonne</h3>
+  <p id="fSlip"></p>
+  <p id="fSlipCheck" hidden></p>
+  <ol class="games" id="fSlips"></ol>
+  <p class="note">Enbart med nätverkets bedömning (utan sökning, som ”bedömningen” på spelsidan) räknade vi AI-drag efter vilka människans vinstchans steg med 8 % eller mer. AI:n spelar egentligen med en sökning på 3 200 simuleringar per drag, så bedömningen ensam säger inte om det verkligen var ett misstag; vi kontrollerar med en djupare sökning.</p>
+  </div>
   <h3>Dyraste dragen (tryck för att spela upp från strax före draget)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Jakten på AI:ns svagheter</h3>
@@ -340,9 +353,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   // r[6] は送った人が付けた任意のハンドルネーム（無い局は6要素のまま）。人が書いた文字なので必ずエスケープする
   const esc = t => String(t).replace(/[&<>"'`]/g, c => "&#" + c.charCodeAt(0) + ";");
   // 同点はOavgjortだが、大会ルールと同じく後手の勝ち（対戦ページの winnerSeat と同じ）。r[1] は人の席
-  const humanWon = r => diff(r) > 0 || (diff(r) === 0 && r[1] === 1);
+  // r[7] が 1 の局は人が途中で投了した局（AI:n vann。点は投了した時点の点。名前が無ければ r[6] は ""）
+  const resigned = r => r[7] === 1;
+  const humanWon = r => !resigned(r) && (diff(r) > 0 || (diff(r) === 0 && r[1] === 1));
   const resOf = r => humanWon(r) ? "win" : "loss";
-  const fits = (r, rs) => !rs || (rs === "draw" ? diff(r) === 0 : resOf(r) === rs);
+  const fits = (r, rs) => !rs || (rs === "draw" ? diff(r) === 0 && !resigned(r) : resOf(r) === rs);
   function draw(keepPage) {
     const lv = $("fLevel").value, rs = $("fRes").value, sort = $("fSort").value;
     const q = $("fName").value.trim().normalize("NFKC").toLowerCase();
@@ -360,8 +375,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const html = [];
     for (const i of shown) {
       const r = games[i], d = diff(r);
-      const res = humanWon(r) ? "Människan vann" : "AI:n vann";
-      const tie = d === 0 ? "<br>" + "Oavgjort (andre spelaren vinner)" : "";  // Resultatの欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
+      const res = humanWon(r) ? "Människan vann" : resigned(r) ? "Människan gav upp" : "AI:n vann";
+      const tie = d === 0 && !resigned(r) ? "<br>" + "Oavgjort (andre spelaren vinner)" : "";  // Resultatの欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
       const seat = r[1] === 0 ? "människan började" : "människan var tvåa";
       const nm = r[6] ? `<b>${esc(r[6])}</b>` : `<span class="anon">${"Inget namn"}</span>`;
       html.push(`<li><a href="../play.html#replay=${i + 1}">` +
@@ -454,6 +469,27 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `Av de ${L.human_wins + L.draws} partier som människan vann eller spelade oavgjort avgjorde brickdragningen ${L.win_kinds.luck} och bättre drag ${L.win_kinds.skill}. I dessa partier togs ${L.turned_win} % av människans tveksamma drag (drag som sänkte vinstchansen med 8 % eller mer) igen av brickdragningen inom de följande 6 dragen (${L.turned_loss} % i förlorade partier).`;
       $("fLuckBox").hidden = false;
+    }
+    // AIが勝ったが人の損が少なかった局と、AIの疑問手（scripts/luck_skill.py、R-045）
+    const sg = x => x > 0 ? `+${x}` : `${x}`;
+    const X = L && L.clean_losses;
+    if (X) {
+      $("fLoss").textContent = `Delar man de ${X.losses} partier Sharakussonne vann efter människans förlust kostade de ${X.half} med mindre förlust ${X.coach_loss[0]} poäng per parti och de ${X.half} med större ${X.coach_loss[1]}. De ${X.wins} vunna eller oavgjorda partierna kostade ${X.coach_loss[2]} poäng.`;
+      $("fLoss2").textContent = `I förlusterna med liten förlust flyttade dragningen människans vinstchans ${sg(X.luck[0])} % per parti (${sg(X.luck[2])} % i vunna eller oavgjorda partier), och poängskillnaden var ${X.margin[0]}. Dragningen avgjorde ${X.by_luck[0]} av dessa förluster, och ${X.close[0]} förlorades med 10 poäng eller mindre.`;
+      $("fLossBox").hidden = false;
+    }
+    const S = L && L.slips;
+    if (S && S.count) {
+      $("fSlip").textContent = `Av Sharakussonnes ${S.ai_moves} drag höjde ${S.count} (i ${S.games} partier) människans vinstchans med 8 % eller mer enligt nätverket; det tidigaste var drag ${S.first_ply}. ${S.no_meeple} placerade ingen meeple och ${S.farm} gällde fält.`;
+      if (S.checked) {
+        const worst = S.check_loss.length ? Math.max(...S.check_loss) : 0;
+        $("fSlipCheck").textContent = `När vi läste om ${S.checked} av dem med 4 gånger spelsidans sökning (${S.check_sims} simuleringar per drag) valdes samma drag ${S.check_same} gånger, och där ett annat drag föredrogs var skillnaden mot det bästa högst ${worst} poäng.`;
+        $("fSlipCheck").hidden = false;
+      }
+      $("fSlips").innerHTML = S.list.map(m => item(`../play.html#replay=${m.no}&ply=${m.ply - 1}`, `#${m.no}`,
+        `+${m.pp}%`,
+        `AI:ns drag ${m.ply}` + (m.check ? " · " + `djup sökning: ${m.check.loss} p förlust` : ""))).join("");
+      $("fSlipBox").hidden = false;
     }
     // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
     const C = s.clean;

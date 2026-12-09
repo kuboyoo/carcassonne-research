@@ -124,6 +124,36 @@ if (args.cmd === "games") {
     }
     console.log(JSON.stringify({ review: v.review, who, human_seat: v.human_seat }));
   })();
+} else if (args.cmd === "resign") {
+  // 投了: 自分の手を args.moves 手指してから投了し、そのあとの画面・棋譜・再生・開き直し（localStorage）を返す
+  const vm = require("vm"), fs = require("fs");
+  const store = {};
+  const localStorage = { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } };
+  const load = () => {
+    const box = { Carcassonne: C, PLAY_DATA: DATA, document: {}, console, setTimeout, localStorage };
+    box.self = box;
+    vm.runInNewContext(fs.readFileSync(path.join(DOCS, "play_local.js"), "utf8"), box);
+    return box.LOCAL_API;
+  };
+  const LOCAL_API = load();
+  (async () => {
+    let v = await LOCAL_API("/api/new", { seed: args.seed, human_seat: args.seat, level: "greedy", name: "", coach: true });
+    for (let k = 0; k < args.moves; k++) {
+      const p = v.placements[(k * 5) % v.placements.length];
+      v = await LOCAL_API("/api/move", { x: p.x, y: p.y, variant: p.v, piece: null });
+    }
+    const before = { player: v.player, over: v.over };
+    const r = await LOCAL_API("/api/resign", {});
+    const errs = [];
+    for (const [pth, body] of [["/api/resign", {}], ["/api/undo", {}], ["/api/hint", {}], ["/api/move", { x: 0, y: 1, variant: 0, piece: null }]]) {
+      try { await LOCAL_API(pth, body); errs.push(null); } catch (e) { errs.push(e.message); }
+    }
+    const reopened = await load()("/api/state");  // ページを開き直したとき（このブラウザに残した対局）
+    const rp = await LOCAL_API("/api/replay", { record: r.record, ply: 9999 });
+    console.log(JSON.stringify({ before, view: { over: r.over, resigned: r.resigned, placements: r.placements.length, current: r.current, can_undo: r.can_undo, review: r.review, events: r.events.slice(-1) },
+      record: r.record, errs, reopened: { over: reopened.over, resigned: reopened.resigned, moves: reopened.record && reopened.record.moves.length },
+      replay: { over: rp.over, resigned: rp.replay.resigned, ply: rp.replay.ply, total: rp.replay.total } }));
+  })();
 } else if (args.cmd === "predraw") {
   // predraw: やさしいAIと終局まで指し、自分の手の直後（AIの番）の view.next と、AIの手のあとに配られた自分のタイルを集める
   const vm = require("vm"), fs = require("fs");

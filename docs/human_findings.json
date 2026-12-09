@@ -179,7 +179,7 @@
   "gen1518",
   "gen1726"
  ],
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "luck": {
   "games": 44,
   "human_wins": 10,
@@ -189,6 +189,199 @@
    "skill": 1
   },
   "turned_win": 50,
-  "turned_loss": 12
+  "turned_loss": 12,
+  "slips": {
+   "ai_moves": 1560,
+   "count": 15,
+   "games": 10,
+   "phase": {
+    "late": 15
+   },
+   "first_ply": 54,
+   "tags": {
+    "見送り": 10,
+    "合流:草原": 5,
+    "置く:草原": 2,
+    "完成:都市": 2,
+    "完成:道": 2,
+    "置く:道": 2,
+    "合流:都市": 1,
+    "置く:修道院": 1
+   },
+   "result": {
+    "loss": 8,
+    "win": 6,
+    "draw": 1
+   },
+   "checked": 15,
+   "check_sims": 12800,
+   "check_same": 8,
+   "check_loss": [
+    0.3,
+    0.6,
+    0.7,
+    0.8,
+    2.5,
+    3.2,
+    3.8
+   ],
+   "no_meeple": 10,
+   "farm": 7,
+   "list": [
+    {
+     "ply": 64,
+     "who": "ai",
+     "pp": 10.8,
+     "phase": "late",
+     "tags": [
+      "合流:草原",
+      "見送り"
+     ],
+     "no": 79,
+     "gid": "1d76f32f9fb4c5ca",
+     "margin": 8,
+     "check": {
+      "sims": 12800,
+      "same": false,
+      "share": 0.023,
+      "loss": 2.5
+     }
+    },
+    {
+     "ply": 65,
+     "who": "ai",
+     "pp": 9.0,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ],
+     "no": 76,
+     "gid": "28243313a21df833",
+     "margin": 0,
+     "check": {
+      "sims": 12800,
+      "same": false,
+      "share": 0.306,
+      "loss": 0.8
+     }
+    },
+    {
+     "ply": 64,
+     "who": "ai",
+     "pp": 8.3,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ],
+     "no": 91,
+     "gid": "15f858744780f61a",
+     "margin": -2,
+     "check": {
+      "sims": 12800,
+      "same": false,
+      "share": 0.015,
+      "loss": 0.7
+     }
+    },
+    {
+     "ply": 68,
+     "who": "ai",
+     "pp": 8.9,
+     "phase": "late",
+     "tags": [
+      "置く:草原"
+     ],
+     "no": 67,
+     "gid": "de096325e39c7364",
+     "margin": 4,
+     "check": {
+      "sims": 12800,
+      "same": false,
+      "share": 0.205,
+      "loss": 0.3
+     }
+    },
+    {
+     "ply": 60,
+     "who": "ai",
+     "pp": 16.0,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ],
+     "no": 57,
+     "gid": "26c336401a239483",
+     "margin": -4,
+     "check": {
+      "sims": 12800,
+      "same": true,
+      "share": 0.987,
+      "loss": 0.0
+     }
+    },
+    {
+     "ply": 64,
+     "who": "ai",
+     "pp": 11.3,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ],
+     "no": 80,
+     "gid": "e00aff9385b70ce3",
+     "margin": 6,
+     "check": {
+      "sims": 12800,
+      "same": true,
+      "share": 0.241,
+      "loss": 0.0
+     }
+    }
+   ]
+  },
+  "clean_losses": {
+   "losses": 33,
+   "half": 16,
+   "wins": 11,
+   "coach_loss": [
+    28.1,
+    45.5,
+    28.5
+   ],
+   "margin": [
+    -16.4,
+    -20.3,
+    18.8
+   ],
+   "luck": [
+    -14.9,
+    -10.9,
+    65.2
+   ],
+   "human_moves": [
+    -32.3,
+    -38.8,
+    -20.5
+   ],
+   "ai_moves": [
+    -1.1,
+    0.6,
+    -1.7
+   ],
+   "start": [
+    48.3,
+    49.1,
+    52.5
+   ],
+   "close": [
+    5,
+    3
+   ],
+   "by_luck": [
+    7,
+    4
+   ],
+   "below_win_median": 5
+  }
  }
 }

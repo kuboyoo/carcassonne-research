@@ -183,6 +183,9 @@
       hints: g.hints || 0,
       undos: g.undos || 0,
       scores: [sc[C.SC_S0], sc[C.SC_S0 + 1]],
+      // 投了した対局（انسانが自分の手番で投了。AIの勝ち）: 投了したانسانの席。棋譜は投了までの手、得点はその時点の点。
+      // 終局まで指した対局には付けない（human_games.normalize は投了の局を学習の終局得点差には使わない）
+      ...(g.resigned !== null && g.resigned !== undefined ? { resigned: g.resigned } : {}),
     };
   }
 
@@ -499,13 +502,27 @@
       this.undos = 0;
       this.snaps = [];  // انسان間の各手の直前の状態（待った用）
       this.mid = 0;
+      this.resigned = null;  // 投了した席（انسانだけが投了できる）
+    }
+
+    // 終局したか（最後まで指したか、投了したか）
+    isOver() { return !!this.S.sc[C.SC_OVER] || this.resigned !== null; }
+
+    // 投了: انسانの手番で、この対局をAIの勝ちとして終える。ここまでの手は棋譜に残る（再生・振り返り・棋譜の提供に使える）
+    resign() {
+      if (this.isOver()) throw new Error("کھیل پہلے ہی ختم ہو چکا ہے");
+      if (this.S.sc[C.SC_PL] !== this.human_seat) throw new Error("یہ آپ کی باری نہیں");
+      this.resigned = this.human_seat;
+      this.end_meeples = this.meeples.slice();
+      this.hint = null;
+      this.events.push({ player: this.human_seat, text: "آپ: ہار مان لی" });
     }
 
     pieceKind(g, piece) { return LIB[eng.gTi[g]].variants[eng.gVi[g]].pieces[piece].kind; }
 
     async humanMove(x, y, v, piece) {
       const S = this.S;
-      if (S.sc[C.SC_OVER] || S.sc[C.SC_PL] !== this.human_seat) throw new Error("یہ آپ کی باری نہیں");
+      if (this.isOver() || S.sc[C.SC_PL] !== this.human_seat) throw new Error("یہ آپ کی باری نہیں");
       const cell = C.cellOf(x, y), g = eng.vbase[S.sc[C.SC_CUR]] + v, p = piece === null ? -1 : piece;
       if (!eng.legalMoves(S).some(m => m[0] === cell && m[1] === g && m[2] === p)) throw new Error("غیر قانونی چال");
       this.snaps.push({ n: this.history.length, meeples: this.meeples.slice(), events: this.events.slice(), last_ai: this.last_ai, last_coach: this.last_coach, mid: this.mid });
@@ -571,7 +588,7 @@
 
     // 待った: 直前の自分の手（とそれに続くAIの手）を取り消す。局面は山札と着手列から作り直す
     undo() {
-      if (this.S.sc[C.SC_OVER]) throw new Error("کھیل ختم ہونے کے بعد واپس نہیں لے سکتے");
+      if (this.isOver()) throw new Error("کھیل ختم ہونے کے بعد واپس نہیں لے سکتے");
       const sn = this.snaps.pop();
       if (!sn) throw new Error("واپس لینے کو کوئی چال نہیں");
       this.history = this.history.slice(0, sn.n);
@@ -587,7 +604,7 @@
     // 置く前のヒント: 今の局面でのAIの最善手（シャラクソンヌ、動かせない端末では最強設定の解析）
     async requestHint(reread = false) {
       const S = this.S;
-      if (S.sc[C.SC_OVER] || S.sc[C.SC_PL] !== this.human_seat) throw new Error("یہ آپ کی باری نہیں");
+      if (this.isOver() || S.sc[C.SC_PL] !== this.human_seat) throw new Error("یہ آپ کی باری نہیں");
       const opts = await compute({ kind: "analyze", deck: this.deck, history: this.history, seed: this.seed * 1000 + 500 + this.history.length, reread });
       this.hint = bestDict((g, p) => this.pieceKind(g, p), opts[0]);
       if (!reread) this.hints++;
@@ -635,7 +652,7 @@
     record() { return gameRecord(C, eng, DATA, this); }
 
     view() {
-      const S = this.S, sc = S.sc, over = !!sc[C.SC_OVER];
+      const S = this.S, sc = S.sc, over = this.isOver();
       const placements = [];
       if (!over && sc[C.SC_PL] === this.human_seat) {
         const grouped = new Map();
@@ -664,6 +681,7 @@
         name: this.name,
         player: sc[C.SC_PL],
         over,
+        resigned: this.resigned,  // 投了した席（null: 投了していない）
         saved: false,
         record: over ? this.record() : null,
         scores: [sc[C.SC_S0], sc[C.SC_S0 + 1]],
@@ -775,7 +793,7 @@
       v.next = null;  // 再生では先引きを出さない
       // bad: 採点が済んだ手のうち損の大きい手（手数・損・انسانの手か）。形勢グラフの印と「次の悪手へ」に使う
       const bad = Object.entries(this.analysis).filter(([, x]) => x.loss !== null && x.loss >= 5).map(([k, x]) => ({ ply: +k, loss: x.loss, human: x.human })).sort((p, q) => p.ply - q.ply);
-      v.replay = { ply: this.ply, total: this.plays.length, last: last && { x: last[0], y: last[1], p: this.last_who }, curve: this.curve, analysis: a, ava: !!this.rec.ai_vs_ai, bad };
+      v.replay = { ply: this.ply, total: this.plays.length, resigned: this.rec.resigned === 0 || this.rec.resigned === 1 ? this.rec.resigned : null, last: last && { x: last[0], y: last[1], p: this.last_who }, curve: this.curve, analysis: a, ava: !!this.rec.ai_vs_ai, bad };
       v.last_coach = a && (a.loss === null || a.loss >= 1) ? { best: a.best, loss: a.loss, human: a.human } : null;
       return v;
     }
@@ -912,7 +930,7 @@
       if (!g || g instanceof ReplayGame || g instanceof EditGame) return;
       root.localStorage.setItem(LIVE_KEY, JSON.stringify({
         v: 1, seed: g.seed, deck: g.fixedDeck ? Array.from(g.deck) : null, human_seat: g.human_seat, level: g.level, name: g.name, coach: g.coach,
-        hints: g.hints, undos: g.undos, moves: g.history, reviews: g.reviews,
+        hints: g.hints, undos: g.undos, moves: g.history, reviews: g.reviews, resigned: g.resigned,
       }));
     } catch (err) { /* 保存できなくても対局は続ける */ }
   }
@@ -927,7 +945,7 @@
         g.events.push({ player: 1 - g.human_seat, text: DEEP_FALLBACK });
       } else g = null;
     }
-    if (g && !g.S.sc[C.SC_OVER] && g.S.sc[C.SC_PL] !== g.human_seat) { await g.advanceAi(); saveLive(g); }
+    if (g && !g.isOver() && g.S.sc[C.SC_PL] !== g.human_seat) { await g.advanceAi(); saveLive(g); }
     return g;
   }
   function restoreLive() {
@@ -945,6 +963,7 @@
         g.last_ai = who !== g.human_seat ? { x, y } : null;
       }
       g.hints = s.hints | 0; g.undos = s.undos | 0;
+      if ((s.resigned === 0 || s.resigned === 1) && !g.S.sc[C.SC_OVER]) { g.resigned = s.resigned; g.end_meeples = g.meeples.slice(); }
       // 振り返り用の採点（古い記録には無い）。今の盤より先の手の採点は捨てる
       if (Array.isArray(s.reviews)) g.reviews = s.reviews.filter(r => r && r.ply >= 1 && r.ply <= g.history.length && r.best && (r.loss === null || typeof r.loss === "number"));
       return g;
@@ -1086,7 +1105,7 @@
       game = rg;
       if (body.ply !== undefined) game.goto(Number(body.ply));
       // live_kept: 裏に途中の対局がある（ページ側は「新しい対局」で消える注意を出す）
-      return Object.assign(game.view(), { live_kept: !!(live && !live.S.sc[C.SC_OVER]) });
+      return Object.assign(game.view(), { live_kept: !!(live && !live.isOver()) });
     }
     if (path === "/api/replay_goto") {
       if (!(game instanceof ReplayGame)) throw new Error("کوئی کھیل کا ریکارڈ کھلا نہیں");
@@ -1113,6 +1132,12 @@
     if (path === "/api/deep_stop") {
       deepStop();
       return null;
+    }
+    if (path === "/api/resign") {
+      if (!game || game instanceof ReplayGame || game instanceof EditGame) throw new Error("کوئی کھیل جاری نہیں");
+      game.resign();
+      saveLive(game);
+      return game.view();
     }
     if (path === "/api/undo" || path === "/api/hint") {
       if (!game) throw new Error("کوئی کھیل جاری نہیں");

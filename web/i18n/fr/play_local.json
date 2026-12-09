@@ -64,5 +64,7 @@
  "（終盤を読み直し済み）": " (fin de partie relue)",
  "（おすすめ: シャラクソンヌLite）": " (suggestion de Sharakussonne Lite)",
  "（この端末では使えません）": " (indisponible sur cet appareil)",
- "この端末ではシャラクソンヌを使えません": "Sharakussonne n’est pas disponible sur cet appareil"
+ "この端末ではシャラクソンヌを使えません": "Sharakussonne n’est pas disponible sur cet appareil",
+ "もう終局しています": "La partie est déjà terminée",
+ "あなた: 投了しました": "Vous : abandon"
 }

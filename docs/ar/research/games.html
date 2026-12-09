@@ -273,6 +273,19 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fCleanWin" hidden></p>
   <p class="note">جمعنا خسارة كل نقلة للإنسان (فرق النقاط المقدَّر عن أفضل نقلة لأقوى ذكاء اصطناعي) في كل مباراة، وقارنّا الربع الأقل خسارة بالربع الأكثر (متوسطات لكل مباراة). عن استخدام التابعين في نهاية اللعب، انظر أيضًا <a href="../learn/ai_tips.html">نصائح الذكاء الاصطناعي القوي</a>.</p>
   </div>
+  <div id="fLossBox" hidden>
+  <h3>فاز Sharakussonne، لكن الإنسان أخطأ قليلًا</h3>
+  <p id="fLoss"></p>
+  <p id="fLoss2"></p>
+  <p class="note">جمعنا خسارة كل نقلة للإنسان (الفرق المقدَّر في النقاط عن أفضل نقلة لأقوى ذكاء اصطناعي) لكل مباراة، وقسمنا المباريات التي فاز بها Sharakussonne إلى النصف الأقل خسارة والنصف الأكثر. و«السحب» هو، كما في القسم السابق، مجموع تغير فرصة فوز الإنسان عند سحب البلاطة التالية.</p>
+  </div>
+  <div id="fSlipBox" hidden>
+  <h3>نقلات تبدو أخطاءً من Sharakussonne</h3>
+  <p id="fSlip"></p>
+  <p id="fSlipCheck" hidden></p>
+  <ol class="games" id="fSlips"></ol>
+  <p class="note">بتقدير الشبكة وحده (بلا بحث، مثل «التقدير» في صفحة اللعب) عددنا نقلات الذكاء الاصطناعي التي ارتفعت بعدها فرصة فوز الإنسان 8% أو أكثر. الذكاء الاصطناعي يلعب فعليًا ببحث من 3200 محاكاة لكل نقلة، لذا لا يكفي التقدير وحده لمعرفة إن كانت خطأً حقًا؛ نتحقق ببحث أعمق.</p>
+  </div>
   <h3>أكثر النقلات كلفة (اضغط لإعادة المشاهدة من قبل النقلة مباشرة)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>البحث عن نقاط ضعف الذكاء الاصطناعي</h3>
@@ -340,9 +353,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   // r[6] は送った人が付けた任意のハンドルネーム（無い局は6要素のまま）。人が書いた文字なので必ずエスケープする
   const esc = t => String(t).replace(/[&<>"'`]/g, c => "&#" + c.charCodeAt(0) + ";");
   // 同点はتعادلだが、大会ルールと同じく後手の勝ち（対戦ページの winnerSeat と同じ）。r[1] は人の席
-  const humanWon = r => diff(r) > 0 || (diff(r) === 0 && r[1] === 1);
+  // r[7] が 1 の局は人が途中で投了した局（فوز الذكاء الاصطناعي。点は投了した時点の点。名前が無ければ r[6] は ""）
+  const resigned = r => r[7] === 1;
+  const humanWon = r => !resigned(r) && (diff(r) > 0 || (diff(r) === 0 && r[1] === 1));
   const resOf = r => humanWon(r) ? "win" : "loss";
-  const fits = (r, rs) => !rs || (rs === "draw" ? diff(r) === 0 : resOf(r) === rs);
+  const fits = (r, rs) => !rs || (rs === "draw" ? diff(r) === 0 && !resigned(r) : resOf(r) === rs);
   function draw(keepPage) {
     const lv = $("fLevel").value, rs = $("fRes").value, sort = $("fSort").value;
     const q = $("fName").value.trim().normalize("NFKC").toLowerCase();
@@ -360,8 +375,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const html = [];
     for (const i of shown) {
       const r = games[i], d = diff(r);
-      const res = humanWon(r) ? "فوز الإنسان" : "فوز الذكاء الاصطناعي";
-      const tie = d === 0 ? "<br>" + "تعادل (يفوز اللاعب الثاني)" : "";  // النتيجةの欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
+      const res = humanWon(r) ? "فوز الإنسان" : resigned(r) ? "استسلم الإنسان" : "فوز الذكاء الاصطناعي";
+      const tie = d === 0 && !resigned(r) ? "<br>" + "تعادل (يفوز اللاعب الثاني)" : "";  // النتيجةの欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
       const seat = r[1] === 0 ? "الإنسان أولًا" : "الإنسان ثانيًا";
       const nm = r[6] ? `<b>${esc(r[6])}</b>` : `<span class="anon">${"بدون اسم"}</span>`;
       html.push(`<li><a href="../play.html#replay=${i + 1}">` +
@@ -454,6 +469,27 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `من بين ${L.human_wins + L.draws} مباراة فاز فيها الإنسان أو تعادل، حسم سحبُ البلاطات ${L.win_kinds.luck} منها وحسمت النقلاتُ الأفضل ${L.win_kinds.skill}. في هذه المباريات عوّض سحبُ البلاطات خلال النقلات الست التالية ${L.turned_win}% من النقلات المشكوك فيها للإنسان (النقلات التي خفّضت فرصة الفوز بنسبة 8% أو أكثر)، مقابل ${L.turned_loss}% في المباريات التي خسرها.`;
       $("fLuckBox").hidden = false;
+    }
+    // AIが勝ったが人の損が少なかった局と、AIの疑問手（scripts/luck_skill.py、R-045）
+    const sg = x => x > 0 ? `+${x}` : `${x}`;
+    const X = L && L.clean_losses;
+    if (X) {
+      $("fLoss").textContent = `عند تقسيم ${X.losses} مباراة فاز بها Sharakussonne حسب خسارة الإنسان، كلفت المباريات الـ${X.half} الأقل خسارة ${X.coach_loss[0]} نقطة لكل مباراة، والـ${X.half} الأكثر ${X.coach_loss[1]}. وكلفت المباريات الـ${X.wins} التي فاز فيها الإنسان أو تعادل ${X.coach_loss[2]} نقطة.`;
+      $("fLoss2").textContent = `في الهزائم قليلة الخسارة، غيّر السحب فرصة الإنسان بمقدار ${sg(X.luck[0])}% لكل مباراة (${sg(X.luck[2])}% في المباريات التي فاز فيها أو تعادل)، وكان فرق النقاط ${X.margin[0]}. حسم السحب ${X.by_luck[0]} من هذه الهزائم، وخُسرت ${X.close[0]} بفارق 10 نقاط أو أقل.`;
+      $("fLossBox").hidden = false;
+    }
+    const S = L && L.slips;
+    if (S && S.count) {
+      $("fSlip").textContent = `من نقلات Sharakussonne الـ${S.ai_moves}، رفعت ${S.count} نقلة (في ${S.games} مباراة) فرصة الإنسان 8% أو أكثر حسب الشبكة؛ وأبكرها النقلة ${S.first_ply}. منها ${S.no_meeple} بلا تابع و${S.farm} تخص الحقول.`;
+      if (S.checked) {
+        const worst = S.check_loss.length ? Math.max(...S.check_loss) : 0;
+        $("fSlipCheck").textContent = `عند إعادة قراءة ${S.checked} منها ببحث أعمق بأربع مرات من صفحة اللعب (${S.check_sims} محاكاة لكل نقلة)، اختيرت النقلة نفسها ${S.check_same} مرة، وحين فُضّلت نقلة أخرى كان الفرق عن الأفضل ${worst} نقطة على الأكثر.`;
+        $("fSlipCheck").hidden = false;
+      }
+      $("fSlips").innerHTML = S.list.map(m => item(`../play.html#replay=${m.no}&ply=${m.ply - 1}`, `#${m.no}`,
+        `+${m.pp}%`,
+        `نقلة الذكاء الاصطناعي ${m.ply}` + (m.check ? " · " + `البحث العميق: خسارة ${m.check.loss} نقطة` : ""))).join("");
+      $("fSlipBox").hidden = false;
     }
     // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
     const C = s.clean;

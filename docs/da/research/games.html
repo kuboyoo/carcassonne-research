@@ -273,6 +273,19 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p id="fCleanWin" hidden></p>
   <p class="note">Vi lagde tabet for hvert menneskeligt træk (den anslåede pointforskel til den stærkeste AI’s bedste træk) sammen pr. spil og sammenlignede fjerdedelen med mindst tab med fjerdedelen med mest (gennemsnit pr. spil). Om brug af følgere i slutspillet, se også <a href="../learn/ai_tips.html">Tips fra den stærke AI</a>.</p>
   </div>
+  <div id="fLossBox" hidden>
+  <h3>Sharakussonne vandt, men mennesket lavede få fejl</h3>
+  <p id="fLoss"></p>
+  <p id="fLoss2"></p>
+  <p class="note">Vi lagde tabet for hvert menneskeligt træk (den anslåede pointforskel til den stærkeste AI’s bedste træk) sammen pr. spil og delte de spil, Sharakussonne vandt, i halvdelen med mindst og halvdelen med mest tab. “Træk af brikker” er som i afsnittet ovenfor den samlede ændring i menneskets vinderchance, når næste brik blev trukket.</p>
+  </div>
+  <div id="fSlipBox" hidden>
+  <h3>Træk der ligner fejl fra Sharakussonne</h3>
+  <p id="fSlip"></p>
+  <p id="fSlipCheck" hidden></p>
+  <ol class="games" id="fSlips"></ol>
+  <p class="note">Kun med netværkets vurdering (uden søgning, som “vurderingen” på spillesiden) talte vi AI-træk, hvorefter menneskets vinderchance steg med 8 % eller mere. AI’en spiller faktisk med en søgning på 3.200 simuleringer pr. træk, så vurderingen alene siger ikke, om det virkelig var en fejl; vi tjekker med en dybere søgning.</p>
+  </div>
   <h3>Dyreste træk (tryk for at genafspille fra lige før trækket)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>På jagt efter AI’ens svagheder</h3>
@@ -340,9 +353,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   // r[6] は送った人が付けた任意のハンドルネーム（無い局は6要素のまま）。人が書いた文字なので必ずエスケープする
   const esc = t => String(t).replace(/[&<>"'`]/g, c => "&#" + c.charCodeAt(0) + ";");
   // 同点はUafgjortだが、大会ルールと同じく後手の勝ち（対戦ページの winnerSeat と同じ）。r[1] は人の席
-  const humanWon = r => diff(r) > 0 || (diff(r) === 0 && r[1] === 1);
+  // r[7] が 1 の局は人が途中で投了した局（AI’en vinder。点は投了した時点の点。名前が無ければ r[6] は ""）
+  const resigned = r => r[7] === 1;
+  const humanWon = r => !resigned(r) && (diff(r) > 0 || (diff(r) === 0 && r[1] === 1));
   const resOf = r => humanWon(r) ? "win" : "loss";
-  const fits = (r, rs) => !rs || (rs === "draw" ? diff(r) === 0 : resOf(r) === rs);
+  const fits = (r, rs) => !rs || (rs === "draw" ? diff(r) === 0 && !resigned(r) : resOf(r) === rs);
   function draw(keepPage) {
     const lv = $("fLevel").value, rs = $("fRes").value, sort = $("fSort").value;
     const q = $("fName").value.trim().normalize("NFKC").toLowerCase();
@@ -360,8 +375,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const html = [];
     for (const i of shown) {
       const r = games[i], d = diff(r);
-      const res = humanWon(r) ? "Mennesket vinder" : "AI’en vinder";
-      const tie = d === 0 ? "<br>" + "Uafgjort (spiller 2 vinder)" : "";  // Resultatの欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
+      const res = humanWon(r) ? "Mennesket vinder" : resigned(r) ? "Mennesket gav op" : "AI’en vinder";
+      const tie = d === 0 && !resigned(r) ? "<br>" + "Uafgjort (spiller 2 vinder)" : "";  // Resultatの欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
       const seat = r[1] === 0 ? "menneske starter" : "menneske som nr. 2";
       const nm = r[6] ? `<b>${esc(r[6])}</b>` : `<span class="anon">${"Intet navn"}</span>`;
       html.push(`<li><a href="../play.html#replay=${i + 1}">` +
@@ -454,6 +469,27 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     if (L && L.human_wins + L.draws >= 5) {
       $("fLuck").textContent = `Af de ${L.human_wins + L.draws} spil, mennesket vandt eller spillede uafgjort, afgjorde brikketrækningen ${L.win_kinds.luck} og bedre træk ${L.win_kinds.skill}. I disse spil blev ${L.turned_win} % af menneskets tvivlsomme træk (træk, der sænkede vinderchancen med 8 % eller mere) indhentet af brikketrækningen inden for de næste 6 træk (${L.turned_loss} % i tabte spil).`;
       $("fLuckBox").hidden = false;
+    }
+    // AIが勝ったが人の損が少なかった局と、AIの疑問手（scripts/luck_skill.py、R-045）
+    const sg = x => x > 0 ? `+${x}` : `${x}`;
+    const X = L && L.clean_losses;
+    if (X) {
+      $("fLoss").textContent = `Deler man de ${X.losses} spil, Sharakussonne vandt, efter menneskets tab, kostede de ${X.half} spil med mindst tab ${X.coach_loss[0]} point pr. spil og de ${X.half} med mest ${X.coach_loss[1]}. De ${X.wins} vundne eller uafgjorte spil kostede ${X.coach_loss[2]} point.`;
+      $("fLoss2").textContent = `I tabene med lidt tab flyttede trækket af brikker menneskets vinderchance ${sg(X.luck[0])} % pr. spil (${sg(X.luck[2])} % i vundne eller uafgjorte spil), og pointforskellen var ${X.margin[0]}. Brikkerne afgjorde ${X.by_luck[0]} af disse tab, og ${X.close[0]} blev tabt med 10 point eller mindre.`;
+      $("fLossBox").hidden = false;
+    }
+    const S = L && L.slips;
+    if (S && S.count) {
+      $("fSlip").textContent = `Af Sharakussonnes ${S.ai_moves} træk hævede ${S.count} (i ${S.games} spil) menneskets vinderchance med 8 % eller mere ifølge netværket; det tidligste var træk ${S.first_ply}. ${S.no_meeple} satte ingen følger, og ${S.farm} handlede om marker.`;
+      if (S.checked) {
+        const worst = S.check_loss.length ? Math.max(...S.check_loss) : 0;
+        $("fSlipCheck").textContent = `Da vi læste ${S.checked} af dem igen med 4 gange spillesidens søgning (${S.check_sims} simuleringer pr. træk), blev samme træk valgt ${S.check_same} gange, og hvor et andet træk blev foretrukket, var forskellen til det bedste højst ${worst} point.`;
+        $("fSlipCheck").hidden = false;
+      }
+      $("fSlips").innerHTML = S.list.map(m => item(`../play.html#replay=${m.no}&ply=${m.ply - 1}`, `#${m.no}`,
+        `+${m.pp}%`,
+        `AI’ens træk ${m.ply}` + (m.check ? " · " + `dyb søgning: ${m.check.loss} point tab` : ""))).join("");
+      $("fSlipBox").hidden = false;
     }
     // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
     const C = s.clean;
