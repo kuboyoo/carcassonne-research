@@ -392,5 +392,8 @@
  "終局していない対局です。終わった対局だけ読み込めます。": "Esta partida no ha terminado. Solo se pueden cargar partidas terminadas.",
  "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Las puntuaciones finales de BGA no coinciden con las calculadas aquí. No se pueden cargar partidas con las reglas antiguas de campos u opciones parecidas.",
  "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Abre en BGA la repetición de una partida terminada y guárdala en un archivo con «Save record» de la extensión «BGA review».",
- "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Con «Review with AI» de la extensión, la partida se abre en esta página sin guardarla."
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Con «Review with AI» de la extensión, la partida se abre en esta página sin guardarla.",
+ "空きマスごとに、山札に残っているタイルのうち入る枚数を表示する（0 の赤いマスは最後まで埋まらない）": "Muestra en cada casilla vacía cuántas losetas de la bolsa encajan (una casilla roja con 0 nunca se llenará)",
+ "枚数": "Encajan",
+ "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "El botón Encajan muestra, en cada casilla vacía junto al tablero, cuántas losetas que quedan en la bolsa encajan en ella. Un 0 rojo es un hueco que nunca se llenará: la ciudad o el camino que lo toque nunca se completará. Un 1–2 naranja es difícil de llenar. Úsalo para no dejar huecos en tus ciudades y crearlos en las del rival. En el móvil, usa la casilla de la pestaña «Losetas restantes»."
 }

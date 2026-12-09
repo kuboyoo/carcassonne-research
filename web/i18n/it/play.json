@@ -392,5 +392,8 @@
  "終局していない対局です。終わった対局だけ読み込めます。": "Questa partita non è finita. Si possono caricare solo partite finite.",
  "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "I punteggi finali di BGA non corrispondono a quelli calcolati qui. Non si possono caricare partite con le vecchie regole dei prati o opzioni simili.",
  "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Apri su BGA la pagina del replay di una partita finita e salvala in un file con «Save record» dell’estensione «BGA review».",
- "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Con «Review with AI» dell’estensione la partita si apre in questa pagina senza salvarla."
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Con «Review with AI» dell’estensione la partita si apre in questa pagina senza salvarla.",
+ "空きマスごとに、山札に残っているタイルのうち入る枚数を表示する（0 の赤いマスは最後まで埋まらない）": "Mostra su ogni casella vuota quante tessere rimaste ci entrano (una casella rossa con 0 non sarà mai riempita)",
+ "枚数": "Incastri",
+ "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "Il pulsante Incastri mostra, su ogni casella vuota accanto al tabellone, quante tessere rimaste ci entrano. Uno 0 rosso è un buco che non sarà mai riempito: la città o la strada che lo tocca non sarà mai completata. Un 1–2 arancione è difficile da riempire. Usalo per non lasciare buchi nelle tue città e crearne in quelle dell’avversario. Sul telefono usa la casella nella scheda «Tessere rimaste»."
 }

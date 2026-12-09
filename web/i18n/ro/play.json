@@ -392,5 +392,8 @@
  "終局していない対局です。終わった対局だけ読み込めます。": "Partida nu s-a terminat. Se pot încărca doar partide terminate.",
  "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Scorurile finale de pe BGA nu se potrivesc cu cele numărate aici. Partidele cu regulile vechi ale pajiștilor sau opțiuni similare nu pot fi încărcate.",
  "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Deschide pe BGA reluarea unei partide terminate și salveaz-o într-un fișier cu „Save record” din extensia „BGA review”.",
- "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Butonul „Review with AI” din extensie deschide partida pe această pagină fără salvare."
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Butonul „Review with AI” din extensie deschide partida pe această pagină fără salvare.",
+ "空きマスごとに、山札に残っているタイルのうち入る枚数を表示する（0 の赤いマスは最後まで埋まらない）": "Arată pe fiecare pătrat gol câte plăcuțe din sac se potrivesc (un pătrat roșu cu 0 nu va fi umplut niciodată)",
+ "枚数": "Potrivite",
+ "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "Butonul Potrivite arată pe fiecare pătrat gol de lângă tablă câte plăcuțe din sac se potrivesc acolo. Un 0 roșu este o gaură care nu va fi umplută niciodată, deci orașul sau drumul care o atinge nu va fi terminat niciodată. Un 1–2 portocaliu se umple greu. Folosește-l ca să nu lași găuri în orașele tale și să creezi în cele ale adversarului. Pe telefon, folosește căsuța din fila „Plăcuțe rămase”."
 }

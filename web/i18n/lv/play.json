@@ -392,5 +392,8 @@
  "終局していない対局です。終わった対局だけ読み込めます。": "Šī spēle nav pabeigta. Ielādēt var tikai pabeigtas spēles.",
  "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Gala punkti BGA nesakrīt ar šeit saskaitītajiem. Spēles ar vecajiem pļavu noteikumiem vai līdzīgām iespējām nevar ielādēt.",
  "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Atveriet BGA pabeigtas spēles atkārtojumu un saglabājiet to failā ar paplašinājuma “BGA review” pogu “Save record”.",
- "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Paplašinājuma poga “Review with AI” atver spēli šajā lapā bez saglabāšanas."
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Paplašinājuma poga “Review with AI” atver spēli šajā lapā bez saglabāšanas.",
+ "空きマスごとに、山札に残っているタイルのうち入る枚数を表示する（0 の赤いマスは最後まで埋まらない）": "Rādīt katrā tukšajā laukā, cik maisā atlikušo lauciņu tam der (sarkans lauks ar 0 nekad netiks aizpildīts)",
+ "枚数": "Der",
+ "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "Poga “Der” katrā tukšajā laukā pie galda rāda, cik maisā atlikušo lauciņu tam der. Sarkana 0 ir caurums, kas nekad netiks aizpildīts, tāpēc pilsēta vai ceļš, kas tam pieskaras, nekad netiks pabeigts. Oranža 1–2 ir grūti aizpildāma. Izmanto to, lai neatstātu caurumus savās pilsētās un radītu tos pretinieka pilsētās. Telefonā izmanto izvēles rūtiņu cilnē “Atlikušie lauciņi”."
 }

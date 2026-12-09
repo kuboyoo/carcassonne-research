@@ -392,5 +392,8 @@
  "終局していない対局です。終わった対局だけ読み込めます。": "Aquesta partida no ha acabat. Només es poden carregar partides acabades.",
  "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Les puntuacions finals de BGA no coincideixen amb les comptades aquí. No es poden carregar partides amb les regles antigues dels camps o opcions semblants.",
  "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Obre a BGA la pàgina de repetició d’una partida acabada i desa-la en un fitxer amb «Save record» de l’extensió «BGA review».",
- "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Amb «Review with AI» de l’extensió, la partida s’obre en aquesta pàgina sense desar-la."
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Amb «Review with AI» de l’extensió, la partida s’obre en aquesta pàgina sense desar-la.",
+ "空きマスごとに、山札に残っているタイルのうち入る枚数を表示する（0 の赤いマスは最後まで埋まらない）": "Mostra a cada casella buida quantes peces restants hi encaixen (una casella vermella amb 0 no s’omplirà mai)",
+ "枚数": "Encaixen",
+ "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "El botó Encaixen mostra, a cada casella buida al costat del tauler, quantes peces restants hi encaixen. Un 0 vermell és un forat que no s’omplirà mai: la ciutat o el camí que el toqui no es completarà mai. Un 1–2 taronja és difícil d’omplir. Feu-lo servir per no deixar forats a les vostres ciutats i crear-ne a les del rival. Al mòbil, feu servir la casella de la pestanya «Peces restants»."
 }

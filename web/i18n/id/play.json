@@ -392,5 +392,8 @@
  "終局していない対局です。終わった対局だけ読み込めます。": "Permainan ini belum selesai. Hanya permainan yang sudah selesai yang bisa dimuat.",
  "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Skor akhir di BGA tidak cocok dengan skor yang dihitung di sini. Permainan dengan aturan padang lama atau opsi serupa tidak bisa dimuat.",
  "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Buka halaman putar ulang permainan yang sudah selesai di BGA, lalu simpan ke berkas dengan “Save record” dari ekstensi “BGA review”.",
- "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Tombol “Review with AI” di ekstensi membuka permainan di halaman ini tanpa menyimpan."
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Tombol “Review with AI” di ekstensi membuka permainan di halaman ini tanpa menyimpan.",
+ "空きマスごとに、山札に残っているタイルのうち入る枚数を表示する（0 の赤いマスは最後まで埋まらない）": "Tampilkan di setiap petak kosong berapa ubin tersisa di kantong yang cocok (petak merah bernilai 0 tidak akan pernah terisi)",
+ "枚数": "Cocok",
+ "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "Tombol Cocok menampilkan di setiap petak kosong di sebelah papan berapa ubin tersisa di kantong yang cocok di sana. Angka 0 merah adalah lubang yang tidak akan pernah terisi, jadi kota atau jalan yang menyentuhnya tidak akan pernah selesai. Angka 1–2 oranye sulit diisi. Gunakan untuk menghindari lubang di kota Anda sendiri dan membuatnya di kota lawan. Di ponsel, gunakan kotak centang di tab “Ubin tersisa”."
 }

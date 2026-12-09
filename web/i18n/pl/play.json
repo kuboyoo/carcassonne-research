@@ -392,5 +392,8 @@
  "終局していない対局です。終わった対局だけ読み込めます。": "Ta partia nie jest zakończona. Można wczytać tylko zakończone partie.",
  "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Końcowe wyniki z BGA nie zgadzają się z policzonymi tutaj. Partii ze starymi zasadami łąk lub podobnymi opcjami nie można wczytać.",
  "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Otwórz na BGA powtórkę zakończonej partii i zapisz ją do pliku przyciskiem „Save record” rozszerzenia „BGA review”.",
- "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Przycisk „Review with AI” w rozszerzeniu otwiera partię na tej stronie bez zapisywania."
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Przycisk „Review with AI” w rozszerzeniu otwiera partię na tej stronie bez zapisywania.",
+ "空きマスごとに、山札に残っているタイルのうち入る枚数を表示する（0 の赤いマスは最後まで埋まらない）": "Pokaż na każdym pustym miejscu, ile płytek ze stosu do niego pasuje (czerwone miejsce z 0 nigdy nie zostanie zapełnione)",
+ "枚数": "Pasuje",
+ "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "Przycisk Pasuje pokazuje na każdym pustym miejscu przy planszy, ile pozostałych płytek do niego pasuje. Czerwone 0 to dziura, której nigdy nie da się zapełnić, więc miasto lub trakt przy niej nigdy nie zostanie ukończony. Pomarańczowe 1–2 trudno zapełnić. Używaj tego, by nie zostawiać dziur we własnych miastach i tworzyć je w miastach rywala. Na telefonie użyj pola wyboru w karcie „Pozostałe płytki”."
 }

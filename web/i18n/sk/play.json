@@ -392,5 +392,8 @@
  "終局していない対局です。終わった対局だけ読み込めます。": "Táto hra nie je dohraná. Načítať možno len dohrané hry.",
  "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Konečné skóre na BGA nesúhlasí so skóre spočítaným tu. Hry so starými pravidlami lúk alebo podobnými voľbami načítať nemožno.",
  "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Na BGA otvorte záznam dohranej hry a uložte ho do súboru tlačidlom „Save record“ rozšírenia „BGA review“.",
- "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Tlačidlo „Review with AI“ v rozšírení otvorí hru na tejto stránke bez ukladania."
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Tlačidlo „Review with AI“ v rozšírení otvorí hru na tejto stránke bez ukladania.",
+ "空きマスごとに、山札に残っているタイルのうち入る枚数を表示する（0 の赤いマスは最後まで埋まらない）": "Ukázať na každom prázdnom poli, koľko zvyšných kartičiek naň pasuje (červené pole s 0 sa už nikdy nezaplní)",
+ "枚数": "Pasuje",
+ "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "Tlačidlo Pasuje ukáže na každom prázdnom poli pri pláne, koľko zvyšných kartičiek naň pasuje. Červená 0 je diera, ktorá sa nikdy nezaplní, takže mesto alebo cesta, ktorá s ňou susedí, sa nikdy nedokončí. Oranžová 1–2 sa zapĺňa ťažko. Použite to, aby ste vo svojich mestách nenechávali diery a v súperových ich vytvárali. Na telefóne použite začiarkavacie políčko na karte „Zostáva kartičiek“."
 }

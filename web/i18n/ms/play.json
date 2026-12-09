@@ -392,5 +392,8 @@
  "終局していない対局です。終わった対局だけ読み込めます。": "Permainan ini belum tamat. Hanya permainan yang sudah tamat boleh dimuatkan.",
  "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Mata akhir di BGA tidak sepadan dengan mata yang dikira di sini. Permainan dengan peraturan padang lama atau pilihan serupa tidak boleh dimuatkan.",
  "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Buka halaman main semula permainan yang sudah tamat di BGA dan simpan ke fail dengan “Save record” daripada sambungan “BGA review”.",
- "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Butang “Review with AI” dalam sambungan membuka permainan di halaman ini tanpa menyimpan."
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Butang “Review with AI” dalam sambungan membuka permainan di halaman ini tanpa menyimpan.",
+ "空きマスごとに、山札に残っているタイルのうち入る枚数を表示する（0 の赤いマスは最後まで埋まらない）": "Tunjukkan pada setiap petak kosong berapa jubin dalam beg yang muat (petak merah bernilai 0 tidak akan diisi)",
+ "枚数": "Muat",
+ "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "Butang Muat menunjukkan pada setiap petak kosong di sebelah papan berapa jubin yang tinggal dalam beg muat di situ. 0 merah ialah lubang yang tidak akan diisi, jadi bandar atau jalan yang menyentuhnya tidak akan lengkap. 1–2 jingga sukar diisi. Gunakannya untuk mengelakkan lubang dalam bandar anda sendiri dan menciptanya dalam bandar lawan. Pada telefon, gunakan kotak semak dalam tab “Jubin tinggal”."
 }

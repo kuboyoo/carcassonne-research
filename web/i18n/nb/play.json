@@ -392,5 +392,8 @@
  "終局していない対局です。終わった対局だけ読み込めます。": "Partiet er ikke ferdig. Bare ferdige partier kan lastes inn.",
  "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Sluttpoengene på BGA stemmer ikke med poengene som er telt her. Partier med de gamle engreglene eller lignende valg kan ikke lastes inn.",
  "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Åpne reprisen av et ferdig parti på BGA, og lagre den i en fil med «Save record» i utvidelsen «BGA review».",
- "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "«Review with AI» i utvidelsen åpner partiet på denne siden uten å lagre."
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "«Review with AI» i utvidelsen åpner partiet på denne siden uten å lagre.",
+ "空きマスごとに、山札に残っているタイルのうち入る枚数を表示する（0 の赤いマスは最後まで埋まらない）": "Vis på hver tomme rute hvor mange brikker i posen som passer (en rød rute med 0 blir aldri fylt)",
+ "枚数": "Passer",
+ "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "Knappen Passer viser på hver tomme rute ved brettet hvor mange brikker i posen som passer. En rød 0 er et hull som aldri blir fylt, så en by eller vei som grenser til det blir aldri fullført. En oransje 1–2 er vanskelig å fylle. Bruk det til å unngå hull i dine egne byer og lage dem i motstanderens. På mobil bruker du avkrysningsboksen i fanen «Brikker igjen»."
 }

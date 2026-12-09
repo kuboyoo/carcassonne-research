@@ -392,5 +392,8 @@
  "終局していない対局です。終わった対局だけ読み込めます。": "Ši partija nebaigta. Galima įkelti tik baigtas partijas.",
  "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Galutiniai BGA taškai nesutampa su čia suskaičiuotais. Partijų su senomis pievų taisyklėmis ar panašiais nustatymais įkelti negalima.",
  "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Atidarykite BGA baigtos partijos pakartojimą ir išsaugokite jį faile plėtinio „BGA review“ mygtuku „Save record“.",
- "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Plėtinio mygtukas „Review with AI“ atidaro partiją šiame puslapyje be išsaugojimo."
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Plėtinio mygtukas „Review with AI“ atidaro partiją šiame puslapyje be išsaugojimo.",
+ "空きマスごとに、山札に残っているタイルのうち入る枚数を表示する（0 の赤いマスは最後まで埋まらない）": "Rodyti kiekviename tuščiame langelyje, kiek likusių plytelių jam tinka (raudonas langelis su 0 niekada nebus užpildytas)",
+ "枚数": "Tinka",
+ "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "Mygtukas „Tinka“ kiekviename tuščiame langelyje prie lentos rodo, kiek likusių plytelių jam tinka. Raudonas 0 – tai skylė, kuri niekada nebus užpildyta, todėl ją liečiantis miestas ar kelias niekada nebus užbaigtas. Oranžinis 1–2 sunkiai užpildomas. Naudokite tai, kad savo miestuose nepaliktumėte skylių, o varžovo miestuose jas sukurtumėte. Telefone naudokite žymimąjį langelį skirtuke „Liko plytelių“."
 }

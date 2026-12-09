@@ -392,5 +392,8 @@
  "終局していない対局です。終わった対局だけ読み込めます。": "Cette partie n’est pas terminée. Seules les parties terminées peuvent être chargées.",
  "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Les scores finaux de BGA ne correspondent pas à ceux calculés ici. Les parties avec les anciennes règles des prés ou options similaires ne peuvent pas être chargées.",
  "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Ouvrez sur BGA la page de rediffusion d’une partie terminée et enregistrez-la dans un fichier avec « Save record » de l’extension « BGA review ».",
- "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Le bouton « Review with AI » de l’extension ouvre la partie sur cette page sans l’enregistrer."
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Le bouton « Review with AI » de l’extension ouvre la partie sur cette page sans l’enregistrer.",
+ "空きマスごとに、山札に残っているタイルのうち入る枚数を表示する（0 の赤いマスは最後まで埋まらない）": "Afficher sur chaque case vide combien de tuiles de la pile y conviennent (une case rouge à 0 ne sera jamais remplie)",
+ "枚数": "Places",
+ "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "Le bouton Places affiche, sur chaque case vide au bord du plateau, combien de tuiles restantes y conviennent. Un 0 rouge est un trou qui ne sera jamais comblé : une ville ou une route qui le touche ne sera jamais achevée. Un 1–2 orange est difficile à combler. Utilisez-le pour éviter les trous dans vos villes et en créer dans celles de l’adversaire. Sur téléphone, utilisez la case dans l’onglet « Tuiles restantes »."
 }

@@ -480,6 +480,24 @@ async function exerciseMidGame(browser, base, file) {
   if (badArrow) problems.push(`緑の矢印がボタンの下に隠れて押せない（${badArrow} 個）`);
   if (clipped) problems.push(`案内文が2行に収まらず切れる（${clipped} 手）`);
   if (tops.size > 1) problems.push(`手番ごとに盤の上端が動く（${[...tops].join(", ")}px）`);
+  // 「枚数」（空きマスに入るタイルの残り枚数）: 残りタイルのタブのチェックで出せ、盤に接する空きマスすべてに数が付く
+  await page.evaluate(() => showTab("remain"));
+  const holesLbl = page.locator("#holesLbl");
+  if (!(await holesLbl.isVisible())) problems.push("残りタイルのタブに「枚数」のチェックが出ない");
+  else {
+    await holesLbl.click();
+    const h = await page.evaluate(() => {
+      const list = showHoles ? holes() : [];
+      const filled = new Set(G.board.map((b) => keyOf(b.x, b.y))), open = new Set();
+      for (const b of G.board) for (const [dx, dy] of DIRS) if (!filled.has(keyOf(b.x + dx, b.y + dy))) open.add(keyOf(b.x + dx, b.y + dy));
+      return { on: showHoles, pressed: $("btnHoles").getAttribute("aria-pressed"), n: list.length, open: open.size,
+               wrong: list.filter((c) => c.n !== fitsAt(c.x, c.y).n || c.n < 0).length };
+    });
+    if (!h.on || h.pressed !== "true") problems.push("「枚数」のチェックを入れても盤に枚数が出ない");
+    else if (h.n !== h.open || h.wrong) problems.push(`「枚数」が空きマス ${h.open} 個のうち ${h.n} 個にしか出ないか、数が合わない（${h.wrong} 個）`);
+    await holesLbl.click();
+  }
+  await page.evaluate(() => showTab("log"));
   // 読み込み直しても途中の対局が続けられる（待ったも使える）
   const before = await page.evaluate(() => G.board.length);
   await page.reload({ waitUntil: "load" });

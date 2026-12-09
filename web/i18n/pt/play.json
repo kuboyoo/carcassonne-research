@@ -392,5 +392,8 @@
  "終局していない対局です。終わった対局だけ読み込めます。": "Esta partida não terminou. Só partidas terminadas podem ser carregadas.",
  "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "As pontuações finais do BGA não batem com as contadas aqui. Partidas com as regras antigas de campos ou opções parecidas não podem ser carregadas.",
  "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Abra no BGA a página de replay de uma partida terminada e salve-a em arquivo com “Save record” da extensão “BGA review”.",
- "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Com “Review with AI” da extensão, a partida abre nesta página sem salvar."
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Com “Review with AI” da extensão, a partida abre nesta página sem salvar.",
+ "空きマスごとに、山札に残っているタイルのうち入る枚数を表示する（0 の赤いマスは最後まで埋まらない）": "Mostra em cada espaço vazio quantas peças restantes cabem nele (um espaço vermelho com 0 nunca será preenchido)",
+ "枚数": "Cabem",
+ "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "O botão Cabem mostra, em cada espaço vazio junto ao tabuleiro, quantas peças restantes no monte cabem nele. Um 0 vermelho é um buraco que nunca será preenchido: a cidade ou estrada que o toca nunca será completada. Um 1–2 laranja é difícil de preencher. Use-o para não deixar buracos nas suas cidades e criá-los nas do adversário. No celular, use a caixa de seleção na aba “Peças restantes”."
 }

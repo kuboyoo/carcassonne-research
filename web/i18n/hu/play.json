@@ -392,5 +392,8 @@
  "終局していない対局です。終わった対局だけ読み込めます。": "Ez a játszma nem fejeződött be. Csak befejezett játszmák tölthetők be.",
  "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "A BGA végső pontjai nem egyeznek az itt számoltakkal. A régi mezőszabályokkal vagy hasonló beállításokkal játszott játszmák nem tölthetők be.",
  "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Nyisd meg a BGA-n egy befejezett játszma visszajátszását, és mentsd fájlba a „BGA review” bővítmény „Save record” gombjával.",
- "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "A bővítmény „Review with AI” gombja mentés nélkül ezen az oldalon nyitja meg a játszmát."
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "A bővítmény „Review with AI” gombja mentés nélkül ezen az oldalon nyitja meg a játszmát.",
+ "空きマスごとに、山札に残っているタイルのうち入る枚数を表示する（0 の赤いマスは最後まで埋まらない）": "Mutassa minden üres mezőn, hány pakliban maradt lapka illik oda (a piros 0-s mező soha nem telik be)",
+ "枚数": "Illik",
+ "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "Az Illik gomb a tábla melletti minden üres mezőn megmutatja, hány pakliban maradt lapka illik oda. A piros 0 olyan lyuk, amely soha nem telik be, így a mellette lévő város vagy út soha nem zárul le. A narancs 1–2 nehezen tölthető be. Használd arra, hogy ne hagyj lyukat a saját városaidban, és csinálj az ellenfél városaiban. Telefonon a(z) „Maradt lapka” lap jelölőnégyzetét használd."
 }

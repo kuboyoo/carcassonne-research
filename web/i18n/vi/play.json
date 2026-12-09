@@ -392,5 +392,8 @@
  "終局していない対局です。終わった対局だけ読み込めます。": "Ván này chưa kết thúc. Chỉ tải được ván đã kết thúc.",
  "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Điểm cuối trên BGA không khớp với điểm tính ở đây. Không tải được các ván dùng luật cánh đồng cũ hoặc tùy chọn tương tự.",
  "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Mở trang phát lại của một ván đã kết thúc trên BGA và lưu thành tệp bằng nút “Save record” của tiện ích “BGA review”.",
- "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Nút “Review with AI” của tiện ích mở ván ngay trên trang này mà không cần lưu."
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Nút “Review with AI” của tiện ích mở ván ngay trên trang này mà không cần lưu.",
+ "空きマスごとに、山札に残っているタイルのうち入る枚数を表示する（0 の赤いマスは最後まで埋まらない）": "Hiện trên mỗi ô trống số mảnh còn trong túi khớp với ô đó (ô đỏ có số 0 sẽ không bao giờ được lấp)",
+ "枚数": "Khớp",
+ "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "Nút “Khớp” hiện trên mỗi ô trống cạnh bàn chơi số mảnh còn trong túi khớp với ô đó. Số 0 màu đỏ là lỗ hổng không bao giờ được lấp, nên thành phố hay con đường kề nó sẽ không bao giờ hoàn thành. Số 1–2 màu cam là khó lấp. Hãy dùng nó để không để lỗ hổng trong thành phố của mình và tạo lỗ hổng trong thành phố của đối thủ. Trên điện thoại, hãy dùng ô đánh dấu trong thẻ “Mảnh còn lại”."
 }

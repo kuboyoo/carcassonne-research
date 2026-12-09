@@ -392,5 +392,8 @@
  "終局していない対局です。終わった対局だけ読み込めます。": "Ova partija nije završena. Mogu se učitati samo završene partije.",
  "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Konačni bodovi na BGA ne odgovaraju ovdje izbrojenima. Partije sa starim pravilima livada ili sličnim opcijama ne mogu se učitati.",
  "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Na BGA otvorite snimku završene partije i spremite je u datoteku gumbom „Save record” proširenja „BGA review”.",
- "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Gumb „Review with AI” u proširenju otvara partiju na ovoj stranici bez spremanja."
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Gumb „Review with AI” u proširenju otvara partiju na ovoj stranici bez spremanja.",
+ "空きマスごとに、山札に残っているタイルのうち入る枚数を表示する（0 の赤いマスは最後まで埋まらない）": "Prikaži na svakom praznom polju koliko preostalih pločica u njega pristaje (crveno polje s 0 nikad se neće popuniti)",
+ "枚数": "Pristaje",
+ "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。": "Gumb Pristaje na svakom praznom polju uz ploču prikazuje koliko preostalih pločica u vrećici u njega pristaje. Crvena 0 je rupa koja se nikad neće popuniti, pa grad ili cesta uz nju nikad neće biti dovršeni. Narančasta 1–2 teško se popunjava. Koristite to da u svojim gradovima ne ostavljate rupe, a u protivnikovim ih stvarate. Na mobitelu koristite potvrdni okvir u kartici „Preostale pločice”."
 }

@@ -134,6 +134,7 @@
   #remain div.zero { opacity:.3; }
   #remain div.fit { outline:2px solid #ff9800; border-radius:3px; color:var(--ink); font-weight:600; }
   #remain canvas { width:34px; height:34px; display:block; }
+  #holesLbl { margin-top:8px; }
   label { display:block; margin:6px 0 2px; color:var(--muted); font-size:12px; }
   input, select { width:100%; font:inherit; padding:5px; border-radius:6px; border:1px solid var(--line); background:var(--bg); color:var(--ink); }
   dialog { border:1px solid var(--line); border-radius:12px; background:var(--panel); color:var(--ink); max-width:420px; }
@@ -369,6 +370,8 @@
     #viewBtns { top:auto; bottom:8px; right:8px; flex-direction:row; align-items:stretch; gap:4px; }
     #viewBtns button { padding:2px 10px; font-size:13px; min-height:44px; background:color-mix(in srgb, var(--panel) 88%, transparent); box-shadow:0 1px 4px rgba(0,0,0,.18); }
     .touch #btnZoomIn, .touch #btnZoomOut { display:none; }
+    /* 「Fits」は残りタイルのタブのチェックで切り替える（盤の上のボタンを増やすと 320px 幅で置けるマスを隠した） */
+    #btnHoles { display:none; }
     /* 再生中のActions欄を低くして盤を広く取る（形勢グラフは細く、説明文は高さを決めて盤の高さが手ごとに変わらないように） */
     #rpPos { white-space:nowrap; font-size:13px; }
     #rpGraphBox .cap { display:none; }
@@ -448,7 +451,7 @@
 // 名前・メールは聞かず、盤の外の個Humanの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"bde8d0f1"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"0a7d43b1"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -584,6 +587,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Zoom in" aria-label="Zoom in">+</button>
     <button id="btnZoomOut" title="Zoom out" aria-label="Zoom out">−</button>
     <button id="btnAreas" aria-pressed="false" title="Shade every city, road, field or monastery that has meeples in its owner's colour">Areas</button>
+    <button id="btnHoles" aria-pressed="false" title="Show on every empty square how many tiles left in the bag fit it (a red 0 square can never be filled)">Fits</button>
     <button id="btnRead" aria-pressed="false" hidden title="Show the win chance and predicted margin as Sharakussonne (the strongest AI) sees them, and who is likely to end up scoring each city, road, field and monastery">Win chance</button>
     <button id="btnFit">Fit board</button>
   </div>
@@ -682,6 +686,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div id="remainSec" class="tabPanel">
     <h2>Tiles left in the bag (public information)</h2>
     <div id="remain"></div>
+    <label class="chk" id="holesLbl"><input type="checkbox" id="chkHoles"> Show on every empty square how many tiles left in the bag fit it (a red 0 square can never be filled)</label>
   </div>
   <div id="rulesSec" class="tabPanel">
     <h2>Rules used on this page (some editions differ)</h2>
@@ -699,6 +704,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <li>“Rematch, same tiles, seats swapped” replays the same tile order with you and the AI swapping first and second player. Choose it from the end-of-game window or the “New game” window. Comparing how the AI used the same tiles helps you improve without the luck of the draw.</li>
       <li>While replaying a record, “Play this draw pile” lets you play the same tile order (also works with records from Everyone’s games). At the end, the original record’s score is shown next to yours.</li>
       <li>Hover over an empty square (tap on a phone) to see how many tiles left in the bag fit it.</li>
+      <li>The Fits button shows, on every empty square next to the board, how many tiles left in the bag fit it. A red 0 is a hole that can never be filled, so a city or road touching it will never be completed. An orange 1–2 is hard to fill. Use it to keep holes out of your own cities and to create them in your opponent's. On a phone, use the checkbox in the “Tiles left” tab.</li>
       <li>Drag to move the board; zoom with the wheel (on a phone, pinch with two fingers, and move them to pan at the same time) or the +/− buttons. Hover over a placed meeple (tap on a phone) to see its feature and points.</li>
     </ul>
   </div>
@@ -1063,6 +1069,7 @@ function draw() {
       }
     }
   }
+  if (showHoles && !pending) drawHoles();
   // 初心者モード: 直前の自分の手番でAIが選んだマス（紫の点線）
   // 置く前のHint（紫の点線+「Hint」）
   if (G.hint && myTurn()) {
@@ -1488,7 +1495,7 @@ function candidateNear(px, py) {
 
 // ---------- 空きマスに合うタイル ----------
 const DIRS = [[0, 1], [1, 0], [0, -1], [-1, 0]];
-// (x, y) に置けるタイルのTypeと、山札に残る枚数（向きを問わず辺が合うもの）
+// (x, y) に置けるタイルのTypeと、山札に残るFits（向きを問わず辺が合うもの）
 // 先引きを出しているときは、そのタイルを山札の残りから除く（Youにはもう見えているタイル）
 function preTile() { return G && G.next !== null && G.next !== undefined && predraw ? G.next : null; }
 function remainCounts() { const r = G.remaining.slice(), p = preTile(); if (p !== null && r[p]) r[p]--; return r; }
@@ -1515,6 +1522,42 @@ function setCellInfo(x, y) {
                    : "No tile left in the bag fits this square. It will stay empty until the end.";
   cellInfo = {x, y, text, types: f.types};
   refreshInfo(); markFits(); requestDraw();
+}
+// 「Fits」: 盤に接する空きマスすべてに、入るタイルの残りFitsを出す（解析サイトにある「穴に入るタイルの数」の考え方）。
+// 0 は最後まで埋まらない穴（そこに接するCity・Roadは完成しない）、1〜2 は埋まりにくい穴。盤面ごとに一度だけ数える
+let showHoles = false, holesKey = null, holesList = [];
+function holes() {
+  const k = G.board.length + ":" + preTile() + ":" + G.remaining.join(",") + ":" + (G.replay ? G.replay.ply : "");
+  if (holesKey === k) return holesList;
+  const filled = new Set(G.board.map(b => keyOf(b.x, b.y))), cells = new Map();
+  for (const b of G.board) for (const [dx, dy] of DIRS) {
+    const kk = keyOf(b.x + dx, b.y + dy);
+    if (!filled.has(kk) && !cells.has(kk)) cells.set(kk, [b.x + dx, b.y + dy]);
+  }
+  holesList = [];
+  for (const [x, y] of cells.values()) { const f = fitsAt(x, y); if (f) holesList.push({x, y, n: f.n}); }
+  holesKey = k; return holesList;
+}
+function drawHoles() {
+  const s = view.s;
+  if (s < 20) return;
+  ctx.save(); ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.font = `bold ${Math.round(Math.max(11, Math.min(26, s * .3)))}px system-ui, sans-serif`;
+  for (const h of holes()) {
+    const L = cellLeft(h.x), T = cellTop(h.y);
+    if (h.n === 0) {
+      ctx.fillStyle = "rgba(211,47,47,.16)"; ctx.fillRect(L + 1, T + 1, s - 2, s - 2);
+      ctx.strokeStyle = "rgba(211,47,47,.75)"; ctx.lineWidth = 2; ctx.setLineDash([4, 3]); ctx.strokeRect(L + 2, T + 2, s - 4, s - 4); ctx.setLineDash([]);
+    }
+    const col = h.n === 0 ? "#c62828" : h.n <= 2 ? "#e65100" : "rgba(55,71,79,.78)";
+    ctx.lineWidth = 3; ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.strokeText(String(h.n), L + s/2, T + s/2);
+    ctx.fillStyle = col; ctx.fillText(String(h.n), L + s/2, T + s/2);
+  }
+  ctx.restore();
+}
+function setHoles(on) {
+  showHoles = on; $("btnHoles").setAttribute("aria-pressed", on ? "true" : "false"); $("chkHoles").checked = on;
+  store.set("cc_holes", on ? "1" : "0"); requestDraw();
 }
 function markFits() {
   const set = new Set(cellInfo && !pending ? cellInfo.types : []);
@@ -1675,6 +1718,8 @@ $("btnZoomIn").onclick = () => zoomCenter(1.25);
 $("btnZoomOut").onclick = () => zoomCenter(1/1.25);
 $("btnFit").onclick = () => fitAll(true, null, true);
 $("btnAreas").onclick = () => setAreas(!showAreas);
+$("btnHoles").onclick = () => setHoles(!showHoles);
+$("chkHoles").onchange = e => setHoles(e.target.checked);
 $("btnRead").onclick = () => setRead(!showRead);
 window.addEventListener("keydown", e => {
   if (document.querySelector("dialog[open]")) return;
@@ -1728,7 +1773,7 @@ function onClick(e) {
     return;  // 置けないマスを押しても仮置きは消さない（盤を動かそうとして押し間違えても消えない。Cancelのは Esc か、置けるマスを押し直す）
   }
   if (mine && cellPlacements(cx, cy).length) return startPending(preferred(cx, cy));
-  // 置いてあるミープルを押すと、その特徴の範囲と点数を出す。空きマスなら合うタイルの残り枚数
+  // 置いてあるミープルを押すと、その特徴の範囲と点数を出す。空きマスなら合うタイルの残りFits
   const m = meepleNear(px, py, view.s * (TOUCH ? .3 : .2));
   setInspect(m && m.x, m && m.y, m ? m.piece : null);
   setCellInfo(m ? null : cx, cy);
@@ -2947,6 +2992,7 @@ async function init() {
   for (const sel of ["fLevel", "nLevel"]) $(sel).addEventListener("change", syncLevelIcons);
   syncLevelIcons();
   setAreas(store.get("cc_areas") === "1");
+  setHoles(store.get("cc_holes") === "1");
   // 「読み」はSharakussonneを動かせる端末だけ（押したときに網を読み込む）
   $("btnRead").hidden = !(window.DEEP_READ && LEVELS.deep && !off.deep);
   if (!$("btnRead").hidden && store.get("cc_read") === "1") setRead(true);
