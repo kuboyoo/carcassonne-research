@@ -446,7 +446,7 @@
 // 名前・メールは聞かず、盤の外の個মানুষの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"91c3ceae"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"9a794a07"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -660,10 +660,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <!-- 「আরও গভীরভাবে পড়ুন」: Sharakussonne Lite が読み直しなしで出したপ্রস্তাবিতを、終盤の読み直しつきで出し直す（docs/PLAY_DEEP.md「আরও গভীরভাবে পড়ুন」） -->
   <div id="deepBox" hidden><img id="deepIcon" class="aiIcon" alt=""><span id="deepMsg"></span> <button type="button" id="btnDeep">আরও গভীরভাবে পড়ুন</button><button type="button" id="btnDeepStop" hidden>বাতিল</button></div>
   <!-- প্রস্তাবিত・ইঙ্গিতを出すAIの紹介（札の名前を見て気になったときに開く。2026-12 satou） -->
+  <!-- アイコンは loading="lazy": 紹介が出る（প্রস্তাবিতの手にAIの名前が付く）まで読み込まない（ページを開いたときのファイル数を増やさない。docs/PERF.md。次の対局の窓の nLevelIcon も同じ） -->
   <details id="aboutAi" hidden>
     <summary>Sharakussonne আর কোয়েদো-কুন কী?</summary>
-    <p><img class="aiIcon" data-ai="deep" alt=""><b>Sharakussonne</b>: ডিপ রিইনফোর্সমেন্ট লার্নিংয়ে শেখা AI (নিউরাল নেটওয়ার্ক ও সামনে দেখার সার্চ)। এটি সাইটের সবচেয়ে শক্তিশালী AI, পরামর্শের জন্য প্রতি চালে ৩২০০টি পর্যন্ত বিকল্প দেখে। WebGPU-যুক্ত ব্রাউজারে চলে।</p>
-    <p><img class="aiIcon" data-ai="lite" alt=""><b>Sharakussonne Lite</b>: Sharakussonne-এর হালকা সংস্করণ। এটি ফোন, ট্যাবলেট এবং WebGPU ছাড়া কম্পিউটারে চলে। এটি কম সম্ভাব্য চাল পরীক্ষা করে, তাই Sharakussonne-এর চেয়ে দুর্বল। Sharakussonne Lite-এর বিরুদ্ধে খেলার সময় Sharakussonne Lite পরামর্শ দেয়।</p>
+    <p><img class="aiIcon" data-ai="deep" alt="" loading="lazy"><b>Sharakussonne</b>: ডিপ রিইনফোর্সমেন্ট লার্নিংয়ে শেখা AI (নিউরাল নেটওয়ার্ক ও সামনে দেখার সার্চ)। এটি সাইটের সবচেয়ে শক্তিশালী AI, পরামর্শের জন্য প্রতি চালে ৩২০০টি পর্যন্ত বিকল্প দেখে। WebGPU-যুক্ত ব্রাউজারে চলে।</p>
+    <p><img class="aiIcon" data-ai="lite" alt="" loading="lazy"><b>Sharakussonne Lite</b>: Sharakussonne-এর হালকা সংস্করণ। এটি ফোন, ট্যাবলেট এবং WebGPU ছাড়া কম্পিউটারে চলে। এটি কম সম্ভাব্য চাল পরীক্ষা করে, তাই Sharakussonne-এর চেয়ে দুর্বল। Sharakussonne Lite-এর বিরুদ্ধে খেলার সময় Sharakussonne Lite পরামর্শ দেয়।</p>
     <p><b>কোয়েদো-কুন</b>: সাইটের নিজস্ব AI, নিজের সঙ্গে খেলে শেখা রৈখিক মূল্যায়ন (স্তর “শক্তিশালী”-এর মতো)। হালকা ও দ্রুত বলে সাধারণত এটিই পরামর্শ দেয় (Sharakussonne-এর বিরুদ্ধে খেলার সময় বা জয়ের সম্ভাবনা দেখানোর পরে Sharakussonne পরামর্শ দেয়)।</p>
   </details>
   <div id="infoTabs" role="tablist">
@@ -720,7 +721,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <b>পরের খেলা</b>
       <div class="nrow">
       <label>আসন<select id="nSeat"><option value="0">প্রথম (লাল)</option><option value="1">দ্বিতীয় (নীল)</option></select></label>
-      <label>AI-এর শক্তি<img id="nLevelIcon" class="aiIcon" alt="" hidden><select id="nLevel"></select></label>
+      <label>AI-এর শক্তি<img id="nLevelIcon" class="aiIcon" alt="" loading="lazy" hidden><select id="nLevel"></select></label>
       </div>
       <label class="chk"><input type="checkbox" id="nCoach"> নতুনদের মোড (AI প্রতিটি চাল মূল্যায়ন করে)</label>
       <div class="row"><button class="primary" id="btnNext">এই সেটিংসে শুরু করুন</button><button type="button" id="btnNextMore" title="সব সেটিংস খুলুন (টাইলের ক্রমের সিড ইত্যাদি)">আরও সেটিংস</button></div>
@@ -1790,8 +1791,9 @@ function setAiIcon(img, ai) {
   img.hidden = !ICONS[ai];
   if (ICONS[ai] && img.getAttribute("src") !== ICONS[ai]) img.src = ICONS[ai];
 }
+// 強さの選択の横: Sharakussonneか Lite を選んでいるときだけ（ほかの強さの絵はプレイヤー欄だけ。開いたときに読み込むファイルを増やさない。docs/PERF.md）
 function syncLevelIcons() {
-  for (const sel of ["fLevel", "nLevel"]) setAiIcon($(sel + "Icon"), $(sel).value);
+  for (const sel of ["fLevel", "nLevel"]) { const lv = $(sel).value; setAiIcon($(sel + "Icon"), lv === "deep" || lv === "lite" ? lv : null); }
 }
 // 投了: 確認してから、この対局をAI জিতেছেで終える（ここまでのচালは残り、খেলা শেষと同じく振り返り・再生・提供に使える）
 const resignDlg = $("resignDlg");

@@ -446,7 +446,7 @@
 // 名前・メールは聞かず、盤の外の個Menschの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"545109c5"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"b1908561"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -660,10 +660,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <!-- 「Tiefer lesen」: Sharakussonne Lite が読み直しなしで出したempfohlenを、終盤の読み直しつきで出し直す（docs/PLAY_DEEP.md「Tiefer lesen」） -->
   <div id="deepBox" hidden><img id="deepIcon" class="aiIcon" alt=""><span id="deepMsg"></span> <button type="button" id="btnDeep">Tiefer lesen</button><button type="button" id="btnDeepStop" hidden>Abbrechen</button></div>
   <!-- empfohlen・Tippを出すAIの紹介（札の名前を見て気になったときに開く。2026-12 satou） -->
+  <!-- アイコンは loading="lazy": 紹介が出る（empfohlenの手にAIの名前が付く）まで読み込まない（ページを開いたときのファイル数を増やさない。docs/PERF.md。次の対局の窓の nLevelIcon も同じ） -->
   <details id="aboutAi" hidden>
     <summary>Was sind Sharakussonne und Koedo-kun?</summary>
-    <p><img class="aiIcon" data-ai="deep" alt=""><b>Sharakussonne</b>: eine KI aus tiefem bestärkendem Lernen (neuronales Netz plus Vorausberechnung). Sie ist die stärkste KI dieser Seite und prüft für ihren Vorschlag bis zu 3200 Varianten pro Zug. Sie läuft in Browsern mit WebGPU.</p>
-    <p><img class="aiIcon" data-ai="lite" alt=""><b>Sharakussonne Lite</b>: eine leichtere Version von Sharakussonne. Sie läuft auf Smartphones, Tablets und Computern ohne WebGPU. Sie prüft weniger Fortsetzungen und ist deshalb schwächer als Sharakussonne. Beim Spiel gegen Sharakussonne Lite macht Sharakussonne Lite die Vorschläge.</p>
+    <p><img class="aiIcon" data-ai="deep" alt="" loading="lazy"><b>Sharakussonne</b>: eine KI aus tiefem bestärkendem Lernen (neuronales Netz plus Vorausberechnung). Sie ist die stärkste KI dieser Seite und prüft für ihren Vorschlag bis zu 3200 Varianten pro Zug. Sie läuft in Browsern mit WebGPU.</p>
+    <p><img class="aiIcon" data-ai="lite" alt="" loading="lazy"><b>Sharakussonne Lite</b>: eine leichtere Version von Sharakussonne. Sie läuft auf Smartphones, Tablets und Computern ohne WebGPU. Sie prüft weniger Fortsetzungen und ist deshalb schwächer als Sharakussonne. Beim Spiel gegen Sharakussonne Lite macht Sharakussonne Lite die Vorschläge.</p>
     <p><b>Koedo-kun</b>: die eigene KI dieser Seite mit einer durch Selbstspiel gelernten linearen Bewertung (wie die Stufe „Stark“). Sie macht normalerweise die Vorschläge, weil sie leicht und schnell ist (beim Spiel gegen Sharakussonne oder nach dem Anzeigen der Gewinnchance macht sie Sharakussonne).</p>
   </details>
   <div id="infoTabs" role="tablist">
@@ -720,7 +721,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <b>Nächste Partie</b>
       <div class="nrow">
       <label>Platz<select id="nSeat"><option value="0">Startspieler (Rot)</option><option value="1">Zweiter (Blau)</option></select></label>
-      <label>KI-Stärke<img id="nLevelIcon" class="aiIcon" alt="" hidden><select id="nLevel"></select></label>
+      <label>KI-Stärke<img id="nLevelIcon" class="aiIcon" alt="" loading="lazy" hidden><select id="nLevel"></select></label>
       </div>
       <label class="chk"><input type="checkbox" id="nCoach"> Anfängermodus (die KI bewertet jeden Zug)</label>
       <div class="row"><button class="primary" id="btnNext">Mit diesen Einstellungen starten</button><button type="button" id="btnNextMore" title="Alle Einstellungen öffnen (z. B. Startwert des Stapels)">Weitere Einstellungen</button></div>
@@ -1790,8 +1791,9 @@ function setAiIcon(img, ai) {
   img.hidden = !ICONS[ai];
   if (ICONS[ai] && img.getAttribute("src") !== ICONS[ai]) img.src = ICONS[ai];
 }
+// 強さの選択の横: Sharakussonneか Lite を選んでいるときだけ（ほかの強さの絵はプレイヤー欄だけ。開いたときに読み込むファイルを増やさない。docs/PERF.md）
 function syncLevelIcons() {
-  for (const sel of ["fLevel", "nLevel"]) setAiIcon($(sel + "Icon"), $(sel).value);
+  for (const sel of ["fLevel", "nLevel"]) { const lv = $(sel).value; setAiIcon($(sel + "Icon"), lv === "deep" || lv === "lite" ? lv : null); }
 }
 // 投了: 確認してから、この対局をKI gewinntで終える（ここまでのZügeは残り、Spielendeと同じく振り返り・再生・提供に使える）
 const resignDlg = $("resignDlg");

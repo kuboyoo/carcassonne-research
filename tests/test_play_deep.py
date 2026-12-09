@@ -173,6 +173,9 @@ def test_player_cards_name_the_ai_and_show_icons():
     )
     js = (ROOT / "web" / "play_local.js").read_text(encoding="utf-8")
     assert "for (const [who, file] of d.icons) icons[who] = d.base + file;" in js
+    # 開いたとき・対局を始めたときに読み込む絵を増やさない（docs/PERF.md の「ファイル数」）: 強さの選択の横は網のAIだけ、隠れた欄の絵は出るまで読み込まない
+    assert 'setAiIcon($(sel + "Icon"), lv === "deep" || lv === "lite" ? lv : null)' in html
+    assert html.count('loading="lazy"') >= 3
 
 
 def test_lite_level_is_left_out_without_its_model(tmp_path, monkeypatch):

@@ -446,7 +446,7 @@
 // 名前・メールは聞かず、盤の外の個Čovjekの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"aa9f8da7"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"53973098"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -660,10 +660,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <!-- 「Čitaj dublje」: Sharakussonne Lite が読み直しなしで出したpreporučenoを、終盤の読み直しつきで出し直す（docs/PLAY_DEEP.md「Čitaj dublje」） -->
   <div id="deepBox" hidden><img id="deepIcon" class="aiIcon" alt=""><span id="deepMsg"></span> <button type="button" id="btnDeep">Čitaj dublje</button><button type="button" id="btnDeepStop" hidden>Odustani</button></div>
   <!-- preporučeno・Savjetを出すAIの紹介（札の名前を見て気になったときに開く。2026-12 satou） -->
+  <!-- アイコンは loading="lazy": 紹介が出る（preporučenoの手にAIの名前が付く）まで読み込まない（ページを開いたときのファイル数を増やさない。docs/PERF.md。次の対局の窓の nLevelIcon も同じ） -->
   <details id="aboutAi" hidden>
     <summary>Što su Sharakussonne i Koedo-kun?</summary>
-    <p><img class="aiIcon" data-ai="deep" alt=""><b>Sharakussonne</b>: UI naučena dubokim podržanim učenjem (neuronska mreža i pretraživanje unaprijed). Najjača je UI na stranici i za prijedlog razmotri do 3200 varijanti po potezu. Radi u preglednicima s WebGPU-om.</p>
-    <p><img class="aiIcon" data-ai="lite" alt=""><b>Sharakussonne Lite</b>: lakša verzija Sharakussonnea. Radi na mobitelima, tabletima i računalima bez WebGPU-a. Razmatra manje nastavaka pa je slabija od Sharakussonnea. Dok igrate protiv Sharakussonne Lite, prijedloge daje Sharakussonne Lite.</p>
+    <p><img class="aiIcon" data-ai="deep" alt="" loading="lazy"><b>Sharakussonne</b>: UI naučena dubokim podržanim učenjem (neuronska mreža i pretraživanje unaprijed). Najjača je UI na stranici i za prijedlog razmotri do 3200 varijanti po potezu. Radi u preglednicima s WebGPU-om.</p>
+    <p><img class="aiIcon" data-ai="lite" alt="" loading="lazy"><b>Sharakussonne Lite</b>: lakša verzija Sharakussonnea. Radi na mobitelima, tabletima i računalima bez WebGPU-a. Razmatra manje nastavaka pa je slabija od Sharakussonnea. Dok igrate protiv Sharakussonne Lite, prijedloge daje Sharakussonne Lite.</p>
     <p><b>Koedo-kun</b>: vlastita UI stranice s linearnom procjenom naučenom igrom protiv sebe (isto kao razina „Jaka“). Obično ona daje prijedloge jer je lagana i brza (dok igrate protiv Sharakussonne ili nakon prikaza izgleda za pobjedu, prijedloge daje Sharakussonne).</p>
   </details>
   <div id="infoTabs" role="tablist">
@@ -720,7 +721,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <b>Sljedeća partija</b>
       <div class="nrow">
       <label>Mjesto<select id="nSeat"><option value="0">Prvi (crveni)</option><option value="1">Drugi (plavi)</option></select></label>
-      <label>Jačina AI-ja<img id="nLevelIcon" class="aiIcon" alt="" hidden><select id="nLevel"></select></label>
+      <label>Jačina AI-ja<img id="nLevelIcon" class="aiIcon" alt="" loading="lazy" hidden><select id="nLevel"></select></label>
       </div>
       <label class="chk"><input type="checkbox" id="nCoach"> Način za početnike (AI ocjenjuje svaki potez)</label>
       <div class="row"><button class="primary" id="btnNext">Započni s ovim postavkama</button><button type="button" id="btnNextMore" title="Otvori sve postavke (sjeme redoslijeda pločica itd.)">Više postavki</button></div>
@@ -1790,8 +1791,9 @@ function setAiIcon(img, ai) {
   img.hidden = !ICONS[ai];
   if (ICONS[ai] && img.getAttribute("src") !== ICONS[ai]) img.src = ICONS[ai];
 }
+// 強さの選択の横: Sharakussonneか Lite を選んでいるときだけ（ほかの強さの絵はプレイヤー欄だけ。開いたときに読み込むファイルを増やさない。docs/PERF.md）
 function syncLevelIcons() {
-  for (const sel of ["fLevel", "nLevel"]) setAiIcon($(sel + "Icon"), $(sel).value);
+  for (const sel of ["fLevel", "nLevel"]) { const lv = $(sel).value; setAiIcon($(sel + "Icon"), lv === "deep" || lv === "lite" ? lv : null); }
 }
 // 投了: 確認してから、この対局をAI pobjeđujeで終える（ここまでのPoteziは残り、Kraj partijeと同じく振り返り・再生・提供に使える）
 const resignDlg = $("resignDlg");

@@ -446,7 +446,7 @@
 // 名前・メールは聞かず、盤の外の個इंसानの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"13b0bed9"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"912d751d"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -660,10 +660,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <!-- 「और गहराई से पढ़ें」: Sharakussonne Lite が読み直しなしで出したसुझाया गयाを、終盤の読み直しつきで出し直す（docs/PLAY_DEEP.md「और गहराई से पढ़ें」） -->
   <div id="deepBox" hidden><img id="deepIcon" class="aiIcon" alt=""><span id="deepMsg"></span> <button type="button" id="btnDeep">और गहराई से पढ़ें</button><button type="button" id="btnDeepStop" hidden>रद्द</button></div>
   <!-- सुझाया गया・संकेतを出すAIの紹介（札の名前を見て気になったときに開く。2026-12 satou） -->
+  <!-- アイコンは loading="lazy": 紹介が出る（सुझाया गयाの手にAIの名前が付く）まで読み込まない（ページを開いたときのファイル数を増やさない。docs/PERF.md。次の対局の窓の nLevelIcon も同じ） -->
   <details id="aboutAi" hidden>
     <summary>Sharakussonne और कोएदो-कुन क्या हैं?</summary>
-    <p><img class="aiIcon" data-ai="deep" alt=""><b>Sharakussonne</b>: डीप रीइन्फ़ोर्समेंट लर्निंग से सीखा AI (न्यूरल नेटवर्क और आगे की खोज)। यह साइट का सबसे मज़बूत AI है और सुझाव के लिए हर चाल पर 3200 तक विकल्प देखता है। WebGPU वाले ब्राउज़र में चलता है।</p>
-    <p><img class="aiIcon" data-ai="lite" alt=""><b>Sharakussonne Lite</b>: Sharakussonne का हल्का संस्करण। यह फ़ोन, टैबलेट और बिना WebGPU वाले कंप्यूटरों पर चलता है। यह कम चालों की जाँच करता है, इसलिए Sharakussonne से कमज़ोर है। Sharakussonne Lite के विरुद्ध खेलते समय Sharakussonne Lite सुझाव देता है।</p>
+    <p><img class="aiIcon" data-ai="deep" alt="" loading="lazy"><b>Sharakussonne</b>: डीप रीइन्फ़ोर्समेंट लर्निंग से सीखा AI (न्यूरल नेटवर्क और आगे की खोज)। यह साइट का सबसे मज़बूत AI है और सुझाव के लिए हर चाल पर 3200 तक विकल्प देखता है। WebGPU वाले ब्राउज़र में चलता है।</p>
+    <p><img class="aiIcon" data-ai="lite" alt="" loading="lazy"><b>Sharakussonne Lite</b>: Sharakussonne का हल्का संस्करण। यह फ़ोन, टैबलेट और बिना WebGPU वाले कंप्यूटरों पर चलता है। यह कम चालों की जाँच करता है, इसलिए Sharakussonne से कमज़ोर है। Sharakussonne Lite के विरुद्ध खेलते समय Sharakussonne Lite सुझाव देता है।</p>
     <p><b>कोएदो-कुन</b>: साइट का अपना AI, जिसका रैखिक मूल्यांकन खुद से खेलकर सीखा गया (स्तर “मज़बूत” जैसा)। हल्का और तेज़ होने के कारण आम तौर पर यही सुझाव देता है (Sharakussonne के विरुद्ध खेलते समय या जीत की संभावना दिखाने के बाद Sharakussonne सुझाव देता है)।</p>
   </details>
   <div id="infoTabs" role="tablist">
@@ -720,7 +721,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <b>अगला खेल</b>
       <div class="nrow">
       <label>सीट<select id="nSeat"><option value="0">पहला (लाल)</option><option value="1">दूसरा (नीला)</option></select></label>
-      <label>AI की ताकत<img id="nLevelIcon" class="aiIcon" alt="" hidden><select id="nLevel"></select></label>
+      <label>AI की ताकत<img id="nLevelIcon" class="aiIcon" alt="" loading="lazy" hidden><select id="nLevel"></select></label>
       </div>
       <label class="chk"><input type="checkbox" id="nCoach"> शुरुआती मोड (AI हर चाल को आँकता है)</label>
       <div class="row"><button class="primary" id="btnNext">इन सेटिंग्स से शुरू करें</button><button type="button" id="btnNextMore" title="पूरी सेटिंग्स खोलें (टाइल क्रम का सीड आदि)">और सेटिंग्स</button></div>
@@ -1790,8 +1791,9 @@ function setAiIcon(img, ai) {
   img.hidden = !ICONS[ai];
   if (ICONS[ai] && img.getAttribute("src") !== ICONS[ai]) img.src = ICONS[ai];
 }
+// 強さの選択の横: Sharakussonneか Lite を選んでいるときだけ（ほかの強さの絵はプレイヤー欄だけ。開いたときに読み込むファイルを増やさない。docs/PERF.md）
 function syncLevelIcons() {
-  for (const sel of ["fLevel", "nLevel"]) setAiIcon($(sel + "Icon"), $(sel).value);
+  for (const sel of ["fLevel", "nLevel"]) { const lv = $(sel).value; setAiIcon($(sel + "Icon"), lv === "deep" || lv === "lite" ? lv : null); }
 }
 // 投了: 確認してから、この対局をAI जीताで終える（ここまでのचालेंは残り、खेल खत्मと同じく振り返り・再生・提供に使える）
 const resignDlg = $("resignDlg");
