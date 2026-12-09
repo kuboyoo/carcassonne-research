@@ -381,5 +381,16 @@
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Điểm là điểm tại lúc đầu hàng. Biên bản đến giờ vẫn được giữ.",
  "・投了": " · đầu hàng",
  "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "“tính cả bàn” = điểm nếu ván kết thúc lúc này",
- "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。シャラクソンヌLite と対局中は、おすすめの手もシャラクソンヌLite が出します。": "<b>Sharakussonne Lite</b>: phiên bản nhẹ của Sharakussonne. Nó chạy trên điện thoại, máy tính bảng và máy tính không có WebGPU. Nó xét ít phương án hơn nên yếu hơn Sharakussonne. Khi đấu với Sharakussonne Lite, Sharakussonne Lite sẽ đưa ra gợi ý."
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。シャラクソンヌLite と対局中は、おすすめの手もシャラクソンヌLite が出します。": "<b>Sharakussonne Lite</b>: phiên bản nhẹ của Sharakussonne. Nó chạy trên điện thoại, máy tính bảng và máy tính không có WebGPU. Nó xét ít phương án hơn nên yếu hơn Sharakussonne. Khi đấu với Sharakussonne Lite, Sharakussonne Lite sẽ đưa ra gợi ý.",
+ "BGA の対局を読み込む": "Tải ván BGA",
+ "BGA の対局を振り返る": "Nhìn lại một ván BGA",
+ "Board Game Arena で終わったカルカソンヌの対局（基本セット・2人）を読み込み、AIで一手ずつ振り返ります。BGA で先にタイルを置いた人が先手（赤）です。名前は読み込みません。": "Tải một ván Carcassonne đã kết thúc (bản cơ bản, 2 người) từ Board Game Arena và nhìn lại từng nước với AI. Người đặt mảnh đầu tiên trên BGA là Đi trước (đỏ). Tên người chơi không được tải.",
+ "下の「保存したファイルを選ぶ」で、そのファイルを選びます。": "Chọn tệp đó bằng nút “Chọn tệp đã lưu” bên dưới.",
+ "終局した対局だけ読み込めます。対局中にAIの助けを借りるのは BGA の規約で禁止されています。": "Chỉ tải được ván đã kết thúc. Nhờ AI giúp trong lúc chơi là bị cấm theo điều khoản của BGA.",
+ "保存したファイルを選ぶ": "Chọn tệp đã lưu",
+ "読み込めませんでした。基本セット・2人の、終わった対局の記録か確かめてください。": "Không tải được. Hãy kiểm tra đó là bản ghi của một ván cơ bản 2 người đã kết thúc.",
+ "終局していない対局です。終わった対局だけ読み込めます。": "Ván này chưa kết thúc. Chỉ tải được ván đã kết thúc.",
+ "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Điểm cuối trên BGA không khớp với điểm tính ở đây. Không tải được các ván dùng luật cánh đồng cũ hoặc tùy chọn tương tự.",
+ "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Mở trang phát lại của một ván đã kết thúc trên BGA và lưu thành tệp bằng nút “Save record” của tiện ích “BGA review”.",
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Nút “Review with AI” của tiện ích mở ván ngay trên trang này mà không cần lưu."
 }

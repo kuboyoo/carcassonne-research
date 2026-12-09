@@ -381,5 +381,16 @@
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Točke so stanje ob predaji. Dosedanji zapis ostane.",
  "・投了": " · predaja",
  "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "„s ploščo“ = točke, če bi se igra končala zdaj",
- "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。シャラクソンヌLite と対局中は、おすすめの手もシャラクソンヌLite が出します。": "<b>Sharakussonne Lite</b>: lažja različica Sharakussonna. Deluje na telefonih, tablicah in računalnikih brez WebGPU. Pregleda manj nadaljevanj, zato je šibkejša od Sharakussonna. Med igro proti Sharakussonne Lite predloge da Sharakussonne Lite."
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。シャラクソンヌLite と対局中は、おすすめの手もシャラクソンヌLite が出します。": "<b>Sharakussonne Lite</b>: lažja različica Sharakussonna. Deluje na telefonih, tablicah in računalnikih brez WebGPU. Pregleda manj nadaljevanj, zato je šibkejša od Sharakussonna. Med igro proti Sharakussonne Lite predloge da Sharakussonne Lite.",
+ "BGA の対局を読み込む": "Naloži igro z BGA",
+ "BGA の対局を振り返る": "Preglej igro z BGA",
+ "Board Game Arena で終わったカルカソンヌの対局（基本セット・2人）を読み込み、AIで一手ずつ振り返ります。BGA で先にタイルを置いた人が先手（赤）です。名前は読み込みません。": "Naložite končano igro Carcassonne (osnovna igra, 2 igralca) z Board Game Arena in jo z UI preglejte potezo za potezo. Kdor je na BGA položil prvo ploščico, je Prvi (rdeči). Imena se ne naložijo.",
+ "下の「保存したファイルを選ぶ」で、そのファイルを選びます。": "To datoteko izberite spodaj z gumbom »Izberi shranjeno datoteko«.",
+ "終局した対局だけ読み込めます。対局中にAIの助けを借りるのは BGA の規約で禁止されています。": "Naložiti je mogoče le končane igre. Pomoč UI med igro je po pogojih BGA prepovedana.",
+ "保存したファイルを選ぶ": "Izberi shranjeno datoteko",
+ "読み込めませんでした。基本セット・2人の、終わった対局の記録か確かめてください。": "Nalaganje ni uspelo. Preverite, ali je to zapis končane osnovne igre za 2 igralca.",
+ "終局していない対局です。終わった対局だけ読み込めます。": "Ta igra ni končana. Naložiti je mogoče le končane igre.",
+ "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Končne točke na BGA se ne ujemajo s tukaj preštetimi. Iger s starimi pravili travnikov ali podobnimi možnostmi ni mogoče naložiti.",
+ "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Na BGA odprite posnetek končane igre in ga shranite v datoteko z »Save record« razširitve »BGA review«.",
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Gumb »Review with AI« v razširitvi odpre igro na tej strani brez shranjevanja."
 }

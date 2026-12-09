@@ -159,6 +159,8 @@
   #result tr.sum td { font-weight:700; color:var(--ink); border-bottom:0; }
   #replayBar { border:2px solid var(--accent); border-radius:8px; padding:6px 8px; display:flex; flex-direction:column; gap:4px; }
   #replayBar[hidden] { display:none; }
+  /* BGA の対局の読み込みの窓 */
+  #bgaDlg { max-width:min(560px, calc(100vw - 24px)); box-sizing:border-box; }
   /* Wprowadzanie partii（BGA や盤で遊んだ対局を並べ直す）: Dobrana płytkaを選ぶ欄と、入力のAkcje */
   #editPick { border:2px solid var(--accent); border-radius:8px; padding:6px 8px; }
   #editPick[hidden], #editBar[hidden] { display:none; }
@@ -446,7 +448,7 @@
 // 名前・メールは聞かず、盤の外の個Człowiekの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"ea93546f"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"ff9430de"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -595,6 +597,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnOpenRec" type="button" hidden title="Odtwórz zakończoną partię lub zapisany plik ruch po ruchu">Odtwórz partię</button>
     <button id="btnEdit" type="button" hidden title="Odtworzyć ruch po ruchu partię rozegraną na BGA lub przy stole i zapytać SI">Wprowadź partię</button>
     <input id="recFile" type="file" accept=".json,application/json" hidden>
+    <input id="bgaFile" type="file" accept=".json,.html,.txt,application/json,text/plain,text/html" hidden>
   </div>
   <div id="replayBar" hidden>
     <div class="row">
@@ -745,9 +748,24 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <h3 style="margin-top:0">Odtwórz partię</h3>
     <p class="note">Partie niedawno zakończone w tej przeglądarce (od najnowszych). Dotknij jednej, aby odtworzyć ją ruch po ruchu.</p>
     <div id="recList"></div>
-    <div class="row" style="margin-top:10px"><button type="button" id="btnRecFile">Otwórz plik</button></div>
+    <div class="row" style="margin-top:10px"><button type="button" id="btnRecFile">Otwórz plik</button><button type="button" id="btnBga" hidden>Wczytaj partię z BGA</button></div>
     <p class="note" style="margin-top:12px">Partie innych graczy możesz odtworzyć na stronie <a href="research/games.html">Partie graczy</a>.</p>
     <div class="row" style="margin-top:14px;justify-content:flex-end"><button value="close">Zamknij</button></div>
+  </form>
+</dialog>
+<!-- BGA（Board Game Arena）の終わった対局の記録を読み込んでPrzejrzyj（web/bga_import.js、docs/BGA_IMPORT.md） -->
+<dialog id="bgaDlg" aria-labelledby="bgaHead">
+  <form method="dialog">
+    <h3 id="bgaHead" style="margin-top:0">Przejrzyj partię z BGA</h3>
+    <p class="note">Wczytaj zakończoną partię Carcassonne (gra podstawowa, 2 graczy) z Board Game Arena i przejrzyj ją ruch po ruchu z AI. Kto na BGA położył pierwszy kafelek, jest graczem Pierwszy (czerwony). Nazwy graczy nie są wczytywane.</p>
+    <ol class="note" style="padding-left:1.4em">
+      <li>Otwórz na BGA powtórkę zakończonej partii i zapisz ją do pliku przyciskiem „Save record” rozszerzenia „BGA review”.</li>
+      <li>Wybierz ten plik przyciskiem „Wybierz zapisany plik” poniżej.</li>
+    </ol>
+    <p class="note">Przycisk „Review with AI” w rozszerzeniu otwiera partię na tej stronie bez zapisywania.</p>
+    <p class="note">Można wczytać tylko zakończone partie. Korzystanie z pomocy AI w trakcie partii jest zabronione przez regulamin BGA.</p>
+    <p class="note" id="bgaErr" role="alert" hidden></p>
+    <div class="row" style="margin-top:14px;justify-content:flex-end"><button type="button" id="bgaPick" class="primary">Wybierz zapisany plik</button><button value="close">Zamknij</button></div>
   </form>
 </dialog>
 <!-- 投了の確認（押し間違いで対局を終えないように、「Graj dalej」を選んだ状態で開く） -->
@@ -2815,6 +2833,42 @@ $("edClose").onclick = async () => {
   else { G = null; $("editPick").hidden = $("editBar").hidden = $("result").hidden = true; document.body.classList.remove("editing"); setHint("Naciśnij „Nowa partia”"); draw(); $("btnNew").click(); }
 };
 $("btnRecFile").onclick = () => { $("recDlg").close(); $("recFile").click(); };
+// ---------- BGA の対局の読み込み（web/bga_import.js。使うときだけ読み込む）----------
+// Koniec partiiした基本セット・2Człowiekの対局だけ開く（途中の局面は開かない。カンニング対策、2026-12 satou）。名前はRuchyに入れない
+const BGA_PUBLIC = false;  // 本物の BGA の記録で読み方を確かめるまで入口を出さない
+// 読めなかった理由（bga_import.js の code）。拡張・3Człowiek以上・記録の形の違い・読めない手は、まとめて format の文
+const BGA_ERR = {
+  format: "Nie udało się wczytać. Sprawdź, czy to zapis zakończonej partii podstawowej dla 2 graczy.",
+  unfinished: "Ta partia nie jest zakończona. Można wczytać tylko zakończone partie.",
+  score: "Końcowe wyniki z BGA nie zgadzają się z policzonymi tutaj. Partii ze starymi zasadami łąk lub podobnymi opcjami nie można wczytać.",
+};
+let bgaConv = null;
+async function bgaRecord(json) {
+  if (!window.BgaImport) await new Promise((ok, ng) => { const sc = document.createElement("script"); sc.src = "bga_import.js"; sc.onload = ok; sc.onerror = ng; document.head.appendChild(sc); });
+  if (!bgaConv) bgaConv = BgaImport.makeConverter(Carcassonne, new Carcassonne.Engine(PLAY_DATA.tables), PLAY_DATA.tiles);
+  return bgaConv.convert(json).rec;
+}
+function bgaMessage(err) { return (err && BGA_ERR[err.code]) || BGA_ERR.format; }
+// 保存したページ（JSON の文字だけのことも、ブラウザが HTML で包んだこともある）から JSON を取り出す
+function bgaParse(text) {
+  try { return JSON.parse(text); } catch (e) { /* 下で探す */ }
+  const i = text.indexOf("{"), j = text.lastIndexOf("}");
+  if (i < 0 || j < i) throw Object.assign(new Error("bga:format"), {code: "format"});
+  return JSON.parse(text.slice(i, j + 1).replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&"));
+}
+async function bgaOpen(json) {
+  const rec = await bgaRecord(json);
+  if ($("bgaDlg").open) $("bgaDlg").close();
+  await replayOpen(rec, 0);
+}
+$("btnBga").onclick = () => { $("recDlg").close(); $("bgaErr").hidden = true; $("bgaDlg").showModal(); };
+$("bgaPick").onclick = () => $("bgaFile").click();
+$("bgaFile").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = "";
+  if (!f) return;
+  try { await bgaOpen(bgaParse(await f.text())); }
+  catch (err) { $("bgaErr").textContent = bgaMessage(err); $("bgaErr").hidden = false; if (!$("bgaDlg").open) $("bgaDlg").showModal(); }
+};
 $("rpLink").onclick = e => replayRec && copyReplayLink(replayRec, e.target);
 // Zagraj tym samym stosem co odtwarzana partia（2026-12 satou「過去のRuchyやPartie graczyから、同じ山札で対戦できるといい」）。
 // 「Nowa partia」の窓を、同じ山札にチェックを入れ、RuchyのCzłowiekと同じMiejsce・同じ強さで開く（Miejsceは入れ替えてもよい）
@@ -2836,13 +2890,24 @@ $("rpClose").onclick = async () => {
 $("recFile").onchange = async e => {
   const f = e.target.files[0]; e.target.value = "";
   if (!f) return;
-  try { await replayOpen(JSON.parse(await f.text()), 0); } catch (err) { alert("Nie udało się odczytać zapisu partii: " + err.message); }
+  try {
+    const json = JSON.parse(await f.text());
+    // BGA の記録（このページのRuchyの形でない）なら、BGA の読み込みで開く
+    if (BGA_PUBLIC && json && !Array.isArray(json.deck)) { try { await bgaOpen(json); } catch (err) { alert(bgaMessage(err)); } return; }
+    await replayOpen(json, 0);
+  } catch (err) { alert("Nie udało się odczytać zapisu partii: " + err.message); }
 };
 // play.html#replay=3（送ってもらった対局の3局目）、#replay=3&ply=20 で20手目から、#rec=…（再生リンク。#rec=…&ply=20 も可）
 async function openFromHash() {
   if (!window.LOCAL_API) return false;
   const m = location.hash.match(/replay=(\d+)(?:&ply=(\d+))?/), r = location.hash.match(/rec=([A-Za-z0-9_-]+)/);
   const k = location.hash.match(/[#&]ply=(\d+)/);  // #rec=…&ply=20 も20手目から
+  const bg = location.hash.match(/[#&]bga=([A-Za-z0-9_-]+)/);
+  if (bg && BGA_PUBLIC) {  // 拡張（extension/bga/）が BGA の終わった対局のページから開く
+    try { await bgaOpen(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(bg[1].replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0))))); clearHash(); }
+    catch (err) { alert(bgaMessage(err)); return false; }
+    return !!(G && G.replay);
+  }
   if (!m && !r) return false;
   try {
     let rec;
@@ -2890,6 +2955,7 @@ async function init() {
   // 見せ方だけの設定なので、対局の途中でもすぐ切り替える
   $("fPre").addEventListener("change", () => { predraw = $("fPre").checked; store.set("cc_predraw", predraw ? "1" : "0"); if (G) refresh(); });
   $("fName").value = store.get("cc_name") || "";
+  $("btnBga").hidden = !window.LOCAL_API || !BGA_PUBLIC;
   $("btnOpenRec").hidden = !window.LOCAL_API; $("btnEdit").hidden = !window.LOCAL_API || !EDIT_PUBLIC;
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
   if (await openFromHash()) return;

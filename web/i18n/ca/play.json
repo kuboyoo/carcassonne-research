@@ -381,5 +381,16 @@
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Els punts són els del moment de la rendició. Es conserva la partida fins aquí.",
  "・投了": " · rendició",
  "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "«amb tauler» = punts si la partida acabés ara",
- "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。シャラクソンヌLite と対局中は、おすすめの手もシャラクソンヌLite が出します。": "<b>Sharakussonne Lite</b>: una versió lleugera de Sharakussonne. Funciona en mòbils, tauletes i ordinadors sense WebGPU. Examina menys continuacions i, per tant, és més feble que Sharakussonne. Mentre jugues contra Sharakussonne Lite, els suggeriments els dona Sharakussonne Lite."
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。シャラクソンヌLite と対局中は、おすすめの手もシャラクソンヌLite が出します。": "<b>Sharakussonne Lite</b>: una versió lleugera de Sharakussonne. Funciona en mòbils, tauletes i ordinadors sense WebGPU. Examina menys continuacions i, per tant, és més feble que Sharakussonne. Mentre jugues contra Sharakussonne Lite, els suggeriments els dona Sharakussonne Lite.",
+ "BGA の対局を読み込む": "Carrega una partida de BGA",
+ "BGA の対局を振り返る": "Revisa una partida de BGA",
+ "Board Game Arena で終わったカルカソンヌの対局（基本セット・2人）を読み込み、AIで一手ずつ振り返ります。BGA で先にタイルを置いた人が先手（赤）です。名前は読み込みません。": "Carrega una partida de Carcassonne acabada (joc bàsic, 2 jugadors) de Board Game Arena i revisa-la jugada a jugada amb la IA. Qui va col·locar la primera peça a BGA és Primer (vermell). Els noms no es carreguen.",
+ "下の「保存したファイルを選ぶ」で、そのファイルを選びます。": "Tria aquest fitxer amb «Tria el fitxer desat» a sota.",
+ "終局した対局だけ読み込めます。対局中にAIの助けを借りるのは BGA の規約で禁止されています。": "Només es poden carregar partides acabades. Fer-se ajudar per una IA durant la partida està prohibit per les condicions de BGA.",
+ "保存したファイルを選ぶ": "Tria el fitxer desat",
+ "読み込めませんでした。基本セット・2人の、終わった対局の記録か確かめてください。": "No s’ha pogut carregar. Comprova que sigui el registre d’una partida acabada del joc bàsic a 2 jugadors.",
+ "終局していない対局です。終わった対局だけ読み込めます。": "Aquesta partida no ha acabat. Només es poden carregar partides acabades.",
+ "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Les puntuacions finals de BGA no coincideixen amb les comptades aquí. No es poden carregar partides amb les regles antigues dels camps o opcions semblants.",
+ "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Obre a BGA la pàgina de repetició d’una partida acabada i desa-la en un fitxer amb «Save record» de l’extensió «BGA review».",
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Amb «Review with AI» de l’extensió, la partida s’obre en aquesta pàgina sense desar-la."
 }

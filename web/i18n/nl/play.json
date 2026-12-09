@@ -381,5 +381,16 @@
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "De punten zijn de stand bij het opgeven. De partij tot nu toe blijft bewaard.",
  "・投了": " · opgegeven",
  "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "„incl. bord” = punten als het spel nu zou eindigen",
- "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。シャラクソンヌLite と対局中は、おすすめの手もシャラクソンヌLite が出します。": "<b>Sharakussonne Lite</b>: een lichtere versie van Sharakussonne. Ze werkt op telefoons, tablets en computers zonder WebGPU. Ze bekijkt minder vervolgen en is daardoor zwakker dan Sharakussonne. Als je tegen Sharakussonne Lite speelt, geeft Sharakussonne Lite de voorstellen."
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。シャラクソンヌLite と対局中は、おすすめの手もシャラクソンヌLite が出します。": "<b>Sharakussonne Lite</b>: een lichtere versie van Sharakussonne. Ze werkt op telefoons, tablets en computers zonder WebGPU. Ze bekijkt minder vervolgen en is daardoor zwakker dan Sharakussonne. Als je tegen Sharakussonne Lite speelt, geeft Sharakussonne Lite de voorstellen.",
+ "BGA の対局を読み込む": "BGA-partij laden",
+ "BGA の対局を振り返る": "Een BGA-partij terugkijken",
+ "Board Game Arena で終わったカルカソンヌの対局（基本セット・2人）を読み込み、AIで一手ずつ振り返ります。BGA で先にタイルを置いた人が先手（赤）です。名前は読み込みません。": "Laad een afgelopen Carcassonne-partij (basisspel, 2 spelers) van Board Game Arena en bekijk hem zet voor zet met de AI. Wie op BGA de eerste tegel legde, is Eerste (rood). Namen worden niet geladen.",
+ "下の「保存したファイルを選ぶ」で、そのファイルを選びます。": "Kies dat bestand hieronder met ‘Opgeslagen bestand kiezen’.",
+ "終局した対局だけ読み込めます。対局中にAIの助けを借りるのは BGA の規約で禁止されています。": "Alleen afgelopen partijen kunnen worden geladen. Hulp van een AI tijdens een partij is volgens de voorwaarden van BGA verboden.",
+ "保存したファイルを選ぶ": "Opgeslagen bestand kiezen",
+ "読み込めませんでした。基本セット・2人の、終わった対局の記録か確かめてください。": "Laden mislukt. Controleer of het de registratie is van een afgelopen basisspel met 2 spelers.",
+ "終局していない対局です。終わった対局だけ読み込めます。": "Deze partij is niet afgelopen. Alleen afgelopen partijen kunnen worden geladen.",
+ "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "De eindscores op BGA komen niet overeen met de hier getelde scores. Partijen met oude weideregels of vergelijkbare opties kunnen niet worden geladen.",
+ "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Open op BGA de herhaling van een afgelopen partij en sla die op in een bestand met ‘Save record’ van de extensie ‘BGA review’.",
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Met ‘Review with AI’ in de extensie opent de partij zonder opslaan op deze pagina."
 }

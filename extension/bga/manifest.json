@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Carcassonne BGA review (Koedo)",
+  "short_name": "BGA review",
+  "version": "0.1.0",
+  "description": "Adds a button to finished Carcassonne games on Board Game Arena that opens the game in the Carcassonne AI review page. Does nothing on games in progress.",
+  "minimum_chrome_version": "102",
+  "content_scripts": [
+    {
+      "matches": ["https://boardgamearena.com/gamereview*", "https://*.boardgamearena.com/gamereview*"],
+      "js": ["bga_import.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

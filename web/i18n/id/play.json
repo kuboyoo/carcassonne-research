@@ -381,5 +381,16 @@
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Skor adalah skor saat menyerah. Catatan sejauh ini tetap disimpan.",
  "・投了": " · menyerah",
  "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "“dgn papan” = poin jika permainan berakhir sekarang",
- "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。シャラクソンヌLite と対局中は、おすすめの手もシャラクソンヌLite が出します。": "<b>Sharakussonne Lite</b>: versi ringan dari Sharakussonne. Berjalan di ponsel, tablet, dan komputer tanpa WebGPU. Ia memeriksa lebih sedikit kelanjutan sehingga lebih lemah daripada Sharakussonne. Saat melawan Sharakussonne Lite, Sharakussonne Lite yang memberi saran."
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。シャラクソンヌLite と対局中は、おすすめの手もシャラクソンヌLite が出します。": "<b>Sharakussonne Lite</b>: versi ringan dari Sharakussonne. Berjalan di ponsel, tablet, dan komputer tanpa WebGPU. Ia memeriksa lebih sedikit kelanjutan sehingga lebih lemah daripada Sharakussonne. Saat melawan Sharakussonne Lite, Sharakussonne Lite yang memberi saran.",
+ "BGA の対局を読み込む": "Muat permainan BGA",
+ "BGA の対局を振り返る": "Tinjau permainan BGA",
+ "Board Game Arena で終わったカルカソンヌの対局（基本セット・2人）を読み込み、AIで一手ずつ振り返ります。BGA で先にタイルを置いた人が先手（赤）です。名前は読み込みません。": "Muat permainan Carcassonne yang sudah selesai (permainan dasar, 2 pemain) dari Board Game Arena lalu tinjau langkah demi langkah dengan AI. Yang menaruh ubin pertama di BGA adalah Pertama (merah). Nama tidak dimuat.",
+ "下の「保存したファイルを選ぶ」で、そのファイルを選びます。": "Pilih berkas itu dengan “Pilih berkas yang disimpan” di bawah.",
+ "終局した対局だけ読み込めます。対局中にAIの助けを借りるのは BGA の規約で禁止されています。": "Hanya permainan yang sudah selesai yang bisa dimuat. Meminta bantuan AI saat bermain dilarang oleh ketentuan BGA.",
+ "保存したファイルを選ぶ": "Pilih berkas yang disimpan",
+ "読み込めませんでした。基本セット・2人の、終わった対局の記録か確かめてください。": "Gagal dimuat. Periksa bahwa ini catatan permainan dasar 2 pemain yang sudah selesai.",
+ "終局していない対局です。終わった対局だけ読み込めます。": "Permainan ini belum selesai. Hanya permainan yang sudah selesai yang bisa dimuat.",
+ "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Skor akhir di BGA tidak cocok dengan skor yang dihitung di sini. Permainan dengan aturan padang lama atau opsi serupa tidak bisa dimuat.",
+ "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Buka halaman putar ulang permainan yang sudah selesai di BGA, lalu simpan ke berkas dengan “Save record” dari ekstensi “BGA review”.",
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Tombol “Review with AI” di ekstensi membuka permainan di halaman ini tanpa menyimpan."
 }

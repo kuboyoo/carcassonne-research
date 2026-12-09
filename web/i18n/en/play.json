@@ -381,5 +381,16 @@
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "The scores are those at the moment of resignation. The record so far is kept.",
  "・投了": " · resigned",
  "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "“incl. board” = points if the game ended now, also counting unfinished cities, roads, monasteries and fields on the board (bold = points already scored)",
- "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。シャラクソンヌLite と対局中は、おすすめの手もシャラクソンヌLite が出します。": "<b>Sharakussonne Lite</b>: a lighter version of Sharakussonne. It runs on phones, tablets and computers without WebGPU. It looks at fewer continuations, so it is weaker than Sharakussonne. While you play Sharakussonne Lite, Sharakussonne Lite gives the suggestions."
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。シャラクソンヌLite と対局中は、おすすめの手もシャラクソンヌLite が出します。": "<b>Sharakussonne Lite</b>: a lighter version of Sharakussonne. It runs on phones, tablets and computers without WebGPU. It looks at fewer continuations, so it is weaker than Sharakussonne. While you play Sharakussonne Lite, Sharakussonne Lite gives the suggestions.",
+ "BGA の対局を読み込む": "Load a BGA game",
+ "BGA の対局を振り返る": "Review a BGA game",
+ "Board Game Arena で終わったカルカソンヌの対局（基本セット・2人）を読み込み、AIで一手ずつ振り返ります。BGA で先にタイルを置いた人が先手（赤）です。名前は読み込みません。": "Load a finished Carcassonne game (base game, 2 players) from Board Game Arena and review it move by move with the AI. The player who placed the first tile on BGA is First (red). Player names are not loaded.",
+ "下の「保存したファイルを選ぶ」で、そのファイルを選びます。": "Pick that file with “Choose the saved file” below.",
+ "終局した対局だけ読み込めます。対局中にAIの助けを借りるのは BGA の規約で禁止されています。": "Only finished games can be loaded. Getting help from an AI during a game is against BGA's terms.",
+ "保存したファイルを選ぶ": "Choose the saved file",
+ "読み込めませんでした。基本セット・2人の、終わった対局の記録か確かめてください。": "Could not load this file. Check that it is the record of a finished 2-player base-game.",
+ "終局していない対局です。終わった対局だけ読み込めます。": "This game is not finished. Only finished games can be loaded.",
+ "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "The final scores on BGA do not match the scores counted here. Games played with old field rules or similar options cannot be loaded.",
+ "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Open the replay page of a finished game on BGA and save it to a file with “Save record” in the “BGA review” extension.",
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Pressing “Review with AI” in the extension opens the game on this page without saving."
 }

@@ -381,5 +381,16 @@
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Punkty to stan w chwili poddania. Dotychczasowy zapis zostaje zachowany.",
  "・投了": " · poddanie",
  "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "„z planszą” = punkty, gdyby gra skończyła się teraz",
- "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。シャラクソンヌLite と対局中は、おすすめの手もシャラクソンヌLite が出します。": "<b>Sharakussonne Lite</b>: lżejsza wersja Sharakussonne. Działa na telefonach, tabletach i komputerach bez WebGPU. Sprawdza mniej wariantów, więc jest słabsza od Sharakussonne. Podczas gry z Sharakussonne Lite propozycje podaje Sharakussonne Lite."
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。シャラクソンヌLite と対局中は、おすすめの手もシャラクソンヌLite が出します。": "<b>Sharakussonne Lite</b>: lżejsza wersja Sharakussonne. Działa na telefonach, tabletach i komputerach bez WebGPU. Sprawdza mniej wariantów, więc jest słabsza od Sharakussonne. Podczas gry z Sharakussonne Lite propozycje podaje Sharakussonne Lite.",
+ "BGA の対局を読み込む": "Wczytaj partię z BGA",
+ "BGA の対局を振り返る": "Przejrzyj partię z BGA",
+ "Board Game Arena で終わったカルカソンヌの対局（基本セット・2人）を読み込み、AIで一手ずつ振り返ります。BGA で先にタイルを置いた人が先手（赤）です。名前は読み込みません。": "Wczytaj zakończoną partię Carcassonne (gra podstawowa, 2 graczy) z Board Game Arena i przejrzyj ją ruch po ruchu z AI. Kto na BGA położył pierwszy kafelek, jest graczem Pierwszy (czerwony). Nazwy graczy nie są wczytywane.",
+ "下の「保存したファイルを選ぶ」で、そのファイルを選びます。": "Wybierz ten plik przyciskiem „Wybierz zapisany plik” poniżej.",
+ "終局した対局だけ読み込めます。対局中にAIの助けを借りるのは BGA の規約で禁止されています。": "Można wczytać tylko zakończone partie. Korzystanie z pomocy AI w trakcie partii jest zabronione przez regulamin BGA.",
+ "保存したファイルを選ぶ": "Wybierz zapisany plik",
+ "読み込めませんでした。基本セット・2人の、終わった対局の記録か確かめてください。": "Nie udało się wczytać. Sprawdź, czy to zapis zakończonej partii podstawowej dla 2 graczy.",
+ "終局していない対局です。終わった対局だけ読み込めます。": "Ta partia nie jest zakończona. Można wczytać tylko zakończone partie.",
+ "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Końcowe wyniki z BGA nie zgadzają się z policzonymi tutaj. Partii ze starymi zasadami łąk lub podobnymi opcjami nie można wczytać.",
+ "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Otwórz na BGA powtórkę zakończonej partii i zapisz ją do pliku przyciskiem „Save record” rozszerzenia „BGA review”.",
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Przycisk „Review with AI” w rozszerzeniu otwiera partię na tej stronie bez zapisywania."
 }

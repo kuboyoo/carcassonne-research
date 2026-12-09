@@ -159,6 +159,8 @@
   #result tr.sum td { font-weight:700; color:var(--ink); border-bottom:0; }
   #replayBar { border:2px solid var(--accent); border-radius:8px; padding:6px 8px; display:flex; flex-direction:column; gap:4px; }
   #replayBar[hidden] { display:none; }
+  /* BGA の対局の読み込みの窓 */
+  #bgaDlg { max-width:min(560px, calc(100vw - 24px)); box-sizing:border-box; }
   /* 対局の入力（BGA や盤で遊んだ対局を並べ直す）: 引いたタイルを選ぶ欄と、入力の操作 */
   #editPick { border:2px solid var(--accent); border-radius:8px; padding:6px 8px; }
   #editPick[hidden], #editBar[hidden] { display:none; }
@@ -579,6 +581,7 @@
     <button id="btnOpenRec" type="button" hidden title="終わった対局や保存した棋譜を、一手ずつ再生する">棋譜を再生</button>
     <button id="btnEdit" type="button" hidden title="BGAや盤で遊んだ対局を一手ずつ並べ直して、AIに聞く">対局を入力</button>
     <input id="recFile" type="file" accept=".json,application/json" hidden>
+    <input id="bgaFile" type="file" accept=".json,.html,.txt,application/json,text/plain,text/html" hidden>
   </div>
   <div id="replayBar" hidden>
     <div class="row">
@@ -729,9 +732,24 @@
     <h3 style="margin-top:0">棋譜を再生</h3>
     <p class="note">このブラウザで最近終わった対局（新しい順）。押すと一手ずつ再生できます。</p>
     <div id="recList"></div>
-    <div class="row" style="margin-top:10px"><button type="button" id="btnRecFile">ファイルから開く</button></div>
+    <div class="row" style="margin-top:10px"><button type="button" id="btnRecFile">ファイルから開く</button><button type="button" id="btnBga" hidden>BGA の対局を読み込む</button></div>
     <p class="note" style="margin-top:12px">ほかの人の対局は <a href="games.html">みんなの対局</a> のページから再生できます。</p>
     <div class="row" style="margin-top:14px;justify-content:flex-end"><button value="close">閉じる</button></div>
+  </form>
+</dialog>
+<!-- BGA（Board Game Arena）の終わった対局の記録を読み込んで振り返る（web/bga_import.js、docs/BGA_IMPORT.md） -->
+<dialog id="bgaDlg" aria-labelledby="bgaHead">
+  <form method="dialog">
+    <h3 id="bgaHead" style="margin-top:0">BGA の対局を振り返る</h3>
+    <p class="note">Board Game Arena で終わったカルカソンヌの対局（基本セット・2人）を読み込み、AIで一手ずつ振り返ります。BGA で先にタイルを置いた人が先手（赤）です。名前は読み込みません。</p>
+    <ol class="note" style="padding-left:1.4em">
+      <li>BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。</li>
+      <li>下の「保存したファイルを選ぶ」で、そのファイルを選びます。</li>
+    </ol>
+    <p class="note">拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。</p>
+    <p class="note">終局した対局だけ読み込めます。対局中にAIの助けを借りるのは BGA の規約で禁止されています。</p>
+    <p class="note" id="bgaErr" role="alert" hidden></p>
+    <div class="row" style="margin-top:14px;justify-content:flex-end"><button type="button" id="bgaPick" class="primary">保存したファイルを選ぶ</button><button value="close">閉じる</button></div>
   </form>
 </dialog>
 <!-- 投了の確認（押し間違いで対局を終えないように、「続ける」を選んだ状態で開く） -->
@@ -2795,6 +2813,42 @@ $("edClose").onclick = async () => {
   else { G = null; $("editPick").hidden = $("editBar").hidden = $("result").hidden = true; document.body.classList.remove("editing"); setHint("「新しい対局」を押してください"); draw(); $("btnNew").click(); }
 };
 $("btnRecFile").onclick = () => { $("recDlg").close(); $("recFile").click(); };
+// ---------- BGA の対局の読み込み（web/bga_import.js。使うときだけ読み込む）----------
+// 終局した基本セット・2人の対局だけ開く（途中の局面は開かない。カンニング対策、2026-12 satou）。名前は棋譜に入れない
+const BGA_PUBLIC = false;  // 本物の BGA の記録で読み方を確かめるまで入口を出さない
+// 読めなかった理由（bga_import.js の code）。拡張・3人以上・記録の形の違い・読めない手は、まとめて format の文
+const BGA_ERR = {
+  format: "読み込めませんでした。基本セット・2人の、終わった対局の記録か確かめてください。",
+  unfinished: "終局していない対局です。終わった対局だけ読み込めます。",
+  score: "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。",
+};
+let bgaConv = null;
+async function bgaRecord(json) {
+  if (!window.BgaImport) await new Promise((ok, ng) => { const sc = document.createElement("script"); sc.src = "bga_import.js"; sc.onload = ok; sc.onerror = ng; document.head.appendChild(sc); });
+  if (!bgaConv) bgaConv = BgaImport.makeConverter(Carcassonne, new Carcassonne.Engine(PLAY_DATA.tables), PLAY_DATA.tiles);
+  return bgaConv.convert(json).rec;
+}
+function bgaMessage(err) { return (err && BGA_ERR[err.code]) || BGA_ERR.format; }
+// 保存したページ（JSON の文字だけのことも、ブラウザが HTML で包んだこともある）から JSON を取り出す
+function bgaParse(text) {
+  try { return JSON.parse(text); } catch (e) { /* 下で探す */ }
+  const i = text.indexOf("{"), j = text.lastIndexOf("}");
+  if (i < 0 || j < i) throw Object.assign(new Error("bga:format"), {code: "format"});
+  return JSON.parse(text.slice(i, j + 1).replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&"));
+}
+async function bgaOpen(json) {
+  const rec = await bgaRecord(json);
+  if ($("bgaDlg").open) $("bgaDlg").close();
+  await replayOpen(rec, 0);
+}
+$("btnBga").onclick = () => { $("recDlg").close(); $("bgaErr").hidden = true; $("bgaDlg").showModal(); };
+$("bgaPick").onclick = () => $("bgaFile").click();
+$("bgaFile").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = "";
+  if (!f) return;
+  try { await bgaOpen(bgaParse(await f.text())); }
+  catch (err) { $("bgaErr").textContent = bgaMessage(err); $("bgaErr").hidden = false; if (!$("bgaDlg").open) $("bgaDlg").showModal(); }
+};
 $("rpLink").onclick = e => replayRec && copyReplayLink(replayRec, e.target);
 // 再生中の棋譜と同じ山札で対局する（2026-12 satou「過去の棋譜やみんなの対局から、同じ山札で対戦できるといい」）。
 // 「新しい対局」の窓を、同じ山札にチェックを入れ、棋譜の人と同じ席・同じ強さで開く（席は入れ替えてもよい）
@@ -2816,13 +2870,24 @@ $("rpClose").onclick = async () => {
 $("recFile").onchange = async e => {
   const f = e.target.files[0]; e.target.value = "";
   if (!f) return;
-  try { await replayOpen(JSON.parse(await f.text()), 0); } catch (err) { alert("棋譜を読めませんでした: " + err.message); }
+  try {
+    const json = JSON.parse(await f.text());
+    // BGA の記録（このページの棋譜の形でない）なら、BGA の読み込みで開く
+    if (BGA_PUBLIC && json && !Array.isArray(json.deck)) { try { await bgaOpen(json); } catch (err) { alert(bgaMessage(err)); } return; }
+    await replayOpen(json, 0);
+  } catch (err) { alert("棋譜を読めませんでした: " + err.message); }
 };
 // play.html#replay=3（送ってもらった対局の3局目）、#replay=3&ply=20 で20手目から、#rec=…（再生リンク。#rec=…&ply=20 も可）
 async function openFromHash() {
   if (!window.LOCAL_API) return false;
   const m = location.hash.match(/replay=(\d+)(?:&ply=(\d+))?/), r = location.hash.match(/rec=([A-Za-z0-9_-]+)/);
   const k = location.hash.match(/[#&]ply=(\d+)/);  // #rec=…&ply=20 も20手目から
+  const bg = location.hash.match(/[#&]bga=([A-Za-z0-9_-]+)/);
+  if (bg && BGA_PUBLIC) {  // 拡張（extension/bga/）が BGA の終わった対局のページから開く
+    try { await bgaOpen(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(bg[1].replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0))))); clearHash(); }
+    catch (err) { alert(bgaMessage(err)); return false; }
+    return !!(G && G.replay);
+  }
   if (!m && !r) return false;
   try {
     let rec;
@@ -2870,6 +2935,7 @@ async function init() {
   // 見せ方だけの設定なので、対局の途中でもすぐ切り替える
   $("fPre").addEventListener("change", () => { predraw = $("fPre").checked; store.set("cc_predraw", predraw ? "1" : "0"); if (G) refresh(); });
   $("fName").value = store.get("cc_name") || "";
+  $("btnBga").hidden = !window.LOCAL_API || !BGA_PUBLIC;
   $("btnOpenRec").hidden = !window.LOCAL_API; $("btnEdit").hidden = !window.LOCAL_API || !EDIT_PUBLIC;
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
   if (await openFromHash()) return;

@@ -381,5 +381,16 @@
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Body odpovídají stavu v okamžiku vzdání. Dosavadní záznam zůstane.",
  "・投了": " · vzdáno",
  "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "„s deskou“ = body, kdyby hra skončila teď",
- "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。シャラクソンヌLite と対局中は、おすすめの手もシャラクソンヌLite が出します。": "<b>Sharakussonne Lite</b>: odlehčená verze Sharakussonne. Běží na telefonech, tabletech a počítačích bez WebGPU. Prověřuje méně pokračování, a je proto slabší než Sharakussonne. Při hře proti Sharakussonne Lite dává doporučení Sharakussonne Lite."
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。シャラクソンヌLite と対局中は、おすすめの手もシャラクソンヌLite が出します。": "<b>Sharakussonne Lite</b>: odlehčená verze Sharakussonne. Běží na telefonech, tabletech a počítačích bez WebGPU. Prověřuje méně pokračování, a je proto slabší než Sharakussonne. Při hře proti Sharakussonne Lite dává doporučení Sharakussonne Lite.",
+ "BGA の対局を読み込む": "Načíst hru z BGA",
+ "BGA の対局を振り返る": "Rozebrat hru z BGA",
+ "Board Game Arena で終わったカルカソンヌの対局（基本セット・2人）を読み込み、AIで一手ずつ振り返ります。BGA で先にタイルを置いた人が先手（赤）です。名前は読み込みません。": "Načtěte dohranou hru Carcassonne (základní hra, 2 hráči) z Board Game Arena a projděte ji tah po tahu s AI. Kdo na BGA položil první kartičku, je Začínající (červený). Jména se nenačítají.",
+ "下の「保存したファイルを選ぶ」で、そのファイルを選びます。": "Tento soubor vyberte níže tlačítkem „Vybrat uložený soubor“.",
+ "終局した対局だけ読み込めます。対局中にAIの助けを借りるのは BGA の規約で禁止されています。": "Načíst lze jen dohrané hry. Pomoc AI během hry je podle podmínek BGA zakázána.",
+ "保存したファイルを選ぶ": "Vybrat uložený soubor",
+ "読み込めませんでした。基本セット・2人の、終わった対局の記録か確かめてください。": "Načtení se nezdařilo. Zkontrolujte, že jde o záznam dohrané základní hry pro 2 hráče.",
+ "終局していない対局です。終わった対局だけ読み込めます。": "Tato hra není dohraná. Načíst lze jen dohrané hry.",
+ "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Konečné skóre na BGA nesouhlasí se skóre spočítaným zde. Hry se starými pravidly luk nebo podobnými volbami načíst nelze.",
+ "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Na BGA otevřete záznam dohrané hry a uložte ho do souboru tlačítkem „Save record“ rozšíření „BGA review“.",
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Tlačítko „Review with AI“ v rozšíření otevře hru na této stránce bez ukládání."
 }

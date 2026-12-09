@@ -381,5 +381,16 @@
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Punkti ir padošanās brīža stāvoklis. Līdzšinējais ieraksts saglabājas.",
  "・投了": " · padošanās",
  "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "„ar galdu” = punkti, ja spēle beigtos tagad",
- "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。シャラクソンヌLite と対局中は、おすすめの手もシャラクソンヌLite が出します。": "<b>Sharakussonne Lite</b>: vieglāka Sharakussonne versija. Tā darbojas tālruņos, planšetdatoros un datoros bez WebGPU. Tā aplūko mazāk turpinājumu, tāpēc ir vājāka par Sharakussonne. Spēlējot pret Sharakussonne Lite, ieteikumus sniedz Sharakussonne Lite."
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。シャラクソンヌLite と対局中は、おすすめの手もシャラクソンヌLite が出します。": "<b>Sharakussonne Lite</b>: vieglāka Sharakussonne versija. Tā darbojas tālruņos, planšetdatoros un datoros bez WebGPU. Tā aplūko mazāk turpinājumu, tāpēc ir vājāka par Sharakussonne. Spēlējot pret Sharakussonne Lite, ieteikumus sniedz Sharakussonne Lite.",
+ "BGA の対局を読み込む": "Ielādēt BGA spēli",
+ "BGA の対局を振り返る": "Pārskatīt BGA spēli",
+ "Board Game Arena で終わったカルカソンヌの対局（基本セット・2人）を読み込み、AIで一手ずつ振り返ります。BGA で先にタイルを置いた人が先手（赤）です。名前は読み込みません。": "Ielādējiet pabeigtu Carcassonne spēli (pamatspēle, 2 spēlētāji) no Board Game Arena un pārskatiet to gājienu pa gājienam ar MI. Kurš BGA nolika pirmo flīzi, tas ir Pirmais (sarkanais). Vārdi netiek ielādēti.",
+ "下の「保存したファイルを選ぶ」で、そのファイルを選びます。": "Izvēlieties šo failu ar pogu “Izvēlēties saglabāto failu” zemāk.",
+ "終局した対局だけ読み込めます。対局中にAIの助けを借りるのは BGA の規約で禁止されています。": "Ielādēt var tikai pabeigtas spēles. MI palīdzība spēles laikā ir aizliegta BGA noteikumos.",
+ "保存したファイルを選ぶ": "Izvēlēties saglabāto failu",
+ "読み込めませんでした。基本セット・2人の、終わった対局の記録か確かめてください。": "Neizdevās ielādēt. Pārbaudiet, vai tas ir pabeigtas 2 spēlētāju pamatspēles ieraksts.",
+ "終局していない対局です。終わった対局だけ読み込めます。": "Šī spēle nav pabeigta. Ielādēt var tikai pabeigtas spēles.",
+ "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Gala punkti BGA nesakrīt ar šeit saskaitītajiem. Spēles ar vecajiem pļavu noteikumiem vai līdzīgām iespējām nevar ielādēt.",
+ "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Atveriet BGA pabeigtas spēles atkārtojumu un saglabājiet to failā ar paplašinājuma “BGA review” pogu “Save record”.",
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Paplašinājuma poga “Review with AI” atver spēli šajā lapā bez saglabāšanas."
 }

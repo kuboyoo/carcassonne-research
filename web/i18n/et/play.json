@@ -381,5 +381,16 @@
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Punktid on alistumise hetke seis. Seniste käikude kirje jääb alles.",
  "・投了": " · alistus",
  "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "„koos lauaga“ = punktid, kui mäng lõpeks praegu",
- "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。シャラクソンヌLite と対局中は、おすすめの手もシャラクソンヌLite が出します。": "<b>Sharakussonne Lite</b>: Sharakussonne’i kergem versioon. See töötab telefonides, tahvelarvutites ja WebGPU-ta arvutites. See uurib vähem jätke ja on seetõttu nõrgem kui Sharakussonne. Kui mängid Sharakussonne Lite vastu, annab soovitused Sharakussonne Lite."
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。シャラクソンヌLite と対局中は、おすすめの手もシャラクソンヌLite が出します。": "<b>Sharakussonne Lite</b>: Sharakussonne’i kergem versioon. See töötab telefonides, tahvelarvutites ja WebGPU-ta arvutites. See uurib vähem jätke ja on seetõttu nõrgem kui Sharakussonne. Kui mängid Sharakussonne Lite vastu, annab soovitused Sharakussonne Lite.",
+ "BGA の対局を読み込む": "Laadi BGA mäng",
+ "BGA の対局を振り返る": "Vaata üle BGA mäng",
+ "Board Game Arena で終わったカルカソンヌの対局（基本セット・2人）を読み込み、AIで一手ずつ振り返ります。BGA で先にタイルを置いた人が先手（赤）です。名前は読み込みません。": "Laadi Board Game Arenast lõppenud Carcassonne’i mäng (põhimäng, 2 mängijat) ja vaata see tehisintellektiga käik-käigult üle. Kes pani BGA-s esimese plaadi, on Alustaja (punane). Nimesid ei laadita.",
+ "下の「保存したファイルを選ぶ」で、そのファイルを選びます。": "Vali see fail allpool nupuga „Vali salvestatud fail“.",
+ "終局した対局だけ読み込めます。対局中にAIの助けを借りるのは BGA の規約で禁止されています。": "Laadida saab ainult lõppenud mänge. Tehisintellekti abi mängu ajal on BGA tingimustega keelatud.",
+ "保存したファイルを選ぶ": "Vali salvestatud fail",
+ "読み込めませんでした。基本セット・2人の、終わった対局の記録か確かめてください。": "Laadimine ebaõnnestus. Kontrolli, et see on lõppenud 2 mängijaga põhimängu salvestis.",
+ "終局していない対局です。終わった対局だけ読み込めます。": "See mäng pole lõppenud. Laadida saab ainult lõppenud mänge.",
+ "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "BGA lõpppunktid ei klapi siin loetutega. Vanade niidureeglite või sarnaste valikutega mänge ei saa laadida.",
+ "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Ava BGA-s lõppenud mängu kordus ja salvesta see laienduse „BGA review“ nupuga „Save record“ faili.",
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Laienduse nupp „Review with AI“ avab mängu sellel lehel ilma salvestamata."
 }

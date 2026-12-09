@@ -61,6 +61,7 @@ COPIES = [
     "carcassonne_engine.js",
     "play_features.js",
     "play_local.js",
+    "bga_import.js",
     "play_worker.js",
     "tile_art.js",
 ]
