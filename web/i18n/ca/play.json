@@ -430,5 +430,8 @@
  "赤": "Vermell",
  "青": "Blau",
  "先手": "primer",
- "後手": "segon"
+ "後手": "segon",
+ "自分の画像": "La teva imatge",
+ "背景の画像を選ぶ": "Tria una imatge de fons",
+ "背景の画像を消す": "Treu la imatge de fons"
 }

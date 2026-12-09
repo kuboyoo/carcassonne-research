@@ -430,5 +430,8 @@
  "赤": "Merah",
  "青": "Biru",
  "先手": "pertama",
- "後手": "kedua"
+ "後手": "kedua",
+ "自分の画像": "Gambar Anda",
+ "背景の画像を選ぶ": "Pilih gambar latar",
+ "背景の画像を消す": "Hapus gambar latar"
 }

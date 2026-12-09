@@ -430,5 +430,8 @@
  "赤": "Punainen",
  "青": "Sininen",
  "先手": "aloittaja",
- "後手": "toinen"
+ "後手": "toinen",
+ "自分の画像": "Oma kuva",
+ "背景の画像を選ぶ": "Valitse taustakuva",
+ "背景の画像を消す": "Poista taustakuva"
 }

@@ -430,5 +430,8 @@
  "赤": "Rood",
  "青": "Blauw",
  "先手": "eerste",
- "後手": "tweede"
+ "後手": "tweede",
+ "自分の画像": "Eigen afbeelding",
+ "背景の画像を選ぶ": "Achtergrondafbeelding kiezen",
+ "背景の画像を消す": "Achtergrondafbeelding verwijderen"
 }

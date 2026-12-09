@@ -430,5 +430,8 @@
  "赤": "Rød",
  "青": "Blå",
  "先手": "startspiller",
- "後手": "andrespiller"
+ "後手": "andrespiller",
+ "自分の画像": "Eget bilde",
+ "背景の画像を選ぶ": "Velg bakgrunnsbilde",
+ "背景の画像を消す": "Fjern bakgrunnsbilde"
 }

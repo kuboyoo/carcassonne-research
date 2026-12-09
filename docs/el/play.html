@@ -13,8 +13,8 @@
     :root { --bg:#1d1f1c; --panel:#2a2d29; --ink:#e8e6df; --muted:#9a9a90; --line:#43463f; --accent:#6fbf73; --coach:#c08ad8; }
   }
   /* Εμφάνιση ταμπλό（「Εμφάνιση」の窓 #lookDlg で選び cc_theme に覚える。何もなければ端末の明るさに合わせる）。
-     Ξύλινο τραπέζι・Πέτρινο τραπέζιは盤の下地だけ模様（boardFill）で、札や窓はΦωτεινό色のまま。プレイヤーのΚόκκινος・ΜπλεはΘέσηの名前（Πρώτος (κόκκινος)）と結びつくので変えない */
-  :root[data-theme=light], :root[data-theme=wood], :root[data-theme=stone] { --bg:#f4f1ea; --panel:#fff; --ink:#2b2b2b; --muted:#777; --line:#ddd6c7; --accent:#2e7d32; --coach:#8e44ad; }
+     Ξύλινο τραπέζι・Πέτρινο τραπέζιは盤の下地だけ模様（boardFill）、Δική σας εικόνα（photo）は盤の下地に選んだ画像（paintBoardBg）で、札や窓はΦωτεινό色のまま。プレイヤーのΚόκκινος・ΜπλεはΘέσηの名前（Πρώτος (κόκκινος)）と結びつくので変えない */
+  :root[data-theme=light], :root[data-theme=wood], :root[data-theme=stone], :root[data-theme=photo] { --bg:#f4f1ea; --panel:#fff; --ink:#2b2b2b; --muted:#777; --line:#ddd6c7; --accent:#2e7d32; --coach:#8e44ad; }
   :root[data-theme=dark] { --bg:#1d1f1c; --panel:#2a2d29; --ink:#e8e6df; --muted:#9a9a90; --line:#43463f; --accent:#6fbf73; --coach:#c08ad8; }
   #lookDlg { max-width:min(440px, calc(100vw - 24px)); box-sizing:border-box; }
   #lookDlg h4 { margin:12px 0 6px; font-size:14px; }
@@ -472,7 +472,7 @@
 // 名前・メールは聞かず、盤の外の個Άνθρωποςの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"f21ddbb5"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"334ad5c7"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -832,7 +832,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <label><input type="radio" name="theme" value="dark"><i class="sw" style="background:#1d1f1c"></i><span>Νύχτα</span></label>
       <label><input type="radio" name="theme" value="wood"><i class="sw" style="background:repeating-linear-gradient(0deg,#b5834f 0 10px,#a7764a 10px 11px,#bb8a55 11px 17px)"></i><span>Ξύλινο τραπέζι</span></label>
       <label><input type="radio" name="theme" value="stone"><i class="sw" style="background:repeating-linear-gradient(90deg,#5f6872 0 22px,#4c545d 22px 24px)"></i><span>Πέτρινο τραπέζι</span></label>
+      <label><input type="radio" name="theme" value="photo"><i class="sw" id="bgSw" style="background:repeating-conic-gradient(#d8d2c4 0 25%,#f4f1ea 0 50%) 0 0/14px 14px"></i><span>Δική σας εικόνα</span></label>
     </div>
+    <div class="row" style="margin-top:8px"><button type="button" id="bgPick">Επιλογή εικόνας φόντου</button><button type="button" id="bgDel" hidden>Αφαίρεση εικόνας φόντου</button></div>
+    <input id="bgFile" type="file" accept="image/*" hidden>
+    <p class="note" id="bgErr" role="alert" hidden>Δεν ήταν δυνατή η ανάγνωση της εικόνας.</p>
     <div class="row" style="margin-top:14px;justify-content:flex-end"><button value="close">Κλείσιμο</button></div>
   </form>
 </dialog>
@@ -1037,7 +1041,7 @@ function draw() {
   anims = anims.filter(a => now - a.t0 < a.dur);
   const W = cv.width / devicePixelRatio, H = cv.height / devicePixelRatio;
   ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
-  ctx.fillStyle = boardFill(); ctx.fillRect(0, 0, W, H);
+  paintBoardBg(W, H);
   placeTileBar();
   syncBadPop();
   if (!G) return;
@@ -2270,7 +2274,7 @@ function refresh() {
   }
   // プレイヤー欄のアイコン: AIは強さごと、Άνθρωποςは共通。AI同士のΚινήσειςでは出さない
   setAiIcon($("iconAi"), isAva() ? null : G.level);
-  setMyIcon($("iconMe"), isAva() || G.replay ? null : "human");  // 自分の画像は自分の対局だけ（ΆνθρωποςのΕπανάληψηには出さない）
+  setMyIcon($("iconMe"), isAva() || G.replay ? null : "human");  // Δική σας εικόναは自分の対局だけ（ΆνθρωποςのΕπανάληψηには出さない）
   syncLevelIcons();
   $("aboutAi").hidden = !((G.last_coach && G.last_coach.best && G.last_coach.best.by) || (G.hint && G.hint.by));
   $("rpDeck").hidden = !(window.LOCAL_API && G.replay && !(replayRec && replayRec.entered));  // 入力した対局の山札は、選んだ手番より先が仮の並び
@@ -2651,9 +2655,9 @@ $("log").addEventListener("click", e => {
 const dlg = $("dlg");
 const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* 保存できなくてもΣυνέχεια */ } } };
 // ---------- Εμφάνιση（自分のアイコン・駒の色・Εμφάνιση ταμπλό。どれもこのブラウザの中にだけ保存し、外には送らない） ----------
-const MYICON_KEY = "cc_my_icon", MYCOL_KEY = "cc_my_color", THEME_KEY = "cc_theme";
+const MYICON_KEY = "cc_my_icon", MYCOL_KEY = "cc_my_color", THEME_KEY = "cc_theme", BGIMG_KEY = "cc_board_img";
 const MY_COLS = {red: "#d64541", blue: "#2f6fd6", yellow: "#e6b000", black: "#333333"};
-const THEMES = ["", "light", "dark", "wood", "stone"];
+const THEMES = ["", "light", "dark", "wood", "stone", "photo"];
 function myIcon() { const s = store.get(MYICON_KEY); return s && /^data:image\/(png|jpeg|webp);base64,/.test(s) ? s : null; }
 function myColor() { return MY_COLS[store.get(MYCOL_KEY)] || null; }
 // 自分の色を使うのは、ΆνθρωποςがAIと指している対局だけ（AI同士の対局・Επανάληψηは「Πρώτος (κόκκινος)」などの名前と合うようΧρώμα θέσηςのまま）
@@ -2674,24 +2678,46 @@ function setMyIcon(img, fallback) {
   const mine = fallback ? myIcon() : null;
   if (mine) { img.hidden = false; if (img.getAttribute("src") !== mine) img.src = mine; } else setAiIcon(img, fallback);
 }
-// 選んだ画像を真ん中で正方形に切り、128px にしてから保存する（元の画像は保存しない。1枚およそ10KB）
-async function makeIcon(file) {
+// 選んだ画像を小さくしてから保存する（元の画像は保存しない）。アイコンは真ん中で正方形に切って 128px（およそ10KB）、
+// 背景は長い辺を 1600px まで（およそ100〜300KB。localStorage は1サイトおよそ5MB）
+async function makeIcon(file) { return makeImage(file, 128, true); }
+async function makeImage(file, N, square) {
   if (!file || !/^image\//.test(file.type) || file.size > 40e6) throw new Error("not an image");
   const url = URL.createObjectURL(file);
   try {
     const img = new Image(); img.src = url; await img.decode();
-    const w = img.naturalWidth, h = img.naturalHeight, side = Math.min(w, h), N = 128;
+    const w = img.naturalWidth, h = img.naturalHeight, side = Math.min(w, h);
     if (!side) throw new Error("empty image");
-    const c = document.createElement("canvas"); c.width = c.height = N;
+    const k = Math.min(1, N / Math.max(w, h)), cw = square ? N : Math.round(w * k), ch = square ? N : Math.round(h * k);
+    const c = document.createElement("canvas"); c.width = cw; c.height = ch;
     const g = c.getContext("2d"); g.imageSmoothingQuality = "high";
-    const put = () => g.drawImage(img, (w - side) / 2, (h - side) / 2, side, side, 0, 0, N, N);
+    const put = () => square ? g.drawImage(img, (w - side) / 2, (h - side) / 2, side, side, 0, 0, N, N) : g.drawImage(img, 0, 0, cw, ch);
     put();
-    let d = c.toDataURL("image/webp", .85);
-    if (!d.startsWith("data:image/webp")) { g.fillStyle = "#fff"; g.fillRect(0, 0, N, N); put(); d = c.toDataURL("image/jpeg", .85); }  // webp を作れないブラウザ（古い Safari）
+    const q = square ? .85 : .8;
+    let d = c.toDataURL("image/webp", q);
+    if (!d.startsWith("data:image/webp")) { g.fillStyle = "#fff"; g.fillRect(0, 0, cw, ch); put(); d = c.toDataURL("image/jpeg", q); }  // webp を作れないブラウザ（古い Safari）
     return d;
   } finally { URL.revokeObjectURL(url); }
 }
 let boardPat = null;  // [デザイン, 盤の下地の模様]
+// 盤の背景の画像（Δική σας εικόνα）。毎フレーム localStorage を読まないよう、読み込んだ Image を持っておく
+let bgSrc = null, bgImg = null;
+function loadBg() {
+  const s = store.get(BGIMG_KEY);
+  bgSrc = s && /^data:image\/(png|jpeg|webp);base64,/.test(s) ? s : null;
+  bgImg = null;
+  if (bgSrc) { const im = new Image(); im.onload = requestDraw; im.src = bgSrc; bgImg = im; }
+}
+function paintBoardBg(W, H) {
+  if (document.documentElement.dataset.theme === "photo" && bgImg && bgImg.complete && bgImg.naturalWidth) {
+    // 盤全体を覆うように（はみ出した分は切る）。タイルや置ける場所の印が見えるよう少しだけ白を重ねる
+    const iw = bgImg.naturalWidth, ih = bgImg.naturalHeight, k = Math.max(W / iw, H / ih);
+    ctx.drawImage(bgImg, (W - iw * k) / 2, (H - ih * k) / 2, iw * k, ih * k);
+    ctx.fillStyle = "rgba(255,255,255,.12)"; ctx.fillRect(0, 0, W, H);
+    return;
+  }
+  ctx.fillStyle = boardFill(); ctx.fillRect(0, 0, W, H);
+}
 function boardFill() {
   const t = document.documentElement.dataset.theme || "";
   if (t !== "wood" && t !== "stone") return getComputedStyle(document.body).backgroundColor;
@@ -2739,8 +2765,12 @@ function syncLook() {
   const t = document.documentElement.dataset.theme || "", c = store.get(MYCOL_KEY) || "";
   for (const r of document.querySelectorAll('#themeList input')) r.checked = r.value === t;
   for (const r of document.querySelectorAll('#colorList input')) r.checked = r.value === (MY_COLS[c] ? c : "");
+  $("bgDel").hidden = !bgSrc;
+  $("bgSw").style.backgroundImage = bgSrc ? `url("${bgSrc}")` : "";
+  $("bgSw").style.backgroundSize = bgSrc ? "cover" : "";
+  $("bgSw").style.backgroundPosition = bgSrc ? "center" : "";
 }
-$("btnLook").onclick = () => { $("myIconErr").hidden = true; syncLook(); $("lookDlg").showModal(); };
+$("btnLook").onclick = () => { $("myIconErr").hidden = $("bgErr").hidden = true; syncLook(); $("lookDlg").showModal(); };
 $("myIconPick").onclick = () => $("myIconFile").click();
 $("myIconFile").onchange = async e => {
   const f = e.target.files[0]; e.target.value = "";
@@ -2753,7 +2783,24 @@ $("myIconFile").onchange = async e => {
   syncLook(); if (G) refresh();
 };
 $("myIconDel").onclick = () => { try { localStorage.removeItem(MYICON_KEY); } catch (e) { /* 何もしない */ } syncLook(); if (G) refresh(); };
-$("themeList").onchange = e => setTheme(e.target.value);
+// 「Δική σας εικόνα」を選んだのに画像がまだ無いときは、Επιλογή εικόνας窓を開く（選ばなければ元のデザインのまま）
+$("themeList").onchange = e => { if (e.target.value === "photo" && !bgSrc) { syncLook(); $("bgFile").click(); } else setTheme(e.target.value); };
+$("bgPick").onclick = () => $("bgFile").click();
+$("bgFile").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = "";
+  if (!f) return;
+  $("bgErr").hidden = true;
+  try {
+    const d = await makeImage(f, 1600, false);
+    localStorage.setItem(BGIMG_KEY, d);  // 入りきらないときは下で知らせる
+  } catch (err) { $("bgErr").hidden = false; return; }
+  loadBg(); setTheme("photo"); syncLook();
+};
+$("bgDel").onclick = () => {
+  try { localStorage.removeItem(BGIMG_KEY); } catch (e) { /* 何もしない */ }
+  loadBg(); if (document.documentElement.dataset.theme === "photo") setTheme(""); syncLook();
+};
+loadBg();
 $("colorList").onchange = e => { store.set(MYCOL_KEY, e.target.value); applyColors(); if (G) refresh(); else requestDraw(); };
 // 記録（Κινήσεις・残りタイル・Κανόνες）のタブ。選んだタブを覚える。隠れている欄（空のΚινήσεις・Τέλος παρτίδας後の残りタイル）のタブは出さない
 var TABS = {log: "logSec", remain: "remainSec", rules: "rulesSec"};

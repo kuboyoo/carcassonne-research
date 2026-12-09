@@ -430,5 +430,8 @@
  "赤": "Punane",
  "青": "Sinine",
  "先手": "alustaja",
- "後手": "teine"
+ "後手": "teine",
+ "自分の画像": "Oma pilt",
+ "背景の画像を選ぶ": "Vali taustapilt",
+ "背景の画像を消す": "Eemalda taustapilt"
 }

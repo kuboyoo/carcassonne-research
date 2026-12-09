@@ -430,5 +430,8 @@
  "赤": "Sarkanais",
  "青": "Zilais",
  "先手": "pirmais",
- "後手": "otrais"
+ "後手": "otrais",
+ "自分の画像": "Savs attēls",
+ "背景の画像を選ぶ": "Izvēlēties fona attēlu",
+ "背景の画像を消す": "Noņemt fona attēlu"
 }

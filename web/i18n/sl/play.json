@@ -430,5 +430,8 @@
  "赤": "Rdeči",
  "青": "Modri",
  "先手": "prvi",
- "後手": "drugi"
+ "後手": "drugi",
+ "自分の画像": "Vaša slika",
+ "背景の画像を選ぶ": "Izberi sliko ozadja",
+ "背景の画像を消す": "Odstrani sliko ozadja"
 }

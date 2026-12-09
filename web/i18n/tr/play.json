@@ -430,5 +430,8 @@
  "赤": "Kırmızı",
  "青": "Mavi",
  "先手": "başlayan",
- "後手": "ikinci"
+ "後手": "ikinci",
+ "自分の画像": "Kendi resmin",
+ "背景の画像を選ぶ": "Arka plan resmi seç",
+ "背景の画像を消す": "Arka plan resmini kaldır"
 }

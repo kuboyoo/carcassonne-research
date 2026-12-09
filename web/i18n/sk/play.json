@@ -430,5 +430,8 @@
  "赤": "Červený",
  "青": "Modrý",
  "先手": "prvý",
- "後手": "druhý"
+ "後手": "druhý",
+ "自分の画像": "Vlastný obrázok",
+ "背景の画像を選ぶ": "Vybrať obrázok pozadia",
+ "背景の画像を消す": "Odstrániť obrázok pozadia"
 }

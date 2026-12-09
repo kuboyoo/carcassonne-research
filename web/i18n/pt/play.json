@@ -430,5 +430,8 @@
  "赤": "Vermelho",
  "青": "Azul",
  "先手": "primeiro",
- "後手": "segundo"
+ "後手": "segundo",
+ "自分の画像": "Sua imagem",
+ "背景の画像を選ぶ": "Escolher imagem de fundo",
+ "背景の画像を消す": "Remover imagem de fundo"
 }

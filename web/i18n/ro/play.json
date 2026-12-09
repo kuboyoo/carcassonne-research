@@ -430,5 +430,8 @@
  "赤": "Roșu",
  "青": "Albastru",
  "先手": "primul",
- "後手": "al doilea"
+ "後手": "al doilea",
+ "自分の画像": "Imaginea ta",
+ "背景の画像を選ぶ": "Alege imaginea de fundal",
+ "背景の画像を消す": "Șterge imaginea de fundal"
 }

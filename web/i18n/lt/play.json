@@ -430,5 +430,8 @@
  "赤": "Raudonas",
  "青": "Mėlynas",
  "先手": "pirmas",
- "後手": "antras"
+ "後手": "antras",
+ "自分の画像": "Savas paveikslėlis",
+ "背景の画像を選ぶ": "Pasirinkti fono paveikslėlį",
+ "背景の画像を消す": "Pašalinti fono paveikslėlį"
 }

@@ -430,5 +430,8 @@
  "赤": "Röd",
  "青": "Blå",
  "先手": "först",
- "後手": "tvåa"
+ "後手": "tvåa",
+ "自分の画像": "Egen bild",
+ "背景の画像を選ぶ": "Välj bakgrundsbild",
+ "背景の画像を消す": "Ta bort bakgrundsbild"
 }

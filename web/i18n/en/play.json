@@ -430,5 +430,8 @@
  "赤": "Red",
  "青": "Blue",
  "先手": "first",
- "後手": "second"
+ "後手": "second",
+ "自分の画像": "Your image",
+ "背景の画像を選ぶ": "Choose background image",
+ "背景の画像を消す": "Remove background image"
 }

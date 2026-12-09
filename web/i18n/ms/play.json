@@ -430,5 +430,8 @@
  "赤": "Merah",
  "青": "Biru",
  "先手": "pertama",
- "後手": "kedua"
+ "後手": "kedua",
+ "自分の画像": "Imej anda",
+ "背景の画像を選ぶ": "Pilih imej latar",
+ "背景の画像を消す": "Buang imej latar"
 }

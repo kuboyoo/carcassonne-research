@@ -430,5 +430,8 @@
  "赤": "Piros",
  "青": "Kék",
  "先手": "kezdő",
- "後手": "második"
+ "後手": "második",
+ "自分の画像": "Saját kép",
+ "背景の画像を選ぶ": "Háttérkép választása",
+ "背景の画像を消す": "Háttérkép törlése"
 }

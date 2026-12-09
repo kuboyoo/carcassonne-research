@@ -430,5 +430,8 @@
  "赤": "Rød",
  "青": "Blå",
  "先手": "først",
- "後手": "nr. 2"
+ "後手": "nr. 2",
+ "自分の画像": "Eget billede",
+ "背景の画像を選ぶ": "Vælg baggrundsbillede",
+ "背景の画像を消す": "Fjern baggrundsbillede"
 }

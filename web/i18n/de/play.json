@@ -430,5 +430,8 @@
  "赤": "Rot",
  "青": "Blau",
  "先手": "Startspieler",
- "後手": "Zweiter"
+ "後手": "Zweiter",
+ "自分の画像": "Eigenes Bild",
+ "背景の画像を選ぶ": "Hintergrundbild wählen",
+ "背景の画像を消す": "Hintergrundbild entfernen"
 }
