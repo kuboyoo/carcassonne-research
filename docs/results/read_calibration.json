@@ -1,0 +1,292 @@
+{
+ "games": 44,
+ "positions": 3122,
+ "human_score": 10.5,
+ "logloss_loo": {
+  "raw": 0.4062,
+  "temp": 0.3554,
+  "phase": 0.3596
+ },
+ "diff_vs_raw_ci95": {
+  "temp": [
+   -0.1271,
+   0.0364
+  ],
+  "phase": [
+   -0.1252,
+   0.048
+  ]
+ },
+ "diff_phase_vs_temp_ci95": [
+  -0.01,
+  0.0239
+ ],
+ "table_raw": [
+  {
+   "bin": "0-10",
+   "positions": 709,
+   "games": 34,
+   "read": 0.025,
+   "actual": 0.005,
+   "actual_ci95": [
+    0.0,
+    0.018
+   ]
+  },
+  {
+   "bin": "10-20",
+   "positions": 279,
+   "games": 33,
+   "read": 0.148,
+   "actual": 0.048,
+   "actual_ci95": [
+    0.0,
+    0.124
+   ]
+  },
+  {
+   "bin": "20-30",
+   "positions": 302,
+   "games": 32,
+   "read": 0.249,
+   "actual": 0.048,
+   "actual_ci95": [
+    0.0,
+    0.132
+   ]
+  },
+  {
+   "bin": "30-40",
+   "positions": 326,
+   "games": 36,
+   "read": 0.353,
+   "actual": 0.075,
+   "actual_ci95": [
+    0.006,
+    0.182
+   ]
+  },
+  {
+   "bin": "40-50",
+   "positions": 448,
+   "games": 40,
+   "read": 0.45,
+   "actual": 0.155,
+   "actual_ci95": [
+    0.05,
+    0.287
+   ]
+  },
+  {
+   "bin": "50-60",
+   "positions": 366,
+   "games": 36,
+   "read": 0.55,
+   "actual": 0.337,
+   "actual_ci95": [
+    0.155,
+    0.533
+   ]
+  },
+  {
+   "bin": "60-70",
+   "positions": 335,
+   "games": 26,
+   "read": 0.647,
+   "actual": 0.587,
+   "actual_ci95": [
+    0.333,
+    0.798
+   ]
+  },
+  {
+   "bin": "70-80",
+   "positions": 162,
+   "games": 17,
+   "read": 0.743,
+   "actual": 0.747,
+   "actual_ci95": [
+    0.46,
+    0.964
+   ]
+  },
+  {
+   "bin": "80-90",
+   "positions": 88,
+   "games": 13,
+   "read": 0.845,
+   "actual": 0.847,
+   "actual_ci95": [
+    0.591,
+    0.994
+   ]
+  },
+  {
+   "bin": "90-100",
+   "positions": 107,
+   "games": 12,
+   "read": 0.97,
+   "actual": 0.967,
+   "actual_ci95": [
+    0.856,
+    1.0
+   ]
+  }
+ ],
+ "table_temp_loo": [
+  {
+   "bin": "0-10",
+   "positions": 709,
+   "games": 34,
+   "read": 0.001,
+   "actual": 0.005
+  },
+  {
+   "bin": "10-20",
+   "positions": 279,
+   "games": 33,
+   "read": 0.016,
+   "actual": 0.048
+  },
+  {
+   "bin": "20-30",
+   "positions": 302,
+   "games": 32,
+   "read": 0.05,
+   "actual": 0.048
+  },
+  {
+   "bin": "30-40",
+   "positions": 326,
+   "games": 36,
+   "read": 0.112,
+   "actual": 0.075
+  },
+  {
+   "bin": "40-50",
+   "positions": 448,
+   "games": 40,
+   "read": 0.205,
+   "actual": 0.155
+  },
+  {
+   "bin": "50-60",
+   "positions": 366,
+   "games": 36,
+   "read": 0.343,
+   "actual": 0.337
+  },
+  {
+   "bin": "60-70",
+   "positions": 335,
+   "games": 26,
+   "read": 0.512,
+   "actual": 0.587
+  },
+  {
+   "bin": "70-80",
+   "positions": 162,
+   "games": 17,
+   "read": 0.696,
+   "actual": 0.747
+  },
+  {
+   "bin": "80-90",
+   "positions": 88,
+   "games": 13,
+   "read": 0.867,
+   "actual": 0.847
+  },
+  {
+   "bin": "90-100",
+   "positions": 107,
+   "games": 12,
+   "read": 0.987,
+   "actual": 0.967
+  }
+ ],
+ "table_phase_loo": [
+  {
+   "bin": "0-10",
+   "positions": 709,
+   "games": 34,
+   "read": 0.003,
+   "actual": 0.005
+  },
+  {
+   "bin": "10-20",
+   "positions": 279,
+   "games": 33,
+   "read": 0.026,
+   "actual": 0.048
+  },
+  {
+   "bin": "20-30",
+   "positions": 302,
+   "games": 32,
+   "read": 0.051,
+   "actual": 0.048
+  },
+  {
+   "bin": "30-40",
+   "positions": 326,
+   "games": 36,
+   "read": 0.102,
+   "actual": 0.075
+  },
+  {
+   "bin": "40-50",
+   "positions": 448,
+   "games": 40,
+   "read": 0.195,
+   "actual": 0.155
+  },
+  {
+   "bin": "50-60",
+   "positions": 366,
+   "games": 36,
+   "read": 0.334,
+   "actual": 0.337
+  },
+  {
+   "bin": "60-70",
+   "positions": 335,
+   "games": 26,
+   "read": 0.525,
+   "actual": 0.587
+  },
+  {
+   "bin": "70-80",
+   "positions": 162,
+   "games": 17,
+   "read": 0.722,
+   "actual": 0.747
+  },
+  {
+   "bin": "80-90",
+   "positions": 88,
+   "games": 13,
+   "read": 0.875,
+   "actual": 0.847
+  },
+  {
+   "bin": "90-100",
+   "positions": 107,
+   "games": 12,
+   "read": 0.983,
+   "actual": 0.967
+  }
+ ],
+ "fit_all": {
+  "temp": [
+   1.7856,
+   -1.0134
+  ],
+  "phase": [
+   2.2356,
+   -1.4026,
+   -0.9554,
+   1.0794
+  ]
+ }
+}
