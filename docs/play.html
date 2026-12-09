@@ -18,6 +18,21 @@
   :root[data-theme=dark] { --bg:#1d1f1c; --panel:#2a2d29; --ink:#e8e6df; --muted:#9a9a90; --line:#43463f; --accent:#6fbf73; --coach:#c08ad8; }
   #lookDlg { max-width:min(440px, calc(100vw - 24px)); box-sizing:border-box; }
   #lookDlg h4 { margin:12px 0 6px; font-size:14px; }
+  /* 欄の並べ替え（「見た目」→「並べ替える」）。ふだんは帯も案内も出さない。帯はドラッグで動かすので touch-action:none（指で動かしても画面が流れない） */
+  .mvBar, #arrHead, .mobOnly { display:none; }
+  body.arranging #arrHead { display:block; order:-10; border:2px solid var(--accent); border-radius:10px; padding:8px 10px; background:var(--bg); }
+  #arrHead .note { margin:4px 0 8px; font-size:13px; color:var(--muted); }
+  body.arranging .mvBar { display:flex; align-items:center; gap:6px; padding:2px 4px 2px 8px; border:1px dashed var(--accent); border-radius:8px; background:var(--bg); cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; }
+  body.arranging .mvBar b { flex:1; min-width:0; font-size:13px; }
+  .mvBar .grip { font-size:18px; line-height:1; color:var(--muted); }
+  .mvBar button { min-width:40px; min-height:36px; padding:0; }
+  .mvBar.dragging { cursor:grabbing; border-style:solid; box-shadow:0 4px 14px rgba(0,0,0,.25); }
+  @media (max-width: 760px) {
+    body.arranging .mobOnly { display:block; }
+    /* スマホは得点と引いたタイルを盤のすぐ下に置いたまま（盤と同じ1画面に収める）なので、その2つは動かさない */
+    body.arranging .mvBar[data-blk="score"], body.arranging .mvBar[data-blk="tile"] { display:none; }
+    .mvBar button { min-height:44px; min-width:44px; }
+  }
   #myIconPrev { width:56px; height:56px; border-radius:50%; object-fit:cover; background:var(--bg); flex:none; }
   .themeList { display:grid; grid-template-columns:repeat(auto-fill, minmax(96px, 1fr)); gap:6px; }
   .themeList label { position:relative; display:flex; flex-direction:column; align-items:center; gap:4px; padding:6px; border:2px solid var(--line); border-radius:8px; cursor:pointer; font-size:13px; text-align:center; }
@@ -472,7 +487,7 @@
 // 名前・メールは聞かず、盤の外の個人の情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"95663b81"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"f7fc9968"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -648,6 +663,14 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <p class="note">BGAや盤で遊んだ対局を、一手ずつ並べ直せます。手番ごとに引いたタイルを選び、両方の手を置いてください。「ヒント」でAIならどこに置くか、「振り返る」で入れた手のAIの採点が見られます。対応するのは基本セット（拡張・川なし）の2人対戦で、草原は1つにつき完成した都市1つごとに3点のルールです。入れた手はこのブラウザにだけ残ります。</p>
   </div>
   <div id="result" hidden></div>
+  <!-- 欄の並べ替え（「見た目」→「並べ替える」で出る。⠿ の帯をドラッグするか ↑↓ で動かし、順番は cc_panel_order に覚える。2026-12 satou） -->
+  <div id="arrHead" role="region" aria-labelledby="arrTitle">
+    <b id="arrTitle">欄の並べ替え</b>
+    <p class="note">⠿ の帯をドラッグするか、↑ ↓ で動かします。順番はこのブラウザの中にだけ保存します。</p>
+    <p class="note mobOnly">スマホでは、得点と引いたタイルは盤のすぐ下から動きません。</p>
+    <div class="row"><button type="button" id="arrReset">元の並びに戻す</button><button type="button" class="primary" id="arrDone">完了</button></div>
+  </div>
+  <div class="mvBar" data-blk="score"><span class="grip" aria-hidden="true">⠿</span><b>得点</b><button type="button" class="mvUp" aria-label="上へ" title="上へ">↑</button><button type="button" class="mvDn" aria-label="下へ" title="下へ">↓</button></div>
   <div id="scoreSec">
     <h2>得点</h2>
     <div class="score" title="「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）">
@@ -655,6 +678,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <div class="ai" id="boxAi"><img id="iconAi" class="plIcon" alt="" hidden><span class="corner"><span class="think" id="thinkAi" role="status">考え中</span></span><small id="nameAi">AI</small><b id="scAi">0</b><span class="pr" id="prAi"></span><span class="mp" id="spAi"></span></div>
     </div>
   </div>
+  <div class="mvBar" data-blk="read"><span class="grip" aria-hidden="true">⠿</span><b>勝率の推移</b><button type="button" class="mvUp" aria-label="上へ" title="上へ">↑</button><button type="button" class="mvDn" aria-label="下へ" title="下へ">↓</button></div>
   <div id="readSec" hidden>
     <div><b>勝率の推移</b>（シャラクソンヌの予想）</div>
     <div id="readLine" aria-live="polite"></div>
@@ -672,6 +696,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <p><b>悪手・疑問手</b>は、あなたの手で勝率がどれだけ下がったかで決めます（チェスの lichess・chess.com と同じ考え方）。手の前の勝率と、手のあとの勝率（AIが次に引くタイルの運を混ぜないように、引きうる全部のタイルで平均）を比べ、15%以上下がれば悪手、8%以上なら疑問手です。グラフの赤・橙の点と棋譜の印がそれです。印の付いた手は「待った」で戻して「ヒント」と比べると、どこが悪かったかが分かります。</p>
     </details>
   </div>
+  <div class="mvBar" data-blk="tile"><span class="grip" aria-hidden="true">⠿</span><b>引いたタイル</b><button type="button" class="mvUp" aria-label="上へ" title="上へ">↑</button><button type="button" class="mvDn" aria-label="下へ" title="下へ">↓</button></div>
   <div id="tileSec">
     <h2><span id="tileWho">引いたタイル</span><span class="deck">（残り山札 <span id="deckLeft">-</span> 枚）</span></h2>
     <div id="tilebox">
@@ -687,6 +712,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </div>
     <div id="featInfo"></div>
   </div>
+  <div class="mvBar" data-blk="ai"><span class="grip" aria-hidden="true">⠿</span><b>AIのおすすめ・説明</b><button type="button" class="mvUp" aria-label="上へ" title="上へ">↑</button><button type="button" class="mvDn" aria-label="下へ" title="下へ">↓</button></div>
   <div id="coachBox" hidden></div>
   <!-- 「深く読む」: シャラクソンヌLite が読み直しなしで出したおすすめを、終盤の読み直しつきで出し直す（docs/PLAY_DEEP.md「深く読む」） -->
   <div id="deepBox" hidden><img id="deepIcon" class="aiIcon" alt=""><span id="deepMsg"></span> <button type="button" id="btnDeep">深く読む</button><button type="button" id="btnDeepStop" hidden>やめる</button></div>
@@ -698,6 +724,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <p><img class="aiIcon" data-ai="lite" alt="" loading="lazy"><b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。シャラクソンヌLite と対局中は、おすすめの手もシャラクソンヌLite が出します。</p>
     <p><b>小江戸くん</b>: このサイトで作った、計算の軽いAI（自分自身との対戦で学んだ点数の付け方で手を選びます。強さの「強い」と同じ）。軽くて速いので、ふだんのおすすめの手は小江戸くんが出します（シャラクソンヌと対局中や、勝率を表示した後は、シャラクソンヌが出します）。</p>
   </details>
+  <div class="mvBar" data-blk="info"><span class="grip" aria-hidden="true">⠿</span><b>棋譜・残りタイル・ルール</b><button type="button" class="mvUp" aria-label="上へ" title="上へ">↑</button><button type="button" class="mvDn" aria-label="下へ" title="下へ">↓</button></div>
   <div id="infoTabs" role="tablist">
     <button type="button" role="tab" id="tabLog" data-tab="log">棋譜</button>
     <button type="button" role="tab" id="tabRemain" data-tab="remain">残りタイル <span id="tabDeck"></span></button>
@@ -837,6 +864,9 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div class="row" style="margin-top:8px"><button type="button" id="bgPick">背景の画像を選ぶ</button><button type="button" id="bgDel" hidden>背景の画像を消す</button></div>
     <input id="bgFile" type="file" accept="image/*" hidden>
     <p class="note" id="bgErr" role="alert" hidden>この画像は読み込めませんでした。</p>
+    <h4>欄の並び</h4>
+    <p class="note">得点・勝率・引いたタイル・棋譜などの欄の順番を、好きな並びに変えられます。</p>
+    <div class="row"><button type="button" id="arrStart">並べ替える</button><button type="button" id="arrReset2" hidden>元の並びに戻す</button></div>
     <div class="row" style="margin-top:14px;justify-content:flex-end"><button value="close">閉じる</button></div>
   </form>
 </dialog>
@@ -2802,6 +2832,102 @@ $("bgDel").onclick = () => {
 };
 loadBg();
 $("colorList").onchange = e => { store.set(MYCOL_KEY, e.target.value); applyColors(); if (G) refresh(); else requestDraw(); };
+
+// ---------- 欄の並べ替え（「見た目」→「並べ替える」。⠿ の帯をドラッグするか ↑↓ で動かす。順番はこのブラウザの中にだけ保存） ----------
+// 動かすのは右の欄（スマホでは盤の下の欄）のかたまり。DOM の順番そのものを入れ替える（#foot の前に並べ直す）。
+// スマホは得点・引いたタイルを CSS の order で盤のすぐ下に置いたままにする（盤と同じ1画面に収めるため）
+const PANEL_KEY = "cc_panel_order";
+const BLOCKS = {score: ["scoreSec"], read: ["readSec"], tile: ["tileSec"], ai: ["coachBox", "deepBox", "aboutAi"], info: ["infoTabs", "logSec", "remainSec", "rulesSec"]};
+const BLOCK_DEF = Object.keys(BLOCKS);
+const mvBar = k => document.querySelector(`.mvBar[data-blk="${k}"]`);
+let panelNow = BLOCK_DEF.slice();
+function savedPanelOrder() {
+  let o;
+  try { o = JSON.parse(store.get(PANEL_KEY) || "null"); } catch (e) { o = null; }
+  if (!Array.isArray(o)) return BLOCK_DEF.slice();
+  o = o.filter((k, i) => typeof k === "string" && BLOCKS[k] && o.indexOf(k) === i);
+  // 後から足したかたまりは、元の並びの位置に入れる
+  BLOCK_DEF.forEach((k, i) => { if (!o.includes(k)) o.splice(Math.min(i, o.length), 0, k); });
+  return o;
+}
+function applyPanelOrder(o) {
+  const foot = $("foot"), act = document.activeElement;
+  for (const k of o) for (const el of [mvBar(k), ...BLOCKS[k].map(id => $(id))]) foot.before(el);
+  panelNow = o.slice();
+  o.forEach((k, i) => { const b = mvBar(k); b.querySelector(".mvUp").disabled = i === 0; b.querySelector(".mvDn").disabled = i === o.length - 1; });
+  const moved = o.join() !== BLOCK_DEF.join();
+  $("arrReset2").hidden = !moved;
+  if (act && act !== document.activeElement && document.contains(act) && !act.disabled) act.focus({preventScroll: true});  // 動かすとフォーカスが外れるので戻す
+}
+function setPanelOrder(o) {
+  applyPanelOrder(o);
+  if (o.join() === BLOCK_DEF.join()) { try { localStorage.removeItem(PANEL_KEY); } catch (e) { /* 何もしない */ } } else store.set(PANEL_KEY, JSON.stringify(o));
+}
+function moveBlock(k, d) {
+  const o = panelNow.slice(), i = o.indexOf(k), j = i + d;
+  if (i < 0 || j < 0 || j >= o.length) return;
+  [o[i], o[j]] = [o[j], o[i]]; setPanelOrder(o);
+  const b = mvBar(k).querySelector(d < 0 ? ".mvUp" : ".mvDn");
+  (b.disabled ? mvBar(k).querySelector(d < 0 ? ".mvDn" : ".mvUp") : b).focus({preventScroll: true});
+  mvBar(k).scrollIntoView({block: "nearest"});
+}
+function startArrange() {
+  if ($("lookDlg").open) $("lookDlg").close();
+  document.body.classList.add("arranging");
+  $("arrHead").scrollIntoView({behavior: "smooth", block: "start"});
+  $("arrDone").focus({preventScroll: true});
+}
+function endArrange() { document.body.classList.remove("arranging"); arrDrag = null; }
+// ドラッグ: 帯を押したまま上下に動かすと、指の位置に合わせてかたまりの順番をその場で入れ替える
+const shown = el => el && !el.hidden && el.getClientRects().length > 0;
+function blockRect(k) {
+  let top = Infinity, bottom = -Infinity;
+  for (const el of [mvBar(k), ...BLOCKS[k].map(id => $(id))]) {
+    if (!shown(el)) continue;
+    const r = el.getBoundingClientRect(); top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom);
+  }
+  return {top, bottom};
+}
+let arrDrag = null;
+const asideEl = document.querySelector("aside");
+asideEl.addEventListener("pointerdown", e => {
+  const bar = e.target.closest(".mvBar");
+  if (!bar || e.target.closest("button") || !document.body.classList.contains("arranging") || e.button > 0) return;
+  e.preventDefault();
+  try { bar.setPointerCapture(e.pointerId); } catch (err) { /* 何もしない */ }
+  arrDrag = {k: bar.dataset.blk, id: e.pointerId, bar};
+  bar.classList.add("dragging");
+});
+asideEl.addEventListener("pointermove", e => {
+  if (!arrDrag || e.pointerId !== arrDrag.id) return;
+  const y = e.clientY, o = panelNow;
+  const free = o.filter(k => k !== arrDrag.k && shown(mvBar(k)));
+  let idx = 0;
+  for (const k of free) { const r = blockRect(k); if (y > (r.top + r.bottom) / 2) idx++; }
+  const n = free.slice(); n.splice(idx, 0, arrDrag.k);
+  o.forEach((k, i) => { if (!n.includes(k)) n.splice(Math.min(i, n.length), 0, k); });  // 動かせない欄（スマホの得点・タイル）は元の位置のまま
+  if (n.join() !== o.join()) applyPanelOrder(n);
+  // 端に近づいたら欄（PC）か画面（スマホ）を流す
+  const sc = getComputedStyle(asideEl).overflowY === "auto" ? asideEl : null;
+  const r = sc ? asideEl.getBoundingClientRect() : {top: 0, bottom: innerHeight};
+  const dy = y < r.top + 48 ? -14 : y > r.bottom - 48 ? 14 : 0;
+  if (dy) { if (sc) sc.scrollTop += dy; else scrollBy(0, dy); }
+});
+const dragEnd = e => {
+  if (!arrDrag || e.pointerId !== arrDrag.id) return;
+  arrDrag.bar.classList.remove("dragging"); arrDrag = null; setPanelOrder(panelNow);
+};
+asideEl.addEventListener("pointerup", dragEnd);
+asideEl.addEventListener("pointercancel", dragEnd);
+asideEl.addEventListener("click", e => {
+  const b = e.target.closest(".mvBar button"); if (!b) return;
+  moveBlock(b.closest(".mvBar").dataset.blk, b.classList.contains("mvUp") ? -1 : 1);
+});
+$("arrStart").onclick = startArrange;
+$("arrDone").onclick = endArrange;
+$("arrReset").onclick = () => setPanelOrder(BLOCK_DEF.slice());
+$("arrReset2").onclick = () => setPanelOrder(BLOCK_DEF.slice());
+applyPanelOrder(savedPanelOrder());
 // 記録（棋譜・残りタイル・ルール）のタブ。選んだタブを覚える。隠れている欄（空の棋譜・終局後の残りタイル）のタブは出さない
 var TABS = {log: "logSec", remain: "remainSec", rules: "rulesSec"};
 var curTab = TABS[store.get("cc_tab")] ? store.get("cc_tab") : "log";

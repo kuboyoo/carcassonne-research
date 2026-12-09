@@ -433,5 +433,18 @@
  "後手": "second",
  "自分の画像": "Your image",
  "背景の画像を選ぶ": "Choose background image",
- "背景の画像を消す": "Remove background image"
+ "背景の画像を消す": "Remove background image",
+ "欄の並べ替え": "Arrange panels",
+ "⠿ の帯をドラッグするか、↑ ↓ で動かします。順番はこのブラウザの中にだけ保存します。": "Drag a ⠿ bar, or use ↑ ↓ to move it. The order is saved only in this browser.",
+ "スマホでは、得点と引いたタイルは盤のすぐ下から動きません。": "On phones, the score and the tile drawn stay just below the board.",
+ "元の並びに戻す": "Restore default order",
+ "完了": "Done",
+ "上へ": "Move up",
+ "下へ": "Move down",
+ "勝率の推移": "Win chance",
+ "AIのおすすめ・説明": "AI suggestions and notes",
+ "棋譜・残りタイル・ルール": "Moves, tiles left, rules",
+ "欄の並び": "Panel order",
+ "得点・勝率・引いたタイル・棋譜などの欄の順番を、好きな並びに変えられます。": "Put the panels (score, win chance, tile drawn, moves and more) in any order you like.",
+ "並べ替える": "Arrange"
 }

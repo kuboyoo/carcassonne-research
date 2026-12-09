@@ -433,5 +433,18 @@
  "後手": "tvåa",
  "自分の画像": "Egen bild",
  "背景の画像を選ぶ": "Välj bakgrundsbild",
- "背景の画像を消す": "Ta bort bakgrundsbild"
+ "背景の画像を消す": "Ta bort bakgrundsbild",
+ "欄の並べ替え": "Ordna paneler",
+ "⠿ の帯をドラッグするか、↑ ↓ で動かします。順番はこのブラウザの中にだけ保存します。": "Dra en ⠿-list eller använd ↑ ↓ för att flytta den. Ordningen sparas bara i den här webbläsaren.",
+ "スマホでは、得点と引いたタイルは盤のすぐ下から動きません。": "På mobilen stannar poäng och dragen bricka precis under brädet.",
+ "元の並びに戻す": "Standardordning",
+ "完了": "Klar",
+ "上へ": "Flytta upp",
+ "下へ": "Flytta ned",
+ "勝率の推移": "Vinstchans",
+ "AIのおすすめ・説明": "AI:ns förslag och anteckningar",
+ "棋譜・残りタイル・ルール": "Drag, brickor kvar, regler",
+ "欄の並び": "Panelernas ordning",
+ "得点・勝率・引いたタイル・棋譜などの欄の順番を、好きな並びに変えられます。": "Lägg panelerna (poäng, vinstchans, dragen bricka, drag m.m.) i den ordning du vill.",
+ "並べ替える": "Ordna"
 }

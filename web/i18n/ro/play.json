@@ -433,5 +433,18 @@
  "後手": "al doilea",
  "自分の画像": "Imaginea ta",
  "背景の画像を選ぶ": "Alege imaginea de fundal",
- "背景の画像を消す": "Șterge imaginea de fundal"
+ "背景の画像を消す": "Șterge imaginea de fundal",
+ "欄の並べ替え": "Aranjează panourile",
+ "⠿ の帯をドラッグするか、↑ ↓ で動かします。順番はこのブラウザの中にだけ保存します。": "Trage o bară ⠿ sau folosește ↑ ↓. Ordinea se salvează doar în acest browser.",
+ "スマホでは、得点と引いたタイルは盤のすぐ下から動きません。": "Pe telefon, scorul și plăcuța trasă rămân chiar sub tablă.",
+ "元の並びに戻す": "Ordinea implicită",
+ "完了": "Gata",
+ "上へ": "Sus",
+ "下へ": "Jos",
+ "勝率の推移": "Șansa de câștig",
+ "AIのおすすめ・説明": "Sugestii și note ale IA",
+ "棋譜・残りタイル・ルール": "Mutări, plăcuțe rămase, reguli",
+ "欄の並び": "Ordinea panourilor",
+ "得点・勝率・引いたタイル・棋譜などの欄の順番を、好きな並びに変えられます。": "Pune panourile (scor, șansa de câștig, plăcuța trasă, mutări etc.) în ce ordine vrei.",
+ "並べ替える": "Aranjează"
 }

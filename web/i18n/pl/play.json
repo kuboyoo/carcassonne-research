@@ -433,5 +433,18 @@
  "後手": "drugi",
  "自分の画像": "Własny obraz",
  "背景の画像を選ぶ": "Wybierz obraz tła",
- "背景の画像を消す": "Usuń obraz tła"
+ "背景の画像を消す": "Usuń obraz tła",
+ "欄の並べ替え": "Układ paneli",
+ "⠿ の帯をドラッグするか、↑ ↓ で動かします。順番はこのブラウザの中にだけ保存します。": "Przeciągnij pasek ⠿ albo użyj ↑ ↓. Kolejność jest zapisywana tylko w tej przeglądarce.",
+ "スマホでは、得点と引いたタイルは盤のすぐ下から動きません。": "Na telefonie wynik i dobrana płytka zostają tuż pod planszą.",
+ "元の並びに戻す": "Domyślna kolejność",
+ "完了": "Gotowe",
+ "上へ": "W górę",
+ "下へ": "W dół",
+ "勝率の推移": "Szansa na wygraną",
+ "AIのおすすめ・説明": "Podpowiedzi i uwagi SI",
+ "棋譜・残りタイル・ルール": "Ruchy, pozostałe płytki, zasady",
+ "欄の並び": "Kolejność paneli",
+ "得点・勝率・引いたタイル・棋譜などの欄の順番を、好きな並びに変えられます。": "Ułóż panele (wynik, szansa na wygraną, dobrana płytka, ruchy itd.) w dowolnej kolejności.",
+ "並べ替える": "Ułóż"
 }

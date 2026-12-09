@@ -433,5 +433,18 @@
  "後手": "antras",
  "自分の画像": "Savas paveikslėlis",
  "背景の画像を選ぶ": "Pasirinkti fono paveikslėlį",
- "背景の画像を消す": "Pašalinti fono paveikslėlį"
+ "背景の画像を消す": "Pašalinti fono paveikslėlį",
+ "欄の並べ替え": "Skydelių tvarka",
+ "⠿ の帯をドラッグするか、↑ ↓ で動かします。順番はこのブラウザの中にだけ保存します。": "Vilkite ⠿ juostą arba naudokite ↑ ↓. Tvarka išsaugoma tik šioje naršyklėje.",
+ "スマホでは、得点と引いたタイルは盤のすぐ下から動きません。": "Telefone taškai ir ištraukta plytelė lieka iškart po lenta.",
+ "元の並びに戻す": "Numatytoji tvarka",
+ "完了": "Baigta",
+ "上へ": "Aukštyn",
+ "下へ": "Žemyn",
+ "勝率の推移": "Pergalės tikimybė",
+ "AIのおすすめ・説明": "DI pasiūlymai ir pastabos",
+ "棋譜・残りタイル・ルール": "Ėjimai, likusios plytelės, taisyklės",
+ "欄の並び": "Skydelių eiliškumas",
+ "得点・勝率・引いたタイル・棋譜などの欄の順番を、好きな並びに変えられます。": "Sudėkite skydelius (taškus, pergalės tikimybę, ištrauktą plytelę, ėjimus ir kt.) norima tvarka.",
+ "並べ替える": "Pertvarkyti"
 }

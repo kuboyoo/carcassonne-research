@@ -18,6 +18,21 @@
   :root[data-theme=dark] { --bg:#1d1f1c; --panel:#2a2d29; --ink:#e8e6df; --muted:#9a9a90; --line:#43463f; --accent:#6fbf73; --coach:#c08ad8; }
   #lookDlg { max-width:min(440px, calc(100vw - 24px)); box-sizing:border-box; }
   #lookDlg h4 { margin:12px 0 6px; font-size:14px; }
+  /* Usporiadať panely（「Vzhľad」→「Usporiadať」）。ふだんは帯も案内も出さない。帯はドラッグで動かすので touch-action:none（指で動かしても画面が流れない） */
+  .mvBar, #arrHead, .mobOnly { display:none; }
+  body.arranging #arrHead { display:block; order:-10; border:2px solid var(--accent); border-radius:10px; padding:8px 10px; background:var(--bg); }
+  #arrHead .note { margin:4px 0 8px; font-size:13px; color:var(--muted); }
+  body.arranging .mvBar { display:flex; align-items:center; gap:6px; padding:2px 4px 2px 8px; border:1px dashed var(--accent); border-radius:8px; background:var(--bg); cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; }
+  body.arranging .mvBar b { flex:1; min-width:0; font-size:13px; }
+  .mvBar .grip { font-size:18px; line-height:1; color:var(--muted); }
+  .mvBar button { min-width:40px; min-height:36px; padding:0; }
+  .mvBar.dragging { cursor:grabbing; border-style:solid; box-shadow:0 4px 14px rgba(0,0,0,.25); }
+  @media (max-width: 760px) {
+    body.arranging .mobOnly { display:block; }
+    /* スマホはSkóreとPotiahnutá kartičkaを盤のすぐ下に置いたまま（盤と同じ1画面に収める）なので、その2つは動かさない */
+    body.arranging .mvBar[data-blk="score"], body.arranging .mvBar[data-blk="tile"] { display:none; }
+    .mvBar button { min-height:44px; min-width:44px; }
+  }
   #myIconPrev { width:56px; height:56px; border-radius:50%; object-fit:cover; background:var(--bg); flex:none; }
   .themeList { display:grid; grid-template-columns:repeat(auto-fill, minmax(96px, 1fr)); gap:6px; }
   .themeList label { position:relative; display:flex; flex-direction:column; align-items:center; gap:4px; padding:6px; border:2px solid var(--line); border-radius:8px; cursor:pointer; font-size:13px; text-align:center; }
@@ -121,7 +136,7 @@
   button:disabled { opacity:.45; cursor:default; }
   button.sel { outline:2px solid var(--accent); font-weight:600; }
   button.hinted { outline:2px solid #8e44ad; }
-  /* 対局中は「Nová hra」を控えめな枠線のボタンにして、緑の「Potvrdiť」と見分けやすくし、置き場所もZáznam ťahovの下へ離す
+  /* 対局中は「Nová hra」を控えめな枠線のボタンにして、緑の「Potvrdiť」と見分けやすくし、置き場所もZáznam ťahovのDole離す
      （押し間違えると対局が消えるため。Koniec hry後・対局前は緑に戻して上に出す） */
   body.playing #newRow { order:1; margin-top:auto; } body.playing #foot { margin-top:0; }
   button.danger { background:#b03a2e; color:#fff; border-color:#b03a2e; }
@@ -472,7 +487,7 @@
 // 名前・メールは聞かず、盤の外の個Človekの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"47b387c6"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"5ae24fc8"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -648,6 +663,14 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <p class="note">Tu môžete ťah po ťahu prehrať partiu hranú na BGA alebo pri stole. V každom ťahu vyberte potiahnutú kartičku a položte ju za hráča na ťahu. „Nápoveda“ ukáže, kam by hrala AI, „Rozbor“ ukáže hodnotenie AI pri každom zadanom ťahu. Podporovaná je len základná hra (bez rozšírení a rieky) pre 2 hráčov, kde každá lúka dáva 3 body za každé dokončené mesto. Zadané ťahy zostávajú len v tomto prehliadači.</p>
   </div>
   <div id="result" hidden></div>
+  <!-- Usporiadať panely（「Vzhľad」→「Usporiadať」で出る。⠿ の帯をドラッグするか ↑↓ で動かし、順番は cc_panel_order に覚える。2026-12 satou） -->
+  <div id="arrHead" role="region" aria-labelledby="arrTitle">
+    <b id="arrTitle">Usporiadať panely</b>
+    <p class="note">Potiahnite lištu ⠿ alebo použite ↑ ↓. Poradie sa uloží len v tomto prehliadači.</p>
+    <p class="note mobOnly">Na telefóne zostáva skóre a potiahnutá kartička hneď pod doskou.</p>
+    <div class="row"><button type="button" id="arrReset">Predvolené poradie</button><button type="button" class="primary" id="arrDone">Hotovo</button></div>
+  </div>
+  <div class="mvBar" data-blk="score"><span class="grip" aria-hidden="true">⠿</span><b>Skóre</b><button type="button" class="mvUp" aria-label="Hore" title="Hore">↑</button><button type="button" class="mvDn" aria-label="Dole" title="Dole">↓</button></div>
   <div id="scoreSec">
     <h2>Skóre</h2>
     <div class="score" title="„s doskou“ = body, ak by hra skončila teraz">
@@ -655,6 +678,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <div class="ai" id="boxAi"><img id="iconAi" class="plIcon" alt="" hidden><span class="corner"><span class="think" id="thinkAi" role="status">premýšľa</span></span><small id="nameAi">AI</small><b id="scAi">0</b><span class="pr" id="prAi"></span><span class="mp" id="spAi"></span></div>
     </div>
   </div>
+  <div class="mvBar" data-blk="read"><span class="grip" aria-hidden="true">⠿</span><b>Šanca na výhru</b><button type="button" class="mvUp" aria-label="Hore" title="Hore">↑</button><button type="button" class="mvDn" aria-label="Dole" title="Dole">↓</button></div>
   <div id="readSec" hidden>
     <div><b>Šanca na výhru v priebehu partie</b> (odhad Sharakussonne)</div>
     <div id="readLine" aria-live="polite"></div>
@@ -672,6 +696,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <p><b>Hrubé chyby a pochybné ťahy</b> sa posudzujú podľa toho, o koľko váš ťah znížil vašu šancu na výhru (rovnako ako lichess a chess.com v šachu). Porovná sa šanca pred ťahom so šancou hneď po ňom, spriemerovanou cez všetky dielce, ktoré si AI môže potiahnuť ako ďalšie, aby sa nerátalo šťastie pri ťahaní. Pokles o 15 % a viac je hrubá chyba, o 8 % a viac pochybný ťah. Sú to červené a oranžové bodky v grafe a značky v zozname ťahov. Vráťte označený ťah tlačidlom „Späť“ a porovnajte ho s „Nápovedou“, aby ste videli, čo bolo zlé.</p>
     </details>
   </div>
+  <div class="mvBar" data-blk="tile"><span class="grip" aria-hidden="true">⠿</span><b>Potiahnutá kartička</b><button type="button" class="mvUp" aria-label="Hore" title="Hore">↑</button><button type="button" class="mvDn" aria-label="Dole" title="Dole">↓</button></div>
   <div id="tileSec">
     <h2><span id="tileWho">Potiahnutá kartička</span><span class="deck"> (v kôpke zostáva <span id="deckLeft">-</span>)</span></h2>
     <div id="tilebox">
@@ -687,6 +712,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </div>
     <div id="featInfo"></div>
   </div>
+  <div class="mvBar" data-blk="ai"><span class="grip" aria-hidden="true">⠿</span><b>Návrhy a poznámky AI</b><button type="button" class="mvUp" aria-label="Hore" title="Hore">↑</button><button type="button" class="mvDn" aria-label="Dole" title="Dole">↓</button></div>
   <div id="coachBox" hidden></div>
   <!-- 「Čítať hlbšie」: Sharakussonne Lite が読み直しなしで出したodporúčanéを、終盤の読み直しつきで出し直す（docs/PLAY_DEEP.md「Čítať hlbšie」） -->
   <div id="deepBox" hidden><img id="deepIcon" class="aiIcon" alt=""><span id="deepMsg"></span> <button type="button" id="btnDeep">Čítať hlbšie</button><button type="button" id="btnDeepStop" hidden>Zrušiť</button></div>
@@ -698,6 +724,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <p><img class="aiIcon" data-ai="lite" alt="" loading="lazy"><b>Sharakussonne Lite</b>: odľahčená verzia Sharakussonne. Beží na telefónoch, tabletoch a počítačoch bez WebGPU. Preveruje menej pokračovaní, a preto je slabšia než Sharakussonne. Pri hre proti Sharakussonne Lite dáva odporúčania Sharakussonne Lite.</p>
     <p><b>Koedo-kun</b>: vlastná AI webu s lineárnym hodnotením naučeným hrou samej proti sebe (rovnaká ako úroveň „Silná“). Bežne dáva odporúčania ona, pretože je ľahká a rýchla (pri hre proti Sharakussonne alebo po zobrazení šance na výhru ich dáva Sharakussonne).</p>
   </details>
+  <div class="mvBar" data-blk="info"><span class="grip" aria-hidden="true">⠿</span><b>Ťahy, zostávajúce kartičky, pravidlá</b><button type="button" class="mvUp" aria-label="Hore" title="Hore">↑</button><button type="button" class="mvDn" aria-label="Dole" title="Dole">↓</button></div>
   <div id="infoTabs" role="tablist">
     <button type="button" role="tab" id="tabLog" data-tab="log">Ťahy</button>
     <button type="button" role="tab" id="tabRemain" data-tab="remain">Zostáva kartičiek <span id="tabDeck"></span></button>
@@ -837,6 +864,9 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div class="row" style="margin-top:8px"><button type="button" id="bgPick">Vybrať obrázok pozadia</button><button type="button" id="bgDel" hidden>Odstrániť obrázok pozadia</button></div>
     <input id="bgFile" type="file" accept="image/*" hidden>
     <p class="note" id="bgErr" role="alert" hidden>Tento obrázok sa nedá načítať.</p>
+    <h4>Poradie panelov</h4>
+    <p class="note">Zoraďte panely (skóre, šanca na výhru, potiahnutá kartička, ťahy atď.) podľa seba.</p>
+    <div class="row"><button type="button" id="arrStart">Usporiadať</button><button type="button" id="arrReset2" hidden>Predvolené poradie</button></div>
     <div class="row" style="margin-top:14px;justify-content:flex-end"><button value="close">Zavrieť</button></div>
   </form>
 </dialog>
@@ -1684,7 +1714,7 @@ function dodgeButtons(to, focus) {
   const c = cv.getBoundingClientRect(), r = vb.getBoundingClientRect(), a = safeArea(), s = to.s, k = s * (rl ? .55 : .3);
   const bl = r.left - c.left, bt = r.top - c.top;  // ボタンの左上（盤の中の座標）
   const cells = rl || placeCells();
-  // ボタンの下に真ん中（押す所）が隠れるマスと、それを出すのに要る左・上へのずらし量
+  // ボタンの下に真ん中（押す所）が隠れるマスと、それを出すのに要る左・Horeのずらし量
   const hidden = v => cells.map(p => [v.ox + (p.x + .5)*s, v.oy - (p.y - .5)*s])
     .filter(([x, y]) => x > bl - k && y > bt - k && x < a.w && y < a.bottom);
   let best = to, bn = hidden(to).length;
@@ -2629,7 +2659,7 @@ endDlg.addEventListener("click", onResultClick);  // Koniec hryの窓の中のŤ
 // スマホ: 盤の高さを「画面 − Akcie欄（Skóre・Potiahnutá kartička）」にする
 function layoutMobile() {
   const mob = matchMedia("(max-width: 760px)").matches;
-  // 再生中は ◀ ▶・グラフ・説明文までを1画面に入れる（評価の切り替え・リンクのボタンは下へOdoslať）
+  // 再生中は ◀ ▶・グラフ・説明文までを1画面に入れる（評価の切り替え・リンクのボタンはDoleOdoslať）
   const rb = $("replayBar"), rp = rb.hidden ? 0 : $("rpNote").getBoundingClientRect().bottom - rb.getBoundingClientRect().top + 8;
   const barh = mob ? $("scoreSec").offsetHeight + $("tileSec").offsetHeight + $("editPick").offsetHeight + $("botNav").offsetHeight + rp + 30 : 0;
   const cur = document.documentElement.style.getPropertyValue("--barh");
@@ -2802,7 +2832,103 @@ $("bgDel").onclick = () => {
 };
 loadBg();
 $("colorList").onchange = e => { store.set(MYCOL_KEY, e.target.value); applyColors(); if (G) refresh(); else requestDraw(); };
-// 記録（Ťahy・残りタイル・Pravidlá）のタブ。選んだタブを覚える。隠れている欄（空のŤahy・Koniec hry後の残りタイル）のタブは出さない
+
+// ---------- Usporiadať panely（「Vzhľad」→「Usporiadať」。⠿ の帯をドラッグするか ↑↓ で動かす。順番はこのブラウザの中にだけ保存） ----------
+// 動かすのは右の欄（スマホでは盤の下の欄）のかたまり。DOM の順番そのものを入れ替える（#foot の前に並べ直す）。
+// スマホはSkóre・Potiahnutá kartičkaを CSS の order で盤のすぐ下に置いたままにする（盤と同じ1画面に収めるため）
+const PANEL_KEY = "cc_panel_order";
+const BLOCKS = {score: ["scoreSec"], read: ["readSec"], tile: ["tileSec"], ai: ["coachBox", "deepBox", "aboutAi"], info: ["infoTabs", "logSec", "remainSec", "rulesSec"]};
+const BLOCK_DEF = Object.keys(BLOCKS);
+const mvBar = k => document.querySelector(`.mvBar[data-blk="${k}"]`);
+let panelNow = BLOCK_DEF.slice();
+function savedPanelOrder() {
+  let o;
+  try { o = JSON.parse(store.get(PANEL_KEY) || "null"); } catch (e) { o = null; }
+  if (!Array.isArray(o)) return BLOCK_DEF.slice();
+  o = o.filter((k, i) => typeof k === "string" && BLOCKS[k] && o.indexOf(k) === i);
+  // 後から足したかたまりは、元の並びの位置に入れる
+  BLOCK_DEF.forEach((k, i) => { if (!o.includes(k)) o.splice(Math.min(i, o.length), 0, k); });
+  return o;
+}
+function applyPanelOrder(o) {
+  const foot = $("foot"), act = document.activeElement;
+  for (const k of o) for (const el of [mvBar(k), ...BLOCKS[k].map(id => $(id))]) foot.before(el);
+  panelNow = o.slice();
+  o.forEach((k, i) => { const b = mvBar(k); b.querySelector(".mvUp").disabled = i === 0; b.querySelector(".mvDn").disabled = i === o.length - 1; });
+  const moved = o.join() !== BLOCK_DEF.join();
+  $("arrReset2").hidden = !moved;
+  if (act && act !== document.activeElement && document.contains(act) && !act.disabled) act.focus({preventScroll: true});  // 動かすとフォーカスが外れるのでSpäť
+}
+function setPanelOrder(o) {
+  applyPanelOrder(o);
+  if (o.join() === BLOCK_DEF.join()) { try { localStorage.removeItem(PANEL_KEY); } catch (e) { /* 何もしない */ } } else store.set(PANEL_KEY, JSON.stringify(o));
+}
+function moveBlock(k, d) {
+  const o = panelNow.slice(), i = o.indexOf(k), j = i + d;
+  if (i < 0 || j < 0 || j >= o.length) return;
+  [o[i], o[j]] = [o[j], o[i]]; setPanelOrder(o);
+  const b = mvBar(k).querySelector(d < 0 ? ".mvUp" : ".mvDn");
+  (b.disabled ? mvBar(k).querySelector(d < 0 ? ".mvDn" : ".mvUp") : b).focus({preventScroll: true});
+  mvBar(k).scrollIntoView({block: "nearest"});
+}
+function startArrange() {
+  if ($("lookDlg").open) $("lookDlg").close();
+  document.body.classList.add("arranging");
+  $("arrHead").scrollIntoView({behavior: "smooth", block: "start"});
+  $("arrDone").focus({preventScroll: true});
+}
+function endArrange() { document.body.classList.remove("arranging"); arrDrag = null; }
+// ドラッグ: 帯を押したまま上下に動かすと、指の位置に合わせてかたまりの順番をその場で入れ替える
+const shown = el => el && !el.hidden && el.getClientRects().length > 0;
+function blockRect(k) {
+  let top = Infinity, bottom = -Infinity;
+  for (const el of [mvBar(k), ...BLOCKS[k].map(id => $(id))]) {
+    if (!shown(el)) continue;
+    const r = el.getBoundingClientRect(); top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom);
+  }
+  return {top, bottom};
+}
+let arrDrag = null;
+const asideEl = document.querySelector("aside");
+asideEl.addEventListener("pointerdown", e => {
+  const bar = e.target.closest(".mvBar");
+  if (!bar || e.target.closest("button") || !document.body.classList.contains("arranging") || e.button > 0) return;
+  e.preventDefault();
+  try { bar.setPointerCapture(e.pointerId); } catch (err) { /* 何もしない */ }
+  arrDrag = {k: bar.dataset.blk, id: e.pointerId, bar};
+  bar.classList.add("dragging");
+});
+asideEl.addEventListener("pointermove", e => {
+  if (!arrDrag || e.pointerId !== arrDrag.id) return;
+  const y = e.clientY, o = panelNow;
+  const free = o.filter(k => k !== arrDrag.k && shown(mvBar(k)));
+  let idx = 0;
+  for (const k of free) { const r = blockRect(k); if (y > (r.top + r.bottom) / 2) idx++; }
+  const n = free.slice(); n.splice(idx, 0, arrDrag.k);
+  o.forEach((k, i) => { if (!n.includes(k)) n.splice(Math.min(i, n.length), 0, k); });  // 動かせない欄（スマホのSkóre・タイル）は元の位置のまま
+  if (n.join() !== o.join()) applyPanelOrder(n);
+  // 端に近づいたら欄（PC）か画面（スマホ）を流す
+  const sc = getComputedStyle(asideEl).overflowY === "auto" ? asideEl : null;
+  const r = sc ? asideEl.getBoundingClientRect() : {top: 0, bottom: innerHeight};
+  const dy = y < r.top + 48 ? -14 : y > r.bottom - 48 ? 14 : 0;
+  if (dy) { if (sc) sc.scrollTop += dy; else scrollBy(0, dy); }
+});
+const dragEnd = e => {
+  if (!arrDrag || e.pointerId !== arrDrag.id) return;
+  arrDrag.bar.classList.remove("dragging"); arrDrag = null; setPanelOrder(panelNow);
+};
+asideEl.addEventListener("pointerup", dragEnd);
+asideEl.addEventListener("pointercancel", dragEnd);
+asideEl.addEventListener("click", e => {
+  const b = e.target.closest(".mvBar button"); if (!b) return;
+  moveBlock(b.closest(".mvBar").dataset.blk, b.classList.contains("mvUp") ? -1 : 1);
+});
+$("arrStart").onclick = startArrange;
+$("arrDone").onclick = endArrange;
+$("arrReset").onclick = () => setPanelOrder(BLOCK_DEF.slice());
+$("arrReset2").onclick = () => setPanelOrder(BLOCK_DEF.slice());
+applyPanelOrder(savedPanelOrder());
+// 記録（Ťahy, zostávajúce kartičky, pravidlá）のタブ。選んだタブを覚える。隠れている欄（空のŤahy・Koniec hry後の残りタイル）のタブは出さない
 var TABS = {log: "logSec", remain: "remainSec", rules: "rulesSec"};
 var curTab = TABS[store.get("cc_tab")] ? store.get("cc_tab") : "log";
 function syncTabs() {

@@ -433,5 +433,18 @@
  "後手": "segon",
  "自分の画像": "La teva imatge",
  "背景の画像を選ぶ": "Tria una imatge de fons",
- "背景の画像を消す": "Treu la imatge de fons"
+ "背景の画像を消す": "Treu la imatge de fons",
+ "欄の並べ替え": "Ordena els panells",
+ "⠿ の帯をドラッグするか、↑ ↓ で動かします。順番はこのブラウザの中にだけ保存します。": "Arrossega una barra ⠿ o fes servir ↑ ↓ per moure-la. L’ordre només es desa en aquest navegador.",
+ "スマホでは、得点と引いたタイルは盤のすぐ下から動きません。": "Al mòbil, la puntuació i la peça treta es queden just sota el tauler.",
+ "元の並びに戻す": "Ordre per defecte",
+ "完了": "Fet",
+ "上へ": "Amunt",
+ "下へ": "Avall",
+ "勝率の推移": "Possibilitat de guanyar",
+ "AIのおすすめ・説明": "Suggeriments i notes de la IA",
+ "棋譜・残りタイル・ルール": "Jugades, peces restants, regles",
+ "欄の並び": "Ordre dels panells",
+ "得点・勝率・引いたタイル・棋譜などの欄の順番を、好きな並びに変えられます。": "Posa els panells (puntuació, possibilitat de guanyar, peça treta, jugades, etc.) en l’ordre que vulguis.",
+ "並べ替える": "Ordena"
 }

@@ -433,5 +433,18 @@
  "後手": "második",
  "自分の画像": "Saját kép",
  "背景の画像を選ぶ": "Háttérkép választása",
- "背景の画像を消す": "Háttérkép törlése"
+ "背景の画像を消す": "Háttérkép törlése",
+ "欄の並べ替え": "Panelek elrendezése",
+ "⠿ の帯をドラッグするか、↑ ↓ で動かします。順番はこのブラウザの中にだけ保存します。": "Húzzon egy ⠿ sávot, vagy használja a ↑ ↓ gombokat. A sorrendet csak ez a böngésző tárolja.",
+ "スマホでは、得点と引いたタイルは盤のすぐ下から動きません。": "Telefonon a pontszám és a húzott lapka közvetlenül a tábla alatt marad.",
+ "元の並びに戻す": "Alapértelmezett sorrend",
+ "完了": "Kész",
+ "上へ": "Fel",
+ "下へ": "Le",
+ "勝率の推移": "Nyerési esély",
+ "AIのおすすめ・説明": "A gép javaslatai és megjegyzései",
+ "棋譜・残りタイル・ルール": "Lépések, maradék lapkák, szabályok",
+ "欄の並び": "Panelek sorrendje",
+ "得点・勝率・引いたタイル・棋譜などの欄の順番を、好きな並びに変えられます。": "Tegye a paneleket (pontszám, nyerési esély, húzott lapka, lépések stb.) tetszőleges sorrendbe.",
+ "並べ替える": "Elrendezés"
 }

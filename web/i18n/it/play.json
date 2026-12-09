@@ -433,5 +433,18 @@
  "後手": "secondo",
  "自分の画像": "La tua immagine",
  "背景の画像を選ぶ": "Scegli immagine di sfondo",
- "背景の画像を消す": "Rimuovi immagine di sfondo"
+ "背景の画像を消す": "Rimuovi immagine di sfondo",
+ "欄の並べ替え": "Disponi i pannelli",
+ "⠿ の帯をドラッグするか、↑ ↓ で動かします。順番はこのブラウザの中にだけ保存します。": "Trascina una barra ⠿ o usa ↑ ↓ per spostarla. L’ordine è salvato solo in questo browser.",
+ "スマホでは、得点と引いたタイルは盤のすぐ下から動きません。": "Sul telefono, punteggio e tessera pescata restano subito sotto il tabellone.",
+ "元の並びに戻す": "Ordine predefinito",
+ "完了": "Fatto",
+ "上へ": "Su",
+ "下へ": "Giù",
+ "勝率の推移": "Probabilità di vittoria",
+ "AIのおすすめ・説明": "Suggerimenti e note dell’IA",
+ "棋譜・残りタイル・ルール": "Mosse, tessere rimaste, regole",
+ "欄の並び": "Ordine dei pannelli",
+ "得点・勝率・引いたタイル・棋譜などの欄の順番を、好きな並びに変えられます。": "Metti i pannelli (punteggio, probabilità di vittoria, tessera pescata, mosse e altro) nell’ordine che preferisci.",
+ "並べ替える": "Disponi"
 }

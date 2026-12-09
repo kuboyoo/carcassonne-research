@@ -433,5 +433,18 @@
  "後手": "andrespiller",
  "自分の画像": "Eget bilde",
  "背景の画像を選ぶ": "Velg bakgrunnsbilde",
- "背景の画像を消す": "Fjern bakgrunnsbilde"
+ "背景の画像を消す": "Fjern bakgrunnsbilde",
+ "欄の並べ替え": "Ordne paneler",
+ "⠿ の帯をドラッグするか、↑ ↓ で動かします。順番はこのブラウザの中にだけ保存します。": "Dra en ⠿-linje, eller bruk ↑ ↓ for å flytte den. Rekkefølgen lagres bare i denne nettleseren.",
+ "スマホでは、得点と引いたタイルは盤のすぐ下から動きません。": "På mobil blir poeng og trukket brikke rett under brettet.",
+ "元の並びに戻す": "Standardrekkefølge",
+ "完了": "Ferdig",
+ "上へ": "Flytt opp",
+ "下へ": "Flytt ned",
+ "勝率の推移": "Vinnersjanse",
+ "AIのおすすめ・説明": "Forslag og notater fra AI-en",
+ "棋譜・残りタイル・ルール": "Trekk, brikker igjen, regler",
+ "欄の並び": "Rekkefølge på paneler",
+ "得点・勝率・引いたタイル・棋譜などの欄の順番を、好きな並びに変えられます。": "Sett panelene (poeng, vinnersjanse, trukket brikke, trekk osv.) i den rekkefølgen du vil.",
+ "並べ替える": "Ordne"
 }

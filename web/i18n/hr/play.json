@@ -433,5 +433,18 @@
  "後手": "drugi",
  "自分の画像": "Vaša slika",
  "背景の画像を選ぶ": "Odaberi sliku pozadine",
- "背景の画像を消す": "Ukloni sliku pozadine"
+ "背景の画像を消す": "Ukloni sliku pozadine",
+ "欄の並べ替え": "Raspored ploča",
+ "⠿ の帯をドラッグするか、↑ ↓ で動かします。順番はこのブラウザの中にだけ保存します。": "Povucite traku ⠿ ili koristite ↑ ↓. Redoslijed se sprema samo u ovom pregledniku.",
+ "スマホでは、得点と引いたタイルは盤のすぐ下から動きません。": "Na mobitelu bodovi i izvučena pločica ostaju odmah ispod ploče.",
+ "元の並びに戻す": "Zadani redoslijed",
+ "完了": "Gotovo",
+ "上へ": "Gore",
+ "下へ": "Dolje",
+ "勝率の推移": "Izgledi za pobjedu",
+ "AIのおすすめ・説明": "Prijedlozi i bilješke UI",
+ "棋譜・残りタイル・ルール": "Potezi, preostale pločice, pravila",
+ "欄の並び": "Redoslijed ploča",
+ "得点・勝率・引いたタイル・棋譜などの欄の順番を、好きな並びに変えられます。": "Složite ploče (bodovi, izgledi za pobjedu, izvučena pločica, potezi itd.) kako želite.",
+ "並べ替える": "Rasporedi"
 }

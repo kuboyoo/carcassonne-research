@@ -433,5 +433,18 @@
  "後手": "kedua",
  "自分の画像": "Gambar Anda",
  "背景の画像を選ぶ": "Pilih gambar latar",
- "背景の画像を消す": "Hapus gambar latar"
+ "背景の画像を消す": "Hapus gambar latar",
+ "欄の並べ替え": "Atur panel",
+ "⠿ の帯をドラッグするか、↑ ↓ で動かします。順番はこのブラウザの中にだけ保存します。": "Seret bilah ⠿ atau gunakan ↑ ↓ untuk memindahkannya. Urutan hanya disimpan di peramban ini.",
+ "スマホでは、得点と引いたタイルは盤のすぐ下から動きません。": "Di ponsel, skor dan ubin yang diambil tetap tepat di bawah papan.",
+ "元の並びに戻す": "Urutan bawaan",
+ "完了": "Selesai",
+ "上へ": "Naik",
+ "下へ": "Turun",
+ "勝率の推移": "Peluang menang",
+ "AIのおすすめ・説明": "Saran dan catatan AI",
+ "棋譜・残りタイル・ルール": "Langkah, ubin tersisa, aturan",
+ "欄の並び": "Urutan panel",
+ "得点・勝率・引いたタイル・棋譜などの欄の順番を、好きな並びに変えられます。": "Susun panel (skor, peluang menang, ubin yang diambil, langkah, dll.) sesuai keinginan.",
+ "並べ替える": "Atur"
 }

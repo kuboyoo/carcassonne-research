@@ -433,5 +433,18 @@
  "後手": "druhý",
  "自分の画像": "Vlastní obrázek",
  "背景の画像を選ぶ": "Vybrat obrázek pozadí",
- "背景の画像を消す": "Odebrat obrázek pozadí"
+ "背景の画像を消す": "Odebrat obrázek pozadí",
+ "欄の並べ替え": "Uspořádat panely",
+ "⠿ の帯をドラッグするか、↑ ↓ で動かします。順番はこのブラウザの中にだけ保存します。": "Přetáhněte lištu ⠿ nebo použijte ↑ ↓. Pořadí se uloží jen v tomto prohlížeči.",
+ "スマホでは、得点と引いたタイルは盤のすぐ下から動きません。": "Na telefonu zůstává skóre a tažená karta hned pod deskou.",
+ "元の並びに戻す": "Výchozí pořadí",
+ "完了": "Hotovo",
+ "上へ": "Nahoru",
+ "下へ": "Dolů",
+ "勝率の推移": "Šance na výhru",
+ "AIのおすすめ・説明": "Návrhy a poznámky AI",
+ "棋譜・残りタイル・ルール": "Tahy, zbývající karty, pravidla",
+ "欄の並び": "Pořadí panelů",
+ "得点・勝率・引いたタイル・棋譜などの欄の順番を、好きな並びに変えられます。": "Seřaďte panely (skóre, šance na výhru, tažená karta, tahy atd.) podle sebe.",
+ "並べ替える": "Uspořádat"
 }

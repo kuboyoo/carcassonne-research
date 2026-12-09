@@ -18,6 +18,21 @@
   :root[data-theme=dark] { --bg:#1d1f1c; --panel:#2a2d29; --ink:#e8e6df; --muted:#9a9a90; --line:#43463f; --accent:#6fbf73; --coach:#c08ad8; }
   #lookDlg { max-width:min(440px, calc(100vw - 24px)); box-sizing:border-box; }
   #lookDlg h4 { margin:12px 0 6px; font-size:14px; }
+  /* Disponi i pannelli（「Aspetto」→「Disponi」）。ふだんは帯も案内も出さない。帯はドラッグで動かすので touch-action:none（指で動かしても画面が流れない） */
+  .mvBar, #arrHead, .mobOnly { display:none; }
+  body.arranging #arrHead { display:block; order:-10; border:2px solid var(--accent); border-radius:10px; padding:8px 10px; background:var(--bg); }
+  #arrHead .note { margin:4px 0 8px; font-size:13px; color:var(--muted); }
+  body.arranging .mvBar { display:flex; align-items:center; gap:6px; padding:2px 4px 2px 8px; border:1px dashed var(--accent); border-radius:8px; background:var(--bg); cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; }
+  body.arranging .mvBar b { flex:1; min-width:0; font-size:13px; }
+  .mvBar .grip { font-size:18px; line-height:1; color:var(--muted); }
+  .mvBar button { min-width:40px; min-height:36px; padding:0; }
+  .mvBar.dragging { cursor:grabbing; border-style:solid; box-shadow:0 4px 14px rgba(0,0,0,.25); }
+  @media (max-width: 760px) {
+    body.arranging .mobOnly { display:block; }
+    /* スマホはPunteggioとTessera pescataを盤のすぐ下に置いたまま（盤と同じ1画面に収める）なので、その2つは動かさない */
+    body.arranging .mvBar[data-blk="score"], body.arranging .mvBar[data-blk="tile"] { display:none; }
+    .mvBar button { min-height:44px; min-width:44px; }
+  }
   #myIconPrev { width:56px; height:56px; border-radius:50%; object-fit:cover; background:var(--bg); flex:none; }
   .themeList { display:grid; grid-template-columns:repeat(auto-fill, minmax(96px, 1fr)); gap:6px; }
   .themeList label { position:relative; display:flex; flex-direction:column; align-items:center; gap:4px; padding:6px; border:2px solid var(--line); border-radius:8px; cursor:pointer; font-size:13px; text-align:center; }
@@ -121,7 +136,7 @@
   button:disabled { opacity:.45; cursor:default; }
   button.sel { outline:2px solid var(--accent); font-weight:600; }
   button.hinted { outline:2px solid #8e44ad; }
-  /* 対局中は「Nuova partita」を控えめな枠線のボタンにして、緑の「Conferma」と見分けやすくし、置き場所もRegistro delle mosseの下へ離す
+  /* 対局中は「Nuova partita」を控えめな枠線のボタンにして、緑の「Conferma」と見分けやすくし、置き場所もRegistro delle mosseのGiù離す
      （押し間違えると対局が消えるため。Fine partita後・対局前は緑に戻して上に出す） */
   body.playing #newRow { order:1; margin-top:auto; } body.playing #foot { margin-top:0; }
   button.danger { background:#b03a2e; color:#fff; border-color:#b03a2e; }
@@ -472,7 +487,7 @@
 // 名前・メールは聞かず、盤の外の個Personaの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"c822a054"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"b7fe298e"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -648,6 +663,14 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <p class="note">Ricostruisci mossa per mossa una partita giocata su BGA o al tavolo. A ogni turno scegli la tessera pescata e piazzala per il giocatore di turno. «Suggerimento» mostra dove giocherebbe l’IA, «Rivedi» mostra il voto dell’IA per ogni mossa inserita. È supportato solo il gioco base (senza espansioni né fiume) a 2 giocatori, con ogni campo che vale 3 punti per città completata. Le mosse inserite restano solo in questo browser.</p>
   </div>
   <div id="result" hidden></div>
+  <!-- Disponi i pannelli（「Aspetto」→「Disponi」で出る。⠿ の帯をドラッグするか ↑↓ で動かし、順番は cc_panel_order に覚える。2026-12 satou） -->
+  <div id="arrHead" role="region" aria-labelledby="arrTitle">
+    <b id="arrTitle">Disponi i pannelli</b>
+    <p class="note">Trascina una barra ⠿ o usa ↑ ↓ per spostarla. L’ordine è salvato solo in questo browser.</p>
+    <p class="note mobOnly">Sul telefono, punteggio e tessera pescata restano subito sotto il tabellone.</p>
+    <div class="row"><button type="button" id="arrReset">Ordine predefinito</button><button type="button" class="primary" id="arrDone">Fatto</button></div>
+  </div>
+  <div class="mvBar" data-blk="score"><span class="grip" aria-hidden="true">⠿</span><b>Punteggio</b><button type="button" class="mvUp" aria-label="Su" title="Su">↑</button><button type="button" class="mvDn" aria-label="Giù" title="Giù">↓</button></div>
   <div id="scoreSec">
     <h2>Punteggio</h2>
     <div class="score" title="“con tabellone” = punti se la partita finisse ora">
@@ -655,6 +678,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <div class="ai" id="boxAi"><img id="iconAi" class="plIcon" alt="" hidden><span class="corner"><span class="think" id="thinkAi" role="status">pensa</span></span><small id="nameAi">IA</small><b id="scAi">0</b><span class="pr" id="prAi"></span><span class="mp" id="spAi"></span></div>
     </div>
   </div>
+  <div class="mvBar" data-blk="read"><span class="grip" aria-hidden="true">⠿</span><b>Probabilità di vittoria</b><button type="button" class="mvUp" aria-label="Su" title="Su">↑</button><button type="button" class="mvDn" aria-label="Giù" title="Giù">↓</button></div>
   <div id="readSec" hidden>
     <div><b>Probabilità di vittoria nel corso della partita</b> (lettura di Sharakussonne)</div>
     <div id="readLine" aria-live="polite"></div>
@@ -672,6 +696,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <p><b>Errori gravi e mosse dubbie</b> si giudicano da quanto la tua mossa ha abbassato la tua probabilità di vittoria (la stessa idea di lichess e chess.com negli scacchi). Si confronta la probabilità prima della mossa con quella subito dopo, mediata su tutte le tessere che l’IA potrebbe pescare dopo, così la fortuna della pesca non conta. Un calo del 15% o più è un errore grave, dell’8% o più una mossa dubbia. Sono i punti rossi e arancioni del grafico e i segni nell’elenco delle mosse. Riprendi una mossa segnata con «Annulla» e confrontala con «Suggerimento» per capire cosa non andava.</p>
     </details>
   </div>
+  <div class="mvBar" data-blk="tile"><span class="grip" aria-hidden="true">⠿</span><b>Tessera pescata</b><button type="button" class="mvUp" aria-label="Su" title="Su">↑</button><button type="button" class="mvDn" aria-label="Giù" title="Giù">↓</button></div>
   <div id="tileSec">
     <h2><span id="tileWho">Tessera pescata</span><span class="deck"> (<span id="deckLeft">-</span> rimaste nel sacchetto)</span></h2>
     <div id="tilebox">
@@ -687,6 +712,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </div>
     <div id="featInfo"></div>
   </div>
+  <div class="mvBar" data-blk="ai"><span class="grip" aria-hidden="true">⠿</span><b>Suggerimenti e note dell’IA</b><button type="button" class="mvUp" aria-label="Su" title="Su">↑</button><button type="button" class="mvDn" aria-label="Giù" title="Giù">↓</button></div>
   <div id="coachBox" hidden></div>
   <!-- 「Leggi più a fondo」: Sharakussonne Lite が読み直しなしで出したconsigliatoを、終盤の読み直しつきで出し直す（docs/PLAY_DEEP.md「Leggi più a fondo」） -->
   <div id="deepBox" hidden><img id="deepIcon" class="aiIcon" alt=""><span id="deepMsg"></span> <button type="button" id="btnDeep">Leggi più a fondo</button><button type="button" id="btnDeepStop" hidden>Annulla</button></div>
@@ -698,6 +724,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <p><img class="aiIcon" data-ai="lite" alt="" loading="lazy"><b>Sharakussonne Lite</b>: una versione leggera di Sharakussonne. Funziona su telefoni, tablet e computer senza WebGPU. Esamina meno continuazioni, quindi è più debole di Sharakussonne. Mentre giochi contro Sharakussonne Lite, i suggerimenti li dà Sharakussonne Lite.</p>
     <p><b>Koedo-kun</b>: l’IA del sito, con una valutazione lineare appresa giocando contro sé stessa (il livello «Forte»). Di solito dà lei i suggerimenti, perché è leggera e veloce (mentre giochi contro Sharakussonne o dopo aver mostrato la probabilità di vittoria, li dà Sharakussonne).</p>
   </details>
+  <div class="mvBar" data-blk="info"><span class="grip" aria-hidden="true">⠿</span><b>Mosse, tessere rimaste, regole</b><button type="button" class="mvUp" aria-label="Su" title="Su">↑</button><button type="button" class="mvDn" aria-label="Giù" title="Giù">↓</button></div>
   <div id="infoTabs" role="tablist">
     <button type="button" role="tab" id="tabLog" data-tab="log">Mosse</button>
     <button type="button" role="tab" id="tabRemain" data-tab="remain">Tessere rimaste <span id="tabDeck"></span></button>
@@ -837,6 +864,9 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div class="row" style="margin-top:8px"><button type="button" id="bgPick">Scegli immagine di sfondo</button><button type="button" id="bgDel" hidden>Rimuovi immagine di sfondo</button></div>
     <input id="bgFile" type="file" accept="image/*" hidden>
     <p class="note" id="bgErr" role="alert" hidden>Impossibile leggere questa immagine.</p>
+    <h4>Ordine dei pannelli</h4>
+    <p class="note">Metti i pannelli (punteggio, probabilità di vittoria, tessera pescata, mosse e altro) nell’ordine che preferisci.</p>
+    <div class="row"><button type="button" id="arrStart">Disponi</button><button type="button" id="arrReset2" hidden>Ordine predefinito</button></div>
     <div class="row" style="margin-top:14px;justify-content:flex-end"><button value="close">Chiudi</button></div>
   </form>
 </dialog>
@@ -1684,7 +1714,7 @@ function dodgeButtons(to, focus) {
   const c = cv.getBoundingClientRect(), r = vb.getBoundingClientRect(), a = safeArea(), s = to.s, k = s * (rl ? .55 : .3);
   const bl = r.left - c.left, bt = r.top - c.top;  // ボタンの左上（盤の中の座標）
   const cells = rl || placeCells();
-  // ボタンの下に真ん中（押す所）が隠れるマスと、それを出すのに要る左・上へのずらし量
+  // ボタンの下に真ん中（押す所）が隠れるマスと、それを出すのに要る左・Suのずらし量
   const hidden = v => cells.map(p => [v.ox + (p.x + .5)*s, v.oy - (p.y - .5)*s])
     .filter(([x, y]) => x > bl - k && y > bt - k && x < a.w && y < a.bottom);
   let best = to, bn = hidden(to).length;
@@ -2629,7 +2659,7 @@ endDlg.addEventListener("click", onResultClick);  // Fine partitaの窓の中の
 // スマホ: 盤の高さを「画面 − Azioni欄（Punteggio・Tessera pescata）」にする
 function layoutMobile() {
   const mob = matchMedia("(max-width: 760px)").matches;
-  // 再生中は ◀ ▶・グラフ・説明文までを1画面に入れる（評価の切り替え・リンクのボタンは下へInvia）
+  // 再生中は ◀ ▶・グラフ・説明文までを1画面に入れる（評価の切り替え・リンクのボタンはGiùInvia）
   const rb = $("replayBar"), rp = rb.hidden ? 0 : $("rpNote").getBoundingClientRect().bottom - rb.getBoundingClientRect().top + 8;
   const barh = mob ? $("scoreSec").offsetHeight + $("tileSec").offsetHeight + $("editPick").offsetHeight + $("botNav").offsetHeight + rp + 30 : 0;
   const cur = document.documentElement.style.getPropertyValue("--barh");
@@ -2802,7 +2832,103 @@ $("bgDel").onclick = () => {
 };
 loadBg();
 $("colorList").onchange = e => { store.set(MYCOL_KEY, e.target.value); applyColors(); if (G) refresh(); else requestDraw(); };
-// 記録（Mosse・残りタイル・Regole）のタブ。選んだタブを覚える。隠れている欄（空のMosse・Fine partita後の残りタイル）のタブは出さない
+
+// ---------- Disponi i pannelli（「Aspetto」→「Disponi」。⠿ の帯をドラッグするか ↑↓ で動かす。順番はこのブラウザの中にだけ保存） ----------
+// 動かすのは右の欄（スマホでは盤の下の欄）のかたまり。DOM の順番そのものを入れ替える（#foot の前に並べ直す）。
+// スマホはPunteggio・Tessera pescataを CSS の order で盤のすぐ下に置いたままにする（盤と同じ1画面に収めるため）
+const PANEL_KEY = "cc_panel_order";
+const BLOCKS = {score: ["scoreSec"], read: ["readSec"], tile: ["tileSec"], ai: ["coachBox", "deepBox", "aboutAi"], info: ["infoTabs", "logSec", "remainSec", "rulesSec"]};
+const BLOCK_DEF = Object.keys(BLOCKS);
+const mvBar = k => document.querySelector(`.mvBar[data-blk="${k}"]`);
+let panelNow = BLOCK_DEF.slice();
+function savedPanelOrder() {
+  let o;
+  try { o = JSON.parse(store.get(PANEL_KEY) || "null"); } catch (e) { o = null; }
+  if (!Array.isArray(o)) return BLOCK_DEF.slice();
+  o = o.filter((k, i) => typeof k === "string" && BLOCKS[k] && o.indexOf(k) === i);
+  // 後から足したかたまりは、元の並びの位置に入れる
+  BLOCK_DEF.forEach((k, i) => { if (!o.includes(k)) o.splice(Math.min(i, o.length), 0, k); });
+  return o;
+}
+function applyPanelOrder(o) {
+  const foot = $("foot"), act = document.activeElement;
+  for (const k of o) for (const el of [mvBar(k), ...BLOCKS[k].map(id => $(id))]) foot.before(el);
+  panelNow = o.slice();
+  o.forEach((k, i) => { const b = mvBar(k); b.querySelector(".mvUp").disabled = i === 0; b.querySelector(".mvDn").disabled = i === o.length - 1; });
+  const moved = o.join() !== BLOCK_DEF.join();
+  $("arrReset2").hidden = !moved;
+  if (act && act !== document.activeElement && document.contains(act) && !act.disabled) act.focus({preventScroll: true});  // 動かすとフォーカスが外れるのでIndietro
+}
+function setPanelOrder(o) {
+  applyPanelOrder(o);
+  if (o.join() === BLOCK_DEF.join()) { try { localStorage.removeItem(PANEL_KEY); } catch (e) { /* 何もしない */ } } else store.set(PANEL_KEY, JSON.stringify(o));
+}
+function moveBlock(k, d) {
+  const o = panelNow.slice(), i = o.indexOf(k), j = i + d;
+  if (i < 0 || j < 0 || j >= o.length) return;
+  [o[i], o[j]] = [o[j], o[i]]; setPanelOrder(o);
+  const b = mvBar(k).querySelector(d < 0 ? ".mvUp" : ".mvDn");
+  (b.disabled ? mvBar(k).querySelector(d < 0 ? ".mvDn" : ".mvUp") : b).focus({preventScroll: true});
+  mvBar(k).scrollIntoView({block: "nearest"});
+}
+function startArrange() {
+  if ($("lookDlg").open) $("lookDlg").close();
+  document.body.classList.add("arranging");
+  $("arrHead").scrollIntoView({behavior: "smooth", block: "start"});
+  $("arrDone").focus({preventScroll: true});
+}
+function endArrange() { document.body.classList.remove("arranging"); arrDrag = null; }
+// ドラッグ: 帯を押したまま上下に動かすと、指の位置に合わせてかたまりの順番をその場で入れ替える
+const shown = el => el && !el.hidden && el.getClientRects().length > 0;
+function blockRect(k) {
+  let top = Infinity, bottom = -Infinity;
+  for (const el of [mvBar(k), ...BLOCKS[k].map(id => $(id))]) {
+    if (!shown(el)) continue;
+    const r = el.getBoundingClientRect(); top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom);
+  }
+  return {top, bottom};
+}
+let arrDrag = null;
+const asideEl = document.querySelector("aside");
+asideEl.addEventListener("pointerdown", e => {
+  const bar = e.target.closest(".mvBar");
+  if (!bar || e.target.closest("button") || !document.body.classList.contains("arranging") || e.button > 0) return;
+  e.preventDefault();
+  try { bar.setPointerCapture(e.pointerId); } catch (err) { /* 何もしない */ }
+  arrDrag = {k: bar.dataset.blk, id: e.pointerId, bar};
+  bar.classList.add("dragging");
+});
+asideEl.addEventListener("pointermove", e => {
+  if (!arrDrag || e.pointerId !== arrDrag.id) return;
+  const y = e.clientY, o = panelNow;
+  const free = o.filter(k => k !== arrDrag.k && shown(mvBar(k)));
+  let idx = 0;
+  for (const k of free) { const r = blockRect(k); if (y > (r.top + r.bottom) / 2) idx++; }
+  const n = free.slice(); n.splice(idx, 0, arrDrag.k);
+  o.forEach((k, i) => { if (!n.includes(k)) n.splice(Math.min(i, n.length), 0, k); });  // 動かせない欄（スマホのPunteggio・タイル）は元の位置のまま
+  if (n.join() !== o.join()) applyPanelOrder(n);
+  // 端に近づいたら欄（PC）か画面（スマホ）を流す
+  const sc = getComputedStyle(asideEl).overflowY === "auto" ? asideEl : null;
+  const r = sc ? asideEl.getBoundingClientRect() : {top: 0, bottom: innerHeight};
+  const dy = y < r.top + 48 ? -14 : y > r.bottom - 48 ? 14 : 0;
+  if (dy) { if (sc) sc.scrollTop += dy; else scrollBy(0, dy); }
+});
+const dragEnd = e => {
+  if (!arrDrag || e.pointerId !== arrDrag.id) return;
+  arrDrag.bar.classList.remove("dragging"); arrDrag = null; setPanelOrder(panelNow);
+};
+asideEl.addEventListener("pointerup", dragEnd);
+asideEl.addEventListener("pointercancel", dragEnd);
+asideEl.addEventListener("click", e => {
+  const b = e.target.closest(".mvBar button"); if (!b) return;
+  moveBlock(b.closest(".mvBar").dataset.blk, b.classList.contains("mvUp") ? -1 : 1);
+});
+$("arrStart").onclick = startArrange;
+$("arrDone").onclick = endArrange;
+$("arrReset").onclick = () => setPanelOrder(BLOCK_DEF.slice());
+$("arrReset2").onclick = () => setPanelOrder(BLOCK_DEF.slice());
+applyPanelOrder(savedPanelOrder());
+// 記録（Mosse, tessere rimaste, regole）のタブ。選んだタブを覚える。隠れている欄（空のMosse・Fine partita後の残りタイル）のタブは出さない
 var TABS = {log: "logSec", remain: "remainSec", rules: "rulesSec"};
 var curTab = TABS[store.get("cc_tab")] ? store.get("cc_tab") : "log";
 function syncTabs() {

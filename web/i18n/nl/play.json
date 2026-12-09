@@ -433,5 +433,18 @@
  "後手": "tweede",
  "自分の画像": "Eigen afbeelding",
  "背景の画像を選ぶ": "Achtergrondafbeelding kiezen",
- "背景の画像を消す": "Achtergrondafbeelding verwijderen"
+ "背景の画像を消す": "Achtergrondafbeelding verwijderen",
+ "欄の並べ替え": "Panelen ordenen",
+ "⠿ の帯をドラッグするか、↑ ↓ で動かします。順番はこのブラウザの中にだけ保存します。": "Sleep een ⠿-balk of gebruik ↑ ↓ om hem te verplaatsen. De volgorde wordt alleen in deze browser bewaard.",
+ "スマホでは、得点と引いたタイルは盤のすぐ下から動きません。": "Op een telefoon blijven de score en de getrokken tegel direct onder het bord.",
+ "元の並びに戻す": "Standaardvolgorde",
+ "完了": "Klaar",
+ "上へ": "Omhoog",
+ "下へ": "Omlaag",
+ "勝率の推移": "Winkans",
+ "AIのおすすめ・説明": "Suggesties en uitleg van de AI",
+ "棋譜・残りタイル・ルール": "Zetten, resterende tegels, regels",
+ "欄の並び": "Volgorde van panelen",
+ "得点・勝率・引いたタイル・棋譜などの欄の順番を、好きな並びに変えられます。": "Zet de panelen (score, winkans, getrokken tegel, zetten enz.) in de volgorde die jij wilt.",
+ "並べ替える": "Ordenen"
 }

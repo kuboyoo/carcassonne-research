@@ -433,5 +433,18 @@
  "後手": "toinen",
  "自分の画像": "Oma kuva",
  "背景の画像を選ぶ": "Valitse taustakuva",
- "背景の画像を消す": "Poista taustakuva"
+ "背景の画像を消す": "Poista taustakuva",
+ "欄の並べ替え": "Järjestä paneelit",
+ "⠿ の帯をドラッグするか、↑ ↓ で動かします。順番はこのブラウザの中にだけ保存します。": "Vedä ⠿-palkkia tai siirrä sitä ↑ ↓ -painikkeilla. Järjestys tallennetaan vain tähän selaimeen.",
+ "スマホでは、得点と引いたタイルは盤のすぐ下から動きません。": "Puhelimessa pisteet ja nostettu laatta pysyvät heti laudan alla.",
+ "元の並びに戻す": "Oletusjärjestys",
+ "完了": "Valmis",
+ "上へ": "Ylös",
+ "下へ": "Alas",
+ "勝率の推移": "Voittomahdollisuus",
+ "AIのおすすめ・説明": "Tekoälyn ehdotukset ja huomiot",
+ "棋譜・残りタイル・ルール": "Siirrot, jäljellä olevat laatat, säännöt",
+ "欄の並び": "Paneelien järjestys",
+ "得点・勝率・引いたタイル・棋譜などの欄の順番を、好きな並びに変えられます。": "Laita paneelit (pisteet, voittomahdollisuus, nostettu laatta, siirrot ym.) haluamaasi järjestykseen.",
+ "並べ替える": "Järjestä"
 }

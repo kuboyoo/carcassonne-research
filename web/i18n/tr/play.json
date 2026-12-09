@@ -433,5 +433,18 @@
  "後手": "ikinci",
  "自分の画像": "Kendi resmin",
  "背景の画像を選ぶ": "Arka plan resmi seç",
- "背景の画像を消す": "Arka plan resmini kaldır"
+ "背景の画像を消す": "Arka plan resmini kaldır",
+ "欄の並べ替え": "Panelleri düzenle",
+ "⠿ の帯をドラッグするか、↑ ↓ で動かします。順番はこのブラウザの中にだけ保存します。": "Bir ⠿ çubuğunu sürükleyin ya da ↑ ↓ kullanın. Sıra yalnızca bu tarayıcıda saklanır.",
+ "スマホでは、得点と引いたタイルは盤のすぐ下から動きません。": "Telefonda puan ve çekilen karo tahtanın hemen altında kalır.",
+ "元の並びに戻す": "Varsayılan sıra",
+ "完了": "Bitti",
+ "上へ": "Yukarı",
+ "下へ": "Aşağı",
+ "勝率の推移": "Kazanma şansı",
+ "AIのおすすめ・説明": "Yapay zekânın önerileri ve notları",
+ "棋譜・残りタイル・ルール": "Hamleler, kalan karolar, kurallar",
+ "欄の並び": "Panel sırası",
+ "得点・勝率・引いたタイル・棋譜などの欄の順番を、好きな並びに変えられます。": "Panelleri (puan, kazanma şansı, çekilen karo, hamleler vb.) istediğiniz sıraya koyun.",
+ "並べ替える": "Düzenle"
 }

@@ -433,5 +433,18 @@
  "後手": "teine",
  "自分の画像": "Oma pilt",
  "背景の画像を選ぶ": "Vali taustapilt",
- "背景の画像を消す": "Eemalda taustapilt"
+ "背景の画像を消す": "Eemalda taustapilt",
+ "欄の並べ替え": "Paneelide järjestus",
+ "⠿ の帯をドラッグするか、↑ ↓ で動かします。順番はこのブラウザの中にだけ保存します。": "Lohista ⠿-riba või liiguta seda nuppudega ↑ ↓. Järjestus salvestatakse ainult selles brauseris.",
+ "スマホでは、得点と引いたタイルは盤のすぐ下から動きません。": "Telefonis jäävad skoor ja tõmmatud plaat kohe laua alla.",
+ "元の並びに戻す": "Vaikejärjestus",
+ "完了": "Valmis",
+ "上へ": "Üles",
+ "下へ": "Alla",
+ "勝率の推移": "Võiduvõimalus",
+ "AIのおすすめ・説明": "Tehisaru soovitused ja märkused",
+ "棋譜・残りタイル・ルール": "Käigud, allesjäänud plaadid, reeglid",
+ "欄の並び": "Paneelide järjekord",
+ "得点・勝率・引いたタイル・棋譜などの欄の順番を、好きな並びに変えられます。": "Pane paneelid (skoor, võiduvõimalus, tõmmatud plaat, käigud jm) endale sobivasse järjekorda.",
+ "並べ替える": "Järjesta"
 }

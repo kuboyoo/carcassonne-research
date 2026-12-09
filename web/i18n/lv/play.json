@@ -433,5 +433,18 @@
  "後手": "otrais",
  "自分の画像": "Savs attēls",
  "背景の画像を選ぶ": "Izvēlēties fona attēlu",
- "背景の画像を消す": "Noņemt fona attēlu"
+ "背景の画像を消す": "Noņemt fona attēlu",
+ "欄の並べ替え": "Paneļu kārtība",
+ "⠿ の帯をドラッグするか、↑ ↓ で動かします。順番はこのブラウザの中にだけ保存します。": "Velciet ⠿ joslu vai izmantojiet ↑ ↓. Secība tiek saglabāta tikai šajā pārlūkā.",
+ "スマホでは、得点と引いたタイルは盤のすぐ下から動きません。": "Telefonā punkti un paņemtais lauciņš paliek tieši zem laukuma.",
+ "元の並びに戻す": "Noklusējuma secība",
+ "完了": "Gatavs",
+ "上へ": "Uz augšu",
+ "下へ": "Uz leju",
+ "勝率の推移": "Uzvaras izredzes",
+ "AIのおすすめ・説明": "MI ieteikumi un piezīmes",
+ "棋譜・残りタイル・ルール": "Gājieni, atlikušie lauciņi, noteikumi",
+ "欄の並び": "Paneļu secība",
+ "得点・勝率・引いたタイル・棋譜などの欄の順番を、好きな並びに変えられます。": "Sakārtojiet paneļus (punkti, uzvaras izredzes, paņemtais lauciņš, gājieni u.c.) sev vēlamā secībā.",
+ "並べ替える": "Kārtot"
 }

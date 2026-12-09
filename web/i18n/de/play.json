@@ -433,5 +433,18 @@
  "後手": "Zweiter",
  "自分の画像": "Eigenes Bild",
  "背景の画像を選ぶ": "Hintergrundbild wählen",
- "背景の画像を消す": "Hintergrundbild entfernen"
+ "背景の画像を消す": "Hintergrundbild entfernen",
+ "欄の並べ替え": "Bereiche anordnen",
+ "⠿ の帯をドラッグするか、↑ ↓ で動かします。順番はこのブラウザの中にだけ保存します。": "Ziehe eine ⠿-Leiste oder verschiebe sie mit ↑ ↓. Die Reihenfolge wird nur in diesem Browser gespeichert.",
+ "スマホでは、得点と引いたタイルは盤のすぐ下から動きません。": "Auf dem Handy bleiben Punkte und gezogene Karte direkt unter dem Brett.",
+ "元の並びに戻す": "Standardreihenfolge",
+ "完了": "Fertig",
+ "上へ": "Nach oben",
+ "下へ": "Nach unten",
+ "勝率の推移": "Gewinnchance",
+ "AIのおすすめ・説明": "Vorschläge und Hinweise der KI",
+ "棋譜・残りタイル・ルール": "Züge, restliche Karten, Regeln",
+ "欄の並び": "Reihenfolge der Bereiche",
+ "得点・勝率・引いたタイル・棋譜などの欄の順番を、好きな並びに変えられます。": "Ordne die Bereiche (Punkte, Gewinnchance, gezogene Karte, Züge usw.) beliebig an.",
+ "並べ替える": "Anordnen"
 }

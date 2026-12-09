@@ -433,5 +433,18 @@
  "後手": "kedua",
  "自分の画像": "Imej anda",
  "背景の画像を選ぶ": "Pilih imej latar",
- "背景の画像を消す": "Buang imej latar"
+ "背景の画像を消す": "Buang imej latar",
+ "欄の並べ替え": "Susun panel",
+ "⠿ の帯をドラッグするか、↑ ↓ で動かします。順番はこのブラウザの中にだけ保存します。": "Seret bar ⠿ atau gunakan ↑ ↓ untuk mengalihkannya. Susunan disimpan dalam pelayar ini sahaja.",
+ "スマホでは、得点と引いたタイルは盤のすぐ下から動きません。": "Di telefon, mata dan jubin yang diambil kekal betul-betul di bawah papan.",
+ "元の並びに戻す": "Susunan asal",
+ "完了": "Selesai",
+ "上へ": "Naik",
+ "下へ": "Turun",
+ "勝率の推移": "Peluang menang",
+ "AIのおすすめ・説明": "Cadangan dan nota AI",
+ "棋譜・残りタイル・ルール": "Langkah, jubin tinggal, peraturan",
+ "欄の並び": "Susunan panel",
+ "得点・勝率・引いたタイル・棋譜などの欄の順番を、好きな並びに変えられます。": "Susun panel (mata, peluang menang, jubin yang diambil, langkah dan lain-lain) mengikut kehendak anda.",
+ "並べ替える": "Susun"
 }
