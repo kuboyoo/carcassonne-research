@@ -364,5 +364,16 @@
  "もう一度押すと消えます": "Na zmazanie stlačte znova",
  "▼ ${op}有利": "▼ ${op} vedie",
  "${op}が取りそう": "${op} asi získa",
- "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})"
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})",
+ "この対局をAIの勝ちとして終える（ここまでの棋譜は残ります）": "Ukončiť túto partiu ako výhru AI (doterajší záznam zostane)",
+ "<span aria-hidden=\"true\">🏳</span> 投了": "<span aria-hidden=\"true\">🏳</span> Vzdať sa",
+ "投了しますか？": "Vzdať sa?",
+ "AIの勝ちとして、この対局を終えます。ここまでの棋譜は残るので、再生・振り返り・研究への提供に使えます。": "Partia sa skončí výhrou AI. Doterajší záznam zostane, takže si ho môžete prehrať, prejsť alebo darovať výskumu.",
+ "続ける": "Hrať ďalej",
+ "投了する": "Vzdať sa",
+ "投了（AIの勝ち）": "Vzdané (vyhráva AI)",
+ "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Prehrávanie: ${sideName(G.replay.resigned)} sa vzdal(a) po ťahu ${G.replay.ply}. ◀ späť",
+ "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Vzdané: ${G.scores[h]} − ${G.scores[a]} (vyhráva AI)",
+ "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Body zodpovedajú stavu v okamihu vzdania. Doterajší záznam zostane.",
+ "・投了": " · vzdané"
 }

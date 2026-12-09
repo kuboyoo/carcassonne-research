@@ -364,5 +364,16 @@
  "もう一度押すと消えます": "Za brisanje pritisni znova",
  "▼ ${op}有利": "▼ ${op} vodi",
  "${op}が取りそう": "verjetno ${op}",
- "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})"
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})",
+ "この対局をAIの勝ちとして終える（ここまでの棋譜は残ります）": "Končaj to partijo kot zmago UI (dosedanji zapis ostane)",
+ "<span aria-hidden=\"true\">🏳</span> 投了": "<span aria-hidden=\"true\">🏳</span> Predaja",
+ "投了しますか？": "Se želite predati?",
+ "AIの勝ちとして、この対局を終えます。ここまでの棋譜は残るので、再生・振り返り・研究への提供に使えます。": "Partija se konča z zmago UI. Dosedanji zapis ostane, zato ga lahko predvajate, pregledate ali podarite raziskavi.",
+ "続ける": "Nadaljuj",
+ "投了する": "Predaj se",
+ "投了（AIの勝ち）": "Predaja (zmaga UI)",
+ "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Predvajanje: ${sideName(G.replay.resigned)} se je predal(a) po potezi ${G.replay.ply}. ◀ nazaj",
+ "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Predaja: ${G.scores[h]} − ${G.scores[a]} (zmaga UI)",
+ "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Točke so stanje ob predaji. Dosedanji zapis ostane.",
+ "・投了": " · predaja"
 }

@@ -233,13 +233,32 @@ class HumanGame:
         self.undos = 0  # 待ったの回数（記録用）
         self._snaps: list[tuple] = []  # 人間の各手の直前の状態（待った用）
         self._mid = 0
+        # 投了した席（人だけが投了できる。web/play_local.js の resign と同じ）
+        self.resigned: int | None = None
         self._advance_ai()
+
+    @property
+    def over(self) -> bool:
+        """終局したか（最後まで指したか、投了したか）。"""
+        return self.st.over or self.resigned is not None
+
+    def resign(self) -> None:
+        """投了: 人の手番で、この対局をAIの勝ちとして終える。ここまでの手は記録に残す。"""
+        if self.over:
+            raise ValueError("もう終局しています")
+        if self.st.player != self.human_seat:
+            raise ValueError("あなたの手番ではありません")
+        self.resigned = self.human_seat
+        self.end_meeples = list(self.meeples)
+        self.hint = None
+        self.events.append({"player": self.human_seat, "text": "あなた: 投了しました"})
+        self._save()
 
     # ---- 着手 ------------------------------------------------------------
 
     def human_move(self, x: int, y: int, variant: int, piece: int | None) -> None:
         st = self.st
-        if st.over or st.player != self.human_seat:
+        if self.over or st.player != self.human_seat:
             raise ValueError("あなたの手番ではありません")
         move = Move(x, y, variant, piece)
         if move not in st.legal_moves():
@@ -279,7 +298,7 @@ class HumanGame:
 
     def undo(self) -> None:
         """待った: 直前の自分の手（とそれに続くAIの手）を取り消し、その手の前に戻す。"""
-        if self.st.over:
+        if self.over:
             raise ValueError("終局後は戻せません")
         if not self._snaps:
             raise ValueError("戻せる手がありません")
@@ -294,7 +313,7 @@ class HumanGame:
     def request_hint(self) -> None:
         """置く前のヒント: 今の局面でのAIの最善手を self.hint に入れる。"""
         st = self.st
-        if st.over or st.player != self.human_seat:
+        if self.over or st.player != self.human_seat:
             raise ValueError("あなたの手番ではありません")
         if self.advisor is None:
             raise ValueError("ヒントは使えません")
@@ -376,6 +395,8 @@ class HumanGame:
             "discarded": len(self.st.discarded),
             "moves": self.moves,
         }
+        if self.resigned is not None:
+            rec["resigned"] = self.resigned  # 投了した席（得点は投了した時点の点）
         self.log_path.parent.mkdir(parents=True, exist_ok=True)
         with self.log_path.open("a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
@@ -384,8 +405,9 @@ class HumanGame:
 
     def view(self) -> dict:
         st = self.st
+        over = self.over
         placements: list[dict] = []
-        if not st.over and st.player == self.human_seat:
+        if not over and st.player == self.human_seat:
             grouped: dict[tuple[int, int, int], list[int]] = {}
             for m in st.legal_moves():
                 ps = grouped.setdefault((m.x, m.y, m.variant), [])
@@ -400,26 +422,27 @@ class HumanGame:
             "level": self.level,
             "name": self.name,
             "player": st.player,
-            "over": st.over,
+            "over": over,
+            "resigned": self.resigned,
             "scores": list(st.scores),
             "projected": st.projected_scores(),
             "supply": list(st.supply),
             "deck_left": len(st.deck) - st.draw_pos,
-            "current": st.current,
+            "current": None if over else st.current,
             # 先引き（ハウスルール）: AIの番の間、人が次に引くタイル（web/play_local.js の view と同じ）
             "next": st.deck[st.draw_pos]
-            if not st.over and st.player != self.human_seat and st.draw_pos < len(st.deck)
+            if not over and st.player != self.human_seat and st.draw_pos < len(st.deck)
             else None,
             "remaining": st.remaining_counts(),
             "board": [{"x": x, "y": y, "t": t, "v": v} for (x, y), (t, v) in st.board.items()],
             "meeples": self.meeples,
-            "end_meeples": self.end_meeples if st.over else [],
+            "end_meeples": self.end_meeples if over else [],
             "last_ai": self.last_ai,
             "coach": self.coach is not None,
             "last_coach": self.last_coach,
-            "review": self.reviews if st.over and self.coach is not None else None,
+            "review": self.reviews if over and self.coach is not None else None,
             "hint": self.hint,
-            "can_undo": bool(self._snaps) and not st.over,
+            "can_undo": bool(self._snaps) and not over,
             "events": self.events[-40:],
             "placements": placements,
             "discarded": len(st.discarded),

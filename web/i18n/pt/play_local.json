@@ -60,5 +60,7 @@
  "そのタイルはもう残っていません": "Não restam peças desse tipo",
  "このタイルは今の盤に置ける場所がありません": "Esta peça não pode ser colocada em nenhum lugar do tabuleiro",
  "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "A Sharakussonne não conseguiu funcionar neste dispositivo, por isso a partir daqui joga Koedo-kun",
- "（この端末ではメモリが足りず使えません）": " (indisponível neste aparelho: memória insuficiente)"
+ "（この端末ではメモリが足りず使えません）": " (indisponível neste aparelho: memória insuficiente)",
+ "もう終局しています": "A partida já terminou",
+ "あなた: 投了しました": "Você: desistiu"
 }

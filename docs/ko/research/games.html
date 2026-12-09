@@ -340,9 +340,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   // r[6] は送った人が付けた任意のハンドルネーム（無い局は6要素のまま）。人が書いた文字なので必ずエスケープする
   const esc = t => String(t).replace(/[&<>"'`]/g, c => "&#" + c.charCodeAt(0) + ";");
   // 同点は무승부だが、大会ルールと同じく後手の勝ち（対戦ページの winnerSeat と同じ）。r[1] は人の席
-  const humanWon = r => diff(r) > 0 || (diff(r) === 0 && r[1] === 1);
+  // r[7] が 1 の局は人が途中で投了した局（AI 승리。点は投了した時点の点。名前が無ければ r[6] は ""）
+  const resigned = r => r[7] === 1;
+  const humanWon = r => !resigned(r) && (diff(r) > 0 || (diff(r) === 0 && r[1] === 1));
   const resOf = r => humanWon(r) ? "win" : "loss";
-  const fits = (r, rs) => !rs || (rs === "draw" ? diff(r) === 0 : resOf(r) === rs);
+  const fits = (r, rs) => !rs || (rs === "draw" ? diff(r) === 0 && !resigned(r) : resOf(r) === rs);
   function draw(keepPage) {
     const lv = $("fLevel").value, rs = $("fRes").value, sort = $("fSort").value;
     const q = $("fName").value.trim().normalize("NFKC").toLowerCase();
@@ -360,8 +362,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const html = [];
     for (const i of shown) {
       const r = games[i], d = diff(r);
-      const res = humanWon(r) ? "사람 승리" : "AI 승리";
-      const tie = d === 0 ? "<br>" + "무승부 (동점이라 후 플레이어 승리)" : "";  // 결과の欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
+      const res = humanWon(r) ? "사람 승리" : resigned(r) ? "사람의 기권" : "AI 승리";
+      const tie = d === 0 && !resigned(r) ? "<br>" + "무승부 (동점이라 후 플레이어 승리)" : "";  // 결과の欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
       const seat = r[1] === 0 ? "사람이 선" : "사람이 후";
       const nm = r[6] ? `<b>${esc(r[6])}</b>` : `<span class="anon">${"이름 없음"}</span>`;
       html.push(`<li><a href="../play.html#replay=${i + 1}">` +

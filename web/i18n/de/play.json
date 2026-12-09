@@ -364,5 +364,16 @@
  "もう一度押すと消えます": "Zum Löschen noch einmal drücken",
  "▼ ${op}有利": "▼ ${op} vorn",
  "${op}が取りそう": "wohl ${op}",
- "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})"
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})",
+ "この対局をAIの勝ちとして終える（ここまでの棋譜は残ります）": "Diese Partie als Sieg der KI beenden (die bisherige Partie bleibt gespeichert)",
+ "<span aria-hidden=\"true\">🏳</span> 投了": "<span aria-hidden=\"true\">🏳</span> Aufgeben",
+ "投了しますか？": "Aufgeben?",
+ "AIの勝ちとして、この対局を終えます。ここまでの棋譜は残るので、再生・振り返り・研究への提供に使えます。": "Die Partie endet als Sieg der KI. Die bisherige Partie bleibt gespeichert – du kannst sie nachspielen, auswerten oder der Forschung spenden.",
+ "続ける": "Weiterspielen",
+ "投了する": "Aufgeben",
+ "投了（AIの勝ち）": "Aufgegeben (KI gewinnt)",
+ "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Wiedergabe: ${sideName(G.replay.resigned)} hat nach Zug ${G.replay.ply} aufgegeben. Mit ◀ zurück",
+ "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Aufgegeben: ${G.scores[h]} − ${G.scores[a]} (KI gewinnt)",
+ "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Die Punkte sind der Stand bei der Aufgabe. Die bisherige Partie bleibt gespeichert.",
+ "・投了": " · aufgegeben"
 }

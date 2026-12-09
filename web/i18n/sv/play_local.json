@@ -60,5 +60,7 @@
  "そのタイルはもう残っていません": "Det finns inga brickor av den sorten kvar",
  "このタイルは今の盤に置ける場所がありません": "Den här brickan kan inte läggas någonstans på brädet",
  "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne kunde inte köras på den här enheten, så Koedo-kun spelar härifrån",
- "（この端末ではメモリが足りず使えません）": " (inte tillgänglig på den här enheten: för lite minne)"
+ "（この端末ではメモリが足りず使えません）": " (inte tillgänglig på den här enheten: för lite minne)",
+ "もう終局しています": "Partiet är redan slut",
+ "あなた: 投了しました": "Du: gav upp"
 }

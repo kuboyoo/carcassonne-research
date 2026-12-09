@@ -60,5 +60,7 @@
  "そのタイルはもう残っていません": "Bu türden karo kalmadı",
  "このタイルは今の盤に置ける場所がありません": "Bu karo tahtada hiçbir yere konamaz",
  "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne bu cihazda çalıştırılamadı, bu yüzden buradan sonra Koedo-kun oynuyor",
- "（この端末ではメモリが足りず使えません）": " (bu cihazda kullanılamaz: bellek yetersiz)"
+ "（この端末ではメモリが足りず使えません）": " (bu cihazda kullanılamaz: bellek yetersiz)",
+ "もう終局しています": "Oyun zaten bitti",
+ "あなた: 投了しました": "Siz: pes ettiniz"
 }

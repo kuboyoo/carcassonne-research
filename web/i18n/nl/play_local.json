@@ -60,5 +60,7 @@
  "そのタイルはもう残っていません": "Van deze tegel is er geen meer over",
  "このタイルは今の盤に置ける場所がありません": "Deze tegel past nergens op het bord",
  "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne kon niet op dit apparaat draaien, dus vanaf nu speelt Koedo-kun",
- "（この端末ではメモリが足りず使えません）": " (niet beschikbaar op dit apparaat: te weinig geheugen)"
+ "（この端末ではメモリが足りず使えません）": " (niet beschikbaar op dit apparaat: te weinig geheugen)",
+ "もう終局しています": "De partij is al afgelopen",
+ "あなた: 投了しました": "Jij: opgegeven"
 }

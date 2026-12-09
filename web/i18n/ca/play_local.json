@@ -60,5 +60,7 @@
  "そのタイルはもう残っていません": "No queden peces d’aquest tipus",
  "このタイルは今の盤に置ける場所がありません": "Aquesta peça no es pot col·locar enlloc del tauler",
  "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne no s’ha pogut executar en aquest dispositiu, així que a partir d’ara juga Koedo-kun",
- "（この端末ではメモリが足りず使えません）": " (no disponible en aquest dispositiu: no hi ha prou memòria)"
+ "（この端末ではメモリが足りず使えません）": " (no disponible en aquest dispositiu: no hi ha prou memòria)",
+ "もう終局しています": "La partida ja s’ha acabat",
+ "あなた: 投了しました": "Tu: rendició"
 }

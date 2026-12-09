@@ -364,5 +364,16 @@
  "もう一度押すと消えます": "Apasă din nou pentru a șterge",
  "▼ ${op}有利": "▼ ${op} conduce",
  "${op}が取りそう": "${op} probabil",
- "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})"
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})",
+ "この対局をAIの勝ちとして終える（ここまでの棋譜は残ります）": "Încheie partida ca victorie a IA (înregistrarea de până acum se păstrează)",
+ "<span aria-hidden=\"true\">🏳</span> 投了": "<span aria-hidden=\"true\">🏳</span> Abandonează",
+ "投了しますか？": "Abandonezi?",
+ "AIの勝ちとして、この対局を終えます。ここまでの棋譜は残るので、再生・振り返り・研究への提供に使えます。": "Partida se încheie cu victoria IA. Înregistrarea de până acum se păstrează, așa că o poți revedea, analiza sau dona cercetării.",
+ "続ける": "Continuă",
+ "投了する": "Abandonează",
+ "投了（AIの勝ち）": "Abandon (câștigă IA)",
+ "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Reluare: ${sideName(G.replay.resigned)} a abandonat după mutarea ${G.replay.ply}. ◀ pentru înapoi",
+ "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Abandon: ${G.scores[h]} − ${G.scores[a]} (câștigă IA)",
+ "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Punctele sunt cele din momentul abandonului. Înregistrarea de până acum se păstrează.",
+ "・投了": " · abandon"
 }

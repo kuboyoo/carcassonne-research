@@ -364,5 +364,16 @@
  "もう一度押すと消えます": "Tryk igen for at slette",
  "▼ ${op}有利": "▼ ${op} fører",
  "${op}が取りそう": "sandsynligvis ${op}",
- "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})"
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})",
+ "この対局をAIの勝ちとして終える（ここまでの棋譜は残ります）": "Afslut spillet som sejr til AI’en (spillet indtil nu gemmes)",
+ "<span aria-hidden=\"true\">🏳</span> 投了": "<span aria-hidden=\"true\">🏳</span> Giv op",
+ "投了しますか？": "Giv op?",
+ "AIの勝ちとして、この対局を終えます。ここまでの棋譜は残るので、再生・振り返り・研究への提供に使えます。": "Spillet slutter som sejr til AI’en. Spillet indtil nu gemmes, så du kan genafspille det, gennemgå det eller donere det til forskningen.",
+ "続ける": "Spil videre",
+ "投了する": "Giv op",
+ "投了（AIの勝ち）": "Opgivet (AI vinder)",
+ "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Genafspilning: ${sideName(G.replay.resigned)} gav op efter træk ${G.replay.ply}. ◀ for at gå tilbage",
+ "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Opgivet: ${G.scores[h]} − ${G.scores[a]} (AI vinder)",
+ "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Pointene er stillingen, da der blev givet op. Spillet indtil nu er gemt.",
+ "・投了": " · opgivet"
 }

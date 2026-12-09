@@ -369,3 +369,23 @@ def test_enter_game_by_hand_and_review():
         "そのタイルはもう残っていません"
         in run_js({"cmd": "edit", "record": rec, "n": 20})["errors"]
     )
+
+
+def test_resign_keeps_record_until_resignation():
+    """投了（docs/play.html の「投了」）: 自分の手番で投了すると終局になり、投了までの棋譜（resigned 付き）が残る。
+    そのあとは指せず、開き直しても投了したまま、棋譜は再生でき、研究用の検査（human_games.normalize）も通る。"""
+    from carcassonne import human_games as hg
+
+    got = run_js({"cmd": "resign", "seed": 7, "seat": 0, "moves": 6})
+    assert got["before"] == {"player": 0, "over": False}
+    v, rec = got["view"], got["record"]
+    assert v["over"] and v["resigned"] == 0 and v["placements"] == 0 and v["current"] is None
+    assert not v["can_undo"] and isinstance(v["review"], list)
+    assert v["events"][0]["text"] == "あなた: 投了しました"
+    assert rec["resigned"] == 0 and len(rec["moves"]) == 12  # 自分6手・AI6手
+    assert all(e for e in got["errs"])  # 投了のあとは投了・待った・ヒント・着手ができない
+    assert got["reopened"] == {"over": True, "resigned": 0, "moves": 12}
+    assert got["replay"] == {"over": False, "resigned": 0, "ply": 12, "total": 12}
+    norm = hg.normalize(rec)
+    assert norm["resigned"] == 0 and norm["scores"] == rec["scores"]
+    assert not hg.rec_human_won(norm)

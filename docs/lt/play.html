@@ -110,6 +110,7 @@
   /* 対局中は「Nauja partija」を控えめな枠線のボタンにして、緑の「Patvirtinti」と見分けやすくし、置き場所もĖjimų žurnalasの下へ離す
      （押し間違えると対局が消えるため。Partija baigta後・対局前は緑に戻して上に出す） */
   body.playing #newRow { order:1; margin-top:auto; } body.playing #foot { margin-top:0; }
+  button.danger { background:#b03a2e; color:#fff; border-color:#b03a2e; }
   #newWarn { margin:0 0 8px; padding:6px 8px; border-left:4px solid #d9822b; background:var(--bg); font-size:13.5px; }
   kbd { font:11px/1 system-ui, sans-serif; border:1px solid var(--line); border-radius:3px; padding:1px 4px; margin-left:4px; color:var(--muted); }
   .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
@@ -432,7 +433,7 @@
 // 名前・メールは聞かず、盤の外の個Žmogusの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"b8f1c411"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"6548ce39"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -576,6 +577,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <aside>
   <div class="row" id="newRow">
     <button class="primary" id="btnNew">Nauja partija</button>
+    <button id="btnResign" type="button" hidden title="Baigti partiją DI pergale (iki šiol užrašyti ėjimai išlieka)"><span aria-hidden="true">🏳</span> Pasiduoti</button>
     <button id="btnRematch" hidden title="Ta pati plytelių tvarka: sukeiskite pirmą ir antrą žaidėją su DI ir žaiskite dar kartą"><span aria-hidden="true">🔁</span> Revanšas: tos pačios plytelės, vietos sukeistos</button>
     <button id="btnOpenRec" type="button" hidden title="Peržiūrėti baigtą partiją ar išsaugotą įrašą ėjimas po ėjimo">Peržiūrėti partiją</button>
     <button id="btnEdit" type="button" hidden title="Atkurti ėjimas po ėjimo partiją, žaistą BGA ar prie stalo, ir paklausti DI">Įvesti partiją</button>
@@ -731,6 +733,15 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div class="row" style="margin-top:14px;justify-content:flex-end"><button value="close">Uždaryti</button></div>
   </form>
 </dialog>
+<!-- 投了の確認（押し間違いで対局を終えないように、「Tęsti」を選んだ状態で開く） -->
+<dialog id="resignDlg" aria-labelledby="resignHead">
+  <h3 id="resignHead" style="margin-top:0">Pasiduoti?</h3>
+  <p>Partija baigiasi DI pergale. Iki šiol užrašyti ėjimai išlieka, todėl galite juos peržiūrėti, išanalizuoti arba padovanoti tyrimui.</p>
+  <div class="row" style="margin-top:14px;justify-content:flex-end">
+    <button type="button" id="resignNo">Tęsti</button>
+    <button type="button" id="resignYes" class="danger">Pasiduoti</button>
+  </div>
+</dialog>
 <dialog id="dlg">
   <form method="dialog" id="newForm">
     <h3 style="margin-top:0">Nauja partija</h3>
@@ -760,7 +771,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=d535b112bd"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=7f921336c3"></script>
+<script src="play_local.js?v=148b82417a"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -1741,6 +1752,20 @@ $("btnHint").onclick = async () => {
   const h = G.hint, p = h && G.placements.find(q => q.x === h.x && q.y === h.y && q.v === h.v);
   if (p) { ensureVisible([p]); startPending(p); } else refresh();
 };
+// 投了: 確認してから、この対局をLaimėjo DIで終える（ここまでのĖjimaiは残り、Partija baigtaと同じく振り返り・再生・提供に使える）
+const resignDlg = $("resignDlg");
+$("btnResign").onclick = () => { if (canResign()) { resignDlg.showModal(); $("resignNo").focus(); } };
+$("resignNo").onclick = () => resignDlg.close();
+$("resignYes").onclick = async () => {
+  resignDlg.close();
+  if (!canResign()) return;
+  busy = true; pending = null; refresh();
+  try { setState(await api("/api/resign", {})); }
+  catch (err) { alert(err.message); }
+  busy = false; refresh();
+};
+// 投了できるのは対局中の自分の手番だけ（AIの考え中は待つ）。入力・再生では出さない
+function canResign() { return !!(playing() && !G.edit && G.player === G.human_seat && !busy); }
 // Atšaukti ėjimą: Atšaukti paskutinį savo ėjimą ir DI atsaką
 $("btnBack").onclick = async () => {
   if (!G || !G.can_undo || busy) return;
@@ -1814,14 +1839,19 @@ function showEnd(delay = 700) {
 // 勝ったほうのVieta。同点は引き分けだが、日本選手権・ドイツ選手権の大会Taisyklėsと同じく後手（Vieta1）の勝ちとする
 // （http://carcassonne.jp/rule.html 、https://carcassonne-meisterschaft.de/en/tournamentrules.htm 。統計ページの先手有利の節にも同じ出典）
 function winnerSeat(sc) { return sc[0] > sc[1] ? 0 : 1; }
+// Ėjimai（または盤の状態）の勝ったVieta。投了した局は投了しなかった側の勝ち
+const isResigned = r => r.resigned === 0 || r.resigned === 1;
+function recWinner(r) { return isResigned(r) ? 1 - r.resigned : winnerSeat(r.scores); }
 const TIE_NOTE = "Lygiosios (laimi antrasis žaidėjas)";
 function syncEnd() {
   if (!G || !G.over || !G.record) return;
-  const h = G.human_seat, w = winnerSeat(G.scores), tie = G.scores[0] === G.scores[1];
-  const verdict = w === h ? "Jūs laimėjote" : "Laimėjo DI";
+  const h = G.human_seat, res = isResigned(G), w = recWinner(G), tie = !res && G.scores[0] === G.scores[1];
+  const verdict = res ? "Pasidavė (laimi DI)" : w === h ? "Jūs laimėjote" : "Laimėjo DI";
   $("endHead").innerHTML = (tie ? `<span class="tie">${TIE_NOTE}</span>` : "") + `<span class="verdict" style="color:${PCOL[w]}">${verdict}</span>` +
     `<span class="sc">${G.scores[h]} − ${G.scores[1 - h]}</span><span class="sub">AI: ${levelShort(G.record.level)}</span>`;
-  $("endShare").innerHTML = `<b>Pasidalykite rezultatu</b><div class="row">${bragButtons("end")}</div>`;
+  // 投了した対局は結果のシェアを出さない（点数は途中の点で、勝ち負けのカードと合わない）
+  $("endShare").hidden = res;
+  $("endShare").innerHTML = res ? "" : `<b>Pasidalykite rezultatu</b><div class="row">${bragButtons("end")}</div>`;
   $("endKofi").innerHTML = kofiHtml() + feedbackHtml();
   $("pairSum").textContent = pairText();
   // この対局のŠiurkšti klaida（初心者モードの採点）。押すとその手を置いた盤から再生する
@@ -1918,7 +1948,7 @@ function refreshInfo() {
   $("featInfo").textContent = t;
 }
 function refresh() {
-  if (!G) { $("readSec").hidden = true; syncRecPop(); draw(); return; }
+  if (!G) { $("readSec").hidden = true; $("btnResign").hidden = true; syncRecPop(); draw(); return; }
   refreshRead();
   const h = G.human_seat, a = 1 - h;
   $("scMe").textContent = G.scores[h]; $("scAi").textContent = G.scores[a];
@@ -2040,9 +2070,10 @@ function refresh() {
   }
   if (G.over) {
     res.hidden = false; res.innerHTML = resultHtml();
-    setHint(G.replay ? "Peržiūra: partija baigta. Atgal – ◀" : "Partija baigta. Taškų suvestinė – rezultatų skiltyje");
+    setHint(G.replay ? "Peržiūra: partija baigta. Atgal – ◀" : isResigned(G) ? "Pasidavė (laimi DI)" : "Partija baigta. Taškų suvestinė – rezultatų skiltyje");
   } else if (G.replay) { res.hidden = true;
-    setHint(`Peržiūra: po ${G.replay.ply} ėjimo. Po vieną ėjimą – ◀ ▶`);
+    const rsg = G.replay.resigned !== null && G.replay.resigned !== undefined && G.replay.ply === G.replay.total;
+    setHint(rsg ? `Atkūrimas: ${sideName(G.replay.resigned)} pasidavė po ${G.replay.ply} ėjimo. ◀ atgal` : `Peržiūra: po ${G.replay.ply} ėjimo. Po vieną ėjimą – ◀ ▶`);
   } else if (G.edit) { res.hidden = true;
     if (busy) setHint("DI mąsto…");
     else if (G.edit.pick) setHint(`Eina ${sideName(G.player)}: pasirinkite iš sąrašo ištrauktą plytelę`);
@@ -2066,6 +2097,7 @@ function refresh() {
   $("aboutAi").hidden = !((G.last_coach && G.last_coach.best && G.last_coach.best.by) || (G.hint && G.hint.by));
   $("rpDeck").hidden = !(window.LOCAL_API && G.replay && !(replayRec && replayRec.entered));  // 入力した対局の山札は、選んだ手番より先が仮の並び
   $("btnRematch").hidden = $("btnRematchBar").hidden = $("rematchBox").hidden = !G.over || !!G.replay || !lastForm;
+  $("btnResign").hidden = !(playing() && !G.edit); $("btnResign").disabled = !canResign();
   const nb = $("nextBox"), showNext = !!(G.over && !G.replay && !G.edit);
   if (showNext && nb.hidden) {  // 出すたびに前回の設定を入れる（Vietaは前の対局と入れ替えて先後を交互に）
     $("nSeat").value = String(1 - G.human_seat); $("nLevel").value = $("fLevel").value; $("nCoach").checked = $("fCoach").checked;
@@ -2082,6 +2114,13 @@ function refresh() {
 // Partija baigtaのTaškai内訳: Taškai už objektus, užbaigtus partijos metu + Partija baigta時のTaškai（未完成のMiestas・Kelias、Vienuolynas、Laukas）
 function resultHtml() {
   const h = G.human_seat, a = 1 - h, d = G.scores[h] - G.scores[a];
+  // 投了した対局: Taškaiは投了した時点の点（Partija baigtaのTaškai計算はしていない）なので、内訳の表は出さない
+  if (isResigned(G) && !G.replay) {
+    return `<div class="title">Pasidavė: ${G.scores[h]} − ${G.scores[a]} (laimi DI)</div>` +
+      `<div style="font-size:13px;color:var(--muted);margin-top:4px">Taškai – pasidavimo akimirkos. Iki šiol užrašyti ėjimai išlieka.</div>` +
+      (G.saved === false ? "" : `<div style="font-size:12px;color:var(--muted);margin-top:4px">Įrašas išsaugotas.</div>`) +
+      (G.record ? reviewHtml() + againHtml() : "");
+  }
   const E = CarcFeatures.endScores(LIB, G.board, G.end_meeples || []);
   const rows = [
     ["Taškai už objektus, užbaigtus partijos metu", p => G.scores[p] - E.total[p]],
@@ -2149,7 +2188,7 @@ function bragCanvas() {
   g.fillStyle = "#f4efe4"; g.fillRect(0, 0, W, H);
   g.fillStyle = "#444"; g.font = font(24); g.textBaseline = "alphabetic";
   g.fillText(`Carcassonne prieš DI (DI: ${levelShort(r.level)})`, pad, 42);
-  const verdict = winnerSeat(r.scores) === h ? "Jūs laimėjote" : "Laimėjo DI";
+  const verdict = recWinner(r) === h ? "Jūs laimėjote" : "Laimėjo DI";
   let x = pad;
   const put = (t, col, px) => { g.font = font(px); g.fillStyle = col; g.fillText(t, x, 92); x += g.measureText(t).width; };
   put("Jūs ", PCOL[h], 30); put(String(me), PCOL[h], 44); put(" − ", "#444", 44); put(String(ai), PCOL[1 - h], 44); put(" AI", PCOL[1 - h], 30);
@@ -2431,7 +2470,7 @@ $("log").addEventListener("click", e => {
 
 // ---------- 新規対局 ----------
 const dlg = $("dlg");
-const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* 保存できなくても続ける */ } } };
+const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* 保存できなくてもTęsti */ } } };
 // 記録（Ėjimai・残りタイル・Taisyklės）のタブ。選んだタブを覚える。隠れている欄（空のĖjimai・Partija baigta後の残りタイル）のタブは出さない
 var TABS = {log: "logSec", remain: "remainSec", rules: "rulesSec"};
 var curTab = TABS[store.get("cc_tab")] ? store.get("cc_tab") : "log";
@@ -2550,7 +2589,7 @@ function showRecent() {
   for (const g of list) {
     const r = g.rec, h = r.human_seat, b = document.createElement("button");
     b.type = "button";
-    b.textContent = `${new Date(g.t).toLocaleString()}  ${r.scores[h]} − ${r.scores[1 - h]} (DI: ${levelShort(r.level)})`;
+    b.textContent = `${new Date(g.t).toLocaleString()}  ${r.scores[h]} − ${r.scores[1 - h]} (DI: ${levelShort(r.level)})` + (isResigned(r) ? " · pasidavė" : "");
     b.onclick = () => { $("recDlg").close(); replayOpen(r, 0); };
     box.appendChild(b);
   }
@@ -2619,7 +2658,7 @@ async function replayAnalyze() {
   try {
     const v = await api("/api/replay_analyze", {ply});
     if (v && G && G.replay && G.replay.ply === ply) setState(v);
-  } catch (err) { /* 調べられなくても再生は続ける */ }
+  } catch (err) { /* 調べられなくても再生はTęsti */ }
   rpThinking = false;
   if (G && G.replay) { refresh(); if (G.replay.ply !== ply) replayAnalyze(); }
 }

@@ -364,5 +364,16 @@
  "もう一度押すと消えます": "再按一次即清除",
  "▼ ${op}有利": "▼ ${op}领先",
  "${op}が取りそう": "${op}可能得分",
- "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）"
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）",
+ "この対局をAIの勝ちとして終える（ここまでの棋譜は残ります）": "以AI获胜结束本局（到目前为止的棋谱会保留）",
+ "<span aria-hidden=\"true\">🏳</span> 投了": "<span aria-hidden=\"true\">🏳</span> 认输",
+ "投了しますか？": "要认输吗？",
+ "AIの勝ちとして、この対局を終えます。ここまでの棋譜は残るので、再生・振り返り・研究への提供に使えます。": "本局将以AI获胜结束。到目前为止的棋谱会保留，可用于回放、复盘或提供给研究。",
+ "続ける": "继续对局",
+ "投了する": "认输",
+ "投了（AIの勝ち）": "认输（AI获胜）",
+ "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "棋谱回放：第${G.replay.ply}手之后，${sideName(G.replay.resigned)}认输了。按 ◀ 可后退",
+ "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "认输：${G.scores[h]} − ${G.scores[a]}（AI获胜）",
+ "得点は投了した時点の点です。ここまでの棋譜は残っています。": "得分为认输时的分数。到目前为止的棋谱已保留。",
+ "・投了": " · 认输"
 }

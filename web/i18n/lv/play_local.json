@@ -60,5 +60,7 @@
  "そのタイルはもう残っていません": "Šāda lauciņa vairs nav",
  "このタイルは今の盤に置ける場所がありません": "Šo lauciņu uz galda nekur nevar nolikt",
  "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne šajā ierīcē neizdevās palaist, tāpēc turpmāk spēlē Koedo-kun",
- "（この端末ではメモリが足りず使えません）": " (šajā ierīcē nav pieejams: nepietiek atmiņas)"
+ "（この端末ではメモリが足りず使えません）": " (šajā ierīcē nav pieejams: nepietiek atmiņas)",
+ "もう終局しています": "Spēle jau ir beigusies",
+ "あなた: 投了しました": "Jūs: padevāties"
 }

@@ -60,5 +60,7 @@
  "そのタイルはもう残っていません": "Ebből a lapkából már nem maradt",
  "このタイルは今の盤に置ける場所がありません": "Ezt a lapkát sehova sem lehet letenni a táblán",
  "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "A Sharakussonne nem tudott futni ezen az eszközön, ezért innentől Koedo-kun játszik",
- "（この端末ではメモリが足りず使えません）": " (ezen az eszközön nem érhető el: kevés a memória)"
+ "（この端末ではメモリが足りず使えません）": " (ezen az eszközön nem érhető el: kevés a memória)",
+ "もう終局しています": "A játszma már véget ért",
+ "あなた: 投了しました": "Te: feladtad"
 }

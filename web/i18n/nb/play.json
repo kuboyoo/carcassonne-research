@@ -364,5 +364,16 @@
  "もう一度押すと消えます": "Trykk igjen for å slette",
  "▼ ${op}有利": "▼ ${op} leder",
  "${op}が取りそう": "${op} sannsynlig",
- "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})"
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})",
+ "この対局をAIの勝ちとして終える（ここまでの棋譜は残ります）": "Avslutt spillet som seier til KI-en (partiet så langt lagres)",
+ "<span aria-hidden=\"true\">🏳</span> 投了": "<span aria-hidden=\"true\">🏳</span> Gi opp",
+ "投了しますか？": "Gi opp?",
+ "AIの勝ちとして、この対局を終えます。ここまでの棋譜は残るので、再生・振り返り・研究への提供に使えます。": "Spillet avsluttes som seier til KI-en. Partiet så langt lagres, så du kan spille det av, gå gjennom det eller donere det til forskningen.",
+ "続ける": "Spill videre",
+ "投了する": "Gi opp",
+ "投了（AIの勝ち）": "Gitt opp (KI vinner)",
+ "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Avspilling: ${sideName(G.replay.resigned)} ga opp etter trekk ${G.replay.ply}. ◀ for å gå tilbake",
+ "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Gitt opp: ${G.scores[h]} − ${G.scores[a]} (KI vinner)",
+ "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Poengene er stillingen da det ble gitt opp. Partiet så langt er lagret.",
+ "・投了": " · gitt opp"
 }

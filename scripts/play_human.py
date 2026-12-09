@@ -110,6 +110,11 @@ class Handler(BaseHTTPRequestHandler):
                         None if piece is None else int(piece),
                     )
                     self._json(GAME.view())
+                elif self.path == "/api/resign":
+                    if GAME is None:
+                        raise ValueError("対局が始まっていません")
+                    GAME.resign()
+                    self._json(GAME.view())
                 elif self.path in ("/api/undo", "/api/hint"):
                     if GAME is None:
                         raise ValueError("対局が始まっていません")

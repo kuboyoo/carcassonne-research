@@ -60,5 +60,7 @@
  "そのタイルはもう残っていません": "Tokių plytelių nebeliko",
  "このタイルは今の盤に置ける場所がありません": "Šios plytelės negalima niekur padėti lentoje",
  "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne šiame įrenginyje nepavyko paleisti, todėl toliau žaidžia Koedo-kun",
- "（この端末ではメモリが足りず使えません）": " (šiame įrenginyje negalimas: nepakanka atminties)"
+ "（この端末ではメモリが足りず使えません）": " (šiame įrenginyje negalimas: nepakanka atminties)",
+ "もう終局しています": "Partija jau baigta",
+ "あなた: 投了しました": "Jūs: pasidavėte"
 }

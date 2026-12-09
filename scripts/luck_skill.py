@@ -34,7 +34,9 @@ TURN_WINDOW = 6  # 疑問手のあと、何手ぶんのタイルの引きで取�
 
 
 def load_games(path: Path = GAMES) -> list[dict]:
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
+    """終局まで指した局（勝ち負けを終局の点差で分けるので、投了の局は入れない）。"""
+    games = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
+    return [g for g in games if g.get("resigned") is None]
 
 
 def load_cache(path: Path = CACHE) -> dict[str, list[dict]]:

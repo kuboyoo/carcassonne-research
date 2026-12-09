@@ -60,5 +60,7 @@
  "そのタイルはもう残っていません": "Jubin jenis ini sudah habis",
  "このタイルは今の盤に置ける場所がありません": "Jubin ini tidak boleh diletakkan di mana-mana di papan",
  "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne tidak dapat dijalankan pada peranti ini, jadi mulai sekarang Koedo-kun yang bermain",
- "（この端末ではメモリが足りず使えません）": " (tidak tersedia pada peranti ini: memori tidak mencukupi)"
+ "（この端末ではメモリが足りず使えません）": " (tidak tersedia pada peranti ini: memori tidak mencukupi)",
+ "もう終局しています": "Permainan sudah tamat",
+ "あなた: 投了しました": "Anda: menyerah"
 }

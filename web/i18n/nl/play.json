@@ -364,5 +364,16 @@
  "もう一度押すと消えます": "Druk nogmaals om te wissen",
  "▼ ${op}有利": "▼ ${op} voor",
  "${op}が取りそう": "${op} waarschijnlijk",
- "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})"
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})",
+ "この対局をAIの勝ちとして終える（ここまでの棋譜は残ります）": "Deze partij beëindigen als winst voor de AI (de partij tot nu toe blijft bewaard)",
+ "<span aria-hidden=\"true\">🏳</span> 投了": "<span aria-hidden=\"true\">🏳</span> Opgeven",
+ "投了しますか？": "Opgeven?",
+ "AIの勝ちとして、この対局を終えます。ここまでの棋譜は残るので、再生・振り返り・研究への提供に使えます。": "De partij eindigt als winst voor de AI. De partij tot nu toe blijft bewaard, dus je kunt hem naspelen, nabespreken of aan het onderzoek doneren.",
+ "続ける": "Doorspelen",
+ "投了する": "Opgeven",
+ "投了（AIの勝ち）": "Opgegeven (AI wint)",
+ "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Naspelen: ${sideName(G.replay.resigned)} gaf op na zet ${G.replay.ply}. Met ◀ terug",
+ "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Opgegeven: ${G.scores[h]} − ${G.scores[a]} (AI wint)",
+ "得点は投了した時点の点です。ここまでの棋譜は残っています。": "De punten zijn de stand bij het opgeven. De partij tot nu toe blijft bewaard.",
+ "・投了": " · opgegeven"
 }

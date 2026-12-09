@@ -60,5 +60,7 @@
  "そのタイルはもう残っていません": "Tätä laattaa ei ole enää jäljellä",
  "このタイルは今の盤に置ける場所がありません": "Tätä laattaa ei voi asettaa mihinkään pelialueelle",
  "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne ei toiminut tällä laitteella, joten tästä eteenpäin pelaa Koedo-kun",
- "（この端末ではメモリが足りず使えません）": " (ei käytettävissä tällä laitteella: muisti ei riitä)"
+ "（この端末ではメモリが足りず使えません）": " (ei käytettävissä tällä laitteella: muisti ei riitä)",
+ "もう終局しています": "Peli on jo päättynyt",
+ "あなた: 投了しました": "Sinä: luovutit"
 }

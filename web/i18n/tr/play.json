@@ -364,5 +364,16 @@
  "もう一度押すと消えます": "Silmek için tekrar bas",
  "▼ ${op}有利": "▼ ${op} önde",
  "${op}が取りそう": "${op} alacak gibi",
- "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})"
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})",
+ "この対局をAIの勝ちとして終える（ここまでの棋譜は残ります）": "Oyunu yapay zekânın galibiyetiyle bitir (şimdiye kadarki kayıt saklanır)",
+ "<span aria-hidden=\"true\">🏳</span> 投了": "<span aria-hidden=\"true\">🏳</span> Pes et",
+ "投了しますか？": "Pes etmek istiyor musunuz?",
+ "AIの勝ちとして、この対局を終えます。ここまでの棋譜は残るので、再生・振り返り・研究への提供に使えます。": "Oyun yapay zekânın galibiyetiyle biter. Şimdiye kadarki kayıt saklanır; tekrar izleyebilir, inceleyebilir ya da araştırmaya bağışlayabilirsiniz.",
+ "続ける": "Devam et",
+ "投了する": "Pes et",
+ "投了（AIの勝ち）": "Pes edildi (YZ kazanır)",
+ "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Tekrar: ${sideName(G.replay.resigned)}, ${G.replay.ply}. hamleden sonra pes etti. Geri gitmek için ◀",
+ "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Pes edildi: ${G.scores[h]} − ${G.scores[a]} (YZ kazanır)",
+ "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Puanlar pes edildiği andaki puanlardır. Şimdiye kadarki kayıt saklanır.",
+ "・投了": " · pes edildi"
 }

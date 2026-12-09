@@ -364,5 +364,16 @@
  "もう一度押すと消えます": "Tekan lagi untuk menghapus",
  "▼ ${op}有利": "▼ ${op} unggul",
  "${op}が取りそう": "Kemungkinan ${op}",
- "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})"
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})",
+ "この対局をAIの勝ちとして終える（ここまでの棋譜は残ります）": "Akhiri permainan ini sebagai kemenangan AI (catatan sejauh ini tetap disimpan)",
+ "<span aria-hidden=\"true\">🏳</span> 投了": "<span aria-hidden=\"true\">🏳</span> Menyerah",
+ "投了しますか？": "Menyerah?",
+ "AIの勝ちとして、この対局を終えます。ここまでの棋譜は残るので、再生・振り返り・研究への提供に使えます。": "Permainan berakhir dengan kemenangan AI. Catatan sejauh ini tetap disimpan, jadi Anda bisa memutar ulang, meninjau, atau menyumbangkannya untuk riset.",
+ "続ける": "Lanjut main",
+ "投了する": "Menyerah",
+ "投了（AIの勝ち）": "Menyerah (AI menang)",
+ "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Putar ulang: ${sideName(G.replay.resigned)} menyerah setelah langkah ${G.replay.ply}. Tekan ◀ untuk mundur",
+ "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Menyerah: ${G.scores[h]} − ${G.scores[a]} (AI menang)",
+ "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Skor adalah skor saat menyerah. Catatan sejauh ini tetap disimpan.",
+ "・投了": " · menyerah"
 }

@@ -364,5 +364,16 @@
  "もう一度押すと消えます": "Appuyez encore pour effacer",
  "▼ ${op}有利": "▼ ${op} devant",
  "${op}が取りそう": "${op} probable",
- "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})"
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})",
+ "この対局をAIの勝ちとして終える（ここまでの棋譜は残ります）": "Terminer cette partie par une victoire de l’IA (la partie jouée jusqu’ici est conservée)",
+ "<span aria-hidden=\"true\">🏳</span> 投了": "<span aria-hidden=\"true\">🏳</span> Abandonner",
+ "投了しますか？": "Abandonner ?",
+ "AIの勝ちとして、この対局を終えます。ここまでの棋譜は残るので、再生・振り返り・研究への提供に使えます。": "La partie se termine par une victoire de l’IA. La partie jouée jusqu’ici est conservée : vous pouvez la rejouer, l’analyser ou la donner à la recherche.",
+ "続ける": "Continuer",
+ "投了する": "Abandonner",
+ "投了（AIの勝ち）": "Abandon (l’IA gagne)",
+ "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Relecture : ${sideName(G.replay.resigned)} a abandonné après le coup ${G.replay.ply}. ◀ pour revenir",
+ "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Abandon : ${G.scores[h]} − ${G.scores[a]} (l’IA gagne)",
+ "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Les scores sont ceux du moment de l’abandon. La partie jouée jusqu’ici est conservée.",
+ "・投了": " · abandon"
 }

@@ -60,5 +60,7 @@
  "そのタイルはもう残っていません": "Von dieser Karte ist keine mehr übrig",
  "このタイルは今の盤に置ける場所がありません": "Diese Karte kann nirgends auf dem Spielfeld angelegt werden",
  "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne konnte auf diesem Gerät nicht laufen, daher spielt ab jetzt Koedo-kun",
- "（この端末ではメモリが足りず使えません）": " (auf diesem Gerät nicht verfügbar: zu wenig Speicher)"
+ "（この端末ではメモリが足りず使えません）": " (auf diesem Gerät nicht verfügbar: zu wenig Speicher)",
+ "もう終局しています": "Die Partie ist bereits beendet",
+ "あなた: 投了しました": "Du: aufgegeben"
 }

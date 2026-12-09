@@ -364,5 +364,16 @@
  "もう一度押すと消えます": "Paspauskite dar kartą, kad ištrintumėte",
  "▼ ${op}有利": "▼ ${op} pirmauja",
  "${op}が取りそう": "tikėtina: ${op}",
- "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})"
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})",
+ "この対局をAIの勝ちとして終える（ここまでの棋譜は残ります）": "Baigti partiją DI pergale (iki šiol užrašyti ėjimai išlieka)",
+ "<span aria-hidden=\"true\">🏳</span> 投了": "<span aria-hidden=\"true\">🏳</span> Pasiduoti",
+ "投了しますか？": "Pasiduoti?",
+ "AIの勝ちとして、この対局を終えます。ここまでの棋譜は残るので、再生・振り返り・研究への提供に使えます。": "Partija baigiasi DI pergale. Iki šiol užrašyti ėjimai išlieka, todėl galite juos peržiūrėti, išanalizuoti arba padovanoti tyrimui.",
+ "続ける": "Tęsti",
+ "投了する": "Pasiduoti",
+ "投了（AIの勝ち）": "Pasidavė (laimi DI)",
+ "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Atkūrimas: ${sideName(G.replay.resigned)} pasidavė po ${G.replay.ply} ėjimo. ◀ atgal",
+ "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Pasidavė: ${G.scores[h]} − ${G.scores[a]} (laimi DI)",
+ "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Taškai – pasidavimo akimirkos. Iki šiol užrašyti ėjimai išlieka.",
+ "・投了": " · pasidavė"
 }

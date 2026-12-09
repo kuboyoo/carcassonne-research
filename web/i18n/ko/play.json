@@ -364,5 +364,16 @@
  "もう一度押すと消えます": "한 번 더 누르면 지워집니다",
  "▼ ${op}有利": "▼ ${op} 우세",
  "${op}が取りそう": "${op} 우세",
- "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})"
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})",
+ "この対局をAIの勝ちとして終える（ここまでの棋譜は残ります）": "AI의 승리로 이 대국을 끝냅니다 (지금까지의 기보는 남습니다)",
+ "<span aria-hidden=\"true\">🏳</span> 投了": "<span aria-hidden=\"true\">🏳</span> 기권",
+ "投了しますか？": "기권하시겠습니까?",
+ "AIの勝ちとして、この対局を終えます。ここまでの棋譜は残るので、再生・振り返り・研究への提供に使えます。": "AI의 승리로 대국을 끝냅니다. 지금까지의 기보는 남으므로 다시 보기·복기·연구용 제공에 쓸 수 있습니다.",
+ "続ける": "계속하기",
+ "投了する": "기권하기",
+ "投了（AIの勝ち）": "기권 (AI 승리)",
+ "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "기보 재생: ${G.replay.ply}수 뒤 ${sideName(G.replay.resigned)}이(가) 기권했습니다. ◀ 로 되돌릴 수 있습니다",
+ "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "기권: ${G.scores[h]} − ${G.scores[a]} (AI 승리)",
+ "得点は投了した時点の点です。ここまでの棋譜は残っています。": "점수는 기권한 시점의 점수입니다. 지금까지의 기보는 남아 있습니다.",
+ "・投了": " · 기권"
 }

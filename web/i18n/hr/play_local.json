@@ -60,5 +60,7 @@
  "そのタイルはもう残っていません": "Nema više pločica te vrste",
  "このタイルは今の盤に置ける場所がありません": "Ova se pločica ne može nigdje postaviti na ploču",
  "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne nije mogao raditi na ovom uređaju, pa od sada igra Koedo-kun",
- "（この端末ではメモリが足りず使えません）": " (nije dostupno na ovom uređaju: nema dovoljno memorije)"
+ "（この端末ではメモリが足りず使えません）": " (nije dostupno na ovom uređaju: nema dovoljno memorije)",
+ "もう終局しています": "Partija je već završena",
+ "あなた: 投了しました": "Vi: predaja"
 }

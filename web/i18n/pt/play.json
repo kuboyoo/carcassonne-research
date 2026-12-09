@@ -364,5 +364,16 @@
  "もう一度押すと消えます": "Toque de novo para apagar",
  "▼ ${op}有利": "▼ ${op} à frente",
  "${op}が取りそう": "${op} provável",
- "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})"
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})",
+ "この対局をAIの勝ちとして終える（ここまでの棋譜は残ります）": "Encerrar esta partida como vitória da IA (o registro até aqui é mantido)",
+ "<span aria-hidden=\"true\">🏳</span> 投了": "<span aria-hidden=\"true\">🏳</span> Desistir",
+ "投了しますか？": "Desistir?",
+ "AIの勝ちとして、この対局を終えます。ここまでの棋譜は残るので、再生・振り返り・研究への提供に使えます。": "A partida termina como vitória da IA. O registro até aqui é mantido, então você pode revê-lo, analisá-lo ou doá-lo à pesquisa.",
+ "続ける": "Continuar",
+ "投了する": "Desistir",
+ "投了（AIの勝ち）": "Desistência (a IA vence)",
+ "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Replay: ${sideName(G.replay.resigned)} desistiu após o lance ${G.replay.ply}. Use ◀ para voltar",
+ "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Desistência: ${G.scores[h]} − ${G.scores[a]} (a IA vence)",
+ "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Os pontos são os do momento da desistência. O registro até aqui é mantido.",
+ "・投了": " · desistência"
 }

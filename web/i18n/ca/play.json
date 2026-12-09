@@ -364,5 +364,16 @@
  "もう一度押すと消えます": "Torna a prémer per esborrar",
  "▼ ${op}有利": "▼ ${op} al davant",
  "${op}が取りそう": "Probable ${op}",
- "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})"
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})",
+ "この対局をAIの勝ちとして終える（ここまでの棋譜は残ります）": "Acabar aquesta partida com a victòria de la IA (es conserva la partida fins aquí)",
+ "<span aria-hidden=\"true\">🏳</span> 投了": "<span aria-hidden=\"true\">🏳</span> Rendir-se",
+ "投了しますか？": "Vols rendir-te?",
+ "AIの勝ちとして、この対局を終えます。ここまでの棋譜は残るので、再生・振り返り・研究への提供に使えます。": "La partida acaba amb la victòria de la IA. Es conserva la partida fins aquí: la pots reproduir, repassar o donar a la recerca.",
+ "続ける": "Continuar",
+ "投了する": "Rendir-se",
+ "投了（AIの勝ち）": "Rendició (guanya la IA)",
+ "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Reproducció: ${sideName(G.replay.resigned)} es va rendir després de la jugada ${G.replay.ply}. Amb ◀ tornes enrere",
+ "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Rendició: ${G.scores[h]} − ${G.scores[a]} (guanya la IA)",
+ "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Els punts són els del moment de la rendició. Es conserva la partida fins aquí.",
+ "・投了": " · rendició"
 }

@@ -364,5 +364,16 @@
  "もう一度押すと消えます": "Nospied vēlreiz, lai dzēstu",
  "▼ ${op}有利": "▼ ${op} vadībā",
  "${op}が取りそう": "${op} – visticamāk",
- "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})"
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})",
+ "この対局をAIの勝ちとして終える（ここまでの棋譜は残ります）": "Beigt spēli ar MI uzvaru (līdzšinējais ieraksts saglabājas)",
+ "<span aria-hidden=\"true\">🏳</span> 投了": "<span aria-hidden=\"true\">🏳</span> Padoties",
+ "投了しますか？": "Padoties?",
+ "AIの勝ちとして、この対局を終えます。ここまでの棋譜は残るので、再生・振り返り・研究への提供に使えます。": "Spēle beidzas ar MI uzvaru. Līdzšinējais ieraksts saglabājas, tāpēc to var atskaņot, pārskatīt vai ziedot pētījumam.",
+ "続ける": "Turpināt",
+ "投了する": "Padoties",
+ "投了（AIの勝ち）": "Padošanās (uzvar MI)",
+ "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Atskaņošana: ${sideName(G.replay.resigned)} padevās pēc ${G.replay.ply}. gājiena. ◀ atpakaļ",
+ "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Padošanās: ${G.scores[h]} − ${G.scores[a]} (uzvar MI)",
+ "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Punkti ir padošanās brīža stāvoklis. Līdzšinējais ieraksts saglabājas.",
+ "・投了": " · padošanās"
 }

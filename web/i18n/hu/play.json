@@ -364,5 +364,16 @@
  "もう一度押すと消えます": "Nyomd meg újra a törléshez",
  "▼ ${op}有利": "▼ ${op} vezet",
  "${op}が取りそう": "${op} valószínű",
- "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})"
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})",
+ "この対局をAIの勝ちとして終える（ここまでの棋譜は残ります）": "A játszma befejezése az MI győzelmével (az eddigi lejegyzés megmarad)",
+ "<span aria-hidden=\"true\">🏳</span> 投了": "<span aria-hidden=\"true\">🏳</span> Feladás",
+ "投了しますか？": "Feladod?",
+ "AIの勝ちとして、この対局を終えます。ここまでの棋譜は残るので、再生・振り返り・研究への提供に使えます。": "A játszma az MI győzelmével ér véget. Az eddigi lejegyzés megmarad, így visszajátszhatod, átnézheted vagy felajánlhatod a kutatásnak.",
+ "続ける": "Folytatom",
+ "投了する": "Feladom",
+ "投了（AIの勝ち）": "Feladva (az MI nyer)",
+ "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Visszajátszás: ${sideName(G.replay.resigned)} feladta a(z) ${G.replay.ply}. lépés után. ◀ vissza",
+ "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Feladva: ${G.scores[h]} − ${G.scores[a]} (az MI nyer)",
+ "得点は投了した時点の点です。ここまでの棋譜は残っています。": "A pontszám a feladás pillanatáé. Az eddigi lejegyzés megmarad.",
+ "・投了": " · feladva"
 }

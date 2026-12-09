@@ -364,5 +364,16 @@
  "もう一度押すと消えます": "Naciśnij ponownie, aby usunąć",
  "▼ ${op}有利": "▼ ${op} prowadzi",
  "${op}が取りそう": "${op} – prawdopodobnie",
- "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})"
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})",
+ "この対局をAIの勝ちとして終える（ここまでの棋譜は残ります）": "Zakończ tę partię jako wygraną SI (dotychczasowy zapis zostaje zachowany)",
+ "<span aria-hidden=\"true\">🏳</span> 投了": "<span aria-hidden=\"true\">🏳</span> Poddaj się",
+ "投了しますか？": "Poddać się?",
+ "AIの勝ちとして、この対局を終えます。ここまでの棋譜は残るので、再生・振り返り・研究への提供に使えます。": "Partia kończy się wygraną SI. Dotychczasowy zapis zostaje zachowany – możesz go odtworzyć, przeanalizować albo przekazać do badań.",
+ "続ける": "Graj dalej",
+ "投了する": "Poddaj się",
+ "投了（AIの勝ち）": "Poddanie (wygrywa SI)",
+ "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Odtwarzanie: ${sideName(G.replay.resigned)} poddał(a) się po ruchu ${G.replay.ply}. ◀ cofa",
+ "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Poddanie: ${G.scores[h]} − ${G.scores[a]} (wygrywa SI)",
+ "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Punkty to stan w chwili poddania. Dotychczasowy zapis zostaje zachowany.",
+ "・投了": " · poddanie"
 }

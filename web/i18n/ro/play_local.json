@@ -60,5 +60,7 @@
  "そのタイルはもう残っていません": "Nu mai sunt plăcuțe de acest fel",
  "このタイルは今の盤に置ける場所がありません": "Această plăcuță nu poate fi pusă nicăieri pe tablă",
  "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne nu a putut rula pe acest dispozitiv, așa că de acum joacă Koedo-kun",
- "（この端末ではメモリが足りず使えません）": " (indisponibil pe acest dispozitiv: memorie insuficientă)"
+ "（この端末ではメモリが足りず使えません）": " (indisponibil pe acest dispozitiv: memorie insuficientă)",
+ "もう終局しています": "Partida s-a încheiat deja",
+ "あなた: 投了しました": "Tu: abandon"
 }

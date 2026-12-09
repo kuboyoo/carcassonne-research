@@ -364,5 +364,16 @@
  "もう一度押すと消えます": "Paina uudelleen poistaaksesi",
  "▼ ${op}有利": "▼ ${op} johtaa",
  "${op}が取りそう": "luultavasti ${op}",
- "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})"
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})",
+ "この対局をAIの勝ちとして終える（ここまでの棋譜は残ります）": "Päätä peli tekoälyn voittoon (tähänastinen pelikirjaus säilyy)",
+ "<span aria-hidden=\"true\">🏳</span> 投了": "<span aria-hidden=\"true\">🏳</span> Luovuta",
+ "投了しますか？": "Luovutetaanko?",
+ "AIの勝ちとして、この対局を終えます。ここまでの棋譜は残るので、再生・振り返り・研究への提供に使えます。": "Peli päättyy tekoälyn voittoon. Tähänastinen pelikirjaus säilyy, joten voit toistaa sen, käydä sen läpi tai lahjoittaa sen tutkimukseen.",
+ "続ける": "Jatka peliä",
+ "投了する": "Luovuta",
+ "投了（AIの勝ち）": "Luovutus (tekoäly voittaa)",
+ "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Toisto: ${sideName(G.replay.resigned)} luovutti siirron ${G.replay.ply} jälkeen. ◀ palaa taaksepäin",
+ "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Luovutus: ${G.scores[h]} − ${G.scores[a]} (tekoäly voittaa)",
+ "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Pisteet ovat luovutushetken tilanne. Tähänastinen pelikirjaus säilyy.",
+ "・投了": " · luovutus"
 }

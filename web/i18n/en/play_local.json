@@ -60,5 +60,7 @@
  "そのタイルはもう残っていません": "No tiles of that kind are left",
  "このタイルは今の盤に置ける場所がありません": "This tile cannot be placed anywhere on the board",
  "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne could not run on this device, so Koedo-kun plays from here on",
- "（この端末ではメモリが足りず使えません）": " (not available on this device: not enough memory)"
+ "（この端末ではメモリが足りず使えません）": " (not available on this device: not enough memory)",
+ "もう終局しています": "The game is already over",
+ "あなた: 投了しました": "You: resigned"
 }
