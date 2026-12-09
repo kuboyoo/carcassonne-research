@@ -63,8 +63,6 @@
  "}）。そのまま確定しても、変えてもかまいません。": "}). Bạn có thể xác nhận luôn hoặc đổi cách đặt.",
  "このタイルにはミープルを置ける場所がありません。": "Không có chỗ nào để đặt meeple trên mảnh này.",
  "手持ちのミープルがありません。": "Bạn không còn meeple trong tay.",
- "盤面込み ${G.projected[h]}": "tính cả bàn ${G.projected[h]}",
- "盤面込み ${G.projected[a]}": "tính cả bàn ${G.projected[a]}",
  "手持ちミープル ${G.supply[h]}": "meeple ${G.supply[h]}",
  "手持ちミープル ${G.supply[a]}": "meeple ${G.supply[a]}",
  "}（${h === 0 ?": "} (${h === 0 ?",
@@ -364,6 +362,13 @@
  "▼ ${op}有利": "▼ ${op} dẫn",
  "${op}が取りそう": "${op} có khả năng",
  "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})",
+ "深く読む": "Đọc sâu hơn",
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。": "<b>Sharakussonne Lite</b>: phiên bản nhẹ của Sharakussonne. Nó chạy trên điện thoại, máy tính bảng và máy tính không có WebGPU. Nó xét ít phương án hơn nên yếu hơn Sharakussonne.",
+ "このおすすめは終盤（山札の残り4〜6枚）の読み直しをしていない参考の手です。「深く読む」で読み直せます（この端末で約 ${sec} 秒。途中でやめられます）。": "Gợi ý này chỉ để tham khảo: ở cuối ván (còn 4–6 ô trong chồng) nó chưa được đọc lại. “Đọc sâu hơn” sẽ đọc lại (khoảng ${sec} giây trên thiết bị này; có thể hủy).",
+ "シャラクソンヌLite": "Sharakussonne Lite",
+ "${NAME_AI}（${aiName(G.level)}）": "${NAME_AI} (${aiName(G.level)})",
+ "盤面込み ${G.projected[h]}": "tính cả bàn ${G.projected[h]}",
+ "盤面込み ${G.projected[a]}": "tính cả bàn ${G.projected[a]}",
  "この対局をAIの勝ちとして終える（ここまでの棋譜は残ります）": "Kết thúc ván này với chiến thắng cho AI (biên bản đến giờ vẫn được giữ)",
  "<span aria-hidden=\"true\">🏳</span> 投了": "<span aria-hidden=\"true\">🏳</span> Đầu hàng",
  "投了しますか？": "Đầu hàng?",
@@ -375,5 +380,6 @@
  "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Đầu hàng: ${G.scores[h]} − ${G.scores[a]} (AI thắng)",
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Điểm là điểm tại lúc đầu hàng. Biên bản đến giờ vẫn được giữ.",
  "・投了": " · đầu hàng",
- "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "“tính cả bàn” = điểm nếu ván kết thúc lúc này"
+ "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "“tính cả bàn” = điểm nếu ván kết thúc lúc này",
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。シャラクソンヌLite と対局中は、おすすめの手もシャラクソンヌLite が出します。": "<b>Sharakussonne Lite</b>: phiên bản nhẹ của Sharakussonne. Nó chạy trên điện thoại, máy tính bảng và máy tính không có WebGPU. Nó xét ít phương án hơn nên yếu hơn Sharakussonne. Khi đấu với Sharakussonne Lite, Sharakussonne Lite sẽ đưa ra gợi ý."
 }

@@ -31,8 +31,6 @@
  "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Sharakussonne yükleniyor… (${mb(p.loaded)} / ${mb(p.total)} MB)",
  "シャラクソンヌを準備しています…": "Sharakussonne hazırlanıyor…",
  "シャラクソンヌを動かせませんでした:": "Sharakussonne çalıştırılamadı:",
- "（この端末では使えません: WebGPU が必要です）": " (bu cihazda kullanılamaz: WebGPU gerekir)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakussonne bu cihazda kullanılamıyor (WebGPU gerekir)",
  "先手（赤）": "Başlayan (kırmızı)",
  "後手（青）": "İkinci (mavi)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Önceden çektiğiniz karo hiçbir yere konamıyor, bu yüzden atıldı ve yenisi çekildi",
@@ -61,6 +59,13 @@
  "このタイルは今の盤に置ける場所がありません": "Bu karo tahtada hiçbir yere konamaz",
  "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne bu cihazda çalıştırılamadı, bu yüzden buradan sonra Koedo-kun oynuyor",
  "（この端末ではメモリが足りず使えません）": " (bu cihazda kullanılamaz: bellek yetersiz)",
+ "深く読んでいます…（評価 ${p.evals} / 約 ${p.total}、残り約 ${left} 秒）": "Daha derin okunuyor… (${p.evals} / yaklaşık ${p.total} değerlendirme, yaklaşık ${left} sn kaldı)",
+ "（終盤の読み直しなし・参考）": " (oyun sonu yeniden okunmadı: yol gösterici)",
+ "（終盤を読み直し済み）": " (oyun sonu yeniden okundu)",
+ "（おすすめ: シャラクソンヌLite）": " (Sharakussonne Lite önerisi)",
+ "（この端末では使えません）": " (bu cihazda kullanılamaz)",
+ "この端末ではシャラクソンヌを使えません": "Sharakussonne bu cihazda kullanılamıyor",
  "もう終局しています": "Oyun zaten bitti",
- "あなた: 投了しました": "Siz: pes ettiniz"
+ "あなた: 投了しました": "Siz: pes ettiniz",
+ "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne bu cihazda çalıştırılamadı, bu yüzden buradan sonra Sharakussonne Lite oynuyor"
 }

@@ -31,8 +31,6 @@
  "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Ielādē Sharakussonne… (${mb(p.loaded)} / ${mb(p.total)} MB)",
  "シャラクソンヌを準備しています…": "Sagatavo Sharakussonne…",
  "シャラクソンヌを動かせませんでした:": "Neizdevās palaist Sharakussonne:",
- "（この端末では使えません: WebGPU が必要です）": " (šajā ierīcē nav pieejams: vajag WebGPU)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakussonne šajā ierīcē nav pieejams (vajag WebGPU)",
  "先手（赤）": "Pirmais (sarkanais)",
  "後手（青）": "Otrais (zilais)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Iepriekš izvilkto lauciņu nekur nevar novietot, tāpēc tas izmests un izvilkts jauns",
@@ -61,6 +59,13 @@
  "このタイルは今の盤に置ける場所がありません": "Šo lauciņu uz galda nekur nevar nolikt",
  "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne šajā ierīcē neizdevās palaist, tāpēc turpmāk spēlē Koedo-kun",
  "（この端末ではメモリが足りず使えません）": " (šajā ierīcē nav pieejams: nepietiek atmiņas)",
+ "深く読んでいます…（評価 ${p.evals} / 約 ${p.total}、残り約 ${left} 秒）": "Lasu dziļāk… (${p.evals} / aptuveni ${p.total} novērtējumi, atlikušas aptuveni ${left} s)",
+ "（終盤の読み直しなし・参考）": " (spēles beigas nav pārlasītas: orientējoši)",
+ "（終盤を読み直し済み）": " (spēles beigas pārlasītas)",
+ "（おすすめ: シャラクソンヌLite）": " (iesaka Sharakussonne Lite)",
+ "（この端末では使えません）": " (šajā ierīcē nav pieejams)",
+ "この端末ではシャラクソンヌを使えません": "Sharakussonne šajā ierīcē nav pieejams",
  "もう終局しています": "Spēle jau ir beigusies",
- "あなた: 投了しました": "Jūs: padevāties"
+ "あなた: 投了しました": "Jūs: padevāties",
+ "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne šajā ierīcē neizdevās palaist, tāpēc turpmāk spēlē Sharakussonne Lite"
 }

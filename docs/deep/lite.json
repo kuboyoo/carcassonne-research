@@ -1,0 +1,24 @@
+{
+ "name": "d1b-h256-060000",
+ "file": "lite.onnx",
+ "bytes": 9774110,
+ "sha256": "cdb3d48523f939bdf4351b11f6bbff08d7a20b0519bc7522a22bd2b743c4a38b",
+ "observation_version": 1,
+ "observation_fingerprint": "17b91db71a60a30e",
+ "model": {
+  "hidden_dim": 256,
+  "layers": 6,
+  "heads": 8
+ },
+ "search": {
+  "leafBatch": 8,
+  "cPuct": 0.25,
+  "fpuReduction": 0.2,
+  "vlPenalty": 1.0,
+  "pwC": 1.0,
+  "pwAlpha": 0.5,
+  "symMode": "search",
+  "rootExpandAll": false,
+  "tokenMultiple": 8
+ }
+}

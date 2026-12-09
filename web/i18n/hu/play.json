@@ -63,8 +63,6 @@
  "}）。そのまま確定しても、変えてもかまいません。": "}). Megerősítheted így, vagy módosíthatod.",
  "このタイルにはミープルを置ける場所がありません。": "Erre a lapkára nem lehet követőt tenni.",
  "手持ちのミープルがありません。": "Nincs követő a kezedben.",
- "盤面込み ${G.projected[h]}": "táblával ${G.projected[h]}",
- "盤面込み ${G.projected[a]}": "táblával ${G.projected[a]}",
  "手持ちミープル ${G.supply[h]}": "követők ${G.supply[h]}",
  "手持ちミープル ${G.supply[a]}": "követők ${G.supply[a]}",
  "}（${h === 0 ?": "} (${h === 0 ?",
@@ -364,6 +362,13 @@
  "▼ ${op}有利": "▼ ${op} vezet",
  "${op}が取りそう": "${op} valószínű",
  "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})",
+ "深く読む": "Mélyebb olvasás",
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。": "<b>Sharakussonne Lite</b>: a Sharakussonne könnyített változata. Telefonon, táblagépen és WebGPU nélküli számítógépen fut. Kevesebb folytatást vizsgál meg, ezért gyengébb a Sharakussonne-nál.",
+ "このおすすめは終盤（山札の残り4〜6枚）の読み直しをしていない参考の手です。「深く読む」で読み直せます（この端末で約 ${sec} 秒。途中でやめられます）。": "Ez a javaslat csak tájékoztató: a végjátékban (4–6 lapka a pakliban) nem lett újraolvasva. A „Mélyebb olvasás” újraolvassa (kb. ${sec} mp ezen az eszközön; megszakítható).",
+ "シャラクソンヌLite": "Sharakussonne Lite",
+ "${NAME_AI}（${aiName(G.level)}）": "${NAME_AI} (${aiName(G.level)})",
+ "盤面込み ${G.projected[h]}": "táblával ${G.projected[h]}",
+ "盤面込み ${G.projected[a]}": "táblával ${G.projected[a]}",
  "この対局をAIの勝ちとして終える（ここまでの棋譜は残ります）": "A játszma befejezése az MI győzelmével (az eddigi lejegyzés megmarad)",
  "<span aria-hidden=\"true\">🏳</span> 投了": "<span aria-hidden=\"true\">🏳</span> Feladás",
  "投了しますか？": "Feladod?",
@@ -375,5 +380,6 @@
  "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Feladva: ${G.scores[h]} − ${G.scores[a]} (az MI nyer)",
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "A pontszám a feladás pillanatáé. Az eddigi lejegyzés megmarad.",
  "・投了": " · feladva",
- "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "„táblával” = a pontok, ha most érne véget a játék"
+ "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "„táblával” = a pontok, ha most érne véget a játék",
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。シャラクソンヌLite と対局中は、おすすめの手もシャラクソンヌLite が出します。": "<b>Sharakussonne Lite</b>: a Sharakussonne könnyített változata. Telefonon, táblagépen és WebGPU nélküli számítógépen fut. Kevesebb folytatást vizsgál meg, ezért gyengébb a Sharakussonne-nál. A Sharakussonne Lite elleni játékban a Sharakussonne Lite ad javaslatot."
 }

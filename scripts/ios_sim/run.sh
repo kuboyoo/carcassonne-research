@@ -32,7 +32,7 @@ sys.exit("no iPhone simulator")')
 xcrun simctl boot "$UDID" 2>/dev/null || true
 xcrun simctl bootstatus "$UDID" -b
 # 起きた直後は Safari を開けずに時間切れになることがある（2026-12-07 の2回目）。間をおいて3回まで試す
-URL="http://127.0.0.1:8000/diag/selftest.html?moves=$MOVES"
+URL="http://127.0.0.1:8000/diag/selftest.html?moves=$MOVES${4:+&$4}"  # 4つ目の引数: 調べるための切り替え（selftest.html の recycle・coach・read）
 IOS="Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)"
 case "$BROWSER" in
   safari) UA="" ;;

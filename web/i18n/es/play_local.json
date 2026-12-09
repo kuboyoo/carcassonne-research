@@ -31,8 +31,6 @@
  "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Cargando Sharakussonne… (${mb(p.loaded)} / ${mb(p.total)} MB)",
  "シャラクソンヌを準備しています…": "Preparando Sharakussonne…",
  "シャラクソンヌを動かせませんでした:": "No se pudo ejecutar Sharakussonne:",
- "（この端末では使えません: WebGPU が必要です）": " (no disponible en este dispositivo: requiere WebGPU)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakussonne no está disponible en este dispositivo (requiere WebGPU)",
  "先手（赤）": "Primero (rojo)",
  "後手（青）": "Segundo (azul)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Tu loseta robada por adelantado no cabe en ningún sitio: se descartó y se robó otra",
@@ -61,6 +59,13 @@
  "このタイルは今の盤に置ける場所がありません": "Esta loseta no se puede colocar en ningún sitio del tablero",
  "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne no pudo ejecutarse en este dispositivo, así que a partir de ahora juega Koedo-kun",
  "（この端末ではメモリが足りず使えません）": " (no disponible en este dispositivo: no hay memoria suficiente)",
+ "深く読んでいます…（評価 ${p.evals} / 約 ${p.total}、残り約 ${left} 秒）": "Leyendo más a fondo… (${p.evals} / unas ${p.total} evaluaciones, quedan unos ${left} s)",
+ "（終盤の読み直しなし・参考）": " (final sin releer: orientativo)",
+ "（終盤を読み直し済み）": " (final releído)",
+ "（おすすめ: シャラクソンヌLite）": " (sugerencia de Sharakussonne Lite)",
+ "（この端末では使えません）": " (no disponible en este dispositivo)",
+ "この端末ではシャラクソンヌを使えません": "Sharakussonne no está disponible en este dispositivo",
  "もう終局しています": "La partida ya ha terminado",
- "あなた: 投了しました": "Tú: te rendiste"
+ "あなた: 投了しました": "Tú: te rendiste",
+ "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne no pudo ejecutarse en este dispositivo, así que a partir de ahora juega Sharakussonne Lite"
 }

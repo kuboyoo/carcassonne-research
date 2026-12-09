@@ -12,6 +12,12 @@ on:
       moves:
         description: "指す手数"
         default: "30"
+      query:
+        description: "点検ページに足す切り替え（例 recycle=0&coach=0&read=0。scripts/ios_sim/selftest.html）"
+        default: ""
+      browsers:
+        description: "ブラウザ（JSON の配列）"
+        default: '["safari","edge","chrome"]'
 
 permissions:
   contents: read
@@ -23,12 +29,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        browser: [safari, edge, chrome]
+        browser: ${{ fromJSON(inputs.browsers || '["safari","edge","chrome"]') }}
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: "確認: iPhone シミュレーターの ${{ matrix.browser }} でシャラクソンヌと指してメモリを測る"
-        run: bash scripts/ios_sim/run.sh "${{ inputs.moves || '30' }}" 1400 "${{ matrix.browser }}"
+        run: bash scripts/ios_sim/run.sh "${{ inputs.moves || '30' }}" 1400 "${{ matrix.browser }}" "$QUERY"
+        env:
+          QUERY: ${{ inputs.query }}
       - name: "結果（メモリの推移・最後の画面）"
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

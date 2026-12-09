@@ -63,8 +63,6 @@
  "}）。そのまま確定しても、変えてもかまいません。": "}). Galite patvirtinti taip arba pakeisti.",
  "このタイルにはミープルを置ける場所がありません。": "Šioje plytelėje nėra kur pastatyti žmogeliuko.",
  "手持ちのミープルがありません。": "Atsargoje neturite žmogeliukų.",
- "盤面込み ${G.projected[h]}": "su lenta ${G.projected[h]}",
- "盤面込み ${G.projected[a]}": "su lenta ${G.projected[a]}",
  "手持ちミープル ${G.supply[h]}": "žmogeliukai ${G.supply[h]}",
  "手持ちミープル ${G.supply[a]}": "žmogeliukai ${G.supply[a]}",
  "}（${h === 0 ?": "} (${h === 0 ?",
@@ -364,6 +362,13 @@
  "▼ ${op}有利": "▼ ${op} pirmauja",
  "${op}が取りそう": "tikėtina: ${op}",
  "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})",
+ "深く読む": "Skaityti giliau",
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。": "<b>Sharakussonne Lite</b>: lengvesnė Sharakussonne versija. Ji veikia telefonuose, planšetėse ir kompiuteriuose be WebGPU. Ji peržiūri mažiau tęsinių, todėl yra silpnesnė už Sharakussonne.",
+ "このおすすめは終盤（山札の残り4〜6枚）の読み直しをしていない参考の手です。「深く読む」で読み直せます（この端末で約 ${sec} 秒。途中でやめられます）。": "Šis pasiūlymas yra tik orientacinis: žaidimo pabaigoje (4–6 kortelės krūvelėje) jis nebuvo perskaitytas iš naujo. „Skaityti giliau“ perskaito jį iš naujo (apie ${sec} s šiame įrenginyje; galima atšaukti).",
+ "シャラクソンヌLite": "Sharakussonne Lite",
+ "${NAME_AI}（${aiName(G.level)}）": "${NAME_AI} (${aiName(G.level)})",
+ "盤面込み ${G.projected[h]}": "su lenta ${G.projected[h]}",
+ "盤面込み ${G.projected[a]}": "su lenta ${G.projected[a]}",
  "この対局をAIの勝ちとして終える（ここまでの棋譜は残ります）": "Baigti partiją DI pergale (iki šiol užrašyti ėjimai išlieka)",
  "<span aria-hidden=\"true\">🏳</span> 投了": "<span aria-hidden=\"true\">🏳</span> Pasiduoti",
  "投了しますか？": "Pasiduoti?",
@@ -375,5 +380,6 @@
  "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Pasidavė: ${G.scores[h]} − ${G.scores[a]} (laimi DI)",
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Taškai – pasidavimo akimirkos. Iki šiol užrašyti ėjimai išlieka.",
  "・投了": " · pasidavė",
- "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "„su lenta“ = taškai, jei partija baigtųsi dabar"
+ "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "„su lenta“ = taškai, jei partija baigtųsi dabar",
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。シャラクソンヌLite と対局中は、おすすめの手もシャラクソンヌLite が出します。": "<b>Sharakussonne Lite</b>: lengvesnė Sharakussonne versija. Ji veikia telefonuose, planšetėse ir kompiuteriuose be WebGPU. Ji peržiūri mažiau tęsinių, todėl yra silpnesnė už Sharakussonne. Žaidžiant prieš Sharakussonne Lite, pasiūlymus pateikia Sharakussonne Lite."
 }

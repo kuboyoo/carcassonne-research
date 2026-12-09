@@ -31,8 +31,6 @@
  "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Memuatkan Sharakussonne… (${mb(p.loaded)} / ${mb(p.total)} MB)",
  "シャラクソンヌを準備しています…": "Menyediakan Sharakussonne…",
  "シャラクソンヌを動かせませんでした:": "Tidak dapat menjalankan Sharakussonne:",
- "（この端末では使えません: WebGPU が必要です）": " (tidak tersedia pada peranti ini: perlukan WebGPU)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakussonne tidak tersedia pada peranti ini (perlukan WebGPU)",
  "先手（赤）": "Pertama (merah)",
  "後手（青）": "Kedua (biru)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Jubin yang diambil awal tidak muat di mana-mana, jadi ia dibuang dan jubin baharu diambil",
@@ -61,6 +59,13 @@
  "このタイルは今の盤に置ける場所がありません": "Jubin ini tidak boleh diletakkan di mana-mana di papan",
  "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne tidak dapat dijalankan pada peranti ini, jadi mulai sekarang Koedo-kun yang bermain",
  "（この端末ではメモリが足りず使えません）": " (tidak tersedia pada peranti ini: memori tidak mencukupi)",
+ "深く読んでいます…（評価 ${p.evals} / 約 ${p.total}、残り約 ${left} 秒）": "Membaca lebih mendalam… (${p.evals} / kira-kira ${p.total} penilaian, kira-kira ${left} s lagi)",
+ "（終盤の読み直しなし・参考）": " (akhir permainan belum dibaca semula: panduan)",
+ "（終盤を読み直し済み）": " (akhir permainan telah dibaca semula)",
+ "（おすすめ: シャラクソンヌLite）": " (cadangan Sharakussonne Lite)",
+ "（この端末では使えません）": " (tidak tersedia pada peranti ini)",
+ "この端末ではシャラクソンヌを使えません": "Sharakussonne tidak tersedia pada peranti ini",
  "もう終局しています": "Permainan sudah tamat",
- "あなた: 投了しました": "Anda: menyerah"
+ "あなた: 投了しました": "Anda: menyerah",
+ "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne tidak dapat dijalankan pada peranti ini, jadi mulai sekarang Sharakussonne Lite yang bermain"
 }

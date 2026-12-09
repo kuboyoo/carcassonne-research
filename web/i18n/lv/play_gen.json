@@ -3,5 +3,6 @@
  "、{date} 採用": ", ieviests {date}",
  "標準（NNUE 風の評価つきの軽い探索。1手1秒ほど）": "Standarta (vieglāka meklēšana ar NNUE veida novērtējumu; ap 1 s gājienā)",
  "やさしい（目先の点だけを見る練習相手）": "Viegls (treniņa pretinieks, kas skatās tikai uz tūlītējiem punktiem)",
- "最強: シャラクソンヌ（深層強化学習AI。WebGPU が必要、1手10秒以内）": "Spēcīgākais: Sharakussonne (dziļās stimulētās mācīšanās MI; vajag WebGPU, līdz 10 s gājienā)"
+ "最強: シャラクソンヌ（深層強化学習AI。WebGPU が必要、1手10秒以内）": "Spēcīgākais: Sharakussonne (dziļās stimulētās mācīšanās MI; vajag WebGPU, līdz 10 s gājienā)",
+ "とても強い: シャラクソンヌLite（シャラクソンヌの軽量版。WebGPU 不要、1手10秒以内）": "Ļoti spēcīgs: Sharakussonne Lite (vieglāka Sharakussonne versija; WebGPU nav vajadzīgs, mazāk par 10 s gājienam)"
 }

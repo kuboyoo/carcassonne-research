@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+<defs><clipPath id="c"><circle cx="48" cy="48" r="48"/></clipPath></defs>
+<g clip-path="url(#c)">
+<rect width="96" height="96" fill="#2c4a7a"/>
+<g stroke="#3d5f94" stroke-width="3" fill="none">
+<path d="M-6 96 a16 16 0 0 1 32 0 a16 16 0 0 1 32 0 a16 16 0 0 1 32 0 a16 16 0 0 1 32 0"/>
+<path d="M-6 96 m6 0 a10 10 0 0 1 20 0 m12 0 a10 10 0 0 1 20 0 m12 0 a10 10 0 0 1 20 0"/>
+</g>
+<!-- 将棋の駒 -->
+<path d="M48 12 L70 22 L78 82 H18 L26 22Z" fill="#e7c27d" stroke="#5a3a1a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M48 18 L66 26 L72 78 H24 L30 26Z" fill="none" stroke="#b98b45" stroke-width="1.5"/>
+<!-- 駒の字の代わりにミープル -->
+<path d="M48 34 a6 6 0 1 1 0.01 0 Z M40 46 h16 l8 4 -2 5 -7 -2 3 16 h-8 l-2 -9 -2 9 h-8 l3 -16 -7 2 -2 -5z" fill="#2b2520"/>
+</g>
+</svg>

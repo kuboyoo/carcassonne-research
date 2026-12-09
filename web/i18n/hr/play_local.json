@@ -31,8 +31,6 @@
  "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Učitavam Sharakussonne… (${mb(p.loaded)} / ${mb(p.total)} MB)",
  "シャラクソンヌを準備しています…": "Pripremam Sharakussonne…",
  "シャラクソンヌを動かせませんでした:": "Sharakussonne nije moguće pokrenuti:",
- "（この端末では使えません: WebGPU が必要です）": " (nije dostupno na ovom uređaju: treba WebGPU)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakussonne nije dostupan na ovom uređaju (treba WebGPU)",
  "先手（赤）": "Prvi (crveni)",
  "後手（青）": "Drugi (plavi)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Unaprijed izvučena pločica ne pristaje nigdje, pa je odbačena i izvučena je nova",
@@ -61,6 +59,13 @@
  "このタイルは今の盤に置ける場所がありません": "Ova se pločica ne može nigdje postaviti na ploču",
  "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne nije mogao raditi na ovom uređaju, pa od sada igra Koedo-kun",
  "（この端末ではメモリが足りず使えません）": " (nije dostupno na ovom uređaju: nema dovoljno memorije)",
+ "深く読んでいます…（評価 ${p.evals} / 約 ${p.total}、残り約 ${left} 秒）": "Čitam dublje… (${p.evals} / oko ${p.total} procjena, još oko ${left} s)",
+ "（終盤の読み直しなし・参考）": " (završnica nije ponovno pročitana: orijentir)",
+ "（終盤を読み直し済み）": " (završnica ponovno pročitana)",
+ "（おすすめ: シャラクソンヌLite）": " (prijedlog Sharakussonne Litea)",
+ "（この端末では使えません）": " (nije dostupno na ovom uređaju)",
+ "この端末ではシャラクソンヌを使えません": "Sharakussonne nije dostupan na ovom uređaju",
  "もう終局しています": "Partija je već završena",
- "あなた: 投了しました": "Vi: predaja"
+ "あなた: 投了しました": "Vi: predaja",
+ "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne nije mogao raditi na ovom uređaju, pa od sada igra Sharakussonne Lite"
 }

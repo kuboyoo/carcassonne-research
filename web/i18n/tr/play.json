@@ -63,8 +63,6 @@
  "}）。そのまま確定しても、変えてもかまいません。": "}). Olduğu gibi onaylayabilir ya da değiştirebilirsiniz.",
  "このタイルにはミープルを置ける場所がありません。": "Bu karoda piyon koyacak yer yok.",
  "手持ちのミープルがありません。": "Elinizde piyon yok.",
- "盤面込み ${G.projected[h]}": "tahtayla ${G.projected[h]}",
- "盤面込み ${G.projected[a]}": "tahtayla ${G.projected[a]}",
  "手持ちミープル ${G.supply[h]}": "piyon ${G.supply[h]}",
  "手持ちミープル ${G.supply[a]}": "piyon ${G.supply[a]}",
  "}（${h === 0 ?": "} (${h === 0 ?",
@@ -364,6 +362,13 @@
  "▼ ${op}有利": "▼ ${op} önde",
  "${op}が取りそう": "${op} alacak gibi",
  "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})",
+ "深く読む": "Daha derin oku",
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。": "<b>Sharakussonne Lite</b>: Sharakussonne’un hafif sürümü. Telefonlarda, tabletlerde ve WebGPU olmayan bilgisayarlarda çalışır. Daha az devam yolu incelediği için Sharakussonne’dan daha zayıftır.",
+ "このおすすめは終盤（山札の残り4〜6枚）の読み直しをしていない参考の手です。「深く読む」で読み直せます（この端末で約 ${sec} 秒。途中でやめられます）。": "Bu öneri yalnızca yol göstericidir: oyun sonunda (destede 4–6 karo varken) yeniden okunmadı. “Daha derin oku” onu yeniden okur (bu cihazda yaklaşık ${sec} sn; iptal edilebilir).",
+ "シャラクソンヌLite": "Sharakussonne Lite",
+ "${NAME_AI}（${aiName(G.level)}）": "${NAME_AI} (${aiName(G.level)})",
+ "盤面込み ${G.projected[h]}": "tahtayla ${G.projected[h]}",
+ "盤面込み ${G.projected[a]}": "tahtayla ${G.projected[a]}",
  "この対局をAIの勝ちとして終える（ここまでの棋譜は残ります）": "Oyunu yapay zekânın galibiyetiyle bitir (şimdiye kadarki kayıt saklanır)",
  "<span aria-hidden=\"true\">🏳</span> 投了": "<span aria-hidden=\"true\">🏳</span> Pes et",
  "投了しますか？": "Pes etmek istiyor musunuz?",
@@ -375,5 +380,6 @@
  "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Pes edildi: ${G.scores[h]} − ${G.scores[a]} (YZ kazanır)",
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Puanlar pes edildiği andaki puanlardır. Şimdiye kadarki kayıt saklanır.",
  "・投了": " · pes edildi",
- "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "“tahtayla” = oyun şimdi biterse puan"
+ "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "“tahtayla” = oyun şimdi biterse puan",
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。シャラクソンヌLite と対局中は、おすすめの手もシャラクソンヌLite が出します。": "<b>Sharakussonne Lite</b>: Sharakussonne’un hafif sürümü. Telefonlarda, tabletlerde ve WebGPU olmayan bilgisayarlarda çalışır. Daha az devam yolu incelediği için Sharakussonne’dan daha zayıftır. Sharakussonne Lite’a karşı oynarken önerileri Sharakussonne Lite verir."
 }

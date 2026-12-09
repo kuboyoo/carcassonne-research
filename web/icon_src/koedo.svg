@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+<defs><clipPath id="c"><circle cx="48" cy="48" r="48"/></clipPath></defs>
+<g clip-path="url(#c)">
+<rect width="96" height="96" fill="#f1e4c4"/>
+<circle cx="72" cy="24" r="10" fill="#d9542b"/>
+<path d="M0 74 Q24 66 48 72 T96 70 V96 H0Z" fill="#4f8a3c"/>
+<path d="M0 84 Q30 78 60 84 T96 82 V96 H0Z" fill="#2f6b2a"/>
+<!-- 時の鐘（三層の櫓） -->
+<g fill="#2b2520">
+<rect x="40" y="54" width="16" height="28"/>
+<path d="M30 58 H66 L60 52 H36Z"/>
+<rect x="41" y="38" width="14" height="14"/>
+<path d="M32 42 H64 L58 35 H38Z"/>
+<rect x="42" y="24" width="12" height="11"/>
+<path d="M34 27 H62 L54 18 H42Z"/>
+<rect x="46.5" y="11" width="3" height="8"/>
+</g>
+<path d="M44 40 h8 v9 a4 4 0 0 1 -8 0z" fill="#c9a23a"/>
+<rect x="45" y="62" width="6" height="8" fill="#f1e4c4" opacity=".55"/>
+</g>
+</svg>

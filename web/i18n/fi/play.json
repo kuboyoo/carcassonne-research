@@ -63,8 +63,6 @@
  "}）。そのまま確定しても、変えてもかまいません。": "}). Voit vahvistaa sen sellaisenaan tai muuttaa sitä.",
  "このタイルにはミープルを置ける場所がありません。": "Tälle laatalle ei voi asettaa seuraajaa.",
  "手持ちのミープルがありません。": "Sinulla ei ole seuraajia varastossa.",
- "盤面込み ${G.projected[h]}": "ml. lauta ${G.projected[h]}",
- "盤面込み ${G.projected[a]}": "ml. lauta ${G.projected[a]}",
  "手持ちミープル ${G.supply[h]}": "seuraajat ${G.supply[h]}",
  "手持ちミープル ${G.supply[a]}": "seuraajat ${G.supply[a]}",
  "}（${h === 0 ?": "} (${h === 0 ?",
@@ -364,6 +362,13 @@
  "▼ ${op}有利": "▼ ${op} johtaa",
  "${op}が取りそう": "luultavasti ${op}",
  "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})",
+ "深く読む": "Lue syvemmälle",
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。": "<b>Sharakussonne Lite</b>: Sharakussonnen kevyempi versio. Se toimii puhelimissa, tableteissa ja tietokoneissa, joissa ei ole WebGPU:ta. Se tutkii vähemmän jatkoja ja on siksi heikompi kuin Sharakussonne.",
+ "このおすすめは終盤（山札の残り4〜6枚）の読み直しをしていない参考の手です。「深く読む」で読み直せます（この端末で約 ${sec} 秒。途中でやめられます）。": "Tämä ehdotus on vain suuntaa antava: loppupelissä (4–6 laattaa pinossa) sitä ei ole luettu uudelleen. ”Lue syvemmälle” lukee sen uudelleen (noin ${sec} s tällä laitteella; voit peruuttaa).",
+ "シャラクソンヌLite": "Sharakussonne Lite",
+ "${NAME_AI}（${aiName(G.level)}）": "${NAME_AI} (${aiName(G.level)})",
+ "盤面込み ${G.projected[h]}": "ml. lauta ${G.projected[h]}",
+ "盤面込み ${G.projected[a]}": "ml. lauta ${G.projected[a]}",
  "この対局をAIの勝ちとして終える（ここまでの棋譜は残ります）": "Päätä peli tekoälyn voittoon (tähänastinen pelikirjaus säilyy)",
  "<span aria-hidden=\"true\">🏳</span> 投了": "<span aria-hidden=\"true\">🏳</span> Luovuta",
  "投了しますか？": "Luovutetaanko?",
@@ -375,5 +380,6 @@
  "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Luovutus: ${G.scores[h]} − ${G.scores[a]} (tekoäly voittaa)",
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Pisteet ovat luovutushetken tilanne. Tähänastinen pelikirjaus säilyy.",
  "・投了": " · luovutus",
- "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "”ml. lauta” = pisteet, jos peli päättyisi nyt"
+ "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "”ml. lauta” = pisteet, jos peli päättyisi nyt",
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。シャラクソンヌLite と対局中は、おすすめの手もシャラクソンヌLite が出します。": "<b>Sharakussonne Lite</b>: Sharakussonnen kevyempi versio. Se toimii puhelimissa, tableteissa ja tietokoneissa, joissa ei ole WebGPU:ta. Se tutkii vähemmän jatkoja ja on siksi heikompi kuin Sharakussonne. Kun vastustajasi on Sharakussonne Lite, ehdotukset antaa Sharakussonne Lite."
 }

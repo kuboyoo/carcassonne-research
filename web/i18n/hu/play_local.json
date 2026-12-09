@@ -31,8 +31,6 @@
  "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Sharakussonne betöltése… (${mb(p.loaded)} / ${mb(p.total)} MB)",
  "シャラクソンヌを準備しています…": "Sharakussonne előkészítése…",
  "シャラクソンヌを動かせませんでした:": "Sharakussonne nem indítható:",
- "（この端末では使えません: WebGPU が必要です）": " (ezen az eszközön nem érhető el: WebGPU kell)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakussonne ezen az eszközön nem érhető el (WebGPU kell)",
  "先手（赤）": "Kezdő (piros)",
  "後手（青）": "Második (kék)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Az előre húzott lapka sehová sem illik, ezért eldobtuk és újat húztunk",
@@ -61,6 +59,13 @@
  "このタイルは今の盤に置ける場所がありません": "Ezt a lapkát sehova sem lehet letenni a táblán",
  "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "A Sharakussonne nem tudott futni ezen az eszközön, ezért innentől Koedo-kun játszik",
  "（この端末ではメモリが足りず使えません）": " (ezen az eszközön nem érhető el: kevés a memória)",
+ "深く読んでいます…（評価 ${p.evals} / 約 ${p.total}、残り約 ${left} 秒）": "Mélyebb olvasás… (${p.evals} / kb. ${p.total} értékelés, még kb. ${left} mp)",
+ "（終盤の読み直しなし・参考）": " (a végjáték nincs újraolvasva: tájékoztató)",
+ "（終盤を読み直し済み）": " (a végjáték újraolvasva)",
+ "（おすすめ: シャラクソンヌLite）": " (Sharakussonne Lite javaslata)",
+ "（この端末では使えません）": " (ezen az eszközön nem érhető el)",
+ "この端末ではシャラクソンヌを使えません": "Sharakussonne ezen az eszközön nem érhető el",
  "もう終局しています": "A játszma már véget ért",
- "あなた: 投了しました": "Te: feladtad"
+ "あなた: 投了しました": "Te: feladtad",
+ "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "A Sharakussonne nem tudott futni ezen az eszközön, ezért innentől Sharakussonne Lite játszik"
 }

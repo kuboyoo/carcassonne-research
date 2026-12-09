@@ -141,6 +141,11 @@
   dialog details { margin-top:10px; }
   details { font-size:12.5px; color:var(--muted); }
   #aboutAi { font-size:12.5px; color:var(--ink); } #aboutAi summary { cursor:pointer; color:var(--coach); } #aboutAi p { margin:4px 0; }
+  /* Sharakussonneと Sharakussonne Lite を見分けるアイコン（強さの選択・AIの名前・рекомендованоの手・AIの紹介） */
+  .aiIcon { width:20px; height:20px; vertical-align:middle; border-radius:50%; margin-inline-end:4px; }
+  /* プレイヤー欄のアイコン（名前・Рахунокの横。Взята плиткаは欄の反対側の端に出るので重ならない大きさ） */
+  .score .plIcon { float:inline-start; width:40px; height:40px; border-radius:50%; margin-inline-end:8px; margin-top:2px; }
+  #deepBox { font-size:13px; padding:6px 10px; border-left:4px solid var(--coach); background:var(--bg); color:var(--ink); border-radius:0 8px 8px 0; }
   #coachBox { font-size:13px; padding:6px 10px; border-left:4px solid var(--coach); background:var(--bg); color:var(--ink); border-radius:0 8px 8px 0; }
   /* hidden 属性の部品は必ず隠す（label.chk などに display を付けると hidden が効かなくなった、2026-12。ui_check.mjs も確かめる） */
   [hidden] { display:none !important; }
@@ -379,7 +384,10 @@
     .score { flex-direction:row; }
     #boxAi { order:0; }
     .score b { font-size:18px; }
-    .score > div { padding:3px 8px; min-height:66px; }
+    /* スマホの札は狭く、高さも変えられない（札が高くなると盤が狭くなり、置けるマスがボタンに隠れる）。アイコンは札の左上の角に
+       はみ出す小さな丸にして場所を取らない */
+    .score .plIcon { position:absolute; float:none; width:22px; height:22px; margin:0; top:-9px; inset-inline-start:-8px; z-index:1; background:var(--bg); box-shadow:0 0 0 1.5px var(--bg); }
+    .score > div { padding:3px 8px; min-height:66px; min-width:0; }  /* min-width:0: 長い名前で札の幅が変わらないように（名前のほうを切る） */
     .score > div:has(#curBox) { padding-right:70px; }
     .score #curBox { right:4px; }
     .score > div:has(#preBox:not([hidden])) { padding-right:70px; }
@@ -387,6 +395,9 @@
     #pre { width:44px; height:44px; }
     #preBox small { top:-17px; }
     .score small { display:inline; margin-right:4px; }
+    /* 名前（AIは「Sharakussonne Lite」など長い）はРахунокと同じ1行目に置き、入らなければ「…」で切る。盤面込みの点は2行目（札の高さは前と同じ） */
+    .score > div > small { display:inline-block; vertical-align:bottom; max-width:calc(100% - 36px); margin:0 3px 0 0; line-height:22px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .score > div:has(.plIcon:not([hidden])) > small { padding-inline-start:9px; }  /* 角のアイコンに名前の頭が隠れないように */
     /* 盤面込みの点は自分の行に（横に並べると言語や点数で折り返して札の高さが変わり、盤が縮む） */
     .score .pr { display:block; margin-inline-start:0; line-height:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     /* スマホは枠を付けない（Дії欄が高くなると盤が狭くなる） */
@@ -435,7 +446,7 @@
 // 名前・メールは聞かず、盤の外の個Людинаの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"cef0564f"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"99169d09"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -609,8 +620,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div id="scoreSec">
     <h2>Рахунок</h2>
     <div class="score" title="«з полем» = очки, якщо гра закінчиться зараз">
-      <div class="me" id="boxMe"><span class="corner"></span><small id="nameMe">Ви</small><b id="scMe">0</b><span class="pr" id="prMe"></span><span class="mp" id="spMe"></span><span id="preBox" hidden title="Тягнути заздалегідь: ваша наступна плитка, витягнута під час ходу ШІ (ШІ її не бачить)"><small>Наступна</small><canvas id="pre" width="120" height="120" role="img" aria-label="Ваша наступна плитка (витягнута заздалегідь)"></canvas></span></div>
-      <div class="ai" id="boxAi"><span class="corner"><span class="think" id="thinkAi" role="status">думає</span></span><small id="nameAi">ШІ</small><b id="scAi">0</b><span class="pr" id="prAi"></span><span class="mp" id="spAi"></span></div>
+      <div class="me" id="boxMe"><img id="iconMe" class="plIcon" alt="" hidden><span class="corner"></span><small id="nameMe">Ви</small><b id="scMe">0</b><span class="pr" id="prMe"></span><span class="mp" id="spMe"></span><span id="preBox" hidden title="Тягнути заздалегідь: ваша наступна плитка, витягнута під час ходу ШІ (ШІ її не бачить)"><small>Наступна</small><canvas id="pre" width="120" height="120" role="img" aria-label="Ваша наступна плитка (витягнута заздалегідь)"></canvas></span></div>
+      <div class="ai" id="boxAi"><img id="iconAi" class="plIcon" alt="" hidden><span class="corner"><span class="think" id="thinkAi" role="status">думає</span></span><small id="nameAi">ШІ</small><b id="scAi">0</b><span class="pr" id="prAi"></span><span class="mp" id="spAi"></span></div>
     </div>
   </div>
   <div id="readSec" hidden>
@@ -646,10 +657,14 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="featInfo"></div>
   </div>
   <div id="coachBox" hidden></div>
+  <!-- 「Читати глибше」: Sharakussonne Lite が読み直しなしで出したрекомендованоを、終盤の読み直しつきで出し直す（docs/PLAY_DEEP.md「Читати глибше」） -->
+  <div id="deepBox" hidden><img id="deepIcon" class="aiIcon" alt=""><span id="deepMsg"></span> <button type="button" id="btnDeep">Читати глибше</button><button type="button" id="btnDeepStop" hidden>Скасувати</button></div>
   <!-- рекомендовано・Підказкаを出すAIの紹介（札の名前を見て気になったときに開く。2026-12 satou） -->
+  <!-- アイコンは loading="lazy": 紹介が出る（рекомендованоの手にAIの名前が付く）まで読み込まない（ページを開いたときのファイル数を増やさない。docs/PERF.md。次の対局の窓の nLevelIcon も同じ） -->
   <details id="aboutAi" hidden>
     <summary>Хто такі Sharakussonne і Коедо-кун?</summary>
-    <p><b>Sharakussonne</b>: ШІ, навчений глибоким навчанням з підкріпленням (нейромережа й пошук наперед). Найсильніший ШІ сайту; для підказки переглядає до 3200 варіантів за хід. Працює в браузерах з WebGPU.</p>
+    <p><img class="aiIcon" data-ai="deep" alt="" loading="lazy"><b>Sharakussonne</b>: ШІ, навчений глибоким навчанням з підкріпленням (нейромережа й пошук наперед). Найсильніший ШІ сайту; для підказки переглядає до 3200 варіантів за хід. Працює в браузерах з WebGPU.</p>
+    <p><img class="aiIcon" data-ai="lite" alt="" loading="lazy"><b>Sharakussonne Lite</b>: полегшена версія Sharakussonne. Працює на телефонах, планшетах і комп’ютерах без WebGPU. Вона переглядає менше продовжень і тому слабша за Sharakussonne. Під час гри проти Sharakussonne Lite підказки дає Sharakussonne Lite.</p>
     <p><b>Коедо-кун</b>: власний ШІ сайту з лінійною оцінкою, вивченою грою проти себе (те саме, що рівень «Сильний»). Зазвичай підказки дає він, бо він легкий і швидкий (під час гри проти Sharakussonne або після показу шансу на перемогу їх дає Sharakussonne).</p>
   </details>
   <div id="infoTabs" role="tablist">
@@ -706,7 +721,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <b>Наступна партія</b>
       <div class="nrow">
       <label>Черговість<select id="nSeat"><option value="0">Перший (червоний)</option><option value="1">Другий (синій)</option></select></label>
-      <label>Сила ШІ<select id="nLevel"></select></label>
+      <label>Сила ШІ<img id="nLevelIcon" class="aiIcon" alt="" loading="lazy" hidden><select id="nLevel"></select></label>
       </div>
       <label class="chk"><input type="checkbox" id="nCoach"> Режим новачка (ШІ оцінює кожен хід)</label>
       <div class="row"><button class="primary" id="btnNext">Почати з цими налаштуваннями</button><button type="button" id="btnNextMore" title="Відкрити всі налаштування (зерно стосу тощо)">Інші налаштування</button></div>
@@ -753,7 +768,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <label class="chk" id="fSameLbl" hidden><input type="checkbox" id="fSame"> Та сама стопка, що й у поточній партії, реванш зі зміною місць</label>
     <label>Черговість</label>
     <select id="fSeat"><option value="0">Перший (червоний)</option><option value="1">Другий (синій)</option></select>
-    <label>Сила ШІ</label><select id="fLevel"></select>
+    <label>Сила ШІ<img id="fLevelIcon" class="aiIcon" alt="" hidden></label><select id="fLevel"></select>
     <label class="chk"><input type="checkbox" id="fCoach" checked> Режим новачка: після кожного ходу показувати, куди виклав би ШІ і скільки очок ви втратили</label>
     <label class="chk"><input type="checkbox" id="fPre" checked> Тягнути заздалегідь: бачити наступну плитку одразу після підтвердження ходу (можна думати під час ходу ШІ)</label>
     <details>
@@ -771,9 +786,9 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <script src="play_features.js?v=9902783343"></script>
 <script src="tile_art.js?v=436151d265"></script>
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
-<script src="play_data.js?v=7fe20713c2"></script>
+<script src="play_data.js?v=1a0f149b8e"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=a335c2729e"></script>
+<script src="play_local.js?v=9685012fd7"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -787,6 +802,7 @@ const COACH = "#8e44ad";
 const TOUCH = matchMedia("(hover: none)").matches;
 if (TOUCH) document.documentElement.classList.add("touch");
 let LIB = [], LEVELS = {}, G = null;
+let ICONS = {};  // AIのアイコンの場所（強さの名前 "deep"（Sharakussonne）・"lite"（Sharakussonne Lite）ごと）
 let view = {ox: 0, oy: 0, s: 72};
 let selV = 0, pending = null, hover = null, busy = false, lastForm = null;
 let inspect = null, inflight = null, hoverPiece = null, cellInfo = null;
@@ -929,6 +945,7 @@ function tagBottom(x, y, text, color) {
 // рекомендовано・Підказкаを出したAIの名前を札の下に出す（画面を見ただけでどのХід ШІか分かるように。2026-12 satou）
 function coachByTag(c) {
   if (c.by === "deep") tag(c.x, c.y, "Sharakussonne", COACH, 1);
+  else if (c.by === "lite") tag(c.x, c.y, "Sharakussonne Lite", COACH, 1);
   else if (c.by === "js") tag(c.x, c.y, "Коедо-кун", COACH, 1);
 }
 
@@ -1757,6 +1774,27 @@ $("btnHint").onclick = async () => {
   const h = G.hint, p = h && G.placements.find(q => q.x === h.x && q.y === h.y && q.v === h.v);
   if (p) { ensureVisible([p]); startPending(p); } else refresh();
 };
+// 「Читати глибше」: Sharakussonne Lite のрекомендованоを終盤の読み直しつきで出し直す。数分かかるので、進み具合を案内に出し、途中でやめられる
+let deepReading = false;
+$("btnDeep").onclick = async () => {
+  if (!G || !G.deep_read || busy) return;
+  busy = deepReading = true; refresh();
+  let v = null;
+  try { v = await api("/api/deep_read", {}); }
+  catch (err) { alert(err.message); }
+  busy = deepReading = false;
+  if (v) setState(v); else refresh();
+};
+$("btnDeepStop").onclick = () => api("/api/deep_stop", {});
+// アイコン: who は強さの名前（"deep" Sharakussonne・"lite" Sharakussonne Lite・"strong" Коедо-кун …）か "human"。絵が無いものは隠す
+function setAiIcon(img, ai) {
+  img.hidden = !ICONS[ai];
+  if (ICONS[ai] && img.getAttribute("src") !== ICONS[ai]) img.src = ICONS[ai];
+}
+// 強さの選択の横: Sharakussonneか Lite を選んでいるときだけ（ほかの強さの絵はプレイヤー欄だけ。開いたときに読み込むファイルを増やさない。docs/PERF.md）
+function syncLevelIcons() {
+  for (const sel of ["fLevel", "nLevel"]) { const lv = $(sel).value; setAiIcon($(sel + "Icon"), lv === "deep" || lv === "lite" ? lv : null); }
+}
 // 投了: 確認してから、この対局をПереміг ШІで終える（ここまでのХодиは残り、Кінець партіїと同じく振り返り・再生・提供に使える）
 const resignDlg = $("resignDlg");
 $("btnResign").onclick = () => { if (canResign()) { resignDlg.showModal(); $("resignNo").focus(); } };
@@ -1808,13 +1846,14 @@ function stopThinking() {
 let localStatus = null;
 window.onLocalStatus = t => {
   localStatus = t; if (busy) setHint(t || thinkingText());
+  if (deepReading) $("deepMsg").textContent = t || "";
   // 「読み」を押して網を読み込んでいる間は、読みの欄にも進み具合を出す
   if (t && showRead && !$("readSec").hidden && !(readNow && readNow.key === readKeyOf())) $("readLine").textContent = t;
 };
 function thinkingText() {
   if (localStatus) return localStatus;
   const sec = thinkT0 ? Math.floor((Date.now() - thinkT0) / 1000) : 0;
-  const endgame = G && !G.over && G.deck_left <= 3 && lastForm && lastForm.level !== "greedy" && lastForm.level !== "deep";
+  const endgame = G && !G.over && G.deck_left <= 3 && lastForm && !["greedy", "deep", "lite"].includes(lastForm.level);
   const head = endgame ? "ШІ точно прораховує ендшпіль…" : "ШІ думає…";
   return sec >= 2 ? `${head} (${sec} с)` : head;
 }
@@ -1962,7 +2001,8 @@ function refresh() {
   $("spMe").title = `підданці ${G.supply[h]}`; $("spAi").title = `підданці ${G.supply[a]}`;
   const mob = matchMedia("(max-width: 760px)").matches;
   $("nameMe").textContent = isAva() ? sideName(h) : mob ? (G.replay ? G.name || "Людина" : G.name || "Ви") : `${G.replay ? G.name || "Людина" : G.name || "Ви"} (${h === 0 ? "перший, червоний" : "другий, синій"})`;
-  $("nameAi").textContent = isAva() ? sideName(a) : NAME_AI;
+  // スマホ幅は札が狭いので、AIの名前だけにする（Людинаの名前から「перший, червоний」を省くのと同じ）
+  $("nameAi").textContent = isAva() ? sideName(a) : mob ? aiName(G.level) : `${NAME_AI} (${aiName(G.level)})`;
   $("boxMe").style.borderLeftColor = PCOL[h]; $("boxAi").style.borderLeftColor = PCOL[a];
   $("boxMe").classList.toggle("turn", !G.over && G.player === h); $("boxAi").classList.toggle("turn", !G.over && G.player === a);
   $("deckLeft").textContent = $("navDeck").textContent = $("tabDeck").textContent = G.deck_left - (preTile() !== null ? 1 : 0);
@@ -2096,9 +2136,24 @@ function refresh() {
   cb.hidden = !G.last_coach || !!G.replay;
   if (G.last_coach) {
     const j = coachJudge();
-    cb.innerHTML = j ? badTag(j) + " " : ""; cb.append(lastCoachText());
+    cb.innerHTML = j ? badTag(j) + " " : "";
+    const by = G.last_coach.best && G.last_coach.best.by;
+    if (ICONS[by]) { const im = document.createElement("img"); im.className = "aiIcon"; im.alt = ""; im.src = ICONS[by]; cb.append(im); }
+    cb.append(lastCoachText());
     cb.style.borderLeftColor = j ? j.color : "";
   }
+  // 「Читати глибше」の欄: Lite が読み直しなしで出したрекомендованоがあるとき（読んでいる間は「Скасувати」だけ）
+  $("deepBox").hidden = !(G.deep_read && (deepReading || !busy));
+  if (G.deep_read) {
+    const sec = G.deep_read.seconds || "?";
+    setAiIcon($("deepIcon"), "lite");
+    $("deepMsg").textContent = deepReading ? (localStatus || "") : `Ця підказка лише орієнтир: наприкінці партії (4–6 тайлів у стосі) її не перевіряли повторно. «Читати глибше» перевіряє її повторно (близько ${sec} с на цьому пристрої; можна скасувати).`;
+    $("btnDeep").hidden = deepReading; $("btnDeepStop").hidden = !deepReading;
+  }
+  // プレイヤー欄のアイコン: AIは強さごと、Людинаは共通。AI同士のХодиでは出さない
+  setAiIcon($("iconAi"), isAva() ? null : G.level);
+  setAiIcon($("iconMe"), isAva() ? null : "human");
+  syncLevelIcons();
   $("aboutAi").hidden = !((G.last_coach && G.last_coach.best && G.last_coach.best.by) || (G.hint && G.hint.by));
   $("rpDeck").hidden = !(window.LOCAL_API && G.replay && !(replayRec && replayRec.entered));  // 入力した対局の山札は、選んだ手番より先が仮の並び
   $("btnRematch").hidden = $("btnRematchBar").hidden = $("rematchBox").hidden = !G.over || !!G.replay || !lastForm;
@@ -2585,6 +2640,10 @@ function sideName(p) {
   if (isAva()) return p === 0 ? "Перший (червоний)" : "Другий (синій)";
   return p === G.human_seat ? (G.replay ? G.name || "Людина" : "Ви") : "AI";
 }
+// AIの名前（プレイヤー欄に「AI（Sharakussonne）」のように出す）: 最強・とても強い・強いは名前、ほかは強さの名前
+function aiName(level) {
+  return level === "deep" ? "Sharakussonne" : level === "lite" ? "Sharakussonne Lite" : level === "strong" ? "Коедо-кун" : levelShort(level);
+}
 // 強さの名前の短い形（「最強（…）」の括弧の中を省く）
 function levelShort(k) { return String(LEVELS[k] || k).split(/[\uFF08(]/)[0].trim(); }
 function showRecent() {
@@ -2809,12 +2868,19 @@ async function start(form) {
   $("fSeat").value = String(lastForm.human_seat);
 }
 async function init() {
-  const lib = await api("/api/tiles"); LIB = lib.tiles; LEVELS = lib.levels;
+  const lib = await api("/api/tiles"); LIB = lib.tiles; LEVELS = lib.levels; ICONS = lib.icons || {};
+  // AIの紹介（畳んだ欄）の絵は、開いたときに読む（初めの読み込みのファイルを増やさない。docs/PERF.md）
+  for (const im of document.querySelectorAll("img[data-ai]")) { im.loading = "lazy"; setAiIcon(im, im.dataset.ai); }
   const off = lib.unavailable || {};  // この端末では選べない強さ（理由を選択肢に添える）
   for (const [k, v] of Object.entries(LEVELS)) { const o = document.createElement("option"); o.value = k; o.textContent = v + (off[k] || ""); o.disabled = !!off[k]; $("fLevel").appendChild(o); $("nLevel").appendChild(o.cloneNode(true)); }
   // 初めてのЛюдина向けに「やさしい」と初心者モードを既定にする（前回の選択があればそれ）
   const lv = store.get("cc_level");
-  $("fLevel").value = lv && LEVELS[lv] && !off[lv] ? lv : (LEVELS.greedy ? "greedy" : Object.keys(LEVELS)[0]);
+  // 前回「最強」（Sharakussonne）を選んでいて、この端末では動かせないとき（スマホ・WebGPU なし）は「とても強い」（Lite）にする
+  const kept = lv === "deep" && off.deep && LEVELS.lite && !off.lite ? "lite" : lv;
+  $("fLevel").value = kept && LEVELS[kept] && !off[kept] ? kept : (LEVELS.greedy ? "greedy" : Object.keys(LEVELS)[0]);
+  // 強さの選択の横に、Sharakussonneか Lite かのアイコンを出す
+  for (const sel of ["fLevel", "nLevel"]) $(sel).addEventListener("change", syncLevelIcons);
+  syncLevelIcons();
   setAreas(store.get("cc_areas") === "1");
   // 「読み」はSharakussonneを動かせる端末だけ（押したときに網を読み込む）
   $("btnRead").hidden = !(window.DEEP_READ && LEVELS.deep && !off.deep);

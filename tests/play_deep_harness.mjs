@@ -11,11 +11,12 @@ const data = require("../docs/play_data.js");
 const args = JSON.parse(process.argv[2]);
 const cc = await loadCcarcassonne();
 const engine = new api.Engine(data.tables);
-let maxRows = 0;  // 網へ一度に渡した局面の数の最大
+let maxRows = 0, evals = 0;  // 網へ一度に渡した局面の数の最大と、評価した局面の数
 const infer = (b) => {
   maxRows = Math.max(maxRows, b.n);
   if (b.tokens.length !== b.n * b.t * 88 || b.coords.length !== b.n * b.t * 2 || b.nTokens.length !== b.n || b.globals.length !== b.n * 60) throw new Error("bad batch");
-  return { policy: new Float32Array(b.n * b.t * 56), value: new Float32Array(b.n) };
+  evals += b.n;
+  return { policy: new Float32Array(b.n * b.t * 56), value: new Float32Array(b.n).fill(args.value || 0) };
 };
 const player = new DeepPlayer({ cc, api, engine, search: args.search || {}, infer });
 const sorted = (a) => Array.from(a).sort((x, y) => x - y);
@@ -94,6 +95,49 @@ if (args.cmd === "replay") {
   out.finite = opts.every((o) => Number.isFinite(o.diff));
   const js = engine.analyze(S, { sims: 50, depth: 1, c: 0.5, scale: 30, meepleProb: 0.3, w: Float64Array.from(data.eval.w), rsel: 0, rk: 6, rr: 0, rb: 3, rb2: 1, rsm: 0 });
   out.jsKeys = Object.keys(js[0]).sort();
+} else if (args.cmd === "reread") {
+  // 「深く読む」: 山札の残りが left 枚の局面で、analyze が探索の上位3手（と人の手）だけを読み直して並べ直すか。頼まれなければ late の印だけ付けるか
+  out.cases = [];
+  for (const seed of args.seeds) {
+    const { deck, history: all } = randomGame(seed, 999);
+    for (const left of args.left) {
+      const history = all.slice(0, all.length - 1 - left), g = player.position(deck, history);
+      const stack = g.info().remaining.reduce((a, b) => a + b, 0), legal = g.legalMoves().length;
+      g.free();
+      if (legal < 5 || stack !== left) continue;
+      const key = (o) => [o.cell, o.g, o.piece].join(), keys = (a) => a.map(key), bare = (a) => JSON.stringify(a.map(({ late, reread, ...o }) => o));
+      const run = async (played, reread, o) => {
+        const e0 = evals, progress = [];
+        const r = await player.analyze({ deck, history, played, seed: 1, reread }, { maxSims: 50, maxMs: 1e9, onProgress: (p) => { if (p.total) progress.push(p); }, ...o });
+        return { opts: r, evals: evals - e0, progress };
+      };
+      const off = await run(null, true, {}), shallow = await run(null, false, { rereadSims: 50 }), on = await run(null, true, { rereadSims: 50 });
+      const mine = off.opts[4], withMine = await run([mine.cell, mine.g, mine.piece], true, { rereadSims: 50 });
+      // 浅い探索で1度も訪れなかった人の手も読み直して4番目に置く（2026-12-09 Codex の指摘）
+      const S = engine.newGame(deck);
+      for (const m of history) engine.applyMove(S, ...m);
+      const seen = new Set(off.opts.map(key)), cold = engine.legalMoves(S).find((m) => !seen.has([m[0], m[1], m[2]].join()));
+      const withCold = cold ? await run([cold[0], cold[1], cold[2]], true, { rereadSims: 50 }) : null;
+      const top = on.opts.slice(0, 3), last = on.progress[on.progress.length - 1];
+      out.cases.push({
+        seed, left, moreEvals: on.evals > off.evals, evenMore: withMine.evals > on.evals,
+        offPlain: off.opts.every((o) => !("late" in o) && !("reread" in o)),
+        shallowSame: bare(shallow.opts) === bare(off.opts) && shallow.evals === off.evals, shallowLate: shallow.opts.every((o) => o.late === true && !o.reread),
+        onMarked: on.opts.every((o) => o.reread === true && !o.late), same: bare(on.opts) === bare(off.opts),
+        progress: on.progress.length, progressGrows: on.progress.every((p, i) => i === 0 || p.evals > on.progress[i - 1].evals),
+        progressEnds: !!last && last.evals === on.evals - off.evals && last.total >= last.evals,
+        sameTop: keys(top).sort().join("|") === keys(off.opts.slice(0, 3)).sort().join("|"),
+        sameRest: keys(on.opts.slice(3)).join("|") === keys(off.opts.slice(3)).join("|"),
+        topSorted: top.every((o, i) => i === 0 || o.diff <= top[i - 1].diff),
+        topDiffs: top.map((o) => o.diff), restDiffs: on.opts.slice(3).map((o) => o.diff),
+        mineFourth: key(withMine.opts[3]) === key(mine), mineDiff: withMine.opts[3].diff,
+        mineTop: keys(withMine.opts.slice(0, 3)).join("|") === keys(top).join("|"),
+        mineRest: keys(withMine.opts.slice(4)).join("|") === keys(off.opts.filter((o) => key(o) !== key(mine)).slice(3)).join("|"),
+        coldFourth: !cold || (key(withCold.opts[3]) === [cold[0], cold[1], cold[2]].join() && Number.isFinite(withCold.opts[3].diff) && withCold.opts[3].visits === 0),
+        hasCold: !!cold,
+      });
+    }
+  }
 } else if (args.cmd === "solve") {
   // おすすめの手の読み切り: 山札の残りが left 枚の局面（手番に合法手が2つ以上）で、analyze が読み切りの2手だけを返すか
   out.cases = [];

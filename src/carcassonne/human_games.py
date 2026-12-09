@@ -7,7 +7,7 @@ Issue の画面が開き、本人が見てから送信する）。Issue は .git
 
 棋譜（1局）の形:
     {"v": 1, "deck": [71枚の種別index], "moves": [[x, y, 向き, 断片(-1=なし)], ...],
-     "human_seat": 0|1, "level": "strong"|"standard"|"greedy"|"deep", "ai": "gen1144",
+     "human_seat": 0|1, "level": "strong"|"standard"|"greedy"|"deep"|"lite", "ai": "gen1144",
      "coach": bool, "hints": int, "undos": int, "scores": [先手, 後手]}
 投了した対局（2026-12-09 satou「途中で投了でき、投了までの棋譜が残るとよい」）は "resigned": 投了した人の席 が付き、
 moves は投了までの手、scores はその時点の得点（終局していない）。投了した側の負け（`rec_human_won`）。
@@ -41,7 +41,7 @@ from .tiles import TileSet, load_tileset
 
 VERSION = 1
 MARK = "carcassonne-game-record"  # Issue の本文に入れる目印（ワークフローはこれで棋譜の Issue を見分ける）
-LEVELS = ("strong", "standard", "greedy", "deep")
+LEVELS = ("strong", "standard", "greedy", "deep", "lite")
 
 
 NAME_MAX = 16  # ハンドルネームの長さの上限（文字数）。web/play.html の HANDLE_MAX と同じ

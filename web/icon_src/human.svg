@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+<defs><clipPath id="c"><circle cx="48" cy="48" r="48"/></clipPath></defs>
+<g clip-path="url(#c)">
+<rect width="96" height="96" fill="#d9d4c7"/>
+<path d="M0 78 H96 V96 H0Z" fill="#b9b2a2"/>
+<!-- ミープル（人の駒） -->
+<path d="M48 14 a11 11 0 1 1 -0.01 0 Z M33 37 C40 35 56 35 63 37 L80 46 C84 48 83 55 78 55 L64 52 L71 80 C72 84 69 86 66 86 H56 L48 70 L40 86 H30 C27 86 24 84 25 80 L32 52 L18 55 C13 55 12 48 16 46 Z" fill="#4a4f5c"/>
+</g>
+</svg>

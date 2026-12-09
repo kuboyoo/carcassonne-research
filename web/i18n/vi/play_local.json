@@ -31,8 +31,6 @@
  "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Đang tải Sharakussonne… (${mb(p.loaded)} / ${mb(p.total)} MB)",
  "シャラクソンヌを準備しています…": "Đang chuẩn bị Sharakussonne…",
  "シャラクソンヌを動かせませんでした:": "Không chạy được Sharakussonne:",
- "（この端末では使えません: WebGPU が必要です）": " (không dùng được trên thiết bị này: cần WebGPU)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Không dùng được Sharakussonne trên thiết bị này (cần WebGPU)",
  "先手（赤）": "Đi trước (đỏ)",
  "後手（青）": "Đi sau (xanh)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Mảnh rút trước không đặt được ở đâu, nên đã bỏ đi và rút mảnh khác",
@@ -61,6 +59,13 @@
  "このタイルは今の盤に置ける場所がありません": "Không thể đặt mảnh này ở đâu trên bàn",
  "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne không chạy được trên thiết bị này, nên từ đây Koedo-kun sẽ chơi",
  "（この端末ではメモリが足りず使えません）": " (không dùng được trên thiết bị này: không đủ bộ nhớ)",
+ "深く読んでいます…（評価 ${p.evals} / 約 ${p.total}、残り約 ${left} 秒）": "Đang đọc sâu hơn… (${p.evals} / khoảng ${p.total} lượt đánh giá, còn khoảng ${left} giây)",
+ "（終盤の読み直しなし・参考）": " (cuối ván chưa đọc lại: tham khảo)",
+ "（終盤を読み直し済み）": " (cuối ván đã đọc lại)",
+ "（おすすめ: シャラクソンヌLite）": " (Sharakussonne Lite gợi ý)",
+ "（この端末では使えません）": " (không dùng được trên thiết bị này)",
+ "この端末ではシャラクソンヌを使えません": "Không dùng được Sharakussonne trên thiết bị này",
  "もう終局しています": "Ván đấu đã kết thúc",
- "あなた: 投了しました": "Bạn: đầu hàng"
+ "あなた: 投了しました": "Bạn: đầu hàng",
+ "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne không chạy được trên thiết bị này, nên từ đây Sharakussonne Lite sẽ chơi"
 }

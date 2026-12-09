@@ -79,7 +79,15 @@ DEEP = {
     "analyzeMs": 5000,
     # おすすめの手は、山札の残りが3枚以下なら探索の前に読み切る。その1回の上限（ミリ秒）
     "solveMs": 1000,
-    # ONNX Runtime Web（WebGPU 版）。版を固定して CDN から読み、SHA-256 が合うときだけ動かす
+    # アイコン（docs/deep/。docs/PLAY_DEEP.md「アイコンと名前」）: シャラクソンヌと、ほかの強さ・人（icons は [強さの名前か "human", ファイル名] の並び。web/icon_src/ の SVG から描いた絵）
+    "icon": "icon.png",
+    "icons": [
+        ["strong", "icon_koedo.png"],
+        ["standard", "icon_standard.png"],
+        ["greedy", "icon_greedy.png"],
+        ["human", "icon_human.png"],
+    ],
+    # ONNX Runtime Web（WebGPU 版と WASM 版を兼ねる）。版を固定して CDN から読み、SHA-256 が合うときだけ動かす
     "ort": {
         "base": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/",
         "js": "ort.webgpu.bundle.min.mjs",
@@ -90,6 +98,35 @@ DEEP = {
         # （2026-12-07 iPhone 16 で思考中に Safari が落ちた。docs/PLAY_DEEP.md「メモリ」）
         "ep": {"storageBufferCacheMode": "lazyRelease"},
     },
+}
+# 「シャラクソンヌLite」（強さ「とても強い」。どの端末でも動く軽量版。docs/PLAY_DEEP.md「シャラクソンヌLite」）。
+# 網（DEEP_LITE_MODEL）があるときだけ入れる。ここに無い設定（回数と時間の上限など）は DEEP と同じ
+DEEP_LITE_MODEL = DOCS / "deep" / "lite.json"
+DEEP_LITE = {
+    # 「深く読む」: 山札の残りが4〜6枚のおすすめの手で、探索の上位3手を読み直すときの、次に引く種類ごとの探索の回数
+    "rereadSims": 400,
+    "threads": 4,  # WASM のスレッドの数の上限（ページが隔離されているときだけ使える）
+    # True なら、Lite が主役の端末で Service Worker（web/coi_sw.js → docs/coi_sw.js）を入れて複数スレッドを使えるようにする（初回に1度読み直す）。
+    # False なら入れない（いつも1スレッド）
+    "coi": True,
+    "icon": "icon_lite.png",
+    # AIの手をこの回数考えたら、手の空いたときに Worker を捨てて作り直す（0 なら作り直さない）。予備のスイッチ:
+    # 実機でまたメモリが増え続けるとわかったら 1 にして公開し直す（作り直しは Chromium で1手あたりほぼ0秒）。
+    # 2026-12-09 の iPhone シミュレーターのメモリの増加（6.6GB）は、素の WASM の作りに替えただけで止まった（30手で最大 287〜400MB）
+    "recycle": 0,
+    # Lite は WASM（CPU）だけなので、WebGPU 用の作り（JSEP・asyncify。wasm 28.7MB）ではなく素の WASM の作り（14.8MB）を読む。
+    # 2026-12-09 iPhone シミュレーターで、asyncify の作りの Lite と30手指すと画面の処理のメモリが 6.6GB まで増えた（#425 の ios-sim）
+    "ort": {
+        "base": DEEP["ort"]["base"],
+        "js": "ort.wasm.bundle.min.mjs",
+        "jsSha256": "51bd7168175767324ab0acfcfc4ca94a096a3826e3ebac9ccc4f195eb865f8dd",
+        "wasm": "ort-wasm-simd-threaded.wasm",
+        "wasmSha256": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d",
+    },
+}
+DEEP_LITE_LABEL = {
+    "ja": "とても強い: シャラクソンヌLite（シャラクソンヌの軽量版。WebGPU 不要、1手10秒以内）",
+    "en": "Very strong: Sharakussonne Lite (lighter version of Sharakussonne; no WebGPU needed, under 10 s per move)",
 }
 DEEP_LABEL = {
     "ja": "最強: シャラクソンヌ（深層強化学習AI。WebGPU が必要、1手10秒以内）",
@@ -154,12 +191,20 @@ def play_data(lang: str = "ja") -> dict:
     if DEEP_MODEL.exists():
         model = json.loads(DEEP_MODEL.read_text(encoding="utf-8"))
         # 一番強いので選択肢の先頭に置く（R-033: 線形評価の「強い」に 210局 0.938）。既定の選択は「やさしい」のまま
+        # net: この強さを計算する網（web/play_local.js の NETS）。設定は deep に、Lite の分は deep.lite にまとめて持つ
         deep = {
             "label": DEEP_LABEL.get(lang) or lang_t(lang, "play_gen")(DEEP_LABEL["ja"]),
+            "net": "deep",
             # base: ページから見た docs/deep/ の場所（ほかの言語の版も日本語版と同じものを読む）
             "deep": {**DEEP, "base": "deep/" if lang == "ja" else "../deep/", "model": model},
         }
-        levels = {"deep": deep, **levels}
+        nets = {"deep": deep}
+        if DEEP_LITE_MODEL.exists():
+            lite = json.loads(DEEP_LITE_MODEL.read_text(encoding="utf-8"))
+            deep["deep"]["lite"] = {**DEEP_LITE, "model": lite}
+            label = DEEP_LITE_LABEL.get(lang) or lang_t(lang, "play_gen")(DEEP_LITE_LABEL["ja"])
+            nets["lite"] = {"label": label, "net": "lite"}
+        levels = {**nets, **levels}
     tables = {name: arr.reshape(-1).tolist() for name, arr in zip(TABLE_NAMES, T)}
     return {
         "tables": {
@@ -304,7 +349,7 @@ def write_diag() -> None:
 
 
 def write_deep() -> None:
-    """web/deep/（シャラクソンヌのスクリプトと WASM）を docs/deep/ へ写す。網は docs/deep/ に置いたまま。"""
+    """web/deep/（シャラクソンヌのスクリプト・WASM・アイコン・計測ページ）を docs/deep/ へ写す。網は docs/deep/ に置いたまま。"""
     (DOCS / "deep").mkdir(exist_ok=True)
     for src in sorted((WEB / "deep").iterdir()):
         shutil.copyfile(src, DOCS / "deep" / src.name)
@@ -312,6 +357,8 @@ def write_deep() -> None:
 
 def build() -> None:
     write_deep()
+    # ページを隔離する Service Worker はサイトの一番上に1つ（どの言語のページも、ここを登録する）
+    shutil.copyfile(WEB / "coi_sw.js", DOCS / "coi_sw.js")
     write_diag()
     write_scripts(DOCS, "ja")
     for lang in ("en", *EXTRA):

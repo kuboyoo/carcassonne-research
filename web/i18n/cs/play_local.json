@@ -31,8 +31,6 @@
  "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Načítám Sharakussonne… (${mb(p.loaded)} / ${mb(p.total)} MB)",
  "シャラクソンヌを準備しています…": "Připravuji Sharakussonne…",
  "シャラクソンヌを動かせませんでした:": "Sharakussonne nelze spustit:",
- "（この端末では使えません: WebGPU が必要です）": " (na tomto zařízení není k dispozici: potřebuje WebGPU)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakussonne není na tomto zařízení k dispozici (potřebuje WebGPU)",
  "先手（赤）": "Začínající (červený)",
  "後手（青）": "Druhý (modrý)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Kartu taženou předem nelze nikam položit, proto byla odložena a tažena nová",
@@ -61,6 +59,13 @@
  "このタイルは今の盤に置ける場所がありません": "Tuto kartu nelze na herní ploše nikam položit",
  "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne na tomto zařízení nešlo spustit, a tak od teď hraje Koedo-kun",
  "（この端末ではメモリが足りず使えません）": " (na tomto zařízení není k dispozici: nedostatek paměti)",
+ "深く読んでいます…（評価 ${p.evals} / 約 ${p.total}、残り約 ${left} 秒）": "Čtu hlouběji… (${p.evals} / asi ${p.total} vyhodnocení, zbývá asi ${left} s)",
+ "（終盤の読み直しなし・参考）": " (koncovka znovu nepropočítána: orientačně)",
+ "（終盤を読み直し済み）": " (koncovka znovu propočítána)",
+ "（おすすめ: シャラクソンヌLite）": " (doporučuje Sharakussonne Lite)",
+ "（この端末では使えません）": " (na tomto zařízení není k dispozici)",
+ "この端末ではシャラクソンヌを使えません": "Sharakussonne není na tomto zařízení k dispozici",
  "もう終局しています": "Partie už skončila",
- "あなた: 投了しました": "Vy: vzdáno"
+ "あなた: 投了しました": "Vy: vzdáno",
+ "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne na tomto zařízení nešlo spustit, a tak od teď hraje Sharakussonne Lite"
 }

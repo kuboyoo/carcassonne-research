@@ -31,8 +31,6 @@
  "シャラクソンヌを読み込んでいます…（${mb(p.loaded)} / ${mb(p.total)} MB）": "Laddar Sharakussonne… (${mb(p.loaded)} / ${mb(p.total)} MB)",
  "シャラクソンヌを準備しています…": "Förbereder Sharakussonne…",
  "シャラクソンヌを動かせませんでした:": "Kunde inte köra Sharakussonne:",
- "（この端末では使えません: WebGPU が必要です）": " (inte tillgänglig på den här enheten: kräver WebGPU)",
- "この端末ではシャラクソンヌを使えません（WebGPU が必要です）": "Sharakussonne är inte tillgänglig på den här enheten (kräver WebGPU)",
  "先手（赤）": "Först (röd)",
  "後手（青）": "Tvåa (blå)",
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Brickan du drog i förväg passar ingenstans, så den kastades och en ny drogs",
@@ -61,6 +59,13 @@
  "このタイルは今の盤に置ける場所がありません": "Den här brickan kan inte läggas någonstans på brädet",
  "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne kunde inte köras på den här enheten, så Koedo-kun spelar härifrån",
  "（この端末ではメモリが足りず使えません）": " (inte tillgänglig på den här enheten: för lite minne)",
+ "深く読んでいます…（評価 ${p.evals} / 約 ${p.total}、残り約 ${left} 秒）": "Läser djupare… (${p.evals} / ungefär ${p.total} utvärderingar, ungefär ${left} s kvar)",
+ "（終盤の読み直しなし・参考）": " (slutspelet inte omläst: vägledande)",
+ "（終盤を読み直し済み）": " (slutspelet omläst)",
+ "（おすすめ: シャラクソンヌLite）": " (förslag från Sharakussonne Lite)",
+ "（この端末では使えません）": " (inte tillgänglig på den här enheten)",
+ "この端末ではシャラクソンヌを使えません": "Sharakussonne är inte tillgänglig på den här enheten",
  "もう終局しています": "Partiet är redan slut",
- "あなた: 投了しました": "Du: gav upp"
+ "あなた: 投了しました": "Du: gav upp",
+ "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne kunde inte köras på den här enheten, så Sharakussonne Lite spelar härifrån"
 }

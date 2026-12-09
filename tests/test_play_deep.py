@@ -94,6 +94,14 @@ def test_page_data_has_the_deep_level():
         "ccarcassonne_core.mjs",
         "ccarcassonne_core.wasm",
         "research.mjs",
+        "icon.png",
+        "icon_lite.png",
+        "icon_koedo.png",
+        "icon_standard.png",
+        "icon_greedy.png",
+        "icon_human.png",
+        "measure.html",
+        "measure_worker.js",
     ):
         assert (DEEP / name).read_bytes() == (ROOT / "web" / "deep" / name).read_bytes()
     assert not (
@@ -114,10 +122,153 @@ def test_deep_level_is_left_out_without_the_model(tmp_path, monkeypatch):
 
 
 def test_deep_games_are_accepted_as_records():
-    """シャラクソンヌとの対局の棋譜（level が "deep"）も受け取れる。"""
+    """シャラクソンヌ・シャラクソンヌLite との対局の棋譜（level が "deep"・"lite"）も受け取れる。"""
     from carcassonne.human_games import LEVELS
 
-    assert "deep" in LEVELS
+    assert "deep" in LEVELS and "lite" in LEVELS
+
+
+def test_page_data_has_the_lite_level():
+    """シャラクソンヌLite は「最強」の次の強さで、網は lite.json のとおり。探索は CPU 向け（根の全展開なし・詰め 8）。"""
+    meta = json.loads((DEEP / "lite.json").read_text(encoding="utf-8"))
+    model = DEEP / meta["file"]
+    assert model.stat().st_size == meta["bytes"] < 15_000_000  # スマホの回線で読む大きさ
+    assert hashlib.sha256(model.read_bytes()).hexdigest() == meta["sha256"]
+    assert meta["search"]["rootExpandAll"] is False and meta["search"]["tokenMultiple"] == 8
+    full = json.loads((DEEP / "model.json").read_text(encoding="utf-8"))
+    assert meta["observation_fingerprint"] == full["observation_fingerprint"]
+    langs = sorted(p.parent.name for p in (ROOT / "docs").glob("*/play_data.js"))
+    labels = set()
+    for lang in ("", *langs):
+        levels = play_data(lang)["levels"]
+        assert list(levels)[:3] == ["deep", "lite", "strong"]
+        assert levels["deep"]["net"] == "deep" and levels["lite"]["net"] == "lite"
+        assert "Lite" in levels["lite"]["label"] and "deep" not in levels["lite"]
+        labels.add(levels["lite"]["label"])
+        lite = levels["deep"]["deep"]["lite"]
+        assert lite["model"] == meta and lite["rereadSims"] == 400 and lite["threads"] == 4
+        assert lite["coi"] is True and lite["icon"] != levels["deep"]["deep"]["icon"]
+    assert len(labels) == len(langs) + 1  # 言語ごとに訳がある
+    # 複数スレッド用の Service Worker はサイトの一番上に1つ（Worker のスクリプトの読み込みも通る場所）
+    assert (ROOT / "docs" / "coi_sw.js").read_bytes() == (ROOT / "web" / "coi_sw.js").read_bytes()
+    assert not (ROOT / "docs" / "en" / "coi_sw.js").exists()
+
+
+def test_player_cards_name_the_ai_and_show_icons():
+    """プレイヤー欄は「AI（シャラクソンヌ）」のように AI の名前を出し、どの強さにも人にもアイコンを出す（docs/PLAY_DEEP.md「アイコンと名前」）。"""
+    d = play_data()["levels"]["deep"]["deep"]
+    assert [who for who, _ in d["icons"]] == ["strong", "standard", "greedy", "human"]
+    names = {d["icon"], d["lite"]["icon"], *(file for _, file in d["icons"])}
+    assert len(names) == 6
+    for name in names:
+        png = (DEEP / name).read_bytes()
+        assert png[:8] == b"\x89PNG\r\n\x1a\n" and len(png) < 20_000  # 小さく出すので軽く
+        assert int.from_bytes(png[16:20], "big") == int.from_bytes(png[20:24], "big") == 96
+    html = (ROOT / "web" / "play.html").read_text(encoding="utf-8")
+    assert '<img id="iconMe" class="plIcon"' in html and '<img id="iconAi" class="plIcon"' in html
+    assert "`${NAME_AI}（${aiName(G.level)}）`" in html
+    assert (
+        'level === "deep" ? "シャラクソンヌ" : level === "lite" ? "シャラクソンヌLite" : level === "strong" ? "小江戸くん" : levelShort(level)'
+        in html
+    )
+    js = (ROOT / "web" / "play_local.js").read_text(encoding="utf-8")
+    assert "for (const [who, file] of d.icons) icons[who] = d.base + file;" in js
+    # 開いたとき・対局を始めたときに読み込む絵を増やさない（docs/PERF.md の「ファイル数」）: 強さの選択の横は網のAIだけ、隠れた欄の絵は出るまで読み込まない
+    assert 'setAiIcon($(sel + "Icon"), lv === "deep" || lv === "lite" ? lv : null)' in html
+    assert html.count('loading="lazy"') >= 3
+
+
+def test_lite_level_is_left_out_without_its_model(tmp_path, monkeypatch):
+    """Lite の網（docs/deep/lite.json）が無ければ、「とても強い」を選択肢に出さない（シャラクソンヌは出す）。"""
+    import sys
+
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import build_play_page
+
+    monkeypatch.setattr(build_play_page, "DEEP_LITE_MODEL", tmp_path / "lite.json")
+    levels = build_play_page.play_data()["levels"]
+    assert "lite" not in levels and "lite" not in levels["deep"]["deep"]
+
+
+def test_phones_and_tablets_are_told_apart_from_pcs():
+    """スマホ・タブレットの見分け（iPadOS は Mac と名乗る）。2026-12-09 から強さの選択には使わない（docs/PLAY_DEEP.md「端末の区分」）が、関数は残す。"""
+    cases = {
+        "iphone": {"userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) Safari/604.1", "platform": "iPhone", "maxTouchPoints": 5},
+        "ipad": {"userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/605.1.15", "platform": "MacIntel", "maxTouchPoints": 5},
+        "android": {"userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) Chrome/131.0 Mobile Safari/537.36", "userAgentData": {"mobile": True}},
+        "mac": {"userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/605.1.15", "platform": "MacIntel", "maxTouchPoints": 0},
+        "windows_touch": {"userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0 Safari/537.36", "platform": "Win32", "maxTouchPoints": 10, "userAgentData": {"mobile": False}},
+        "linux": {"userAgent": "Mozilla/5.0 (X11; Linux x86_64) Chrome/131.0 Safari/537.36", "platform": "Linux x86_64"},
+    }  # fmt: skip
+    code = (
+        "const { isMobile } = require(process.argv[1]); const c = JSON.parse(process.argv[2]);"
+        "console.log(JSON.stringify(Object.fromEntries(Object.entries(c).map(([k, v]) => [k, isMobile(v)]))))"
+    )
+    r = subprocess.run(
+        [NODE, "-e", code, str(ROOT / "docs" / "play_local.js"), json.dumps(cases)],
+        capture_output=True, text=True, check=True, cwd=ROOT / "docs",
+    )  # fmt: skip
+    assert json.loads(r.stdout) == {
+        "iphone": True, "ipad": True, "android": True, "mac": False, "windows_touch": False, "linux": False,
+    }  # fmt: skip
+
+
+def test_hints_come_from_a_net_only_when_that_net_is_already_in_use():
+    """おすすめの手は、ふだんは小江戸くん（網を読み込まない）。網のAIが出すのは、その強さと対局中か、その網を読み込んだ後だけ（docs/PERF.md・docs/PLAY_DEEP.md）。"""
+    idle = {"deep": {"used": False}, "lite": {"used": False}}
+    cases = {
+        "default": [{}, idle],  # 既定の「やさしい」＋初心者モード: 網を読み込まない
+        "vs_deep": [{"net": "deep"}, idle],
+        "vs_lite": [{"net": "lite"}, idle],
+        "deep_loaded": [{}, {"deep": {"used": True}, "lite": {"used": False}}],  # 「勝率を表示」を押した後
+        "lite_loaded": [{}, {"deep": {"used": False}, "lite": {"used": True}}],
+        "vs_lite_deep_loaded": [{"net": "lite"}, {"deep": {"used": True}, "lite": {"used": False}}],  # 強いほうが先
+        "reread": [{"reread": True}, idle],  # 「深く読む」は Lite だけ
+    }  # fmt: skip
+    code = (
+        "const { analyzeNets } = require(process.argv[1]); const c = JSON.parse(process.argv[2]);"
+        "console.log(JSON.stringify(Object.fromEntries(Object.entries(c).map(([k, v]) => [k, analyzeNets(...v)]))))"
+    )
+    r = subprocess.run(
+        [NODE, "-e", code, str(ROOT / "web" / "play_local.js"), json.dumps(cases)],
+        capture_output=True, text=True, check=True, cwd=ROOT / "web",
+    )  # fmt: skip
+    assert json.loads(r.stdout) == {
+        "default": [], "vs_deep": ["deep"], "vs_lite": ["lite"], "deep_loaded": ["deep"], "lite_loaded": ["lite"],
+        "vs_lite_deep_loaded": ["deep", "lite"], "reread": ["lite"],
+    }  # fmt: skip
+    js = (ROOT / "web" / "play_local.js").read_text(encoding="utf-8")
+    # 対局中の強さの網を、採点とヒントの計算に渡す（再生の採点は渡さない ＝ 読み込んだ網だけ）
+    assert js.count("net: DATA.levels[this.level].net") == 2
+    assert "for (const net of analyzeNets(job, NETS)) {" in js
+
+
+def test_the_page_routes_each_level_to_its_net_and_never_swaps_silently():
+    """強さ「最強」は WebGPU の網だけ、「とても強い」は Lite の網だけで指す。おすすめの手は出したAIを書く（deep・lite・js）。"""
+    js = (ROOT / "web" / "play_local.js").read_text(encoding="utf-8")
+    assert 'const net = job.kind === "move" && DATA.levels[job.level].net;' in js
+    assert "if (net) return deepCompute(net, job)" in js
+    assert "return byAi(await deepCompute(net, job), net);" in js
+    assert 'deep: { plan: ["gpu", "gpu"]' in js and 'lite: { plan: ["lite", "lite1"]' in js
+    # 動かせなくなったら、黙らずに棋譜の欄に1行出して1つ下のAIに替える: シャラクソンヌ → Lite → 小江戸くん（2026-12-09 satou。
+    # docs/PLAY_DEEP.md「メモリ」・「動かせないとき・落ちたとき」）
+    assert (
+        'if (level === "deep" && DATA.levels.lite && (await deepSupport()).lite) return { level: "lite", text: DEEP_FALLBACK_LITE };'
+        in js
+    )
+    assert "this.events.push({ player: 1 - this.human_seat, text: fb.text });" in js
+    # 落ちた端末の印は網ごと。ほかのタブで計算中なら落ちたとみなさない（BroadcastChannel で聞く）
+    assert "deepBlock[net] = deepBlocked(net, alive);" in js
+    assert (
+        'if (job.reread) throw new Error("reread needs Lite");' in js
+    )  # 「深く読む」を小江戸くんで代えない
+    worker = (ROOT / "web" / "deep" / "deep_worker.js").read_text(encoding="utf-8")
+    assert (
+        'executionProviders: [mode === "lite" ? "wasm" : { name: "webgpu", ...(lib.ep || {}) }]'
+        in worker
+    )
+    assert "if (nThreads === 1) URL.revokeObjectURL(blob);" in worker  # 複数スレッドでは URL を残す
+    assert "rereadSims: CONFIG.rereadSims || 0" in worker
 
 
 def test_read_maps_aux_outputs_to_the_board():
@@ -205,6 +356,34 @@ def test_analyze_solves_the_last_three_tiles():
             not c["twoSolves"]
         )
     assert any(c["twoSolves"] for c in res["cases"])
+
+
+def test_analyze_reads_the_top_moves_again_only_when_asked():
+    """「深く読む」: 山札の残りが4〜6枚で rereadSims があるとき、頼まれなければ late の印だけ、頼まれたら上位3手（と人の手）を読み直して並べ直す。"""
+    # 価値が一定（手番側から 0.9）の網: 探索の値は手番側に悪く（葉は相手の番が多い）、読み直した値はそれより良い（葉は自分の番が多い）
+    res = run_js({"cmd": "reread", "seeds": [5, 6, 7], "left": [3, 4, 5, 6, 7], "value": 0.9})
+    assert {c["left"] for c in res["cases"]} == {3, 4, 5, 6, 7}
+    for c in res["cases"]:
+        assert (
+            c["offPlain"] and c["shallowSame"]
+        )  # rereadSims が無い網（シャラクソンヌ）は今までどおり
+        if c["left"] in (3, 7):  # 範囲の外は探索のまま、印も付けない
+            assert c["same"] and not c["moreEvals"] and not c["shallowLate"] and not c["onMarked"]
+            continue
+        assert c["shallowLate"] and c["onMarked"]
+        assert c["moreEvals"] and c["evenMore"]
+        assert c["progress"] > 3 and c["progressGrows"] and c["progressEnds"]
+        assert c["sameTop"] and c["sameRest"] and c["topSorted"]
+        assert min(c["topDiffs"]) > max(c["restDiffs"])  # 読み直した手だけ値が上がる
+        # 人の手は読み直して4番目に置く（おすすめは探索の上位3手の中から選ぶ）
+        assert (
+            c["mineFourth"]
+            and c["mineDiff"] > max(c["restDiffs"])
+            and c["mineTop"]
+            and c["mineRest"]
+        )
+        assert c["coldFourth"]  # 浅い探索で訪れなかった人の手も読み直して4番目に
+    assert any(c["hasCold"] for c in res["cases"])
 
 
 def test_page_data_has_the_solve_budget():

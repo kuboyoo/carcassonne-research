@@ -12,7 +12,13 @@
   #out{padding:8px 12px;max-height:38%;overflow:auto;white-space:pre-wrap;border-bottom:1px solid #444}
   iframe{border:0;width:100%;flex:1}
 </style>
-<div id="wrap"><div id="out">点検を始めます…（シャラクソンヌが使えればシャラクソンヌと、使えなければ小江戸くんと指します）</div><iframe id="f" src="../play.html" title="対戦ページ"></iframe></div>
+<!-- 対戦ページは Lite が主役の端末で、複数スレッド用の Service Worker を入れて1度だけ読み直す（cc_coi が無いとき）。点検の途中で読み直されないように先に立てておく
+     （この枠の中は隔離されないので、Lite は1スレッドで点検する） -->
+<script>sessionStorage.setItem("cc_coi", "1");
+// 調べるための切り替え（CI の ios-sim の query から）: recycle=N（Lite の Worker を作り直すまでの手の数）・coach=0（おすすめの手なし）・read=0（勝率表示なし）
+{ const q = new URLSearchParams(location.search), d = {}; if (q.has("recycle")) d.recycle = +q.get("recycle"); sessionStorage.setItem("cc_diag", JSON.stringify(d)); }
+</script>
+<div id="wrap"><div id="out">点検を始めます…（シャラクソンヌ、使えなければシャラクソンヌLite、それも使えなければ小江戸くんと指します）</div><iframe id="f" src="../play.html" title="対戦ページ"></iframe></div>
 <script>
 const P = new URLSearchParams(location.search), MOVES = +(P.get("moves") || 30);
 const out = document.getElementById("out");
@@ -38,13 +44,17 @@ if (before) log("reloaded", `前回は ${before} 手目の途中でページが�
     log("ua", w.navigator.userAgent + " cores=" + w.navigator.hardwareConcurrency);
     if (gpu) { const a = await w.navigator.gpu.requestAdapter(); log("adapter", JSON.stringify({ info: a.info && { vendor: a.info.vendor, architecture: a.info.architecture }, maxBuffer: a.limits.maxBufferSize, maxStorage: a.limits.maxStorageBufferBindingSize })); }
     await until(() => w.document.querySelector("#dlg[open]"), 30000);
-    const opt = w.document.querySelector('#fLevel option[value="deep"]');
-    const level = opt && !opt.disabled ? "deep" : "strong";
-    log("deep_option", opt ? (opt.disabled ? "disabled" : "enabled") : "none");
+    // 強さ: 最強（シャラクソンヌ。PC で WebGPU があるとき）→ とても強い（シャラクソンヌLite。スマホはこちら）→ 強い（小江戸くん）の、選べる最初のもの
+    const option = (lv) => { const o = w.document.querySelector(`#fLevel option[value="${lv}"]`); return o ? (o.disabled ? "disabled" : "enabled") : "none"; };
+    const level = ["deep", "lite"].find((lv) => option(lv) === "enabled") || "strong";
+    log("deep_option", option("deep"));
+    log("lite_option", option("lite"));
+    log("isolated", w.crossOriginIsolated);
     log("level", level);
-    $("fSeed").value = "5"; $("fSeat").value = "0"; $("fLevel").value = level; $("fCoach").checked = true;
+    log("diag", location.search);
+    $("fSeed").value = "5"; $("fSeat").value = "0"; $("fLevel").value = level; $("fCoach").checked = P.get("coach") !== "0";
     w.document.querySelector("#dlg button.primary").click();
-    const b = $("btnRead"); if (b && !b.hidden) b.click();  // 勝率表示も出す（利用者の動画と同じ使い方）
+    const b = $("btnRead"); if (b && !b.hidden && P.get("read") !== "0") b.click();  // 勝率表示も出す（利用者の動画と同じ使い方）
     const times = [];
     for (let k = 0; k < MOVES; k++) {
       sessionStorage.setItem("selftest_running", String(k));

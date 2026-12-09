@@ -57,6 +57,8 @@ let VIEWPORTS = [
 const TYPES = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
+  ".mjs": "text/javascript; charset=utf-8",
+  ".wasm": "application/wasm",
   ".json": "application/json",
   ".svg": "image/svg+xml",
   ".png": "image/png",
@@ -359,50 +361,69 @@ async function exercisePlay(page, shotDir, vpName, moveProblems = []) {
 //   - 案内文の行数が変わるたびに盤が上下に動く（押そうとしたマスが指の下からずれる）／案内文が切れる
 //   - 読み込み直す（スマホでアプリを切り替えるとよく起きる）と、途中の対局が消える
 const MID_TURNS = 24;
-// シャラクソンヌ（WebGPU の網）を動かせない端末でも対局が止まらない（2026-12-07 iPhone 16 で「エラーが多く動かない」）。
-// 画面では WebGPU があるように見せ、Worker の中では失敗させる（iOS の Safari で起きたことの再現）。
-// AIの手は小江戸くんで出て、エラーの窓（alert）は出ず、棋譜の欄に替えたことの1行が出る
+// シャラクソンヌ（WebGPU の網。PC）・シャラクソンヌLite（WASM の網。スマホでも）を動かせない端末でも対局が止まらない
+// （2026-12-07 iPhone 16 で「エラーが多く動かない」）。Worker の中で失敗させる（iOS の Safari で起きたことの再現）。
+// AIの手は小江戸くんで出て、エラーの窓（alert）は出ず、棋譜の欄に替えたことの1行が出る。
+// あわせて端末の区分を確かめる: スマホでは WebGPU があっても「最強」を選べず「とても強い」（Lite）を選べる。計算中に落ちた端末ではその網を選べない
 async function exerciseDeepFallback(browser, base, file) {
   const problems = [];
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, locale: localeOf(file) });
-  await ctx.addInitScript(() => {
-    Object.defineProperty(navigator, "gpu", { configurable: true, value: { requestAdapter: async () => ({}) } });
-  });
-  await ctx.route(/\/deep\/deep_worker\.js$/, (r) =>
-    r.fulfill({ contentType: "text/javascript", body: 'self.onmessage = (e) => self.postMessage({ id: e.data.id, error: "WebGPU is not available in the worker" });' }));
-  const page = await ctx.newPage();
-  page.on("pageerror", (e) => problems.push(`スクリプトエラー: ${String(e).slice(0, 160)}`));
-  page.on("dialog", (d) => { problems.push(`エラーの窓が出た: ${d.message().slice(0, 120)}`); d.dismiss().catch(() => {}); });
-  await page.goto(base + file, { waitUntil: "load" });
-  await page.waitForSelector("#dlg[open]");
-  const hasDeep = await page.evaluate(() => { const o = $("fLevel").querySelector('option[value="deep"]'); return !!o && !o.disabled; });
-  if (!hasDeep) { await ctx.close(); return problems; }  // シャラクソンヌの無い版
-  await page.evaluate(() => { $("fSeed").value = "3"; $("fSeat").value = "1"; $("fLevel").value = "deep"; $("fCoach").checked = true; });
-  await page.locator("#dlg button.primary").click();
-  for (let t = 0; t < 2; t++) {
-    try {
-      await page.waitForFunction(() => G && G.board && (G.over || myTurn()), null, { timeout: 60000 });
-    } catch {
-      problems.push(`シャラクソンヌが動かないとき、AIの${t + 1}手目が出ず対局が止まる`);
-      break;
+  const fakeGpu = () => Object.defineProperty(navigator, "gpu", { configurable: true, value: { requestAdapter: async () => ({}) } });
+  // スマホは UA で見分ける（docs/PLAY_DEEP.md「端末の区分」）ので、スマホの UA を名乗らせる
+  // どの端末でも「シャラクソンヌ → Lite → 小江戸くん」の順（2026-12-09 satou）。PC はシャラクソンヌ、スマホは WebGPU の無い Android で Lite を確かめ、
+  // WebGPU のある iPhone ではシャラクソンヌも Lite も選べることを下で別に確かめる
+  const UA = "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36";
+  const IPHONE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1";
+  const PHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, userAgent: UA, nets: true }, PC = { viewport: { width: 1280, height: 800 }, nets: true };
+  const usable = (page, level) => page.evaluate((lv) => { const o = $("fLevel").querySelector(`option[value="${lv}"]`); return !o ? null : !o.disabled; }, level);
+  {
+    const ctx = await browser.newContext({ ...PHONE, userAgent: IPHONE_UA, locale: localeOf(file) });
+    await ctx.addInitScript(fakeGpu);
+    const page = await ctx.newPage();
+    await page.goto(base + file, { waitUntil: "load" });
+    await page.waitForSelector("#dlg[open]");
+    for (const [lv, nm] of [["deep", "シャラクソンヌ"], ["lite", "シャラクソンヌLite"]]) {
+      if ((await usable(page, lv)) === false) problems.push(`WebGPU のある iPhone で${nm}を選べない（iPhone でもできる限りシャラクソンヌ、だめなら Lite）`);
     }
-    await page.evaluate(() => { const p = G.placements[0]; sendMove(p.x, p.y, p.v, null); });
+    await ctx.close();
   }
-  const log = await page.evaluate(() => document.body.innerText);
-  if (!/小江戸くんが指します|Koedo-kun plays from here/.test(log)) problems.push("シャラクソンヌから小江戸くんに替えたことが棋譜の欄に出ない");
-  await ctx.close();
-  // 前回シャラクソンヌの計算中にページが落ちた端末（cc_deep_busy が残っている）では、シャラクソンヌを選べない（WebGPU があっても）
-  for (const [what, opts, init] of [
-    ["前回計算中に落ちた端末", {}, () => { if (!sessionStorage.getItem("x")) { sessionStorage.setItem("x", "1"); localStorage.setItem("cc_deep_busy", "1"); } }],
-  ]) {
-    const c = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, locale: localeOf(file), ...opts });
-    await c.addInitScript(() => Object.defineProperty(navigator, "gpu", { configurable: true, value: { requestAdapter: async () => ({}) } }));
-    await c.addInitScript(init);
+  for (const [level, name, device] of [["deep", "シャラクソンヌ", PC], ["lite", "シャラクソンヌLite", PHONE]]) {
+    const ctx = await browser.newContext({ ...device, locale: localeOf(file) });
+    if (device === PC) await ctx.addInitScript(fakeGpu);  // スマホは WebGPU の無い端末（Lite が一番上）
+    await ctx.route(/\/deep\/deep_worker\.js$/, (r) =>
+      r.fulfill({ contentType: "text/javascript", body: 'self.onmessage = (e) => self.postMessage({ id: e.data.id, error: "it does not run in the worker" });' }));
+    const page = await ctx.newPage();
+    page.on("pageerror", (e) => problems.push(`スクリプトエラー: ${String(e).slice(0, 160)}`));
+    page.on("dialog", (d) => { problems.push(`エラーの窓が出た: ${d.message().slice(0, 120)}`); d.dismiss().catch(() => {}); });
+    await page.goto(base + file, { waitUntil: "load" });
+    await page.waitForSelector("#dlg[open]");
+    const can = await usable(page, level);
+    if (can === null) { await ctx.close(); continue; }  // その強さの無い版
+    if (device === PHONE && (await usable(page, "deep")) !== false) problems.push("WebGPU の無いスマホで「最強」（シャラクソンヌ）を選べてしまう");
+    if (!can) { problems.push(`${device === PHONE ? "スマホ" : "PC"}で${name}を選べない`); await ctx.close(); continue; }
+    await page.evaluate((lv) => { $("fSeed").value = "3"; $("fSeat").value = "1"; $("fLevel").value = lv; $("fCoach").checked = true; }, level);
+    await page.locator("#dlg button.primary").click();
+    for (let t = 0; t < 2; t++) {
+      try {
+        await page.waitForFunction(() => G && G.board && (G.over || myTurn()), null, { timeout: 60000 });
+      } catch {
+        problems.push(`${name}が動かないとき、AIの${t + 1}手目が出ず対局が止まる`);
+        break;
+      }
+      await page.evaluate(() => { const p = G.placements[0]; sendMove(p.x, p.y, p.v, null); });
+    }
+    const log = await page.evaluate(() => document.body.innerText);
+    if (!/小江戸くんが指します|Koedo-kun plays from here/.test(log)) problems.push(`${name}から小江戸くんに替えたことが棋譜の欄に出ない`);
+    // シャラクソンヌが動かなければ、まず Lite に替える（この点検では Lite も動かないので、その後で小江戸くん）
+    if (level === "deep" && !/シャラクソンヌLite が指します|Sharakussonne Lite plays from here/.test(log)) problems.push("シャラクソンヌから Lite に替えたことが棋譜の欄に出ない（シャラクソンヌ → Lite → 小江戸くん の順）");
+    await ctx.close();
+    // 前回その網の計算中にページが落ちた端末（cc_<網>_busy が残っている）では、その強さを選べない
+    const c = await browser.newContext({ ...device, locale: localeOf(file) });
+    await c.addInitScript(fakeGpu);
+    await c.addInitScript((key) => { if (!sessionStorage.getItem("x")) { sessionStorage.setItem("x", "1"); localStorage.setItem(key, "1"); } }, `cc_${level}_busy`);
     const p = await c.newPage();
     await p.goto(base + file, { waitUntil: "load" });
     await p.waitForSelector("#dlg[open]");
-    const off = await p.evaluate(() => { const o = $("fLevel").querySelector('option[value="deep"]'); return !o || o.disabled; });
-    if (!off) problems.push(`${what}でシャラクソンヌを選べてしまう（メモリが足りずブラウザが落ちる）`);
+    if (await usable(p, level)) problems.push(`前回計算中に落ちた端末で${name}を選べてしまう（メモリが足りずブラウザが落ちる）`);
     await c.close();
   }
   return problems;
@@ -1036,6 +1057,35 @@ const UAS = {
   "firefox-ios": `${IOS} FxiOS/146.0 Mobile/15E148 Safari/605.1.15`,
 };
 
+// スマホでは対戦ページを複数スレッド用に隔離する（coi_sw.js が COEP: require-corp を付ける）。隔離したページからの
+// 別ドメインへの no-cors の POST（「ご意見・不具合を送る」の Google フォーム）は、届いても返事に CORP が無いとブラウザがエラーにする
+// → 「送れませんでした」と出て二重に送られる（2026-12-09 #419 の取り込みで見つけた）。本物の Service Worker を入れたスマホで、
+// 別のサーバー（別ドメインの代わり）へ送れて、エラーにならないことを確かめる。通信が切れている先はエラーのまま
+async function exerciseIsolatedPost(browser, base, file) {
+  const problems = [];
+  let got = 0;
+  const sink = http.createServer((q, r) => { got++; r.end("ok"); });
+  await new Promise((r) => sink.listen(0, "127.0.0.1", r));
+  const ctx = await browser.newContext({ serviceWorkers: "allow", viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true,
+    userAgent: "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36" });
+  const page = await ctx.newPage();
+  // 別ドメインにするため、ページは localhost で開く（送り先は 127.0.0.1）
+  await page.goto(base.replace("127.0.0.1", "localhost") + file, { waitUntil: "load" });
+  const iso = await page.waitForFunction(() => self.crossOriginIsolated && navigator.serviceWorker.controller, null, { timeout: 20000 }).then(() => true, () => false);
+  if (!iso) problems.push("スマホで対戦ページが隔離されない（coi_sw.js が入らない。Lite が1スレッドになる）");
+  else {
+    const r = await page.evaluate(async (url) => {
+      const post = (u) => fetch(u, { method: "POST", mode: "no-cors", body: new URLSearchParams({ probe: "1" }) }).then(() => "ok", (e) => String(e));
+      return { ok: await post(url), down: await post("http://127.0.0.1:1/x") };
+    }, `http://127.0.0.1:${sink.address().port}/formResponse`);
+    if (r.ok !== "ok" || got !== 1) problems.push(`隔離したページから別ドメインへの送信がエラーになる（${r.ok}、届いた数 ${got}）。「ご意見・不具合を送る」が「送れませんでした」と出て二重に送られる`);
+    if (r.down === "ok") problems.push("通信できない送り先でも送れたことになる");
+  }
+  await ctx.close();
+  sink.close();
+  return problems;
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const shotDir = args.includes("--shots") ? args[args.indexOf("--shots") + 1] : null;
@@ -1097,15 +1147,20 @@ async function main() {
       return await fn();
     }
   };
-  // Firefox は Playwright で isMobile を使えない（使うと newContext が失敗する）。点検のどこで作る窓も、
-  // 画面の大きさとタッチだけ合わせるように、ここで1か所で外す（2026-12-08 ui-pc-firefox で途中の窓が失敗した）
-  if (engine === "firefox") {
-    const newContext = browser.newContext.bind(browser);
-    browser.newContext = (o = {}) => {
-      const { isMobile, ...rest } = o;
-      return newContext(rest);
-    };
-  }
+  // 点検のどこで作る窓も、ここで1か所でそろえる:
+  // (1) Service Worker を入れさせない: シャラクソンヌLite が主役の端末では、対戦ページが複数スレッド用の Service Worker（coi_sw.js）を入れて
+  //     1度だけ読み直す（docs/PLAY_DEEP.md「複数スレッド」）。操作の途中で読み直されると結果がぶれる。
+  // (2) シャラクソンヌ・Lite の網を使わせない（「落ちた端末」の印 cc_<網>_off を立てる）: 網と ONNX Runtime（外の CDN）の読み込みに点検が左右されないように。
+  //     網の出し分けと動かせないときは exerciseDeepFallback が nets: true で確かめる。
+  // (3) Firefox は Playwright で isMobile を使えない（使うと newContext が失敗する）ので外し、画面の大きさとタッチだけ合わせる
+  //     （2026-12-08 ui-pc-firefox で途中の窓が失敗した）
+  const newContext = browser.newContext.bind(browser);
+  browser.newContext = async ({ nets = false, ...opts } = {}) => {
+    if (engine === "firefox") delete opts.isMobile;
+    const c = await newContext({ serviceWorkers: "block", ...opts });
+    if (!nets) await c.addInitScript(() => { try { for (const net of ["deep", "lite"]) localStorage.setItem(`cc_${net}_off`, String(Date.now())); } catch { /* 保存できないページ */ } });
+    return c;
+  };
   const server = await serve();
   const base = `http://127.0.0.1:${server.address().port}/`;
   let failed = 0;
@@ -1229,9 +1284,15 @@ async function main() {
         for (const e of mid) console.log(`    ✗ ${e}`);
         failed += mid.length ? 1 : 0;
         const fb = await crashRetry("DeepFallback", () => exerciseDeepFallback(browser, base, file));
-        console.log(`${fb.length ? "✗" : "✓"} ${file} シャラクソンヌを動かせない端末でも対局が続く [スマホ 390px]`);
+        console.log(`${fb.length ? "✗" : "✓"} ${file} シャラクソンヌ・Lite を動かせない端末でも対局が続く [PC・スマホ 390px]`);
         for (const e of fb) console.log(`    ✗ ${e}`);
         failed += fb.length ? 1 : 0;
+        if (engine === "chromium" && file === "play.html") {
+          const ip = await exerciseIsolatedPost(browser, base, file);
+          console.log(`${ip.length ? "✗" : "✓"} ${file} 隔離したスマホのページから不具合を送れる [スマホ 390px]`);
+          for (const e of ip) console.log(`    ✗ ${e}`);
+          failed += ip.length ? 1 : 0;
+        }
         const ed = await crashRetry("EditGame", () => exerciseEditGame(browser, base, file, shotDir));
         console.log(`${ed.length ? "✗" : "✓"} ${file} 対局の入力 [スマホ 390px]`);
         for (const e of ed) console.log(`    ✗ ${e}`);
