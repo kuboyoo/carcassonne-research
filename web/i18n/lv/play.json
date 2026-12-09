@@ -406,7 +406,7 @@
  "結果（${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]}）": "Rezultāts (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})",
  "この対局は、引きの運の影響が大きく出ました。": "Šajā spēlē vilkšanas veiksmei bija liela nozīme.",
  "この対局は、引きの運より手の良し悪しの差が大きく出ました。": "Šajā spēlē gājienu kvalitātei bija lielāka nozīme nekā vilkšanas veiksmei.",
- "ミスは、各手のAIの最善手との見積もりの差の合計です。AIの見積もりにもぶれがあるので目安です。": "Kļūdas ir katra gājiena aplēstās atšķirības no MI labākā gājiena summa. MI aplēses nav precīzas, tāpēc tas ir orientējoši.",
+ "ミスは、各手で一番良い手との見積もりの差の合計です。見積もりは小江戸くんが2手先まで読んだ点差で、乱数を使わないので、どの端末で何回調べても同じ数字になります。一手ごとのAIの評価とは読み方が違うので、損の数字が合わないことがあります。": "Kļūdas ir katra gājiena aplēstās atšķirības no labākā gājiena summa. Aplēse ir punktu starpība, ko Koedo-kun aprēķina divus gājienus uz priekšu; tā neizmanto nejaušību, tāpēc katra ierīce katru reizi dod tos pašus skaitļus. Tā tiek rēķināta citādi nekā MI vērtējums pa gājieniem, tāpēc zaudējumi tur var nesakrist.",
  "AIが全部の手を採点しています… ${st.done}/${st.total}手": "MI novērtē visus gājienus… ${st.done}/${st.total} gājieni",
  "}（${seatLabel(h)}": "} (${seatLabel(h)}",
  "自分のアイコンと盤のデザインを選ぶ": "Izvēlies savu ikonu un laukuma izskatu",

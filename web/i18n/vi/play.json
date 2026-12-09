@@ -406,7 +406,7 @@
  "結果（${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]}）": "Kết quả (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})",
  "この対局は、引きの運の影響が大きく出ました。": "Trong ván này, vận may khi bốc ảnh hưởng rất lớn.",
  "この対局は、引きの運より手の良し悪しの差が大きく出ました。": "Trong ván này, chất lượng nước đi ảnh hưởng nhiều hơn vận may khi bốc.",
- "ミスは、各手のAIの最善手との見積もりの差の合計です。AIの見積もりにもぶれがあるので目安です。": "Sai lầm là tổng chênh lệch ước tính giữa mỗi nước đi và nước đi tốt nhất của AI. Ước tính của AI không chính xác tuyệt đối, nên chỉ để tham khảo.",
+ "ミスは、各手で一番良い手との見積もりの差の合計です。見積もりは小江戸くんが2手先まで読んだ点差で、乱数を使わないので、どの端末で何回調べても同じ数字になります。一手ごとのAIの評価とは読み方が違うので、損の数字が合わないことがあります。": "Sai lầm là tổng chênh lệch ước tính giữa mỗi nước đi và nước đi tốt nhất. Ước tính là chênh lệch điểm mà Koedo-kun đọc trước hai nước; không dùng ngẫu nhiên nên mọi thiết bị lần nào cũng cho cùng con số. Cách đọc khác với đánh giá AI từng nước, nên số điểm mất ở đó có thể không khớp.",
  "AIが全部の手を採点しています… ${st.done}/${st.total}手": "AI đang chấm điểm mọi nước đi… ${st.done}/${st.total} nước",
  "}（${seatLabel(h)}": "} (${seatLabel(h)}",
  "自分のアイコンと盤のデザインを選ぶ": "Chọn biểu tượng của bạn và kiểu bàn chơi",

@@ -406,7 +406,7 @@
  "結果（${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]}）": "Resultat (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})",
  "この対局は、引きの運の影響が大きく出ました。": "En aquesta partida la sort en robar hi ha pesat molt.",
  "この対局は、引きの運より手の良し悪しの差が大きく出ました。": "En aquesta partida la qualitat de les jugades hi ha pesat més que la sort en robar.",
- "ミスは、各手のAIの最善手との見積もりの差の合計です。AIの見積もりにもぶれがあるので目安です。": "Els errors són la suma de la diferència estimada de cada jugada amb la millor de la IA. Les estimacions de la IA no són exactes: preneu-ho com a orientació.",
+ "ミスは、各手で一番良い手との見積もりの差の合計です。見積もりは小江戸くんが2手先まで読んだ点差で、乱数を使わないので、どの端末で何回調べても同じ数字になります。一手ごとのAIの評価とは読み方が違うので、損の数字が合わないことがあります。": "Els errors són la suma de la diferència estimada de cada jugada amb la millor jugada. L’estimació és la diferència de punts que Koedo-kun calcula dues jugades endavant; no fa servir l’atzar, així que tots els dispositius donen sempre els mateixos números. Es calcula diferent de l’avaluació de la IA jugada a jugada, així que les pèrdues poden no coincidir.",
  "AIが全部の手を採点しています… ${st.done}/${st.total}手": "La IA està puntuant totes les jugades… ${st.done}/${st.total} jugades",
  "}（${seatLabel(h)}": "} (${seatLabel(h)}",
  "自分のアイコンと盤のデザインを選ぶ": "Tria la teva icona i el disseny del tauler",

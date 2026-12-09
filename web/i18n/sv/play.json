@@ -406,7 +406,7 @@
  "結果（${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]}）": "Resultat (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})",
  "この対局は、引きの運の影響が大きく出ました。": "I det här partiet betydde turen i dragningen mycket.",
  "この対局は、引きの運より手の良し悪しの差が大きく出ました。": "I det här partiet betydde dragens kvalitet mer än turen i dragningen.",
- "ミスは、各手のAIの最善手との見積もりの差の合計です。AIの見積もりにもぶれがあるので目安です。": "Misstag är summan av varje drags uppskattade avstånd till AI:ns bästa drag. AI:ns uppskattningar är inte exakta, så se det som en vägledning.",
+ "ミスは、各手で一番良い手との見積もりの差の合計です。見積もりは小江戸くんが2手先まで読んだ点差で、乱数を使わないので、どの端末で何回調べても同じ数字になります。一手ごとのAIの評価とは読み方が違うので、損の数字が合わないことがあります。": "Misstag är summan av varje drags uppskattade avstånd till det bästa draget. Uppskattningen är poängskillnaden som Koedo-kun räknar två drag framåt; den använder ingen slump, så alla enheter ger samma siffror varje gång. Den räknas annorlunda än AI:ns bedömning drag för drag, så förlusterna där stämmer kanske inte.",
  "AIが全部の手を採点しています… ${st.done}/${st.total}手": "AI:n bedömer alla drag … ${st.done}/${st.total} drag",
  "}（${seatLabel(h)}": "} (${seatLabel(h)}",
  "自分のアイコンと盤のデザインを選ぶ": "Välj din egen ikon och brädets utseende",

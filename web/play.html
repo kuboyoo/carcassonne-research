@@ -3112,7 +3112,7 @@ function breakHtml(r) {
     `<tr><td>引きの運</td><td class="v">${f(r.luck)}</td></tr>` +
     `<tr class="sum"><td>結果（${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]}）</td><td class="v">${f(r.fin)}</td></tr></table>` +
     (Math.abs(r.luck) > Math.abs(skill) ? "この対局は、引きの運の影響が大きく出ました。" : "この対局は、引きの運より手の良し悪しの差が大きく出ました。") +
-    "<p>ミスは、各手のAIの最善手との見積もりの差の合計です。AIの見積もりにもぶれがあるので目安です。</p>";
+    "<p>ミスは、各手で一番良い手との見積もりの差の合計です。見積もりは小江戸くんが2手先まで読んだ点差で、乱数を使わないので、どの端末で何回調べても同じ数字になります。一手ごとのAIの評価とは読み方が違うので、損の数字が合わないことがあります。</p>";
 }
 $("rpBreak").onclick = async () => {
   if (bdRun || !G || !G.replay) return;

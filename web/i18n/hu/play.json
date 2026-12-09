@@ -406,7 +406,7 @@
  "結果（${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]}）": "Eredmény (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})",
  "この対局は、引きの運の影響が大きく出ました。": "Ebben a játszmában a húzási szerencse sokat számított.",
  "この対局は、引きの運より手の良し悪しの差が大きく出ました。": "Ebben a játszmában a lépések minősége többet számított, mint a húzási szerencse.",
- "ミスは、各手のAIの最善手との見積もりの差の合計です。AIの見積もりにもぶれがあるので目安です。": "A hibák az egyes lépések becsült elmaradásának összege az MI legjobb lépéséhez képest. Az MI becslései nem pontosak, ezért ez tájékoztató jellegű.",
+ "ミスは、各手で一番良い手との見積もりの差の合計です。見積もりは小江戸くんが2手先まで読んだ点差で、乱数を使わないので、どの端末で何回調べても同じ数字になります。一手ごとのAIの評価とは読み方が違うので、損の数字が合わないことがあります。": "A hibák az egyes lépések becsült elmaradásának összege a legjobb lépéshez képest. A becslés az a pontkülönbség, amelyet Koedo-kun két lépéssel előre számol; nem használ véletlent, így minden eszköz minden alkalommal ugyanazokat a számokat adja. Másképp számol, mint az MI lépésenkénti értékelése, ezért az ottani veszteségek eltérhetnek.",
  "AIが全部の手を採点しています… ${st.done}/${st.total}手": "Az MI értékeli az összes lépést… ${st.done}/${st.total} lépés",
  "}（${seatLabel(h)}": "} (${seatLabel(h)}",
  "自分のアイコンと盤のデザインを選ぶ": "Saját ikon és táblakinézet választása",

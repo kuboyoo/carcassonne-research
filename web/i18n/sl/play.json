@@ -406,7 +406,7 @@
  "結果（${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]}）": "Izid (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})",
  "この対局は、引きの運の影響が大きく出ました。": "V tej igri je sreča pri vlečenju zelo vplivala.",
  "この対局は、引きの運より手の良し悪しの差が大きく出ました。": "V tej igri je kakovost potez vplivala bolj kot sreča pri vlečenju.",
- "ミスは、各手のAIの最善手との見積もりの差の合計です。AIの見積もりにもぶれがあるので目安です。": "Napake so vsota ocenjene razlike vsake poteze od najboljše poteze UI. Ocene UI niso natančne, zato je to le smernica.",
+ "ミスは、各手で一番良い手との見積もりの差の合計です。見積もりは小江戸くんが2手先まで読んだ点差で、乱数を使わないので、どの端末で何回調べても同じ数字になります。一手ごとのAIの評価とは読み方が違うので、損の数字が合わないことがあります。": "Napake so vsota ocenjene razlike vsake poteze od najboljše poteze. Ocena je razlika v točkah, ki jo Koedo-kun izračuna dve potezi naprej; ne uporablja naključja, zato vsaka naprava vsakič da enake številke. Računa se drugače kot ocena UI po potezah, zato se izgube tam morda ne ujemajo.",
  "AIが全部の手を採点しています… ${st.done}/${st.total}手": "UI ocenjuje vse poteze … ${st.done}/${st.total} potez",
  "}（${seatLabel(h)}": "} (${seatLabel(h)}",
  "自分のアイコンと盤のデザインを選ぶ": "Izberite svojo ikono in videz plošče",

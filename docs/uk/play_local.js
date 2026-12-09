@@ -49,11 +49,32 @@
     eng.rng.seed(seed);
     return eng.analyze(S, searchOpts(data, data.levels.strong));
   }
+  // 勝敗の内訳（再生の「勝敗の内訳を調べる」）の1手の採点: 手番のЛюдинаの全部の置き方を、2手先まで読んだ見積もり
+  // （置いたあと相手が引く各タイルで相手の一番良い返し手まで読み、残りの枚数で平均した、手番側視点の予想得点差。
+  // Engine.nextTileValue の reply=1。評価は「強い」と同じ線形評価）で比べ、v＝一番良い手の値、a＝指した手 played の値を返す。
+  // 乱数も時間も使わないので、同じ局面ならどの端末・何回でも同じ値（2026-12-09: 対局中のおすすめと同じ探索で採点していたら、
+  // 勝率を点に直す式と探索のぶれで、同じ対局の「AIのミス」が小江戸くん +36・シャラクソンヌ +122 と大きく違った）。
+  // 終局する手は実際の点差になる。値が出ない（置いたあと相手が置けるタイルが無い）手は null
+  function moveValues(eng, data, S, played) {
+    eng.nn = null;  // 線形評価で読む（前の探索が「標準」の網を残していても）
+    const moves = eng.legalMoves(S), key = m => m[0] + "," + m[1] + "," + m[2];
+    if (!moves.some(m => key(m) === key(played))) moves.push(played);
+    const val = eng.nextTileValue(S, moves, Float64Array.from(data.eval.w), 1);
+    let v = null, a = null;
+    moves.forEach((m, i) => {
+      const x = val[i];
+      if (Number.isNaN(x)) return;
+      if (v === null || x > v) v = x;
+      if (key(m) === key(played)) a = x;
+    });
+    return { v, a };
+  }
   // Worker と画面側の両方で使う: 山札と着手列から局面を作り直して計算する
   function runJob(eng, data, job) {
     const S = eng.newGame(job.deck);
     for (const [cell, g, piece] of job.history) eng.applyMove(S, cell, g, piece);
     if (job.kind === "analyze") return analyzeMoves(eng, data, S, job.seed);
+    if (job.kind === "value") return moveValues(eng, data, S, job.played);
     return aiMove(eng, data, S, job.level, job.seed);
   }
 
@@ -190,7 +211,7 @@
   }
 
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { aiMove, analyzeMoves, runJob, gameRecord, nnOf, moveWhy, isMobile, analyzeNets };
+    module.exports = { aiMove, analyzeMoves, moveValues, runJob, gameRecord, nnOf, moveWhy, isMobile, analyzeNets };
     return;
   }
   root.CarcassonneLocal = { aiMove, analyzeMoves, runJob, gameRecord };
@@ -801,6 +822,25 @@
     }
   }
 
+  // 勝敗の内訳の足し算（ReplayGame.breakdownStep）。bd[k] = { v, a }（k手目の前の一番良い手の値・指した手の値。手番側視点の点。
+  // 値が出なかったら null）。Людина（h）視点の { start, lossMe, lossOp, luck, fin, scores } を返す。4つを足すと fin（終局の点差）
+  function splitMargin(bd, plays, deck, h) {
+    const n = plays.length, W = eng.newGame(deck), movers = [];
+    for (const m of plays) { movers.push(W.sc[C.SC_PL]); eng.applyMove(W, m[0], m[1], m[2]); }
+    const sg = k => movers[k - 1] === h ? 1 : -1, fin = W.sc[C.SC_S0 + h] - W.sc[C.SC_S0 + 1 - h];
+    // 値が出なかった局面は次の局面の見積もりで埋める（その手のミス・その間の運は 0 とみなす）
+    const V = k => k > n ? fin : bd[k].v !== null ? sg(k) * bd[k].v : V(k + 1);
+    const A = k => bd[k].v !== null && bd[k].a !== null ? sg(k) * bd[k].a : V(k + 1);
+    let lossMe = 0, lossOp = 0, luck = 0;
+    for (let k = 1; k <= n; k++) {
+      const d = Math.max(0, sg(k) * (V(k) - A(k)));  // 手番側が失った点（0 以上。値の最大なので負にはならない）
+      if (movers[k - 1] === h) lossMe += d; else lossOp += d;
+      luck += V(k + 1) - V(k) + sg(k) * d;  // = V_{k+1} − A_k
+    }
+    const r1 = v => Math.round(v * 10) / 10;
+    return { start: r1(V(1)), lossMe: r1(lossMe), lossOp: r1(lossOp), luck: r1(luck), fin, scores: [W.sc[C.SC_S0], W.sc[C.SC_S0 + 1]] };
+  }
+
   // ---- 棋譜の再生（送ってもらった棋譜を一手ずつ見る。手は指せない） ----------------
   class ReplayGame extends LocalGame {
     constructor(rec) {
@@ -845,9 +885,6 @@
       for (const m of this.plays.slice(0, ply - 1)) eng.applyMove(S, m[0], m[1], m[2]);
       const loss = mine ? Math.round(Math.max(0, best.diff - mine.diff) * 10) / 10 : null;
       this.analysis[ply] = {
-        // 勝敗の内訳（breakdown）用: 手の前の局面の見積もり v（最善手の予想最終点差。指した手のほうが高く読めたらそちら）と、
-        // 指した手の見積もり a（指した手が候補に無ければ null）。どちらも手番側の視点
-        v: mine ? Math.max(best.diff, mine.diff) : best.diff, a: mine ? mine.diff : null,
         human: S.sc[C.SC_PL] === this.human_seat,
         best: bestDict((gg, p) => this.pieceKind(gg, p), best),
         loss,
@@ -857,33 +894,26 @@
     }
     // 勝敗の内訳（AlphaMeeple Zero・宝石の煌きラボなどにある「運か腕か」の考え方を、点差でやる）。
     // 全部の手を採点し、終局の点差（Людина − 相手）を「先手と最初のタイル」「Людинаのミス」「相手のミス」「引きの運」に分ける。
-    // V_k = k手目の前の見積もり、A_k = k手目を指した直後の見積もり（手番側の視点。下でЛюдинаの視点に直す）とすると
+    // V_k = k手目の前の見積もり（一番良い手の値）、A_k = k手目に指した手の値（手番側の視点。下でЛюдинаの視点に直す）とすると
     //   点差 = V_1 + Σ(A_k − V_k) + Σ(V_{k+1} − A_k) + (終局の点差 − A_n)
     // で、2つ目が各手のミス（最善手との差。手番ごとに分ける）、3つ目以降が引いたタイルの良し悪し（運）。足すと必ず点差に戻る。
+    // 採点は1手ごとの「AIの評価」（this.analysis。端末によってシャラクソンヌ・Lite・小江戸くん、探索のぶれあり）とは別に、
+    // いつも moveValues（乱数を使わない2手読み、単位は点）でする。探索の値は勝率を scale·atanh で点に直したもので、
+    // 勝ち負けがはっきりした局面ほど小さな勝率の差が大きな点に化け、各手の「最善 − 指した手」は探索のぶれで必ず＋に寄るため、
+    // 70手足すとAIのミスが数十〜百点にふくらんだ（2026-12-09、同じ対局で小江戸くん +36・シャラクソンヌ +122）。
     // 1回に1手だけ採点して進み具合を返す（画面が「n/全手」を出し、全部済むと result）。投了・途中の棋譜は出さない（null）
     async breakdownStep() {
       const n = this.plays.length, S = eng.newGame(this.deck);
       for (const m of this.plays) eng.applyMove(S, m[0], m[1], m[2]);
       if (!S.sc[C.SC_OVER] || !n) return { done: 0, total: n, result: null, unavailable: true };
+      if (!this.bd) this.bd = [];
       for (let k = 1; k <= n; k++) {
-        const x = this.analysis[k];
-        // 初心者モードの採点（reviews）には見積もりの値が無いので、採点し直す
-        if (!x || x.v === undefined) { delete this.analysis[k]; await this.analyze(k); return { done: k, total: n, result: null }; }
+        if (this.bd[k]) continue;
+        const r = await compute({ kind: "value", deck: this.deck, history: this.plays.slice(0, k - 1), played: this.plays[k - 1] });
+        this.bd[k] = { v: r.v, a: r.a };
+        return { done: k, total: n, result: null };
       }
-      const h = this.human_seat, movers = [], W = eng.newGame(this.deck);
-      for (const m of this.plays) { movers.push(W.sc[C.SC_PL]); eng.applyMove(W, m[0], m[1], m[2]); }
-      const sg = k => movers[k - 1] === h ? 1 : -1, fin = S.sc[C.SC_S0 + h] - S.sc[C.SC_S0 + 1 - h];
-      const V = k => sg(k) * this.analysis[k].v;
-      // 指した手が候補に無かった（読んでいない）手は、次の局面の見積もりをその手の直後とする（その間の運は 0 とみなす）
-      const A = k => this.analysis[k].a !== null ? sg(k) * this.analysis[k].a : k < n ? V(k + 1) : fin;
-      let lossMe = 0, lossOp = 0, luck = 0;
-      for (let k = 1; k <= n; k++) {
-        const d = sg(k) * (V(k) - A(k));  // 手番側が失った点（0 以上）
-        if (movers[k - 1] === h) lossMe += d; else lossOp += d;
-        luck += (k < n ? V(k + 1) : fin) - A(k);
-      }
-      const r1 = v => Math.round(v * 10) / 10;
-      return { done: n, total: n, result: { start: r1(V(1)), lossMe: r1(lossMe), lossOp: r1(lossOp), luck: r1(luck), fin, scores: [S.sc[C.SC_S0], S.sc[C.SC_S0 + 1]] } };
+      return { done: n, total: n, result: splitMargin(this.bd, this.plays, this.deck, this.human_seat) };
     }
     deepTarget() {
       const a = this.analysis[this.ply];

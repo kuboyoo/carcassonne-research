@@ -358,6 +358,22 @@ def test_replay_breakdown_adds_up_to_the_margin():
     )  # 4つを0.1点に丸めた分だけずれる
 
 
+@pytest.mark.slow
+def test_replay_breakdown_uses_one_fixed_referee():
+    """勝敗の内訳は、端末や1手ごとの「AIの評価」（シャラクソンヌ・Lite・小江戸くん。探索のぶれあり）に左右されない
+    （2026-12-09: 同じ対局の「AIのミス」が採点AIで +36 と +122 に分かれた再発防止）。
+    - 何度出しても、先に1手ごとの評価を出しておいても同じ数字で、各手のミスは決まった採点役 moveValues（乱数を使わない
+      2手読み）を直接呼んだ値の合計と一致する（探索の値で採点し直すと一致しない）
+    - 単位は点: 最後の手の採点は、その手で終局した実際の点差（勝率を点に直した値・50×勝率などではない）"""
+    rec = run_js({"cmd": "record", "seeds": [12]})[0]
+    out = run_js({"cmd": "bdfixed", "record": rec, "analyzeFirst": [1, 2, 3]})
+    first, again = out["results"]
+    assert first is not None and first == again
+    assert (first["lossMe"], first["lossOp"]) == (out["lossMe"], out["lossOp"])
+    assert out["last"]["a"] == out["margin"]
+    assert out["last"]["v"] >= out["last"]["a"]
+
+
 def test_enter_game_by_hand_and_review():
     """対局の入力（docs/play.html「対局を入力」、BGA や盤で遊んだ対局を並べてAIに聞く）: 手番ごとに引いたタイルを
     選んで両方の手を置くと、元の対局と同じ得点になり、待った・入力の続き（開き直し）・振り返りの再生ができる。"""

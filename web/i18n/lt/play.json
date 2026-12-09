@@ -406,7 +406,7 @@
  "結果（${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]}）": "Rezultatas (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})",
  "この対局は、引きの運の影響が大きく出ました。": "Šioje partijoje traukimo sėkmė lėmė daug.",
  "この対局は、引きの運より手の良し悪しの差が大きく出ました。": "Šioje partijoje ėjimų kokybė lėmė daugiau nei traukimo sėkmė.",
- "ミスは、各手のAIの最善手との見積もりの差の合計です。AIの見積もりにもぶれがあるので目安です。": "Klaidos – tai kiekvieno ėjimo apskaičiuoto atotrūkio nuo geriausio DI ėjimo suma. DI įverčiai nėra tikslūs, todėl tai tik orientyras.",
+ "ミスは、各手で一番良い手との見積もりの差の合計です。見積もりは小江戸くんが2手先まで読んだ点差で、乱数を使わないので、どの端末で何回調べても同じ数字になります。一手ごとのAIの評価とは読み方が違うので、損の数字が合わないことがあります。": "Klaidos – tai kiekvieno ėjimo apskaičiuoto atotrūkio nuo geriausio ėjimo suma. Įvertis – taškų skirtumas, kurį Koedo-kun apskaičiuoja dviem ėjimais į priekį; jis nenaudoja atsitiktinumo, todėl kiekvienas įrenginys kaskart pateikia tuos pačius skaičius. Jis skaičiuojamas kitaip nei DI vertinimas kiekvienam ėjimui, todėl nuostoliai gali nesutapti.",
  "AIが全部の手を採点しています… ${st.done}/${st.total}手": "DI vertina visus ėjimus… ${st.done}/${st.total} ėjimų",
  "}（${seatLabel(h)}": "} (${seatLabel(h)}",
  "自分のアイコンと盤のデザインを選ぶ": "Pasirinkite savo piktogramą ir lentos išvaizdą",

@@ -406,7 +406,7 @@
  "結果（${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]}）": "Résultat (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})",
  "この対局は、引きの運の影響が大きく出ました。": "Dans cette partie, la chance du tirage a beaucoup compté.",
  "この対局は、引きの運より手の良し悪しの差が大きく出ました。": "Dans cette partie, la qualité des coups a compté davantage que la chance du tirage.",
- "ミスは、各手のAIの最善手との見積もりの差の合計です。AIの見積もりにもぶれがあるので目安です。": "Les erreurs sont la somme des écarts estimés entre chaque coup et le meilleur coup de l’IA. Les estimations de l’IA ne sont pas exactes : c’est une indication.",
+ "ミスは、各手で一番良い手との見積もりの差の合計です。見積もりは小江戸くんが2手先まで読んだ点差で、乱数を使わないので、どの端末で何回調べても同じ数字になります。一手ごとのAIの評価とは読み方が違うので、損の数字が合わないことがあります。": "Les erreurs sont la somme des écarts estimés entre chaque coup et le meilleur coup. L’estimation est l’écart de points que Koedo-kun calcule deux coups à l’avance ; elle n’utilise pas de hasard, donc chaque appareil donne toujours les mêmes chiffres. Elle se calcule autrement que l’évaluation de l’IA coup par coup, donc les pertes peuvent ne pas correspondre.",
  "AIが全部の手を採点しています… ${st.done}/${st.total}手": "L’IA note tous les coups… ${st.done}/${st.total} coups",
  "}（${seatLabel(h)}": "} (${seatLabel(h)}",
  "自分のアイコンと盤のデザインを選ぶ": "Choisir votre icône et le style du plateau",

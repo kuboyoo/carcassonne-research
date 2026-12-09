@@ -406,7 +406,7 @@
  "結果（${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]}）": "Keputusan (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})",
  "この対局は、引きの運の影響が大きく出ました。": "Dalam permainan ini, nasib mencabut jubin sangat berpengaruh.",
  "この対局は、引きの運より手の良し悪しの差が大きく出ました。": "Dalam permainan ini, kualiti langkah lebih berpengaruh daripada nasib mencabut jubin.",
- "ミスは、各手のAIの最善手との見積もりの差の合計です。AIの見積もりにもぶれがあるので目安です。": "Kesilapan ialah jumlah beza anggaran setiap langkah dengan langkah terbaik AI. Anggaran AI tidak tepat, jadi anggap ini sebagai panduan.",
+ "ミスは、各手で一番良い手との見積もりの差の合計です。見積もりは小江戸くんが2手先まで読んだ点差で、乱数を使わないので、どの端末で何回調べても同じ数字になります。一手ごとのAIの評価とは読み方が違うので、損の数字が合わないことがあります。": "Kesilapan ialah jumlah beza anggaran setiap langkah dengan langkah terbaik. Anggaran ialah beza mata yang dibaca Koedo-kun dua langkah ke hadapan; ia tidak menggunakan rawak, jadi setiap peranti sentiasa memberi nombor yang sama. Cara bacaannya berbeza daripada penilaian AI setiap langkah, jadi nombor kerugian mungkin tidak sepadan.",
  "AIが全部の手を採点しています… ${st.done}/${st.total}手": "AI sedang menilai semua langkah… ${st.done}/${st.total} langkah",
  "}（${seatLabel(h)}": "} (${seatLabel(h)}",
  "自分のアイコンと盤のデザインを選ぶ": "Pilih ikon dan reka bentuk papan anda",

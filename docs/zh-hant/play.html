@@ -487,7 +487,7 @@
 // 名前・メールは聞かず、盤の外の個玩家の情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"5feb5ad6"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"0db7330f"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -899,7 +899,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=24b1aec9ea"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=6430c11db9"></script>
+<script src="play_local.js?v=59dfcf538d"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -3132,7 +3132,7 @@ function breakHtml(r) {
     `<tr><td>抽牌運氣</td><td class="v">${f(r.luck)}</td></tr>` +
     `<tr class="sum"><td>結果（${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]}）</td><td class="v">${f(r.fin)}</td></tr></table>` +
     (Math.abs(r.luck) > Math.abs(skill) ? "這局抽牌運氣的影響很大。" : "這局著法好壞的差距比抽牌運氣的影響更大。") +
-    "<p>失誤是每一步與AI最佳著法的估計差之和。AI的估計也有誤差，僅供參考。</p>";
+    "<p>失誤是每一步與最佳著法的估計差之和。估計值是小江戶君向前讀兩步得出的分差，不使用隨機數，所以任何裝置、查多少次都是同樣的數字。它與逐步的AI評價讀法不同，因此損失的數字可能對不上。</p>";
 }
 $("rpBreak").onclick = async () => {
   if (bdRun || !G || !G.replay) return;

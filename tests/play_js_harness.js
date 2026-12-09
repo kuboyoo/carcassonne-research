@@ -118,6 +118,38 @@ if (args.cmd === "games") {
     }
     console.log(JSON.stringify(out));
   })();
+} else if (args.cmd === "bdfixed") {
+  // 勝敗の内訳の採点がいつも同じ採点役（moveValues）か: 内訳を2回出す（2回目は先に1手ごとのAIの評価を乱数の種を変えて
+  // 何手か出してから）。最後の手の採点（指した手 a・一番良い手 v）と、その手で終局した実際の点差（手番側視点）も返す
+  const vm = require("vm"), fs = require("fs");
+  const box = { Carcassonne: C, PLAY_DATA: DATA, document: {}, console, setTimeout };
+  box.self = box;
+  vm.runInNewContext(fs.readFileSync(path.join(DOCS, "play_local.js"), "utf8"), box);
+  const LOCAL_API = box.LOCAL_API;
+  const { moveValues } = require(path.join(DOCS, "play_local.js"));
+  (async () => {
+    const rec = args.record, results = [];
+    for (const pre of [[], args.analyzeFirst || []]) {
+      await LOCAL_API("/api/replay", { record: rec, ply: 0 });
+      for (const ply of pre) await LOCAL_API("/api/replay_analyze", { ply });
+      let st, steps = 0;
+      do { st = await LOCAL_API("/api/replay_breakdown", {}); steps++; } while (!st.result && !st.unavailable && steps < 500);
+      results.push(st.result);
+    }
+    const S = eng.newGame(rec.deck), plays = [];
+    for (const [x, y, v, p] of rec.moves) { const cell = C.cellOf(x, y), g = eng.vbase[S.sc[C.SC_CUR]] + v, pc = p === null || p < 0 ? -1 : p; plays.push([cell, g, pc]); eng.applyMove(S, cell, g, pc); }
+    // 採点役を直接呼んだ各手のミス（手番側が失った点）の合計。内訳の「人のミス」「相手のミス」と一致するはず
+    const W = eng.newGame(rec.deck), h = rec.human_seat === 1 ? 1 : 0, loss = [0, 0];
+    let last = null, mover = 0;
+    for (const m of plays) {
+      mover = W.sc[C.SC_PL];
+      last = moveValues(eng, DATA, W, m);
+      if (last.v !== null && last.a !== null) loss[mover === h ? 0 : 1] += last.v - last.a;
+      eng.applyMove(W, m[0], m[1], m[2]);
+    }
+    const margin = S.sc[C.SC_S0 + mover] - S.sc[C.SC_S0 + 1 - mover];
+    console.log(JSON.stringify({ results, last, margin, lossMe: Math.round(loss[0] * 10) / 10, lossOp: Math.round(loss[1] * 10) / 10 }));
+  })();
 } else if (args.cmd === "review") {
   const vm = require("vm"), fs = require("fs");
   const box = { Carcassonne: C, PLAY_DATA: DATA, document: {}, console, setTimeout };

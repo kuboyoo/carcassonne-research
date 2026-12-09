@@ -406,7 +406,7 @@
  "結果（${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]}）": "Sonuç (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})",
  "この対局は、引きの運の影響が大きく出ました。": "Bu oyunda çekiş şansı çok etkili oldu.",
  "この対局は、引きの運より手の良し悪しの差が大きく出ました。": "Bu oyunda hamlelerin kalitesi çekiş şansından daha etkili oldu.",
- "ミスは、各手のAIの最善手との見積もりの差の合計です。AIの見積もりにもぶれがあるので目安です。": "Hatalar, her hamlenin YZ’nin en iyi hamlesine göre tahmini farkının toplamıdır. YZ’nin tahminleri kesin değildir; yol gösterici olarak alın.",
+ "ミスは、各手で一番良い手との見積もりの差の合計です。見積もりは小江戸くんが2手先まで読んだ点差で、乱数を使わないので、どの端末で何回調べても同じ数字になります。一手ごとのAIの評価とは読み方が違うので、損の数字が合わないことがあります。": "Hatalar, her hamlenin en iyi hamleye göre tahmini farkının toplamıdır. Tahmin, Koedo-kun’un iki hamle ileriye kadar okuduğu puan farkıdır; rastgelelik kullanmaz, bu yüzden her cihaz her seferinde aynı sayıları verir. Hamle hamle YZ değerlendirmesinden farklı hesaplanır, bu yüzden oradaki kayıplar tutmayabilir.",
  "AIが全部の手を採点しています… ${st.done}/${st.total}手": "YZ tüm hamleleri puanlıyor… ${st.done}/${st.total} hamle",
  "}（${seatLabel(h)}": "} (${seatLabel(h)}",
  "自分のアイコンと盤のデザインを選ぶ": "Kendi simgeni ve tahta görünümünü seç",

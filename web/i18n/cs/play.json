@@ -406,7 +406,7 @@
  "結果（${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]}）": "Výsledek (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})",
  "この対局は、引きの運の影響が大きく出ました。": "V této partii hrálo štěstí při tahání velkou roli.",
  "この対局は、引きの運より手の良し悪しの差が大きく出ました。": "V této partii rozhodla kvalita tahů víc než štěstí při tahání.",
- "ミスは、各手のAIの最善手との見積もりの差の合計です。AIの見積もりにもぶれがあるので目安です。": "Chyby jsou součtem odhadovaného rozdílu každého tahu od nejlepšího tahu AI. Odhady AI nejsou přesné, berte to jako vodítko.",
+ "ミスは、各手で一番良い手との見積もりの差の合計です。見積もりは小江戸くんが2手先まで読んだ点差で、乱数を使わないので、どの端末で何回調べても同じ数字になります。一手ごとのAIの評価とは読み方が違うので、損の数字が合わないことがあります。": "Chyby jsou součtem odhadovaného rozdílu každého tahu od nejlepšího tahu. Odhad je bodový rozdíl, který Koedo-kun propočítá dva tahy dopředu; nepoužívá náhodu, takže každé zařízení dá pokaždé stejná čísla. Počítá se jinak než hodnocení AI po jednotlivých tazích, takže se ztráty nemusí shodovat.",
  "AIが全部の手を採点しています… ${st.done}/${st.total}手": "AI hodnotí všechny tahy… ${st.done}/${st.total} tahů",
  "}（${seatLabel(h)}": "} (${seatLabel(h)}",
  "自分のアイコンと盤のデザインを選ぶ": "Vyberte si vlastní ikonu a vzhled plánu",

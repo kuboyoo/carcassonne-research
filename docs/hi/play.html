@@ -487,7 +487,7 @@
 // 名前・メールは聞かず、盤の外の個इंसानの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"80581ecf"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"9aa85006"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -899,7 +899,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=4247755720"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=b4e9804c65"></script>
+<script src="play_local.js?v=a05c991d46"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -3132,7 +3132,7 @@ function breakHtml(r) {
     `<tr><td>खींचने की किस्मत</td><td class="v">${f(r.luck)}</td></tr>` +
     `<tr class="sum"><td>नतीजा (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})</td><td class="v">${f(r.fin)}</td></tr></table>` +
     (Math.abs(r.luck) > Math.abs(skill) ? "इस खेल में खींचने की किस्मत का असर बड़ा रहा।" : "इस खेल में चालों की गुणवत्ता का असर खींचने की किस्मत से ज़्यादा रहा।") +
-    "<p>गलतियाँ हर चाल और एआई की सबसे अच्छी चाल के अनुमानित अंतर का योग हैं। एआई के अनुमान सटीक नहीं होते, इसलिए इसे दिशा-सूचक मानें।</p>";
+    "<p>गलतियाँ हर चाल और सबसे अच्छी चाल के अनुमानित अंतर का योग हैं। अनुमान वह अंकों का अंतर है जो कोएदो-कुन दो चाल आगे तक पढ़कर निकालता है; इसमें कोई यादृच्छिकता नहीं, इसलिए हर डिवाइस हर बार वही संख्याएँ देता है। यह हर चाल के एआई मूल्यांकन से अलग तरह से पढ़ता है, इसलिए वहाँ के नुकसान मेल न खाएँ, ऐसा हो सकता है।</p>";
 }
 $("rpBreak").onclick = async () => {
   if (bdRun || !G || !G.replay) return;

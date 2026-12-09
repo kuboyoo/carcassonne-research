@@ -406,7 +406,7 @@
  "結果（${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]}）": "Resultado (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})",
  "この対局は、引きの運の影響が大きく出ました。": "Nesta partida, a sorte na compra pesou muito.",
  "この対局は、引きの運より手の良し悪しの差が大きく出ました。": "Nesta partida, a qualidade das jogadas pesou mais que a sorte na compra.",
- "ミスは、各手のAIの最善手との見積もりの差の合計です。AIの見積もりにもぶれがあるので目安です。": "Os erros são a soma da diferença estimada entre cada jogada e a melhor da IA. As estimativas da IA não são exatas; use como referência.",
+ "ミスは、各手で一番良い手との見積もりの差の合計です。見積もりは小江戸くんが2手先まで読んだ点差で、乱数を使わないので、どの端末で何回調べても同じ数字になります。一手ごとのAIの評価とは読み方が違うので、損の数字が合わないことがあります。": "Os erros são a soma da diferença estimada entre cada jogada e a melhor jogada. A estimativa é a diferença de pontos que Koedo-kun calcula duas jogadas à frente; não usa sorte, por isso todos os dispositivos dão sempre os mesmos números. É calculada de forma diferente da avaliação da IA jogada a jogada, por isso as perdas podem não coincidir.",
  "AIが全部の手を採点しています… ${st.done}/${st.total}手": "A IA está avaliando todas as jogadas… ${st.done}/${st.total} jogadas",
  "}（${seatLabel(h)}": "} (${seatLabel(h)}",
  "自分のアイコンと盤のデザインを選ぶ": "Escolha seu ícone e o visual do tabuleiro",

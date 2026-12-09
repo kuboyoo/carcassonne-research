@@ -406,7 +406,7 @@
  "結果（${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]}）": "Result (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})",
  "この対局は、引きの運の影響が大きく出ました。": "In this game, the luck of the draw mattered most.",
  "この対局は、引きの運より手の良し悪しの差が大きく出ました。": "In this game, the quality of the moves mattered more than the luck of the draw.",
- "ミスは、各手のAIの最善手との見積もりの差の合計です。AIの見積もりにもぶれがあるので目安です。": "Mistakes are the sum of each move's estimated gap to the AI's best move. The AI's estimates are not exact, so treat this as a guide.",
+ "ミスは、各手で一番良い手との見積もりの差の合計です。見積もりは小江戸くんが2手先まで読んだ点差で、乱数を使わないので、どの端末で何回調べても同じ数字になります。一手ごとのAIの評価とは読み方が違うので、損の数字が合わないことがあります。": "Mistakes are the sum of each move's estimated gap to the best move. The estimate is the point margin Koedo-kun reads two moves ahead; it uses no randomness, so every device gives the same numbers every time. It reads differently from the move-by-move AI evaluation, so the losses there may not match.",
  "AIが全部の手を採点しています… ${st.done}/${st.total}手": "The AI is scoring every move… ${st.done}/${st.total} moves",
  "}（${seatLabel(h)}": "} (${seatLabel(h)}",
  "自分のアイコンと盤のデザインを選ぶ": "Choose your icon and board design",

@@ -406,7 +406,7 @@
  "結果（${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]}）": "Tulos (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})",
  "この対局は、引きの運の影響が大きく出ました。": "Tässä pelissä nostotuurilla oli suuri vaikutus.",
  "この対局は、引きの運より手の良し悪しの差が大きく出ました。": "Tässä pelissä siirtojen laadulla oli enemmän merkitystä kuin nostotuurilla.",
- "ミスは、各手のAIの最善手との見積もりの差の合計です。AIの見積もりにもぶれがあるので目安です。": "Virheet ovat jokaisen siirron arvioidun eron summa tekoälyn parhaaseen siirtoon. Tekoälyn arviot eivät ole tarkkoja, joten pidä tätä suuntaa-antavana.",
+ "ミスは、各手で一番良い手との見積もりの差の合計です。見積もりは小江戸くんが2手先まで読んだ点差で、乱数を使わないので、どの端末で何回調べても同じ数字になります。一手ごとのAIの評価とは読み方が違うので、損の数字が合わないことがあります。": "Virheet ovat jokaisen siirron arvioidun eron summa parhaaseen siirtoon. Arvio on pisteero, jonka Koedo-kun laskee kaksi siirtoa eteenpäin; se ei käytä sattumaa, joten jokainen laite antaa joka kerta samat luvut. Se lasketaan eri tavalla kuin tekoälyn siirtokohtainen arvio, joten tappiot eivät välttämättä täsmää.",
  "AIが全部の手を採点しています… ${st.done}/${st.total}手": "Tekoäly arvioi kaikkia siirtoja… ${st.done}/${st.total} siirtoa",
  "}（${seatLabel(h)}": "} (${seatLabel(h)}",
  "自分のアイコンと盤のデザインを選ぶ": "Valitse oma kuvake ja laudan ulkoasu",
