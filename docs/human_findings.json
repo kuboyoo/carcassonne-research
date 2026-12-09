@@ -1,31 +1,31 @@
 {
- "games": 107,
- "human_moves": 3817,
- "human_wins": 44,
+ "games": 109,
+ "human_moves": 3888,
+ "human_wins": 46,
  "mean_loss": 1.0,
- "loss_bad_per_game": 17.4,
+ "loss_bad_per_game": 17.3,
  "loss_small_per_game": 19.4,
- "bad_moves": 382,
+ "bad_moves": 388,
  "bad_per_game": 3.6,
  "by_cat": {
-  "no_meeple": 209,
+  "no_meeple": 210,
   "extra_meeple": 24,
-  "other_feature": 62,
-  "placement": 87,
+  "other_feature": 65,
+  "placement": 89,
   "unexplored": 0
  },
  "by_phase": {
   "early": {
    "bad": 29,
-   "moves": 1284
+   "moves": 1308
   },
   "middle": {
-   "bad": 122,
-   "moves": 1284
+   "bad": 124,
+   "moves": 1308
   },
   "late": {
-   "bad": 231,
-   "moves": 1249
+   "bad": 235,
+   "moves": 1272
   }
  },
  "worst": [
@@ -82,9 +82,9 @@
    "drop": 24.8
   },
   {
-   "game": 65,
-   "ply": 69,
-   "drop": 23.1
+   "game": 109,
+   "ply": 62,
+   "drop": 23.2
   }
  ],
  "trend": true,
@@ -121,29 +121,29 @@
   "trend": true
  },
  "clean": {
-  "games": 107,
-  "quarter": 26,
+  "games": 109,
+  "quarter": 27,
   "loss": [
    24.4,
-   53.8
+   53.3
   ],
   "phase": {
    "early": [
     6.6,
-    7.2
+    7.0
    ],
    "middle": [
-    8.7,
-    16.1
+    8.8,
+    16.3
    ],
    "late": [
-    9.1,
-    30.4
+    9.0,
+    30.0
    ]
   },
   "no_meeple_late": [
-   4.3,
-   17.1
+   4.2,
+   16.7
   ],
   "dubious": [
    0.1,
@@ -344,36 +344,36 @@
   "clean_losses": {
    "losses": 33,
    "half": 16,
-   "wins": 11,
+   "wins": 12,
    "coach_loss": [
     28.1,
     45.5,
-    28.5
+    28.3
    ],
    "margin": [
     -16.4,
     -20.3,
-    18.8
+    18.6
    ],
    "luck": [
     -14.9,
     -10.9,
-    65.2
+    59.1
    ],
    "human_moves": [
     -32.3,
     -38.8,
-    -20.5
+    -19.2
    ],
    "ai_moves": [
     -1.1,
     0.6,
-    -1.7
+    3.0
    ],
    "start": [
     48.3,
     49.1,
-    52.5
+    53.0
    ],
    "close": [
     5,
