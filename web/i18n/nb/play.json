@@ -310,7 +310,7 @@
  "小江戸くん": "Koedo-kun",
  "シャラクソンヌ・小江戸くんとは？": "Hva er Sharakussonne og Koedo-kun?",
  "<b>シャラクソンヌ</b>: 深層学習（ニューラルネットワーク）で、自分自身との対戦をくり返して強くなったAI。このサイトでいちばん強いAIで、おすすめの手は1手につき最大3200通りの先の展開を調べて決めます。WebGPU（ブラウザでGPUを使う仕組み）に対応したブラウザで動きます。": "<b>Sharakussonne</b>: en KI trent med dyp forsterkende læring (nevralt nettverk og framoversøk). Den er sidens sterkeste KI og ser på opptil 3200 varianter per trekk for forslaget. Kjører i nettlesere med WebGPU.",
- "<b>小江戸くん</b>: このサイトで作った、計算の軽いAI（自分自身との対戦で学んだ点数の付け方で手を選びます。強さの「強い」と同じ）。シャラクソンヌを動かせない端末や、計算に失敗したときに、代わりにおすすめを出します。": "<b>Koedo-kun</b>: sidens egen KI med en lineær vurdering lært gjennom selvspill (samme som nivået «Sterk»). Den gir forslagene når Sharakussonne ikke kan kjøre på enheten eller beregningen feiler.",
+ "<b>小江戸くん</b>: このサイトで作った、計算の軽いAI（自分自身との対戦で学んだ点数の付け方で手を選びます。強さの「強い」と同じ）。軽くて速いので、ふだんのおすすめの手は小江戸くんが出します（シャラクソンヌと対局中や、勝率を表示した後は、シャラクソンヌが出します）。": "<b>Koedo-kun</b>: sidens egen KI med en lineær vurdering lært gjennom selvspill (samme som nivået «Sterk»). Den gir vanligvis forslagene fordi den er lett og rask (når du spiller mot Sharakussonne, eller etter at du har vist vinnersjansen, gir Sharakussonne dem).",
  "GitHubで送る": "Send via GitHub",
  "この対局を研究に送りませんか？（任意）": "Sende dette partiet til forskning? (valgfritt)",
  "AIの弱点探しに使います": "Hjelper å finne KI-ens svake punkter",

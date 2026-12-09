@@ -38,7 +38,7 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Your drawn-ahead tile fits nowhere, so it was discarded and redrawn",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "The drawn tile fits nowhere, so it was discarded and redrawn",
  "（おすすめ: シャラクソンヌ）": " (suggested by Sharakussonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (suggested by Koedo-kun, because Sharakussonne can't run on this device)",
+ "（おすすめ: 小江戸くん）": " (suggested by Koedo-kun)",
  "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Completes a ${K(f.closed[0])} and a ${K(f.closed[1])}: +${f.gain} points. ",
  "${K(f.closed[0])}を完成させて${f.gain}点。": "Completes a ${K(f.closed[0])}: +${f.gain} points. ",
  "相手の${K(f.share.k)}を乗っ取る。": "Takes over the opponent's ${K(f.share.k)}. ",

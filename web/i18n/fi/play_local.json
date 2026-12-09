@@ -38,7 +38,7 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Etukäteen nostettua laattaa ei voi asettaa mihinkään, joten se hylättiin ja nostettiin uusi",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "Nostettua laattaa ei voi asettaa mihinkään, joten se hylättiin ja nostettiin uusi",
  "（おすすめ: シャラクソンヌ）": " (Sharakussonnen ehdotus)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (Koedo-kun ehdottaa, koska Sharakussonne ei toimi tällä laitteella)",
+ "（おすすめ: 小江戸くん）": " (Koedo-kunn ehdotus)",
  "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Valmistuu: ${K(f.closed[0])} ja ${K(f.closed[1])} (+${f.gain} pistettä). ",
  "${K(f.closed[0])}を完成させて${f.gain}点。": "Valmistuu: ${K(f.closed[0])} (+${f.gain} pistettä). ",
  "相手の${K(f.share.k)}を乗っ取る。": "Ottaa vastustajan alueen haltuun: ${K(f.share.k)}. ",

@@ -310,7 +310,7 @@
  "小江戸くん": "Koedo-kun",
  "シャラクソンヌ・小江戸くんとは？": "Mitä ovat Sharakussonne ja Koedo-kun?",
  "<b>シャラクソンヌ</b>: 深層学習（ニューラルネットワーク）で、自分自身との対戦をくり返して強くなったAI。このサイトでいちばん強いAIで、おすすめの手は1手につき最大3200通りの先の展開を調べて決めます。WebGPU（ブラウザでGPUを使う仕組み）に対応したブラウザで動きます。": "<b>Sharakussonne</b>: syvällä vahvistusoppimisella koulutettu tekoäly (neuroverkko ja ennakoiva haku). Se on sivuston vahvin tekoäly ja käy ehdotusta varten läpi enintään 3200 vaihtoehtoa siirtoa kohden. Toimii selaimissa, joissa on WebGPU.",
- "<b>小江戸くん</b>: このサイトで作った、計算の軽いAI（自分自身との対戦で学んだ点数の付け方で手を選びます。強さの「強い」と同じ）。シャラクソンヌを動かせない端末や、計算に失敗したときに、代わりにおすすめを出します。": "<b>Koedo-kun</b>: sivuston oma tekoäly, jonka lineaarinen arvio on opittu pelaamalla itseään vastaan (sama kuin taso ”Vahva”). Se antaa ehdotukset, kun Sharakussonne ei toimi laitteella tai laskenta epäonnistuu.",
+ "<b>小江戸くん</b>: このサイトで作った、計算の軽いAI（自分自身との対戦で学んだ点数の付け方で手を選びます。強さの「強い」と同じ）。軽くて速いので、ふだんのおすすめの手は小江戸くんが出します（シャラクソンヌと対局中や、勝率を表示した後は、シャラクソンヌが出します）。": "<b>Koedo-kun</b>: sivuston oma tekoäly, jonka lineaarinen arvio on opittu pelaamalla itseään vastaan (sama kuin taso ”Vahva”). Se antaa tavallisesti ehdotukset, koska se on kevyt ja nopea (kun pelaat Sharakussonnea vastaan tai kun olet näyttänyt voittotodennäköisyyden, ehdotukset antaa Sharakussonne).",
  "GitHubで送る": "Lähetä GitHubin kautta",
  "この対局を研究に送りませんか？（任意）": "Lähetätkö tämän pelin tutkimukseen? (vapaaehtoinen)",
  "AIの弱点探しに使います": "Auttaa löytämään tekoälyn heikkouksia",

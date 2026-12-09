@@ -38,7 +38,7 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Tu loseta robada por adelantado no cabe en ningún sitio: se descartó y se robó otra",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "La loseta robada no cabe en ningún sitio: se descartó y se robó otra",
  "（おすすめ: シャラクソンヌ）": " (sugerencia de Sharakussonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (sugerencia de Koedo-kun, porque Sharakussonne no funciona en este dispositivo)",
+ "（おすすめ: 小江戸くん）": " (sugerencia de Koedo-kun)",
  "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Completa: ${K(f.closed[0])} y ${K(f.closed[1])} (+${f.gain} puntos). ",
  "${K(f.closed[0])}を完成させて${f.gain}点。": "Completa: ${K(f.closed[0])} (+${f.gain} puntos). ",
  "相手の${K(f.share.k)}を乗っ取る。": "Se adueña de una zona del rival: ${K(f.share.k)}. ",

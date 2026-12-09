@@ -435,7 +435,7 @@
 // 名前・メールは聞かず、盤の外の個Člověkの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"1f9e7a6e"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"24f7f9c4"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -650,7 +650,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <details id="aboutAi" hidden>
     <summary>Co jsou Sharakussonne a Koedo-kun?</summary>
     <p><b>Sharakussonne</b>: AI naučená hlubokým posilovaným učením (neuronová síť a prohledávání dopředu). Je to nejsilnější AI webu a pro doporučení projde až 3200 variant na tah. Běží v prohlížečích s WebGPU.</p>
-    <p><b>Koedo-kun</b>: vlastní AI webu s lineárním hodnocením naučeným hrou sama proti sobě (stejná jako úroveň „Silná“). Dává doporučení, když Sharakussonne na zařízení nejde spustit nebo výpočet selže.</p>
+    <p><b>Koedo-kun</b>: vlastní AI webu s lineárním hodnocením naučeným hrou sama proti sobě (stejná jako úroveň „Silná“). Běžně dává doporučení, protože je lehká a rychlá (při hře proti Sharakussonne nebo po zobrazení šance na výhru je dává Sharakussonne).</p>
   </details>
   <div id="infoTabs" role="tablist">
     <button type="button" role="tab" id="tabLog" data-tab="log">Tahy</button>
@@ -773,7 +773,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=fc75252c65"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=86fe29936a"></script>
+<script src="play_local.js?v=6eda350e04"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);

@@ -310,7 +310,7 @@
  "小江戸くん": "Koedo-kun",
  "シャラクソンヌ・小江戸くんとは？": "Què són Sharakussonne i Koedo-kun?",
  "<b>シャラクソンヌ</b>: 深層学習（ニューラルネットワーク）で、自分自身との対戦をくり返して強くなったAI。このサイトでいちばん強いAIで、おすすめの手は1手につき最大3200通りの先の展開を調べて決めます。WebGPU（ブラウザでGPUを使う仕組み）に対応したブラウザで動きます。": "<b>Sharakussonne</b>: una IA entrenada amb aprenentatge per reforç profund (xarxa neuronal i cerca anticipada). És la IA més forta del lloc i analitza fins a 3200 variants per jugada per al suggeriment. Funciona en navegadors amb WebGPU.",
- "<b>小江戸くん</b>: このサイトで作った、計算の軽いAI（自分自身との対戦で学んだ点数の付け方で手を選びます。強さの「強い」と同じ）。シャラクソンヌを動かせない端末や、計算に失敗したときに、代わりにおすすめを出します。": "<b>Koedo-kun</b>: la IA pròpia del lloc, amb una avaluació lineal apresa jugant contra si mateixa (el nivell «Forta»). Dona els suggeriments quan Sharakussonne no pot funcionar al dispositiu o el càlcul falla.",
+ "<b>小江戸くん</b>: このサイトで作った、計算の軽いAI（自分自身との対戦で学んだ点数の付け方で手を選びます。強さの「強い」と同じ）。軽くて速いので、ふだんのおすすめの手は小江戸くんが出します（シャラクソンヌと対局中や、勝率を表示した後は、シャラクソンヌが出します）。": "<b>Koedo-kun</b>: la IA pròpia del lloc, amb una avaluació lineal apresa jugant contra si mateixa (el nivell «Forta»). Normalment dona els suggeriments, perquè és lleugera i ràpida (mentre jugues contra Sharakussonne o després de mostrar la probabilitat de guanyar, els dona Sharakussonne).",
  "GitHubで送る": "Envia per GitHub",
  "この対局を研究に送りませんか？（任意）": "Vols enviar aquesta partida per a la recerca? (opcional)",
  "AIの弱点探しに使います": "Serveix per trobar els punts febles de la IA",

@@ -435,7 +435,7 @@
 // 名前・メールは聞かず、盤の外の個Menschの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"5c9bc734"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"fb3a0803"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -650,7 +650,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <details id="aboutAi" hidden>
     <summary>Was sind Sharakussonne und Koedo-kun?</summary>
     <p><b>Sharakussonne</b>: eine KI aus tiefem bestärkendem Lernen (neuronales Netz plus Vorausberechnung). Sie ist die stärkste KI dieser Seite und prüft für ihren Vorschlag bis zu 3200 Varianten pro Zug. Sie läuft in Browsern mit WebGPU.</p>
-    <p><b>Koedo-kun</b>: die eigene KI dieser Seite mit einer durch Selbstspiel gelernten linearen Bewertung (wie die Stufe „Stark“). Sie macht die Vorschläge, wenn Sharakussonne auf dem Gerät nicht läuft oder die Berechnung fehlschlägt.</p>
+    <p><b>Koedo-kun</b>: die eigene KI dieser Seite mit einer durch Selbstspiel gelernten linearen Bewertung (wie die Stufe „Stark“). Sie macht normalerweise die Vorschläge, weil sie leicht und schnell ist (beim Spiel gegen Sharakussonne oder nach dem Anzeigen der Gewinnchance macht sie Sharakussonne).</p>
   </details>
   <div id="infoTabs" role="tablist">
     <button type="button" role="tab" id="tabLog" data-tab="log">Züge</button>
@@ -773,7 +773,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=99c8b785ff"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=6297303229"></script>
+<script src="play_local.js?v=b8aaa241fb"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);

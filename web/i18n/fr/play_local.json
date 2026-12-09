@@ -38,7 +38,7 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Votre tuile piochée d’avance ne peut être posée nulle part : elle a été défaussée et repiochée",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "La tuile piochée ne peut être posée nulle part : elle a été défaussée et repiochée",
  "（おすすめ: シャラクソンヌ）": " (suggestion de Sharakussonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (suggestion de Koedo-kun, car Sharakussonne ne fonctionne pas sur cet appareil)",
+ "（おすすめ: 小江戸くん）": " (suggestion de Koedo-kun)",
  "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Zones complétées : ${K(f.closed[0])} et ${K(f.closed[1])} (+${f.gain} points). ",
  "${K(f.closed[0])}を完成させて${f.gain}点。": "Zone complétée : ${K(f.closed[0])} (+${f.gain} points). ",
  "相手の${K(f.share.k)}を乗っ取る。": "Prend le contrôle d’une zone adverse : ${K(f.share.k)}. ",

@@ -38,7 +38,7 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Ubin yang diambil lebih awal tidak muat di mana pun, jadi dibuang dan diambil yang baru",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "Ubin yang diambil tidak muat di mana pun, jadi dibuang dan diambil yang baru",
  "（おすすめ: シャラクソンヌ）": " (saran Sharakussonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (saran Koedo-kun, karena Sharakussonne tidak bisa berjalan di perangkat ini)",
+ "（おすすめ: 小江戸くん）": " (saran Koedo-kun)",
  "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Selesai: ${K(f.closed[0])} dan ${K(f.closed[1])} (+${f.gain} poin). ",
  "${K(f.closed[0])}を完成させて${f.gain}点。": "Selesai: ${K(f.closed[0])} (+${f.gain} poin). ",
  "相手の${K(f.share.k)}を乗っ取る。": "Merebut area lawan: ${K(f.share.k)}. ",

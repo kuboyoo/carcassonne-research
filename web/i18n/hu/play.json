@@ -310,7 +310,7 @@
  "小江戸くん": "Koedo-kun",
  "シャラクソンヌ・小江戸くんとは？": "Mi a Sharakussonne és a Koedo-kun?",
  "<b>シャラクソンヌ</b>: 深層学習（ニューラルネットワーク）で、自分自身との対戦をくり返して強くなったAI。このサイトでいちばん強いAIで、おすすめの手は1手につき最大3200通りの先の展開を調べて決めます。WebGPU（ブラウザでGPUを使う仕組み）に対応したブラウザで動きます。": "<b>Sharakussonne</b>: mély megerősítéses tanulással tanított MI (neurális háló és előretekintő keresés). Az oldal legerősebb MI-je; a javaslathoz lépésenként legfeljebb 3200 változatot néz meg. WebGPU-t támogató böngészőben fut.",
- "<b>小江戸くん</b>: このサイトで作った、計算の軽いAI（自分自身との対戦で学んだ点数の付け方で手を選びます。強さの「強い」と同じ）。シャラクソンヌを動かせない端末や、計算に失敗したときに、代わりにおすすめを出します。": "<b>Koedo-kun</b>: az oldal saját MI-je, önmaga ellen játszva tanult lineáris értékeléssel (ugyanaz, mint az „Erős” szint). Ő ad javaslatot, ha a Sharakussonne nem fut az eszközön, vagy a számítás nem sikerül.",
+ "<b>小江戸くん</b>: このサイトで作った、計算の軽いAI（自分自身との対戦で学んだ点数の付け方で手を選びます。強さの「強い」と同じ）。軽くて速いので、ふだんのおすすめの手は小江戸くんが出します（シャラクソンヌと対局中や、勝率を表示した後は、シャラクソンヌが出します）。": "<b>Koedo-kun</b>: az oldal saját MI-je, önmaga ellen játszva tanult lineáris értékeléssel (ugyanaz, mint az „Erős” szint). Általában ő ad javaslatot, mert könnyű és gyors (a Sharakussonne elleni játékban vagy a győzelmi esély megjelenítése után a Sharakussonne ad javaslatot).",
  "GitHubで送る": "Küldés GitHubon",
  "この対局を研究に送りませんか？（任意）": "Beküldöd ezt a játszmát kutatásra? (nem kötelező)",
  "AIの弱点探しに使います": "Segít megtalálni az MI gyenge pontjait",

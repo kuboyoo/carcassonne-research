@@ -310,7 +310,7 @@
  "小江戸くん": "Koedo-kun",
  "シャラクソンヌ・小江戸くんとは？": "Apakah Sharakussonne dan Koedo-kun?",
  "<b>シャラクソンヌ</b>: 深層学習（ニューラルネットワーク）で、自分自身との対戦をくり返して強くなったAI。このサイトでいちばん強いAIで、おすすめの手は1手につき最大3200通りの先の展開を調べて決めます。WebGPU（ブラウザでGPUを使う仕組み）に対応したブラウザで動きます。": "<b>Sharakussonne</b>: AI yang dilatih dengan pembelajaran pengukuhan mendalam (rangkaian neural dan carian ke hadapan). Ia AI terkuat di laman ini dan menyemak sehingga 3200 variasi setiap langkah untuk cadangannya. Berjalan dalam pelayar dengan WebGPU.",
- "<b>小江戸くん</b>: このサイトで作った、計算の軽いAI（自分自身との対戦で学んだ点数の付け方で手を選びます。強さの「強い」と同じ）。シャラクソンヌを動かせない端末や、計算に失敗したときに、代わりにおすすめを出します。": "<b>Koedo-kun</b>: AI laman ini sendiri dengan penilaian linear yang dipelajari melalui bermain menentang diri sendiri (sama dengan tahap “Kuat”). Ia memberi cadangan apabila Sharakussonne tidak boleh dijalankan pada peranti atau pengiraan gagal.",
+ "<b>小江戸くん</b>: このサイトで作った、計算の軽いAI（自分自身との対戦で学んだ点数の付け方で手を選びます。強さの「強い」と同じ）。軽くて速いので、ふだんのおすすめの手は小江戸くんが出します（シャラクソンヌと対局中や、勝率を表示した後は、シャラクソンヌが出します）。": "<b>Koedo-kun</b>: AI laman ini sendiri dengan penilaian linear yang dipelajari melalui bermain menentang diri sendiri (sama dengan tahap “Kuat”). Biasanya ia yang memberi cadangan kerana ringan dan pantas (semasa bermain menentang Sharakussonne atau selepas memaparkan peluang menang, Sharakussonne yang memberi cadangan).",
  "GitHubで送る": "Hantar melalui GitHub",
  "この対局を研究に送りませんか？（任意）": "Hantar permainan ini untuk penyelidikan? (pilihan)",
  "AIの弱点探しに使います": "Membantu mencari kelemahan AI",

@@ -21,6 +21,7 @@ description: このリポジトリでPRを作る・直す・CIを通す・マー
 
 ## CI
 - `.github/workflows/test.yml` が `python scripts/check.py`（全テスト込み、約2分）と、UI 点検（`ui` ジョブ、`node scripts/ui_check.mjs`）を実行する。
+- 対戦ページに関わるファイルを変えた PR は `perf` ジョブが元の main と重さを比べ、重くなっていたら止める（必須の `ui` が結果を見る。`docs/PERF.md`）。手元では `node scripts/perf_bench.mjs --base origin/main --head WORK --check`。意図して重くするときだけ、理由を docs/PERF.md に書いて `perf-ok` ラベル。
 - 落ちたら、ローカルで同じ `scripts/check.py` を再現してから直す。`slow` マークのテストを
   CI で飛ばしたり、テストを無効にしたりしない。
 

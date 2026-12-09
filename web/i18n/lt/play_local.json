@@ -38,7 +38,7 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Iš anksto ištrauktos plytelės niekur negalima padėti, todėl ji išmesta ir ištraukta nauja",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "Ištrauktos plytelės niekur negalima padėti, todėl ji išmesta ir ištraukta nauja",
  "（おすすめ: シャラクソンヌ）": " (siūlo Sharakussonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (siūlo Koedo-kun, nes Sharakussonne šiame įrenginyje neveikia)",
+ "（おすすめ: 小江戸くん）": " (siūlo Koedo-kun)",
  "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Užbaigta: ${K(f.closed[0])} ir ${K(f.closed[1])} (+${f.gain} taškai). ",
  "${K(f.closed[0])}を完成させて${f.gain}点。": "Užbaigta: ${K(f.closed[0])} (+${f.gain} taškai). ",
  "相手の${K(f.share.k)}を乗っ取る。": "Perima varžovo objektą: ${K(f.share.k)}. ",

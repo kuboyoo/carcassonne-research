@@ -310,7 +310,7 @@
  "小江戸くん": "Koedo-kun",
  "シャラクソンヌ・小江戸くんとは？": "Kas ir Sharakussonne un Koedo-kun?",
  "<b>シャラクソンヌ</b>: 深層学習（ニューラルネットワーク）で、自分自身との対戦をくり返して強くなったAI。このサイトでいちばん強いAIで、おすすめの手は1手につき最大3200通りの先の展開を調べて決めます。WebGPU（ブラウザでGPUを使う仕組み）に対応したブラウザで動きます。": "<b>Sharakussonne</b>: ar dziļo stimulētās mācīšanās metodi apmācīts MI (neironu tīkls un meklēšana uz priekšu). Tas ir vietnes spēcīgākais MI, un ieteikumam tas izskata līdz 3200 variantiem gājienā. Darbojas pārlūkos ar WebGPU.",
- "<b>小江戸くん</b>: このサイトで作った、計算の軽いAI（自分自身との対戦で学んだ点数の付け方で手を選びます。強さの「強い」と同じ）。シャラクソンヌを動かせない端末や、計算に失敗したときに、代わりにおすすめを出します。": "<b>Koedo-kun</b>: vietnes MI ar lineāru novērtējumu, kas apgūts, spēlējot pret sevi (tas pats, kas līmenis “Spēcīgs”). Tas sniedz ieteikumus, ja Sharakussonne ierīcē nedarbojas vai aprēķins neizdodas.",
+ "<b>小江戸くん</b>: このサイトで作った、計算の軽いAI（自分自身との対戦で学んだ点数の付け方で手を選びます。強さの「強い」と同じ）。軽くて速いので、ふだんのおすすめの手は小江戸くんが出します（シャラクソンヌと対局中や、勝率を表示した後は、シャラクソンヌが出します）。": "<b>Koedo-kun</b>: vietnes MI ar lineāru novērtējumu, kas apgūts, spēlējot pret sevi (tas pats, kas līmenis “Spēcīgs”). Parasti ieteikumus sniedz tas, jo tas ir viegls un ātrs (spēlējot pret Sharakussonne vai pēc uzvaras iespējas parādīšanas, tos sniedz Sharakussonne).",
  "GitHubで送る": "Sūtīt caur GitHub",
  "この対局を研究に送りませんか？（任意）": "Nosūtīt šo spēli pētniecībai? (pēc izvēles)",
  "AIの弱点探しに使います": "Palīdz atrast MI vājās vietas",

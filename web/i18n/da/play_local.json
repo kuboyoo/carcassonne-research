@@ -38,7 +38,7 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Brikken, du trak på forhånd, passer ingen steder, så den blev kasseret, og en ny blev trukket",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "Den trukne brik passer ingen steder, så den blev kasseret, og en ny blev trukket",
  "（おすすめ: シャラクソンヌ）": " (foreslået af Sharakussonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (foreslået af Koedo-kun, fordi Sharakussonne ikke kan køre på denne enhed)",
+ "（おすすめ: 小江戸くん）": " (foreslået af Koedo-kun)",
  "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Færdiggjort: ${K(f.closed[0])} og ${K(f.closed[1])} (+${f.gain} point). ",
  "${K(f.closed[0])}を完成させて${f.gain}点。": "Færdiggjort: ${K(f.closed[0])} (+${f.gain} point). ",
  "相手の${K(f.share.k)}を乗っ取る。": "Overtager et af modstanderens områder: ${K(f.share.k)}. ",

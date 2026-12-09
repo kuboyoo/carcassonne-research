@@ -206,9 +206,20 @@
   const NWORKERS = Math.max(1, Math.min(2, cores - 1));
   const workers = [], queue = [];
   let jobId = 0, useWorkers = typeof Worker !== "undefined";
+  // Worker にも、画面が読んだのと同じ版（?v=中身のハッシュ）のスクリプトを読ませる。URL が違うとブラウザは別のファイルとみなし、
+  // 同じ3つのファイル（gzip で約70KB）を Worker ごとにもう一度読み込んでいた（2026-12-09 scripts/perf_bench.mjs で発見。docs/PERF.md）
+  function workerUrl() {
+    const doc = root.document;
+    const src = name => {
+      const el = doc && doc.querySelector && doc.querySelector(`script[src^="${name}"]`);
+      return el ? el.getAttribute("src") : name;
+    };
+    const q = new URLSearchParams({ d: src("play_data.js"), e: src("carcassonne_engine.js"), l: src("play_local.js") });
+    return "play_worker.js?" + q.toString();
+  }
   function startWorker() {
     let w;
-    try { w = new Worker("play_worker.js"); } catch (err) { return null; }
+    try { w = new Worker(workerUrl()); } catch (err) { return null; }
     const slot = { w, job: null };
     w.onmessage = e => {
       const j = slot.job;
@@ -253,10 +264,16 @@
     job = { ...job, history: job.history.slice() };
     // シャラクソンヌの手は、探索で比べた候補手（opts。手の理由に使う）も手の配列に付けて返す
     if (job.kind === "move" && DATA.levels[job.level].deep) return deepCompute(job).then(r => Object.assign(r.move.slice(), { opts: r.opts || null }));
-    // おすすめの手（ヒント・初心者モードの採点・再生の採点）は、いちばん強いシャラクソンヌが出す。
-    // 動かせない端末（WebGPU が無い）や計算に失敗したときは、JS エンジンの最強設定で出す
-    if (job.kind === "analyze") return (DATA.levels.deep ? deepAnalyze(job) : computeJs(job).then(r => byAi(r, "js")));
+    // おすすめの手（ヒント・初心者モードの採点・再生の採点）は、ふだんは JS エンジンの最強設定（小江戸くん）が出す。
+    // シャラクソンヌが出すのは、この端末で既に使っているとき（強さに「最強」を選んだ対局・「勝率を表示」を押した後）だけ。
+    // 2026-12-09 satou「前の版より重くなった」: 12/1 から既定の「やさしい」＋初心者モードでも毎手シャラクソンヌ（網29MB・メモリ約+0.9GB）で採点し、
+    // AIの手がその解析を待っていた（scripts/perf_bench.mjs で 11/29 の版と比べて分かった。docs/PERF.md）。
+    // 動かせない端末（WebGPU が無い）や計算に失敗したときも JS エンジンで出す
+    if (job.kind === "analyze") return (useDeepAnalyze(job) ? deepAnalyze(job) : computeJs(job).then(r => byAi(r, "js")));
     return computeJs(job);
+  }
+  function useDeepAnalyze(job) {
+    return !!DATA.levels.deep && (!!job.deep || !!deepWorker);
   }
   function computeJs(job) {
     if (!useWorkers) return computeHere(job);
@@ -375,7 +392,7 @@
   // おすすめの手を出したAIの名前（候補手の by。古い保存の手には無いので空）
   function byText(b) {
     if (b.by === "deep") return " (คำแนะนำจาก Sharakussonne)";
-    if (b.by === "js") return " (คำแนะนำจาก โคเอโดะคุง เพราะอุปกรณ์นี้ใช้ Sharakussonne ไม่ได้)";
+    if (b.by === "js") return " (คำแนะนำจาก โคเอโดะคุง)";
     return "";
   }
   function coachText(c) {
@@ -466,7 +483,7 @@
       this.last_coach = null;
       this.hint = null;
       // コーチの解析（置く前の局面）とAIの返し手を同時に計算し始める
-      const coachJob = this.coach ? compute({ kind: "analyze", deck: this.deck, history: this.history, played: [cell, g, p], seed: this.seed * 1000 + this.history.length }) : null;
+      const coachJob = this.coach ? compute({ kind: "analyze", deck: this.deck, history: this.history, played: [cell, g, p], seed: this.seed * 1000 + this.history.length, deep: this.level === "deep" }) : null;
       this.play(cell, g, p);
       saveLive(this);  // AIが考えている間に閉じられても、自分の手は残す
       const aiJob = this.startAiJob();
@@ -519,11 +536,11 @@
       this.events.push({ player: this.human_seat, text: "ย้อนกลับ: ถอยไป 1 ตา" });
     }
 
-    // 置く前のヒント: 今の局面でのAIの最善手（シャラクソンヌ、動かせない端末では最強設定の解析）
+    // 置く前のヒント: 今の局面でのAIの最善手（最強設定の解析。シャラクソンヌと対局中ならシャラクソンヌ）
     async requestHint() {
       const S = this.S;
       if (this.isOver() || S.sc[C.SC_PL] !== this.human_seat) throw new Error("ยังไม่ใช่ตาของคุณ");
-      const opts = await compute({ kind: "analyze", deck: this.deck, history: this.history, seed: this.seed * 1000 + 500 + this.history.length });
+      const opts = await compute({ kind: "analyze", deck: this.deck, history: this.history, seed: this.seed * 1000 + 500 + this.history.length, deep: this.level === "deep" });
       this.hint = bestDict((g, p) => this.pieceKind(g, p), opts[0]);
       this.hints++;
     }
@@ -659,7 +676,7 @@
       this.ply = 0;
       this.goto(0);
     }
-    // ply 手目（1始まり）を、その手の直前の局面で解析して採点する（初心者モードと同じ。シャラクソンヌか最強設定）
+    // ply 手目（1始まり）を、その手の直前の局面で解析して採点する（初心者モードと同じ。最強設定、シャラクソンヌを使っている端末ではシャラクソンヌ）
     async analyze(ply) {
       ply = ply | 0;
       if (ply < 1 || ply > this.plays.length || this.analysis[ply]) return;

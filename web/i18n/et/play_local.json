@@ -38,7 +38,7 @@
  "先引きしたタイルは置ける場所が無いので捨て、引き直しました": "Ette tõmmatud plaat ei sobi kuhugi, nii et see visati ära ja tõmmati uus",
  "引いたタイルは置ける場所が無いので捨て、引き直しました": "Tõmmatud plaat ei sobi kuhugi, nii et see visati ära ja tõmmati uus",
  "（おすすめ: シャラクソンヌ）": " (soovitab Sharakussonne)",
- "（おすすめ: 小江戸くん。この端末ではシャラクソンヌを使えないため）": " (soovitab Koedo-kun, sest Sharakussonne ei tööta selles seadmes)",
+ "（おすすめ: 小江戸くん）": " (soovitab Koedo-kun)",
  "${K(f.closed[0])}と${K(f.closed[1])}を完成させて${f.gain}点。": "Valmis: ${K(f.closed[0])} ja ${K(f.closed[1])} (+${f.gain} punkti). ",
  "${K(f.closed[0])}を完成させて${f.gain}点。": "Valmis: ${K(f.closed[0])} (+${f.gain} punkti). ",
  "相手の${K(f.share.k)}を乗っ取る。": "Võtab üle vastase ala: ${K(f.share.k)}. ",
