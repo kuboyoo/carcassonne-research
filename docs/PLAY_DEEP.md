@@ -20,8 +20,11 @@ AlphaZero 型のAIで、別リポジトリ（dlcarcassonne・ccarcassonne）で�
   網を二重に持たない、CPU の作業領域の使い回しを切る、GPU の作業用バッファを計算ごとに返す（`DEEP["ort"]["ep"]`）。
   それでも計算中にページが落ちたら（localStorage の `cc_deep_busy` が残ったまま開き直されたら）、その端末では2週間使わない（`cc_deep_off`）。
   対局中に動かせなくなったら（Worker が2回失敗・60秒何も返さない）、対局を止めずに小江戸くん（JS の「強い」）に替えて続け、棋譜の強さも替える。
-  点検は `scripts/ui_check.mjs` の exerciseDeepFallback、CI の ui-iphone（WebKit・iPhone 16 の画面）、
-  実機に近い点検は ios-sim.yml（GitHub の Mac で iPhone シミュレーターの本物の Safari にシャラクソンヌと指させ、メモリを測る。`scripts/ios_sim/`）。
+  点検は `scripts/ui_check.mjs` の exerciseDeepFallback、CI の ui-browsers（iPhone の Safari・Edge・Chrome・Firefox の名乗りの WebKit、
+  Android の Chrome、PC の Edge・Firefox）、実機に近い点検は ios-sim.yml（GitHub の Mac の iPhone シミュレーターで、本物の Safari と、
+  Edge・Chrome と同じ作り（アプリの中の WKWebView）の点検用アプリ `scripts/ios_sim/webview_app/` にシャラクソンヌと指させ、メモリを測る）。
+- iPhone のブラウザ（2026-12-08）: 落ちる動画のブラウザは iPhone の Edge だった。iPhone では Edge・Chrome・Firefox も中身は WebKit で、
+  メモリの上限も同じように効くので、原因と対策は Safari と同じ。
 - 1手は「3200回の探索」か「9秒」の早いほうで打ち切る（10秒以内に指す）。速い GPU ほど多く読める。
 
 ## 仕組み
