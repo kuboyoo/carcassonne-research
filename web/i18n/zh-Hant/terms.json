@@ -56,5 +56,6 @@
  "<a href=\"https://www.hans-im-glueck.de/en/about-us/\">Hans im Glück について</a>（販売元）": "<a href=\"https://www.hans-im-glueck.de/en/about-us/\">關於 Hans im Glück</a>（發行商）",
  "このサイトでは、コマを指す一般的な呼び名として「ミープル（meeple）」という言葉を使っています。ゲームやコマの名前・商標は、それぞれの権利者のものです。": "本網站以\"米寶（meeple）\"一詞作為遊戲棋子的通稱。遊戲與棋子的名稱及商標屬於各自的權利人。",
  "この規約やサイトについてのご意見・問い合わせ・不具合のお知らせは、<a href=\"__FEEDBACK__\" target=\"_blank\" rel=\"noopener\">ご意見・不具合のフォーム</a>（Google フォーム）でお願いします。名前やメールアドレスは聞きません。送った内容は、サイトとAIを直すためだけに使い、公開しません。": "關於本條款或網站的意見、詢問與問題回報，請使用<a href=\"__FEEDBACK__\" target=\"_blank\" rel=\"noopener\">意見回饋表單</a>（Google 表單；為日文，但可用任何語言填寫）。表單不會詢問姓名或電子郵件地址。您傳送的內容僅用於改進網站與 AI，不會公開。",
- "フォームからは返事ができません。返事が要るときは <a href=\"https://github.com/satou-aaaaa/carcassonne-research/issues\">GitHub の Issue</a> でお願いします（GitHub のアカウントが要り、内容は公開されます）。": "我們無法透過表單回覆。如需回覆，請提交 <a href=\"https://github.com/satou-aaaaa/carcassonne-research/issues\">GitHub Issue</a>（需要 GitHub 帳號，內容公開）。"
+ "フォームからは返事ができません。返事が要るときは <a href=\"https://github.com/satou-aaaaa/carcassonne-research/issues\">GitHub の Issue</a> でお願いします（GitHub のアカウントが要り、内容は公開されます）。": "我們無法透過表單回覆。如需回覆，請提交 <a href=\"https://github.com/satou-aaaaa/carcassonne-research/issues\">GitHub Issue</a>（需要 GitHub 帳號，內容公開）。",
+ "「見た目」で選んだアイコンの画像も、小さくしてあなたのブラウザの中（localStorage）にだけ保存します。運営者には送られません。": "在「外觀」中選擇的頭像圖片，也只會縮小後儲存在你的瀏覽器中（localStorage），不會傳送給營運者。"
 }

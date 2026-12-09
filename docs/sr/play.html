@@ -5,12 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Играј против ВИ | Каркасон за почетнике</title>
 <meta name="description" content="Играјте Каркасон за двоје (основна игра) против јаке ВИ у прегледачу. Бесплатно, без регистрације. У режиму за почетнике ВИ оцењује сваки потез, а после партије можете прегледати своје најскупље потезе.">
+<script>try { const t = localStorage.getItem("cc_theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) { /* 保存できないブラウザ */ }</script>
 <style>
   .local-only { display:none; }
   :root { --bg:#f4f1ea; --panel:#fff; --ink:#2b2b2b; --muted:#777; --line:#ddd6c7; --p0:#d64541; --p1:#2f6fd6; --accent:#2e7d32; --coach:#8e44ad; }
   @media (prefers-color-scheme: dark) {
     :root { --bg:#1d1f1c; --panel:#2a2d29; --ink:#e8e6df; --muted:#9a9a90; --line:#43463f; --accent:#6fbf73; --coach:#c08ad8; }
   }
+  /* Изглед табле（「Изглед」の窓 #lookDlg で選び cc_theme に覚える。何もなければ端末の明るさに合わせる）。
+     Дрвени сто・Камени стоは盤の下地だけ模様（boardFill）で、札や窓はСветло色のまま。プレイヤーのЦрвени・ПлавиはМестоの名前（Први (црвени)）と結びつくので変えない */
+  :root[data-theme=light], :root[data-theme=wood], :root[data-theme=stone] { --bg:#f4f1ea; --panel:#fff; --ink:#2b2b2b; --muted:#777; --line:#ddd6c7; --accent:#2e7d32; --coach:#8e44ad; }
+  :root[data-theme=dark] { --bg:#1d1f1c; --panel:#2a2d29; --ink:#e8e6df; --muted:#9a9a90; --line:#43463f; --accent:#6fbf73; --coach:#c08ad8; }
+  #lookDlg { max-width:min(440px, calc(100vw - 24px)); box-sizing:border-box; }
+  #lookDlg h4 { margin:12px 0 6px; font-size:14px; }
+  #myIconPrev { width:56px; height:56px; border-radius:50%; object-fit:cover; background:var(--bg); flex:none; }
+  .themeList { display:grid; grid-template-columns:repeat(auto-fill, minmax(96px, 1fr)); gap:6px; }
+  .themeList label { position:relative; display:flex; flex-direction:column; align-items:center; gap:4px; padding:6px; border:2px solid var(--line); border-radius:8px; cursor:pointer; font-size:13px; text-align:center; }
+  .themeList label:has(input:checked) { border-color:var(--accent); }
+  .themeList input { position:absolute; opacity:0; pointer-events:none; }
+  .themeList label:has(input:focus-visible) { outline:2px solid var(--accent); outline-offset:2px; }
+  .themeList .sw { width:100%; height:28px; border-radius:5px; border:1px solid rgba(0,0,0,.15); }
   * { box-sizing: border-box; }
   body { margin:0; font:14px/1.5 system-ui, "Hiragino Sans", "Yu Gothic UI", sans-serif; background:var(--bg); color:var(--ink); height:100vh; display:flex; }
   #stage { flex:1; position:relative; min-width:0; display:flex; flex-direction:column; }
@@ -458,7 +472,7 @@
 // 名前・メールは聞かず、盤の外の個Човекの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"a8fdbfb8"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"fbac1808"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -607,6 +621,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnRematch" hidden title="Исти редослед плочица: замените са ВИ првог и другог играча и играјте поново"><span aria-hidden="true">🔁</span> Реванш, исте плочице, замењена места</button>
     <button id="btnOpenRec" type="button" hidden title="Поново погледајте завршену партију или сачуван запис потез по потез">Понови партију</button>
     <button id="btnEdit" type="button" hidden title="Поново сложи потез по потез партију одиграну на BGA или за столом и питај ВИ">Унеси партију</button>
+    <button id="btnLook" type="button" title="Изаберите своју иконицу и изглед табле"><span aria-hidden="true">🎨</span> Изглед</button>
     <input id="recFile" type="file" accept=".json,application/json" hidden>
     <input id="bgaFile" type="file" accept=".json,.html,.txt,application/json,text/plain,text/html" hidden>
   </div>
@@ -792,6 +807,35 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button type="button" id="resignYes" class="danger">Предај се</button>
   </div>
 </dialog>
+<!-- Изглед: 自分のアイコン（このブラウザの中にだけ保存）とИзглед табле -->
+<dialog id="lookDlg" aria-labelledby="lookHead">
+  <form method="dialog">
+    <h3 id="lookHead" style="margin-top:0">Изглед</h3>
+    <h4>Ваша иконица</h4>
+    <div class="row"><img id="myIconPrev" alt=""><button type="button" id="myIconPick">Изабери слику</button><button type="button" id="myIconDel" hidden>Врати</button></div>
+    <input id="myIconFile" type="file" accept="image/*" hidden>
+    <p class="note">Слика се смањује и чува само у овом прегледачу. Никуда се не шаље.</p>
+    <p class="note" id="myIconErr" role="alert" hidden>Ова слика не може да се прочита.</p>
+    <h4>Боја ваших миплова</h4>
+    <div id="colorList" class="themeList" role="radiogroup" aria-label="Боја ваших миплова">
+      <label><input type="radio" name="mycol" value=""><i class="sw" style="background:linear-gradient(135deg,#d64541 50%,#2f6fd6 50%)"></i><span>Боја места</span></label>
+      <label><input type="radio" name="mycol" value="red"><i class="sw" style="background:#d64541"></i><span>Црвени</span></label>
+      <label><input type="radio" name="mycol" value="blue"><i class="sw" style="background:#2f6fd6"></i><span>Плави</span></label>
+      <label><input type="radio" name="mycol" value="yellow"><i class="sw" style="background:#e6b000"></i><span>Жута</span></label>
+      <label><input type="radio" name="mycol" value="black"><i class="sw" style="background:#333"></i><span>Црна</span></label>
+    </div>
+    <p class="note">Боја ВИ се мења да не би била иста као ваша.</p>
+    <h4>Изглед табле</h4>
+    <div id="themeList" class="themeList" role="radiogroup" aria-label="Изглед табле">
+      <label><input type="radio" name="theme" value=""><i class="sw" style="background:linear-gradient(135deg,#f4f1ea 50%,#1d1f1c 50%)"></i><span>Подразумевано (према уређају)</span></label>
+      <label><input type="radio" name="theme" value="light"><i class="sw" style="background:#f4f1ea"></i><span>Светло</span></label>
+      <label><input type="radio" name="theme" value="dark"><i class="sw" style="background:#1d1f1c"></i><span>Ноћ</span></label>
+      <label><input type="radio" name="theme" value="wood"><i class="sw" style="background:repeating-linear-gradient(0deg,#b5834f 0 10px,#a7764a 10px 11px,#bb8a55 11px 17px)"></i><span>Дрвени сто</span></label>
+      <label><input type="radio" name="theme" value="stone"><i class="sw" style="background:repeating-linear-gradient(90deg,#5f6872 0 22px,#4c545d 22px 24px)"></i><span>Камени сто</span></label>
+    </div>
+    <div class="row" style="margin-top:14px;justify-content:flex-end"><button value="close">Затвори</button></div>
+  </form>
+</dialog>
 <dialog id="dlg">
   <form method="dialog" id="newForm">
     <h3 style="margin-top:0">Нова партија</h3>
@@ -825,11 +869,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
-// 札の「AI」と形勢グラフの見出し（言語ごとの訳のまま。AI同士のПонављањеでは先手・後手に替え、Назадときに使う）
+// 札の「AI」と形勢グラフの見出し（言語ごとの訳のまま。AI同士のПонављањеではпрви・другиに替え、Назадときに使う）
 const NAME_AI = $("nameAi").textContent, RP_CAP = document.querySelector("#rpGraphBox .cap").textContent;
 const RP_UP = $("rpLeadUp").textContent, RP_DN = $("rpLeadDn").textContent;
 const KIND_JA = {C:"Град", R:"Пут", F:"Поље", M:"Манастир"};
-const PCOL = ["#d64541", "#2f6fd6"];
+const SEAT_COL = ["#d64541", "#2f6fd6"];  // Боја места（првиはЦрвени・другиはПлави）
+const PCOL = [...SEAT_COL];  // 今の対局で使う色。自分の駒の色を選んでいれば applyColors が自分の側を入れ替える
 let rpTimer = null;  // Потезиの自動再生のタイマー（下の rpToggle）
 const COACH = "#8e44ad";
 const TOUCH = matchMedia("(hover: none)").matches;
@@ -992,7 +1037,7 @@ function draw() {
   anims = anims.filter(a => now - a.t0 < a.dur);
   const W = cv.width / devicePixelRatio, H = cv.height / devicePixelRatio;
   ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
-  ctx.fillStyle = getComputedStyle(document.body).backgroundColor; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = boardFill(); ctx.fillRect(0, 0, W, H);
   placeTileBar();
   syncBadPop();
   if (!G) return;
@@ -1193,7 +1238,7 @@ function drawMeeple(left, top, pi, player, b) {
 }
 
 // ---------- 特徴の範囲と点数 ----------
-// 「Области」: ミープルが乗っている特徴を持ち主の色で塗る（同数なら黄色）。盤面ごとに一度だけ計算する
+// 「Области」: ミープルが乗っている特徴を持ち主の色で塗る（同数ならЖута色）。盤面ごとに一度だけ計算する
 let showAreas = false, areasOf = null, areasList = [];
 function ownedAreas() {
   if (areasOf === G) return areasList;
@@ -1240,7 +1285,7 @@ function setAreas(on) {
 // 網がПредвиђена разлика・帰属を出さないときは勝率だけを出す。公開ページだけの機能（ローカルサーバー版には DEEP_READ が無い）
 let showRead = false, readNow = null, readKeyNow = null, readCurve = [], readFeat = null;
 const readKeyOf = () => G ? (G.replay ? "r" + G.replay.ply : "p" + G.seed + ":" + G.human_seat + ":" + G.board.length + ":" + G.player) : null;
-// 今の盤面の帰属の読み（x,y,断片 → [誰もいない, 先手, 後手, 両方]）。読みが今の盤面のものでなければ null
+// 今の盤面の帰属の読み（x,y,断片 → [誰もいない, први, други, 両方]）。読みが今の盤面のものでなければ null
 function readOwner() {
   if (!readNow || readNow.key !== readKeyOf() || !readNow.read || !readNow.read.owner) return null;
   if (!readNow.map) readNow.map = new Map(readNow.read.owner.map(([x, y, pi, p]) => [x + "," + y + "," + pi, p]));
@@ -1952,8 +1997,8 @@ function showEnd(delay = 700) {
     $("btnNext").focus();
   }, delay);
 }
-// 勝ったほうのМесто。同点は引き分けだが、日本選手権・ドイツ選手権の大会Правилаと同じく後手（Место1）の勝ちとする
-// （http://carcassonne.jp/rule.html 、https://carcassonne-meisterschaft.de/en/tournamentrules.htm 。統計ページの先手有利の節にも同じ出典）
+// 勝ったほうのМесто。同点は引き分けだが、日本選手権・ドイツ選手権の大会Правилаと同じくдруги（Место1）の勝ちとする
+// （http://carcassonne.jp/rule.html 、https://carcassonne-meisterschaft.de/en/tournamentrules.htm 。統計ページのпрви有利の節にも同じ出典）
 function winnerSeat(sc) { return sc[0] > sc[1] ? 0 : 1; }
 // Потези（または盤の状態）の勝ったМесто。投了した局は投了しなかった側の勝ち
 const isResigned = r => r.resigned === 0 || r.resigned === 1;
@@ -2072,7 +2117,8 @@ function refresh() {
   $("spMe").innerHTML = meepleIcons(G.supply[h], PCOL[h]); $("spAi").innerHTML = meepleIcons(G.supply[a], PCOL[a]);
   $("spMe").title = `миплови ${G.supply[h]}`; $("spAi").title = `миплови ${G.supply[a]}`;
   const mob = matchMedia("(max-width: 760px)").matches;
-  $("nameMe").textContent = isAva() ? sideName(h) : mob ? (G.replay ? G.name || "Човек" : G.name || "Ви") : `${G.replay ? G.name || "Човек" : G.name || "Ви"} (${h === 0 ? "први, црвени" : "други, плави"})`;
+  applyColors();
+  $("nameMe").textContent = isAva() ? sideName(h) : mob ? (G.replay ? G.name || "Човек" : G.name || "Ви") : `${G.replay ? G.name || "Човек" : G.name || "Ви"} (${seatLabel(h)}）`;
   // スマホ幅は札が狭いので、AIの名前だけにする（Човекの名前から「први, црвени」を省くのと同じ）
   $("nameAi").textContent = isAva() ? sideName(a) : mob ? aiName(G.level) : `${NAME_AI} (${aiName(G.level)})`;
   $("boxMe").style.borderLeftColor = PCOL[h]; $("boxAi").style.borderLeftColor = PCOL[a];
@@ -2224,7 +2270,7 @@ function refresh() {
   }
   // プレイヤー欄のアイコン: AIは強さごと、Човекは共通。AI同士のПотезиでは出さない
   setAiIcon($("iconAi"), isAva() ? null : G.level);
-  setAiIcon($("iconMe"), isAva() ? null : "human");
+  setMyIcon($("iconMe"), isAva() || G.replay ? null : "human");  // 自分の画像は自分の対局だけ（ЧовекのПонављањеには出さない）
   syncLevelIcons();
   $("aboutAi").hidden = !((G.last_coach && G.last_coach.best && G.last_coach.best.by) || (G.hint && G.hint.by));
   $("rpDeck").hidden = !(window.LOCAL_API && G.replay && !(replayRec && replayRec.entered));  // 入力した対局の山札は、選んだ手番より先が仮の並び
@@ -2294,7 +2340,7 @@ const BRAG_TAG = "Каркасон";
 // 開いたЧовекはすぐ対戦ページの「Нова партија」の画面へ移る（play.html#new。Потезиや前の対局は出さない）。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
 const SHARE_CLOSE = 5, SHARE_BIG = 25;
 const SHARE_LEVELS = ["deep","strong","standard","greedy"];
-// d はЧовекから見た点差。同点はПобеда другог（winnerSeat）なので、Човекが後手なら競り勝ち、先手なら惜敗のカード
+// d はЧовекから見た点差。同点はПобеда другог（winnerSeat）なので、Човекがдругиなら競り勝ち、првиなら惜敗のカード
 function shareResult(d, humanSeat) {
   const side = d > 0 || (d === 0 && humanSeat === 1) ? "win" : "lose", a = Math.abs(d);
   return a <= SHARE_CLOSE ? side + "-close" : a >= SHARE_BIG ? side + "-big" : side;
@@ -2604,6 +2650,111 @@ $("log").addEventListener("click", e => {
 // ---------- 新規対局 ----------
 const dlg = $("dlg");
 const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* 保存できなくてもНастави */ } } };
+// ---------- Изглед（自分のアイコン・駒の色・Изглед табле。どれもこのブラウザの中にだけ保存し、外には送らない） ----------
+const MYICON_KEY = "cc_my_icon", MYCOL_KEY = "cc_my_color", THEME_KEY = "cc_theme";
+const MY_COLS = {red: "#d64541", blue: "#2f6fd6", yellow: "#e6b000", black: "#333333"};
+const THEMES = ["", "light", "dark", "wood", "stone"];
+function myIcon() { const s = store.get(MYICON_KEY); return s && /^data:image\/(png|jpeg|webp);base64,/.test(s) ? s : null; }
+function myColor() { return MY_COLS[store.get(MYCOL_KEY)] || null; }
+// 自分の色を使うのは、ЧовекがAIと指している対局だけ（AI同士の対局・Понављањеは「Први (црвени)」などの名前と合うようБоја местаのまま）
+function ownGame() { return !!G && !isAva() && !G.replay; }
+function applyColors() {
+  PCOL[0] = SEAT_COL[0]; PCOL[1] = SEAT_COL[1];
+  const c = ownGame() ? myColor() : null;
+  if (c) { const h = G.human_seat; if (c === PCOL[1 - h]) PCOL[1 - h] = SEAT_COL[h]; PCOL[h] = c; }
+  const st = document.documentElement.style; st.setProperty("--p0", PCOL[0]); st.setProperty("--p1", PCOL[1]);
+  // Местоの選択肢の「（Црвени）」「（Плави）」は、自分の色を選んでいると合わなくなるので外す
+  for (const sel of ["fSeat", "nSeat"]) for (const o of $(sel).options) {
+    o.dataset.orig ??= o.textContent;
+    o.textContent = myColor() ? (o.value === "0" ? "први" : "други") : o.dataset.orig;
+  }
+}
+function seatLabel(h) { return ownGame() && myColor() ? (h === 0 ? "први" : "други") : h === 0 ? "први, црвени" : "други, плави"; }
+function setMyIcon(img, fallback) {
+  const mine = fallback ? myIcon() : null;
+  if (mine) { img.hidden = false; if (img.getAttribute("src") !== mine) img.src = mine; } else setAiIcon(img, fallback);
+}
+// 選んだ画像を真ん中で正方形に切り、128px にしてから保存する（元の画像は保存しない。1枚およそ10KB）
+async function makeIcon(file) {
+  if (!file || !/^image\//.test(file.type) || file.size > 40e6) throw new Error("not an image");
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image(); img.src = url; await img.decode();
+    const w = img.naturalWidth, h = img.naturalHeight, side = Math.min(w, h), N = 128;
+    if (!side) throw new Error("empty image");
+    const c = document.createElement("canvas"); c.width = c.height = N;
+    const g = c.getContext("2d"); g.imageSmoothingQuality = "high";
+    const put = () => g.drawImage(img, (w - side) / 2, (h - side) / 2, side, side, 0, 0, N, N);
+    put();
+    let d = c.toDataURL("image/webp", .85);
+    if (!d.startsWith("data:image/webp")) { g.fillStyle = "#fff"; g.fillRect(0, 0, N, N); put(); d = c.toDataURL("image/jpeg", .85); }  // webp を作れないブラウザ（古い Safari）
+    return d;
+  } finally { URL.revokeObjectURL(url); }
+}
+let boardPat = null;  // [デザイン, 盤の下地の模様]
+function boardFill() {
+  const t = document.documentElement.dataset.theme || "";
+  if (t !== "wood" && t !== "stone") return getComputedStyle(document.body).backgroundColor;
+  if (!boardPat || boardPat[0] !== t) boardPat = [t, ctx.createPattern(boardTexture(t), "repeat")];
+  return boardPat[1];
+}
+// Дрвени сто（横向きの板と木目）・Камени сто（ずらして並べた石板）。タイルより目立たないよう暗めで模様は弱く。乱数は固定（毎回同じ模様）
+function boardTexture(t) {
+  const N = 256, c = document.createElement("canvas"); c.width = c.height = N;
+  const g = c.getContext("2d");
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  if (t === "wood") {
+    const tones = ["#b5834f", "#ad7b49", "#b98955", "#a97647"];
+    for (let i = 0; i < 4; i++) {
+      g.fillStyle = tones[i]; g.fillRect(0, i * 64, N, 64);
+      g.strokeStyle = "rgba(80,45,15,.16)"; g.lineWidth = 1;
+      for (let k = 0; k < 7; k++) {
+        const y0 = i * 64 + 5 + rnd() * 54, a = 1 + rnd() * 2.5, f = 2 + Math.floor(rnd() * 2);
+        g.beginPath();
+        for (let x = 0; x <= N; x += 8) { const y = y0 + a * Math.sin(x / N * Math.PI * 2 * f + i); x ? g.lineTo(x, y) : g.moveTo(x, y); }
+        g.stroke();
+      }
+      g.fillStyle = "rgba(60,30,10,.35)"; g.fillRect(0, i * 64 + 63, N, 1);
+    }
+  } else {
+    g.fillStyle = "#4c545d"; g.fillRect(0, 0, N, N);
+    for (let r = 0; r < 2; r++) for (let k = -1; k < 2; k++) {
+      const x = k * 128 + (r ? 64 : 0), y = r * 128, v = Math.round(rnd() * 14) - 7;
+      g.fillStyle = `rgb(${95 + v},${104 + v},${114 + v})`; g.fillRect(x + 2, y + 2, 124, 124);
+    }
+    g.fillStyle = "rgba(255,255,255,.04)";
+    for (let k = 0; k < 140; k++) g.fillRect(rnd() * N, rnd() * N, 2, 2);
+  }
+  return c;
+}
+function setTheme(t) {
+  if (!THEMES.includes(t)) t = "";
+  if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
+  store.set(THEME_KEY, t); boardPat = null; requestDraw();
+}
+function syncLook() {
+  const mine = myIcon(), prev = $("myIconPrev");
+  if (mine) prev.src = mine; else if (ICONS.human) prev.src = ICONS.human; else prev.removeAttribute("src");
+  $("myIconDel").hidden = !mine;
+  const t = document.documentElement.dataset.theme || "", c = store.get(MYCOL_KEY) || "";
+  for (const r of document.querySelectorAll('#themeList input')) r.checked = r.value === t;
+  for (const r of document.querySelectorAll('#colorList input')) r.checked = r.value === (MY_COLS[c] ? c : "");
+}
+$("btnLook").onclick = () => { $("myIconErr").hidden = true; syncLook(); $("lookDlg").showModal(); };
+$("myIconPick").onclick = () => $("myIconFile").click();
+$("myIconFile").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = "";
+  if (!f) return;
+  $("myIconErr").hidden = true;
+  try {
+    const d = await makeIcon(f);
+    localStorage.setItem(MYICON_KEY, d);  // 入りきらないときは下で知らせる（store.set は黙って捨てるので使わない）
+  } catch (err) { $("myIconErr").hidden = false; return; }
+  syncLook(); if (G) refresh();
+};
+$("myIconDel").onclick = () => { try { localStorage.removeItem(MYICON_KEY); } catch (e) { /* 何もしない */ } syncLook(); if (G) refresh(); };
+$("themeList").onchange = e => setTheme(e.target.value);
+$("colorList").onchange = e => { store.set(MYCOL_KEY, e.target.value); applyColors(); if (G) refresh(); else requestDraw(); };
 // 記録（Потези・残りタイル・Правила）のタブ。選んだタブを覚える。隠れている欄（空のПотези・Крај партије後の残りタイル）のタブは出さない
 var TABS = {log: "logSec", remain: "remainSec", rules: "rulesSec"};
 var curTab = TABS[store.get("cc_tab")] ? store.get("cc_tab") : "log";
@@ -2707,8 +2858,8 @@ async function replayOpen(record, ply) {
   catch (err) { alert("Запис партије није могао да се отвори: " + err.message); if (keep) setState(keep); }
   busy = false; refresh();
 }
-// AI同士のПотези（Потезиの ai_vs_ai。Sharakussonne同士の解説動画など）の再生では、Човек・AIでなく先手・後手と呼ぶ
-function isAva() { return !!(G && ((G.replay && G.replay.ava) || G.edit)); }  // 入力中（G.edit）も先手・後手と呼ぶ
+// AI同士のПотези（Потезиの ai_vs_ai。Sharakussonne同士の解説動画など）の再生では、Човек・AIでなくпрви・другиと呼ぶ
+function isAva() { return !!(G && ((G.replay && G.replay.ava) || G.edit)); }  // 入力中（G.edit）もпрви・другиと呼ぶ
 function sideName(p) {
   if (isAva()) return p === 0 ? "Први (црвени)" : "Други (плави)";
   return p === G.human_seat ? (G.replay ? G.name || "Човек" : "Ви") : "AI";
