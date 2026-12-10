@@ -1,6 +1,7 @@
 """カルカソンヌ模試: 全員が同じ局面の問題を解き、AIの最善手との損で採点して全国順位を出す（R-043）。
 
     py scripts/exam.py [build]            # data/exam/*.json から docs/exam/<id>.html と docs/exam/index.html（最新の回）を作る
+    py scripts/exam.py count exam1        # 受付中の受験者数だけ（X の途中経過用。Actions の exam-count.yml）
     py scripts/exam.py score exam1        # 締め切った回の答えを Google フォームの表から集めて採点する（--csv で手元の表）
 
 問題は data/exam/<id>.json の "puzzles"（局面は data/puzzles.json と同じ形、"moves" は置けるすべての手と
@@ -17,7 +18,7 @@ import argparse
 import html
 import json
 import sys
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -272,6 +273,27 @@ def cmd_score(a) -> int:
     return 0
 
 
+def cmd_count(a) -> int:
+    """受付中の途中経過（X の「残り◯日・◯人が受験」用）: 受験した人数だけを出す。答えや点数は出さない。
+
+    フォームの公開表は Claude のクラウドからは開けないので、Actions（exam-count.yml）で動かして要約に出す。"""
+    exam = load_exam(a.exam)
+    if a.csv:
+        text = Path(a.csv).read_text(encoding="utf-8-sig")
+    else:
+        import urllib.request
+
+        url = json.loads(FORM.read_text(encoding="utf-8"))["csv"]
+        with urllib.request.urlopen(url, timeout=60) as r:
+            text = r.read().decode("utf-8-sig")
+    out = {"exam": exam["id"], "count": score(exam, hg.form_rows(text))["count"],
+           "at": datetime.now(UTC).isoformat(timespec="seconds"), "close": exam["close"]}  # fmt: skip
+    print(json.dumps(out, ensure_ascii=False))
+    if a.result:
+        Path(a.result).write_text(json.dumps(out, ensure_ascii=False) + "\n", encoding="utf-8")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd")
@@ -279,8 +301,12 @@ def main() -> int:
     s = sub.add_parser("score")
     s.add_argument("exam")
     s.add_argument("--csv", help="フォームの回答の表（CSV）。無ければ公開の表を読む")
+    c = sub.add_parser("count")
+    c.add_argument("exam")
+    c.add_argument("--csv", help="フォームの回答の表（CSV）。無ければ公開の表を読む")
+    c.add_argument("--result", help="人数を書く JSON")
     a = ap.parse_args()
-    return {"build": cmd_build, "score": cmd_score}[a.cmd or "build"](
+    return {"build": cmd_build, "score": cmd_score, "count": cmd_count}[a.cmd or "build"](
         a
     )  # 引数なしは build（build_pages.py から）
 

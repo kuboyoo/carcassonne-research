@@ -179,3 +179,28 @@ def test_results_wait_for_announced_time():
     src = exam.TEMPLATE.read_text(encoding="utf-8")
     assert "RES && NOW >= RESULTS_AT" in src
     assert exam.jst(at) in exam.banner_html(EXAM, "exam/")
+
+
+def test_count_shows_only_the_number(tmp_path, monkeypatch, capsys):
+    """途中経過（X の「◯人が受験」）は人数だけ。答え・点数・名前は出さない。"""
+    import csv
+
+    rows = [
+        ("2026/12/08 10:00:00", answer("a", {P1["id"]: best_key(P1)}, "名人")),
+        ("2026/12/08 11:00:00", answer("a", {P1["id"]: worst_key(P1)})),  # 同じ人の2回目
+        ("2026/12/09 10:00:00", answer("b", {P1["id"]: best_key(P1)})),
+        ("2026/12/09 12:00:00", '{"v": 1, "moves": []}'),  # 棋譜は数えない
+    ]
+    f = tmp_path / "form.csv"
+    with f.open("w", encoding="utf-8", newline="") as fh:
+        csv.writer(fh).writerows([("タイムスタンプ", "棋譜"), *rows])
+    monkeypatch.setattr(exam, "load_exam", lambda _id: EXAM)
+    out = tmp_path / "count.json"
+    monkeypatch.setattr(
+        sys, "argv", ["exam.py", "count", "x", "--csv", str(f), "--result", str(out)]
+    )
+    assert exam.main() == 0
+    got = json.loads(out.read_text(encoding="utf-8"))
+    assert got["count"] == 2
+    printed = capsys.readouterr().out
+    assert "名人" not in printed and best_key(P1) not in printed and "points" not in printed
