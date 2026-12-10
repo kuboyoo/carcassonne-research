@@ -62,7 +62,7 @@ function serve() {
 const { chromium } = loadPlaywright();
 const server = await serve();
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 600, height: 1000 }, deviceScaleFactor: 2, locale: "ja-JP" });
+const page = await browser.newPage({ viewport: { width: 1200, height: 900 }, deviceScaleFactor: 1.5, locale: "ja-JP" });
 // 受験の記録が無い新しい端末として開く（答えは入れない）
 await page.goto(`http://127.0.0.1:${server.address().port}/exam/`);
 await page.waitForSelector("#btnStart");
@@ -89,8 +89,9 @@ await page.evaluate(
   { days, count, today, q }
 );
 await page.waitForTimeout(300);
-const box = await page.locator("#scroller").boundingBox();
-await page.screenshot({ path: out, clip: { x: 0, y: 0, width: 600, height: Math.ceil(box.y + box.height + 20) } });
+// PC幅（盤と問題の欄が横並び）の横長で撮る: X の画像欄・ブラウザでの貼り付けで縮んでも字が読める
+const box = await page.locator(".boardbox").boundingBox();
+await page.screenshot({ path: out, clip: { x: 0, y: 0, width: 1200, height: Math.ceil(box.y + box.height + 16) } });
 await browser.close();
 server.close();
 console.log(out);
