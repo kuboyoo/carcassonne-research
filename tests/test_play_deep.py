@@ -3,6 +3,8 @@
 node で tests/play_deep_harness.mjs を実行する。網は使わない（決まった評価を渡す）ので、GPU もブラウザも要らない。
 """
 
+import base64
+import gzip
 import hashlib
 import json
 import shutil
@@ -384,6 +386,42 @@ def test_analyze_reads_the_top_moves_again_only_when_asked():
         )
         assert c["coldFourth"]  # 浅い探索で訪れなかった人の手も読み直して4番目に
     assert any(c["hasCold"] for c in res["cases"])
+
+
+# 山札の残り3枚の局面（ccarcassonne の tests/data/early_endgame.cpn）の Game.snapshot() を gzip して base64 にしたもの
+EARLY_ENDGAME = (
+    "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"
+)
+
+
+def test_solve_counts_every_order_of_the_tiles_left_unplaced():
+    """残りのタイルが全部置けなくて終局する枝は、残った枚数の並べ方の数だけ数える（ccarcassonne ef878e5）。
+    1通りと数えていた版は、この局面で勝つ確率 1/3 の手を選んでいた。正しくは勝つ確率 1/2・期待得点差 -1/2 の手。"""
+    snapshot = base64.b64encode(gzip.decompress(base64.b64decode(EARLY_ENDGAME))).decode()
+    solved = run_js({"cmd": "solveSnapshot", "snapshot": snapshot})["solved"]
+    assert (solved["winProb"], solved["expectedScoreDiff"]) == (0.5, -0.5)
+    assert solved["bestMove"] == 2187296  # ccarcassonne の pack_move(0, 5, 2, 0)
 
 
 def test_page_data_has_the_solve_budget():

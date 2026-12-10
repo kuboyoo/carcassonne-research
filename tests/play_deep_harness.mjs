@@ -172,6 +172,12 @@ if (args.cmd === "replay") {
       g.free();
     }
   }
+} else if (args.cmd === "solveSnapshot") {
+  // 読み切りの値そのもの: Python の Game.snapshot() のバイト列（base64）から局面を作って読み切る
+  const g = cc.Game.fromSnapshot(new Uint8Array(Buffer.from(args.snapshot, "base64")));
+  const r = cc.solve(g, { scoreDiff: true });
+  out.solved = { status: r.status, bestMove: r.bestMove, winProb: r.winProb, expectedScoreDiff: r.expectedScoreDiff };
+  g.free();
 } else if (args.cmd === "read") {
   // 局面の読み（read）。網の代わりに、補助の出力の中身が分かる値を返す:
   // owner はトークン k の欄 j で「(k + j) % 4」の類が確率最大、score は [自分 10, 相手 3]、value は 0.5（手番の勝率 0.75）

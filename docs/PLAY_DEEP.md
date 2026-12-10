@@ -259,7 +259,7 @@ ccarcassonne の作者（kuboyoo）。このディレクトリの外（サイト
 ## 持ち込んだもの
 
 - `web/deep/ccarcassonne_core.mjs`・`ccarcassonne_core.wasm`・`ccarcassonne.mjs`・`research.mjs`: ccarcassonne の
-  `build/wasm/`（コミット 4af0348）の写し。直すときは ccarcassonne の側で直して写し直す（ここで手を入れない）。
+  `build/wasm/`（コミット ef878e5）の写し。直すときは ccarcassonne の側で直して写し直す（ここで手を入れない）。
 - ONNX Runtime Web 1.31.1（MIT License、Microsoft）: リポジトリには入れず、CDN から読む。
 
 ## 確かめ方
