@@ -1,0 +1,2673 @@
+{
+ "round": 148,
+ "games": 115772832,
+ "positions": 8095411241,
+ "args": "",
+ "history": [
+  {
+   "round": 1,
+   "time": "2026-12-04T16:24Z",
+   "jobs": 10,
+   "games": 743584,
+   "loss": 11.104,
+   "total_games": 743584,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4515,
+    "ci95": [
+     0.4207,
+     0.4823
+    ],
+    "diff": -2.91,
+    "diff_se": 0.65
+   }
+  },
+  {
+   "round": 2,
+   "time": "2026-12-04T17:27Z",
+   "jobs": 10,
+   "games": 764704,
+   "loss": 11.08,
+   "total_games": 1508288,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4355,
+    "ci95": [
+     0.4048,
+     0.4662
+    ],
+    "diff": -2.75,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 3,
+   "time": "2026-12-04T18:30Z",
+   "jobs": 10,
+   "games": 905600,
+   "loss": 11.215,
+   "total_games": 2413888,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.456,
+    "ci95": [
+     0.4251,
+     0.4869
+    ],
+    "diff": -2.46,
+    "diff_se": 0.65
+   }
+  },
+  {
+   "round": 4,
+   "time": "2026-12-04T19:42Z",
+   "jobs": 10,
+   "games": 757536,
+   "loss": 11.164,
+   "total_games": 3171424,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4435,
+    "ci95": [
+     0.4127,
+     0.4743
+    ],
+    "diff": -2.34,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 5,
+   "time": "2026-12-04T20:58Z",
+   "jobs": 10,
+   "games": 731552,
+   "loss": 11.149,
+   "total_games": 3902976,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.456,
+    "ci95": [
+     0.4251,
+     0.4869
+    ],
+    "diff": -2.13,
+    "diff_se": 0.65
+   }
+  },
+  {
+   "round": 6,
+   "time": "2026-12-04T22:11Z",
+   "jobs": 10,
+   "games": 757248,
+   "loss": 11.145,
+   "total_games": 4660224,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4495,
+    "ci95": [
+     0.4187,
+     0.4803
+    ],
+    "diff": -2.27,
+    "diff_se": 0.65
+   }
+  },
+  {
+   "round": 7,
+   "time": "2026-12-04T23:13Z",
+   "jobs": 10,
+   "games": 729184,
+   "loss": 11.137,
+   "total_games": 5389408,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4655,
+    "ci95": [
+     0.4346,
+     0.4964
+    ],
+    "diff": -1.83,
+    "diff_se": 0.65
+   }
+  },
+  {
+   "round": 8,
+   "time": "2026-12-05T00:17Z",
+   "jobs": 10,
+   "games": 829056,
+   "loss": 11.25,
+   "total_games": 6218464,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.445,
+    "ci95": [
+     0.4142,
+     0.4758
+    ],
+    "diff": -2.4,
+    "diff_se": 0.66
+   }
+  },
+  {
+   "round": 9,
+   "time": "2026-12-05T01:38Z",
+   "jobs": 10,
+   "games": 804512,
+   "loss": 11.185,
+   "total_games": 7022976,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4435,
+    "ci95": [
+     0.4127,
+     0.4743
+    ],
+    "diff": -2.69,
+    "diff_se": 0.66
+   }
+  },
+  {
+   "round": 10,
+   "time": "2026-12-05T02:40Z",
+   "jobs": 10,
+   "games": 805376,
+   "loss": 11.11,
+   "total_games": 7828352,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4485,
+    "ci95": [
+     0.4177,
+     0.4793
+    ],
+    "diff": -2.17,
+    "diff_se": 0.67
+   }
+  },
+  {
+   "round": 11,
+   "time": "2026-12-05T04:49Z",
+   "jobs": 10,
+   "games": 753280,
+   "loss": 11.186,
+   "total_games": 8581632,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4405,
+    "ci95": [
+     0.4097,
+     0.4713
+    ],
+    "diff": -2.69,
+    "diff_se": 0.65
+   }
+  },
+  {
+   "round": 12,
+   "time": "2026-12-05T06:02Z",
+   "jobs": 10,
+   "games": 660704,
+   "loss": 11.136,
+   "total_games": 9242336,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.445,
+    "ci95": [
+     0.4142,
+     0.4758
+    ],
+    "diff": -2.47,
+    "diff_se": 0.67
+   }
+  },
+  {
+   "round": 13,
+   "time": "2026-12-05T07:18Z",
+   "jobs": 10,
+   "games": 784224,
+   "loss": 11.184,
+   "total_games": 10026560,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4535,
+    "ci95": [
+     0.4226,
+     0.4844
+    ],
+    "diff": -2.51,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 14,
+   "time": "2026-12-05T08:21Z",
+   "jobs": 10,
+   "games": 723136,
+   "loss": 11.062,
+   "total_games": 10749696,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.44,
+    "ci95": [
+     0.4092,
+     0.4708
+    ],
+    "diff": -2.36,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 15,
+   "time": "2026-12-05T09:24Z",
+   "jobs": 10,
+   "games": 762752,
+   "loss": 11.164,
+   "total_games": 11512448,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4455,
+    "ci95": [
+     0.4147,
+     0.4763
+    ],
+    "diff": -2.58,
+    "diff_se": 0.65
+   }
+  },
+  {
+   "round": 16,
+   "time": "2026-12-05T10:50Z",
+   "jobs": 10,
+   "games": 802368,
+   "loss": 11.173,
+   "total_games": 12314816,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.466,
+    "ci95": [
+     0.4351,
+     0.4969
+    ],
+    "diff": -2.27,
+    "diff_se": 0.66
+   }
+  },
+  {
+   "round": 17,
+   "time": "2026-12-05T11:52Z",
+   "jobs": 10,
+   "games": 715584,
+   "loss": 11.09,
+   "total_games": 13030400,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4765,
+    "ci95": [
+     0.4455,
+     0.5075
+    ],
+    "diff": -1.91,
+    "diff_se": 0.66
+   }
+  },
+  {
+   "round": 18,
+   "time": "2026-12-05T13:25Z",
+   "jobs": 10,
+   "games": 880384,
+   "loss": 11.076,
+   "total_games": 13910784,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4765,
+    "ci95": [
+     0.4455,
+     0.5075
+    ],
+    "diff": -1.72,
+    "diff_se": 0.66
+   }
+  },
+  {
+   "round": 19,
+   "time": "2026-12-05T15:18Z",
+   "jobs": 10,
+   "games": 768544,
+   "loss": 11.086,
+   "total_games": 14679328,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.46,
+    "ci95": [
+     0.4291,
+     0.4909
+    ],
+    "diff": -1.72,
+    "diff_se": 0.63
+   }
+  },
+  {
+   "round": 20,
+   "time": "2026-12-05T17:32Z",
+   "jobs": 10,
+   "games": 734592,
+   "loss": 11.079,
+   "total_games": 15413920,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.476,
+    "ci95": [
+     0.445,
+     0.507
+    ],
+    "diff": -1.41,
+    "diff_se": 0.66
+   }
+  },
+  {
+   "round": 21,
+   "time": "2026-12-05T18:39Z",
+   "jobs": 10,
+   "games": 801248,
+   "loss": 11.114,
+   "total_games": 16215168,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.473,
+    "ci95": [
+     0.4421,
+     0.5039
+    ],
+    "diff": -1.63,
+    "diff_se": 0.65
+   }
+  },
+  {
+   "round": 22,
+   "time": "2026-12-05T20:01Z",
+   "jobs": 10,
+   "games": 774720,
+   "loss": 11.069,
+   "total_games": 16989888,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4775,
+    "ci95": [
+     0.4465,
+     0.5085
+    ],
+    "diff": -1.11,
+    "diff_se": 0.65
+   }
+  },
+  {
+   "round": 23,
+   "time": "2026-12-05T21:04Z",
+   "jobs": 10,
+   "games": 753344,
+   "loss": 11.091,
+   "total_games": 17743232,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.472,
+    "ci95": [
+     0.4411,
+     0.5029
+    ],
+    "diff": -1.66,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 24,
+   "time": "2026-12-05T22:29Z",
+   "jobs": 10,
+   "games": 684288,
+   "loss": 11.093,
+   "total_games": 18427520,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.462,
+    "ci95": [
+     0.4311,
+     0.4929
+    ],
+    "diff": -2.05,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 25,
+   "time": "2026-12-05T23:37Z",
+   "jobs": 10,
+   "games": 762752,
+   "loss": 11.044,
+   "total_games": 19190272,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.475,
+    "ci95": [
+     0.444,
+     0.506
+    ],
+    "diff": -2.06,
+    "diff_se": 0.66
+   }
+  },
+  {
+   "round": 26,
+   "time": "2026-12-06T01:49Z",
+   "jobs": 10,
+   "games": 721216,
+   "loss": 11.101,
+   "total_games": 19911488,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.48,
+    "ci95": [
+     0.449,
+     0.511
+    ],
+    "diff": -1.6,
+    "diff_se": 0.66
+   }
+  },
+  {
+   "round": 27,
+   "time": "2026-12-06T03:00Z",
+   "jobs": 10,
+   "games": 828736,
+   "loss": 11.088,
+   "total_games": 20740224,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4705,
+    "ci95": [
+     0.4396,
+     0.5014
+    ],
+    "diff": -1.98,
+    "diff_se": 0.65
+   }
+  },
+  {
+   "round": 28,
+   "time": "2026-12-06T04:28Z",
+   "jobs": 10,
+   "games": 777504,
+   "loss": 11.045,
+   "total_games": 21517728,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4875,
+    "ci95": [
+     0.4565,
+     0.5185
+    ],
+    "diff": -1.21,
+    "diff_se": 0.65
+   }
+  },
+  {
+   "round": 29,
+   "time": "2026-12-06T05:31Z",
+   "jobs": 10,
+   "games": 834400,
+   "loss": 11.097,
+   "total_games": 22352128,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4865,
+    "ci95": [
+     0.4555,
+     0.5175
+    ],
+    "diff": -1.24,
+    "diff_se": 0.65
+   }
+  },
+  {
+   "round": 30,
+   "time": "2026-12-06T06:55Z",
+   "jobs": 10,
+   "games": 778368,
+   "loss": 11.04,
+   "total_games": 23130496,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.467,
+    "ci95": [
+     0.4361,
+     0.4979
+    ],
+    "diff": -2.4,
+    "diff_se": 0.66
+   }
+  },
+  {
+   "round": 31,
+   "time": "2026-12-06T07:58Z",
+   "jobs": 10,
+   "games": 722816,
+   "loss": 11.004,
+   "total_games": 23853312,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.469,
+    "ci95": [
+     0.4381,
+     0.4999
+    ],
+    "diff": -2.2,
+    "diff_se": 0.68
+   }
+  },
+  {
+   "round": 32,
+   "time": "2026-12-06T09:28Z",
+   "jobs": 10,
+   "games": 756704,
+   "loss": 11.037,
+   "total_games": 24610016,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4715,
+    "ci95": [
+     0.4406,
+     0.5024
+    ],
+    "diff": -2.24,
+    "diff_se": 0.67
+   }
+  },
+  {
+   "round": 33,
+   "time": "2026-12-06T10:50Z",
+   "jobs": 10,
+   "games": 831232,
+   "loss": 10.977,
+   "total_games": 25441248,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4845,
+    "ci95": [
+     0.4535,
+     0.5155
+    ],
+    "diff": -1.41,
+    "diff_se": 0.65
+   }
+  },
+  {
+   "round": 34,
+   "time": "2026-12-06T12:05Z",
+   "jobs": 10,
+   "games": 820704,
+   "loss": 11.05,
+   "total_games": 26261952,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4865,
+    "ci95": [
+     0.4555,
+     0.5175
+    ],
+    "diff": -0.72,
+    "diff_se": 0.65
+   }
+  },
+  {
+   "round": 35,
+   "time": "2026-12-06T13:33Z",
+   "jobs": 10,
+   "games": 836800,
+   "loss": 11.028,
+   "total_games": 27098752,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.457,
+    "ci95": [
+     0.4261,
+     0.4879
+    ],
+    "diff": -2.13,
+    "diff_se": 0.65
+   }
+  },
+  {
+   "round": 36,
+   "time": "2026-12-06T15:02Z",
+   "jobs": 10,
+   "games": 846432,
+   "loss": 10.96,
+   "total_games": 27945184,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4605,
+    "ci95": [
+     0.4296,
+     0.4914
+    ],
+    "diff": -1.77,
+    "diff_se": 0.65
+   }
+  },
+  {
+   "round": 37,
+   "time": "2026-12-06T17:05Z",
+   "jobs": 10,
+   "games": 778848,
+   "loss": 10.981,
+   "total_games": 28724032,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.46,
+    "ci95": [
+     0.4291,
+     0.4909
+    ],
+    "diff": -2.02,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 38,
+   "time": "2026-12-06T18:51Z",
+   "jobs": 10,
+   "games": 734528,
+   "loss": 10.992,
+   "total_games": 29458560,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4685,
+    "ci95": [
+     0.4376,
+     0.4994
+    ],
+    "diff": -1.39,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 39,
+   "time": "2026-12-06T20:03Z",
+   "jobs": 10,
+   "games": 779904,
+   "loss": 10.957,
+   "total_games": 30238464,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4765,
+    "ci95": [
+     0.4455,
+     0.5075
+    ],
+    "diff": -1.32,
+    "diff_se": 0.66
+   }
+  },
+  {
+   "round": 40,
+   "time": "2026-12-06T21:28Z",
+   "jobs": 10,
+   "games": 791680,
+   "loss": 10.968,
+   "total_games": 31030144,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.463,
+    "ci95": [
+     0.4321,
+     0.4939
+    ],
+    "diff": -2.22,
+    "diff_se": 0.66
+   }
+  },
+  {
+   "round": 41,
+   "time": "2026-12-06T22:51Z",
+   "jobs": 10,
+   "games": 786432,
+   "loss": 10.944,
+   "total_games": 31816576,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.449,
+    "ci95": [
+     0.4182,
+     0.4798
+    ],
+    "diff": -1.8,
+    "diff_se": 0.65
+   }
+  },
+  {
+   "round": 42,
+   "time": "2026-12-06T23:57Z",
+   "jobs": 10,
+   "games": 802304,
+   "loss": 10.977,
+   "total_games": 32618880,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.469,
+    "ci95": [
+     0.4381,
+     0.4999
+    ],
+    "diff": -1.53,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 43,
+   "time": "2026-12-07T01:23Z",
+   "jobs": 10,
+   "games": 760416,
+   "loss": 10.931,
+   "total_games": 33379296,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4685,
+    "ci95": [
+     0.4376,
+     0.4994
+    ],
+    "diff": -1.2,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 44,
+   "time": "2026-12-07T02:37Z",
+   "jobs": 10,
+   "games": 780992,
+   "loss": 10.964,
+   "total_games": 34160288,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4725,
+    "ci95": [
+     0.4416,
+     0.5034
+    ],
+    "diff": -1.26,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 45,
+   "time": "2026-12-07T04:00Z",
+   "jobs": 10,
+   "games": 753408,
+   "loss": 10.939,
+   "total_games": 34913696,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.458,
+    "ci95": [
+     0.4271,
+     0.4889
+    ],
+    "diff": -1.65,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 46,
+   "time": "2026-12-07T05:17Z",
+   "jobs": 10,
+   "games": 780416,
+   "loss": 10.945,
+   "total_games": 35694112,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4595,
+    "ci95": [
+     0.4286,
+     0.4904
+    ],
+    "diff": -1.58,
+    "diff_se": 0.63
+   }
+  },
+  {
+   "round": 47,
+   "time": "2026-12-07T06:32Z",
+   "jobs": 10,
+   "games": 812576,
+   "loss": 10.984,
+   "total_games": 36506688,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4735,
+    "ci95": [
+     0.4426,
+     0.5044
+    ],
+    "diff": -1.29,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 48,
+   "time": "2026-12-07T07:46Z",
+   "jobs": 10,
+   "games": 824576,
+   "loss": 10.968,
+   "total_games": 37331264,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.455,
+    "ci95": [
+     0.4241,
+     0.4859
+    ],
+    "diff": -1.38,
+    "diff_se": 0.65
+   }
+  },
+  {
+   "round": 49,
+   "time": "2026-12-07T08:48Z",
+   "jobs": 10,
+   "games": 711072,
+   "loss": 10.962,
+   "total_games": 38042336,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4685,
+    "ci95": [
+     0.4376,
+     0.4994
+    ],
+    "diff": -1.67,
+    "diff_se": 0.65
+   }
+  },
+  {
+   "round": 50,
+   "time": "2026-12-07T10:07Z",
+   "jobs": 10,
+   "games": 672224,
+   "loss": 10.954,
+   "total_games": 38714560,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4605,
+    "ci95": [
+     0.4296,
+     0.4914
+    ],
+    "diff": -1.65,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 51,
+   "time": "2026-12-07T11:10Z",
+   "jobs": 10,
+   "games": 745728,
+   "loss": 10.918,
+   "total_games": 39460288,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4735,
+    "ci95": [
+     0.4426,
+     0.5044
+    ],
+    "diff": -1.25,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 52,
+   "time": "2026-12-07T12:37Z",
+   "jobs": 10,
+   "games": 788928,
+   "loss": 10.919,
+   "total_games": 40249216,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.441,
+    "ci95": [
+     0.4102,
+     0.4718
+    ],
+    "diff": -2.06,
+    "diff_se": 0.67
+   }
+  },
+  {
+   "round": 53,
+   "time": "2026-12-07T13:39Z",
+   "jobs": 10,
+   "games": 753440,
+   "loss": 10.971,
+   "total_games": 41002656,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.461,
+    "ci95": [
+     0.4301,
+     0.4919
+    ],
+    "diff": -1.75,
+    "diff_se": 0.68
+   }
+  },
+  {
+   "round": 54,
+   "time": "2026-12-07T15:08Z",
+   "jobs": 10,
+   "games": 685536,
+   "loss": 10.869,
+   "total_games": 41688192,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.446,
+    "ci95": [
+     0.4152,
+     0.4768
+    ],
+    "diff": -2.19,
+    "diff_se": 0.66
+   }
+  },
+  {
+   "round": 55,
+   "time": "2026-12-07T16:37Z",
+   "jobs": 10,
+   "games": 798304,
+   "loss": 10.902,
+   "total_games": 42486496,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.457,
+    "ci95": [
+     0.4261,
+     0.4879
+    ],
+    "diff": -1.58,
+    "diff_se": 0.65
+   }
+  },
+  {
+   "round": 56,
+   "time": "2026-12-07T18:18Z",
+   "jobs": 10,
+   "games": 804608,
+   "loss": 10.974,
+   "total_games": 43291104,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.46,
+    "ci95": [
+     0.4291,
+     0.4909
+    ],
+    "diff": -1.54,
+    "diff_se": 0.65
+   }
+  },
+  {
+   "round": 57,
+   "time": "2026-12-07T20:03Z",
+   "jobs": 10,
+   "games": 698272,
+   "loss": 10.889,
+   "total_games": 43989376,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4465,
+    "ci95": [
+     0.4157,
+     0.4773
+    ],
+    "diff": -2.13,
+    "diff_se": 0.67
+   }
+  },
+  {
+   "round": 58,
+   "time": "2026-12-07T21:21Z",
+   "jobs": 10,
+   "games": 736480,
+   "loss": 10.856,
+   "total_games": 44725856,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.475,
+    "ci95": [
+     0.444,
+     0.506
+    ],
+    "diff": -1.41,
+    "diff_se": 0.65
+   }
+  },
+  {
+   "round": 59,
+   "time": "2026-12-07T22:34Z",
+   "jobs": 10,
+   "games": 653184,
+   "loss": 10.899,
+   "total_games": 45379040,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4615,
+    "ci95": [
+     0.4306,
+     0.4924
+    ],
+    "diff": -1.79,
+    "diff_se": 0.66
+   }
+  },
+  {
+   "round": 60,
+   "time": "2026-12-07T23:37Z",
+   "jobs": 10,
+   "games": 755296,
+   "loss": 10.879,
+   "total_games": 46134336,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.456,
+    "ci95": [
+     0.4251,
+     0.4869
+    ],
+    "diff": -2.36,
+    "diff_se": 0.66
+   }
+  },
+  {
+   "round": 61,
+   "time": "2026-12-08T01:04Z",
+   "jobs": 10,
+   "games": 901728,
+   "loss": 10.875,
+   "total_games": 47036064,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.455,
+    "ci95": [
+     0.4241,
+     0.4859
+    ],
+    "diff": -2.39,
+    "diff_se": 0.65
+   }
+  },
+  {
+   "round": 62,
+   "time": "2026-12-08T02:06Z",
+   "jobs": 10,
+   "games": 707424,
+   "loss": 10.919,
+   "total_games": 47743488,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4485,
+    "ci95": [
+     0.4177,
+     0.4793
+    ],
+    "diff": -2.52,
+    "diff_se": 0.66
+   }
+  },
+  {
+   "round": 63,
+   "time": "2026-12-08T03:31Z",
+   "jobs": 10,
+   "games": 798112,
+   "loss": 10.867,
+   "total_games": 48541600,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.461,
+    "ci95": [
+     0.4301,
+     0.4919
+    ],
+    "diff": -2.24,
+    "diff_se": 0.66
+   }
+  },
+  {
+   "round": 64,
+   "time": "2026-12-08T04:54Z",
+   "jobs": 10,
+   "games": 763104,
+   "loss": 10.778,
+   "total_games": 49304704,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.449,
+    "ci95": [
+     0.4182,
+     0.4798
+    ],
+    "diff": -2.81,
+    "diff_se": 0.65
+   }
+  },
+  {
+   "round": 65,
+   "time": "2026-12-08T06:17Z",
+   "jobs": 10,
+   "games": 862784,
+   "loss": 10.836,
+   "total_games": 50167488,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4505,
+    "ci95": [
+     0.4197,
+     0.4813
+    ],
+    "diff": -2.58,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 66,
+   "time": "2026-12-08T07:49Z",
+   "jobs": 10,
+   "games": 736704,
+   "loss": 10.871,
+   "total_games": 50904192,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4535,
+    "ci95": [
+     0.4226,
+     0.4844
+    ],
+    "diff": -2.18,
+    "diff_se": 0.65
+   }
+  },
+  {
+   "round": 67,
+   "time": "2026-12-08T09:34Z",
+   "jobs": 10,
+   "games": 744160,
+   "loss": 10.862,
+   "total_games": 51648352,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.473,
+    "ci95": [
+     0.4421,
+     0.5039
+    ],
+    "diff": -1.74,
+    "diff_se": 0.65
+   }
+  },
+  {
+   "round": 68,
+   "time": "2026-12-08T10:45Z",
+   "jobs": 10,
+   "games": 793344,
+   "loss": 10.863,
+   "total_games": 52441696,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4435,
+    "ci95": [
+     0.4127,
+     0.4743
+    ],
+    "diff": -2.14,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 69,
+   "time": "2026-12-08T12:05Z",
+   "jobs": 10,
+   "games": 805824,
+   "loss": 10.852,
+   "total_games": 53247520,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4635,
+    "ci95": [
+     0.4326,
+     0.4944
+    ],
+    "diff": -1.97,
+    "diff_se": 0.66
+   }
+  },
+  {
+   "round": 70,
+   "time": "2026-12-08T13:28Z",
+   "jobs": 10,
+   "games": 826048,
+   "loss": 10.826,
+   "total_games": 54073568,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.462,
+    "ci95": [
+     0.4311,
+     0.4929
+    ],
+    "diff": -1.76,
+    "diff_se": 0.65
+   }
+  },
+  {
+   "round": 71,
+   "time": "2026-12-08T14:53Z",
+   "jobs": 10,
+   "games": 738944,
+   "loss": 10.829,
+   "total_games": 54812512,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.46,
+    "ci95": [
+     0.4291,
+     0.4909
+    ],
+    "diff": -1.93,
+    "diff_se": 0.65
+   }
+  },
+  {
+   "round": 72,
+   "time": "2026-12-08T15:56Z",
+   "jobs": 10,
+   "games": 757152,
+   "loss": 10.865,
+   "total_games": 55569664,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.462,
+    "ci95": [
+     0.4311,
+     0.4929
+    ],
+    "diff": -2.15,
+    "diff_se": 0.66
+   }
+  },
+  {
+   "round": 73,
+   "time": "2026-12-08T16:59Z",
+   "jobs": 10,
+   "games": 735648,
+   "loss": 10.845,
+   "total_games": 56305312,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4485,
+    "ci95": [
+     0.4177,
+     0.4793
+    ],
+    "diff": -2.71,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 74,
+   "time": "2026-12-08T18:25Z",
+   "jobs": 10,
+   "games": 812608,
+   "loss": 10.9,
+   "total_games": 57117920,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4635,
+    "ci95": [
+     0.4326,
+     0.4944
+    ],
+    "diff": -1.73,
+    "diff_se": 0.68
+   }
+  },
+  {
+   "round": 75,
+   "time": "2026-12-08T19:41Z",
+   "jobs": 10,
+   "games": 823040,
+   "loss": 10.835,
+   "total_games": 57940960,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.475,
+    "ci95": [
+     0.444,
+     0.506
+    ],
+    "diff": -0.81,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 76,
+   "time": "2026-12-08T21:10Z",
+   "jobs": 10,
+   "games": 814336,
+   "loss": 10.802,
+   "total_games": 58755296,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.464,
+    "ci95": [
+     0.4331,
+     0.4949
+    ],
+    "diff": -1.52,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 77,
+   "time": "2026-12-08T22:16Z",
+   "jobs": 10,
+   "games": 831456,
+   "loss": 10.764,
+   "total_games": 59586752,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4715,
+    "ci95": [
+     0.4406,
+     0.5024
+    ],
+    "diff": -1.49,
+    "diff_se": 0.65
+   }
+  },
+  {
+   "round": 78,
+   "time": "2026-12-08T23:42Z",
+   "jobs": 10,
+   "games": 813120,
+   "loss": 10.81,
+   "total_games": 60399872,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4575,
+    "ci95": [
+     0.4266,
+     0.4884
+    ],
+    "diff": -1.64,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 79,
+   "time": "2026-12-09T00:55Z",
+   "jobs": 10,
+   "games": 780672,
+   "loss": 10.746,
+   "total_games": 61180544,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4695,
+    "ci95": [
+     0.4386,
+     0.5004
+    ],
+    "diff": -1.58,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 80,
+   "time": "2026-12-09T02:00Z",
+   "jobs": 10,
+   "games": 876128,
+   "loss": 10.777,
+   "total_games": 62056672,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4595,
+    "ci95": [
+     0.4286,
+     0.4904
+    ],
+    "diff": -1.46,
+    "diff_se": 0.65
+   }
+  },
+  {
+   "round": 81,
+   "time": "2026-12-09T03:03Z",
+   "jobs": 10,
+   "games": 675040,
+   "loss": 10.849,
+   "total_games": 62731712,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.471,
+    "ci95": [
+     0.4401,
+     0.5019
+    ],
+    "diff": -1.6,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 82,
+   "time": "2026-12-09T04:06Z",
+   "jobs": 10,
+   "games": 822336,
+   "loss": 10.744,
+   "total_games": 63554048,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.464,
+    "ci95": [
+     0.4331,
+     0.4949
+    ],
+    "diff": -1.32,
+    "diff_se": 0.63
+   }
+  },
+  {
+   "round": 83,
+   "time": "2026-12-09T05:32Z",
+   "jobs": 10,
+   "games": 698720,
+   "loss": 10.792,
+   "total_games": 64252768,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.471,
+    "ci95": [
+     0.4401,
+     0.5019
+    ],
+    "diff": -0.98,
+    "diff_se": 0.65
+   }
+  },
+  {
+   "round": 84,
+   "time": "2026-12-09T06:38Z",
+   "jobs": 10,
+   "games": 821312,
+   "loss": 10.772,
+   "total_games": 65074080,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4795,
+    "ci95": [
+     0.4485,
+     0.5105
+    ],
+    "diff": -0.67,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 85,
+   "time": "2026-12-09T08:01Z",
+   "jobs": 10,
+   "games": 825728,
+   "loss": 10.725,
+   "total_games": 65899808,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4745,
+    "ci95": [
+     0.4436,
+     0.5054
+    ],
+    "diff": -1.16,
+    "diff_se": 0.65
+   }
+  },
+  {
+   "round": 86,
+   "time": "2026-12-09T09:04Z",
+   "jobs": 10,
+   "games": 785568,
+   "loss": 10.756,
+   "total_games": 66685376,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4775,
+    "ci95": [
+     0.4465,
+     0.5085
+    ],
+    "diff": -0.67,
+    "diff_se": 0.63
+   }
+  },
+  {
+   "round": 87,
+   "time": "2026-12-09T10:07Z",
+   "jobs": 10,
+   "games": 778944,
+   "loss": 10.758,
+   "total_games": 67464320,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.468,
+    "ci95": [
+     0.4371,
+     0.4989
+    ],
+    "diff": -1.35,
+    "diff_se": 0.62
+   }
+  },
+  {
+   "round": 88,
+   "time": "2026-12-09T11:36Z",
+   "jobs": 10,
+   "games": 742112,
+   "loss": 10.784,
+   "total_games": 68206432,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4755,
+    "ci95": [
+     0.4445,
+     0.5065
+    ],
+    "diff": -0.63,
+    "diff_se": 0.63
+   }
+  },
+  {
+   "round": 89,
+   "time": "2026-12-09T12:46Z",
+   "jobs": 10,
+   "games": 826528,
+   "loss": 10.818,
+   "total_games": 69032960,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.473,
+    "ci95": [
+     0.4421,
+     0.5039
+    ],
+    "diff": -1.25,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 90,
+   "time": "2026-12-09T14:05Z",
+   "jobs": 10,
+   "games": 739328,
+   "loss": 10.758,
+   "total_games": 69772288,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.466,
+    "ci95": [
+     0.4351,
+     0.4969
+    ],
+    "diff": -1.17,
+    "diff_se": 0.63
+   }
+  },
+  {
+   "round": 91,
+   "time": "2026-12-09T15:26Z",
+   "jobs": 10,
+   "games": 757760,
+   "loss": 10.822,
+   "total_games": 70530048,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.471,
+    "ci95": [
+     0.4401,
+     0.5019
+    ],
+    "diff": -1.28,
+    "diff_se": 0.63
+   }
+  },
+  {
+   "round": 92,
+   "time": "2026-12-09T16:29Z",
+   "jobs": 10,
+   "games": 767552,
+   "loss": 10.811,
+   "total_games": 71297600,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4685,
+    "ci95": [
+     0.4376,
+     0.4994
+    ],
+    "diff": -0.97,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 93,
+   "time": "2026-12-09T17:58Z",
+   "jobs": 10,
+   "games": 780672,
+   "loss": 10.827,
+   "total_games": 72078272,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.488,
+    "ci95": [
+     0.457,
+     0.519
+    ],
+    "diff": -0.93,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 94,
+   "time": "2026-12-09T19:26Z",
+   "jobs": 10,
+   "games": 684064,
+   "loss": 10.784,
+   "total_games": 72762336,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4915,
+    "ci95": [
+     0.4605,
+     0.5225
+    ],
+    "diff": -0.56,
+    "diff_se": 0.65
+   }
+  },
+  {
+   "round": 95,
+   "time": "2026-12-09T21:24Z",
+   "jobs": 10,
+   "games": 766944,
+   "loss": 10.781,
+   "total_games": 73529280,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4525,
+    "ci95": [
+     0.4216,
+     0.4834
+    ],
+    "diff": -1.66,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 96,
+   "time": "2026-12-09T22:47Z",
+   "jobs": 10,
+   "games": 883040,
+   "loss": 10.779,
+   "total_games": 74412320,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4755,
+    "ci95": [
+     0.4445,
+     0.5065
+    ],
+    "diff": -1.1,
+    "diff_se": 0.63
+   }
+  },
+  {
+   "round": 97,
+   "time": "2026-12-10T00:12Z",
+   "jobs": 10,
+   "games": 740160,
+   "loss": 10.685,
+   "total_games": 75152480,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.461,
+    "ci95": [
+     0.4301,
+     0.4919
+    ],
+    "diff": -0.94,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 98,
+   "time": "2026-12-10T01:15Z",
+   "jobs": 10,
+   "games": 726528,
+   "loss": 10.778,
+   "total_games": 75879008,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.471,
+    "ci95": [
+     0.4401,
+     0.5019
+    ],
+    "diff": -1.21,
+    "diff_se": 0.63
+   }
+  },
+  {
+   "round": 99,
+   "time": "2026-12-10T02:36Z",
+   "jobs": 10,
+   "games": 759744,
+   "loss": 10.774,
+   "total_games": 76638752,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4725,
+    "ci95": [
+     0.4416,
+     0.5034
+    ],
+    "diff": -0.84,
+    "diff_se": 0.63
+   }
+  },
+  {
+   "round": 100,
+   "time": "2026-12-10T03:38Z",
+   "jobs": 10,
+   "games": 762912,
+   "loss": 10.785,
+   "total_games": 77401664,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.46,
+    "ci95": [
+     0.4291,
+     0.4909
+    ],
+    "diff": -1.18,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 101,
+   "time": "2026-12-10T05:14Z",
+   "jobs": 10,
+   "games": 736672,
+   "loss": 10.706,
+   "total_games": 78138336,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.472,
+    "ci95": [
+     0.4411,
+     0.5029
+    ],
+    "diff": -1.04,
+    "diff_se": 0.63
+   }
+  },
+  {
+   "round": 102,
+   "time": "2026-12-10T06:31Z",
+   "jobs": 10,
+   "games": 702688,
+   "loss": 10.727,
+   "total_games": 78841024,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.486,
+    "ci95": [
+     0.455,
+     0.517
+    ],
+    "diff": -0.84,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 103,
+   "time": "2026-12-10T07:57Z",
+   "jobs": 10,
+   "games": 796576,
+   "loss": 10.723,
+   "total_games": 79637600,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4725,
+    "ci95": [
+     0.4416,
+     0.5034
+    ],
+    "diff": -1.23,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 104,
+   "time": "2026-12-10T09:00Z",
+   "jobs": 10,
+   "games": 799136,
+   "loss": 10.828,
+   "total_games": 80436736,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4705,
+    "ci95": [
+     0.4396,
+     0.5014
+    ],
+    "diff": -1.28,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 105,
+   "time": "2026-12-10T10:21Z",
+   "jobs": 10,
+   "games": 750400,
+   "loss": 10.707,
+   "total_games": 81187136,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4735,
+    "ci95": [
+     0.4426,
+     0.5044
+    ],
+    "diff": -0.7,
+    "diff_se": 0.65
+   }
+  },
+  {
+   "round": 106,
+   "time": "2026-12-10T11:29Z",
+   "jobs": 10,
+   "games": 810112,
+   "loss": 10.766,
+   "total_games": 81997248,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.482,
+    "ci95": [
+     0.451,
+     0.513
+    ],
+    "diff": -1.02,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 107,
+   "time": "2026-12-10T12:50Z",
+   "jobs": 10,
+   "games": 749088,
+   "loss": 10.787,
+   "total_games": 82746336,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4775,
+    "ci95": [
+     0.4465,
+     0.5085
+    ],
+    "diff": -1.05,
+    "diff_se": 0.63
+   }
+  },
+  {
+   "round": 108,
+   "time": "2026-12-10T14:06Z",
+   "jobs": 10,
+   "games": 800576,
+   "loss": 10.739,
+   "total_games": 83546912,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4675,
+    "ci95": [
+     0.4366,
+     0.4984
+    ],
+    "diff": -1.26,
+    "diff_se": 0.63
+   }
+  },
+  {
+   "round": 109,
+   "time": "2026-12-10T15:09Z",
+   "jobs": 10,
+   "games": 819040,
+   "loss": 10.7,
+   "total_games": 84365952,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.471,
+    "ci95": [
+     0.4401,
+     0.5019
+    ],
+    "diff": -1.55,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 110,
+   "time": "2026-12-10T16:12Z",
+   "jobs": 10,
+   "games": 754368,
+   "loss": 10.731,
+   "total_games": 85120320,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4755,
+    "ci95": [
+     0.4445,
+     0.5065
+    ],
+    "diff": -1.39,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 111,
+   "time": "2026-12-10T17:15Z",
+   "jobs": 10,
+   "games": 800608,
+   "loss": 10.73,
+   "total_games": 85920928,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.467,
+    "ci95": [
+     0.4361,
+     0.4979
+    ],
+    "diff": -1.02,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 112,
+   "time": "2026-12-10T18:40Z",
+   "jobs": 10,
+   "games": 862304,
+   "loss": 10.735,
+   "total_games": 86783232,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.472,
+    "ci95": [
+     0.4411,
+     0.5029
+    ],
+    "diff": -1.24,
+    "diff_se": 0.62
+   }
+  },
+  {
+   "round": 113,
+   "time": "2026-12-10T19:43Z",
+   "jobs": 10,
+   "games": 772224,
+   "loss": 10.768,
+   "total_games": 87555456,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4695,
+    "ci95": [
+     0.4386,
+     0.5004
+    ],
+    "diff": -1.36,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 114,
+   "time": "2026-12-10T21:37Z",
+   "jobs": 10,
+   "games": 884672,
+   "loss": 10.817,
+   "total_games": 88440128,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4765,
+    "ci95": [
+     0.4455,
+     0.5075
+    ],
+    "diff": -0.86,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 115,
+   "time": "2026-12-10T23:15Z",
+   "jobs": 10,
+   "games": 816640,
+   "loss": 10.694,
+   "total_games": 89256768,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.474,
+    "ci95": [
+     0.4431,
+     0.5049
+    ],
+    "diff": -0.5,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 116,
+   "time": "2026-12-11T00:26Z",
+   "jobs": 10,
+   "games": 796128,
+   "loss": 10.729,
+   "total_games": 90052896,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4815,
+    "ci95": [
+     0.4505,
+     0.5125
+    ],
+    "diff": -0.82,
+    "diff_se": 0.62
+   }
+  },
+  {
+   "round": 117,
+   "time": "2026-12-11T01:44Z",
+   "jobs": 10,
+   "games": 814368,
+   "loss": 10.678,
+   "total_games": 90867264,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.482,
+    "ci95": [
+     0.451,
+     0.513
+    ],
+    "diff": -0.82,
+    "diff_se": 0.62
+   }
+  },
+  {
+   "round": 118,
+   "time": "2026-12-11T02:47Z",
+   "jobs": 10,
+   "games": 854912,
+   "loss": 10.765,
+   "total_games": 91722176,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4615,
+    "ci95": [
+     0.4306,
+     0.4924
+    ],
+    "diff": -1.74,
+    "diff_se": 0.62
+   }
+  },
+  {
+   "round": 119,
+   "time": "2026-12-11T04:05Z",
+   "jobs": 10,
+   "games": 814400,
+   "loss": 10.74,
+   "total_games": 92536576,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.496,
+    "ci95": [
+     0.465,
+     0.527
+    ],
+    "diff": -0.64,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 120,
+   "time": "2026-12-11T05:08Z",
+   "jobs": 10,
+   "games": 766752,
+   "loss": 10.751,
+   "total_games": 93303328,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.466,
+    "ci95": [
+     0.4351,
+     0.4969
+    ],
+    "diff": -1.27,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 121,
+   "time": "2026-12-11T06:15Z",
+   "jobs": 10,
+   "games": 856416,
+   "loss": 10.715,
+   "total_games": 94159744,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4915,
+    "ci95": [
+     0.4605,
+     0.5225
+    ],
+    "diff": -0.45,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 122,
+   "time": "2026-12-11T07:19Z",
+   "jobs": 10,
+   "games": 817792,
+   "loss": 10.703,
+   "total_games": 94977536,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4625,
+    "ci95": [
+     0.4316,
+     0.4934
+    ],
+    "diff": -1.19,
+    "diff_se": 0.63
+   }
+  },
+  {
+   "round": 123,
+   "time": "2026-12-11T08:45Z",
+   "jobs": 10,
+   "games": 793344,
+   "loss": 10.676,
+   "total_games": 95770880,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4725,
+    "ci95": [
+     0.4416,
+     0.5034
+    ],
+    "diff": -0.93,
+    "diff_se": 0.63
+   }
+  },
+  {
+   "round": 124,
+   "time": "2026-12-11T09:54Z",
+   "jobs": 10,
+   "games": 760096,
+   "loss": 10.638,
+   "total_games": 96530976,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.474,
+    "ci95": [
+     0.4431,
+     0.5049
+    ],
+    "diff": -1.46,
+    "diff_se": 0.63
+   }
+  },
+  {
+   "round": 125,
+   "time": "2026-12-11T11:29Z",
+   "jobs": 10,
+   "games": 762016,
+   "loss": 10.693,
+   "total_games": 97292992,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4545,
+    "ci95": [
+     0.4236,
+     0.4854
+    ],
+    "diff": -1.58,
+    "diff_se": 0.62
+   }
+  },
+  {
+   "round": 126,
+   "time": "2026-12-11T12:46Z",
+   "jobs": 10,
+   "games": 745472,
+   "loss": 10.751,
+   "total_games": 98038464,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.492,
+    "ci95": [
+     0.461,
+     0.523
+    ],
+    "diff": -0.97,
+    "diff_se": 0.61
+   }
+  },
+  {
+   "round": 127,
+   "time": "2026-12-11T14:10Z",
+   "jobs": 10,
+   "games": 821696,
+   "loss": 10.698,
+   "total_games": 98860160,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4705,
+    "ci95": [
+     0.4396,
+     0.5014
+    ],
+    "diff": -1.41,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 128,
+   "time": "2026-12-11T15:23Z",
+   "jobs": 10,
+   "games": 790336,
+   "loss": 10.659,
+   "total_games": 99650496,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4915,
+    "ci95": [
+     0.4605,
+     0.5225
+    ],
+    "diff": -0.99,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 129,
+   "time": "2026-12-11T16:26Z",
+   "jobs": 10,
+   "games": 866752,
+   "loss": 10.656,
+   "total_games": 100517248,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.475,
+    "ci95": [
+     0.444,
+     0.506
+    ],
+    "diff": -1.57,
+    "diff_se": 0.61
+   }
+  },
+  {
+   "round": 130,
+   "time": "2026-12-11T17:51Z",
+   "jobs": 10,
+   "games": 758464,
+   "loss": 10.741,
+   "total_games": 101275712,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4645,
+    "ci95": [
+     0.4336,
+     0.4954
+    ],
+    "diff": -1.44,
+    "diff_se": 0.63
+   }
+  },
+  {
+   "round": 131,
+   "time": "2026-12-11T18:54Z",
+   "jobs": 10,
+   "games": 744608,
+   "loss": 10.707,
+   "total_games": 102020320,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4675,
+    "ci95": [
+     0.4366,
+     0.4984
+    ],
+    "diff": -1.47,
+    "diff_se": 0.6
+   }
+  },
+  {
+   "round": 132,
+   "time": "2026-12-11T20:16Z",
+   "jobs": 10,
+   "games": 861344,
+   "loss": 10.654,
+   "total_games": 102881664,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4755,
+    "ci95": [
+     0.4445,
+     0.5065
+    ],
+    "diff": -1.75,
+    "diff_se": 0.63
+   }
+  },
+  {
+   "round": 133,
+   "time": "2026-12-11T21:19Z",
+   "jobs": 10,
+   "games": 749952,
+   "loss": 10.683,
+   "total_games": 103631616,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4765,
+    "ci95": [
+     0.4455,
+     0.5075
+    ],
+    "diff": -1.48,
+    "diff_se": 0.61
+   }
+  },
+  {
+   "round": 134,
+   "time": "2026-12-11T22:42Z",
+   "jobs": 10,
+   "games": 835488,
+   "loss": 10.685,
+   "total_games": 104467104,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4715,
+    "ci95": [
+     0.4406,
+     0.5024
+    ],
+    "diff": -1.35,
+    "diff_se": 0.62
+   }
+  },
+  {
+   "round": 135,
+   "time": "2026-12-11T23:48Z",
+   "jobs": 10,
+   "games": 751424,
+   "loss": 10.714,
+   "total_games": 105218528,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4615,
+    "ci95": [
+     0.4306,
+     0.4924
+    ],
+    "diff": -2.05,
+    "diff_se": 0.62
+   }
+  },
+  {
+   "round": 136,
+   "time": "2026-12-12T01:01Z",
+   "jobs": 10,
+   "games": 726080,
+   "loss": 10.729,
+   "total_games": 105944608,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4715,
+    "ci95": [
+     0.4406,
+     0.5024
+    ],
+    "diff": -1.64,
+    "diff_se": 0.62
+   }
+  },
+  {
+   "round": 137,
+   "time": "2026-12-12T02:03Z",
+   "jobs": 10,
+   "games": 744992,
+   "loss": 10.69,
+   "total_games": 106689600,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4725,
+    "ci95": [
+     0.4416,
+     0.5034
+    ],
+    "diff": -1.87,
+    "diff_se": 0.63
+   }
+  },
+  {
+   "round": 138,
+   "time": "2026-12-12T03:25Z",
+   "jobs": 10,
+   "games": 900128,
+   "loss": 10.667,
+   "total_games": 107589728,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.464,
+    "ci95": [
+     0.4331,
+     0.4949
+    ],
+    "diff": -1.83,
+    "diff_se": 0.61
+   }
+  },
+  {
+   "round": 139,
+   "time": "2026-12-12T04:54Z",
+   "jobs": 10,
+   "games": 755680,
+   "loss": 10.768,
+   "total_games": 108345408,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4655,
+    "ci95": [
+     0.4346,
+     0.4964
+    ],
+    "diff": -1.47,
+    "diff_se": 0.63
+   }
+  },
+  {
+   "round": 140,
+   "time": "2026-12-12T06:37Z",
+   "jobs": 10,
+   "games": 766048,
+   "loss": 10.719,
+   "total_games": 109111456,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4635,
+    "ci95": [
+     0.4326,
+     0.4944
+    ],
+    "diff": -1.83,
+    "diff_se": 0.63
+   }
+  },
+  {
+   "round": 141,
+   "time": "2026-12-12T08:14Z",
+   "jobs": 10,
+   "games": 928800,
+   "loss": 10.63,
+   "total_games": 110040256,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4705,
+    "ci95": [
+     0.4396,
+     0.5014
+    ],
+    "diff": -1.76,
+    "diff_se": 0.62
+   }
+  },
+  {
+   "round": 142,
+   "time": "2026-12-12T09:34Z",
+   "jobs": 10,
+   "games": 754272,
+   "loss": 10.608,
+   "total_games": 110794528,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.46,
+    "ci95": [
+     0.4291,
+     0.4909
+    ],
+    "diff": -2.0,
+    "diff_se": 0.62
+   }
+  },
+  {
+   "round": 143,
+   "time": "2026-12-12T11:00Z",
+   "jobs": 10,
+   "games": 817056,
+   "loss": 10.693,
+   "total_games": 111611584,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4625,
+    "ci95": [
+     0.4316,
+     0.4934
+    ],
+    "diff": -2.09,
+    "diff_se": 0.62
+   }
+  },
+  {
+   "round": 144,
+   "time": "2026-12-12T12:03Z",
+   "jobs": 10,
+   "games": 896256,
+   "loss": 10.671,
+   "total_games": 112507840,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4705,
+    "ci95": [
+     0.4396,
+     0.5014
+    ],
+    "diff": -1.41,
+    "diff_se": 0.61
+   }
+  },
+  {
+   "round": 145,
+   "time": "2026-12-12T13:06Z",
+   "jobs": 10,
+   "games": 809344,
+   "loss": 10.755,
+   "total_games": 113317184,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4845,
+    "ci95": [
+     0.4535,
+     0.5155
+    ],
+    "diff": -0.83,
+    "diff_se": 0.63
+   }
+  },
+  {
+   "round": 146,
+   "time": "2026-12-12T14:08Z",
+   "jobs": 10,
+   "games": 917344,
+   "loss": 10.708,
+   "total_games": 114234528,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.473,
+    "ci95": [
+     0.4421,
+     0.5039
+    ],
+    "diff": -1.48,
+    "diff_se": 0.61
+   }
+  },
+  {
+   "round": 147,
+   "time": "2026-12-12T15:28Z",
+   "jobs": 10,
+   "games": 807968,
+   "loss": 10.681,
+   "total_games": 115042496,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.457,
+    "ci95": [
+     0.4261,
+     0.4879
+    ],
+    "diff": -1.98,
+    "diff_se": 0.63
+   }
+  },
+  {
+   "round": 148,
+   "time": "2026-12-12T16:30Z",
+   "jobs": 10,
+   "games": 730336,
+   "loss": 10.672,
+   "total_games": 115772832,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4495,
+    "ci95": [
+     0.4187,
+     0.4803
+    ],
+    "diff": -1.87,
+    "diff_se": 0.62
+   }
+  }
+ ],
+ "used_extra": []
+}
